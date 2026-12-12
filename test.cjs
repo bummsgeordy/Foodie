@@ -10,7 +10,7 @@ assert.equal(ids.length,new Set(ids).size);
 const defaultValues={dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
- return {id,value:defaultValues[id]??'',validity:{valid:true},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
+ return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
 }
 for(const id of ids)els[id]=element(id);
 const events={};
@@ -22,8 +22,8 @@ const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);
 near(calc(ch,'c',30),180);near(calc(rf,'c',50),50);
 near(calc(rf,'s',50)-calc(ch,'s',30),0.414925);
-near(calc(find(37935),'prim'),.45);near(calc(find(37935),'water'),1050);
-near(calc(find(37935),'land'),.075);near(calc(find(40199),'rock'),20);
+near(calc(find(37935),'prim'),.36);near(calc(find(37935),'water'),840);
+near(calc(find(37935),'land'),.06);near(calc(find(40199),'rock'),24);
 assert.equal(totalOf([ch,rf],'b'),null);
 assert.equal(diff(ch,rf,'b'),null);
 assert.equal(amino([rf]),null);
@@ -70,7 +70,7 @@ assert.ok($('content').innerHTML.includes('9,5 g Protein'));
 press({add:'1',portion:'50'});
 assert.equal(meal.length,1);assert.equal(meal[0].m,50);
 near(sum('p'),9.5);near(sum('c'),50);
-assert.equal(find(1).m,100);
+assert.equal(find(1).m,120);
 assert.ok($('mealAA').innerHTML.includes('Taifun Räuchertofu'));
 loadMeal('pfanne');
 assert.ok($('mealAA').innerHTML.includes('Brokkoli'));
@@ -179,7 +179,7 @@ location.hash='#preise';route();
 assert.equal(Object.keys(priceBook).length,119);
 assert.equal(priceRows().length,119);
 assert.equal(priceDate,'12.12.2026');
-assert.ok($('priceExample').innerHTML.includes('1,57 €'));
+assert.ok($('priceExample').innerHTML.includes('1,51 €'));
 for(const [kind,count] of Object.entries({e:23,w:55,o:17,a:1,m:3,g:20,own:0})){
  $('priceKind').value=kind;showPrices();
  assert.equal(priceRows().length,count,kind);
@@ -206,7 +206,7 @@ location.hash='#preise/41981';route();
 assert.equal(priceRows().length,1);assert.equal(priceRows()[0].id,41981);
 const inputPrice=(key,v)=>$('priceList').onchange({target:{value:String(v),validity:{valid:true},dataset:{quote:String(key)}}});
 inputPrice(41981,20);near(rateOf(45117),27.78);near(patty().cost,normal.cost+(20-12.58)*.125);
-location.hash='#atlas/preise';route();near(find(41981).pricePortion,2.50);
+location.hash='#atlas/preise';route();near(find(41981).pricePortion,2.40);
 assert.equal($('scope').value,'price');assert.equal(sort,'priceProtein');
 location.hash='#gesellschaft';route();$('budget0').value='41981';$('budget0').onchange();near(+$('eur0').value,20);
 location.hash='#teller';route();meal=[];add(41981,125);near(sum('price'),2.5);
@@ -219,6 +219,87 @@ location.hash='#teller';route();near(sum('price'),1.5725);
 location.hash='#start';route();setW('Preis');assert.ok($('winners').innerHTML.includes('€'));setW('Balance');
 $('scope').value='base';sort='';refresh();
 console.log('119 Preise, Portionskosten, Preisquellen, eigene Eingaben und Preisprofil geprüft');
+
+// Achsen und Kurven für alle proteinführenden Lebensmittel prüfen, inklusive Ausreißern.
+let axisCases=0;
+for(const f of prot)for(const domain of ['auto','30','60','140']){
+ const tests=domain==='auto'?[1,5,10,20,30,60,90,120,140]:[1,+domain/2,+domain];
+ for(const t of tests)for(const key of ['energy','carbon']){
+  const max=curveXMax(domain,t);
+  assert.ok(max>=t);
+  const a=curveGeometry([f],key,[true],t,max,310);
+  assert.ok(a.tx>=a.left&&a.tx<=a.right+1e-8);
+  assert.ok(a.axis.n>=4&&a.axis.n<=6);
+  assert.equal(a.points.length,key==='carbon'&&f.c==null?0:1);
+  for(const point of a.points){
+   assert.ok(point.end>=a.top&&point.ty>=a.top&&point.ty<=a.bottom);
+   const fromY=y=>(a.bottom-y)/(a.bottom-a.top)*a.axis.top*a.scale;
+   near(fromY(point.end),max*point.slope);near(fromY(point.ty),t*point.slope);
+   const m=100*t/f.p;
+   near(fromY(point.ty),key==='energy'?m*f.e/100:m*f.c)
+  }
+  axisCases++
+ }
+}
+for(let t=1;t<=140;t++)assert.ok(curveXMax('auto',t)>=t);
+$('domain').value='140';$('target').value='140';preset([38147,38867,41981]);
+const fullHeight=curveFrames.energy.axis.top;
+$('lineToggle0').onclick();assert.ok(curveFrames.energy.axis.top<fullHeight);
+$('lineToggle1').onclick();$('lineToggle2').onclick();assert.equal(curveOn.filter(Boolean).length,1);
+$('domain').value='30';compare();assert.equal(+$('target').value,30);
+preset([38435,38435,38435]);assert.ok($('carbon').innerHTML.includes('fehlen Klimadaten'));
+assert.ok($('curveMessage').textContent.includes('übereinander'));
+$('domain').value='auto';$('target').value=20;groupTrio('haupt');
+assert.equal(curveFrames.carbon.points.length,3);assert.equal(curveFrames.energy.points.length,3);
+assert.ok(curveFrames.energy.axis.top>100);
+console.log(axisCases,'Kombinationen aus Skala, Lebensmittel, Ziel und Kurve geprüft');
+// Vergleichsmengen, AAS, Preise, Auswahllogik und Umrechnung des französischen Modells.
+assert.equal(Object.keys(portionGroups).length,9);
+assert.equal(Object.keys(footprintFR).length,56);
+assert.equal(Object.values(footprintFR).filter(a=>a.code).length,54);
+const t120=pfData(37935,120),b120=pfData(41981,120),tmp120=pfData(6,120);
+near(t120.ef,13.2);near(t120.carbon,120);near(t120.mj,3.3);near(t120.water,30.96);near(t120.eut,21.12);
+near(b120.ef,402);near(b120.carbon,4284);near(b120.protein,22.9224);near(b120.cost,1.5096);
+near(tmp120.quality,100000*(.175+.193)/20.29/23);near(tmp120.protein,24.6);
+near(tmp120.d,20.5/213*100);near(tmp120.ef,24);
+assert.equal(pfData(1,30).quality,null);assert.equal(pfData(38683,150).ef,null);
+assert.equal(pfData(38263,250).quality,null);
+assert.equal(find(6).c,.7);assert.equal(find(41981).c,9.2);
+assert.deepEqual([37935,6,41981,39213,38867].map(id=>find(id).m),[120,120,120,120,120]);
+for(const [r] of Object.entries(portions))assert.equal(new Set(listRole(r).map(f=>f.m)).size,1,r);
+for(const [key,g] of Object.entries(portionGroups)){
+ location.hash='#portionen/'+key;route();assert.equal($('pfGroup').value,key);
+ assert.equal(pfWeight(),g.m);assert.ok(g.sizes.includes(g.m));
+ assert.ok(g.pair.every(i=>g.ids.includes(i)));assert.equal(new Set(g.ids).size,g.ids.length);
+ groupTrio(key);
+ for(const i of [0,1,2])assert.ok(g.ids.includes(+$('pick'+i).value));
+ for(const id of g.ids){
+  const r=pfData(id,g.m),b=pfData(id,g.m*2);
+  assert.equal(r.f.unit,'g');assert.ok(r.d>0&&r.p>0);
+  assert.equal(r.quality,b.quality);near(r.p,b.p);near(r.d,b.d);near(r.cost*2,b.cost);
+  if(r.a.code)for(const k of pfImpacts){assert.ok(r[k]>0);near(r[k]*2,b[k])}
+ }
+ for(const v of [false,true])for(const m of [g.sizes[0],g.sizes.at(-1)]){
+  $('pfMass').value=m;changePfView(v);
+  for(const id of ['pfMatrix','pfEvidence','pfDelta','pfLegend'])assert.ok(!/NaN|undefined|Infinity/.test($(id).innerHTML),key+id);
+  for(const id of g.ids)assert.ok($('pfMatrix').innerHTML.includes('data-info="'+id+'" data-portion="'+m+'"'));
+  const all=g.ids.map(i=>pfData(i,m));
+  for(const k of (v?pfImpacts:pfOverview)){
+   const sorted=pfOrder(all,k,1).map(a=>a[k]??Infinity);
+   assert.ok(sorted.every((x,j)=>j===0||x>=sorted[j-1]))
+  }
+ }
+}
+location.hash='#portionen';route();changePfView(false);
+assert.equal(pfWeight(),120);assert.ok($('pfDelta').innerHTML.includes('niedriger'));
+$('pfReverse').onclick();assert.ok($('pfDelta').innerHTML.includes('höher'));
+prices[41981]=20;renderProfile();near(pfData(41981,120).cost,2.4);prices={};
+detail(find(41981),120);assert.ok($('content').innerHTML.includes('402 µPt'));
+const demo=pareto(listRole('haupt').filter(f=>f.cut==null),profile.Balance,false);
+console.log('Vergleichsbeispiel vegetarisch',demo.valid.length,demo.front.length,demo.front[0].f.n);
+console.log('Neun gleich portionierte Gruppen, 56 Profile, 54 Umweltzuordnungen und Tausch geprüft');
+location.hash='#start';route();
+
 
 console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
 

@@ -234,6 +234,44 @@ def pruefe(ok, fehler):
     if not ok:
         raise ValueError(fehler)
 
+PROFIL_SPALTEN = ["Portionsvergleich_Gruppe", "Vergleichsmenge_g", "AGRIBALYSE32_Code",
+    "FR_EF_mPt_pro_kg", "FR_Klima_kg_CO2e_pro_kg", "FR_Wasser_m3_depriv_pro_kg",
+    "FR_Fossile_Energie_MJ_pro_kg", "FR_Suesswasser_kg_P_Aeq_pro_kg", "FR_DQR",
+    "FR_Umweltquelle", "FR_Zuordnung"]
+
+def pruefe_gruppen(html, foods):
+    def daten(k):
+        return json.JSONDecoder().raw_decode(html.split("const "+k+" = ",1)[1])[0]
+    gruppen = daten("portionGroups")
+    modelle = {int(i):a for i,a in daten("footprintFR").items()}
+    ids = {x["id"]:x for x in foods}
+    alle = [i for g in gruppen.values() for i in g["ids"]]
+    pruefe(len(alle)==len(set(alle))==56 and set(alle)==set(modelle), "Portionsgruppen prüfen")
+    pruefe(sum(bool(a["code"]) for a in modelle.values())==54, "Anzahl französischer Modelle")
+    for f in foods:
+        f["profil"] = [""]*len(PROFIL_SPALTEN)
+    for k,g in gruppen.items():
+        pruefe(g["m"] in g["sizes"] and min(g["sizes"])>0, f"{k} Portionsmenge")
+        pruefe(len(set(g["pair"]))==2 and set(g["pair"])<=set(g["ids"]), f"{k} Tausch")
+        for i in g["ids"]:
+            f,a = ids[i],modelle[i]
+            pruefe(f["unit"]=="g" and f["p"]>0, f"{i} Protein und Einheit")
+            # Räuchertofu hat als Hauptzutat eine andere Verwendung als beim Brotbelag.
+            pruefe(f["m"]==g["m"] or (i==1 and k=="brot" and g["m"]==30), f"{i} Menge")
+            url = ""
+            if a["code"]:
+                pruefe(all(0<a[j] for j in ("ef","c","water","mj","eut")) and 1<=a["dqr"]<=5,
+                       f"{i} EF, Wirkungen oder Datenqualität")
+                url = "https://agribalyse.ademe.fr/app/aliments/"+a["code"]
+            else:
+                pruefe(i in {38683,38681} and "ef" not in a, f"{i} fehlender Umweltwert")
+            f["profil"] = [g["label"],g["m"],a["code"] or "",
+                *[zahl(a.get(j)) for j in ("ef","c","water","mj","eut","dqr")],
+                url,a.get("note",a.get("label",""))]
+    print(f"{len(gruppen)} Gruppen mit {len(alle)} Lebensmitteln und 54 Umweltzuordnungen geprüft.")
+
+
+
 def preisdaten(html, foods):
     eintraege, _ = json.JSONDecoder().raw_decode(html.split("const priceBook = ", 1)[1])
     preise = {int(i):p for i,p in eintraege.items()}
@@ -257,7 +295,7 @@ def preisdaten(html, foods):
             pruefe(basis != i and p["raw"] > 0 and p["cooked"] > 0, f"{i} Ausgangsgewicht")
             roh, fertig = artikel[basis], artikel[i]
             if "cut" in fertig:
-                pruefe(roh["cut"] == fertig["cut"] and roh["m"] == p["raw"] and fertig["m"] == p["cooked"], f"{i} Garannahme")
+                pruefe(roh["cut"] == fertig["cut"] and p["raw"] >= p["cooked"] == fertig["m"], f"{i} Garannahme")
             else:
                 pruefe((basis,i) in [(38575,41008),(38579,42409),(38571,40096)] and p["cooked"]/p["raw"] == 2.25, f"{i} Kochgewicht")
             c = cent(c*p["raw"], p["cooked"])
@@ -315,6 +353,7 @@ def lesen():
                 return None
             return round(sum(daten[i][k]*m for i, m in zutaten) / (1 if k == "c" else 100), 5)
         print(name, dict((k, summe(k)) for k in ["p", "e", "c", "s", "b"]))
+    pruefe_gruppen(html, foods)
     preisdaten(html, foods)
     return foods
 
@@ -335,7 +374,7 @@ def erzeugen(foods):
         *EXTRA.values(),"Aminosaeuren_Herkunft","Phosphatgestein_g_Aeq_pro_kg","Primaerenergie_kWh_Aeq_pro_kg",
         "Preis_Abruf","Grundpreis_Einheit","Grundpreis_geschaetzt","EUR_Beispielportion",
         "EUR_je_10_g_Protein","Preis_Basis_ID","Preisbeispiel","Bezugspreis_EUR",
-        "Bezugsmenge_g_oder_ml","Preisquelle","Preis_URL","Preishinweis"])
+        "Bezugsmenge_g_oder_ml","Preisquelle","Preis_URL","Preishinweis",*PROFIL_SPALTEN])
     gruppen = {}
     counts = Counter()
     for x in sorted(foods, key=lambda x:x["n"].casefold()):
@@ -356,7 +395,7 @@ def erzeugen(foods):
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
-            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"]])
+            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"],*x["profil"]])
         beleg = f"[{code or quelle}]({url})"
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
@@ -369,6 +408,8 @@ def erzeugen(foods):
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
+
+**Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Die 54 französischen Modelle von ADEME, AGRIBALYSE® 3.2 (2024), stehen in eigenen Spalten. [Vergleich öffnen](https://bummsgeordy.github.io/Foodie/#portionen) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
 **Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 

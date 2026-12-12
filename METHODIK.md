@@ -2,7 +2,7 @@
 
 [Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Datenstand 12. Dezember 2026 · Deutschland · Umweltmodell für 2019
+Datenstand 12. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
 
 ## Vier verschiedene Fragen
 
@@ -104,7 +104,7 @@ Wasser, Fläche, Primärenergie und Phosphatgestein sind nur für eine Teilmenge
 
 **Erst die Aufgabe, dann die Auswahl.** Eine Scheibe Käse, eine Schale Quark und ein Glas Pflanzendrink werden für verschiedene Zwecke gekauft. Die sieben Vergleichsgruppen sind redaktionell gewählte Beispiele. Sie decken keine repräsentative Stichprobe des deutschen Angebots ab. Unter *Alle Daten* bleiben alle 119 Einträge frei zugänglich, auch Mehl, Öl und Isolate. Insbesondere trockene Hülsenfrüchte müssen noch zubereitet werden.
 
-Die Grundmengen stehen in [daten.csv](daten.csv). Für Brotbelag sind es bei beiden Taifun-Tofus und körnigem Frischkäse je 50 g. Für die Hauptzutat gelten bei Ei 110 g essbarer Anteil und bei Taifun Naturtofu 150 g. Die Auswahl der Lebensmittel steht im Objekt `portions`, die Ausnahmen in `defaults` in [index.html](index.html). Geänderte Mengen gelten für den jeweiligen Verwendungszweck in der Übersicht. „Tausch“ übernimmt die beiden dort angezeigten Mengen, die gewählte Karte wird zur neuen Zutat. Die Heatmap zeigt unter „Meine Portionen“ die Mengen und die Ernährungsweise der Übersicht. Lebensmittel ohne vollständige Bewertung bleiben in dieser Ansicht sichtbar. Die anderen Gruppen nutzen Beispielportionen. Bei der Auswahl „100 g bzw. ml“ gilt die angezeigte Vergleichsmenge. Aus der Übersicht, dem Austausch, der Heatmap, den Blasendiagrammen oder dem Umwelt- und Aminosäurenvergleich übernimmt die Detailansicht die angezeigte Menge. Über „Zur Mahlzeit“ lässt sich diese Menge hinzufügen. Ist die Zutat schon enthalten, wird die zusätzliche Menge addiert. Die unveränderten Basiswerte sind weiterhin in der Tabelle abrufbar. Die Ansichten teilen sich eine Preisliste pro geöffnetem Dokument.
+Die Grundmengen stehen in [daten.csv](daten.csv). Für die Hauptzutaten gelten je 120 g, für Brotbeläge je 30 g. Die Auswahl der Lebensmittel steht im Objekt `portions`, die Ausnahmen in `defaults` in [index.html](index.html). Geänderte Mengen gelten für den jeweiligen Verwendungszweck in der Übersicht. „Tausch“ übernimmt die beiden dort angezeigten Mengen, die gewählte Karte wird zur neuen Zutat. Die Heatmap zeigt unter „Meine Portionen“ die Mengen und die Ernährungsweise der Übersicht. Lebensmittel ohne vollständige Bewertung bleiben in dieser Ansicht sichtbar. Die anderen Gruppen nutzen Beispielportionen. Bei der Auswahl „100 g bzw. ml“ gilt die angezeigte Vergleichsmenge. Aus der Übersicht, dem Austausch, der Heatmap, den Blasendiagrammen oder dem Umwelt- und Aminosäurenvergleich übernimmt die Detailansicht die angezeigte Menge. Über „Zur Mahlzeit“ lässt sich diese Menge hinzufügen. Ist die Zutat schon enthalten, wird die zusätzliche Menge addiert. Die unveränderten Basiswerte sind weiterhin in der Tabelle abrufbar. Die Ansichten teilen sich eine Preisliste pro geöffnetem Dokument.
 
 ### Pareto-Auswahl und persönliche Reihenfolge
 
@@ -126,13 +126,13 @@ Die Grundmengen stehen in [daten.csv](daten.csv). Für Brotbelag sind es bei bei
 
 **Grenzen.** Diese Voreinstellungen sind Beispiele, keine medizinisch validierten Gewichte. Die Auswahl bleibt abhängig von der Datenlage. Ein fehlender Ballaststoffwert kann einen Belag ausschließen. Bei „Protein + Klima“ kann er wieder auftauchen. Ein sehr kleiner absoluter Unterschied kann durch die Normierung großes Gewicht erhalten. Die zugrunde liegenden Werte, besonders bei einem Stern, sind oft unsicherer als der Rang suggeriert. Soziale Risiken, Tierwohl und Ernährungsqualität als Ganzes haben keinen einheitlichen hinreichend belegten Wert pro Produkt.
 
-**Kontrollbeispiel.** Mit der vegetarischen Voreinstellung, den Standardmengen für Hauptzutaten und Balance bleiben 11 bewertbare Portionen, davon 4 auf der Pareto-Front. Bei den Profilen Protein und Klima steht jeweils Tempeh (125 g, Klima-Ersatzwert) oben. Durch den Wechsel zu allen Hauptzutaten samt Fleisch und Fisch verändern sich die Spannweiten und die Reihenfolge. Bei gleicher Gewichtung von Protein und Klima kann die Reihenfolge anders aussehen. Wer auf die eigene Packung schließen möchte, prüft zuerst die Zutatenquelle.
+**Kontrollbeispiel.** Mit vegetarischen Hauptzutaten in der Voreinstellung „Balance“ bleiben fünf bewertbare Portionen, drei davon auf der Pareto-Front. Tempeh steht bei 120 g nach dieser Gewichtung vorn. Durch den Wechsel zu allen Hauptzutaten samt Fleisch und Fisch verändern sich die Spannweiten und die Reihenfolge. Bei gleicher Gewichtung von Protein und Klima kann die Reihenfolge anders aussehen. Wer auf die eigene Packung schließen möchte, prüft zuerst die Zutatenquelle.
 
 ### So liest du die Grafiken
 
 - **Blasen.** Die Achsen sind linear, die Kreisfläche ist proportional zur angegebenen dritten Größe. Bei null kann ein leerer Mindestmarker stehen. Die Auswahlbox erreicht auch überlagerte Punkte. Grau im Übersichtsdiagramm bedeutet dominiert bei allen aktiven Kriterien zusammen. Die zwei sichtbaren Achsen allein erklären die Farbe nicht. Im Umweltbild unterscheiden die Farben die pflanzliche und tierische Zuordnung.
 - **Heatmap.** Farbintensität entspricht dem Wert geteilt durch das Maximum derselben Spalte in der aktuellen Auswahl, bei konstant null bleibt alles hell. Grau mit Strich bedeutet fehlende Zahl. Ein hoher Wert kann je nach Stoff günstig oder ungünstig sein. Die Farben zeigen weder Referenzzufuhr noch individuelle Versorgung.
-- **Austausch.** Differenz = neue Portion minus bisherige Portion. Bei 30 g Cheddar und 50 g Räuchertofu sind es +2,6048 g Eiweiß, +0,414925 g Salz und −130 g CO₂e. Mit drei Wechseln pro Woche ergibt das −20,28 kg CO₂e je 52 Wochen. Beide Klimawerte sind Näherungen. Es wird keine Ausgleichsmahlzeit modelliert. Liegt nur auf einer Seite eine Zahl vor, bleibt die Differenz offen.
+- **Austausch.** Differenz = neue Portion minus bisherige Portion. Im separaten Brotrezept mit 30 g Cheddar und 50 g Räuchertofu sind es +2,6048 g Eiweiß, +0,414925 g Salz und −130 g CO₂e. Mit drei Wechseln pro Woche ergibt das −20,28 kg CO₂e je 52 Wochen. Beide Klimawerte sind Näherungen. Es wird keine Ausgleichsmahlzeit modelliert. Liegt nur auf einer Seite eine Zahl vor, bleibt die Differenz offen.
 - **Preis.** In Euro je 10 g Protein gilt Grundpreis in €/kg geteilt durch Protein in g je 100 g, analog bei Volumenbezug. Die ausgewiesene Portion kostet Grundpreis × Menge / 1.000. Ohne eigene Eingabe gilt der [Schätzpreis](QUELLEN.md#preisquellen).
 
 ## Aminosäuren und Proteinqualität
@@ -244,6 +244,52 @@ Die [Preise und Quellen](https://bummsgeordy.github.io/Foodie/#preise) mit Reche
 
 1. 99 Belege enthalten Cent und nutzbare Gramm bzw. Milliliter. Der Grundpreis in Cent je kg oder Liter wird als `round(Cent × 1.000 / Menge)` berechnet. Beispiel Rinderhack mit 6,29 € für 500 g ergibt 12,58 €/kg, für 125 g rund 1,57 €.
 2. Für Konserven gilt bei Abtropfen der essbare Anteil, bei stückigen Tomaten der gesamte Inhalt. Die Annahmen für Stückware und Dichten stehen jeweils am Produkt. Milch und ähnliche Drinks mit Nährwerten je 100 g verwenden näherungsweise 1 kg je Liter. Bei vly ist die Basis bereits 100 ml. Für 500 ml Rapsöl sind 460 g angesetzt.
-3. Für 17 gegarte Einträge zu Fleisch und Fisch wird der Preis der rohen Beispielportion auf das gegarte Beispielgewicht umgelegt. Das ist eine Annahme für den Preis, keine gemessene Ausbeute. Bei den drei selbst gekochten Hülsenfrüchten gelten 100 g trocken für 225 g gekocht. `Grundpreis gegart = Grundpreis roh × Ausgangsgewicht / Gargewicht`, wiederum auf Cent gerundet. Bei einem tatsächlich eingegebenen Rohgewicht unter „Fleisch & Fisch“ gilt in der Einkaufsbilanz der Preis dieser Rohmenge. Umwelt- und Nährwertdaten bleiben unabhängig von den Preisannahmen.
+3. Für 17 gegarte Einträge zu Fleisch und Fisch gilt der im Preisverzeichnis festgehaltene Gewichtsquotient. Diese Umrechnungsbeispiele sind unabhängig von der gemeinsamen Portionsmasse. Das ist eine Annahme für den Preis, keine gemessene Ausbeute. Bei den drei selbst gekochten Hülsenfrüchten gelten 100 g trocken für 225 g gekocht. `Grundpreis gegart = Grundpreis roh × Ausgangsgewicht / Gargewicht`, wiederum auf Cent gerundet. Bei einem tatsächlich eingegebenen Rohgewicht unter „Fleisch & Fisch“ gilt in der Einkaufsbilanz der Preis dieser Rohmenge. Umwelt- und Nährwertdaten bleiben unabhängig von den Preisannahmen.
 4. Eine eigene Eingabe überschreibt den Preis dieser Zutat. Änderungen am Ausgangsprodukt verändern auch abgeleitete Preise, solange dafür keine eigene Eingabe vorliegt. Ein leeres Feld stellt beim Verlassen die Berechnung wieder her. Beim Neuladen entfallen die Änderungen. Der statische Datensatz in [daten.csv](daten.csv) enthält stets die Schätzpreise. Der CSV-Export im Browser berücksichtigt und kennzeichnet eigene Werte.
 5. Gerichte und Mahlzeiten summieren `Grundpreis × Menge / 1.000` ohne Zwischenrundung der Zutatenkosten. Bei einem Proteinvergleich mit Ziel T in g betragen die Kosten `G × T / (10 × P)`. Für Zutaten ohne Protein entfällt der Quotient. Sortiert wird vor der Rundung der Anzeige.
+
+## Portionsvergleich
+
+[Zur Ansicht](https://bummsgeordy.github.io/Foodie/#portionen) · [Quellen und Zuordnungen](QUELLEN.md#portionsvergleich)
+
+Die Vergleichsgruppe legt die Bezugsmasse fest. Nur innerhalb einer Gruppe lässt sich der Preis oder die Umweltbelastung je Portion direkt vergleichen. Die Voreinstellungen sind Beispiele, keine Verzehrempfehlungen. Bei der Auswahl orientieren wir uns unter anderem an den DGE-Orientierungswerten für gesunde Erwachsene. Die Übertragung der Portionsmengen auf verwandte Zutaten und die angebotenen Varianten sind redaktionelle Entscheidungen.
+
+| Gruppe | Vergleichsmenge | Bezug |
+|---|---:|---|
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | 120 g | Jeweils vor dem Braten wiegen, bei Fleisch und Fisch roh, bei Tofu, Tempeh und Seitan wie gekauft. Beim Ei zählt der Anteil ohne Schale. |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | 30 g | Ein Belag pro Scheibe. Die Werte gelten für den Belag allein, ohne Brot oder Butter. |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | 125 g | Essfertig gewogen, selbst gekocht oder aus der Dose abgetropft. Trockene Ware hat eine eigene Gruppe. |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | 25 g | Eine kleine Handvoll ohne Schale. Die 100-g-Spalte zeigt die Zusammensetzung. Für den Verzehr gilt die kleinere Vergleichsportion. |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | 150 g | Ein Becher oder eine kleine Schale, jeweils pur und ohne Toppings. |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | 250 g | Gleiche Getränkemasse für alle Sorten. 250 g entsprechen ungefähr einem Glas. Alle Nährwerte beziehen sich hier auf Gramm. |
+| [Reis, Nudeln & Bulgur](https://bummsgeordy.github.io/Foodie/#portionen/beil) | 75 g | Alle Beilagen werden trocken abgewogen. Je nach Wasseraufnahme unterscheiden sich die gekochten Mengen. |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | 60 g | Getrocknete Hülsenfrüchte vor Einweichen und Kochen. Im Vergleich „Hülsenfrüchte · gegart“ gilt das Gewicht nach dem Kochen. |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | 110 g | Essbarer Anteil vor dem Garen. Gemüse dient hier als Beilage. Auch ein gutes Verhältnis pro 100 kcal kann mit wenig Protein je Portion einhergehen. |
+
+Räuchertofu kann sowohl eine Hauptzutat mit 120 g als auch ein Belag mit 30 g sein. Gleiches gilt für weitere Mehrfachverwendungen in der Übersicht. Bei der Auswahl einer Gruppe gilt deren Menge, im allgemeinen Datensatz die Beispielmenge für die primäre Verwendung. Mengen im Rezept und ausdrücklich gewählte Mengen bleiben davon unabhängig. Die 100-g- und die 100-kcal-Spalte bleiben bei einer Portionsänderung unverändert.
+
+### Protein
+
+Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunkel markierte Linie steht für 100 %. Der AAS ist das Minimum der Verhältnisse in Prozent, ohne Kappung und ohne Korrektur der ilealen Verdaulichkeit. Für Tempeh gilt nur im Portionsvergleich ein separat gekennzeichnetes USDA-Beispiel mit 20,29 g Protein und 0,368 g Methionin plus Cystin je 100 g. Daraus ergeben sich rund 79 % für die limitierende Gruppe. Das Markenprodukt behält seine eigenen 20,5 g Protein je 100 g. Die Näherung wird in keiner Mahlzeit als Aminosäureanalyse der Marke verwendet. Fehlt ein Profil, bleibt die Spalte offen.
+
+### Umwelt
+
+Die Werte im Portionsvergleich stammen ausschließlich aus der französischen Datenbank AGRIBALYSE® 3.2. Ihr EF-Gesamtwert integriert 16 normalisierte und gewichtete Wirkungskategorien. Er liegt bereits im Ausgangsdatensatz vor. Die angezeigten Einzelwerte sind darin enthalten und werden nicht erneut addiert. Bewertungen von Tierwohl, Arbeitsbedingungen oder menschlicher Ernährung gehen nicht in diesen Umweltvergleich ein. Für Skyr und körnigen Frischkäse bleibt die Umweltspalte offen.
+
+Mit Masse M in g gelten die folgenden Umrechnungen aus dem jeweiligen Wert je kg. Alle Umrechnungen verwenden die ausgewählten Lebensmittelmodelle einschließlich ihrer Zubereitungsannahmen. Das französische Modell kann vom Rohzustand für die Nährwerte abweichen. Beispielsweise enthält die Modellkette für Tofu bereits Erwärmen in der Mikrowelle und für Seitan eine Pfannenzubereitung. Keine Addition mit ifeu, keine Aussage über eine konkrete Marke oder Küche.
+
+| Indikator | Ausgangseinheit je kg | Wert je Portion |
+|---|---|---|
+| EF-Gesamtwert | mPt | M × EF in µPt |
+| Treibhausgase | kg CO₂e | M × Klimafaktor in g CO₂e |
+| Wasser | m³ depriv. | M × Wasserindikator in knappheitsgewichteten l-Äquivalenten |
+| Fossile Energieressourcen | MJ | M × Faktor / 1.000 in MJ |
+| Eutrophierung von Süßwasser | kg P-Äq. | M × Faktor × 1.000 in mg P-Äq. |
+
+Der EF-Score ist ein modellierter Umweltindikator. Ab einem DQR von 3 wird die höhere Unsicherheit kenntlich gemacht. Ein Beispiel für 120 g Tofu ergibt 13,2 µPt aus 0,110 mPt/kg, dazu als Einzelindikatoren 120 g CO₂e, 30,96 l-Äq., 3,30 MJ und 21,12 mg P-Äq. Der direkte Tausch rechnet „stattdessen“ minus „bisher“. Prozentänderungen beziehen sich auf das erste Lebensmittel. Sortiert wird nach ungerundeten Zahlen, fehlende Werte erscheinen zuletzt.
+
+### Diagramme für gleiche Proteinmengen
+
+Die beiden Kurvenfelder bleiben linear und starten im Ursprung. Der Energieanstieg je Gramm Protein ist E / P in kcal, der Klimaanstieg 100 × C / P in g CO₂e. Die maximale sichtbare Proteinmenge X multipliziert mit dem größten sichtbaren Anstieg bestimmt den höchsten Endpunkt. Die y-Achse lässt darüber mindestens 7,5 % Luft und rundet auf vier bis sechs passende Teilintervalle. Die Klimagrafik wechselt ab 1.000 g am höchsten Endpunkt zu kg. Beim Ausblenden eines Ausreißers ändern sich beide Skalen. Die Ergebniskarten bleiben verfügbar.
+
+Die Automatik wählt eine zur Zielmenge passende Obergrenze. Bei festen Bereichen ist die x-Achse unabhängig vom Schieberegler. Fehlende Klimawerte erzeugen keine Linie. Die berechneten Mengen zum Erreichen eines Proteinziels können weit über typischen Portionen liegen.

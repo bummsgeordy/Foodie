@@ -170,6 +170,76 @@ In [LEBENSMITTEL.md](LEBENSMITTEL.md) führt jede Zeile direkt zum Datensatz, da
 
 Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte haben keinen festgelegten Erzeuger. Es lassen sich keine tatsächlichen Löhne, Verstöße, Haltungsbedingungen oder Siegel zuschreiben.
 
+## Portionsvergleich
+
+**Recherche und Zuordnung am 12. Dezember 2026.** [Interaktive Ansicht](https://bummsgeordy.github.io/Foodie/#portionen) · [Berechnung](METHODIK.md#portionsvergleich) · [Maschinenlesbare Zuordnung](daten.csv)
+
+- [DGE-Ernährungskreis, Tabelle der Orientierungswerte](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/) für Portionsbeispiele. Die gleiche Masse für austauschbare Hauptzutaten ist eine Annahme dieser Website.
+- [FAO 2013, Tabelle 5](https://www.fao.org/4/i3124e/i3124e.pdf#page=38) und die [BLS-Einzelbelege](LEBENSMITTEL.md) für das Aminosäuremuster. Für Tempeh ist das separat bezeichnete allgemeine Profil von [USDA FoodData Central 174272](https://fdc.nal.usda.gov/food-details/174272/nutrients) hinterlegt, auch [hier tabellarisch einsehbar](https://whatyoueat.io/foods/174272-tempeh). Grundlage sind 20,29 g Protein des USDA-Datensatzes. Der Aminosäurenscore dieses Vergleichslebensmittels wird getrennt vom Markenprodukt berechnet.
+- **ADEME, Daten AGRIBALYSE® v3.2, 2024.** [Datensatz](https://www.data.gouv.fr/datasets/agribalyse-synthese) · [Methodik der Lebenszyklusanalyse](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) · [Nutzungsbedingungen, Licence Ouverte](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). Verwendet wurden die aggregierten Ergebnisse aus der [archivierten CSV-Fassung von G. Peronato](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/environment.csv) mit [Importbeschreibung](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/get_data.py). Die französischen Datensätze sind Lebensmittelmodelle. Zuordnung, Darstellung und Umrechnung auf Portionen durch Foodie. Das Onlineportal kann inzwischen neuere Ergebnisse ausliefern.
+- **Visualisierung.** Ausgerichtete Balken mit gemeinsamer Basis je Messgröße nach [Cleveland & McGill 1984](https://doi.org/10.1080/01621459.1984.10478080). Die [ONS-Hinweise zu Achsen und Gittern](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) und [W3C zur Farbkodierung](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) begründen Nullpunkte, lesbare Teilstriche und zusätzliche Symbole. Zur Bedeutung der Gewichtung siehe [JRC, Composite Indicators Toolkit](https://knowledge-for-policy.ec.europa.eu/composite-indicators/toolkit_en/navigation-page/10-step-guide_en/step-6-weighting_en).
+
+Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Ab DQR 3 kennzeichnet die Oberfläche die höhere Unsicherheit mit †. Unterschiede der Umweltauswirkungen hängen auch von Zustand und modellierter Zubereitung ab.
+
+| Gruppe | Lebensmittel | Gramm | AGRIBALYSE | DQR | Hinweis |
+|---|---|---:|---|---:|---|
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Tofu natur | 120 | [20904](https://agribalyse.ademe.fr/app/aliments/20904) | 2,04 |  |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Tempeh | 120 | [20917](https://agribalyse.ademe.fr/app/aliments/20917) | 2,78 | Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Seitan | 120 | [25598](https://agribalyse.ademe.fr/app/aliments/25598) | 2,17 |  |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Hähnchenbrust | 120 | [36017](https://agribalyse.ademe.fr/app/aliments/36017) | 2,09 |  |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Rinderhack | 120 | [6254](https://agribalyse.ademe.fr/app/aliments/6254) | 2,89 | Modell mit 15 % Fett |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Rindersteak | 120 | [6111](https://agribalyse.ademe.fr/app/aliments/6111) | 2,85 | Rücken, im Modell Roastbeef |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Lachs | 120 | [26036](https://agribalyse.ademe.fr/app/aliments/26036) | 2,52 | Zuchtlachs |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Putenbrust | 120 | [36304](https://agribalyse.ademe.fr/app/aliments/36304) | 2,13 | Putenschnitzel |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Schweinefilet | 120 | [28204](https://agribalyse.ademe.fr/app/aliments/28204) | 2,85 |  |
+| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | Ei ohne Schale | 120 | [22000](https://agribalyse.ademe.fr/app/aliments/22000) | 2,44 |  |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Cheddar | 30 | [12726](https://agribalyse.ademe.fr/app/aliments/12726) | 1,79 |  |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Gouda | 30 | [12736](https://agribalyse.ademe.fr/app/aliments/12736) | 2,21 |  |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Feta | 30 | [12061](https://agribalyse.ademe.fr/app/aliments/12061) | 2,38 | Schafmilch |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Kochschinken | 30 | [28900](https://agribalyse.ademe.fr/app/aliments/28900) | 2,97 |  |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Hummus | 30 | [25621](https://agribalyse.ademe.fr/app/aliments/25621) | 1,89 |  |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Erdnussmus | 30 | [15202](https://agribalyse.ademe.fr/app/aliments/15202) | 3,13 | Erdnusspaste oder -butter |
+| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | Räuchertofu | 30 | [20912](https://agribalyse.ademe.fr/app/aliments/20912) | 2,01 | Räuchertofu allgemein, kein Markenprofil |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Rote Linsen | 125 | [20589](https://agribalyse.ademe.fr/app/aliments/20589) | 3,01 |  |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Kichererbsen | 125 | [20507](https://agribalyse.ademe.fr/app/aliments/20507) | 2,71 |  |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Kidneybohnen | 125 | [20503](https://agribalyse.ademe.fr/app/aliments/20503) | 3,13 |  |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Linsen · Dose | 125 | [20510](https://agribalyse.ademe.fr/app/aliments/20510) | 2,67 | Gegarte Linsenkonserve |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Kichererbsen · Dose | 125 | [20532](https://agribalyse.ademe.fr/app/aliments/20532) | 3,35 |  |
+| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | Kidneybohnen · Dose | 125 | [20524](https://agribalyse.ademe.fr/app/aliments/20524) | 2,99 |  |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Mandeln | 25 | [15000](https://agribalyse.ademe.fr/app/aliments/15000) | 3,1 |  |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Walnüsse | 25 | [15005](https://agribalyse.ademe.fr/app/aliments/15005) | 2,84 |  |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Erdnüsse | 25 | [15037](https://agribalyse.ademe.fr/app/aliments/15037) | 3,46 |  |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Pistazien | 25 | [15044](https://agribalyse.ademe.fr/app/aliments/15044) | 4,23 | Geröstete Kerne |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Haselnüsse | 25 | [15004](https://agribalyse.ademe.fr/app/aliments/15004) | 3,71 |  |
+| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | Sonnenblumenkerne | 25 | [15011](https://agribalyse.ademe.fr/app/aliments/15011) | 2,57 |  |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Magerquark | 150 | [19644](https://agribalyse.ademe.fr/app/aliments/19644) | 1,55 | Fromage blanc, fettfrei |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Skyr | 150 | – | – | Kein passendes Modell zugeordnet |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Naturjoghurt | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,22 | Naturjoghurt allgemein |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Joghurt · laktosefrei | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,22 | Naturjoghurt allgemein, Behandlung der Laktose nicht modelliert |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Sojajoghurt | 150 | [19693](https://agribalyse.ademe.fr/app/aliments/19693) | 1,72 | Sojadessert natur, gekühlt |
+| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | Körniger Frischkäse | 150 | – | – | Kein passendes Modell zugeordnet |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | Vollmilch | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,2 |  |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | Milch · laktosefrei | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,2 | Vollmilch, Behandlung der Laktose nicht modelliert |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | Sojadrink | 250 | [18900](https://agribalyse.ademe.fr/app/aliments/18900) | 2,06 |  |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | Soja · angereichert | 250 | [18901](https://agribalyse.ademe.fr/app/aliments/18901) | 2,11 | Mit Calcium angereichert |
+| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | Haferdrink | 250 | [18905](https://agribalyse.ademe.fr/app/aliments/18905) | 2,09 |  |
+| [Reis, Nudeln & Bulgur](https://bummsgeordy.github.io/Foodie/#portionen/beil) | Weißer Reis | 75 | [9100](https://agribalyse.ademe.fr/app/aliments/9100) | 3,85 |  |
+| [Reis, Nudeln & Bulgur](https://bummsgeordy.github.io/Foodie/#portionen/beil) | Vollkornnudeln | 75 | [9870](https://agribalyse.ademe.fr/app/aliments/9870) | 3,14 |  |
+| [Reis, Nudeln & Bulgur](https://bummsgeordy.github.io/Foodie/#portionen/beil) | Bulgur | 75 | [9690](https://agribalyse.ademe.fr/app/aliments/9690) | 3,27 |  |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | Linsen | 60 | [20504](https://agribalyse.ademe.fr/app/aliments/20504) | 2,55 |  |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | Kichererbsen | 60 | [20516](https://agribalyse.ademe.fr/app/aliments/20516) | 3,68 |  |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | Kidneybohnen | 60 | [20525](https://agribalyse.ademe.fr/app/aliments/20525) | 3,27 |  |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | Erbsen | 60 | [20515](https://agribalyse.ademe.fr/app/aliments/20515) | 3,5 | Schälerbsen |
+| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | Ackerbohnen | 60 | [20518](https://agribalyse.ademe.fr/app/aliments/20518) | 3,13 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Brokkoli | 110 | [20057](https://agribalyse.ademe.fr/app/aliments/20057) | 3,27 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Möhren | 110 | [20009](https://agribalyse.ademe.fr/app/aliments/20009) | 2,24 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Tomaten | 110 | [20047_1](https://agribalyse.ademe.fr/app/aliments/20047_1) | 2,77 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Spinat | 110 | [20059](https://agribalyse.ademe.fr/app/aliments/20059) | 2,58 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Rote Paprika | 110 | [20087](https://agribalyse.ademe.fr/app/aliments/20087) | 3,11 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Gurke | 110 | [20019](https://agribalyse.ademe.fr/app/aliments/20019) | 2,64 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Eisbergsalat | 110 | [20200](https://agribalyse.ademe.fr/app/aliments/20200) | 2,33 |  |
+| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | Erbsen · TK | 110 | [20084](https://agribalyse.ademe.fr/app/aliments/20084) | 1,76 |  |
+
 ## Preisquellen
 
 [Preise durchsuchen und ändern](https://bummsgeordy.github.io/Foodie/#preise) · [Kosten je Portion und je 10 g Protein sortieren](https://bummsgeordy.github.io/Foodie/#atlas/preise)

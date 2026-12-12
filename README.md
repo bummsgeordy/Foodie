@@ -2,11 +2,18 @@
 
 **[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
 
-Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 119 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Zwei französische Lieferkettenbeispiele stehen separat.
+Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 119 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Im Portionsvergleich gilt für die Umweltwerte ein gesondertes französisches Modell.
 
 Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
+
+## Gleiche Portion oder gleiche Proteinmenge?
+
+- [Portionsvergleich](https://bummsgeordy.github.io/Foodie/#portionen) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.
+- [Proteinvergleich](https://bummsgeordy.github.io/Foodie/#vergleich) · Wähle drei Zutaten und ein Proteinziel. Die y-Achsen umfassen die eingeblendeten Linien bis zum rechten Rand. Verschiebe die Markierung in einer Grafik oder verwende den Regler. Ein Klick auf das Symbol neben einer Zutat blendet ihre Linie aus. Der Automatikmodus richtet die x-Achse am Ziel aus. Feste Bereiche bis 30, 60 und 140 g halten den Maßstab stabil.
+
+**Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Der Gesamtwert für die Umwelt im Portionsvergleich stammt aus ADEME, AGRIBALYSE® 3.2 (2024). Die Einzelwirkungen lassen sich getrennt ansehen. Die übrigen Klimavergleiche verwenden wie bisher deutsche ifeu-Daten. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
 
 ## Preise vergleichen
 
@@ -28,7 +35,7 @@ Die Übersicht öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise
 
 ## Schnell einsteigen
 
-1. Wähle in der [Übersicht](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutat“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
+1. Wähle in der [Übersicht](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutaten“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
 2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei Pareto-Optionen. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
 3. Mit **Meine Portionen in der Heatmap vergleichen** siehst du die Zutaten der aktuellen Gruppe einschließlich derjenigen mit Datenlücken. Per Klick auf den Namen öffnest du die Details. **Zur Mahlzeit** übernimmt die angezeigte Menge. Unter der Mahlzeit kannst du zusätzliche Nährstoffe und das Aminosäuremuster aufklappen. Probiere dafür das Apfelmüsli aus.
 4. Probiere einen [Austausch](https://bummsgeordy.github.io/Foodie/#tausch). Die Jahresbilanz rechnet mit derselben Häufigkeit über 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
@@ -58,7 +65,7 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 | Frage | So gehst du vor |
 |---|---|
-| Was liefert eine übliche Portion? | [Lebensmittel](https://bummsgeordy.github.io/Foodie/#atlas) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
+| Was liefert eine Beispielportion? | [Lebensmittel](https://bummsgeordy.github.io/Foodie/#atlas) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
 | Wie viel Protein bekomme ich für 100 kcal? | In der **Rangliste** die Proteindichte auswählen. Je nach Fragestellung auf ähnliche Lebensmittel eingrenzen. |
 | Wo liegen viel Protein und niedrige Emissionen zusammen? | Unter **Alle Daten → Diagramm** rechts unten suchen. Leere Kreise stehen für Ersatzwerte. Bei logarithmischer Skala entsprechen gleiche Abstände gleichen Faktoren. |
 | Welche Menge liefert jeweils 20 g Protein? | Im [Vergleich](https://bummsgeordy.github.io/Foodie/#vergleich) drei Zutaten wählen und den Schieberegler einstellen. Die Auswahl ist unabhängig von den Tabellenfiltern. |
@@ -68,7 +75,7 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 ## So belastbar sind die Daten
 
-**Stand 12. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 22 aus Produkt- oder Handelsangaben. Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
+**Stand 12. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 22 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
 
 | Klimadaten | Anzahl | Interpretation |
 |---|---:|---|
