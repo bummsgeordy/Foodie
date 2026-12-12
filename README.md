@@ -1,0 +1,73 @@
+# Foodie · Protein & Klima
+
+**[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
+
+Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 78 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Die Umweltwerte beziehen sich auf Einkäufe in Deutschland.
+
+Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
+
+Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
+
+## Das erste Beispiel in einer Minute
+
+1. Öffne [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) und wähle **Käsebrot**. Die Auswahl ersetzt die bisherigen Zutaten.
+2. Vergleiche mit **Tofubrot**. Brot und Tomate bleiben gleich. 50 g Räuchertofu ersetzen 30 g Cheddar.
+3. Schau auf Protein, Salz und CO₂e. Ändere danach die Portionen so, wie du tatsächlich essen würdest. Gib bei Bedarf die Grundpreise aus deinem Laden ein.
+
+| Beispiel | Protein | Energie | Salz | Treibhausgase bis zur Kasse |
+|---|---:|---:|---:|---:|
+| Käsebrot | 16,6 g | 352 kcal | 1,37 g | ca. 327 g CO₂e |
+| Tofubrot | 19,2 g | 317 kcal | 1,79 g | ca. 197 g CO₂e |
+
+Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g mehr Salz. Der geschätzte Klimawert liegt rund 40 % niedriger. Die Differenzen sind aus ungerundeten Werten berechnet. Die Klimafaktoren für Brot und beide Beläge sind Näherungen. [Zutaten, Quellen und vollständiger Rechenweg](METHODIK.md#beispiel-brot)
+
+## Welche Ansicht hilft bei welcher Frage?
+
+| Frage | So gehst du vor |
+|---|---|
+| Was liefert eine übliche Portion? | [Lebensmittel](https://bummsgeordy.github.io/Foodie/#atlas) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
+| Wie viel Protein bekomme ich für 100 kcal? | In der **Rangliste** die Proteindichte auswählen. Je nach Fragestellung auf ähnliche Lebensmittel eingrenzen. |
+| Wo liegen viel Protein und niedrige Emissionen zusammen? | Im **Diagramm** rechts unten suchen. Leere Kreise stehen für Ersatzwerte. Bei logarithmischer Skala entsprechen gleiche Abstände gleichen Faktoren. |
+| Welche Menge liefert jeweils 20 g Protein? | Im [Vergleich](https://bummsgeordy.github.io/Foodie/#vergleich) drei Zutaten wählen und den Schieberegler einstellen. Die Auswahl ist unabhängig von den Tabellenfiltern. |
+| Passt das zu meinem Tagesziel? | Unter [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) eigene Ziele eingeben. 80 g und 2.000 kcal sind frei gewählte Beispielwerte. |
+| Was sagen Herkunft, Bio-Logo und Fairtrade aus? | [Einkauf](https://bummsgeordy.github.io/Foodie/#einkauf) mit konkreten Fragen an Hersteller, Beispielen zur Ernte und Hinweisen zur Ernährung. |
+| Woher stammt eine Zahl? | Den Eintrag anklicken oder im [Belegregister](LEBENSMITTEL.md) nach dem Namen suchen. Unter [Quellen](https://bummsgeordy.github.io/Foodie/#quellen) stehen die wichtigsten Grenzen. |
+
+## So belastbar sind die Daten
+
+**Stand 12. Dezember 2026.** Die Nährwerte stammen für 57 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 21 aus Produkt- oder Handelsangaben. Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
+
+| Klimadaten | Anzahl | Interpretation |
+|---|---:|---|
+| Passende Kategorie | 21 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
+| Ersatzwert, gekennzeichnet mit `*` | 24 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
+| Keine Zuordnung, angezeigt als `–` | 33 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
+
+Für 19 Einträge gibt es zusätzlich Werte für Fläche und knappheitsgewichtetes Wasser. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
+
+**Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
+
+## Dokumentation und offene Datenfragen
+
+| Dokument | Inhalt |
+|---|---|
+| [Lebensmittel und Einzelnachweise](LEBENSMITTEL.md) | Alle 78 Positionen nach Gruppen, mit BLS-Code oder Produktlink, ifeu-Tabelle und Zeilennummer |
+| [Methodik und Annahmen](METHODIK.md) | Formeln, Einheiten, vollständige Rechenbeispiele, Ersatzwerte, fehlende Daten, Grenzen |
+| [Quellen und Belege](QUELLEN.md) | Welche Quelle stützt welche Aussage? Was bleibt bei Ernährung, Lieferketten und Sozialstandards offen? |
+| [Daten im CSV-Format](daten.csv) · [Direktdownload](https://raw.githubusercontent.com/bummsgeordy/Foodie/main/daten.csv) | Ausgangswerte, Quellen, Zuordnung und Beispielportionen für eigene Auswertungen |
+| [Prüfung und Pflege](METHODIK.md#pflege) | Daten aktualisieren, Änderungen prüfen und veröffentlichen |
+
+## Zugriff und Datenschutz
+
+- **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+- **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für externe Quellen ist eine Verbindung erforderlich.
+- **Teilen** überträgt den Link zur Ansicht. Mengen, Preise, Suchbegriffe und Ziele bleiben im Browser und gehen beim Neuladen verloren. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
+- **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten. Der Export enthält keinen persönlichen Mahlzeitenplan.
+
+## Fehler melden
+
+[Neuen Hinweis auf GitHub anlegen](https://github.com/bummsgeordy/Foodie/issues/new). Hilfreich sind Lebensmittelname, BLS-Code oder Produktvariante, die betroffene Zahl mit Einheit, der richtige Wert und eine datierte Quelle. Bitte keine persönlichen Gesundheitsdaten oder privaten Belege hochladen.
+
+### Quellenangabe
+
+Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel, Version 4.0](https://doi.org/10.25826/Data20251217-134202-0), Karlsruhe, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Für Foodie wurden Daten ausgewählt, Bezeichnungen gekürzt, Werte gerundet und Kennzahlen berechnet. Für die Klimadaten siehe [Reinhardt, Gärtner und Wagner, ifeu 2020](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf). Die BLS-Lizenz gilt nur für die BLS-Daten. Weitere Quellen und ihre jeweiligen Rollen stehen im [Quellenverzeichnis](QUELLEN.md).

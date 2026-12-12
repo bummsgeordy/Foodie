@@ -1,0 +1,249 @@
+"""Prüft die Daten aus index.html und erzeugt das Register. Python 3.9+, offline."""
+import argparse
+import csv
+import io
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+IFEU = "https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf"
+# Schlüssel = Tabelle-Nummer. Werte = Kategorie, Seite, kg CO2e/kg und ggf.
+# Tab. 7 Nr., Fläche, Wasser. Reinhardt, Gärtner und Wagner (2020), Bezugsjahr 2019.
+BELEGE = {
+    "1-19": ["Brokkoli, frisch",9,0.3],
+    "1-21": ["Champignons, frisch, hell oder dunkel",9,1.3],
+    "1-24": ["Erbsen, getrocknet",9,2.3],
+    "1-25": ["Erbsen, gefroren",9,1.2],
+    "1-37": ["Karotten",9,0.1],
+    "1-38": ["Kartoffeln, frisch",9,0.2,12,0.1,100],
+    "1-41": ["Kichererbsen, Dose",9,1.3],
+    "1-45": ["Leinsamen",9,1.4],
+    "1-46": ["Linsen, getrocknet",9,1.2],
+    "1-48": ["Linsen, Dose",9,1.7],
+    "1-5": ["Apfel, Durchschnitt",8,0.3,1,0.1,1500],
+    "1-51": ["Paprika",9,0.6],
+    "1-69": ["Spinat, frisch",10,0.2],
+    "1-71": ["Tomaten, frisch, Durchschnitt",10,0.8,33,0.1,1000],
+    "2-10": ["Käse, Frischkäse",11,5.5],
+    "2-12": ["Käse, Feta",11,7],
+    "2-13": ["Käse, Hartkäse, wie Emmentaler",11,6],
+    "2-15": ["Käse-Ersatz, veganer Käse, auf Basis von Kokosfett",11,2],
+    "2-16": ["Milch, ESL, Vollmilch, Verbundkarton",11,1.4,15,0.5,2000],
+    "2-22": ["Milch-Ersatz, Hafermilch",12,0.3,16,0.2,300],
+    "2-24": ["Milch-Ersatz, Sojamilch",12,0.4,17,0.3,3000],
+    "2-27": ["Quark, Magerquark, 10 % Fett",12,2.4],
+    "2-3": ["Ei",11,3,5,3,900],
+    "2-4": ["Joghurt, natur, Kunststoffbecher papierummantelt",11,1.7],
+    "2-7": ["Joghurt-Ersatz, Soja, Kunststoffbecher papierummantelt",11,0.6,11,0.3,3000],
+    "2-8": ["Käse, Durchschnitt",11,5.7,13,1.5,6000],
+    "3-13": ["Lupinenmehl",13,0.4],
+    "3-22": ["Seitan",14,2.5,28,2,3000],
+    "3-23": ["Sojagranulat, Textured Vegetable Protein (TVP)",14,1,29,2,30000],
+    "3-24": ["Tempeh",14,0.7],
+    "3-25": ["Tofu",14,1,32,0.5,7000],
+    "4-1": ["Brot, Mischbrot",15,0.6,2,0.3,600],
+    "4-10": ["Haferflocken",15,0.6],
+    "4-16": ["Nudeln",15,0.7,18,0.4,600],
+    "4-21": ["Rapsöl, Glaseinwegflasche",16,3.3,23,2,800],
+    "4-22": ["Reis",16,3.1,24,0.7,60000],
+    "4-24": ["Sonnenblumenkerne",16,1.5,30,0.5,7000],
+    "4-4": ["Bulgur",15,0.6],
+    "4-7": ["Erdnussbutter",15,2],
+}
+# Zuordnung je Lebensmittel. Der zweite Wert verweist auf Tabelle 7.
+FUNDSTELLEN = {
+    1: ("3-25", None),
+    6: ("3-24", None),
+    7: ("3-25", None),
+    15: ("2-15", None),
+    19: ("4-1", 2),
+    20: ("2-10", None),
+    37914: ("4-10", None),
+    37919: ("4-22", 24),
+    37922: ("4-16", 18),
+    37929: ("1-51", None),
+    37935: ("3-25", 32),
+    38002: ("2-12", None),
+    38110: ("4-1", 2),
+    38136: ("2-22", 16),
+    38141: ("2-3", 5),
+    38147: ("1-5", 1),
+    38192: ("1-19", None),
+    38205: ("1-71", 33),
+    38211: ("1-37", None),
+    38230: ("1-45", None),
+    38232: ("4-24", 30),
+    38236: ("3-23", 29),
+    38240: ("2-7", 11),
+    38256: ("1-21", None),
+    38263: ("2-16", 15),
+    38277: ("2-8", 13),
+    38285: ("2-27", None),
+    38433: ("1-69", None),
+    38557: ("1-25", None),
+    38559: ("4-7", None),
+    38575: ("1-46", None),
+    38576: ("1-24", None),
+    38581: ("2-24", 17),
+    38587: ("1-38", 12),
+    38596: ("2-16", None),
+    38605: ("2-4", None),
+    38606: ("2-4", None),
+    38618: ("2-13", None),
+    38746: ("4-21", 23),
+    38917: ("4-4", None),
+    38959: ("3-13", None),
+    38969: ("2-24", 17),
+    40199: ("3-22", 28),
+    45895: ("1-41", None),
+    46106: ("1-48", None),
+}
+HINWEISE = {
+    4: "Mix mit 33 % Ackerbohnen, auch Mandeln und Kichererbsen",
+    5: "Gewürzter Snack mit Ackerbohnen",
+    8: "Salz unter 0,01 g, daher kein exakter Wert",
+    9: "Ballaststoffe laut Grünem Boten",
+    12: "Aufstrich mit 23 % weißen Bohnen",
+    13: "Je 100 ml, nicht auf Gewicht umgerechnet",
+    17: "Angabe für eine aromatisierte Variante",
+    21: "Abtropfgewicht",
+    38002: "Ballaststoffe unter Nachweisgrenze",
+    38570: "Ackerbohne, auch Favabohne genannt",
+    45895: "Nährwerte abgetropft",
+    46106: "Nährwerte abgetropft",
+    45370: "Nährwerte abgetropft",
+    38969: "Mit Vitaminen und Calcium angereichert",
+    38435: "ifeu nennt Nüsse mit Schale, hier nur Kerne",
+    38437: "ifeu nennt Nüsse mit Schale, hier geröstete Kerne",
+    38192: "Rohgewicht",
+    41008: "Gekochte rote Linsen, kein Faktor aus Trockenware übernommen",
+}
+HAENDLER = {4, 12, 16, 18}
+FELDER = ["p", "e", "s", "f", "b", "ca", "fe"]
+
+def pruefe(ok, fehler):
+    if not ok:
+        raise ValueError(fehler)
+
+def lesen():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    foods, _ = json.JSONDecoder().raw_decode(html.split("const foods = ", 1)[1])
+    ids = {x["id"] for x in foods}
+    pruefe(len(foods) == len(ids), "Doppelte Lebensmittel-ID")
+    pruefe({x["id"] for x in foods if x["c"] is not None} == set(FUNDSTELLEN), "CO₂-Zuordnung fehlt oder ist veraltet")
+    pruefe(len(set(x["code"] for x in foods if x.get("code"))) == sum(bool(x.get("code")) for x in foods), "Doppelter BLS-Code")
+    for x in foods:
+        i = x["id"]
+        pruefe(bool(x.get("code")) != bool(x.get("url")), f"{i} Nährwertquelle")
+        pruefe(x["unit"] in ("g", "ml") and x["e"] > 0 and x["m"] > 0 and 0 <= x["p"] <= 100, f"{i} Basis")
+        pruefe(all(x[k] is None or x[k] >= 0 for k in FELDER), f"{i} Negativer Nährwert")
+        if x.get("url"):
+            pruefe(x["url"].startswith("https://"), f"{i} URL")
+        else:
+            pruefe(x.get("orig") and re.fullmatch(r"[A-Z0-9]{7}", x["code"]), f"{i} BLS-Code")
+        if i not in FUNDSTELLEN:
+            pruefe(not x["proxy"] and all(x[k] is None for k in ["page", "land", "water"]), f"{i} Umweltfelder")
+            continue
+        key, nr = FUNDSTELLEN[i]
+        beleg = BELEGE[key]
+        pruefe([x["page"], x["c"]] == beleg[1:3] and x["unit"] == "g", f"{i} CO₂-Quelle")
+        pruefe(not x.get("url") or x["proxy"], f"{i} Produkt braucht Ersatzwert-Markierung")
+        umwelt = [nr, x["land"], x["water"]]
+        pruefe(umwelt == ([None] * 3 if nr is None else beleg[3:]), f"{i} Tabelle 7")
+    beispiele = re.search(r"const examples=\{(.*?)\};", html).group(1)
+    rezepte = json.loads("{" + re.sub(r"([a-z]+):", r'"\1":', beispiele) + "}")
+    daten = {x["id"]: x for x in foods}
+    for name, zutaten in rezepte.items():
+        def summe(k):
+            if any(daten[i][k] is None for i, _ in zutaten):
+                return None
+            return round(sum(daten[i][k]*m for i, m in zutaten) / (1 if k == "c" else 100), 5)
+        print(name, dict((k, summe(k)) for k in ["p", "e", "c", "s", "b"]))
+    return foods
+
+def zahl(v):
+    return "" if v is None else str(v).replace(".", ",")
+
+def kompakt(v):
+    return f"{v:.1f}".replace(".", ",")
+
+def erzeugen(foods):
+    out = io.StringIO(newline="")
+    writer = csv.writer(out, delimiter=";", lineterminator="\n")
+    writer.writerow(["ID","Lebensmittel","Gruppe","Basis","Beispielportion","Einheit",
+        "Protein_g","Energie_kcal","Salz_g","gesaettigte_Fettsaeuren_g","Ballaststoffe_g","Calcium_mg","Eisen_mg",
+        "Naehrwertquelle","BLS_Code","Originalbezeichnung","Naehrwert_URL","Klima_Status","CO2e_kg_pro_kg",
+        "ifeu_Kategorie","Ersatzgrund","ifeu_Tabelle_Nr","ifeu_CO2_URL","Flaeche_m2a_Aeq_pro_kg",
+        "Wasser_L_Aeq_pro_kg","ifeu_Tabelle7_Nr","ifeu_Umwelt_URL","Hinweis","Datenherkunft"])
+    gruppen = {}
+    counts = Counter()
+    for x in sorted(foods, key=lambda x:x["n"].casefold()):
+        i, unit = x["id"], x["unit"]
+        code = x.get("code", "")
+        quelle = "BLS" if code else "Handel" if i in HAENDLER else "Produkt"
+        url = x.get("url", f"https://blsdb.de/food?foodId={i}")
+        status = "fehlt" if x["c"] is None else "Ersatz" if x["proxy"] else "passend"
+        counts[status] += 1
+        counts[quelle] += 1
+        key, nr = FUNDSTELLEN.get(i, ("", None))
+        kategorie = BELEGE[key][0] if key else ""
+        c_url = f'{IFEU}#page={x["page"]}' if key else ""
+        u_url = f"{IFEU}#page={19 if nr <= 18 else 20}" if nr else ""
+        if nr:
+            counts["umwelt"] += 1
+        notiz = HINWEISE.get(i,"")
+        herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
+        writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
+            status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft])
+        beleg = f"[{code or quelle}]({url})"
+        co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
+        umwelt = f"[7-{nr}]({u_url})" if nr else "–"
+        detail = x["proxy"] or ("Passend" if key else "Offen")
+        if notiz:
+            detail += ". " + notiz
+        gruppen.setdefault(x["g"], []).append(f'| {x["n"]} | {beleg} | {kompakt(x["p"])} / {x["e"]} | {co} | {umwelt} | {detail} |')
+    intro = f"""# Belegregister für {len(foods)} Lebensmittel
+
+[Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
+
+**So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
+
+**Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche und Wasser verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
+
+**Passend** steht für eine passende Lebensmittelkategorie. Ein anderer Kategoriename oder ein Hinweis auf die zugrunde gelegte Verpackung, Zubereitung oder Bezugsmasse markiert einen **Ersatzwert**. **Offen** bedeutet, dass der Atlas keinen Klimafaktor ansetzt. Ein Strich steht immer für eine Lücke. Die Zuordnung gilt für den Klimafaktor, unabhängig von der Qualität der Nährwertquelle.
+
+| Datenart | Einträge |
+|---|---:|
+| BLS 4.0 | {counts['BLS']} |
+| Produkt- und Handelsseiten | {counts['Produkt']+counts['Handel']} |
+| Passende Klimakategorie | {counts['passend']} |
+| Klima-Ersatzwert | {counts['Ersatz']} |
+| Ohne Klimawert | {counts['fehlt']} |
+| Mit Fläche und Wasser | {counts['umwelt']} |
+
+## Nach Lebensmittelgruppe
+
+"""
+    teile = [intro + " · ".join(f"[{g}](#gruppe-{j})" for j,g in enumerate(sorted(gruppen),1))]
+    for j,g in enumerate(sorted(gruppen),1):
+        teile.append(f'<a name="gruppe-{j}"></a>\n\n## {g}\n\n| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |\n|---|---|---:|---|---|---|\n' + "\n".join(gruppen[g]))
+    teile.append("""## Herkunft und Nutzung
+
+Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Namen wurden gekürzt, Werte ausgewählt, für diese Anzeige gerundet und mit Umweltangaben verknüpft. Für Produktdaten und die ifeu-Studie gelten die jeweiligen Quellenbedingungen. Der Ballaststoffwert für Wheaty stammt ergänzend vom [Grünen Boten](https://www.gruener-bote.de/Produkte/?showProduct=WHE13). Weitere Angaben zu Herkunft, Grenzen und Rechenwegen stehen unter [Quellen](QUELLEN.md) und [Methodik](METHODIK.md).""")
+    return {"LEBENSMITTEL.md":"\n\n".join(teile)+"\n", "daten.csv":"\ufeff"+out.getvalue()}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--schreiben", action="store_true", help="Register und CSV neu erzeugen")
+    args = parser.parse_args()
+    foods = lesen()
+    for name, inhalt in erzeugen(foods).items():
+        datei = ROOT / name
+        if args.schreiben:
+            datei.write_bytes(inhalt.encode("utf-8"))
+        else:
+            pruefe(datei.read_bytes() == inhalt.encode("utf-8"), f"{name} weicht ab")
+    print(f"{len(foods)} Lebensmittel geprüft. Register und CSV sind konsistent.")
