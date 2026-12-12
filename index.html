@@ -287,6 +287,10 @@ main{padding-top:22px}
 
 .priceBrief small{display:block;color:var(--gray);margin:5px 0}
 .pricePanel #priceMore:not([hidden]){display:flex}
+.priceBrief>a{display:flex;align-items:center;min-height:44px;font-weight:600;line-height:1.35}
+.priceLine a[href^="#preise/"]{display:inline-block;padding-block:5px}
+.priceLine .link[hidden]{display:none}
+.priceLine :is(.priceCost,label span){font-variant-numeric:tabular-nums}
 </style></head>
 <body><header><div class="wrap top"><a class="brand" href="#start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Protein &amp; Klima</a>
 <nav aria-label="Hauptnavigation"><a href="#start">Übersicht</a><a href="#gerichte">Gerichte</a><a href="#ernaehrung">Ernährung</a><a href="#umwelt">Umwelt</a><a href="#gesellschaft">Gesellschaft</a><a href="#atlas">Alle Daten</a></nav><button id="share" class="outline" aria-label="Seite teilen"><i data-icon="share"></i><span>Teilen</span></button></div></header><div class="tools wrap" role="navigation" aria-label="Werkzeuge"><a href="#fleisch">Fleisch &amp; Fisch</a><a href="#tausch">Austausch</a><a href="#mix">Proteinqualität</a><a href="#teller">Mahlzeit</a><a href="#vergleich">Proteinvergleich</a><a href="#gesundheit">Gesundheit</a><a href="#einkauf">Einkauf</a><a href="#preise">Preise</a><a href="#quellen">Quellen</a></div>
@@ -746,7 +750,7 @@ function priceDetails(f,m){
  return `<div class="priceBrief"><b>${personal(id)?'Eigener Preis':'Schätzpreis'} · ${amount(m*rate/1000,2)} € für ${F(m,Number.isInteger(m)?0:2)} ${f.unit}</b><br>
  ${F(rate,2)} ${priceUnit(f)}${f.p?' · '+amount(rate/f.p,2)+' € je 10 g Protein':''}
  <small>Preisbeispiel · Abruf am ${priceDate} · ${link(p.url,vendor(id))} · ${p.product} für ${F(p.cents/100,2)} €${priceNote(id)?' · '+priceNote(id):''}</small>
- <a href="#preise/${id}" onclick="$('detail').close()">Preis anpassen und Quelle ansehen →</a></div>`;
+ <a href="#preise/${id}" onclick="$('detail').close()">Preis &amp; Quelle →</a></div>`;
 }
 function updatePriceMetrics(){
  for(const f of foods){
@@ -1629,34 +1633,52 @@ function priceRows(){
   return words.every(w=>hay.includes(w))
  })
 }
-function showPrices(){
+const priceInputName=f=>(prices[f.id]!=null?'Eigene':personal(f.id)?'Abgeleitete':'Preis in')+' '+priceUnit(f);
+function priceCostText(f){
+ const rate=rateOf(f.id);
+ return `<b>${amount(rate*f.m/1000,2)} €</b>für ${F(f.m,Number.isInteger(f.m)?0:1)} ${f.unit}
+    ${f.p?'<small>'+amount(rate/f.p,2)+' € je 10 g Protein</small>':''}`
+}
+function showPrices(changed){
  const rows=priceRows(),changes=Object.keys(prices).length;
  $('priceHits').textContent=rows.length+' von '+foods.length+' · '+changes+' geändert';
  $('priceMore').hidden=rows.length<=priceLimit;
  $('priceReset').hidden=!changes;
  $('priceClear').disabled=!priceSingle&&!$('priceQuery').value&&!$('priceKind').value;
+ // Beim Wechsel zwischen Eingaben bleiben die Felder und ihr Fokus erhalten.
+ if(changed&&($('priceKind').value!=='own'||prices[changed]!=null)){
+  by('#priceList [data-quote]').forEach(input=>{
+   const id=input.dataset.quote;
+   if(id!==changed&&priceBook[id].base!==+changed)return;
+   const line=input.closest('.priceLine'),f=find(id);
+   input.value=rateOf(id);input.dataset.own=String(personal(id));
+   line.querySelector('.priceCost').innerHTML=priceCostText(f);
+   line.querySelector('label span').textContent=priceInputName(f);
+   line.querySelector('[data-original]').hidden=prices[id]==null
+  });
+  return
+ }
  markup('priceList',rows.slice(0,priceLimit).map(f=>{
   const id=f.id,p=originOf(id),rate=rateOf(id),unit=priceUnit(f);
   return `<div class="priceLine"><div>${chip(f,f.n)}
-   <span>${p.product} · ${F(p.cents/100,2)} €</span>
+   <span>${p.product} · ${F(p.cents/100,2)}&nbsp;€</span>
    <small>${link(p.url,vendor(id)+' ↗')}${priceNote(id)?' · '+priceNote(id):''}</small>
    <small>Schätzwert · ${F(costBase[id],2)} ${unit}${priceBook[id].base?' · <a href="#preise/'+priceBook[id].base+'">Ausgangsprodukt</a>':''}</small></div>
-   <div class="priceCost"><b>${amount(rate*f.m/1000,2)} €</b>für ${F(f.m,Number.isInteger(f.m)?0:1)} ${f.unit}
-    ${f.p?'<small>'+amount(rate/f.p,2)+' € je 10 g Protein</small>':''}</div>
-   <div><label>${prices[id]!=null?'Eigene':personal(id)?'Abgeleitete':'Preis in'} ${unit}<input aria-label="Grundpreis für ${f.n} in ${unit}" type="number" step="any" min="0" max="9999" inputmode="decimal" value="${rate}" data-own="${personal(id)}" data-quote="${id}"></label>
-   ${prices[id]!=null?'<button class="link" data-original="'+id+'">Zurücksetzen</button>':''}</div>
+   <div class="priceCost">${priceCostText(f)}</div>
+   <div><label><span>${priceInputName(f)}</span><input aria-label="Grundpreis für ${f.n} in ${unit}" type="number" step="any" min="0" max="9999" inputmode="decimal" value="${rate}" data-own="${personal(id)}" data-quote="${id}"></label>
+   <button class="link" data-original="${id}" ${prices[id]==null?'hidden':''}>Zurücksetzen</button></div>
   </div>`
  }).join('')||'<p class="note">Keine Treffer. Versuche einen anderen Suchbegriff oder wähle „Filter löschen“.</p>')
 }
 function applyPriceFilter(){
  priceLimit=6;priceSingle=undefined;
- if(location.hash!=='#preise')history.replaceState(null,'','#preise');
+ if(location.hash!=='#preise'){history.replaceState(null,'','#preise');showPriceExample()}
  showPrices()
 }
 function openPrices(){
  priceSingle=find(location.hash.split('/')[1])?.id;
  if(priceSingle){$('priceQuery').value='';$('priceKind').value=''}
- priceLimit=6;showPrices()
+ priceLimit=6;showPriceExample(priceSingle);showPrices()
 }
 $('priceKind').onchange=$('priceQuery').oninput=applyPriceFilter;
 $('priceClear').onclick=()=>{$('priceQuery').value='';$('priceKind').value='';applyPriceFilter()};
@@ -1665,15 +1687,18 @@ $('priceReset').onclick=()=>{prices={};showPrices();notice('Schätzpreise wieder
 $('priceList').onchange=e=>{
  const el=e.target,id=el.dataset.quote;
  if(!id||!updatePriceInput(el,id))return;
- showPrices()
+ showPrices(id)
 };
 $('priceList').onclick=e=>{
  const id=e.target.dataset.original;
  if(id){delete prices[id];showPrices()}
 };
-const samplePrice=originOf(41981);
-markup('priceExample',`<p>${samplePrice.product} für ${F(samplePrice.cents/100,2)} €<br><b>${F(costBase[41981],2)} €/kg · ${F(costBase[41981]*.125,2)} € pro 125 g</b></p><p class="fine">Beispiel von ${link(samplePrice.url,vendor(41981))} am ${priceDate}</p>`);
-
+function showPriceExample(id=41981){
+ const f=find(id),p=originOf(id);
+ markup('priceExample',`<p>${p.product} für ${F(p.cents/100,2)}&nbsp;€<br>
+ <b>${F(costBase[id],2)}&nbsp;${priceUnit(f)} · ${amount(costBase[id]*f.m/1000,2)} € pro ${F(f.m,Number.isInteger(f.m)?0:1)}&nbsp;${f.unit}</b></p>
+ <p class="fine">${priceNote(id)?priceNote(id)+'<br>':''}Beispiel von ${link(p.url,vendor(id))} · Abruf am ${priceDate}</p>`)
+}
 
 window.pageReady=id=>{
  if(id==='preise')openPrices();
