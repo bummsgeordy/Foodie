@@ -244,6 +244,13 @@ main{padding-top:22px}
 #gerichte :is(.fine,.note,.dishTop p),#fleisch p{overflow-wrap:anywhere}
 @media(max-width:540px){#cutStats .summary{padding:12px 9px;gap:14px 5px}#cutStats .summary b{font-size:clamp(.85rem,3.8vw,1.08rem)}#cutStats .summary small{font-size:.77rem;hyphens:auto}#cutStats .summary div{overflow-wrap:anywhere}}
 @media(max-width:740px){.hero .eyebrow{max-width:65%}.tools a{padding:4px 0}.tools{gap:0 12px}}
+/* Die linke Spalte bleibt beim Scrollen stehen. Auch lange Namen müssen in die Zelle passen. */
+.food>span,.barrow>span:first-child,.flow th .nameBtn,.wtitle .nameBtn,.port>b,.plotAside .nameBtn,#detail h2{
+ min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;-webkit-hyphens:auto;hyphens:auto
+}
+.flow th .nameBtn{display:block;width:100%}
+@media(max-width:720px){#atlas .food{width:142px;gap:5px}#atlas .thumb{width:27px;height:27px;padding:2px}}
+@media(max-width:360px){#atlas .food{width:124px}#atlas .thumb{display:none}}
 </style></head>
 <body><header><div class="wrap top"><a class="brand" href="#start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Protein &amp; Klima</a>
 <nav aria-label="Hauptnavigation"><a href="#start">Übersicht</a><a href="#gerichte">Gerichte</a><a href="#ernaehrung">Ernährung</a><a href="#umwelt">Umwelt</a><a href="#gesellschaft">Gesellschaft</a><a href="#atlas">Alle Daten</a></nav><button id="share" class="outline" aria-label="Seite teilen"><i data-icon="share"></i><span>Teilen</span></button></div></header><div class="tools wrap" role="navigation" aria-label="Werkzeuge"><a href="#fleisch">Fleisch &amp; Fisch</a><a href="#tausch">Austausch</a><a href="#mix">Proteinqualität</a><a href="#teller">Mahlzeit</a><a href="#vergleich">Proteinvergleich</a><a href="#gesundheit">Gesundheit</a><a href="#einkauf">Einkauf</a><a href="#quellen">Quellen</a></div>
@@ -286,7 +293,7 @@ main{padding-top:22px}
 <div class="fields"><label>Auswahl<select id="hGroup"></select></label><label>Nährstoffe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
 <div id="hNote" class="note"></div>
 <div class="keyline"><span>Wenig</span><i></i><span>Viel in dieser Spalte</span><span>– keine Zahl</span></div>
-<div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Vergleiche die Farbe nur innerhalb derselben Spalte. Dunkel bedeutet viel, auch bei Salz. Der höchste Wert der Auswahl bestimmt die Farbskala. Für die Zutatenquelle tippe auf den Namen. Bei Konserven zählt das Abtropfgewicht, bei Trockenware die Menge vor dem Garen. BLS-Getränke sind gewogen.</p></div>
+<div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Vergleiche die Farbe nur innerhalb derselben Spalte. Dunkel bedeutet viel, auch bei Salz. Der höchste Wert der Auswahl bestimmt die Farbskala. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
 <div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Tagesplanung und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
 <section id="mix" hidden><div class="eyebrow"><a href="#ernaehrung">Ernährung</a> / Proteinqualität</div><h1>Wie ergänzt sich das Eiweiß?</h1><p class="lead">Kombiniere zwei Zutaten. Der kürzeste Balken zeigt, welche Aminosäure im Verhältnis zum Referenzmuster am knappsten ist.</p>
@@ -372,7 +379,7 @@ main{padding-top:22px}
 <details class="fold"><summary>Aminosäuremuster der Mahlzeit</summary><div id="mealAA"></div>
 <p class="fine">Der Strich im Balken entspricht 100 % des FAO-Referenzmusters pro Gramm Protein. Die Werte berücksichtigen die Verdaulichkeit nicht und geben keinen Tagesbedarf an. <a href="#mix">Rechenweg und Unterschied zum DIAAS</a></p></details>
 </div>
-<p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Wasser zum Kochen, Gewürze, Abfälle, Energie im Haushalt und Einkaufsfahrt sind nicht enthalten. Beim Preis dieselbe Bezugsmasse wählen, bei Konserven das Abtropfgewicht.</p></div>
+<p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Gewürze und Öl zählen mit, wenn du sie in der Zutatenliste siehst. Kochwasser, Abfälle, Energie im Haushalt und Einkaufsfahrt bleiben außen vor. Nutze bei Mais und Hülsenfrüchten aus der Dose den Preis nach Abtropfgewicht, bei Dosentomaten den Preis mit Saft.</p></div>
 <div class="panel padded"><h2>Tagesziel einordnen</h2><p>Gib eigene Zielwerte ein. Die Voreinstellung ist ein Rechenbeispiel, keine Bedarfsempfehlung.</p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
 <section id="einkauf" hidden></section><section id="quellen" hidden></section>
 </main><footer><div class="wrap"><span>Protein &amp; Klima · Dezember 2026</span><a href="#quellen">Daten, Rechenwege und Grenzen</a><a href="https://github.com/bummsgeordy/Foodie#readme" target="_blank" rel="noopener noreferrer">Anleitung &amp; Dokumentation auf GitHub</a></div></footer>
@@ -568,7 +575,8 @@ $('footnote').innerHTML=({base:'Je 100 g essbarer Anteil, beim vly-Drink je 100 
 if(tab!=='table')$('footnote').innerHTML='Fehlende Kennzahlen bleiben aus der Auswertung heraus. Bei vly gilt die Nährwertbasis 100 ml. ';
 $('footnote').innerHTML+=' Klimawerte nach ifeu für Deutschland 2019, bis zur Supermarktkasse. <a href="#quellen">Methodik</a>';if(tab==='table')table();else if(tab==='bars')bars();else scatter()}
 function meter(v,m,c){return `<span class="meter" aria-hidden="true"><i style="width:${100*v/m}%;${c?'background:'+c:''}"></i></span>`}
-function foodBtn(f,row){return `<button class="food" data-info="${f.id}"${row==null?'':' data-item="'+row+'"'}>${thumb(f)}<span>${f.n}<small>${f.g}${f.unit==='ml'?' · je 100 ml':''}</small></span></button>`}
+function wrapName(t){return t.replace(/Hähnchen(?=brust|oberkeule)|Sonnenblumen(?=kerne)|Roggen(?=vollkornbrot)|Dinkel(?=vollkornbrot)|Vollkorn(?=nudeln)/gi,'$&<wbr>')}
+function foodBtn(f,row){return `<button class="food" data-info="${f.id}"${row==null?'':' data-item="'+row+'"'}>${thumb(f)}<span>${wrapName(f.n)}<small>${f.g}${f.unit==='ml'?' · je 100 ml':''}</small></span></button>`}
 const maxima=Object.fromEntries(Object.keys(metrics).map(k=>[k,Math.max(...foods.map(f=>f[k]||0))]));
 function table(){let keys=cols[$('scope').value],pages=Math.ceil(rows.length/12);$('head').innerHTML='<tr>'+keys.map(k=>`<th scope="col" aria-sort="${sort===k?(desc?'descending':'ascending'):'none'}"><button data-sort="${k}"><span>${metrics[k][0]}<small>${metrics[k][1]}</small></span>${icon(sort===k?(desc?'down':'up'):'sort')}</button></th>`).join('')+'<th aria-label="Details"></th></tr>';
 $('body').innerHTML=rows.slice((page-1)*12,page*12).map(f=>`<tr data-row="${f.id}">${keys.map(k=>'<td>'+(k==='n'?foodBtn(f):['p','pm','cp','cm'].includes(k)&&f[k]!=null?`<span class="pair ${isC(k)?'co':'pro'}"><span class="val">${val(f,k)}</span>${meter(f[k],maxima[k])}</span>`:val(f,k)+(k==='m'?' '+f.unit:''))+'</td>').join('')}<td>${icon('next')}</td></tr>`).join('')||`<tr><td colspan="${keys.length+1}">Keine Treffer. Ändere die Filter.</td></tr>`;
@@ -705,7 +713,7 @@ markup('weights',goals.slice(0,5).map((k,i)=>weightField(i)).join(''));markup('c
 function setW(p){profile[p].forEach((w,i)=>$('w'+i).value=w);rankP()}
 function portionInputs(){
  const r=$('role').value;
- markup('portions',listRole(r).map(f=>`<div class="port"><b>${short(f)}</b><label>${f.unit}<input data-m="${f.id}" type="number" step="1" min="1" max="1000" inputmode="numeric" value="${f.m}"></label><label>€/${f.unit==='ml'?'l':'kg'}<input data-price="${f.id}" type="number" min="0" step="any" max="9999" placeholder="–" inputmode="decimal" value="${prices[f.id]??''}"></label></div>`).join(''));
+ markup('portions',selectedPortions().map(f=>`<div class="port"><b>${short(f)}</b><label>${f.unit}<input data-m="${f.id}" type="number" step="1" min="1" max="1000" inputmode="numeric" value="${f.m}"></label><label>€/${f.unit==='ml'?'l':'kg'}<input data-price="${f.id}" type="number" min="0" step="any" max="9999" placeholder="–" inputmode="decimal" value="${prices[f.id]??''}"></label></div>`).join(''));
  choose('#portions input',ev=>{
    const el=ev.target,id=el.dataset.m||el.dataset.price,price=!!el.dataset.price,key=price?id:r+id,map=price?prices:custom;
    if(!el.value&&price&&!el.validity.badInput){delete map[key]}else if(el.value&&el.validity.valid)map[key]=+el.value;
@@ -782,7 +790,7 @@ function rankP(){
 $('role').onchange=()=>{portionInputs();rankP()};
 $('resetM').onclick=()=>{custom={};prices={};$('w5').value=0;portionInputs();rankP()};
 choose('#profiles button',e=>setW(e.currentTarget.textContent),'click');
-choose('#weights input,#costWeight input',rankP,'input');choose('#diet,#direct,#viewP',rankP);
+choose('#weights input,#costWeight input',rankP,'input');choose('#direct,#viewP',rankP);$('diet').onchange=()=>{portionInputs();rankP()};
 $('plotAxis').onchange=drawHome;
 $('winners').onclick=e=>{
  const b=e.target.closest('[data-target]');if(!b)return;
@@ -848,7 +856,7 @@ function grid(arr,keys,port=true,heat=true){
  let max=keys.map(k=>Math.max(0,...arr.map(f=>calc(f,k,port?f.m:100)??0)));
  return `<table class="matrix"><thead><tr><th>Lebensmittel<small>Menge</small></th>${keys.map(k=>`<th>${specs[k][0]}<small>${specs[k][1]}</small></th>`).join('')}</tr></thead><tbody>${arr.map(f=>{
  let m=port?f.m:100;
- return `<tr><th scope="row">${chip(f,short(f),m)}<small>${m} ${f.unit}</small></th>${keys.map((k,i)=>{
+ return `<tr><th scope="row">${chip(f,wrapName(short(f)),m)}<small>${m} ${f.unit}</small></th>${keys.map((k,i)=>{
  const v=calc(f,k,m),t=max[i]&&v!=null?v/max[i]:0,bg=v==null?'#f2f3ef':`hsl(160,47%,${98-73*t}%)`;
  return `<td ${heat?`style="background:${bg};color:${t>.861?'white':'#000'}"`:''}>${value(f,k,m,false)}</td>`
  }).join('')}</tr>`}).join('')}</tbody></table>`;
@@ -1040,7 +1048,7 @@ markup('society',`<div class="panel padded"><h2>Drei Zahlen, drei verschiedene F
 <details class="fold"><summary>Woran erkenne ich belastbare Nachweise?</summary><p>Suche nach Anbaubetrieb oder Kooperative, Vertragsbedingungen, unabhängigen Kontrollen und einem Beschwerdeweg. Frage, was bei einem Verstoß nachweislich behoben wurde. Ein Ländername reicht dafür nicht aus.</p>
 <p>Bei ${use('fair','Fairtrade')} gibt es je nach Rohstoff Mindestpreise und Prämien. Ein existenzsichernder Lohn je Arbeitskraft lässt sich daraus allein nicht ableiten. Die Herkunft beim ${use('bio','EU-Bio-Logo')} kann mehrere Länder zusammenfassen. Das ovale ${use('bvl','Identitätskennzeichen')} auf Milchprodukten benennt den zugelassenen Betrieb und belegt keine deutsche Rohmilch.</p></details>
 <details class="fold"><summary>Tierwohl und vegetarische Zutaten prüfen</summary><p>Beim Ei steht die erste Ziffer des Erzeugercodes für die Haltung. Die Null kennzeichnet ökologische Erzeugung. Schaue direkt auf das Ei. Der Code beschreibt die Haltungsform, die tatsächliche Tiergesundheit lässt sich daraus nicht ablesen. ${use('egg','BZfE · Eier')}</p><p>Bei Käse und Molke ist für eine vegetarische Auswahl auch die Labquelle relevant. Frage bei unklarer Angabe nach mikrobiellem oder tierischem Lab. ${use('lab2','V-Label · Lab')}</p></details></div>
-<div class="panel padded"><h2>Was ist für mich bezahlbar?</h2><p>Übertrage die Grundpreise vom Regal. Plane bei Trockenware auch Zeit und Energie fürs Kochen ein. Bei Dosen zählt hier der Preis pro Kilogramm Abtropfgewicht.</p>
+<div class="panel padded"><h2>Was ist für mich bezahlbar?</h2><p>Übertrage die Grundpreise vom Regal. Plane bei Trockenware auch Zeit und Energie fürs Kochen ein. Bei Mais und Hülsenfrüchten aus der Dose zählt das Abtropfgewicht, bei Dosentomaten auch der Saft.</p>
 <div class="two" id="budgetInputs"></div><div id="budgetResult" class="note" role="status"></div>
 <p class="fine">Die Preise gelten nur im offenen Fenster. Über „Filter, Preise &amp; Portionen“ kannst du sie in der <a href="#start">Übersicht</a> gewichten. <a href="#teller">Eine Mahlzeit kalkulieren</a> · ${use('preis','Grundpreise verstehen')}</p></div>`);
 // Je ein essbarer Anteil vor dem Garen. Keine Schalen oder nicht verzehrten Garflüssigkeiten.
@@ -1276,7 +1284,7 @@ function dishResults(){
   return `<div class="dlrow">${chip(f,short(f),+g.toFixed(4))}<span>${massText(g)}${variant?' · '+amount(g*dishRate(f.id)/1000,2)+' €':''}</span></div>`
  }
  const n=d.base.length;
- markup('dishList',`<p class="fine"><b>${d.time} · ${count===1?'1 Person':count+' Personen'} · ${dishScale()?'je 600 kcal. Für den Vergleich sind auch Bruchteile von Eiern oder Brötchen möglich.':'übliche Portionen.'}</b> Für die Nährwerte auf eine Zutat tippen.</p>`+
+ markup('dishList',`<p class="fine"><b>${d.time} · ${count===1?'1 Person':count+' Personen'} · ${dishScale()?'je 600 kcal. Für den Vergleich sind auch Bruchteile von Eiern oder Brötchen möglich.':'übliche Portionen.'}</b> Tippe für die Nährwerte der angezeigten Menge auf eine Zutat.</p>`+
  (dishScale()?'':`<h3>Gemeinsame Zutaten · ${F(count*a[0].fs.slice(0,n).reduce((s,f)=>s+f.m*dishRate(f.id)/1000,0),2)} €</h3><div class="baseList">${a[0].fs.slice(0,n).map(f=>item(f,false)).join('')}</div>`)+
  `<div class="dishGrid">${a.map(({v,fs,parts},i)=>`<article><div><small>${stylesOfDiet[i]}</small><h3>${v[0]}</h3></div><div>${fs.slice(dishScale()?0:n).map(f=>item(f,true)).join('')}</div><p>${v[2]}</p><div><b>${F(parts.cost*count,2)} € gesamt</b><small>${F(parts.cost,2)} € pro Person inkl. Beilagen</small><button class="adopt" data-take="${i}">Eine Portion anpassen</button></div></article>`).join('')}</div>
  <p class="fine">„Eine Portion anpassen“ übernimmt das ganze Gericht samt Grundpreisen in <a href="#teller">Deine Mahlzeit</a> und ersetzt dort die bisherige Auswahl. Kosten beziehen sich auf die verbrauchte Menge. Ganze Packungen, Energie und Arbeitszeit kosten gegebenenfalls mehr.</p>`);
