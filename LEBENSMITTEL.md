@@ -4,7 +4,9 @@
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
-**Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche und Wasser verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
+**Neue Messgrößen.** Die BLS-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+
+**Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
 **Passend** steht für eine passende Lebensmittelkategorie. Ein anderer Kategoriename oder ein Hinweis auf die zugrunde gelegte Verpackung, Zubereitung oder Bezugsmasse markiert einen **Ersatzwert**. **Offen** bedeutet, dass der Atlas keinen Klimafaktor ansetzt. Ein Strich steht immer für eine Lücke. Die Zuordnung gilt für den Klimafaktor, unabhängig von der Qualität der Nährwertquelle.
 
@@ -15,7 +17,7 @@
 | Passende Klimakategorie | 21 |
 | Klima-Ersatzwert | 24 |
 | Ohne Klimawert | 33 |
-| Mit Fläche und Wasser | 19 |
+| Mit Fünf Umweltwerte | 19 |
 
 ## Nach Lebensmittelgruppe
 
@@ -25,7 +27,7 @@
 
 ## Aufschnitt
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Billie Green Salami Baguette-Style | [Produkt](https://billie-green.com/de/produkte/vegane-salami-baguette-style) | 32,0 / 258 | – | – | Offen |
 | Seitanaufschnitt · Wheaty Seitami | [Produkt](https://www.wheaty.de/produkt/vegane-salami/) | 30,0 / 250 | – | – | Offen. Ballaststoffe laut Grünem Boten |
@@ -34,7 +36,7 @@
 
 ## Getreide & Brot
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Bulgur, trocken | [C119100](https://blsdb.de/food?foodId=38917) | 12,4 / 353 | [4-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | – | Passend |
 | Dinkelvollkornbrot · Mestemacher | [Produkt](https://www.mestemacher.de/products/mestemacher-bio-dinkel-brot/) | 7,8 / 191 | [4-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | [7-2](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Mischbrot |
@@ -49,7 +51,7 @@
 
 ## Hülsenfrüchte
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Ackerbohnen, trocken | [H750100](https://blsdb.de/food?foodId=38570) | 27,0 / 349 | – | – | Offen. Ackerbohne, auch Favabohne genannt |
 | Bohnenaufstrich · Nabio Bayerische Art | [Handel](https://www.rewe.de/shop/p/nabio-bio-aufstrich-bayerische-art-vegan-135g/9963469) | 4,1 / 177 | – | – | Offen. Aufstrich mit 23 % weißen Bohnen |
@@ -73,7 +75,7 @@
 
 ## Milch & Ei
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Cheddar, mind. 50 % i. Tr. | [M303700](https://blsdb.de/food?foodId=38618) | 23,0 / 387 | [2-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 6 | – | Hartkäse wie Emmentaler |
 | Feta | [M012200](https://blsdb.de/food?foodId=38002) | 15,7 / 284 | [2-12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 7 | – | Passend. Ballaststoffe unter Nachweisgrenze |
@@ -92,7 +94,7 @@
 
 ## Nüsse, Saaten & Öl
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Erdnussmus | [H110800](https://blsdb.de/food?foodId=38559) | 29,0 / 620 | [4-7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 2 | – | Erdnussbutter |
 | Erdnüsse, geröstet | [H110600](https://blsdb.de/food?foodId=38437) | 29,0 / 620 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier geröstete Kerne |
@@ -108,7 +110,7 @@
 
 ## Obst & Gemüse
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Apfel | [F110100](https://blsdb.de/food?foodId=38147) | 0,4 / 58 | [1-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8) · 0,3 | [7-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Passend |
 | Brokkoli | [G312100](https://blsdb.de/food?foodId=38192) | 3,6 / 35 | [1-19](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,3 | – | Passend. Rohgewicht |
@@ -123,7 +125,7 @@
 
 ## Pflanzliche Alternativen
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Alpro Skyr-Alternative ohne Zucker | [Produkt](https://www.alpro.com/de-de/products/plant-based-alternative-to-yogurt/skyr-style-unsweetened-400g) | 5,8 / 60 | – | – | Offen |
 | Erbsendrink · vly Ungesüsst | [Produkt](https://www.vlyfoods.com/products/ungesuesst) | 2,4 / 37 | – | – | Offen. Je 100 ml, nicht auf Gewicht umgerechnet |
@@ -137,7 +139,7 @@
 
 ## Proteinpulver
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Erbsenproteinisolat · nu3 | [Handel](https://www.shop-apotheke.com/fitness/8101157/nu3-premium-vegan-protein-erbse.htm) | 79,2 / 410 | – | – | Offen |
 | Molkenprotein · Naduria, neutral | [Handel](https://www.dm.de/p/d/1562887/naduria-whey-proteinpulver-geschmacksneutral-ungesuesst) | 77,0 / 387 | – | – | Offen |
@@ -147,7 +149,7 @@
 
 ## Snacks
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | EDEKA Bio Linsenwaffeln | [Produkt](https://www.edeka.de/sortiment/4311501004920/) | 25,0 / 378 | – | – | Offen |
 | KoRo Favabohnen Jalapeño | [Produkt](https://www.korodrogerie.de/geroestete-favabohnen-jalapeno-500-g) | 23,0 / 467 | – | – | Offen. Gewürzter Snack mit Ackerbohnen |
@@ -159,7 +161,7 @@
 
 ## Soja & Seitan
 
-| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Seidentofu | [H861100](https://blsdb.de/food?foodId=37936) | 4,6 / 46 | – | – | Offen |
 | Seitan | [C558000](https://blsdb.de/food?foodId=40199) | 28,4 / 199 | [3-22](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 2,5 | [7-28](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |

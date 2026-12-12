@@ -2,11 +2,25 @@
 
 **[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
 
-Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 78 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Die Umweltwerte beziehen sich auf Einkäufe in Deutschland.
+Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 78 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Zwei französische Lieferkettenbeispiele stehen separat.
 
 Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
+
+## Schnell einsteigen
+
+1. Wähle in der [Übersicht](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutat“. Ändere das Profil von „Protein“ zu „Klima“. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
+2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei Pareto-Optionen. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
+3. Probiere einen [Austausch](https://bummsgeordy.github.io/Foodie/#tausch). Die Jahreszahl ist eine Hochrechnung für ein gleichbleibendes Verhalten an 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
+
+| Bereich | Was lässt sich erkunden? |
+|---|---|
+| [Ernährungsqualität](https://bummsgeordy.github.io/Foodie/#ernaehrung) | Nährstoff-Heatmap mit sechs Ansichten. Farbe nur innerhalb derselben Spalte vergleichen. |
+| [Proteinqualität](https://bummsgeordy.github.io/Foodie/#mix) | Zwei Zutaten kombinieren. Die Anzeige trennt das BLS-Aminosäuremuster vom DIAAS eines publizierten Versuchs. |
+| [Umwelteinflüsse](https://bummsgeordy.github.io/Foodie/#umwelt) | Fünf Werte je Portion, sieben Umweltwirkungen der deutschen Ernährung nach Phasen, zwei französische Beispiele und Saisonkalender |
+| [Gesellschaft](https://bummsgeordy.github.io/Foodie/#gesellschaft) | Sozialdaten, Herkunft, Tierwohl, Nachweise und eigene Kosten |
+| [Gesundheit](https://bummsgeordy.github.io/Foodie/#gesundheit) | Zehn kurze Einstiege mit direktem Weg zur passenden Ansicht und einer Fachquelle |
 
 ## Das erste Beispiel in einer Minute
 
@@ -27,7 +41,7 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 |---|---|
 | Was liefert eine übliche Portion? | [Lebensmittel](https://bummsgeordy.github.io/Foodie/#atlas) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
 | Wie viel Protein bekomme ich für 100 kcal? | In der **Rangliste** die Proteindichte auswählen. Je nach Fragestellung auf ähnliche Lebensmittel eingrenzen. |
-| Wo liegen viel Protein und niedrige Emissionen zusammen? | Im **Diagramm** rechts unten suchen. Leere Kreise stehen für Ersatzwerte. Bei logarithmischer Skala entsprechen gleiche Abstände gleichen Faktoren. |
+| Wo liegen viel Protein und niedrige Emissionen zusammen? | Unter **Alle Daten → Diagramm** rechts unten suchen. Leere Kreise stehen für Ersatzwerte. Bei logarithmischer Skala entsprechen gleiche Abstände gleichen Faktoren. |
 | Welche Menge liefert jeweils 20 g Protein? | Im [Vergleich](https://bummsgeordy.github.io/Foodie/#vergleich) drei Zutaten wählen und den Schieberegler einstellen. Die Auswahl ist unabhängig von den Tabellenfiltern. |
 | Passt das zu meinem Tagesziel? | Unter [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) eigene Ziele eingeben. 80 g und 2.000 kcal sind frei gewählte Beispielwerte. |
 | Was sagen Herkunft, Bio-Logo und Fairtrade aus? | [Einkauf](https://bummsgeordy.github.io/Foodie/#einkauf) mit konkreten Fragen an Hersteller, Beispielen zur Ernte und Hinweisen zur Ernährung. |
@@ -43,9 +57,11 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 | Ersatzwert, gekennzeichnet mit `*` | 24 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
 | Keine Zuordnung, angezeigt als `–` | 33 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
 
-Für 19 Einträge gibt es zusätzlich Werte für Fläche und knappheitsgewichtetes Wasser. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
+Für 19 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
+
+Für 57 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 1.444 der 1.482 Felder enthalten Zahlen. Bei 54 Lebensmitteln lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 
@@ -56,6 +72,8 @@ Für 19 Einträge gibt es zusätzlich Werte für Fläche und knappheitsgewichtet
 | [Quellen und Belege](QUELLEN.md) | Welche Quelle stützt welche Aussage? Was bleibt bei Ernährung, Lieferketten und Sozialstandards offen? |
 | [Daten im CSV-Format](daten.csv) · [Direktdownload](https://raw.githubusercontent.com/bummsgeordy/Foodie/main/daten.csv) | Ausgangswerte, Quellen, Zuordnung und Beispielportionen für eigene Auswertungen |
 | [Prüfung und Pflege](METHODIK.md#pflege) | Daten aktualisieren, Änderungen prüfen und veröffentlichen |
+
+**Prüfen** · Im Projektverzeichnis kontrolliert `python3 pruefen.py` Daten und Register. `node test.cjs` führt zusätzlich die JavaScript-Rechentests aus. Beide Prüfungen laufen ohne Pakete oder Netzzugriff.
 
 ## Zugriff und Datenschutz
 

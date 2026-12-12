@@ -124,6 +124,38 @@ HINWEISE = {
 HAENDLER = {4, 12, 16, 18}
 FELDER = ["p", "e", "s", "f", "b", "ca", "fe"]
 
+# BLS 4.0 pro 100 g, in der CSV steht ug für Mikrogramm.
+EXTRA = {
+    "fat": "Fett_g",
+    "kh": "Kohlenhydrate_verfuegbar_g",
+    "sugar": "Zucker_gesamt_g",
+    "vd": "Vitamin_D_ug",
+    "b2": "Vitamin_B2_mg",
+    "fol": "Folat_Aequivalente_ug",
+    "b12": "Vitamin_B12_ug",
+    "na": "Natrium_mg",
+    "kal": "Kalium_mg",
+    "mg": "Magnesium_mg",
+    "ph": "Phosphor_mg",
+    "zn": "Zink_mg",
+    "iod": "Iodid_ug",
+    "ala": "Alpha_Linolensaeure_g",
+    "chol": "Cholesterin_mg",
+    "cys": "Cystein_g",
+    "his": "Histidin_g",
+    "ile": "Isoleucin_g",
+    "leu": "Leucin_g",
+    "lys": "Lysin_g",
+    "met": "Methionin_g",
+    "phe": "Phenylalanin_g",
+    "thr": "Threonin_g",
+    "trp": "Tryptophan_g",
+    "tyr": "Tyrosin_g",
+    "vln": "Valin_g"
+}
+# ifeu Tab. 7 je kg. Reihenfolge Phosphatgestein (g Äq.), Primärenergie (kWh Äq.)
+UMWELT = {1: [1, 0.8], 2: [30, 2], 5: [10, 6], 11: [1, 3], 12: [6, 2], 13: [60, 8], 15: [20, 2], 16: [8, 3], 17: [8, 1.5], 18: [40, 2], 23: [150, 5], 24: [30, 5], 28: [200, 5], 29: [15, 3], 30: [70, 2], 32: [3, 3], 33: [2, 1.5]}
+
 def pruefe(ok, fehler):
     if not ok:
         raise ValueError(fehler)
@@ -140,6 +172,13 @@ def lesen():
         pruefe(bool(x.get("code")) != bool(x.get("url")), f"{i} Nährwertquelle")
         pruefe(x["unit"] in ("g", "ml") and x["e"] > 0 and x["m"] > 0 and 0 <= x["p"] <= 100, f"{i} Basis")
         pruefe(all(x[k] is None or x[k] >= 0 for k in FELDER), f"{i} Negativer Nährwert")
+        if x.get("code"):
+            pruefe(all(k in x and (x[k] is None or isinstance(x[k],(float,int)) and x[k]>=0) for k in EXTRA), f"{i} BLS-Ergänzung")
+            pruefe(bool(x.get('aaSource')), f"{i} Herkunft Aminosäuren")
+        else:
+            pruefe(not any(k in x for k in EXTRA), f"{i} BLS-Übertragung auf Produkt")
+        fn = FUNDSTELLEN.get(i, (None, None))[1]
+        pruefe([x["rock"],x["prim"]] == UMWELT.get(fn,[None,None]), f"{i} Phosphat/Energie")
         if x.get("url"):
             pruefe(x["url"].startswith("https://"), f"{i} URL")
         else:
@@ -153,6 +192,9 @@ def lesen():
         pruefe(not x.get("url") or x["proxy"], f"{i} Produkt braucht Ersatzwert-Markierung")
         umwelt = [nr, x["land"], x["water"]]
         pruefe(umwelt == ([None] * 3 if nr is None else beleg[3:]), f"{i} Tabelle 7")
+    aa = list(EXTRA)[-11:]
+    print("BLS-Zusatzwerte",sum(x.get(k) is not None for x in foods for k in EXTRA))
+    print("Auswertbare Profile",sum(x["p"]>0 and all(x.get(k) is not None for k in aa) for x in foods))
     beispiele = re.search(r"const examples=\{(.*?)\};", html).group(1)
     rezepte = json.loads("{" + re.sub(r"([a-z]+):", r'"\1":', beispiele) + "}")
     daten = {x["id"]: x for x in foods}
@@ -177,7 +219,8 @@ def erzeugen(foods):
         "Protein_g","Energie_kcal","Salz_g","gesaettigte_Fettsaeuren_g","Ballaststoffe_g","Calcium_mg","Eisen_mg",
         "Naehrwertquelle","BLS_Code","Originalbezeichnung","Naehrwert_URL","Klima_Status","CO2e_kg_pro_kg",
         "ifeu_Kategorie","Ersatzgrund","ifeu_Tabelle_Nr","ifeu_CO2_URL","Flaeche_m2a_Aeq_pro_kg",
-        "Wasser_L_Aeq_pro_kg","ifeu_Tabelle7_Nr","ifeu_Umwelt_URL","Hinweis","Datenherkunft"])
+        "Wasser_L_Aeq_pro_kg","ifeu_Tabelle7_Nr","ifeu_Umwelt_URL","Hinweis","Datenherkunft",
+        *EXTRA.values(),"Aminosaeuren_Herkunft","Phosphatgestein_g_Aeq_pro_kg","Primaerenergie_kWh_Aeq_pro_kg"])
     gruppen = {}
     counts = Counter()
     for x in sorted(foods, key=lambda x:x["n"].casefold()):
@@ -197,7 +240,8 @@ def erzeugen(foods):
         notiz = HINWEISE.get(i,"")
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
-            status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft])
+            status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
+            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"])])
         beleg = f"[{code or quelle}]({url})"
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
@@ -211,7 +255,9 @@ def erzeugen(foods):
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
-**Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche und Wasser verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
+**Neue Messgrößen.** Die BLS-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+
+**Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
 **Passend** steht für eine passende Lebensmittelkategorie. Ein anderer Kategoriename oder ein Hinweis auf die zugrunde gelegte Verpackung, Zubereitung oder Bezugsmasse markiert einen **Ersatzwert**. **Offen** bedeutet, dass der Atlas keinen Klimafaktor ansetzt. Ein Strich steht immer für eine Lücke. Die Zuordnung gilt für den Klimafaktor, unabhängig von der Qualität der Nährwertquelle.
 
@@ -222,14 +268,14 @@ def erzeugen(foods):
 | Passende Klimakategorie | {counts['passend']} |
 | Klima-Ersatzwert | {counts['Ersatz']} |
 | Ohne Klimawert | {counts['fehlt']} |
-| Mit Fläche und Wasser | {counts['umwelt']} |
+| Mit Fünf Umweltwerte | {counts['umwelt']} |
 
 ## Nach Lebensmittelgruppe
 
 """
     teile = [intro + " · ".join(f"[{g}](#gruppe-{j})" for j,g in enumerate(sorted(gruppen),1))]
     for j,g in enumerate(sorted(gruppen),1):
-        teile.append(f'<a name="gruppe-{j}"></a>\n\n## {g}\n\n| Lebensmittel | Nährwerte | g / kcal | CO₂e | Fläche & Wasser | Zuordnung und Hinweise |\n|---|---|---:|---|---|---|\n' + "\n".join(gruppen[g]))
+        teile.append(f'<a name="gruppe-{j}"></a>\n\n## {g}\n\n| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |\n|---|---|---:|---|---|---|\n' + "\n".join(gruppen[g]))
     teile.append("""## Herkunft und Nutzung
 
 Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Namen wurden gekürzt, Werte ausgewählt, für diese Anzeige gerundet und mit Umweltangaben verknüpft. Für Produktdaten und die ifeu-Studie gelten die jeweiligen Quellenbedingungen. Der Ballaststoffwert für Wheaty stammt ergänzend vom [Grünen Boten](https://www.gruener-bote.de/Produkte/?showProduct=WHE13). Weitere Angaben zu Herkunft, Grenzen und Rechenwegen stehen unter [Quellen](QUELLEN.md) und [Methodik](METHODIK.md).""")

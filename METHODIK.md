@@ -98,7 +98,76 @@ Die Studie ordnet einem Produkt durchschnittliche Lasten zu. Eine einzelne Kaufe
 | Liter Wasser-Äquivalente je kg | Verbrauch, gewichtet nach lokaler Knappheit | Tatsächlich entnommene Liter an einem konkreten Betrieb |
 | m²·Jahre Naturflächenbelegung je kg | Flächennutzung nach Dauer und Veränderung gegenüber einem natürlichen Zustand, auf eine versiegelte Referenzfläche bezogen | Tatsächliche Feldgröße und lokale Artenvielfalt |
 
-Wasser und Fläche sind nur für eine Teilmenge in [Tabelle 7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) verfügbar. Die Werte für diese beiden Dimensionen stehen im Atlas je kg und werden nicht als Mahlzeitensumme berechnet. Es gibt keine statistischen Konfidenzintervalle für die Verknüpfungen. Ein universeller Gesamtscore würde Annahmen darüber erfordern, wie Gesundheit, Klima, Wasser, Fläche und soziale Ziele gegeneinander zu gewichten sind.
+Wasser, Fläche, Primärenergie und Phosphatgestein sind nur für eine Teilmenge in [Tabelle 7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) verfügbar. Die Werte stehen im Atlas je kg und im Umweltvergleich je Portion. Es gibt keine statistischen Konfidenzintervalle für die Verknüpfungen. Ein universeller Gesamtscore würde Annahmen darüber erfordern, wie Gesundheit, Klima, Wasser, Fläche und soziale Ziele gegeneinander zu gewichten sind.
+
+## Wie die Übersicht entscheidet
+
+**Erst die Aufgabe, dann die Auswahl.** Eine Scheibe Käse, eine Schale Quark und ein Glas Pflanzendrink werden für verschiedene Zwecke gekauft. Die sieben Vergleichsgruppen sind redaktionell gewählte Beispiele. Sie decken keine repräsentative Stichprobe des deutschen Angebots ab. Unter *Alle Daten* bleiben alle 78 Einträge frei zugänglich, auch Mehl, Öl und Isolate. Insbesondere trockene Hülsenfrüchte müssen noch zubereitet werden.
+
+Die Grundmengen stehen in [daten.csv](daten.csv). Für Brotbelag sind es bei beiden Taifun-Tofus und körnigem Frischkäse je 50 g. Für die Hauptzutat gelten bei Ei 110 g essbarer Anteil und bei Taifun Naturtofu 150 g. Die Auswahl der Lebensmittel steht im Objekt `portions`, die Ausnahmen in `defaults` in [index.html](index.html). Geänderte Mengen gelten für den jeweiligen Verwendungszweck in der Übersicht. „Tausch“ übernimmt die beiden dort angezeigten Mengen, die gewählte Karte wird zur neuen Zutat. Die Heatmap nutzt Beispielportionen, die Detailansicht die Datenbankportion. Preise gelten je Lebensmittel in Übersicht und Gesellschaft, im Mahlzeitenrechner gelten separate Eingaben.
+
+### Pareto-Auswahl und persönliche Reihenfolge
+
+1. Filter und Mengen anwenden. Nur pflanzlich ist eine Zuordnung nach den erfassten Lebensmitteln, keine Prüfung der Zutaten auf Allergene oder eine Vegan-Zertifizierung.
+2. Jedes Ziel mit Gewicht größer als null wird aktiv. Die Vergleichsgruppe verlangt Zahlen für jedes aktive Ziel. Ohne Klima-Gewicht ist ein Klimawert entbehrlich. Der Schalter für Klima-Ersatzwerte schließt sie bei aktivem Klimaziel aus. Fehlen zwei vergleichbare Portionen, entfällt die Rangliste.
+3. Protein und Ballaststoffe werden maximiert. CO₂e, Salz, gesättigte Fettsäuren und eigener Portionspreis werden minimiert. Alle Größen gelten je Portion. Eine Portion ist dominiert, wenn es eine andere gibt, die bei allen aktiven Zielen mindestens gleich gut und bei mindestens einem besser ist. Andernfalls gehört sie zur Pareto-Menge. Identische Optionen können beide darin liegen.
+4. Zur Sortierung wird jede Größe mit positiver Zielrichtung als `(Wert − Minimum) / (Maximum − Minimum)` auf 0 bis 1 abgebildet. Bei negativer Zielrichtung gilt `1 − dieser Anteil`. Minimum und Maximum stammen aus allen vergleichbaren Portionen, einschließlich dominierter. Konstante Größen leisten keinen Beitrag. Die gewichtete Summe ordnet die Optionen. „Größte Beiträge“ nennt bis zu zwei Ziele mit hohem Beitrag, keine Nährwert- oder Gesundheitsversprechen. Exakte Gleichstände werden alphabetisch geordnet.
+5. Die Prozentanzeigen teilen jedes Gewicht durch die Summe aller Gewichte. Rundungen können in der Summe von 100 % abweichen. Eine Änderung positiver Gewichte ändert bei gleicher Vergleichsgruppe die Reihenfolge, die Pareto-Menge bleibt gleich. Ein Nullgewicht, eine veränderte Portion oder ein Filter kann auch die Menge verändern.
+
+| Profil | Protein ↑ | CO₂e ↓ | Ballaststoffe ↑ | Salz ↓ | Gesättigte Fette ↓ | Preis ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Balance | 4 | 4 | 2 | 1 | 0 | 0 |
+| Protein | 8 | 2 | 1 | 1 | 0 | 0 |
+| Klima | 2 | 9 | 1 | 1 | 0 | 0 |
+| Salz & Fett | 2 | 1 | 4 | 4 | 4 | 0 |
+| Protein + Klima | 5 | 5 | 0 | 0 | 0 | 0 |
+| Ohne Klima | 4 | 0 | 3 | 1 | 1 | 0 |
+
+**Grenzen.** Diese Voreinstellungen sind Beispiele, keine medizinisch validierten Gewichte. Die Auswahl bleibt abhängig von der Datenlage. Ein fehlender Ballaststoffwert kann einen Belag ausschließen. Bei „Protein + Klima“ kann er wieder auftauchen. Ein sehr kleiner absoluter Unterschied kann durch die Normierung großes Gewicht erhalten. Die zugrunde liegenden Werte, besonders bei einem Stern, sind oft unsicherer als der Rang suggeriert. Soziale Risiken, Tierwohl und Ernährungsqualität als Ganzes haben keinen einheitlichen hinreichend belegten Wert pro Produkt.
+
+**Kontrollbeispiel.** Mit den Standardmengen für Hauptzutaten und Balance bleiben 10 bewertbare Portionen, davon 4 auf der Pareto-Front. Bei Protein steht Tempeh (125 g, Klima-Ersatzwert) oben, bei Klima trockenes Sojagranulat (40 g). Bei gleicher Gewichtung von Protein und Klima kann die Reihenfolge anders aussehen. Wer auf die eigene Packung schließen möchte, prüft zuerst die Zutatenquelle.
+
+### So liest du die Grafiken
+
+- **Blasen.** Die Achsen sind linear, die Kreisfläche ist proportional zur angegebenen dritten Größe. Bei null kann ein leerer Mindestmarker stehen. Die Auswahlbox erreicht auch überlagerte Punkte. Grau im Übersichtsdiagramm bedeutet dominiert bei allen aktiven Kriterien zusammen. Die zwei sichtbaren Achsen allein erklären die Farbe nicht. Im Umweltbild unterscheiden die Farben die pflanzliche und tierische Zuordnung.
+- **Heatmap.** Farbintensität entspricht dem Wert geteilt durch das Maximum derselben Spalte in der aktuellen Auswahl, bei konstant null bleibt alles hell. Grau mit Strich bedeutet fehlende Zahl. Ein hoher Wert kann je nach Stoff günstig oder ungünstig sein. Die Farben zeigen weder Referenzzufuhr noch individuelle Versorgung.
+- **Austausch.** Differenz = neue Portion minus bisherige Portion. Bei 30 g Cheddar und 50 g Räuchertofu sind es +2,6048 g Eiweiß, +0,414925 g Salz und −130 g CO₂e. Mit drei Wechseln pro Woche ergibt das −20,28 kg CO₂e je 52 Wochen. Beide Klimawerte sind Näherungen. Es wird keine Ausgleichsmahlzeit modelliert. Liegt nur auf einer Seite eine Zahl vor, bleibt die Differenz offen.
+- **Preis.** In Euro je 10 g Protein gilt Grundpreis in €/kg geteilt durch Protein in g je 100 g, analog bei Volumenbezug. Die ausgewiesene Portion kostet Grundpreis × Menge / 1.000. Ohne Eingabe gibt es keinen angenommenen Marktpreis.
+
+## Aminosäuren und Proteinqualität
+
+Der BLS 4.0 liefert je 100 g essbarem Anteil die Masse der Aminosäuren. Von 57 Lebensmitteln haben 54 sowohl positives Protein als auch alle erforderlichen Zahlen. Bei Vollmilch (3,5 %) und Brokkoli fehlt mindestens eine quantitative Angabe, Rapsöl liefert kein Protein. Die 21 konkreten Produkte werden nicht durch generische Profile ergänzt.
+
+| FAO 2013, Tab. 5, ältere Kinder bis Erwachsene | His | Ile | Leu | Lys | Met + Cys | Phe + Tyr | Thr | Trp | Val |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| mg/g Protein | 16 | 30 | 61 | 48 | 23 | 41 | 25 | 6,6 | 40 |
+
+Für jede der neun Gruppen werden die Milligramm aller Zutaten addiert und durch die Proteinmenge der Mischung in Gramm geteilt. Das Ergebnis wird durch den zugehörigen Referenzwert geteilt und mit 100 multipliziert. Der kleinste Wert ist der ungekürzte Aminosäure-Score. Bei 55 g Bulgur und 70 g Linsen, jeweils trocken, ergeben sich rund 23,17 g Protein. Für Methionin und Cystein sind es zusammen 590,25 mg, somit rund 111 % des Musters. Das ist der niedrigste Wert dieser Mischung. Wasseraufnahme, Verarbeitung und Verdaulichkeit sind nicht modelliert.
+
+Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ilealen Verdaulichkeit. Für Mischungen sind die verdaulichen Mengen zu addieren, bevor das Minimum gebildet wird. Die Einzel-Scores dürfen nicht einfach gemittelt werden. Ein DIAAS ist weder der absorbierte Gesamtproteinanteil noch ein linearer Korrekturfaktor für CO₂e. Der separate Versuch mit Mungbohnen und Hirse illustriert das Prinzip mit publizierten Werten. Quellen stehen in [QUELLEN.md](QUELLEN.md).
+
+## Umweltmodelle im Vergleich
+
+**Produkte bis zur deutschen Kasse.** Die zusätzlichen ifeu-Faktoren aus Tabelle 7 werden mit Portionsgramm / 1.000 multipliziert. Beispiel 150 g Tofu ergeben 150 g CO₂e, 1.050 l Wasser-Äq., 0,075 m²·a Flächen-Äq., 0,45 g Phosphatgestein-Äq. und 0,45 kWh Primärenergie-Äq. Phosphatgestein beschreibt Ressourceninanspruchnahme. Die folgenden Eutrophierungsindikatoren sind davon getrennt.
+
+**Gesamte Ernährung in Deutschland.** Modellierter Status quo, einschließlich Getränke und Konsum, ohne Verpackungen. Die Tabelle gibt die veröffentlichten Phasenwerte aus UBA Texte 164/2026, Tabelle 22, S. 112 wieder. Die fünf Phasen gelten für die gesamte Ernährung. Die Basis bildet ein gemischter nationaler Warenkorb mit tierischen und pflanzlichen Produkten.
+
+| Indikator pro Person und Jahr | Pflanzen inkl. Futter | Tierhaltung | Verarbeitung | Handel | Konsum |
+|---|---:|---:|---:|---:|---:|
+| kg CO₂e inkl. Landnutzung und -änderung | 936 | 848 | 147 | 132 | 804 |
+| m³ Welt-Äq. Wasserknappheit | 1.216 | 18 | 2,7 | 2,5 | 10 |
+| MJ-Äq. Energieaufwand | 8.782 | 3.336 | 2.234 | 2.522 | 15.114 |
+| kg N-Äq. marine Eutrophierung | 7,1 | 3,5 | 0,11 | 0,10 | 0,66 |
+| kg P-Äq. Süßwassereutrophierung | 0,32 | 0,12 | 0,07 | 0,15 | 0,84 |
+| Biodiversität, BVI × m² | 1.950 | 182 | – | – | – |
+| Landnutzung, m² | 1.373 | 421 | – | – | – |
+
+Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen können wegen Rundung vom veröffentlichten Gesamtwert abweichen. Für nicht erfasste Phasen steht ein Strich. **Quellenkonflikt beim Klima** · Die 2.867 kg CO₂e ergeben 32,6 / 29,6 / 5,1 / 4,6 / 28,0 %. Im Begleittext auf S. 114 stehen 31 / 28 / 5 / 5 / 28 %, zusammen 97 %. Die Anwendung rechnet konsequent mit den absoluten Tabellenwerten. Bei der Konsumphase sind die rund 25 % Einkaufsfahrten ein Anteil an den 804 kg CO₂e dieser Phase, nicht am Gesamtwert.
+
+**Französische Beispiele.** AGRIBALYSE 3.2 weist für Tomaten und gekochte grüne Linsen Phasenanteile am gewichteten Umweltindikator PEF aus. Kleine Summenabweichungen bleiben in den Zahlen erhalten. Weder diese Anteile noch die deutschen Warenkorbanteile werden auf die ifeu-Produktfaktoren aufgeschlagen. Für die Lieferketten einzelner Marken fehlen insbesondere Transportmittel, Zwischenlager, Lieferbetriebe, Löhne und Kontrolldaten.
+
+**Saison.** Die Monatsauswahl übernimmt Gruppenintervalle und Monatsausnahmen des NDR für elf Gemüsearten. Die Grafik des BZfE ergänzt die Angebotsstärken. Die Uhr des Browsers bestimmt die Startauswahl. „Heimisch verfügbar“ kann Lagerung und Gewächshäuser einschließen. Der Kalender verändert die Klimafaktoren nicht automatisch.
+
 
 <a name="pflege"></a>
 
@@ -116,6 +185,8 @@ Die [index.html](index.html) enthält HTML, CSS, Grafiken, Daten und Anwendungsl
 | `p`, `e`, `s`, `f`, `b`, `ca`, `fe` | Protein, kcal, Salz, gesättigte Fettsäuren, Ballaststoffe, Calcium und Eisen je 100 Einheiten. Calcium und Eisen in mg, sonst g beziehungsweise kcal. |
 | `c`, `page`, `proxy` | kg CO₂e/kg, ifeu-Seite und Grund für die Ersatzzuordnung |
 | `land`, `water` | Gewichtete Fläche und gewichtetes Wasser je kg |
+| `rock`, `prim` | g Phosphatgestein-Äq. und kWh Primärenergie-Äq. je kg |
+| `fat` bis `vln`, `aaSource` | Die 26 zusätzlichen Nährstofffelder und ihre Einheiten stehen in `EXTRA` in [pruefen.py](pruefen.py). Die letzte Spalte zu Aminosäuren nennt die verwendeten BLS-Methoden. |
 | `null` | Fehlende oder für die Berechnung ungeeignete Angabe. In der CSV bleibt die Zelle leer. |
 
 ### Änderung prüfen
@@ -124,7 +195,8 @@ Die [index.html](index.html) enthält HTML, CSS, Grafiken, Daten und Anwendungsl
 2. Für Klimawerte in [pruefen.py](pruefen.py) die genaue Tabellenposition unter `FUNDSTELLEN` und die Referenzwerte unter `BELEGE` prüfen. Neue Annahmen unter `HINWEISE` und im Quellenverzeichnis ergänzen. Umweltstudien mit anderen Bilanzgrenzen oder Bezugsjahren getrennt ausweisen.
 3. Im Projektordner mit Python 3.9 oder neuer `python3 pruefen.py --schreiben` ausführen. Das erzeugt [LEBENSMITTEL.md](LEBENSMITTEL.md) und [daten.csv](daten.csv) neu. Die CSV nutzt UTF-8 mit BOM, Semikolon als Feldtrenner und Dezimalkomma. Diese beiden Dateien nicht von Hand pflegen.
 4. Mit `python3 pruefen.py` prüfen. Das Skript liest nur Text und JSON, führt kein JavaScript aus und benötigt keinen Internetzugang. Es prüft IDs, Basiswerte, BLS-Codes, Klimafaktoren, Tabellenzuordnung und Übereinstimmung von CSV und Register. Es rechnet die vier Rezepte separat nach. Es kontrolliert weder die Erreichbarkeit externer Seiten noch die inhaltliche Richtigkeit neuer Eingaben gegen die Originalquellen.
-5. Zusammenfassungen in README und Website, Standdatum, Produkttexte und Rechenbeispiele mitprüfen. Im Browser die Suche nach Cheddar, einen Vergleich bei 20 g Protein, eine Mahlzeit mit und ohne vollständige Klimadaten und den CSV-Export testen. Gemeinsam veröffentlichen und anschließend die [Live-Seite](https://bummsgeordy.github.io/Foodie/) öffnen.
+5. Mit `node test.cjs` die eingebettete JavaScript-Logik prüfen. Die Tests verwenden einen vereinfachten DOM-Ersatz, kontrollieren u. a. Pareto-Gleichstände, fehlende Werte, alle Profile, Aminosäuremuster und Umrechnungen. Zusätzlich in einem Browser blättern und die Diagramme testen.
+6. Zusammenfassungen in README und Website, Standdatum, Produkttexte und Rechenbeispiele mitprüfen. Im Browser die Suche nach Cheddar, einen Vergleich bei 20 g Protein, eine Mahlzeit mit und ohne vollständige Klimadaten und den CSV-Export testen. Gemeinsam veröffentlichen und anschließend die [Live-Seite](https://bummsgeordy.github.io/Foodie/) öffnen.
 
 ### Kontrollwerte für die vier Beispiele
 
