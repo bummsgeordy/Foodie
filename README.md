@@ -8,6 +8,14 @@ Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
 
+## Preise vergleichen
+
+[Preise & Quellen](https://bummsgeordy.github.io/Foodie/#preise) · [Sortierbare Preistabelle](https://bummsgeordy.github.io/Foodie/#atlas/preise) · [Belegliste](QUELLEN.md#preisquellen)
+
+Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Im Laden können Preise abweichen.
+
+Wähle in der Übersicht „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Eingaben gelten in allen Ansichten bis zum Neuladen. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
+
 ## Fünf Gerichte, drei Ernährungsweisen
 
 [Zum Rezeptvergleich](https://bummsgeordy.github.io/Foodie/#gerichte) · [Burger](https://bummsgeordy.github.io/Foodie/#gerichte/burger) · [Spaghetti](https://bummsgeordy.github.io/Foodie/#gerichte/spaghetti) · [Curry](https://bummsgeordy.github.io/Foodie/#gerichte/curry) · [Grillteller](https://bummsgeordy.github.io/Foodie/#gerichte/grill) · [Reis-Bowl](https://bummsgeordy.github.io/Foodie/#gerichte/bowl)
@@ -91,7 +99,7 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 - **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 - **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für externe Quellen ist eine Verbindung erforderlich.
 - **Teilen** überträgt den Link zur Ansicht. Mengen, Preise, Suchbegriffe und Ziele bleiben im Browser und gehen beim Neuladen verloren. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
-- **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten. Der Export enthält keinen persönlichen Mahlzeitenplan.
+- **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.
 
 ## Fehler melden
 

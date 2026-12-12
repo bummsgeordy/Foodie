@@ -167,13 +167,59 @@ location.hash='#gerichte';route();
 const patty=()=>plan(menus[0],menus[0].variants[2]).parts;
 const normal=patty();
 near(normal.c,(70*.7+160*.2+45*.8+25*.4+20*.2+8*3.3+125*9.2)/1000);
-$('dishPrices').onchange({target:{value:'19.58',validity:{valid:true},dataset:{rate:'41981'}}});
+$('dishPrices').onchange({target:{value:String(costBase[41981]+8),validity:{valid:true},dataset:{rate:'41981'}}});
 near(patty().cost,normal.cost+1);
 $('dishReset').onclick();near(patty().cost,normal.cost);
 for(const metric of ['cost','p','s','b','f','animal','c','e']){
  $('dishMetric').value=metric;overviewDishes();
  assert.ok(!/undefined|NaN|Infinity/.test($('dishBoard').innerHTML));
 }
+// Die Grundpreise funktionieren ohne Eingabe und sind für alle Ansichten gleich.
+location.hash='#preise';route();
+assert.equal(Object.keys(priceBook).length,119);
+assert.equal(priceRows().length,119);
+assert.equal(priceDate,'12.12.2026');
+assert.ok($('priceExample').innerHTML.includes('1,57 €'));
+for(const [kind,count] of Object.entries({e:23,w:55,o:17,a:1,m:3,g:20,own:0})){
+ $('priceKind').value=kind;showPrices();
+ assert.equal(priceRows().length,count,kind);
+ assert.ok(!/undefined|NaN|Infinity/.test($('priceList').innerHTML));
+}
+$('priceKind').value='';$('priceQuery').value='HAHNCHEN';showPrices();
+assert.ok(priceRows().some(f=>f.id===38867));
+$('priceQuery').value='';priceLimit=200;showPrices();
+for(const f of foods){
+ assert.ok(costBase[f.id]>0&&rateOf(f.id)===costBase[f.id]);
+ assert.ok($('priceList').innerHTML.includes('data-quote="'+f.id+'"'));
+ const p=priceBook[f.id];
+ assert.ok($('priceList').innerHTML.includes(originOf(f.id).url));
+ if(p.base){
+  assert.ok(!priceBook[p.base].base);
+  assert.ok(Math.abs(costBase[f.id]*p.cooked-costBase[p.base]*p.raw)<=.00501*p.cooked)
+ }
+}
+near(costBase[41981],12.58);near(costBase[41008],1.32);
+near(costBase[45895],7.88);near(costBase[38141],6.71);near(costBase[13],2.99);
+assert.equal(priceUnit(find(13)),'€/l');assert.equal(find(38746).priceProtein,null);
+for(const r of Object.keys(portions))assert.equal(pareto(listRole(r),profile.Preis,false).valid.length,listRole(r).length);
+location.hash='#preise/41981';route();
+assert.equal(priceRows().length,1);assert.equal(priceRows()[0].id,41981);
+const inputPrice=(key,v)=>$('priceList').onchange({target:{value:String(v),validity:{valid:true},dataset:{quote:String(key)}}});
+inputPrice(41981,20);near(rateOf(45117),27.78);near(patty().cost,normal.cost+(20-12.58)*.125);
+location.hash='#atlas/preise';route();near(find(41981).pricePortion,2.50);
+assert.equal($('scope').value,'price');assert.equal(sort,'priceProtein');
+location.hash='#gesellschaft';route();$('budget0').value='41981';$('budget0').onchange();near(+$('eur0').value,20);
+location.hash='#teller';route();meal=[];add(41981,125);near(sum('price'),2.5);
+const el={value:'10',dataset:{field:'price',i:'0'},validity:{valid:true}};
+$('items').oninput({target:el});$('items').onchange({target:el});near(dishRate(41981),10);
+inputPrice(45117,0);near(rateOf(45117),0);assert.ok(personal(45117));
+$('priceList').onclick({target:{dataset:{original:'45117'}}});near(rateOf(45117),13.89);
+$('priceReset').onclick();near(rateOf(41981),12.58);
+location.hash='#teller';route();near(sum('price'),1.5725);
+location.hash='#start';route();setW('Preis');assert.ok($('winners').innerHTML.includes('€'));setW('Balance');
+$('scope').value='base';sort='';refresh();
+console.log('119 Preise, Portionskosten, Preisquellen, eigene Eingaben und Preisprofil geprüft');
+
 console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
 
 })();`);

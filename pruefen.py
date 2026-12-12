@@ -234,6 +234,43 @@ def pruefe(ok, fehler):
     if not ok:
         raise ValueError(fehler)
 
+def preisdaten(html, foods):
+    eintraege, _ = json.JSONDecoder().raw_decode(html.split("const priceBook = ", 1)[1])
+    preise = {int(i):p for i,p in eintraege.items()}
+    artikel = {f["id"]:f for f in foods}
+    stand = html.split("const priceDate='",1)[1].split("'",1)[0]
+    pruefe(set(preise) == set(artikel), "Preise unvollständig")
+    pruefe(stand == '12.12.2026', "Preisstand auch im Quellenverzeichnis prüfen")
+    pruefe(Counter(p["type"] for p in preise.values()) == Counter(e=23,w=55,a=1,o=17,m=3,g=20),
+           "Anzahl pro Preisquelle hat sich geändert")
+    def cent(zaehler, nenner):
+        return (zaehler * 2 + nenner) // (nenner * 2)
+    for i, p in preise.items():
+        basis = p.get("base", i)
+        quelle = preise[basis]
+        pruefe(quelle["type"] in "ewamo" and "base" not in quelle, f"{i} Kette von Schätzungen")
+        pruefe(quelle["url"].startswith("https://") and "sid=" not in quelle["url"] and quelle["source"] and quelle["product"], f"{i} Preisquelle")
+        pruefe(all(isinstance(quelle[k],int) and quelle[k]>0 for k in ("cents","grams")), f"{i} Packung")
+        c = cent(quelle["cents"]*1000, quelle["grams"])
+        hinweis = quelle.get("note","")
+        if p["type"] == "g":
+            pruefe(basis != i and p["raw"] > 0 and p["cooked"] > 0, f"{i} Ausgangsgewicht")
+            roh, fertig = artikel[basis], artikel[i]
+            if "cut" in fertig:
+                pruefe(roh["cut"] == fertig["cut"] and roh["m"] == p["raw"] and fertig["m"] == p["cooked"], f"{i} Garannahme")
+            else:
+                pruefe((basis,i) in [(38575,41008),(38579,42409),(38571,40096)] and p["cooked"]/p["raw"] == 2.25, f"{i} Kochgewicht")
+            c = cent(c*p["raw"], p["cooked"])
+            hinweis = (hinweis+" · " if hinweis else "")+f"Annahme {p['raw']} g Ausgangsware ≈ {p['cooked']} g gegart"
+        f = artikel[i]
+        f["preisfelder"] = [stand, "EUR/l" if f["unit"]=="ml" else "EUR/kg", zahl(c/100),
+            zahl(round(c*f["m"]/100000,6)), zahl(round(c/100/f["p"],6)) if f["p"] else "",
+            basis, quelle["product"], zahl(quelle["cents"]/100), quelle["grams"],
+            quelle["source"] + (" über Wolt" if quelle["type"]=="w" else ""), quelle["url"], hinweis]
+    print(f"{len(preise)} Grundpreise mit Belegen und Umrechnung geprüft.")
+
+
+
 def lesen():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     foods, _ = json.JSONDecoder().raw_decode(html.split("const foods = ", 1)[1])
@@ -278,6 +315,7 @@ def lesen():
                 return None
             return round(sum(daten[i][k]*m for i, m in zutaten) / (1 if k == "c" else 100), 5)
         print(name, dict((k, summe(k)) for k in ["p", "e", "c", "s", "b"]))
+    preisdaten(html, foods)
     return foods
 
 def zahl(v):
@@ -294,7 +332,10 @@ def erzeugen(foods):
         "Naehrwertquelle","BLS_Code","Originalbezeichnung","Naehrwert_URL","Klima_Status","CO2e_kg_pro_kg",
         "ifeu_Kategorie","Ersatzgrund","ifeu_Tabelle_Nr","ifeu_CO2_URL","Flaeche_m2a_Aeq_pro_kg",
         "Wasser_L_Aeq_pro_kg","ifeu_Tabelle7_Nr","ifeu_Umwelt_URL","Hinweis","Datenherkunft",
-        *EXTRA.values(),"Aminosaeuren_Herkunft","Phosphatgestein_g_Aeq_pro_kg","Primaerenergie_kWh_Aeq_pro_kg"])
+        *EXTRA.values(),"Aminosaeuren_Herkunft","Phosphatgestein_g_Aeq_pro_kg","Primaerenergie_kWh_Aeq_pro_kg",
+        "Preis_Abruf","Grundpreis_Einheit","Grundpreis_geschaetzt","EUR_Beispielportion",
+        "EUR_je_10_g_Protein","Preis_Basis_ID","Preisbeispiel","Bezugspreis_EUR",
+        "Bezugsmenge_g_oder_ml","Preisquelle","Preis_URL","Preishinweis"])
     gruppen = {}
     counts = Counter()
     for x in sorted(foods, key=lambda x:x["n"].casefold()):
@@ -315,7 +356,7 @@ def erzeugen(foods):
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
-            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"])])
+            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"]])
         beleg = f"[{code or quelle}]({url})"
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
@@ -328,6 +369,8 @@ def erzeugen(foods):
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
+
+**Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
 **Neue Messgrößen.** Die BLS-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 

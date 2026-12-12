@@ -170,45 +170,164 @@ In [LEBENSMITTEL.md](LEBENSMITTEL.md) führt jede Zeile direkt zum Datensatz, da
 
 Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte haben keinen festgelegten Erzeuger. Es lassen sich keine tatsächlichen Löhne, Verstöße, Haltungsbedingungen oder Siegel zuschreiben.
 
-### Zutatenpreise für die 15 Varianten
+## Preisquellen
 
-Preisbeispiele aus öffentlich zugänglichen Angebots- und Sortimentsseiten, abgerufen im Dezember 2026. Abweichungen zwischen Regionen, Aktionszeiträumen, verschiedenen Marken und Packungsgrößen sind zu erwarten. Halloumi basiert auf einer gemeldeten Preisangabe. Sojaschnetzel dienen als Preisbeispiel für trockenes Granulat, Parboiled-Reis für weißen Reis und tiefgekühlter Lachs für das Filet. 2,99 € für zehn Eier bei 55 g essbarer Masse je Ei ergeben rund 5,44 €/kg. Die Auswahl der Preisbelege ändert die Nährwertquellen der Zutaten nicht.
+[Preise durchsuchen und ändern](https://bummsgeordy.github.io/Foodie/#preise) · [Kosten je Portion und je 10 g Protein sortieren](https://bummsgeordy.github.io/Foodie/#atlas/preise)
 
-| Zutat und Bezug | Beispiel in €/kg | Grundlage |
-|---|---:|---|
-| BIO Curry mild, Gewürzmischung | 55,00 | Rechenannahme |
-| Basilikum, frisch | 60,00 | Rechenannahme |
-| Brokkoli | 3,50 | Rechenannahme |
-| Champignons | 5,00 | Rechenannahme |
-| Eisbergsalat | 3,00 | Rechenannahme |
-| Erbsen, tiefgekühlt | 2,60 | Rechenannahme |
-| Erdnussmus | 7,00 | [Erdnussmus · 250 g](https://www.dm.de/p/d/1446281/dmbio-erdnussmus) |
-| Gouda, 48 % i. Tr. | 9,53 | [Gouda · 450 g](https://www.aldi-sued.de/produkte/kaese/hartkaese-stueckkaese/k/1588161425467088) |
-| Gurke | 2,50 | Rechenannahme |
-| Haferflocken | 1,55 | [Haferflocken · 1 kg](https://www.dm.de/p/d/1442821/dmbio-haferflocken-feinblatt) |
-| Halloumi, Grillkäse | 11,51 | [Halloumi · 225 g, gemeldeter Preis](https://www.supermarktcheck.de/rewe/sortiment/halloumi/) |
-| Hähnchenbrustfilet, roh | 11,32 | [Hähnchenbrust · 600 g](https://www.aldi-sued.de/suchergebnisse?q=h%C3%A4hnchen+brustfilet) |
-| Hühnerei, roh | 5,44 | [10 Eier · à 55 g ohne Schale](https://www.aldi-sued.de/produkt/landfreude-eier-aus-freilandhaltung-10er-packung-000000000000205265) |
-| Ingwer | 9,00 | Rechenannahme |
-| Jodsalz | 1,20 | Rechenannahme |
-| Kartoffeln, mit Schale | 1,60 | Rechenannahme |
-| Kichererbsen, Dose | 3,50 | Rechenannahme |
-| Lachs, roh | 19,96 | [Lachs · 250 g, TK](https://www.aldi-sued.de/produkt/golden-seafood-lachsfilets-250-g-000000000000191385) |
-| Linsen, trocken | 5,70 | [Grüne Linsen · 500 g](https://www.dm.de/p/d/3145654/dmbio-gruene-linsen) |
-| Möhren | 1,50 | Rechenannahme |
-| Pfeffer, schwarz | 35,00 | Rechenannahme |
-| Rapsöl | 2,50 | Rechenannahme |
-| Reis, weiß, trocken | 2,35 | [Parboiled-Reis · 1 kg](https://www.dm.de/p/d/1454973/dmbio-langkornreis-parboiled) |
-| Rinderhack, roh | 11,58 | [Rinderhack · 500 g](https://www.aldi-sued.de/produkte/fleisch-fisch/hackfleisch/k/1588161425467061) |
-| Rindersteak, Rücken, roh | 26,49 | [Rumpsteak · kg-Preis](https://www.aldi-nord.de/produkt/rumpsteak-1045148.html) |
-| Seitan | 19,95 | [Seitan · 200 g](https://www.regionalwert-frischekiste.de/p/seitan-natur-10570?i=19&path=%2Fn_22%2Fg_39%2Fsg_38) |
-| Senf, mittelscharf | 4,00 | Rechenannahme |
-| Sojagranulat, trocken | 11,67 | [Sojaschnetzel · 150 g](https://www.dm.de/p/d/1454977/dmbio-soja-schnetzel) |
-| Spinat | 8,00 | Rechenannahme |
-| Tofu natur | 5,73 | [Naturtofu · 400 g](https://www.aldi-sued.de/produkte/vegetarisch-vegan/tofu-falafel-gemuesebaellchen/k/1588161425467046) |
-| Tomaten | 3,50 | Rechenannahme |
-| Tomaten, Konserve | 1,63 | [Tomatenstücke · 400 g](https://www.dm.de/p/d/1440255/dmbio-tomatenstuecke-natur) |
-| Vollkornnudeln, trocken | 1,70 | [Vollkornspaghetti · 500 g](https://www.dm.de/p/d/1439640/dmbio-nudeln-spaghetti-aus-vollkorn-no-3) |
-| Weizenbrötchen | 5,00 | Rechenannahme |
-| Zuckermais, Dose | 3,80 | Rechenannahme |
-| Zwiebel | 1,50 | Rechenannahme |
+**Recherche am 12. Dezember 2026 für Deutschland.** Für 99 Produkte sind öffentlich sichtbare Einzelbeispiele hinterlegt. Der Abruf umfasst auch indexierte Shopseiten. Preise, Verfügbarkeit und Rezepturen können sich seit der Erfassung geändert haben. Die Zahlen sind Schätzungen für einen Einkauf und keine repräsentative Stichprobe oder verbindliche Filialpreise. Wer seinen Laden kennt, kann alle Grundpreise im Browser ersetzen.
+
+- EDEKA24 liefert 23 Packungsbeispiele. 55 weitere stammen von Märkten bei Wolt, darunter ein Nah & Gut. Bei Lieferdiensten können Aufschläge in den Produktpreisen enthalten sein. Links führen teils in das jeweilige Sortiment, wo sich der Artikel unter seinem Namen finden lässt.
+- Die Oberkeule nutzt einen zurückliegenden Prospektpreis von EDEKA Sonnenburg aus der KW 46/2026. Die drei Nutzermeldungen bei SupermarktCheck sind zeitlich weniger belastbar. Für 17 weitere Produkte, etwa Spezialitäten, dienen ergänzende Shops und Hersteller als Orientierung.
+- Die Tabelle zeigt den ausgewiesenen Preis für die genannte Packung oder Bezugsmenge. Bei abweichendem Produkt ist nur der Preis eine Näherung. Für Nährwerte gelten die [Einzelnachweise](LEBENSMITTEL.md).
+- 20 weitere Datensätze werden aus den 99 Preisbeispielen abgeleitet. Grundpreise je kg gelten für den nutzbaren Anteil. Bei vly gilt der Literpreis. Die Berechnung verwendet auf Cent gerundete Grundpreise. Versand, Kochenergie, Arbeitszeit und unverbrauchte Reste sind ausgenommen.
+
+### EDEKA24
+
+| Lebensmittel | Preisbeispiel | Betrag | Grundpreis | Quelle | Annahme |
+|---|---|---:|---:|---|---|
+| [EDEKA Bio Linsenwaffeln](https://bummsgeordy.github.io/Foodie/#preise/3) | EDEKA Bio Linsenwaffeln, 90 g | 1,79 € | 19,89 €/kg | [EDEKA24](https://www.edeka24.de/Bio-Produkte/Bio-Marken/EDEKA-Bio-Linsenwaffeln-90G.html) | – |
+| [Erbsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38576) | Müller’s Mühle grüne Schälerbsen, 500 g | 1,69 € | 3,38 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/Mueller-s-Muehle-gruene-Schaelerbsen-500G.html) | – |
+| [Erdnussmus](https://bummsgeordy.github.io/Foodie/#preise/38559) | Alnatura Erdnussmus, 250 g | 2,89 € | 11,56 €/kg | [EDEKA24](https://www.edeka24.de/Bio-Produkte/Fruehstuecksartikel-von-Alnatura/Alnatura-Bio-Erdnussmus-ohne-Salz-250G.html) | – |
+| [Erdnüsse, geröstet](https://bummsgeordy.github.io/Foodie/#preise/38437) | GUT&GÜNSTIG geröstete Erdnüsse, 200 g | 1,49 € | 7,45 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Suess-Salzig/Gut-Guenstig-Erdnuesse-geroestet-gesalzen-200G.html) | Gesalzene Variante als Preisbeispiel |
+| [Haferflocken](https://bummsgeordy.github.io/Foodie/#preise/37914) | Bio-Haferflocken zart, 500 g | 0,89 € | 1,78 €/kg | [EDEKA24](https://www.edeka24.de/Themenwelten/Bewusste-Ernaehrung/EDEKA-Bio-Haferflocken-zart-500G.html) | – |
+| [Haselnüsse](https://bummsgeordy.github.io/Foodie/#preise/38221) | GUT&GÜNSTIG Haselnusskerne, 200 g | 3,79 € | 18,95 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Backen-Desserts/Gut-Guenstig-Haselnuss-ganz-200G.html) | – |
+| [Jodsalz](https://bummsgeordy.github.io/Foodie/#preise/38763) | Bad Reichenhaller Jodsalz, 500 g | 0,89 € | 1,78 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Wuerzmittel-Bruehen/Salz/Bad-Reichenhaller-Jodsalz-500G.html) | – |
+| [Kichererbsen, Dose](https://bummsgeordy.github.io/Foodie/#preise/45895) | Bio Gourmet Kichererbsen, 400-g-Dose | 1,89 € | 7,88 €/kg | [EDEKA24](https://www.edeka24.de/Bio-Gourmet-Kichererbsen-400G.html) | 240 g abgetropft |
+| [Kichererbsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38579) | Bio-Kichererbsen, 500 g | 1,49 € | 2,98 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/EDEKA-Bio-Kichererbsen-500G.html) | – |
+| [Kidneybohnen, Dose](https://bummsgeordy.github.io/Foodie/#preise/45370) | Bonduelle Kidneybohnen, 400-g-Dose | 1,99 € | 7,96 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Konserven/Gemuesekonserven/Bonduelle-Kidney-Bohnen-400G.html) | 250 g abgetropft |
+| [Kidneybohnen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38571) | Müller’s Mühle rote Kidneybohnen, 500 g | 2,49 € | 4,98 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/Huelsenfruechte/Mueller-s-Muehle-Red-Kidney-Bohnen-500G.html) | – |
+| [Leinsamen](https://bummsgeordy.github.io/Foodie/#preise/38230) | Alnatura Leinsamen, 500 g | 2,19 € | 4,38 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/Samen-Saaten/Alnatura-Bio-Leinsamen-500G.html) | – |
+| [Linsen, Dose](https://bummsgeordy.github.io/Foodie/#preise/46106) | Bio-Linsen, 400-g-Dose | 1,25 € | 4,72 €/kg | [EDEKA24](https://www.edeka24.de/EDEKA-Bio-Linsen-400G.html) | 265 g abgetropft |
+| [Linsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38575) | Bio-Rotlinsen, geölt, 500 g | 1,49 € | 2,98 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/Huelsenfruechte/EDEKA-Bio-Rote-Linsen-geoelt-500G.html) | Rote Linsen als Vergleichspreis |
+| [Mandeln](https://bummsgeordy.github.io/Foodie/#preise/38563) | GUT&GÜNSTIG ganze Mandeln, 200 g | 2,59 € | 12,95 €/kg | [EDEKA24](https://www.edeka24.de/Gut-Guenstig-Mandeln-200G.html) | – |
+| [Pistazien](https://bummsgeordy.github.io/Foodie/#preise/38565) | Herzstücke Pistazienkerne, 50 g | 4,39 € | 87,80 €/kg | [EDEKA24](https://www.edeka24.de/EDEKA-Herzstuecke-Pistazienkerne-gruen-geschaelt-50G.html) | Kleine Packung geschälter Kerne |
+| [Reis, weiß, trocken](https://bummsgeordy.github.io/Foodie/#preise/37919) | Alnatura Langkornreis, 1 kg | 3,29 € | 3,29 €/kg | [EDEKA24](https://www.edeka24.de/Bio-Produkte/Lebensmittel-von-Alnatura/Reis-Beilagen-von-Alnatura/Alnatura-Bio-Langkorn-Reis-parboiled-1KG.html) | Parboiled als Vergleichspreis |
+| [Sojadrink, ungesüßt](https://bummsgeordy.github.io/Foodie/#preise/38581) | Bio-Sojadrink ohne Zucker, 1 l | 1,15 € | 1,15 €/kg | [EDEKA24](https://www.edeka24.de/Bio-Produkte/Bio-Marken/EDEKA-Bio/EDEKA-Bio-Soja-Natur-ohne-Zucker-1L.html) | 1 l ≈ 1 kg |
+| [Sojagranulat, trocken](https://bummsgeordy.github.io/Foodie/#preise/38236) | Bio-Sojaschnetzel, 150 g | 1,99 € | 13,27 €/kg | [EDEKA24](https://www.edeka24.de/EDEKA-Bio-My-Veggie-Sojaschnetzel-150G.html) | Vergleichspreis für feines Granulat |
+| [Sonnenblumenkerne](https://bummsgeordy.github.io/Foodie/#preise/38232) | Alnatura Sonnenblumenkerne, 500 g | 2,09 € | 4,18 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Beilagen/Samen-Saaten/Alnatura-Bio-Sonnenblumenkerne-500G.html) | – |
+| [Tomaten, Konserve](https://bummsgeordy.github.io/Foodie/#preise/46102) | Bio-Tomaten in Stücken, 400 g mit Saft | 0,99 € | 2,48 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Konserven/EDEKA-Bio-Tomaten-in-Stuecken-400G.html) | – |
+| [Walnusskerne](https://bummsgeordy.github.io/Foodie/#preise/38435) | GUT&GÜNSTIG Walnusskerne, 200 g | 2,59 € | 12,95 €/kg | [EDEKA24](https://www.edeka24.de/Gut-Guenstig-Walnusskerne-200G.html) | – |
+| [Zuckermais, Dose](https://bummsgeordy.github.io/Foodie/#preise/38207) | Herzstücke Gemüsemais, 150-g-Dose | 1,19 € | 8,50 €/kg | [EDEKA24](https://www.edeka24.de/Lebensmittel/Konserven/EDEKA-Herzstuecke-Gemuesemais-150G.html) | 140 g abgetropft |
+
+### Märkte über Wolt
+
+| Lebensmittel | Preisbeispiel | Betrag | Grundpreis | Quelle | Annahme |
+|---|---|---:|---:|---|---|
+| [Alpro Skyr-Alternative ohne Zucker](https://bummsgeordy.github.io/Foodie/#preise/14) | Alpro Skyr-Alternative ohne Zucker, 400 g | 2,19 € | 5,48 €/kg | [EDEKA Gelver](https://wolt.com/de/deu/berlin/venue/edeka-gelver/items/joghurt-dessertalternativen-74) | – |
+| [Apfel](https://bummsgeordy.github.io/Foodie/#preise/38147) | Äpfel Elstar, 2 kg | 3,39 € | 1,70 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/obst-19) | – |
+| [Basilikum, frisch](https://bummsgeordy.github.io/Foodie/#preise/38178) | Basilikum, 25 g | 1,59 € | 63,60 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/krauter-sprossen-35) | – |
+| [Billie Green Salami Baguette-Style](https://bummsgeordy.github.io/Foodie/#preise/2) | Billie Green Baguette-Style, 70 g | 2,19 € | 31,29 €/kg | [EDEKA Baumschulenstraße](https://wolt.com/de/deu/berlin/venue/edeka-baumschulenstrae/items/kase-wurstalternativen-103) | – |
+| [Bratwurst, mittelgrob](https://bummsgeordy.github.io/Foodie/#preise/43119) | GUT&GÜNSTIG Bratwurst, 400 g | 4,49 € | 11,23 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/wurstchen-49) | – |
+| [Brokkoli](https://bummsgeordy.github.io/Foodie/#preise/38192) | Brokkoli, 500 g | 1,99 € | 3,98 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/kohl-staudengemuse-30) | – |
+| [Bulgur, trocken](https://bummsgeordy.github.io/Foodie/#preise/38917) | EDEKA Bulgur, 500 g | 1,79 € | 3,58 €/kg | [EDEKA Große](https://wolt.com/de/deu/osnabruck/venue/edeka-grosse/items/getreide-hulsenfruchte-228) | – |
+| [Champignons](https://bummsgeordy.github.io/Foodie/#preise/38256) | Weiße Champignons, 400 g | 2,39 € | 5,98 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/pilze-33) | – |
+| [Cheddar, mind. 50 % i. Tr.](https://bummsgeordy.github.io/Foodie/#preise/38618) | Herzstücke Cheddar 50 % i. Tr., 175 g | 2,69 € | 15,37 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/kase-75) | – |
+| [Dinkelvollkornbrötchen](https://bummsgeordy.github.io/Foodie/#preise/39608) | Dinkel-Rosenbrötchen, 70 g | 0,88 € | 12,57 €/kg | [EDEKA Haas](https://wolt.com/de/deu/villingen-schwenningen/venue/edeka-haas-9b159c/items/brotchen-baguette-ciabatta-29) | Ersatz für Dinkelvollkorn |
+| [Eisbergsalat](https://bummsgeordy.github.io/Foodie/#preise/38529) | Eisbergsalat, 1 Stück | 1,49 € | 2,98 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/salat-grunes-34) | 500 g essbarer Anteil angenommen |
+| [Erbsen, tiefgekühlt](https://bummsgeordy.github.io/Foodie/#preise/38557) | Herzstücke junge Erbsen, 450 g | 2,69 € | 5,98 €/kg | [Nah & Gut Mund](https://wolt.com/de/deu/berlin/venue/nah-gut-mund-1/items/tiefkuhl-gemuse-krauter-220) | – |
+| [Erbsendrink · vly Ungesüsst](https://bummsgeordy.github.io/Foodie/#preise/13) | vly ungesüßt, 1 l | 2,99 € | 2,99 €/l | [EDEKA Dörfer](https://wolt.com/de/deu/dortmund/venue/edeka-doerfer/items/milch-sahnealternativen-67) | – |
+| [Feta](https://bummsgeordy.github.io/Foodie/#preise/38002) | GUT&GÜNSTIG Feta, 200 g | 3,29 € | 16,45 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/mozzarella-feta-79) | – |
+| [Frischkäse · Almette Natur](https://bummsgeordy.github.io/Foodie/#preise/20) | Almette Natur, 150 g | 1,99 € | 13,27 €/kg | [EDEKA Große](https://wolt.com/de/deu/osnabruck/venue/edeka-grosse/items/frischkase-78) | – |
+| [Gouda, 48 % i. Tr.](https://bummsgeordy.github.io/Foodie/#preise/38277) | GUT&GÜNSTIG Gouda jung, 450 g | 4,59 € | 10,20 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/stuck-reibekase-77) | – |
+| [Gurke](https://bummsgeordy.github.io/Foodie/#preise/38203) | Bio-Salatgurke, 1 Stück | 1,49 € | 3,73 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/tomaten-gurke-paprika-29) | 400 g angenommen |
+| [Hackfleisch, Rind & Schwein, roh](https://bummsgeordy.github.io/Foodie/#preise/43896) | GUT&GÜNSTIG Hackfleisch gemischt, 500 g | 5,19 € | 10,38 €/kg | [EDEKA Rauch](https://wolt.com/de/deu/hanover/venue/edeka-rauch/items/rind-kalb-48) | – |
+| [Haferdrink, ungesüßt](https://bummsgeordy.github.io/Foodie/#preise/38136) | Alpro Hafer ohne Zucker, 1 l | 2,99 € | 2,99 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/milch-sahnealternativen-67) | 1 l ≈ 1 kg |
+| [Halloumi, Grillkäse](https://bummsgeordy.github.io/Foodie/#preise/38648) | Dodoni Halloumi natur, 225 g | 3,89 € | 17,29 €/kg | [EDEKA Pfersee](https://wolt.com/de/deu/augsburg/venue/edeka-pfersee/items/kasespezialitaten-81) | – |
+| [Hummus](https://bummsgeordy.github.io/Foodie/#preise/43318) | Bio-Hummus natur, 180 g | 1,89 € | 10,50 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/frische-aufstriche-92) | – |
+| [Hähnchenbrustfilet, roh](https://bummsgeordy.github.io/Foodie/#preise/38867) | GUT&GÜNSTIG Brustfilet, 600 g | 6,79 € | 11,32 €/kg | [EDEKA Georg](https://wolt.com/de/deu/frankfurt/venue/edeka-georg/items/fleisch-fisch-51) | – |
+| [Hühnerei, roh](https://bummsgeordy.github.io/Foodie/#preise/38141) | Herzstücke Freilandeier, 10 Stück | 3,69 € | 6,71 €/kg | [EDEKA Rauch](https://wolt.com/de/deu/hanover/venue/edeka-rauch/items/eier-63) | 10 × 55 g ohne Schale angenommen |
+| [Ingwer](https://bummsgeordy.github.io/Foodie/#preise/38957) | Bio-Ingwer lose, Kilopreis | 5,89 € | 5,89 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/gemuse-27) | – |
+| [Joghurt mit Magermilchpulver](https://bummsgeordy.github.io/Foodie/#preise/38605) | GUT&GÜNSTIG Joghurt mild 3,5 %, 500 g | 1,19 € | 2,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/joghurt-desserts-68) | Ähnliche Fettstufe, Rezeptur kann abweichen |
+| [Joghurt, laktosefrei](https://bummsgeordy.github.io/Foodie/#preise/38606) | Herzstücke laktosefreier Naturjoghurt 3,8 %, 500 g | 1,19 € | 2,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/joghurt-desserts-68) | – |
+| [Kartoffeln, mit Schale](https://bummsgeordy.github.io/Foodie/#preise/38587) | Kartoffeln, 2,5 kg | 2,99 € | 1,20 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/gemuse-27) | – |
+| [Kochschinken](https://bummsgeordy.github.io/Foodie/#preise/38903) | GUT&GÜNSTIG Hinterkochschinken, 200 g | 1,99 € | 9,95 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/schinken-speck-56) | – |
+| [Körniger Frischkäse](https://bummsgeordy.github.io/Foodie/#preise/38681) | Bio-Körniger Frischkäse, 150 g | 1,39 € | 9,27 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/frischkase-78) | – |
+| [Lachs, roh](https://bummsgeordy.github.io/Foodie/#preise/38440) | GUT&GÜNSTIG Lachsportionen, 2 × 125 g | 6,49 € | 25,96 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/tiefkuhl-fisch-meeresfruchte-211) | Tiefgekühlte Ware als Preisbeispiel |
+| [Magerquark](https://bummsgeordy.github.io/Foodie/#preise/38285) | GUT&GÜNSTIG Magerquark, 500 g | 1,69 € | 3,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/skyr-quark-71) | – |
+| [Möhren](https://bummsgeordy.github.io/Foodie/#preise/38211) | Möhren, 1 kg | 2,39 € | 2,39 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/gemuse-27) | – |
+| [Paprika, rot](https://bummsgeordy.github.io/Foodie/#preise/37929) | GUT&GÜNSTIG rote Paprika, 500 g | 2,69 € | 5,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/tomaten-gurke-paprika-29) | – |
+| [Pfeffer, schwarz](https://bummsgeordy.github.io/Foodie/#preise/38324) | Ostmann Pfeffer schwarz gemahlen, 100 g | 6,19 € | 61,90 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/salz-pfeffer-255) | – |
+| [Putenbrust ohne Haut, roh](https://bummsgeordy.github.io/Foodie/#preise/39114) | GUT&GÜNSTIG Putenbrustfilet, 1 kg | 9,69 € | 9,69 €/kg | [EDEKA Am Treff](https://wolt.com/de/deu/halle-saale/venue/edeka-am-treff/items/fleisch-fisch-45) | – |
+| [Rapsöl](https://bummsgeordy.github.io/Foodie/#preise/38746) | Bio-Rapsöl, 500 ml | 1,89 € | 4,11 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/saucen-ole-gewurze-247) | 500 ml ≈ 460 g |
+| [Rinderhack, roh](https://bummsgeordy.github.io/Foodie/#preise/41981) | GUT&GÜNSTIG Rinderhack, 500 g | 6,29 € | 12,58 €/kg | [EDEKA Dörflinger](https://wolt.com/de/deu/ulm/venue/edeka-doerflinger/items/rind-kalb-47) | – |
+| [Rindersalami](https://bummsgeordy.github.io/Foodie/#preise/43597) | Bio Lust Rindersalami, 80 g | 4,19 € | 52,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/aufschnitt-53) | Bio-Aufschnitt als Preisbeispiel |
+| [Rindersteak, Rücken, roh](https://bummsgeordy.github.io/Foodie/#preise/39213) | Maredo Rumpsteak, 300 g | 13,90 € | 46,33 €/kg | [EDEKA Shariat](https://wolt.com/de/deu/dusseldorf/venue/edeka-shariat-1/items/rind-kalb-95) | Markensteak aus dem Rücken |
+| [Roggenvollkornbrot](https://bummsgeordy.github.io/Foodie/#preise/38110) | Harry Roggenvollkornbrot, 500 g | 2,59 € | 5,18 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/geschnittenes-brot-toast-39) | – |
+| [Schweinefilet, Medaillon, roh](https://bummsgeordy.github.io/Foodie/#preise/38825) | Schweinefilet lang, Kilopreis | 20,99 € | 20,99 €/kg | [EDEKA Schatz Miraustraße](https://wolt.com/de/deu/berlin/venue/edeka-schatz-miraustrae/items/schwein-52) | – |
+| [Seeberger Fava-Mix](https://bummsgeordy.github.io/Foodie/#preise/4) | Seeberger Crunchy Fava-Snack, 125 g | 3,99 € | 31,92 €/kg | [EDEKA Essberg](https://wolt.com/de/deu/hanover/venue/edeka-essberg23/items/gewurzte-nusse-202) | – |
+| [Senf, mittelscharf](https://bummsgeordy.github.io/Foodie/#preise/38318) | Born Senf mittelscharf, 200 ml | 1,19 € | 5,95 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/senf-grillsaucen-250) | 200 ml ≈ 200 g |
+| [Skyr natur](https://bummsgeordy.github.io/Foodie/#preise/38683) | GUT&GÜNSTIG Skyr natur, 500 g | 1,79 € | 3,58 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/joghurt-desserts-68) | – |
+| [Sojadrink, angereichert](https://bummsgeordy.github.io/Foodie/#preise/38969) | Alpro Soja ohne Zucker, 1 l | 2,99 € | 2,99 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/milch-sahnealternativen-67) | Preismodell für angereicherte Sorte · 1 l ≈ 1 kg |
+| [Sojajoghurt, ungesüßt](https://bummsgeordy.github.io/Foodie/#preise/38240) | Alpro Soja ohne Zucker, 400 g | 2,89 € | 7,23 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/joghurt-dessertalternativen-74) | – |
+| [Spinat](https://bummsgeordy.github.io/Foodie/#preise/38433) | Blattspinat, 500 g | 2,99 € | 5,98 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/salat-grunes-34) | – |
+| [Tofu natur](https://bummsgeordy.github.io/Foodie/#preise/37935) | Bio-Tofu natur, 2 × 200 g | 2,99 € | 7,48 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/tofu-fleischalternativen-100) | – |
+| [Tomaten](https://bummsgeordy.github.io/Foodie/#preise/38205) | Tomaten, 500 g | 2,19 € | 4,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/tomaten-gurke-paprika-29) | – |
+| [Violife Würzig, Kokosölbasis](https://bummsgeordy.github.io/Foodie/#preise/15) | Violife Cheddargeschmack, 140 g | 2,49 € | 17,79 €/kg | [EDEKA Turgut](https://wolt.com/de/deu/munich/venue/edeka-turgut/items/wurst-kasealternativen-60) | Ähnliche Sorte als Preisbeispiel |
+| [Vollkornnudeln, trocken](https://bummsgeordy.github.io/Foodie/#preise/37922) | Bio-Vollkornpenne, 500 g | 1,19 € | 2,38 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/vorratsschrank-225) | Auch für Vollkornspaghetti angesetzt |
+| [Vollmilch, 3,5 %](https://bummsgeordy.github.io/Foodie/#preise/38263) | GUT&GÜNSTIG frische Vollmilch, 1 l | 1,29 € | 1,29 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/milch-64) | 1 l ≈ 1 kg |
+| [Vollmilch, laktosefrei](https://bummsgeordy.github.io/Foodie/#preise/38596) | Herzstücke laktosefreie H-Vollmilch, 1 l | 1,69 € | 1,69 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/milch-64) | 1 l ≈ 1 kg |
+| [Weizenbrötchen](https://bummsgeordy.github.io/Foodie/#preise/38113) | GUT&GÜNSTIG Kaiserbrötchen, 4 Stück à 55 g | 1,09 € | 4,95 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/backwaren-37) | – |
+| [Zwiebel](https://bummsgeordy.github.io/Foodie/#preise/38201) | Zwiebeln, 2 kg | 2,39 € | 1,20 €/kg | [EDEKA Weiß](https://wolt.com/de/deu/berlin/venue/edeka-wei/items/zwiebeln-lauch-knoblauch-32) | – |
+
+### EDEKA-Prospekt
+
+| Lebensmittel | Preisbeispiel | Betrag | Grundpreis | Quelle | Annahme |
+|---|---|---:|---:|---|---|
+| [Hähnchenoberkeule mit Haut, roh](https://bummsgeordy.github.io/Foodie/#preise/39116) | Pollo Fino mit Haut ohne Knochen, 100 g | 0,79 € | 7,90 €/kg | [EDEKA Sonnenburg](https://www.edekasonnenburg.de/wp-content/uploads/2026/11/EDEKA-Sonnenburg-Prospekt-KW46-2026.pdf#page=5) | Angebot EDEKA Sonnenburg, KW 46/2026 |
+
+### Weitere Shops
+
+| Lebensmittel | Preisbeispiel | Betrag | Grundpreis | Quelle | Annahme |
+|---|---|---:|---:|---|---|
+| [Ackerbohnen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38570) | Garrido Dicke Bohnen mit Schale, 800 g | 5,99 € | 7,49 €/kg | [topkar.de](https://www.topkar.de/collections/alle-produkte/products/garrido-dicke-bohnen-getrocknet-mit-schale-19366) | – |
+| [Bohnenaufstrich · Nabio Bayerische Art](https://bummsgeordy.github.io/Foodie/#preise/12) | Nabio Bayerische Art, 135 g | 2,69 € | 19,93 €/kg | [taleoo.de](https://taleoo.de/nabio/) | Regulärer Vergleichspreis |
+| [Erbsenmehl](https://bummsgeordy.github.io/Foodie/#preise/38960) | Gelbes Erbsenmehl, 1 kg | 6,50 € | 6,50 €/kg | [wagnermuehle.shop](https://www.wagnermuehle.shop/p/erbsenmehl-gelb-1-kg) | – |
+| [Erbsenproteinisolat · nu3](https://bummsgeordy.github.io/Foodie/#preise/16) | nu3 Bio-Erbsenprotein, 170 g | 6,99 € | 41,12 €/kg | [shop-apotheke.com](https://www.shop-apotheke.com/fitness/8101157/nu3-premium-vegan-protein-erbse.htm) | UVP statt Aktionspreis |
+| [KoRo Favabohnen Jalapeño](https://bummsgeordy.github.io/Foodie/#preise/5) | KoRo Favabohnen Jalapeño, 500 g | 9,50 € | 19,00 €/kg | [korodrogerie.de](https://www.korodrogerie.de/geroestete-favabohnen-jalapeno-500-g) | – |
+| [KoRo Kichererbsen, geröstet](https://bummsgeordy.github.io/Foodie/#preise/10) | KoRo geröstete Kichererbsen, 1 kg | 12,00 € | 12,00 €/kg | [korodrogerie.de](https://www.korodrogerie.de/kichererbsen-geroestet-und-gesalzen-1-kg) | – |
+| [KoRo schwarze Sojabohnen, geröstet](https://bummsgeordy.github.io/Foodie/#preise/11) | KoRo schwarze Sojabohnen, 750 g | 14,00 € | 18,67 €/kg | [korodrogerie.de](https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g) | – |
+| [Linsenpasta · dmBio, trocken](https://bummsgeordy.github.io/Foodie/#preise/8) | dmBio Linsenfusilli, 300 g | 1,85 € | 6,17 €/kg | [dm.de](https://www.dm.de/p/d/1517830/dmbio-nudeln-fusilli-aus-roten-linsen) | – |
+| [Lupinenmehl](https://bummsgeordy.github.io/Foodie/#preise/38959) | Lupinenmehl, 250 g | 3,99 € | 15,96 €/kg | [oekobox-online.de](https://oekobox-online.de/v3/shop/gemuesegaertner/s2/C5.0.243C/item.jsp?id=30572) | – |
+| [Molkenprotein · Naduria, neutral](https://bummsgeordy.github.io/Foodie/#preise/18) | Naduria Whey neutral, 300 g | 11,95 € | 39,83 €/kg | [dm.de](https://www.dm.de/p/d/1562887/naduria-whey-proteinpulver-geschmacksneutral-ungesuesst) | – |
+| [Seidentofu](https://bummsgeordy.github.io/Foodie/#preise/37936) | Seidentofu, 400 g | 3,19 € | 7,98 €/kg | [abokiste.de](https://www.abokiste.de/produkte/detail/1954/seidentofu) | – |
+| [Seitan](https://bummsgeordy.github.io/Foodie/#preise/40199) | Seitan natur, 200 g | 3,99 € | 19,95 €/kg | [regionalwert-frischekiste.de](https://www.regionalwert-frischekiste.de/p/seitan-natur-10570) | – |
+| [Seitanaufschnitt · Wheaty Seitami](https://bummsgeordy.github.io/Foodie/#preise/9) | Wheaty Seitami, 100 g | 2,99 € | 29,90 €/kg | [gut-wilhelmsdorf.de](https://www.gut-wilhelmsdorf.de/p/wheaty-veganer-aufschnitt-seitami-37144) | – |
+| [Sojaproteinisolat · Bulk, aromatisiert](https://bummsgeordy.github.io/Foodie/#preise/17) | Bulk Sojaprotein-Isolat | 24,99 € | 24,99 €/kg | [bulk.com](https://www.bulk.com/de/products/soja-protein-isolat-90-de/bpb-spi9-0000) | Regulärer Preis, 1-kg-Auswahl angenommen |
+| [Taifun Räuchertofu Klassik](https://bummsgeordy.github.io/Foodie/#preise/1) | Taifun Räuchertofu Klassik, 200 g | 3,09 € | 15,45 €/kg | [erdreich-bio.de](https://shop.erdreich-bio.de/produkte/detail/2338/raeuchertofu-klassik-200g) | – |
+| [Taifun Tofu natur](https://bummsgeordy.github.io/Foodie/#preise/7) | Taifun Tofu natur, 200 g | 1,99 € | 9,95 €/kg | [plantful.de](https://plantful.de/Taifun-Tofu-Natur-Bio-200-g) | – |
+| [Tempeh natur · Vagabohne](https://bummsgeordy.github.io/Foodie/#preise/6) | Vagabohne Bio-Tempeh Natur, 200 g | 3,99 € | 19,95 €/kg | [vagabohne.de](https://vagabohne.de/products/bio-tempeh-aus-sojabohnen-natur-1) | – |
+
+### SupermarktCheck
+
+| Lebensmittel | Preisbeispiel | Betrag | Grundpreis | Quelle | Annahme |
+|---|---|---:|---:|---|---|
+| [BIO Curry mild, Gewürzmischung](https://bummsgeordy.github.io/Foodie/#preise/22) | Rinatura Curry mild, 50 g | 2,29 € | 45,80 €/kg | [SupermarktCheck](https://www.supermarktcheck.de/product/28890-rinatura-bio-curry) | Ähnliche Mischung, gemeldeter Marktkauf-Preis |
+| [Dinkelvollkornbrot · Mestemacher](https://bummsgeordy.github.io/Foodie/#preise/19) | Mestemacher Dinkel & Grünkern, 500 g | 2,19 € | 4,38 €/kg | [SupermarktCheck](https://www.supermarktcheck.de/edeka-center/sortiment/dinkelbrot/) | Ähnliches Brot, gemeldeter EDEKA-Center-Preis |
+| [Weiße Bohnen · d’aucy, Dose](https://bummsgeordy.github.io/Foodie/#preise/21) | d’aucy Weiße Bohnen, Preis je Dose | 0,89 € | 3,56 €/kg | [SupermarktCheck](https://www.supermarktcheck.de/kaufland/sortiment/hersteller/daucy/) | Kaufland-Meldung, 250 g abgetropft angenommen |
+
+### Aus dem Einkaufspreis abgeleitete Schätzungen
+
+Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahme für die Preisrechnung. Bei Hülsenfrüchten ist der Faktor 2,25 eine [Faustregel aus Abb. 5, S. 10 des Hörbuch-Begleithefts von Niko Rittenau](https://www.nikorittenau.com/wp-content/uploads/2020/12/VKA_Hoerbuch_Abb_A-Booklet.pdf#page=10). Der tatsächliche Garverlust bzw. die Wasseraufnahme hängen von Produkt und Zubereitung ab.
+
+| Gegartes Lebensmittel | Preisbasis | Eingesetzt | Gegart | Grundpreis gegart |
+|---|---|---:|---:|---:|
+| [Rinderhack · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/45117) | [Rinderhack, roh](https://bummsgeordy.github.io/Foodie/#preise/41981) | 125 g | 90 g | 17,47 €/kg |
+| [Rinderhack · Grill](https://bummsgeordy.github.io/Foodie/#preise/44480) | [Rinderhack, roh](https://bummsgeordy.github.io/Foodie/#preise/41981) | 125 g | 95 g | 16,55 €/kg |
+| [Hackfleisch, Rind & Schwein · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/46093) | [Hackfleisch, Rind & Schwein, roh](https://bummsgeordy.github.io/Foodie/#preise/43896) | 125 g | 90 g | 14,42 €/kg |
+| [Rindersteak, Rücken · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/41307) | [Rindersteak, Rücken, roh](https://bummsgeordy.github.io/Foodie/#preise/39213) | 200 g | 150 g | 61,77 €/kg |
+| [Rindersteak, Rücken · Grill](https://bummsgeordy.github.io/Foodie/#preise/39798) | [Rindersteak, Rücken, roh](https://bummsgeordy.github.io/Foodie/#preise/39213) | 200 g | 160 g | 57,91 €/kg |
+| [Rindersteak, Rücken · Ofen](https://bummsgeordy.github.io/Foodie/#preise/42627) | [Rindersteak, Rücken, roh](https://bummsgeordy.github.io/Foodie/#preise/39213) | 200 g | 150 g | 61,77 €/kg |
+| [Hähnchenbrustfilet · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/42636) | [Hähnchenbrustfilet, roh](https://bummsgeordy.github.io/Foodie/#preise/38867) | 150 g | 115 g | 14,77 €/kg |
+| [Hähnchenbrustfilet · Grill](https://bummsgeordy.github.io/Foodie/#preise/41675) | [Hähnchenbrustfilet, roh](https://bummsgeordy.github.io/Foodie/#preise/38867) | 150 g | 115 g | 14,77 €/kg |
+| [Hähnchenbrustfilet · Ofen](https://bummsgeordy.github.io/Foodie/#preise/41493) | [Hähnchenbrustfilet, roh](https://bummsgeordy.github.io/Foodie/#preise/38867) | 150 g | 110 g | 15,44 €/kg |
+| [Hähnchenbrustfilet · Gekocht](https://bummsgeordy.github.io/Foodie/#preise/41255) | [Hähnchenbrustfilet, roh](https://bummsgeordy.github.io/Foodie/#preise/38867) | 150 g | 135 g | 12,58 €/kg |
+| [Hähnchenoberkeule mit Haut · Ofen](https://bummsgeordy.github.io/Foodie/#preise/42020) | [Hähnchenoberkeule mit Haut, roh](https://bummsgeordy.github.io/Foodie/#preise/39116) | 150 g | 105 g | 11,29 €/kg |
+| [Putenbrust ohne Haut · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/42372) | [Putenbrust ohne Haut, roh](https://bummsgeordy.github.io/Foodie/#preise/39114) | 150 g | 110 g | 13,21 €/kg |
+| [Schweinefilet, Medaillon · Pfanne](https://bummsgeordy.github.io/Foodie/#preise/39702) | [Schweinefilet, Medaillon, roh](https://bummsgeordy.github.io/Foodie/#preise/38825) | 120 g | 95 g | 26,51 €/kg |
+| [Schweinefilet, Medaillon · Grill](https://bummsgeordy.github.io/Foodie/#preise/39343) | [Schweinefilet, Medaillon, roh](https://bummsgeordy.github.io/Foodie/#preise/38825) | 120 g | 95 g | 26,51 €/kg |
+| [Lachs · Ofen](https://bummsgeordy.github.io/Foodie/#preise/41398) | [Lachs, roh](https://bummsgeordy.github.io/Foodie/#preise/38440) | 125 g | 110 g | 29,50 €/kg |
+| [Lachs · Gedünstet](https://bummsgeordy.github.io/Foodie/#preise/42704) | [Lachs, roh](https://bummsgeordy.github.io/Foodie/#preise/38440) | 125 g | 115 g | 28,22 €/kg |
+| [Bratwurst, mittelgrob · Grill](https://bummsgeordy.github.io/Foodie/#preise/46038) | [Bratwurst, mittelgrob](https://bummsgeordy.github.io/Foodie/#preise/43119) | 100 g | 90 g | 12,48 €/kg |
+| [Rote Linsen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/41008) | [Linsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38575) | 100 g | 225 g | 1,32 €/kg |
+| [Kichererbsen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/42409) | [Kichererbsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38579) | 100 g | 225 g | 1,32 €/kg |
+| [Kidneybohnen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/40096) | [Kidneybohnen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38571) | 100 g | 225 g | 2,21 €/kg |
