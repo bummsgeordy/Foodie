@@ -27,7 +27,7 @@
 | [Protein DIAAS calculator](https://www.diaas-calculator.com/protein-diaas-and-carbon-footprint-calculator) | Interaktiver Vergleich von Mischungen und Klimawerten, Muster über drei Jahre, unterschiedliche Kennzeichnung von DIAAS und PDCAAS, teils AGRIBALYSE 3.1.1. Als Bedienbeispiel und externe Vertiefung genutzt. Die Zahlen in Foodie stammen aus den jeweiligen Originalquellen. |
 | [BLS 4.0, MRI](https://blsdb.de/download) · [Einzelbelege](LEBENSMITTEL.md) | Ergänzt wurden Fett, verfügbare Kohlenhydrate, Zucker, Vitamin D, B₂, Folat-Äquivalente, B₁₂, Natrium, Kalium, Magnesium, Phosphor, Zink, Iodid, α-Linolensäure, Cholesterin und elf Aminosäuren. Quellenmethoden reichen von Analyse bis Rezept- und Musterberechnung. Iodid ist die ausgewiesene BLS-Größe. Selen wird hier nicht beziffert. |
 
-Bei allen 57 BLS-Zeilen wurden Identifikator, Code und Protein mit der Ausgangstabelle abgeglichen. Die Zahlen beziehen sich auf den jeweiligen Zustand. Fehlende Angaben, Spuren, Werte unterhalb der Nachweisgrenze (LOD) oder Bestimmungsgrenze (LOQ) bleiben in der Anwendung leer. Eine explizite Zahl 0 bleibt erhalten, auch wenn sie im BLS rechnerisch abgeleitet ist. Einzelmethoden stehen jeweils im BLS. Die Methodenangabe in der CSV fasst die elf Aminosäurefelder zusammen.
+Die 97 BLS-Zeilen verweisen mit Identifikator und Code auf die jeweilige BLS-Variante. Die Zahlen beziehen sich auf den jeweiligen Zustand. Fehlende Angaben, Spuren, Werte unterhalb der Nachweisgrenze (LOD) oder Bestimmungsgrenze (LOQ) bleiben in der Anwendung leer. Eine explizite Zahl 0 bleibt erhalten, auch wenn sie im BLS rechnerisch abgeleitet ist. Einzelmethoden stehen jeweils im BLS. Die Methodenangabe in der CSV fasst die elf Aminosäurefelder zusammen.
 
 ### Umwelt und Lieferketten
 
@@ -75,11 +75,11 @@ Die folgenden Angebote sind Recherchewege. Sie liefern keine stillen Ersatzwerte
 
 **Max Rubner-Institut (2025).** Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank. Karlsruhe. [Originaldaten und Lizenz](https://blsdb.de/download) · [DOI 10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-57 Datensätze stammen aus dem BLS. Erfasst sind Energie, Protein, Ballaststoffe, Salz, gesättigte Fettsäuren, Calcium und Eisen je 100 g essbarer Anteil. Die BLS-Seiten nennen je Nährstoff auch die Datenherkunft, etwa Analyse, Aggregation oder Formelberechnung.
+97 Datensätze stammen aus dem BLS. Erfasst sind Energie, Protein, Ballaststoffe, Salz, gesättigte Fettsäuren, Calcium und Eisen je 100 g essbarer Anteil. Die BLS-Seiten nennen je Nährstoff auch die Datenherkunft, etwa Analyse, Aggregation oder Formelberechnung.
 
 **So prüfst du eine Angabe.** Suche im [Belegregister](LEBENSMITTEL.md) nach Tofu natur. Öffne [H861000](https://blsdb.de/food?foodId=37935) und gehe zum Nährstoffgehalt je 100 g. Dort sind 15,51 g Protein und 115 kcal hinterlegt. In der prozentualen Energieverteilung steht eine andere Zahl. Beide Angaben haben unterschiedliche Nenner. Falls ein Direktlink nicht funktioniert, suche den BLS-Code in der [Datenbank](https://blsdb.de/) oder im Download der Version 4.0.
 
-**21 Produktbeispiele.** Die Verweise im Register führen zur jeweiligen Nährwerttabelle. Bei Seeberger und Nabio dienen REWE, bei nu3 die Shop Apotheke und bei weiteren Eigen- oder Handelsmarken die verlinkten Sortimentsseiten als Beleg. Für die verwendete Packung bitte Geschmacksrichtung und Bezugsmenge prüfen. Produktbeispiele stellen keine Bewertung der Marke dar.
+**22 Produktbeispiele.** Die Verweise im Register führen zur jeweiligen Nährwerttabelle. Bei Seeberger und Nabio dienen REWE, bei nu3 die Shop Apotheke und bei weiteren Eigen- oder Handelsmarken die verlinkten Sortimentsseiten als Beleg. Für die verwendete Packung bitte Geschmacksrichtung und Bezugsmenge prüfen. Produktbeispiele stellen keine Bewertung der Marke dar.
 
 | Besonderheit | Beleg und Entscheidung |
 |---|---|
@@ -102,9 +102,9 @@ Das Projekt kürzt Bezeichnungen, wählt Datensätze und Nährstoffe aus, rechne
 | [Kapitel 3, S. 5–7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=5) | Bilanzgrenzen, Bezugsgröße, Importmix, Transport, Landnutzungsänderungen und Gewichtung der Umweltindikatoren |
 | [Tabelle 1, S. 8–10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8) | Obst, Gemüse, Hülsenfrüchte, Leinsamen und unterschiedliche Verarbeitungszustände |
 | [Tabelle 2, S. 11–12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) | Milch, Milchprodukte, Eier und pflanzliche Alternativen |
-| [Tabelle 3, S. 13–14](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) | Lupinenmehl, Seitan, Sojagranulat, Tempeh und Tofu |
+| [Tabelle 3, S. 13–14](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) | Rind, Schwein, Hähnchen, Fisch aus Aquakultur, Wurst, Lupinenmehl, Seitan, Sojagranulat, Tempeh und Tofu |
 | [Tabelle 4, S. 15–16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) | Getreide, Öle, Sonnenblumenkerne, Erdnussbutter und Brot |
-| [Tabelle 7, S. 19–20](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie für 19 Einträge. |
+| [Tabelle 7, S. 19–20](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie für 27 Einträge. |
 | [Kapitel 4.3, S. 21](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=21) | Interpretation, angemessene Vergleichsgrößen und Grenzen bei Verhaltensänderungen |
 
 **Beispiel Saison und Anbau.** [Tabelle 1, Nr. 71–76](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) unterscheidet 0,3 kg CO₂e/kg für saisonale deutsche Tomaten, 0,4 für südeuropäische Freilandware und 2,9 für deutsche Winterware aus beheizten Gewächshäusern. Die Datenbank verwendet für „Tomaten“ 0,8 aus Nr. 71, den Jahresdurchschnitt. Das Herkunftsland allein reicht zur Einschätzung nicht aus.
@@ -149,3 +149,66 @@ Hier sind Herkunftsangaben, Risikohinweise und Prüffragen getrennt. Es liegen k
 2. Bezugsgröße prüfen. 100 g essbarer Anteil, 100 g Verkaufsgewicht und 100 ml können zu unterschiedlichen Ergebnissen führen.
 3. Bei Umweltfaktoren die Systemgrenze prüfen. Ein Wert am Hoftor und ein Wert an der Supermarktkasse beantworten unterschiedliche Fragen.
 4. Eine unklare Angabe im Zweifel offenlassen. Bei einem Fehler bitte [ein Issue mit Datum, Link und Einheit](https://github.com/bummsgeordy/Foodie/issues/new) erstellen.
+
+
+## Ergänzungen für Fleisch, Fisch und Hauptgerichte
+
+In [LEBENSMITTEL.md](LEBENSMITTEL.md) führt jede Zeile direkt zum Datensatz, darunter die Garzustände von Rinderhack, gemischtem Hack, Rindersteak, Hähnchen, Pute, Schweinefilet, Lachs und Bratwurst. Der BLS ist die Nährwertquelle. Der ifeu-Bericht beschreibt den Fußabdruck bis zur Kasse, einschließlich der vorgelagerten Produktionsschritte. Für gegarte Gewichte setzt die App keinen pauschalen Umrechnungsfaktor an. Bei Rindfleisch und Hack weist die Studie auf erhebliche Unterschiede je nach Produktionssystem hin. Die Portionsgrößen sind redaktionelle Beispiele.
+
+[Currymischung, DATA NatuRe](https://www.datanature.de/produktdetails/bio-curry-mild-in-einer-kompostierbaren-tute-cceb73a06e67) · GTIN 4260404393283. Für Ballaststoffe fehlen Zahlen. Bei Lachs roh weist der BLS Ballaststoffe unter der Nachweisgrenze aus. Beide Fälle werden bei der Rezeptanzeige als unvollständig markiert.
+
+### Ernährung, Hygiene, Herkunft und Arbeit
+
+- [DGE · Fleisch und Wurst](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fleisch-und-wurst/)
+- [BfR · Küchenhygiene](https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden)
+- [DGE · Ballaststoffe](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Ballaststoffe-2021.pdf#page=4)
+- [DGE · Salz](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/)
+- [BMAS · Arbeitsschutz in der Fleischindustrie](https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/arbeitsschutzkontrollgesetz.html)
+- [Haltungsform und Tierwohl](https://www.verbraucherzentrale.de/wissen/lebensmittel/lebensmittelproduktion/von-haltungsform-bis-tierwohl-alles-zur-tierhaltungskennzeichnung-25484)
+- [Herkunft und Erzeugercode](https://www.verbraucherzentrale.de/wissen/lebensmittel/kennzeichnung-und-inhaltsstoffe/herkunft-von-lebensmitteln-woher-kommen-fleisch-eier-obst-5431)
+- [Fischerei und Aquakultur](https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/nachhaltigkeit/nachhaltigen-fisch-kaufen-nicht-nur-auf-die-fischart-kommt-es-an-69647)
+
+Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte haben keinen festgelegten Erzeuger. Es lassen sich keine tatsächlichen Löhne, Verstöße, Haltungsbedingungen oder Siegel zuschreiben.
+
+### Zutatenpreise für die 15 Varianten
+
+Preisbeispiele aus öffentlich zugänglichen Angebots- und Sortimentsseiten, abgerufen im Dezember 2026. Abweichungen zwischen Regionen, Aktionszeiträumen, verschiedenen Marken und Packungsgrößen sind zu erwarten. Halloumi basiert auf einer gemeldeten Preisangabe. Sojaschnetzel dienen als Preisbeispiel für trockenes Granulat, Parboiled-Reis für weißen Reis und tiefgekühlter Lachs für das Filet. 2,99 € für zehn Eier bei 55 g essbarer Masse je Ei ergeben rund 5,44 €/kg. Die Auswahl der Preisbelege ändert die Nährwertquellen der Zutaten nicht.
+
+| Zutat und Bezug | Beispiel in €/kg | Grundlage |
+|---|---:|---|
+| BIO Curry mild, Gewürzmischung | 55,00 | Rechenannahme |
+| Basilikum, frisch | 60,00 | Rechenannahme |
+| Brokkoli | 3,50 | Rechenannahme |
+| Champignons | 5,00 | Rechenannahme |
+| Eisbergsalat | 3,00 | Rechenannahme |
+| Erbsen, tiefgekühlt | 2,60 | Rechenannahme |
+| Erdnussmus | 7,00 | [Erdnussmus · 250 g](https://www.dm.de/p/d/1446281/dmbio-erdnussmus) |
+| Gouda, 48 % i. Tr. | 9,53 | [Gouda · 450 g](https://www.aldi-sued.de/produkte/kaese/hartkaese-stueckkaese/k/1588161425467088) |
+| Gurke | 2,50 | Rechenannahme |
+| Haferflocken | 1,55 | [Haferflocken · 1 kg](https://www.dm.de/p/d/1442821/dmbio-haferflocken-feinblatt) |
+| Halloumi, Grillkäse | 11,51 | [Halloumi · 225 g, gemeldeter Preis](https://www.supermarktcheck.de/rewe/sortiment/halloumi/) |
+| Hähnchenbrustfilet, roh | 11,32 | [Hähnchenbrust · 600 g](https://www.aldi-sued.de/suchergebnisse?q=h%C3%A4hnchen+brustfilet) |
+| Hühnerei, roh | 5,44 | [10 Eier · à 55 g ohne Schale](https://www.aldi-sued.de/produkt/landfreude-eier-aus-freilandhaltung-10er-packung-000000000000205265) |
+| Ingwer | 9,00 | Rechenannahme |
+| Jodsalz | 1,20 | Rechenannahme |
+| Kartoffeln, mit Schale | 1,60 | Rechenannahme |
+| Kichererbsen, Dose | 3,50 | Rechenannahme |
+| Lachs, roh | 19,96 | [Lachs · 250 g, TK](https://www.aldi-sued.de/produkt/golden-seafood-lachsfilets-250-g-000000000000191385) |
+| Linsen, trocken | 5,70 | [Grüne Linsen · 500 g](https://www.dm.de/p/d/3145654/dmbio-gruene-linsen) |
+| Möhren | 1,50 | Rechenannahme |
+| Pfeffer, schwarz | 35,00 | Rechenannahme |
+| Rapsöl | 2,50 | Rechenannahme |
+| Reis, weiß, trocken | 2,35 | [Parboiled-Reis · 1 kg](https://www.dm.de/p/d/1454973/dmbio-langkornreis-parboiled) |
+| Rinderhack, roh | 11,58 | [Rinderhack · 500 g](https://www.aldi-sued.de/produkte/fleisch-fisch/hackfleisch/k/1588161425467061) |
+| Rindersteak, Rücken, roh | 26,49 | [Rumpsteak · kg-Preis](https://www.aldi-nord.de/produkt/rumpsteak-1045148.html) |
+| Seitan | 19,95 | [Seitan · 200 g](https://www.regionalwert-frischekiste.de/p/seitan-natur-10570?i=19&path=%2Fn_22%2Fg_39%2Fsg_38) |
+| Senf, mittelscharf | 4,00 | Rechenannahme |
+| Sojagranulat, trocken | 11,67 | [Sojaschnetzel · 150 g](https://www.dm.de/p/d/1454977/dmbio-soja-schnetzel) |
+| Spinat | 8,00 | Rechenannahme |
+| Tofu natur | 5,73 | [Naturtofu · 400 g](https://www.aldi-sued.de/produkte/vegetarisch-vegan/tofu-falafel-gemuesebaellchen/k/1588161425467046) |
+| Tomaten | 3,50 | Rechenannahme |
+| Tomaten, Konserve | 1,63 | [Tomatenstücke · 400 g](https://www.dm.de/p/d/1440255/dmbio-tomatenstuecke-natur) |
+| Vollkornnudeln, trocken | 1,70 | [Vollkornspaghetti · 500 g](https://www.dm.de/p/d/1439640/dmbio-nudeln-spaghetti-aus-vollkorn-no-3) |
+| Weizenbrötchen | 5,00 | Rechenannahme |
+| Zuckermais, Dose | 3,80 | Rechenannahme |
+| Zwiebel | 1,50 | Rechenannahme |

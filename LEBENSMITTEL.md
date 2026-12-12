@@ -1,4 +1,4 @@
-# Belegregister für 78 Lebensmittel
+# Belegregister für 119 Lebensmittel
 
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
 
@@ -12,16 +12,16 @@
 
 | Datenart | Einträge |
 |---|---:|
-| BLS 4.0 | 57 |
-| Produkt- und Handelsseiten | 21 |
-| Passende Klimakategorie | 21 |
-| Klima-Ersatzwert | 24 |
-| Ohne Klimawert | 33 |
-| Mit Fünf Umweltwerte | 19 |
+| BLS 4.0 | 97 |
+| Produkt- und Handelsseiten | 22 |
+| Passende Klimakategorie | 24 |
+| Klima-Ersatzwert | 38 |
+| Ohne Klimawert | 57 |
+| Mit fünf Umweltwerten | 27 |
 
 ## Nach Lebensmittelgruppe
 
-[Aufschnitt](#gruppe-1) · [Getreide & Brot](#gruppe-2) · [Hülsenfrüchte](#gruppe-3) · [Milch & Ei](#gruppe-4) · [Nüsse, Saaten & Öl](#gruppe-5) · [Obst & Gemüse](#gruppe-6) · [Pflanzliche Alternativen](#gruppe-7) · [Proteinpulver](#gruppe-8) · [Snacks](#gruppe-9) · [Soja & Seitan](#gruppe-10)
+[Aufschnitt](#gruppe-1) · [Fisch](#gruppe-2) · [Fleisch](#gruppe-3) · [Geflügel](#gruppe-4) · [Getreide & Brot](#gruppe-5) · [Hülsenfrüchte](#gruppe-6) · [Milch & Ei](#gruppe-7) · [Nüsse, Saaten & Öl](#gruppe-8) · [Obst & Gemüse](#gruppe-9) · [Pflanzliche Alternativen](#gruppe-10) · [Proteinpulver](#gruppe-11) · [Snacks](#gruppe-12) · [Soja & Seitan](#gruppe-13) · [Wurst & Schinken](#gruppe-14) · [Würzen](#gruppe-15)
 
 <a name="gruppe-1"></a>
 
@@ -33,6 +33,51 @@
 | Seitanaufschnitt · Wheaty Seitami | [Produkt](https://www.wheaty.de/produkt/vegane-salami/) | 30,0 / 250 | – | – | Offen. Ballaststoffe laut Grünem Boten |
 
 <a name="gruppe-2"></a>
+
+## Fisch
+
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
+|---|---|---:|---|---|---|
+| Lachs · Gedünstet | [T410052](https://blsdb.de/food?foodId=42704) | 17,4 / 163 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Lachs · Ofen | [T410062](https://blsdb.de/food?foodId=41398) | 22,8 / 198 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Lachs, roh | [T410100](https://blsdb.de/food?foodId=38440) | 19,9 / 180 | [3-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 5,1 | [7-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Fisch aus Aquakultur im Durchschnitt, hier als Zuchtlachs gerechnet. Ballaststoffe unter Nachweisgrenze. 100 g in einer Bowl, 125 g als halbe 250-g-Packung oder 180 g großes Filet. |
+
+<a name="gruppe-3"></a>
+
+## Fleisch
+
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
+|---|---|---:|---|---|---|
+| Hackfleisch, Rind & Schwein · Pfanne | [U050182](https://blsdb.de/food?foodId=46093) | 27,1 / 333 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hackfleisch, Rind & Schwein, roh | [U050100](https://blsdb.de/food?foodId=43896) | 18,8 / 236 | [3-16 + 3-19](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 6,9 | – | Modell aus 50 % Rinderhack und 50 % Schweinefleisch. 100 g pro Portion Bolognese oder 125–150 g Hack für Frikadellen. |
+| Rinderhack · Grill | [U011172](https://blsdb.de/food?foodId=44480) | 26,2 / 303 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Rinderhack · Pfanne | [U010182](https://blsdb.de/food?foodId=45117) | 26,6 / 303 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Rinderhack, roh | [U010100](https://blsdb.de/food?foodId=41981) | 19,1 / 224 | [3-16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 9,2 | [7-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend. 100 g für eine Sauce, 125 g für ein Patty oder 150 g für ein großes Patty. |
+| Rindersteak, Rücken · Grill | [U131172](https://blsdb.de/food?foodId=39798) | 26,3 / 151 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Rindersteak, Rücken · Ofen | [U131162](https://blsdb.de/food?foodId=42627) | 29,5 / 162 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Rindersteak, Rücken · Pfanne | [U131182](https://blsdb.de/food?foodId=41307) | 29,1 / 166 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Rindersteak, Rücken, roh | [U131100](https://blsdb.de/food?foodId=39213) | 22,4 / 130 | [3-14](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 13,6 | [7-26](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Rindfleisch im Durchschnitt, kein spezieller Rückenwert. 150 g kleines Steak, 200 g als Hauptstück oder 250 g als großes Steak. |
+| Schweinefilet, Medaillon · Grill | [U511172](https://blsdb.de/food?foodId=39343) | 28,7 / 128 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Schweinefilet, Medaillon · Pfanne | [U511182](https://blsdb.de/food?foodId=39702) | 28,9 / 144 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Schweinefilet, Medaillon, roh | [U511100](https://blsdb.de/food?foodId=38825) | 22,7 / 102 | [3-19](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 4,6 | – | Schweinefleisch im Durchschnitt. Ein, zwei oder drei kleine Medaillons zu je 60 g. |
+
+<a name="gruppe-4"></a>
+
+## Geflügel
+
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
+|---|---|---:|---|---|---|
+| Hähnchenbrustfilet · Gekocht | [V416132](https://blsdb.de/food?foodId=41255) | 26,2 / 116 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hähnchenbrustfilet · Grill | [V416172](https://blsdb.de/food?foodId=41675) | 30,3 / 140 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hähnchenbrustfilet · Ofen | [V416162](https://blsdb.de/food?foodId=41493) | 31,9 / 144 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hähnchenbrustfilet · Pfanne | [V416182](https://blsdb.de/food?foodId=42636) | 30,8 / 137 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hähnchenbrustfilet, roh | [V416100](https://blsdb.de/food?foodId=38867) | 23,2 / 109 | [3-9](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 5,5 | [7-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Hähnchen im Durchschnitt, kein einzelnes Teilstück. 120 g für ein Curry, 150 g für die Pfanne oder 200 g als großes Filet. |
+| Hähnchenoberkeule mit Haut · Ofen | [V4A5162](https://blsdb.de/food?foodId=42020) | 24,9 / 256 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Hähnchenoberkeule mit Haut, roh | [V4A5100](https://blsdb.de/food?foodId=39116) | 17,2 / 212 | [3-9](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 5,5 | [7-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Hähnchen im Durchschnitt, Knochenanteil offen. 100–200 g essbarer Anteil mit Haut. Den Knochen vor dem Wiegen abziehen. |
+| Putenbrust ohne Haut · Pfanne | [V486182](https://blsdb.de/food?foodId=42372) | 33,7 / 148 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Putenbrust ohne Haut, roh | [V486100](https://blsdb.de/food?foodId=39114) | 24,1 / 105 | [3-9](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 5,5 | [7-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Hähnchen als grobe Geflügel-Näherung für Pute. 100 g Streifen im Salat, 150 g als Schnitzel ohne Panade, 200 g als großes Filet. |
+
+<a name="gruppe-5"></a>
 
 ## Getreide & Brot
 
@@ -46,8 +91,9 @@
 | Reis, weiß, trocken | [C352000](https://blsdb.de/food?foodId=37919) | 7,9 / 351 | [4-22](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 3,1 | [7-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 | Roggenvollkornbrot | [B121000](https://blsdb.de/food?foodId=38110) | 6,0 / 193 | [4-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | [7-2](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Mischbrot |
 | Vollkornnudeln, trocken | [E510000](https://blsdb.de/food?foodId=37922) | 14,3 / 356 | [4-16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,7 | [7-18](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Nudeln allgemein |
+| Weizenbrötchen | [B511000](https://blsdb.de/food?foodId=38113) | 10,1 / 280 | [4-3](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,7 | – | Passend. Vitamin B12 und Cholesterin unter der Nachweisgrenze. |
 
-<a name="gruppe-3"></a>
+<a name="gruppe-6"></a>
 
 ## Hülsenfrüchte
 
@@ -71,7 +117,7 @@
 | Rote Linsen, gekocht | [H730032](https://blsdb.de/food?foodId=41008) | 8,8 / 113 | – | – | Offen. Gekochte rote Linsen, kein Faktor aus Trockenware übernommen |
 | Weiße Bohnen · d’aucy, Dose | [Produkt](https://daucy.de/sortiment/weisse-bohnen) | 6,2 / 90 | – | – | Offen. Abtropfgewicht |
 
-<a name="gruppe-4"></a>
+<a name="gruppe-7"></a>
 
 ## Milch & Ei
 
@@ -81,6 +127,7 @@
 | Feta | [M012200](https://blsdb.de/food?foodId=38002) | 15,7 / 284 | [2-12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 7 | – | Passend. Ballaststoffe unter Nachweisgrenze |
 | Frischkäse · Almette Natur | [Produkt](https://www.almette.de/produkt/almette-natur/) | 5,6 / 263 | [2-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,5 | – | Frischkäse allgemein |
 | Gouda, 48 % i. Tr. | [M402600](https://blsdb.de/food?foodId=38277) | 22,5 / 379 | [2-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,7 | [7-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Käse im Durchschnitt |
+| Halloumi, Grillkäse | [M524500](https://blsdb.de/food?foodId=38648) | 21,5 / 315 | [2-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,7 | [7-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Käse im Durchschnitt. Für vegetarische Gerichte auf mikrobielles Lab achten. |
 | Hühnerei, roh | [E111100](https://blsdb.de/food?foodId=38141) | 13,2 / 135 | [2-3](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 3 | [7-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Ei, Schalenanteil unberücksichtigt |
 | Joghurt mit Magermilchpulver | [M148300](https://blsdb.de/food?foodId=38605) | 4,2 / 74 | [2-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,7 | – | Naturjoghurt im Becher |
 | Joghurt, laktosefrei | [M1E3300](https://blsdb.de/food?foodId=38606) | 4,0 / 68 | [2-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,7 | – | Naturjoghurt im Becher |
@@ -90,7 +137,7 @@
 | Vollmilch, 3,5 % | [M111300](https://blsdb.de/food?foodId=38263) | 3,5 / 62 | [2-16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,4 | [7-15](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | ESL-Vollmilch im Karton |
 | Vollmilch, laktosefrei | [M114300](https://blsdb.de/food?foodId=38596) | 3,5 / 62 | [2-16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,4 | – | ESL-Vollmilch im Karton |
 
-<a name="gruppe-5"></a>
+<a name="gruppe-8"></a>
 
 ## Nüsse, Saaten & Öl
 
@@ -106,7 +153,7 @@
 | Sonnenblumenkerne | [H430100](https://blsdb.de/food?foodId=38232) | 26,1 / 564 | [4-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 1,5 | [7-30](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 | Walnusskerne | [H120100](https://blsdb.de/food?foodId=38435) | 16,1 / 721 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier nur Kerne |
 
-<a name="gruppe-6"></a>
+<a name="gruppe-9"></a>
 
 ## Obst & Gemüse
 
@@ -115,13 +162,18 @@
 | Apfel | [F110100](https://blsdb.de/food?foodId=38147) | 0,4 / 58 | [1-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8) · 0,3 | [7-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Passend |
 | Brokkoli | [G312100](https://blsdb.de/food?foodId=38192) | 3,6 / 35 | [1-19](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,3 | – | Passend. Rohgewicht |
 | Champignons | [K701100](https://blsdb.de/food?foodId=38256) | 3,7 / 28 | [1-21](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,3 | – | Passend |
+| Eisbergsalat | [G103100](https://blsdb.de/food?foodId=38529) | 0,8 / 15 | [1-66](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,4 | – | Gewaschene Salatmischung |
+| Gurke | [G520100](https://blsdb.de/food?foodId=38203) | 1,1 / 16 | [1-63](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,4 | – | Salatgurke ohne Folie |
 | Kartoffeln, mit Schale | [K120100](https://blsdb.de/food?foodId=38587) | 2,0 / 86 | [1-38](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,2 | [7-12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Passend |
 | Möhren | [G620100](https://blsdb.de/food?foodId=38211) | 0,8 / 40 | [1-37](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,1 | – | Passend |
 | Paprika, rot | [G543100](https://blsdb.de/food?foodId=37929) | 1,0 / 36 | [1-51](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,6 | – | Passend |
 | Spinat | [G211100](https://blsdb.de/food?foodId=38433) | 2,1 / 18 | [1-69](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,2 | – | Passend |
 | Tomaten | [G561100](https://blsdb.de/food?foodId=38205) | 0,9 / 22 | [1-71](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,8 | [7-33](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
+| Tomaten, Konserve | [G560900](https://blsdb.de/food?foodId=46102) | 1,1 / 19 | [1-78](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 1,8 | – | Passierte Tomaten in der Dose. Mit Saft gewogen. |
+| Zuckermais, Dose | [G570902](https://blsdb.de/food?foodId=38207) | 2,7 / 79 | [1-49](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Abtropfgewicht unklar. Nährwerte abgetropft. |
+| Zwiebel | [G480100](https://blsdb.de/food?foodId=38201) | 1,2 / 34 | [1-86](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,2 | – | Passend |
 
-<a name="gruppe-7"></a>
+<a name="gruppe-10"></a>
 
 ## Pflanzliche Alternativen
 
@@ -135,7 +187,7 @@
 | Sojajoghurt, ungesüßt | [H844000](https://blsdb.de/food?foodId=38240) | 4,2 / 44 | [2-7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 0,6 | [7-11](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Sojaalternative im Becher |
 | Violife Würzig, Kokosölbasis | [Produkt](https://www.violife.com/de-de/unsere-produkte/wuerzig-scheiben) | 5,2 / 332 | [2-15](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 2 | – | Käsealternative auf Kokosfettbasis |
 
-<a name="gruppe-8"></a>
+<a name="gruppe-11"></a>
 
 ## Proteinpulver
 
@@ -145,7 +197,7 @@
 | Molkenprotein · Naduria, neutral | [Handel](https://www.dm.de/p/d/1562887/naduria-whey-proteinpulver-geschmacksneutral-ungesuesst) | 77,0 / 387 | – | – | Offen |
 | Sojaproteinisolat · Bulk, aromatisiert | [Produkt](https://www.bulk.com/de/products/soja-protein-isolat-90-de/bpb-spi9-0000?o=MTc5LTI1LDE3OC02OTI%3D) | 84,0 / 357 | – | – | Offen. Angabe für eine aromatisierte Variante |
 
-<a name="gruppe-9"></a>
+<a name="gruppe-12"></a>
 
 ## Snacks
 
@@ -157,7 +209,7 @@
 | KoRo schwarze Sojabohnen, geröstet | [Produkt](https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g) | 47,0 / 419 | – | – | Offen |
 | Seeberger Fava-Mix | [Handel](https://www.rewe.de/shop/p/seeberger-crunchy-fava-snack-gesalzen-vegan-125g/8888910) | 25,0 / 487 | – | – | Offen. Mix mit 33 % Ackerbohnen, auch Mandeln und Kichererbsen |
 
-<a name="gruppe-10"></a>
+<a name="gruppe-13"></a>
 
 ## Soja & Seitan
 
@@ -170,6 +222,30 @@
 | Taifun Tofu natur | [Produkt](https://www.taifun-tofu.de/de/produkte/tofu-natur) | 15,0 / 131 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein |
 | Tempeh natur · Vagabohne | [Produkt](https://vagabohne.de/products/bio-tempeh-aus-sojabohnen-natur-1) | 20,5 / 213 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Tempeh allgemein |
 | Tofu natur | [H861000](https://blsdb.de/food?foodId=37935) | 15,5 / 115 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-32](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
+
+<a name="gruppe-14"></a>
+
+## Wurst & Schinken
+
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
+|---|---|---:|---|---|---|
+| Bratwurst, mittelgrob | [W222100](https://blsdb.de/food?foodId=43119) | 15,2 / 292 | [3-27](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 2,9 | – | Thüringer Rostbratwurst als Beispiel. Eine kleine Wurst à 80 g, eine à 100 g oder zwei à 75 g. |
+| Bratwurst, mittelgrob · Grill | [W222172](https://blsdb.de/food?foodId=46038) | 17,1 / 325 | – | – | Offen. Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen. |
+| Kochschinken | [W424000](https://blsdb.de/food?foodId=38903) | 22,5 / 130 | – | – | Offen. Eine bis drei Scheiben à 20 g. |
+| Rindersalami | [W145000](https://blsdb.de/food?foodId=43597) | 21,6 / 395 | [3-29](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 7,9 | [7-34](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Wurstaufschnitt vom Rind. Eine, zwei oder vier Scheiben à 10 g. |
+
+<a name="gruppe-15"></a>
+
+## Würzen
+
+| Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
+|---|---|---:|---|---|---|
+| Basilikum, frisch | [G061000](https://blsdb.de/food?foodId=38178) | 3,1 / 23 | – | – | Offen |
+| BIO Curry mild, Gewürzmischung | [Produkt](https://www.datanature.de/produktdetails/bio-curry-mild-in-einer-kompostierbaren-tute-cceb73a06e67) | 14,0 / 332 | – | – | Offen. DATA NatuRe, GTIN 4260404393283. Ballaststoffe fehlen. |
+| Ingwer | [R211200](https://blsdb.de/food?foodId=38957) | 1,9 / 48 | – | – | Offen |
+| Jodsalz | [R114000](https://blsdb.de/food?foodId=38763) | 0,0 / 0 | – | – | Offen. Salz aus Natrium gemäß BLS. Keine Energie, daher keine Angabe je kcal. |
+| Pfeffer, schwarz | [R258100](https://blsdb.de/food?foodId=38324) | 10,9 / 304 | – | – | Offen |
+| Senf, mittelscharf | [R132000](https://blsdb.de/food?foodId=38318) | 5,5 / 111 | – | – | Offen |
 
 ## Herkunft und Nutzung
 

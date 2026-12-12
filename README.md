@@ -2,11 +2,21 @@
 
 **[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
 
-Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 78 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Zwei französische Lieferkettenbeispiele stehen separat.
+Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 119 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Zwei französische Lieferkettenbeispiele stehen separat.
 
 Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
+
+## Fünf Gerichte, drei Ernährungsweisen
+
+[Zum Rezeptvergleich](https://bummsgeordy.github.io/Foodie/#gerichte) · [Burger](https://bummsgeordy.github.io/Foodie/#gerichte/burger) · [Spaghetti](https://bummsgeordy.github.io/Foodie/#gerichte/spaghetti) · [Curry](https://bummsgeordy.github.io/Foodie/#gerichte/curry) · [Grillteller](https://bummsgeordy.github.io/Foodie/#gerichte/grill) · [Reis-Bowl](https://bummsgeordy.github.io/Foodie/#gerichte/bowl)
+
+Jedes Gericht gibt es vegetarisch, vegan und omnivor. Vergleiche übliche Portionen oder je 600 kcal. Skaliere die Einkaufsliste für mehrere Personen, ändere die Grundpreise und übernimm eine Portion in den Mahlzeitenrechner. Klimazahlen sind Teilsummen der erfassten Zutaten bis zur Kasse. Die Seite kennzeichnet fehlende Werte und nennt für jede Variante Fragen zu Herkunft, Tierhaltung und Arbeit.
+
+[Fleisch und Fisch nach Zubereitung](https://bummsgeordy.github.io/Foodie/#fleisch) enthält 28 Datensätze zu elf Lebensmitteln mit Portionsbeispielen. Wähle Rohware oder eine im BLS verfügbare Zubereitung. Für die Umweltbilanz einer gegarten Portion benötigst du das Gewicht derselben Portion vor dem Garen.
+
+Die Übersicht öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise“ stehen auch „Nur pflanzlich“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
 
 ## Schnell einsteigen
 
@@ -21,7 +31,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 | [Proteinqualität](https://bummsgeordy.github.io/Foodie/#mix) | Zwei Zutaten kombinieren. Die Anzeige trennt das BLS-Aminosäuremuster vom DIAAS eines publizierten Versuchs. |
 | [Umwelteinflüsse](https://bummsgeordy.github.io/Foodie/#umwelt) | Fünf Werte je Portion, sieben Umweltwirkungen der deutschen Ernährung nach Phasen, zwei französische Beispiele und Saisonkalender |
 | [Gesellschaft](https://bummsgeordy.github.io/Foodie/#gesellschaft) | Sozialdaten, Herkunft, Tierwohl, Nachweise und eigene Kosten |
-| [Gesundheit](https://bummsgeordy.github.io/Foodie/#gesundheit) | Zehn kurze Einstiege mit direktem Weg zur passenden Ansicht und einer Fachquelle |
+| [Gesundheit](https://bummsgeordy.github.io/Foodie/#gesundheit) | Zwölf kurze Einstiege mit direktem Weg zur passenden Ansicht und einer Fachquelle |
 
 ## Das erste Beispiel in einer Minute
 
@@ -50,25 +60,25 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 ## So belastbar sind die Daten
 
-**Stand 12. Dezember 2026.** Die Nährwerte stammen für 57 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 21 aus Produkt- oder Handelsangaben. Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
+**Stand 12. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 22 aus Produkt- oder Handelsangaben. Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
 
 | Klimadaten | Anzahl | Interpretation |
 |---|---:|---|
-| Passende Kategorie | 21 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
-| Ersatzwert, gekennzeichnet mit `*` | 24 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
-| Keine Zuordnung, angezeigt als `–` | 33 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
+| Passende Kategorie | 24 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
+| Ersatzwert, gekennzeichnet mit `*` | 38 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
+| Keine Zuordnung, angezeigt als `–` | 57 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
 
-Für 19 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
+Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 57 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 1.444 der 1.482 Felder enthalten Zahlen. Bei 54 Lebensmitteln lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 2.446 der 2.522 Felder enthalten Zahlen. Bei 90 Lebensmitteln lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 
 | Dokument | Inhalt |
 |---|---|
-| [Lebensmittel und Einzelnachweise](LEBENSMITTEL.md) | Alle 78 Positionen nach Gruppen, mit BLS-Code oder Produktlink, ifeu-Tabelle und Zeilennummer |
+| [Lebensmittel und Einzelnachweise](LEBENSMITTEL.md) | Alle 119 Positionen nach Gruppen, mit BLS-Code oder Produktlink, ifeu-Tabelle und Zeilennummer |
 | [Methodik und Annahmen](METHODIK.md) | Formeln, Einheiten, vollständige Rechenbeispiele, Ersatzwerte, fehlende Daten, Grenzen |
 | [Quellen und Belege](QUELLEN.md) | Welche Quelle stützt welche Aussage? Was bleibt bei Ernährung, Lieferketten und Sozialstandards offen? |
 | [Daten im CSV-Format](daten.csv) · [Direktdownload](https://raw.githubusercontent.com/bummsgeordy/Foodie/main/daten.csv) | Ausgangswerte, Quellen, Zuordnung und Beispielportionen für eigene Auswertungen |

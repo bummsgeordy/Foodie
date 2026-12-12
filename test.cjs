@@ -7,7 +7,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -17,7 +17,7 @@ const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
 const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
-assert.equal(aaRows.length,54);assert.equal(envRows.length,19);
+assert.equal(aaRows.length,90);assert.equal(envRows.length,27);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);
 near(calc(ch,'c',30),180);near(calc(rf,'c',50),50);
@@ -51,18 +51,18 @@ for(const k of Object.keys(chainData)){$('chainPick').value=k;chain();assert.ok(
 for(const s of Object.keys(hSets)){$('hSet').value=s;$('hGroup').value='all';heat();assert.ok(!/NaN|undefined/.test($('heat').innerHTML))}
 for(let k of ['b','c','e','s','cost']){$('plotAxis').value=k;drawHome();assert.ok(!/NaN|undefined/.test($('bubble').innerHTML))}
 // Einheiten und persönliche Portionen über mehrere Ansichten hinweg.
-setW('Klima');assert.ok($('compactChoice').innerHTML.includes('Sojagranulat'));
+setW('Klima');assert.ok($('compactChoice').innerHTML.includes('Tempeh'));
 goals.forEach((g,i)=>$('w'+i).value=0);rankP();
 assert.ok($('compactChoice').innerHTML.includes('mindestens ein Ziel'));
 assert.equal($('winners').innerHTML,'');
 setW('Balance');
 $('role').value='brot';custom.brot1=67;
-$('plants').checked=true;$('showPortionHeat').onclick();
+$('diet').value='plant';$('showPortionHeat').onclick();
 assert.equal($('hGroup').value,'mine');
 assert.ok($('heat').innerHTML.includes('data-info="1" data-portion="67"'));
 assert.ok(!$('heat').innerHTML.includes('data-info="38618"'));
 $('hBase').value='100';heat();assert.ok($('heat').innerHTML.includes('data-info="1" data-portion="100"'));
-$('plants').checked=false;custom={};$('role').value='haupt';
+$('diet').value='veg';custom={};$('role').value='haupt';
 const press=dataset=>events.click({target:{closest(){return {dataset}}}});
 press({info:'1',portion:'50'});
 assert.ok($('content').innerHTML.includes('data-add="1" data-portion="50"'));
@@ -91,10 +91,95 @@ window.reportMeal(false);assert.ok($('mealDetails').hidden);
 assert.equal($('mealAA').innerHTML,'');
 console.log('Portionsübergabe, Nährstoffsummen und Mahlzeitenprofile geprüft');
 drawEco();assert.ok(!/NaN|undefined/.test($('ecoPlot').innerHTML));
+// Varianten, Zutaten, Preise, Kataster und Übernahme in die individuelle Mahlzeit.
+assert.equal(menus.length,5);
+assert.equal(new Set(menus.map(d=>d.slug)).size,5);
+assert.equal(cuts.length,11);
+assert.equal(cuts.flatMap(c=>c.ids).length,28);
+assert.equal(new Set(cuts.flatMap(c=>c.ids)).size,28);
+for(const [i,c] of cuts.entries()){
+ assert.equal(c.weights.length,3);
+ for(const id of c.ids){
+  location.hash='#fleisch/'+id;route();
+  assert.equal(+$('cutPrep').value,id);
+  assert.equal(find(id).cut,i);
+  assert.ok($('cutStats').innerHTML.includes(find(id).n));
+  assert.ok(!/NaN|undefined|Infinity/.test($('cutStats').innerHTML+$('cutCompare').innerHTML));
+  if(id!==c.ids[0]){
+   assert.equal(find(id).c,null);
+   $('beforeCook').value=150;$('beforeCook').oninput();
+   assert.ok($('weightResult').innerHTML.includes('Einkaufsmenge'));
+  }
+ }
+}
+near(calc(find(41981),'p',125),23.8775);
+near(calc(find(41981),'c',125),1150);
+near(calc(find(43896),'c',100),690);
+near(calc(find(39213),'land',200),1.4);
+near(calc(find(38867),'p',150),34.875);
+near(calc(find(42636),'p',110),33.869);
+near(calc(find(38440),'c',125),637.5);
+assert.equal(find(38763).d,null);
+assert.equal(find(38440).b,null);
+assert.equal(find(38867).iod,null);
+assert.ok(!hasAminoData(find(38324)));
+for (const diet of ['veg','plant','all']){
+ $('role').value='haupt';$('diet').value=diet;
+ assert.equal(selectedPortions().some(f=>f.cut!=null),diet==='all');
+ assert.equal(selectedPortions().some(f=>f.animal),diet!=='plant');
+}
+$('diet').value='veg';
+for (const [group,n] of [['cuts',28],['veg',91],['Fleisch',12],['Geflügel',9],['Fisch',3]]){
+ $('group').value=group;assert.equal(filter().length,n)
+}
+$('group').value='';
+for (const [i,d] of menus.entries()){
+ assert.equal(d.variants.length,3);
+ for(const basis of ['portion','600']){
+  location.hash='#gerichte/'+d.slug;$('dishBasis').value=basis;route();
+  assert.equal(dishIndex,i);
+  $('dishPeople').value=4;dishResults();
+  for(const name of ['dishSummary','dishBoard','dishMore','dishList','dishScope','dishSociety','dishPrices']){
+   assert.ok($(name).innerHTML.length>25);
+   assert.ok(!/NaN|undefined|Infinity/.test($(name).innerHTML),name);
+  }
+  for(const [j,v] of d.variants.entries()){
+   const o=plan(d,v,basis==='600'),q=o.parts;
+   assert.ok(o.fs.every(f=>f.m>0&&dishRate(f.id)>0&&f.unit==='g'));
+   assert.equal(new Set(o.fs.map(f=>f.id)).size,o.fs.length);
+   assert.ok(o.fs.every(f=>f.cut==null||find(cuts[f.cut].ids[0]).id===f.id));
+   assert.equal(o.fs.some(f=>f.animal),j!==1);
+   assert.equal(o.fs.some(f=>f.cut!=null),j===2);
+   assert.ok(q.cost>0&&q.cost<15&&q.p>15&&q.c>0&&q.e>380&&q.e<1000);
+   assert.ok(o.coverage.c>.94&&o.coverage.c<1);
+   assert.equal(o.miss.e.length+o.miss.s.length+o.miss.f.length+o.miss.p.length,0);
+   if(basis==='600')near(q.e,600);
+   else console.log(d.slug,stylesOfDiet[j],...['e','p','b','f','s','c','cost'].map(k=>q[k].toFixed(3)));
+   adoptDish(j);assert.ok(Math.abs(sum('p')-q.p)<.02);assert.ok(Math.abs(sum('price')-q.cost)<.002);
+   assert.equal(sum('c'),null);
+   assert.ok($('sum').innerHTML.includes('Teilsumme'));
+   assert.equal(location.hash,'teller');
+  }
+ }
+}
+$('dishPeople').value=1;$('dishBasis').value='portion';
+location.hash='#gerichte';route();
+const patty=()=>plan(menus[0],menus[0].variants[2]).parts;
+const normal=patty();
+near(normal.c,(70*.7+160*.2+45*.8+25*.4+20*.2+8*3.3+125*9.2)/1000);
+$('dishPrices').onchange({target:{value:'19.58',validity:{valid:true},dataset:{rate:'41981'}}});
+near(patty().cost,normal.cost+1);
+$('dishReset').onclick();near(patty().cost,normal.cost);
+for(const metric of ['cost','p','s','b','f','animal','c','e']){
+ $('dishMetric').value=metric;overviewDishes();
+ assert.ok(!/undefined|NaN|Infinity/.test($('dishBoard').innerHTML));
+}
+console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
+
 })();`);
 vm.runInNewContext(parts.join('\n')+`
-assert.equal(foods.length,78);assert.equal(rows.length,78);assert.equal(foods.filter(f=>f.c!=null).length,45);assert.equal(foods.filter(f=>f.proxy).length,24);
-for(let f of foods){assert.ok(f.e>0&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
+assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,38);
+for(let f of foods){assert.ok((f.e>0||f.id===38763&&f.e===0&&f.p===0)&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
 for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}
 for(let filter of ['strict','all','none','']){ $('climate').value=filter;for(let t of ['table','bars','plot']){switchTab(t);assert.ok(!$('scatter').innerHTML.includes('NaN'))}}
 for(let k of Object.keys(examples)){loadMeal(k);assert.ok(sum('c')>0)}

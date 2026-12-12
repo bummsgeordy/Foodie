@@ -13,6 +13,21 @@ IFEU = "https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2
 # Schlüssel = Tabelle-Nummer. Werte = Kategorie, Seite, kg CO2e/kg und ggf.
 # Tab. 7 Nr., Fläche, Wasser. Reinhardt, Gärtner und Wagner (2020), Bezugsjahr 2019.
 BELEGE = {
+    '1-49': ['Mais, Dose', 9, 1.2],
+    '1-63': ['Salatgurke, ohne Plastikfolienverpackung', 10, 0.4],
+    '1-66': ['Salatmischung, gewaschen', 10, 0.4],
+    '1-78': ['Tomaten, passiert, Dose', 10, 1.8],
+    '1-86': ['Zwiebeln', 10, 0.2],
+    '3-5': ['Fisch, Aquakultur', 13, 5.1, 8, 3, 15000],
+    '3-9': ['Hähnchen, Durchschnitt', 13, 5.5, 10, 4, 20000],
+    '3-14': ['Rindfleisch, Durchschnitt', 13, 13.6, 26, 7, 20000],
+    '3-16': ['Rinder-Hackfleisch', 13, 9.2, 25, 5, 15000],
+    '3-19': ['Schweinefleisch, Durchschnitt', 13, 4.6],
+    '3-27': ['Wurst, Bratwurst, Thüringer Rostbratwurst', 14, 2.9],
+    '3-29': ['Wurstaufschnitt vom Rind, Aufschnitt', 14, 7.9, 34, 4, 10000],
+    '4-3': ['Brötchen, Weißbrot', 15, 0.7],
+    '3-16 + 3-19': ['Modell, je 50 % Rinderhack und Schweinefleisch', 13, 6.9],
+
     "1-19": ["Brokkoli, frisch",9,0.3],
     "1-21": ["Champignons, frisch, hell oder dunkel",9,1.3],
     "1-24": ["Erbsen, getrocknet",9,2.3],
@@ -55,6 +70,24 @@ BELEGE = {
 }
 # Zuordnung je Lebensmittel. Der zweite Wert verweist auf Tabelle 7.
 FUNDSTELLEN = {
+    41981: ('3-16', 25),
+    43896: ('3-16 + 3-19', None),
+    39213: ('3-14', 26),
+    38867: ('3-9', 10),
+    39116: ('3-9', 10),
+    39114: ('3-9', 10),
+    38825: ('3-19', None),
+    38440: ('3-5', 8),
+    43119: ('3-27', None),
+    43597: ('3-29', 34),
+    38648: ('2-8', 13),
+    38113: ('4-3', None),
+    38201: ('1-86', None),
+    38529: ('1-66', None),
+    38203: ('1-63', None),
+    46102: ('1-78', None),
+    38207: ('1-49', None),
+
     1: ("3-25", None),
     6: ("3-24", None),
     7: ("3-25", None),
@@ -102,6 +135,41 @@ FUNDSTELLEN = {
     46106: ("1-48", None),
 }
 HINWEISE = {
+    41981: '100 g für eine Sauce, 125 g für ein Patty oder 150 g für ein großes Patty.',
+    45117: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    44480: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    43896: '100 g pro Portion Bolognese oder 125–150 g Hack für Frikadellen.',
+    46093: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39213: '150 g kleines Steak, 200 g als Hauptstück oder 250 g als großes Steak.',
+    41307: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39798: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    42627: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    38867: '120 g für ein Curry, 150 g für die Pfanne oder 200 g als großes Filet.',
+    42636: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    41675: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    41493: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    41255: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39116: '100–200 g essbarer Anteil mit Haut. Den Knochen vor dem Wiegen abziehen.',
+    42020: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39114: '100 g Streifen im Salat, 150 g als Schnitzel ohne Panade, 200 g als großes Filet.',
+    42372: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    38825: 'Ein, zwei oder drei kleine Medaillons zu je 60 g.',
+    39702: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39343: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    38440: 'Ballaststoffe unter Nachweisgrenze. 100 g in einer Bowl, 125 g als halbe 250-g-Packung oder 180 g großes Filet.',
+    41398: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    42704: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    43119: 'Eine kleine Wurst à 80 g, eine à 100 g oder zwei à 75 g.',
+    46038: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    38903: 'Eine bis drei Scheiben à 20 g.',
+    43597: 'Eine, zwei oder vier Scheiben à 10 g.',
+    38648: 'Für vegetarische Gerichte auf mikrobielles Lab achten.',
+    38113: 'Vitamin B12 und Cholesterin unter der Nachweisgrenze.',
+    38763: 'Salz aus Natrium gemäß BLS. Keine Energie, daher keine Angabe je kcal.',
+    46102: 'Mit Saft gewogen.',
+    38207: 'Nährwerte abgetropft.',
+    22: 'DATA NatuRe, GTIN 4260404393283. Ballaststoffe fehlen.',
+
     4: "Mix mit 33 % Ackerbohnen, auch Mandeln und Kichererbsen",
     5: "Gewürzter Snack mit Ackerbohnen",
     8: "Salz unter 0,01 g, daher kein exakter Wert",
@@ -154,7 +222,13 @@ EXTRA = {
     "vln": "Valin_g"
 }
 # ifeu Tab. 7 je kg. Reihenfolge Phosphatgestein (g Äq.), Primärenergie (kWh Äq.)
-UMWELT = {1: [1, 0.8], 2: [30, 2], 5: [10, 6], 11: [1, 3], 12: [6, 2], 13: [60, 8], 15: [20, 2], 16: [8, 3], 17: [8, 1.5], 18: [40, 2], 23: [150, 5], 24: [30, 5], 28: [200, 5], 29: [15, 3], 30: [70, 2], 32: [3, 3], 33: [2, 1.5]}
+UMWELT = {
+    8: [20, 15],
+    10: [60, 10],
+    25: [50, 6],
+    26: [70, 8],
+    34: [60, 6],
+1: [1, 0.8], 2: [30, 2], 5: [10, 6], 11: [1, 3], 12: [6, 2], 13: [60, 8], 15: [20, 2], 16: [8, 3], 17: [8, 1.5], 18: [40, 2], 23: [150, 5], 24: [30, 5], 28: [200, 5], 29: [15, 3], 30: [70, 2], 32: [3, 3], 33: [2, 1.5]}
 
 def pruefe(ok, fehler):
     if not ok:
@@ -170,7 +244,7 @@ def lesen():
     for x in foods:
         i = x["id"]
         pruefe(bool(x.get("code")) != bool(x.get("url")), f"{i} Nährwertquelle")
-        pruefe(x["unit"] in ("g", "ml") and x["e"] > 0 and x["m"] > 0 and 0 <= x["p"] <= 100, f"{i} Basis")
+        pruefe(x["unit"] in ("g", "ml") and (x["e"] > 0 or i == 38763 and x["e"] == x["p"] == 0) and x["m"] > 0 and 0 <= x["p"] <= 100, f"{i} Basis")
         pruefe(all(x[k] is None or x[k] >= 0 for k in FELDER), f"{i} Negativer Nährwert")
         if x.get("code"):
             pruefe(all(k in x and (x[k] is None or isinstance(x[k],(float,int)) and x[k]>=0) for k in EXTRA), f"{i} BLS-Ergänzung")
@@ -268,7 +342,7 @@ def erzeugen(foods):
 | Passende Klimakategorie | {counts['passend']} |
 | Klima-Ersatzwert | {counts['Ersatz']} |
 | Ohne Klimawert | {counts['fehlt']} |
-| Mit Fünf Umweltwerte | {counts['umwelt']} |
+| Mit fünf Umweltwerten | {counts['umwelt']} |
 
 ## Nach Lebensmittelgruppe
 
