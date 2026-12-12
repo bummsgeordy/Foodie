@@ -10,11 +10,12 @@ assert.equal(ids.length,new Set(ids).size);
 const defaultValues={journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
- return {id,value:defaultValues[id]??'',validity:{valid:true},addEventListener(){},showModal(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
+ return {id,value:defaultValues[id]??'',validity:{valid:true},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
 }
 for(const id of ids)els[id]=element(id);
-const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(){}};
-const env={console,document,window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert};
+const events={};
+const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
+const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 assert.equal(aaRows.length,54);assert.equal(envRows.length,19);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
@@ -49,6 +50,46 @@ assert.equal(pareto(v,[0,0,0,0,0,1],false).valid.length,0);
 for(const k of Object.keys(chainData)){$('chainPick').value=k;chain();assert.ok(!$('stages').innerHTML.includes('NaN'))}
 for(const s of Object.keys(hSets)){$('hSet').value=s;$('hGroup').value='all';heat();assert.ok(!/NaN|undefined/.test($('heat').innerHTML))}
 for(let k of ['b','c','e','s','cost']){$('plotAxis').value=k;drawHome();assert.ok(!/NaN|undefined/.test($('bubble').innerHTML))}
+// Einheiten und persönliche Portionen über mehrere Ansichten hinweg.
+setW('Klima');assert.ok($('compactChoice').innerHTML.includes('Sojagranulat'));
+goals.forEach((g,i)=>$('w'+i).value=0);rankP();
+assert.ok($('compactChoice').innerHTML.includes('mindestens ein Ziel'));
+assert.equal($('winners').innerHTML,'');
+setW('Balance');
+$('role').value='brot';custom.brot1=67;
+$('plants').checked=true;$('showPortionHeat').onclick();
+assert.equal($('hGroup').value,'mine');
+assert.ok($('heat').innerHTML.includes('data-info="1" data-portion="67"'));
+assert.ok(!$('heat').innerHTML.includes('data-info="38618"'));
+$('hBase').value='100';heat();assert.ok($('heat').innerHTML.includes('data-info="1" data-portion="100"'));
+$('plants').checked=false;custom={};$('role').value='haupt';
+const press=dataset=>events.click({target:{closest(){return {dataset}}}});
+press({info:'1',portion:'50'});
+assert.ok($('content').innerHTML.includes('data-add="1" data-portion="50"'));
+assert.ok($('content').innerHTML.includes('9,5 g Protein'));
+press({add:'1',portion:'50'});
+assert.equal(meal.length,1);assert.equal(meal[0].m,50);
+near(sum('p'),9.5);near(sum('c'),50);
+assert.equal(find(1).m,100);
+assert.ok($('mealAA').innerHTML.includes('Taifun Räuchertofu'));
+loadMeal('pfanne');
+assert.ok($('mealAA').innerHTML.includes('Brokkoli'));
+assert.ok(!$('mealAA').innerHTML.includes('Rapsöl'));
+loadMeal('muesli');
+assert.equal(($('mealAA').innerHTML.match(/class="aaLine"/g)||[]).length,9);
+assert.equal(($('mealNutrients').innerHTML.match(/<dt>/g)||[]).length,26);
+near(amino([bul,lin,find(38746)]).score,amino([bul,lin]).score);
+assert.ok(mealProfile([find(38746)]).includes('kein Protein'));
+assert.ok(nutrientLine([rf],'b12').includes('Fehlt für'));
+assert.ok(nutrientLine([find(38746)],'b12').includes('0,00 µg'));
+for(const f of foods){
+ const portion={...f,m:31};
+ const card=mealProfile([portion])+extraGroups.map(([,keys])=>keys.map(k=>nutrientLine([portion],k)).join('')).join('');
+ assert.ok(!/NaN|undefined|Infinity/.test(card),f.n)
+}
+window.reportMeal(false);assert.ok($('mealDetails').hidden);
+assert.equal($('mealAA').innerHTML,'');
+console.log('Portionsübergabe, Nährstoffsummen und Mahlzeitenprofile geprüft');
 drawEco();assert.ok(!/NaN|undefined/.test($('ecoPlot').innerHTML));
 })();`);
 vm.runInNewContext(parts.join('\n')+`
