@@ -10,7 +10,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 ## Schnell einsteigen
 
-1. Wähle in der [Übersicht](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutat“. Ändere das Profil von „Protein“ zu „Klima“. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
+1. Wähle in der [Übersicht](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutat“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
 2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei Pareto-Optionen. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
 3. Probiere einen [Austausch](https://bummsgeordy.github.io/Foodie/#tausch). Die Jahreszahl ist eine Hochrechnung für ein gleichbleibendes Verhalten an 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
 

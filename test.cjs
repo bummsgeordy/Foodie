@@ -54,7 +54,7 @@ drawEco();assert.ok(!/NaN|undefined/.test($('ecoPlot').innerHTML));
 vm.runInNewContext(parts.join('\n')+`
 assert.equal(foods.length,78);assert.equal(rows.length,78);assert.equal(foods.filter(f=>f.c!=null).length,45);assert.equal(foods.filter(f=>f.proxy).length,24);
 for(let f of foods){assert.ok(f.e>0&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
-for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'))}}
+for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}
 for(let filter of ['strict','all','none','']){ $('climate').value=filter;for(let t of ['table','bars','plot']){switchTab(t);assert.ok(!$('scatter').innerHTML.includes('NaN'))}}
 for(let k of Object.keys(examples)){loadMeal(k);assert.ok(sum('c')>0)}
 loadMeal('kaese');let co=sum('c');loadMeal('brot');assert.equal(co-sum('c'),130);add(11,30);assert.equal(sum('c'),null);assert.ok($('sum').innerHTML.includes('Keine Gesamtemission'));console.log('OK');
