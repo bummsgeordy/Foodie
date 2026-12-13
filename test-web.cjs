@@ -39,11 +39,25 @@ for(let i=0;i<9;i++)for(let j=0;j<3;j++){input('fxScene',i);input('fxDiet',j);as
 go(paths.klein,'klein');assert($('fxMix').textContent.includes('0,39 €'));
 for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){input('fxRecipe',i);input('fxBlend',j);check('fxMix')}
 go(paths.ersatz,'ersatz');assert.match($('fxNutrients').textContent,/836,4/);
-for(let i=0;i<8;i++){input('fxReplace',i);check('fxNutrients')}
+for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
 go(paths.beratung,'beratung');for(let i=0;i<7;i++){input('fxTalk',i);assert.equal($('fxHandout').querySelector('img').src,root+'qr-'+i+'.svg')}
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
+const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
+assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
+assert.equal($('bedarf').querySelectorAll('.fxSources h3').length,5);
+assert.match($('prExample').textContent,/75 g/);input('prCalories',2400);assert.match($('prExample').textContent,/90 g/);
+assert.match($('bedarf').querySelector('.prSwap').textContent,/6,4 g/);
+go(paths.ersatz+'#drinks','ersatz');assert.equal($('fxReplace').value,'8');assert.match($('fxNutrients').textContent,/Hafer/);
+go(paths.bedarf,'bedarf');
+input('fxHeight',180);input('fxMass',80);assert.deepEqual(proteinValues(),['64 g','66 g','96–128 g']);
+input('fxGoal',2);assert.match($('fxProtein').textContent,/Krafttraining/);
+input('fxTraining',1);assert.match($('fxProtein').textContent,/96–160 g/);
+input('fxTraining',0);input('fxGoal',0);input('fxMass',90);assert.equal(proteinValues().length,0);
+input('fxMass',70);input('fxHeight',175);
+$('fxRisk').checked=true;input('fxRisk');assert.equal(proteinValues().length,0);
+$('fxRisk').checked=false;input('fxRisk');
 input('fxAge',65);assert.match($('fxProtein').textContent,/70 g/);
 input('fxAge',40);input('fxHeight',170);input('fxMass',110);input('fxGoal',3);assert.match($('fxProtein').textContent,/82–123 g/);
 $('fxRisk').checked=true;input('fxRisk');assert.doesNotMatch($('fxProtein').textContent,/123 g/);

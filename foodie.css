@@ -1281,3 +1281,20 @@ body:has(#siteSheet[open]){overflow:hidden}
 .fxPage figure img{max-height:430px}
 #fxEntry+.homeStory{margin-top:0}
 @media(max-width:680px){.fxPage figure img{max-height:190px}}
+
+/* Eiweiß im Alltag · identische Skala für Referenzwerte und Planungsziele */
+#bedarf .fxSources h3{margin:1rem 0 .1rem;font-size:1rem}
+.prBoard{background:#f1f7f0}
+.prLine{margin:1.2rem 0}
+.prLine>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem .7rem}
+.prLine b:last-child{font-size:1.22rem;color:#08573e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prTrack{height:6px;border-radius:4px;background:#d3e2d6;margin-top:12px;position:relative}
+.prTrack i{position:absolute;height:12px;top:-3px;margin-left:-6px;padding-right:12px;box-sizing:content-box;border-radius:12px;background:#116449}
+.prBoard a{display:inline-block;margin-top:1rem}
+.prSwap{display:grid;grid-template-columns:1fr auto auto;gap:.7rem;align-items:center;font-size:.95rem;background:#f1f7f0;border-radius:12px;padding:1rem;font-variant-numeric:tabular-nums}
+.prSwap b{color:#08573e}
+#prCalories{width:100%;accent-color:#116449}
+@media(max-width:420px),(min-width:761px) and (max-width:980px){
+ .prSwap{grid-template-columns:1fr auto}
+ .prSwap span:nth-child(3n+1){grid-column:1/-1}
+}

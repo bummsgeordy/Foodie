@@ -490,3 +490,21 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 - [WHO · One Health (2026)](https://www.who.int/news-room/fact-sheets/detail/one-health)
 - [ifeu · Umweltbilanz, Deutschland (2020)](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland)
 - [ADEME · AGRIBALYSE, Frankreich](https://agribalyse.ademe.fr/)
+
+## Eiweiß im Alltag · 13. Dezember 2026
+
+Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DGA.pdf#page=3) nennen ein Planungsziel. Der [deutsche Referenzwert](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) enthält bereits einen Zuschlag zum durchschnittlichen Bedarf.
+
+- [EFSA · Mittlerer Bedarf und Referenzwert](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=19)
+- [USA und Kanada · Referenzwerte (EAR und RDA)](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html)
+- [USA · Wissenschaftlicher Hintergrund zur Leitlinie](https://cdn.realfood.gov/Scientific%20Report%20Appendices_FINAL_1.28.26.pdf#page=349)
+- [Nordische Empfehlungen · Protein, Tabelle 11 (2023)](https://pub.norden.org/nord2023-003/recommendations.html)
+- [AHRQ · Systematische Übersicht zum Bedarf (2025)](https://pubmed.ncbi.nlm.nih.gov/40388554/)
+- [Metaanalyse · Zwei Messmethoden im Vergleich (2025)](https://pubmed.ncbi.nlm.nih.gov/40914512/)
+- [Stoffwechselstudie · Junge Erwachsene (2026)](https://pubmed.ncbi.nlm.nih.gov/42727777/)
+- [Metaanalyse · Fettfreie Masse mit und ohne Training oder Diät](https://pubmed.ncbi.nlm.nih.gov/31794597/)
+- [Metaanalyse · Protein und Krafttraining](https://pubmed.ncbi.nlm.nih.gov/28698222/)
+- [Metaanalyse · Kurzfristige und längerfristige Sättigung](https://pubmed.ncbi.nlm.nih.gov/32768415/)
+- [DGE · Einordnung der US-Empfehlungen (2026)](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/)
+- [USA · Bewertung der Studienlage, Kapitel Protein](https://cdn.realfood.gov/Scientific%20Report_508.pdf#page=57)
+- [DGE · Übersichtsarbeit zu Herz-Kreislauf-Erkrankungen (2025)](https://pubmed.ncbi.nlm.nih.gov/40802072/)
