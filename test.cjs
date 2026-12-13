@@ -29,10 +29,8 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const home=html.split('<section id="einstieg">')[1].split('<section id="start"')[0];
-const destinations=[...home.split('<div class="homeDirectory">')[1].matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
-assert.equal(destinations.length,18);
-assert.deepEqual(destinations.sort(),[...html.matchAll(/<section id="([a-z]+)" hidden>/g)].map(x=>x[1]).sort());
+const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
+assert.equal(destinations.length,19);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
 const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
@@ -42,11 +40,20 @@ function element(id){
 for(const id of ids)els[id]=element(id);
 const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
-const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert};
+const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
- assert.equal($('foodTools').hidden,true);
+ assert.equal(sitePages.length,8);
+ assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','abnehmen','visualisierungen','ernaehrung','gerichte','start','umwelt','gesellschaft']);
+ const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
+ assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(destinations.slice().sort()));
+ assert.equal(pageIndex.size,19);
+ assert.equal(pageIndex.get('vergleich').group[0],'ernaehrung');
+ assert.equal(pageIndex.get('teller').group[0],'gerichte');
+ assert.equal(pageIndex.get('preise').group[0],'start');
+ assert.equal(document.title,'Foodie · Pflanzenbetont essen');
+
  assert.match($('homeResult').innerHTML,/Spaghetti Bolognese/);
  for(const d of menus){
   $('homeTabs').onclick({target:{dataset:{dish:d.slug}}});
@@ -60,8 +67,16 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   }
   assert.ok(!/undefined|NaN|Infinity/.test(body+$('homeNotes').innerHTML));
  }
- for(const id of Object.keys(homeSections)){location.hash='#einstieg/'+id;route();assert.equal($('foodTools').hidden,true)}
- location.hash='#start';route();assert.equal($('foodTools').hidden,false);
+ for(const [id,anchors] of Object.entries(sectionsByPage))for(const [slug] of anchors){
+  location.hash='#'+id+'/'+slug;route();assert.ok($('pageLinks').innerHTML.includes(location.hash))
+ }
+ assert.ok($('calendar').open);
+ for(const [id,{group}] of pageIndex){
+  location.hash='#'+id;route();
+  if(group[4])for(const [child] of group[4])assert.ok($('pageLinks').innerHTML.includes('#'+child));
+ }
+ console.log('Navigation mit acht Hauptthemen, 19 Zielen und Abschnittslinks geprüft');
+ location.hash='#start';route();assert.equal($('pageLinks').hidden,false);
  showHomeDish('spaghetti');
  const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};
  assert.equal(e.order.length,19);

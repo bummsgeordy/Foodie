@@ -346,7 +346,7 @@ main{padding-top:22px}
 .curveCard strong{font-size:1.17rem}
 .curveCard .nameBtn{text-align:left;color:var(--series);white-space:normal;display:flex;align-items:center;gap:8px;padding:2px 0;margin:0 0 3px;min-height:35px}
 #curveMessage{margin:14px 0 0}
-@media(max-width:950px){
+@container workspace (max-width:950px){
  .pickTop label{display:block}.pickGuide{max-width:50%}
  .pickTop select{display:block;margin-top:4px}
  .curvesBox{padding:18px}.dualPlot{gap:12px}
@@ -414,7 +414,7 @@ main{padding-top:22px}
 .pfSources>p{margin-top:18px}
 .pfSources .fold p{max-width:90ch;margin:12px 0}
 #roleMass{margin:6px 0 0;font-size:.84rem}
-@media(max-width:990px){
+@container workspace (max-width:990px){
  .pfConfig{grid-template-columns:1fr 1fr}
  .pfSwitch{grid-column:1/-1;width:fit-content}
  .pfTable th,.pfTable td{padding:8px}
@@ -516,7 +516,7 @@ main{padding-top:22px}
 .vxHome{display:inline-flex;align-items:center;gap:6px;margin:4px 0;font-weight:600;text-decoration:none}
 .vxHome:hover{text-decoration:underline}
 #visualisierungen>h1{margin:8px 0 10px}
-@media(max-width:1110px){#vxAll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container workspace (max-width:1110px){#vxAll{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){#vxAll{grid-template-columns:repeat(2,minmax(0,1fr))}.vxBrowseBar{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:590px){
  #vxAll{gap:9px}
@@ -626,7 +626,7 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 .wdKey span{border-top:4px solid #23745b;padding-top:4px}.wdKey span+span{border-color:#ad7517}.wdKey span:last-child{border-color:#aa472c}
 .wdResult{border-bottom:1px solid #c3d6c9;padding-bottom:10px;margin-bottom:10px}.wdResult strong{margin:0}
 #wdMath p{margin:14px 0 6px}
-@media(max-width:920px){.wdTools{grid-template-columns:1fr 1fr}.wdGIs{grid-template-columns:minmax(0,1fr)}}
+@container workspace (max-width:920px){.wdTools{grid-template-columns:1fr 1fr}.wdGIs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){
 .wdGoal,.wdIdeas,.wdTools{grid-template-columns:minmax(0,1fr)}
 .wdPair{gap:8px}.wdMeal{padding:10px;font-size:.86rem}
@@ -766,13 +766,13 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 .wdSceneBar>div{grid-template-columns:1fr 1fr;gap:5px;font-size:.85rem}
 .wdSceneBar b{color:var(--pine)}
 .wdSceneBar span b{white-space:nowrap;display:block;font-size:1.03rem}
-@media(min-width:941px) and (max-width:1160px){
+@container workspace (min-width:941px) and (max-width:1160px){
  .wdArticle .vxdrink,.wdArticle .wdGIs{grid-template-columns:minmax(0,1fr)}
  .wdArticle .wdIdeas{gap:8px}.wdIdeas article{padding:0 8px}
  .wdSceneTitle{grid-template-columns:52px 1fr}
  .wdArticle .wdMeal{padding:12px}
 }
-@media(max-width:940px){
+@container workspace (max-width:940px){
  .wdLayout{display:block}
  .wdBudget{top:6px;overflow:visible;margin-bottom:16px;border-radius:14px}
  #wdBudgetBody{position:absolute;top:100%;left:0;right:0;background:white;max-height:calc(100dvh - 74px);overflow:auto;border-radius:0 0 14px 14px;box-shadow:0 12px 28px #112c2755}
@@ -891,14 +891,6 @@ footer strong{color:var(--ink)}
 </style>
 <style>
 /* Einstieg und Wegweiser */
-#foodHeader.homeHeader{position:sticky;top:0;z-index:10}
-.homeHeader .top{min-height:64px;padding:0;flex-wrap:nowrap}
-.homeHeader .brand{font-size:1.45rem}
-.homeHeader .top #homeNav{display:flex;order:0;flex:0 1 auto;align-self:stretch;height:auto;gap:clamp(16px,2.4vw,36px);overflow:visible}
-.homeHeader #homeNav a{font-size:.97rem}
-#homeJump{font-weight:630;display:none}
-#foodHeader.homeHeader+div[hidden]+main.wrap{padding-top:20px}
-.homeLayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(28px,3vw,46px);align-items:start}
 .homeGuide{min-width:0}
 .homeGuide p{max-width:69ch;text-wrap:pretty}
 #einstieg h1,#einstieg h2{font-family:inherit;color:var(--ink);font-weight:680;line-height:1.13;text-wrap:balance;letter-spacing:-.037em}
@@ -915,11 +907,11 @@ footer strong{color:var(--ink)}
 #einstieg a.homeAction:hover{color:white;background:#093f2e}
 #homeArt svg{width:100%;display:block}
 .homeStory{display:grid;grid-template-columns:1fr 3.2fr;align-items:baseline;gap:20px;padding:25px 0}
-#einstieg .homeStory h2,#einstieg #homeTopics h2{font-size:1.31rem;margin:0}
+#einstieg .homeStory h2{font-size:1.31rem;margin:0}
 .homeStory p{color:#40584f}
 .homeGuide>section{border-top:1px solid #cad7cc;padding:32px 0 35px}
-.homeGuide>section,#homeTopics{scroll-margin-top:81px}
-.homeGuide>section:focus,#homeTopics:focus{outline:none}
+.homeGuide>section{scroll-margin-top:81px}
+.homeGuide>section:focus{outline:none}
 .homeList{display:grid;grid-template-columns:clamp(145px,15vw,184px) 1fr;gap:0 18px;margin:16px 0 12px}
 .homeList dt,.homeList dd{border-top:1px solid var(--line);margin:0;padding:11px 0}
 .homeList dt{font-weight:660}
@@ -948,33 +940,6 @@ footer strong{color:var(--ink)}
 .homeTable td{border-top:none;font-weight:640;font-size:1.24rem;padding-top:3px;padding-bottom:13px}
 .homeTable td span{display:block;background:#e1e9e3;margin-top:5px}
 .homeTable td i{display:block;height:8px;background:#247254}
-#homeTopics{padding-left:22px;border-left:1px solid #ccd9d0}
-.homeDirectory a{display:block;text-decoration:none;line-height:1.3;font-size:.94rem;padding:5px 0}
-#homeTopics a:hover{text-decoration:underline}
-#einstieg .homeDirectory h3{font-size:1rem;margin:14px 0 3px;padding-top:12px;border-top:1px solid var(--line)}
-#einstieg .homeDirectory>div:first-child h3{border:0;padding-top:0}
-@media(min-width:1001px) and (min-height:935px){#homeTopics{position:sticky;top:82px}}
-@media(min-width:1001px) and (max-height:934px){
- #homeTopics{position:sticky;top:79px}
- #einstieg .homeDirectory h3{margin-top:8px;padding-top:8px}
- .homeDirectory a{font-size:.91rem;padding:clamp(3px,.49vh,4.5px) 0}
-}
-@media(min-height:708px) and (max-height:790px) and (min-width:1001px){
- #einstieg .homeDirectory h3{margin-top:5px;padding-top:5px}
- .homeDirectory a{font-size:.89rem;padding:3px 0}
-}
-@media(max-height:707px) and (min-width:1001px){#homeTopics{position:static}.homeHeader #homeJump{display:block}}
-@media(max-width:1000px){
- .homeLayout{grid-template-columns:1fr;gap:14px}
- .homeHeader #homeJump{display:block}
- .homeHeader .top #homeNav{gap:15px}
- .homeHeader #homeNav a{font-size:.92rem}
- #homeTopics{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
- .homeDirectory{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
- .homeDirectory a{padding:10px 0}
- #einstieg .homeDirectory>div:nth-child(2) h3{border:0;padding-top:0}
-}
-@media(max-width:905px){.homeHeader .top #homeNav{display:none}.homeHeader #homeJump{margin-left:auto;margin-right:8px}.homeHeader .top{min-height:60px}}
 @media(max-width:740px){
  .homeIntro{grid-template-columns:1fr 36%;padding:22px 15px}
  #einstieg h1{font-size:clamp(1.75rem,4.52vw,2.5rem)}
@@ -991,9 +956,6 @@ footer strong{color:var(--ink)}
  .homeTable td{font-size:1.08rem}
 }
 @media(max-width:570px){
- .homeHeader #share span{display:none}
- .homeHeader #share{padding:0 10px}
- #homeJump{font-size:.92rem}
  .homeIntro{padding:21px 17px}
  .homeIntro>div:first-child{display:contents}
  .homeIntro{display:grid;grid-template-columns:1fr 35%;align-items:center}
@@ -1006,24 +968,185 @@ footer strong{color:var(--ink)}
  #homeTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
  #homeTabs button{grid-column:span 2;font-size:.9rem;padding:0 5px}
  #homeTabs button:nth-child(n+4){grid-column:span 3}
- .homeDirectory{grid-template-columns:1fr}
- #einstieg .homeDirectory>div:nth-child(2) h3{border-top:1px solid var(--line);padding-top:12px}
  .homeTable th span{font-size:.84rem}
  .homeTable thead th{font-size:clamp(.76rem,3.6vw,1rem)}
  .homeTable td{font-size:1.05rem}
- .homeGuide>section,#homeTopics{scroll-margin-top:72px}
- .homeHeader .brand{font-size:1.2rem}
+ .homeGuide>section{scroll-margin-top:72px}
 }
-@media(max-width:370px){.homeIntro{grid-template-columns:1fr 31%;padding:17px 12px}.homeHeader #homeJump{margin-right:0}.homeAction{font-size:.88rem}.homeHeader .brand{gap:5px}}
+@media(max-width:370px){.homeIntro{grid-template-columns:1fr 31%;padding:17px 12px}.homeAction{font-size:.88rem}}
+
+</style><style>
+/* Gemeinsame Navigation und Inhaltsbreite */
+:root{--bar:64px;--shell:min(96%,1550px);--rail:304px}
+html{scroll-padding-top:calc(var(--bar) + 10px)}
+#foodHeader{position:sticky;top:0;z-index:20;background:#fff}
+.siteTop,#pageFrame,#smallTopics,footer .wrap{width:var(--shell);margin-inline:auto}
+.siteTop,.siteActions,#mapToggle,.mapHead{display:flex;align-items:center}
+.siteTop{min-height:var(--bar);justify-content:space-between;gap:14px}
+.siteTop .brand{gap:7px;letter-spacing:-.04em}
+.siteTop .brand svg{width:33px;height:33px}
+#topTopics{gap:clamp(15px,1.52vw,28px);flex-wrap:wrap;justify-content:center}
+#topTopics a,#smallTopics a,#mobileStart a{font-size:clamp(.895rem,1.09vw,1.04rem);line-height:1.3;letter-spacing:-.015em;white-space:nowrap;min-height:42px}
+#topTopics a[aria-current],#mobileStart a[aria-current],#smallTopics a[aria-current]{color:var(--green);border-bottom-color:var(--green);font-weight:680}
+#mobileStart,#smallTopics{display:none}
+.siteActions{gap:7px}
+.siteActions button{min-height:39px;border:1px solid #c7d7ce;border-radius:7px;color:var(--green);font-size:.875rem;gap:7px;padding:0 10px}
+.siteActions #mapToggle[aria-expanded=true]{background:var(--light);border-color:#a1bbab}
+.siteActions button:hover{background:#e2eee3}
+#pageFrame{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(20px,2vw,34px)}
+#contentStart{width:100%;margin-inline:auto;max-width:1200px;min-width:0;padding:0 0 42px;container:workspace / inline-size;outline:none}
+#contentStart>section{padding-top:23px}
+#contentStart>section h1,main h2,dialog h2{font-family:inherit;font-weight:670;letter-spacing:-.036em;line-height:1.14}
+#contentStart>section:not(#einstieg) h1{font-size:clamp(1.86rem,3.8cqi,2.65rem);text-wrap:balance}
+main h2{font-size:clamp(1.42rem,2.65cqi,1.85rem)}
+main .eyebrow{letter-spacing:normal;text-transform:none;font-weight:600;font-size:.92rem}
+main .panel{border-radius:13px;box-shadow:none}
+#start .hero{border-radius:0;padding-block:22px;min-height:0}
+#start .hero #art{max-width:275px}
+#einstieg h1{font-size:clamp(1.82rem,4.7cqi,3rem)}
+#einstieg h2{font-size:clamp(1.5rem,3.1cqi,2.1rem)}
+#pageLinks{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap;border-bottom:1px solid #d6e0d9;padding:5px 0}
+#pageLinks a{border:0;padding:8px 0;font-size:.92rem;line-height:1.35;color:#3e5b4e;min-height:38px}
+#pageLinks a:is(:hover,[aria-current]){color:var(--green);text-decoration:underline;text-underline-offset:5px}
+#pageLinks a[aria-current]{font-weight:700;text-decoration-thickness:2px}
+#contentStart :is(.homeGuide>section,#calendar){scroll-margin-top:6px}
+.wdBudget{top:calc(var(--bar) + 12px);max-height:calc(100dvh - var(--bar) - 25px)}
+#wdBudgetBody{max-height:none}
+#siteMap{background:#fff;min-width:0;padding:0 12px 12px;scrollbar-color:#b3cabd transparent;scrollbar-width:thin}
+.mapHead{justify-content:space-between;position:sticky;top:0;z-index:1;background:white;padding:10px 6px 9px 10px;border-bottom:1px solid var(--line)}
+#siteMap .mapHead h2{font:650 1.12rem/1.26 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em;margin:0}
+#mapClose{min-height:35px;width:35px;border:0;border-radius:6px;padding:0}
+#siteLinks>div{padding-block:5px;border-bottom:1px solid var(--line)}
+#siteLinks>div:last-child{border:0}
+#siteLinks a{display:grid;text-decoration:none;grid-template-columns:21px 1fr;column-gap:9px;align-items:center;line-height:1.2;padding:7px 8px;border-left:3px solid transparent;letter-spacing:-.01em;color:var(--ink);font-size:.97rem}
+#siteLinks .mapMain{font-weight:660}
+#siteLinks svg{width:20px;height:20px;color:var(--green);grid-row:1/3;align-self:start;margin-top:1px}
+#siteLinks small{grid-column:2;font-weight:400;font-size:.84rem;margin-top:2px;color:#51665b;letter-spacing:0}
+#siteLinks .mapChild{font-size:.93rem;font-weight:520;position:relative}
+#siteLinks .mapChild span{grid-column:2}
+#siteLinks .mapChild:before{content:"";border-left:1px solid #aec5b8;border-bottom:1px solid #aec5b8;height:11px;width:9px;position:absolute;left:17px;top:10px}
+#siteLinks a:hover{background:#f1f6f0;color:#093b2d}
+#siteLinks a[aria-current]{background:#e4f1e7;border-left-color:var(--green);color:#0a482e;font-weight:710}
+#siteLinks a[aria-current] small{color:#23563d}
+#siteSheet{width:min(390px,96vw);max-width:100%;margin:0 0 0 auto;padding:0;height:100dvh;max-height:100dvh;border-radius:0}
+#siteSheet #siteMap{height:100%;overflow:auto;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+#siteSheet #siteLinks .mapChild{padding-left:22px}
+#siteSheet #siteLinks .mapChild:before{left:28px}
+#siteSheet #mapClose{min-height:44px;width:44px}
+body:has(#siteSheet[open]){overflow:hidden}
+@media(min-width:1220px){
+ #pageFrame:has(>#siteMap:not([hidden])){grid-template-columns:minmax(0,1fr) var(--rail)}
+ #pageFrame>#siteMap{border-left:1px solid var(--line);position:sticky;top:calc(var(--bar) + 1px);overflow-y:auto;max-height:calc(100dvh - var(--bar) - 2px);padding-bottom:6px}
+ #siteMap .mapHead{padding:7px 0 7px 9px}
+ #siteLinks a{padding:5px 7px}
+ #siteLinks .mapChild:before{top:7px}
+}
+@media(min-width:1220px) and (max-height:1160px){
+ #siteLinks>div{padding-block:3px}
+ #siteLinks .mapChild{display:flex;justify-content:space-between;gap:5px;padding:7px 5px 7px 30px;font-size:.875rem}
+ #siteLinks .mapChild:before{left:13px;top:8px}
+ #siteLinks .mapChild small{text-align:right;font-size:.785rem;margin:0;letter-spacing:-.015em}
+ #siteLinks .mapMain{font-size:.93rem}
+}
+@media(min-width:1220px) and (max-height:937px){
+ :root{--rail:312px}
+ #siteLinks>div{padding-block:2px}
+ #siteLinks .mapMain{display:flex;gap:6px;font-size:.875rem;min-height:32px;padding:5px 4px}
+ #siteLinks .mapMain small{margin:0 0 0 auto;text-align:right;font-size:.78rem;letter-spacing:-.02em;max-width:55%}
+ #siteLinks .mapMain svg{align-self:center;width:17px;height:17px;margin:0;flex-shrink:0}
+ #siteLinks .mapChild{padding:5px 4px 5px 33px;min-height:27px}
+ #siteLinks .mapChild:before{left:16px;top:6px}
+ #siteMap .mapHead{padding-block:3px}
+ #siteMap .mapHead h2{font-size:1rem}
+ #siteMap{padding-inline:7px}
+}
+@media(min-width:1220px) and (min-height:760px) and (max-height:937px){
+ #siteLinks .mapMain{min-height:clamp(34px,4.5vh,42px);font-size:.92rem}
+ #siteLinks .mapChild{min-height:clamp(28px,3.72vh,35px)}
+ #siteLinks .mapChild:before{top:calc(50% - 7px)}
+ #siteLinks .mapMain small,#siteLinks .mapChild small{font-size:.81rem}
+}
+@media(min-width:1220px) and (max-height:791px){
+ #siteLinks>div{padding-block:1px}
+ #siteLinks .mapChild{padding-block:4px;min-height:26px}
+}
+@media(min-width:1220px) and (min-height:938px) and (max-height:1160px){
+ #siteLinks .mapChild{padding-block:6px}
+ #siteLinks .mapMain{padding-block:4px}
+}
+@media(max-width:1219px){
+ :root{--shell:min(95%,1200px)}
+ #topTopics{gap:13px}
+}
+@media(max-width:1100px){
+ :root{--bar:56px}
+ #topTopics{display:none}
+ #smallTopics,#mobileStart{display:flex;justify-content:space-between}
+ #mobileStart a{display:flex;align-items:center;text-decoration:none;border-bottom:3px solid transparent;padding-top:3px;font-weight:630;color:#385748;min-height:var(--bar)}
+ #smallTopics{flex-wrap:wrap;gap:0 16px;justify-content:center;border-bottom:1px solid var(--line)}
+ #smallTopics a{min-height:40px}
+ .siteActions{margin-left:auto}
+}
+@media(max-width:740px){
+ :root{--shell:94%}
+ #contentStart>section{padding-top:16px}
+ #pageLinks{gap:0 15px}
+ #pageLinks a{font-size:.86rem}
+ #smallTopics{gap:0 15px}
+ #smallTopics a{font-size:.88rem;min-height:37px}
+ #contentStart #start .hero h1{font-size:clamp(1.45rem,6.6vw,2rem)}
+ #einstieg h1{font-size:clamp(1.42rem,7.55cqi,2.35rem)}
+ #einstieg #homeBasics h2{font-size:1.46rem}
+ #pageLinks[data-owner=einstieg]{display:none}
+ .siteTop{gap:12px}
+ .siteTop .brand{font-size:1.15rem;gap:6px}
+ .siteTop .brand svg{width:30px;height:30px}
+ .siteActions{gap:5px}
+}
+@media(max-width:520px){
+ .siteTop{gap:9px}
+ .siteActions button{min-height:39px;padding:0 8px;gap:5px;font-size:.83rem}
+ #mapToggle svg{display:none}
+ #smallTopics{gap:0 14px;justify-content:flex-start}
+}
+@media(max-width:365px){
+ .siteTop .brand{font-size:0;gap:0}
+ #smallTopics{gap:0 10px}
+ #smallTopics a{font-size:.816rem}
+}
+@container workspace (max-width:940px){
+ #wdBudgetBody{max-height:calc(100dvh - var(--bar) - 80px)}
+ .wdBudget{top:calc(var(--bar) + 5px)}
+}
+@container workspace (min-width:741px) and (max-width:980px){
+ #vxAll{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .guide{grid-template-columns:minmax(280px,.8fr) minmax(0,1.5fr);gap:14px}
+ #start .picks,#start .settings{padding:16px}
+ #start .snaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vxbox{padding:18px;gap:16px}
+ .vxcontrols{padding:13px}
+ .dishGrid article{padding:14px}
+}
+@media print{
+ #foodHeader,#smallTopics,#pageLinks,#siteMap,#siteSheet{display:none!important}
+ #pageFrame{display:block;width:100%}
+ .wdBudget{max-height:none}
+}
 
 </style></head>
-<body><header id="foodHeader" class="homeHeader"><div class="wrap top"><a class="brand" aria-label="Foodie – Startseite" href="#einstieg"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Foodie</a>
-<nav id="homeNav" aria-label="Auf der Startseite"><a href="#einstieg/grundlagen">Gesund essen</a><a href="#einstieg/zutaten">Zutaten</a><a href="#einstieg/gerichte">Gerichte</a><a href="#einstieg/folgen">Auswirkungen</a></nav>
-<a href="#einstieg/themen" id="homeJump">Alle Themen</a>
-<nav id="foodNav" aria-label="Hauptnavigation" hidden><a href="#start">Zutaten finden</a><a href="#gerichte">Gerichte</a><a href="#ernaehrung">Ernährung</a><a href="#umwelt">Umwelt</a><a href="#gesellschaft">Gesellschaft</a><a href="#atlas">Alle Daten</a></nav><button id="share" class="outline" aria-label="Seite teilen"><i data-icon="share"></i><span>Teilen</span></button></div></header><div id="foodTools" class="tools wrap" hidden role="navigation" aria-label="Werkzeuge"><a href="#visualisierungen">Visualisierungen</a><a href="#abnehmen">Abnehmen</a><a href="#fleisch">Fleisch &amp; Fisch</a><a href="#tausch">Austausch</a><a href="#mix">Proteinqualität</a><a href="#teller">Mahlzeit</a><a href="#vergleich">Proteinvergleich</a><a href="#portionen">Portionsvergleich</a><a href="#gesundheit">Gesundheit</a><a href="#einkauf">Einkauf</a><a href="#preise">Preise</a><a href="#quellen">Quellen</a></div>
-<main class="wrap">
+<body><header id="foodHeader"><div class="siteTop"><a class="brand" aria-label="Foodie – Startseite" href="#einstieg"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Foodie</a>
+<nav id="topTopics" aria-label="Hauptthemen"></nav>
+<div id="mobileStart"><a href="#einstieg">Startseite</a></div>
+<div class="siteActions">
+ <button id="mapToggle" aria-controls="siteMap" aria-expanded="true">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M13 4v16m3-12h3m-3 4h3m-3 4h3"/></svg>Alle Themen</button>
+ <button id="share" aria-label="Seite teilen" title="Seite teilen"><i data-icon="share"></i></button>
+</div></div></header>
+<nav id="smallTopics" aria-label="Hauptthemen"></nav>
+<div id="pageFrame">
+<main id="contentStart" tabindex="-1">
+<nav id="pageLinks" aria-label="Unterseiten" hidden></nav>
 <section id="einstieg">
- <div class="homeLayout">
   <div class="homeGuide">
    <div class="homeIntro">
     <div>
@@ -1083,27 +1206,9 @@ footer strong{color:var(--ink)}
     <div class="homeLinks"><a href="#teller">Eigene Mahlzeit planen</a><a href="#visualisierungen">Alle Grafiken ansehen</a></div>
    </section>
   </div>
-  <aside id="homeTopics" tabindex="-1" aria-label="Alle Themen">
-   <h2>Alle Themen</h2>
-   <div class="homeDirectory">
-    <div><h3>Was koche ich?</h3>
-     <a href="#start">Passende Zutat finden</a><a href="#gerichte">Gerichte vergleichen</a><a href="#tausch">Eine Zutat tauschen</a><a href="#teller">Eigene Mahlzeit planen</a>
-    </div>
-    <div><h3>Was steckt drin?</h3>
-     <a href="#ernaehrung">Nährstoffe im Überblick</a><a href="#vergleich">Eiweißmenge vergleichen</a><a href="#mix">Eiweißqualität verstehen</a><a href="#portionen">Portionen vergleichen</a><a href="#fleisch">Fleisch und Fisch</a>
-    </div>
-    <div><h3>Was bewirkt meine Wahl?</h3>
-     <a href="#gesundheit">Gesund essen</a><a href="#abnehmen">Abnehmen und Sättigung</a><a href="#umwelt">Umwelt und Saisonkalender</a><a href="#gesellschaft">Tierwohl und Arbeit</a><a href="#einkauf">Tipps zum Einkauf</a><a href="#preise">Preise anpassen</a>
-    </div>
-    <div><h3>Wie kann ich mehr erfahren?</h3>
-     <a href="#visualisierungen">19 interaktive Grafiken</a><a href="#atlas">Alle 119 Lebensmittel</a><a href="#quellen">Quellen und Methoden</a>
-    </div>
-   </div>
-  </aside>
- </div>
 </section>
 <section id="start" hidden>
-<div class="hero"><div><div class="eyebrow"><i data-icon="leaf"></i> Lebensmittel im Vergleich</div><h1>Was passt auf deinen Teller?</h1><p>Vergleiche alltagstaugliche Portionen und entscheide, wie wichtig dir Protein, Klimabilanz und Preis sind.</p><div class="entrylinks"><a href="#visualisierungen">Grafiken</a><a href="#abnehmen">Abnehmen</a><a href="#portionen">Portionen vergleichen →</a><a href="#gerichte">5 Gerichte</a><a href="#fleisch">Fleisch &amp; Fisch</a></div></div><div id="art" aria-hidden="true"></div></div>
+<div class="hero"><div><h1>Was passt auf deinen Teller?</h1><p>Vergleiche alltagstaugliche Portionen und entscheide, wie wichtig dir Protein, Klimabilanz und Preis sind.</p><div class="entrylinks"><a href="#portionen">Portionen vergleichen</a><a href="#atlas">Alle Lebensmittel</a></div></div><div id="art" aria-hidden="true"></div></div>
 <div class="guide">
 <div class="settings panel">
 <label>Wofür suchst du etwas?<select id="role"></select></label><div id="roleMass" class="fine"></div>
@@ -1149,7 +1254,7 @@ footer strong{color:var(--ink)}
 </div>
 </div></section>
 <section id="abnehmen" hidden>
-<div class="eyebrow">Abnehmen · Orientierung für Erwachsene</div>
+<div class="eyebrow">Orientierung für Erwachsene</div>
 <h1>Satt essen mit weniger Energie</h1>
 <p class="lead">Die Zahl auf der Waage allein sagt nicht, ob du krank bist. Sie sagt nichts über deinen Wert, deine Bedeutung für andere oder deine Schönheit aus.</p>
 <p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die WHO stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
@@ -1289,7 +1394,7 @@ footer strong{color:var(--ink)}
 <div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Vergleiche die Farbe nur innerhalb derselben Spalte. Dunkel bedeutet viel, auch bei Salz. Der höchste Wert der Auswahl bestimmt die Farbskala. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
 <div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Tagesplanung und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
-<section id="mix" hidden><div class="eyebrow"><a href="#ernaehrung">Ernährung</a> / Proteinqualität</div><h1>Wie ergänzt sich das Eiweiß?</h1><p class="lead">Kombiniere zwei Zutaten. Der kürzeste Balken zeigt, welche Aminosäure im Verhältnis zum Referenzmuster am knappsten ist.</p>
+<section id="mix" hidden><h1>Wie ergänzt sich das Eiweiß?</h1><p class="lead">Kombiniere zwei Zutaten. Der kürzeste Balken zeigt, welche Aminosäure im Verhältnis zum Referenzmuster am knappsten ist.</p>
 <div class="panel padded"><h2>Aminosäuren im Mix</h2><div class="pills" id="aaPresets"></div>
 <div id="aaInputs" class="two"></div><div id="aaResult"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
@@ -1305,10 +1410,10 @@ footer strong{color:var(--ink)}
 </div>
 <div class="panel padded"><div class="row stretch"><h2>Die Portionen im Vergleich</h2><label>Höhe der Blasen<select id="envAxis"><option value="water">Wasserknappheit</option><option value="land">Fläche</option><option value="prim">Energiebedarf</option><option value="rock">Phosphat</option></select></label></div><p class="muted">Unten links sind beide Belastungen gering. Vergleiche ähnlich verwendete Zutaten und achte auf ihre Portionsgröße.</p><div id="ecoPlot"></div></div>
 <div class="panel padded"><h2>Vom Acker bis zur Küche</h2><div id="chain"></div></div>
-<div class="panel padded"><h2>Saison und Anbau</h2><div id="tomato"></div><details open class="fold" id="calendar"><summary>Saisonkalender für Deutschland</summary><label>Monat<select id="month"></select></label><div id="seasonView"></div></details></div>
+<div class="panel padded"><h2>Saison und Anbau</h2><div id="tomato"></div><details open class="fold" id="calendar" tabindex="-1"><summary>Saisonkalender für Deutschland</summary><label>Monat<select id="month"></select></label><div id="seasonView"></div></details></div>
 <div class="panel padded"><details open class="fold" id="allEco"><summary>Alle Umweltwerte als Tabelle</summary><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></details></div></section>
 <section id="gesellschaft" hidden><h1>Wer steckt hinter dem Einkauf?</h1><p class="lead">Prüfe, was zur konkreten Ware bekannt ist. Ein Herkunftsland allein verrät wenig über Lohn, Arbeitszeit oder Tierwohl.</p><div id="society"></div></section>
-<section id="gesundheit" hidden><div class="eyebrow"><a href="#ernaehrung">Ernährungsqualität</a> / Kurzratgeber</div><h1>Gesund essen im Alltag</h1><p class="lead">Wähle einen Schritt für die nächste Mahlzeit. Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
+<section id="gesundheit" hidden><h1>Gesund essen im Alltag</h1><p class="lead">Wähle einen Schritt für die nächste Mahlzeit. Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
@@ -1358,7 +1463,7 @@ footer strong{color:var(--ink)}
 <p class="fine" id="footnote"></p>
 </section>
 <section id="vergleich" hidden>
-<div class="vTitle"><div><div class="eyebrow">Proteinvergleich</div><h1>Gleiche Menge Protein</h1></div><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></div>
+<div class="vTitle"><div><h1>Gleiche Menge Protein</h1></div><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></div>
 <p class="lead">Wie viel müsstest du essen, um dein Proteinziel zu erreichen? Wähle drei Zutaten und verschiebe die Markierung in einem der Diagramme.</p>
 <div class="panel padded curvesBox">
 <div class="pickTop"><label>Beispiele aus einer Gruppe<select id="pickPreset" aria-label="Beispielgruppe"></select></label>
@@ -1380,7 +1485,7 @@ footer strong{color:var(--ink)}
 </section>
 
 <section id="portionen" hidden>
-<div class="vTitle"><div><div class="eyebrow">Portionsvergleich · 9 Gruppen</div><h1>Was steckt in einer Portion?</h1></div><a href="#vergleich">Bei gleichem Protein vergleichen →</a></div>
+<div class="vTitle"><div><div class="eyebrow">9 Lebensmittelgruppen</div><h1>Was steckt in einer Portion?</h1></div><a href="#vergleich">Bei gleichem Protein vergleichen →</a></div>
 <p class="lead">Vergleiche Proteingehalt, Aminosäuren, Preis und Umweltbelastung. Für alle Zutaten einer Gruppe gilt dieselbe Menge.</p>
 <div class="panel profilePanel">
  <div class="pfConfig">
@@ -1459,11 +1564,22 @@ footer strong{color:var(--ink)}
 </div>
 </section>
 <section id="einkauf" hidden></section><section id="quellen" hidden></section>
-</main><footer><div class="wrap">
+</main>
+<aside id="siteMap" aria-labelledby="mapTitle">
+ <div class="mapHead" id="mapHeading"><h2 id="mapTitle">Seitenübersicht</h2>
+  <button type="button" id="mapClose" aria-label="Übersicht schließen" title="Übersicht schließen">
+   <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
+  </button>
+ </div>
+ <div id="siteLinks"></div>
+</aside>
+</div>
+<dialog id="siteSheet" aria-label="Seitenübersicht"></dialog>
+<footer><div class="wrap">
  <p><strong>Konzept und Redaktion von <a href="https://github.com/bummsgeordy">@bummsgeordy</a></strong> · Mit Codex programmiert.<br>
  Ideen, Konzepte und Daten sorgfältig geprüft.<br>
  Ernährung aus verschiedenen Blickwinkeln. Keine medizinische Beratung.</p>
- <div class="footLinks"><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler oder Vorschläge auf GitHub melden ↗</a>
+ <div class="footLinks"><a href="#einstieg">Zur Startseite</a><a href="#atlas">Alle Daten</a><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler oder Vorschläge auf GitHub melden ↗</a>
  <a href="#quellen">Daten, Rechenwege und Grenzen</a>
  <a href="https://github.com/bummsgeordy/Foodie#readme">Anleitung und Dokumentation ↗</a></div>
 </div></footer>
@@ -1883,25 +1999,138 @@ let tab='table',sort='',desc=false,page=1,spot=37935,rows=[],meal=[],noticeTimer
 $('group').insertAdjacentHTML('beforeend',groups.map(g=>'<option>'+g+'</option>').join(''));
 $('rank').innerHTML=Object.keys(metrics).filter(k=>!['n','m'].includes(k)).map(k=>`<option value="${k}">${label(k)}</option>`).join('');$('rank').value='d';
 function notice(t){$('notice').hidden=false;$('notice').textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,3200)}
-const homeSections={grundlagen:'homeBasics',zutaten:'homeFoods',gerichte:'homeMeals',folgen:'homeImpact',themen:'homeTopics'};
+// Kopfzeile, Unterseiten und Wegweiser nutzen dieselben Seitennamen und Ziele.
+const sitePages=[
+ ['einstieg','Startseite','Einstieg und Beispiele','M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10'],
+ ['abnehmen','Abnehmen','Sättigung und Kalorien','M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M7 8q5-4 10 0l-2 4H9ZM12 12l1-4'],
+ ['visualisierungen','Visualisierungen','19 interaktive Grafiken','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
+ ['ernaehrung','Ernährung','Nährstoffe je Portion','M4 20 15 9M6 18C0 5 13 6 21 3c-1 10-1 20-15 15ZM10 14v-4m3 1h4',[
+   ['gesundheit','Gesundheit','Tipps für den Alltag'],
+   ['mix','Proteinqualität','Eiweiß kombinieren'],
+   ['vergleich','Proteinvergleich','Gleich viel Eiweiß'],
+   ['portionen','Portionsvergleich','Gleiche Portion']
+ ]],
+ ['gerichte','Gerichte','5 Gerichte, 15 Varianten','M2 10h20c-1 6-5 9-10 9S3 16 2 10ZM8 21h8M8 7c2-2-2-2 0-5m5 5c2-2-2-2 0-5m5 5c2-2-2-2 0-5',[
+   ['teller','Mahlzeit','Eigenen Teller planen'],
+   ['tausch','Austausch','Eine Zutat ersetzen']
+ ]],
+ ['start','Zutaten finden','Passende Produkte','M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',[
+   ['fleisch','Fleisch & Fisch','Roh oder gegart'],
+   ['einkauf','Einkauf','Auswahl und Herkunft'],
+   ['preise','Preise','Eigene Preise']
+ ]],
+ ['umwelt','Umwelt','Klima, Wasser und Saison','M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z'],
+ ['gesellschaft','Gesellschaft','Tierwohl und Arbeit','M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6']
+];
+const referencePages=[
+ ['atlas','Alle Daten','119 Lebensmittel','M3 4h18v16H3zM3 9h18M3 14h18M10 9v11'],
+ ['quellen','Quellen','Belege und Methoden','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14']
+];
+const sectionsByPage={
+ einstieg:[['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
+ umwelt:[['kalender','Saisonkalender','calendar']]
+};
+const sectionLabels={ernaehrung:'Nährstoffe',gerichte:'Rezepte',start:'Zutatensuche',umwelt:'Umweltbilanz'};
+const pageIndex=new Map();
+for(const group of [...sitePages,...referencePages]){
+ pageIndex.set(group[0],{page:group,group});
+ for(const sub of group[4]||[])pageIndex.set(sub[0],{page:sub,group});
+}
+function siteLink([id,name]){
+ return `<a href="#${id}">${name}</a>`
+}
+function mapLink([id,name,hint,path]){
+ const symbol=path?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`:'';
+ return `<a href="#${id}" class="${path?'mapMain':'mapChild'}">${symbol}<span>${name}</span><small>${hint}</small></a>`
+}
+$('topTopics').innerHTML=sitePages.map(siteLink).join('');
+$('smallTopics').innerHTML=sitePages.slice(1).map(siteLink).join('');
+$('siteLinks').innerHTML=sitePages.map(group=>`<div>${mapLink(group)}${(group[4]||[]).map(mapLink).join('')}</div>`).join('')+
+ `<div class="mapRefs">${referencePages.map(mapLink).join('')}</div>`;
+
+const mapPanel=$('siteMap'), mapDialog=$('siteSheet'), mapButton=$('mapToggle');
+const wideMap=window.matchMedia?.('(min-width:1220px)');
+let mapPinned=true;
+function refreshMap(){
+ const wide=!!wideMap?.matches,open=wide?mapPinned:!!mapDialog.open;
+ if(wide&&mapDialog.open)mapDialog.close();
+ const target=wide?$('pageFrame'):mapDialog;
+ if(mapPanel.parentNode!==target)target.append?.(mapPanel);
+ mapPanel.hidden=wide&&!open;
+ mapButton.setAttribute('aria-expanded',String(open));
+ mapButton.setAttribute('aria-controls',wide?'siteMap':'siteSheet');
+ const label=open?'Alle Themen ausblenden':'Alle Themen anzeigen';
+ mapButton.setAttribute('aria-label',label);
+ mapButton.title=label;
+}
+function revealMapLocation(){
+ const a=mapPanel.querySelector('a[aria-current="page"]');
+ if(!a?.getBoundingClientRect||!mapPanel.clientHeight)return;
+ const box=mapPanel.getBoundingClientRect(),at=a.getBoundingClientRect();
+ const top=box.top+$('mapHeading').offsetHeight;
+ if(a.hash==='#einstieg')mapPanel.scrollTop=0;
+ else if(at.top<top||at.bottom>box.bottom)mapPanel.scrollTop+=at.top-top-45;
+}
+function toggleMap(show){
+ if(wideMap?.matches)mapPinned=show;
+ else if(show&&!mapDialog.open)mapDialog.showModal();
+ else if(!show&&mapDialog.open)mapDialog.close();
+ refreshMap();
+ if(show)revealMapLocation();
+ if(wideMap?.matches&&window.pageReady)window.redrawFood?.(location.hash.slice(1).split('/')[0]);
+}
+mapButton.onclick=()=>toggleMap(!(wideMap?.matches?mapPinned:mapDialog.open));
+$('mapClose').onclick=()=>{toggleMap(false);mapButton.focus?.()};
+mapDialog.addEventListener('close',refreshMap);
+mapDialog.addEventListener('click',e=>{if(e.target===mapDialog)toggleMap(false)});
+wideMap?.addEventListener('change',()=>{refreshMap();revealMapLocation()});
+refreshMap();
+
+function markLocation(root,hash,kind){
+ $(root).querySelectorAll('a').forEach(link=>{
+  if(link.hash===hash)link.setAttribute('aria-current',kind);
+  else link.removeAttribute('aria-current');
+ });
+}
 function route(){
  let [id,part]=location.hash.slice(1).split('/');
- if(!['einstieg','visualisierungen' ,'abnehmen','gerichte','fleisch','start','ernaehrung','umwelt','gesellschaft','gesundheit','mix','tausch','atlas','vergleich','portionen','teller','einkauf','preise','quellen'].includes(id))id='einstieg';
- const home=id==='einstieg';
- $('homeNav').hidden=$('homeJump').hidden=!home;
- $('foodNav').hidden=$('foodTools').hidden=home;
- $('foodHeader').className=home?'homeHeader':'';
- document.querySelectorAll('main>section').forEach(n=>n.hidden=n.id!==id);document.querySelectorAll('nav a,.tools a').forEach(a=>{a.classList.toggle('active',a.hash===(home?location.hash:'#'+id));if(a.classList.contains('active'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(!pageIndex.has(id))id='einstieg';
+ const {page,group}=pageIndex.get(id),parent=group[0];
+ const anchor=sectionsByPage[id]?.find(item=>item[0]===part);
+ const target=anchor?$(anchor[2]):null;
+ const links=referencePages.includes(group)?referencePages:group[4]?
+   [[parent,sectionLabels[parent]],...group[4]]:
+   [...(sectionLabels[id]?[[id,sectionLabels[id]]]:[]),...(sectionsByPage[id]||[]).map(([key,title])=>[id+'/'+key,title])];
+ if(mapDialog.open)mapDialog.close();
+ document.querySelectorAll('main>section').forEach(n=>n.hidden=n.id!==id);
+ const sub=$('pageLinks');
+ sub.hidden=!links.length;sub.setAttribute('data-owner',parent);
+ sub.innerHTML=links.map(siteLink).join('');
+ sub.setAttribute('aria-label',referencePages.includes(group)?'Nachschlagen':'Bereiche · '+group[1]);
+ for(const root of ['topTopics','smallTopics','mobileStart'])markLocation(root,'#'+parent,id===parent?'page':'true');
+ markLocation('pageLinks',anchor?location.hash:'#'+id,anchor?'location':'page');
+ markLocation('siteLinks','#'+id,'page');
  if(window.pageReady)window.pageReady(id);
- const dest=home && Object.hasOwn(homeSections,part) && $(homeSections[part]);
- if(dest){dest.focus?.({preventScroll:true});dest.scrollIntoView?.({block:'start'})}
- else window.scrollTo(0,0)
+ const title=id==='gerichte'&&window.pageReady?$('dishTitle').textContent:page[1];
+ document.title=id==='einstieg'?'Foodie · Pflanzenbetont essen':title+' · Foodie';
+ if(target){
+  if(target.id==='calendar')target.open=true;
+  target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});
+ }else{
+  window.scrollTo(0,0);
+  if(window.pageReady&&location.hash)$('contentStart').focus?.({preventScroll:true});
+ }
+ revealMapLocation();
+ if(id==='einstieg'&&part==='themen')toggleMap(true);
 }
-// Ein erneuter Klick auf denselben Anker löst kein hashchange aus.
-for(const root of ['foodHeader','einstieg'])$(root).addEventListener('click',e=>{
+// Auch ein zweiter Klick auf das aktuelle Ziel führt zum Seitenanfang.
+for(const root of ['foodHeader','smallTopics','pageLinks','siteMap','einstieg'])$(root).addEventListener('click',e=>{
  const a=e.target.closest('a');
- if(a && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.hash.startsWith('#einstieg') && a.hash===location.hash){e.preventDefault();route()}
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!a.hash)return;
+ if(mapDialog.open)mapDialog.close();
+ if(a.hash===location.hash){e.preventDefault();route()}
 });
+
 window.addEventListener('hashchange',route);
 $('share').onclick=async()=>{if(location.protocol==='file:'){notice('Offline-Version · Teile die HTML-Datei als Anhang.');return}const url=location.href.split('#')[0]+(location.hash||'#einstieg');try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);notice('Link zur Ansicht kopiert. Eingaben bleiben privat.')}catch(err){if(err.name!=='AbortError')window.prompt('Link kopieren',url)}};
 const order=(arr,k,down)=>!k?arr:[...arr].sort((a,b)=>a[k]==null?(b[k]==null?0:1):b[k]==null?-1:(k==='n'?alpha(a,b):a[k]-b[k])*(down?-1:1)),downFirst=k=>['p','pm','d','b','bm','ca','fe','b2','b12','fol','vd','ala','iod','kal','mg','ph','zn',...Object.keys(aminos)].includes(k);
@@ -3906,7 +4135,7 @@ $('homeArt').innerHTML=art.innerHTML.replaceAll('grain','homeGrain');
 
 
 window.pageReady=id=>{
- if(id==='einstieg'){showHomeDish(homeChoice);document.title='Foodie · Pflanzenbetont essen';return}
+ if(id==='einstieg'){showHomeDish(homeChoice);return}
  if(id==='visualisierungen')explorer.open();if(id==='abnehmen')weightPage.open();
  if(id==='preise')openPrices();
  if(id==='teller')refreshMealPrices();
@@ -3918,9 +4147,11 @@ window.pageReady=id=>{
  }
  if(id==='portionen')openProfile();
  if(id==='tausch')swap();
- if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();document.title=(id==='visualisierungen'?'Visualisierungen · ':id==='abnehmen'?'Abnehmen · ':id==='portionen'?'Portionsvergleich · ':id==='vergleich'?'Proteinvergleich · ':id==='preise'?'Preise & Quellen · ':id==='gerichte'?menus[dishIndex].title+' · ':id==='fleisch'?'Fleisch & Fisch · ':'')+'Foodie · Protein & Klima';if(id==='ernaehrung'&&$('hGroup').value==='mine')heat();if(id==='gesellschaft'){[0,1].forEach(i=>$('eur'+i).value=rateOf($('budget'+i).value));budget()}redraw(id)};
+ if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
+ if(id==='ernaehrung'&&$('hGroup').value==='mine')heat();if(id==='gesellschaft'){[0,1].forEach(i=>$('eur'+i).value=rateOf($('budget'+i).value));budget()}redraw(id)};
+window.redrawFood=redraw;
 let resizeTimer;
-window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>redraw(location.hash.slice(1)||'einstieg'),120)});
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>redraw(location.hash.slice(1).split('/')[0]||'einstieg'),120)});
 portionInputs();setW('Balance');heat();chain();french();season();journey();budget();route();
 
 })();
