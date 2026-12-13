@@ -40,10 +40,13 @@ function element(id){
 for(const id of ids)els[id]=element(id);
 const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
-const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert,destinations};
+const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
+ assert.equal(mapPanel.hidden,true);
+ mapButton.onclick();assert.equal(mapPanel.hidden,false);
+ mapButton.onclick();assert.equal(mapPanel.hidden,true);
  assert.equal(sitePages.length,8);
  assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','abnehmen','visualisierungen','ernaehrung','gerichte','start','umwelt','gesellschaft']);
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);

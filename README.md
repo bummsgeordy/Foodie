@@ -4,7 +4,7 @@
 
 Auf der Startseite findest du Ernährungsempfehlungen, vier pflanzliche Eiweißquellen und fünf Gerichte in je drei Varianten. Der Vergleich nutzt dieselben Daten und eigenen Preise wie die Rezeptansicht. Die Seite öffnet sich auch über [#einstieg](https://bummsgeordy.github.io/Foodie/#einstieg). Das Foodie-Logo und „Startseite“ führen von jeder Seite dorthin zurück. Die [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) behält ihre bisherige Adresse.
 
-„Alle Themen“ öffnet die Seitenübersicht. Ab 1220 Pixeln Fensterbreite ist sie rechts eingeblendet. Über die Schaltfläche lässt sie sich ausblenden, um mehr Platz für Grafiken zu schaffen. Auf schmaleren Bildschirmen öffnet sie sich am rechten Rand über dem Inhalt.
+Die Seitenübersicht ist beim Laden geschlossen. „Alle Themen“ öffnet sie rechts neben dem Inhalt, auf schmaleren Bildschirmen über dem Inhalt. Über das Schließsymbol lässt sie sich wieder ausblenden.
 
 | Hauptthema | Weitere Ziele |
 | --- | --- |
