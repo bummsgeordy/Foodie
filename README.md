@@ -11,7 +11,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 ## Neu am 13. Dezember 2026
 
 - [19 interaktive Grafiken](https://bummsgeordy.github.io/Foodie/#visualisierungen) · Filtere die Vorschauen nach Thema und öffne eine Grafik per Klick auf Bild oder Titel. Auf dem Handy öffnet „Auswahl und Einstellungen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://bummsgeordy.github.io/Foodie/#visualisierungen/preis-protein), die [15 Rezeptvarianten](https://bummsgeordy.github.io/Foodie/#visualisierungen/mahlzeiten) oder den [Aminosäuren-Mix](https://bummsgeordy.github.io/Foodie/#visualisierungen/proteinmix). [Was ist dir wichtig?](https://bummsgeordy.github.io/Foodie/#visualisierungen/prioritaeten) startet bei den Hauptzutaten mit 100 g und zeigt zusätzlich Protein je 100 kcal. Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
-- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Zwei Brotzeiten mit allen Zutaten vergleichen, Getränke tauschen und Ballaststoffe bei gleichen Mengen prüfen. Die mitlaufende Bilanz rechnet ausgewählte Änderungen oder eine eigene tägliche Einsparung auf Woche, Monat und Jahr hoch. Die kg stehen für Energiegegenwerte. Sieben GI-Beispiele mit einstellbarer Portionsgröße zeigen, wie sich die glykämische Last ändert. Am Ende zeigen zwei Tagesmenüs mit jeweils rund 2.122 kcal, wie viel Platz das Essen einnimmt. Frühstück, Mittagessen, Snack und Abendessen lassen sich einzeln vergleichen.
+- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Zwei Brotzeiten mit allen Zutaten vergleichen, Getränke tauschen und Ballaststoffe bei gleichen Mengen prüfen. Die mitlaufende Bilanz rechnet ausgewählte Änderungen oder eine eigene tägliche Einsparung auf Woche, Monat und Jahr hoch. Auf Wunsch zeigt sie zusätzlich den Energiegegenwert in kg Fettgewebe oder reinem Fett. Daraus lässt sich keine Gewichtsabnahme vorhersagen. Sieben GI-Beispiele mit einstellbarer Portionsgröße zeigen, wie sich die glykämische Last ändert. Am Ende zeigen zwei Tagesmenüs mit jeweils rund 2.122 kcal, wie viel Platz das Essen einnimmt. Frühstück, Mittagessen, Snack und Abendessen lassen sich einzeln vergleichen.
 
 ## Gleiche Portion oder gleiche Proteinmenge?
 
@@ -24,7 +24,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 [Preise & Quellen](https://bummsgeordy.github.io/Foodie/#preise) · [Sortierbare Preistabelle](https://bummsgeordy.github.io/Foodie/#atlas/preise) · [Belegliste](QUELLEN.md#preisquellen)
 
-Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Im Laden können Preise abweichen.
+Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Bei Lieferdiensten sind Aufschläge möglich. Die Beispiele bilden keinen Marktdurchschnitt ab.
 
 Wähle in der Übersicht „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Eingaben gelten in allen Ansichten bis zum Neuladen. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
 
@@ -114,6 +114,8 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 - **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.
 
 ## Fehler melden
+
+Konzept und Redaktion von [@bummsgeordy](https://github.com/bummsgeordy), programmiert mit Codex.
 
 [Neuen Hinweis auf GitHub anlegen](https://github.com/bummsgeordy/Foodie/issues/new). Hilfreich sind Lebensmittelname, BLS-Code oder Produktvariante, die betroffene Zahl mit Einheit, der richtige Wert und eine datierte Quelle. Bitte keine persönlichen Gesundheitsdaten oder privaten Belege hochladen.
 

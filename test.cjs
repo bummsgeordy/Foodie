@@ -28,7 +28,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:0,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -177,6 +177,10 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  }
  assert.match($('wdDaily').innerHTML,/241 kcal weniger/);
  assert.ok($('wdTotals').innerHTML.includes(F(241.2*365,0)));
+ assert.doesNotMatch($('wdTotals').innerHTML,/ kg/);
+ assert.doesNotMatch($('wdScenarios').innerHTML,/ kg/);
+ assert.ok($('wdScenarios').innerHTML.includes(F(168*365,0)+' kcal'));
+ $('wdFactor').value=7700;$('wdFactor').onchange();
  assert.ok($('wdTotals').innerHTML.includes('0,22'));
  $('wdUseFiber').checked=true;$('wdUseFiber').onchange();
  assert.match($('wdDaily').innerHTML,/238 kcal weniger/);
@@ -204,6 +208,14 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  location.hash='#start';route();
 }
 
+assert.equal(calendar.length,34);
+const availableIn=m=>calendar.filter(d=>inSeason(d,m)).map(d=>d[0]);
+assert.equal(availableIn(12).length,17);
+assert.equal(availableIn(3).length,15);
+for(const m of [4,5])assert.ok(availableIn(m).includes('Zwiebeln'));
+for(const [name,months] of [['Rosenkohl',[1,2,9,10,11,12]],['Tomaten',[5,6,7,8,9,10]],['Feldsalat',[1,2,3,12]],['Grünkohl',[1,2,3,10,11,12]]]){
+ for(let m=1;m<=12;m++)assert.equal(availableIn(m).includes(name),months.includes(m));
+}
 assert.equal(aaRows.length,91);assert.equal(envRows.length,27);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);
@@ -211,6 +223,15 @@ near(calc(ch,'c',30),180);near(calc(rf,'c',50),50);
 near(calc(rf,'s',50)-calc(ch,'s',30),0.414925);
 near(calc(find(37935),'prim'),.36);near(calc(find(37935),'water'),840);
 near(calc(find(37935),'land'),.06);near(calc(find(40199),'rock'),24);
+assert.equal(num(24,'rock'),'≈ 24');
+assert.equal(num(.36,'rock'),'≈ 0,36');
+const comparison=pareto(listRole('haupt'),profile.Balance,false);
+const tags=highlights(comparison.valid,comparison.active);
+assert.ok(comparison.valid.some(x=>x.f.id===38648));
+assert.doesNotMatch(tags(find(38648)),/Salz/);
+assert.doesNotMatch(tags(find(40199)),/CO₂e/);
+assert.match(tags(find(6)),/CO₂e/);
+assert.match(foodHint(6),/B₁₂/);assert.match(foodHint(37935),/Gerinnungsmittel/);
 assert.equal(totalOf([ch,rf],'b'),null);
 assert.equal(diff(ch,rf,'b'),null);
 assert.equal(amino([rf]),null);
@@ -385,7 +406,7 @@ for(const f of foods){
   assert.ok(Math.abs(costBase[f.id]*p.cooked-costBase[p.base]*p.raw)<=.00501*p.cooked)
  }
 }
-near(costBase[41981],12.58);near(costBase[41008],1.32);
+near(costBase[41981],12.58);near(costBase[41008],1.10);near(costBase[42409],1.42);near(costBase[40096],2.08);
 near(costBase[45895],7.88);near(costBase[38141],6.71);near(costBase[13],2.99);
 assert.equal(priceUnit(find(13)),'€/l');assert.equal(find(38746).priceProtein,null);
 for(const r of Object.keys(portions))assert.equal(pareto(listRole(r),profile.Preis,false).valid.length,listRole(r).length);

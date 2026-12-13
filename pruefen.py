@@ -297,7 +297,7 @@ def preisdaten(html, foods):
             if "cut" in fertig:
                 pruefe(roh["cut"] == fertig["cut"] and p["raw"] >= p["cooked"] == fertig["m"], f"{i} Garannahme")
             else:
-                pruefe((basis,i) in [(38575,41008),(38579,42409),(38571,40096)] and p["cooked"]/p["raw"] == 2.25, f"{i} Kochgewicht")
+                pruefe(p["raw"] == 100 and p["cooked"] == {(38575,41008):270, (38579,42409):210, (38571,40096):240}.get((basis,i)), f"{i} Kochgewicht")
             c = cent(c*p["raw"], p["cooked"])
             hinweis = (hinweis+" · " if hinweis else "")+f"Annahme {p['raw']} g Ausgangsware ≈ {p['cooked']} g gegart"
         f = artikel[i]
