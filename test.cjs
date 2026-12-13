@@ -3,6 +3,23 @@
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
+// Inhalte und Vergleiche sind auch ohne Klick sichtbar.
+const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
+for (const name of ['Wie entsteht die Reihenfolge?', 'Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
+ 'Alle fünf Maße verstehen', 'Alle Umweltwerte als Tabelle', 'Saisonkalender für Deutschland',
+ 'Weitere Nährwerte und Umweltwirkungen', 'Was steckt in den Zahlen?', 'Übliche Mengen und Proteinqualität',
+ 'Umweltgesamtwert und vier Einzelwirkungen', 'Weitere Nährstoffe der Mahlzeit', 'Aminosäuremuster der Mahlzeit',
+ 'Gewichte und Annahmen', 'Weitere Nährstoffe und Aminosäuren', 'Formeln und Tagesziel',
+ 'Was steckt in den fünf Phasen?', 'Zwei Produktketten im französischen Modell',
+ 'Woran erkenne ich belastbare Nachweise?', 'Tierwohl und vegetarische Zutaten prüfen']) {
+ assert.match(summaries.find(m=>m[2]===name)?.[1]||'',/\bopen\b/,name);
+}
+for (const name of ['Alle Produktquellen','Hinweise zu Zutaten und Hygiene','Teilen und Datenschutz']){
+ const item=summaries.find(m=>m[2]===name);
+ assert.ok(item&&!item[1].includes('open'),name);
+}
+const foot=html.split('<footer>')[1].split('</footer>')[0];
+for (const term of ['https://github.com/bummsgeordy"', 'https://github.com/bummsgeordy/Foodie/issues', 'Codex','medizinische Beratung']) assert.ok(foot.includes(term));
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -43,6 +60,16 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.equal($('vxPick').value,String(n));
  }
 
+ for(const n of [3,12,15,23]){
+  const v=e.draw(n);
+  assert.ok(v.out.includes('<details class="vxdet" open>'));
+  if(n===15){
+   const count=portionGroups.haupt.ids.filter(id=>e.data(id,100).quality!=null).length;
+   assert.equal(v.out.split('class="vxAASRank"').length-1,count);
+   assert.equal(v.out.split('class="aaLine"').length-1,count*9);
+  }
+  delete e.cfg[n];
+ }
  assert.ok(!e.order.includes(36));
  assert.ok(!links.includes('#visualisierungen/unterschiede'));
  for(const n of [5,6,7,42])delete e.cfg[n];
