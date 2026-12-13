@@ -148,6 +148,24 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   $('wdPortion').value*=2;$('wdPortion').oninput();
   assert.ok($('wdMath').innerHTML.includes('GL ≈ '+F(2*gl)));
  }
+ const {days,dayTotals,dailyNeed}=weightPage;
+ assert.ok(Math.abs(dailyNeed-2122.0332)<1e-6);
+ for(const side of dayTotals)assert.equal(Math.round(side.kcal),Math.round(dailyNeed));
+ assert.equal(dayTotals[0].grams,665);
+ assert.equal(dayTotals[1].grams,1833);
+ assert.ok(Math.abs(dayTotals[0].drink-204.6)<1e-6);
+ assert.equal(dayTotals[1].drink,0);
+ assert.ok(Math.abs(dayTotals[1].ml/dayTotals[0].ml-2.54)<.01);
+ for(const i of [1,2,3,4,0]){
+  const [a,b]=i?days.map(d=>d[i-1]):dayTotals;
+  assert.equal(Math.round(a.kcal),Math.round(b.kcal));
+  assert.ok(b.ml>a.ml&&b.grams>a.grams);
+  $('dayView'+i).onclick();
+  const figure=$('dayFigure').innerHTML;
+  assert.ok(figure.includes(F(a.kcal,0)+' kcal')&&figure.includes(F(b.ml/a.ml)+'-mal'));
+  assert.equal(($('dayMeals').innerHTML.match(/class="dayPair"/g)||[]).length,i?1:4);
+  assert.doesNotMatch(figure,/NaN|undefined|Infinity/);
+ }
  assert.match($('wdDaily').innerHTML,/241 kcal weniger/);
  assert.ok($('wdTotals').innerHTML.includes(F(241.2*365,0)));
  assert.ok($('wdTotals').innerHTML.includes('0,22'));

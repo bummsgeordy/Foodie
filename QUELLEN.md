@@ -432,3 +432,19 @@ Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahm
 | [Bier · Bitburger Premium Pils](https://www.bitburger-international.com/de/produktdatenbank) | 40 | 500 ml |
 
 Die Mengen sind Rechenbeispiele. Abweichende Etikettwerte und Trinkmengen kann man eingeben. Beim Cappuccino wird nur der entfallende Milchanteil mit 100 ml Vollmilch pro Tasse angesetzt. Die Milch im Getränkerechner verwendet die Herstellerangabe pro 100 ml. Der Lebensmittelatlas und die GI-Portionsrechnung beziehen sich auf BLS-Werte pro 100 g.
+
+### Tagesvergleich
+
+Stand 13. Dezember 2026 · [Rechenweg](METHODIK.md#gleiche-kalorien-mehr-auf-dem-teller) · DGE zu [Ruheenergie und Aktivitätsfaktor](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/), [Energiedichte](https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/) und [langsamem Essen](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/mahlzeiten-geniessen/).
+
+Für die Speisen gelten die [Lebensmitteldaten](LEBENSMITTEL.md) und folgende Ergänzungen aus dem Bundeslebensmittelschlüssel in kcal je 100 g. Die Getränke stehen in der Tabelle darüber.
+
+- [Weißbrot](https://blsdb.de/food?foodId=38111) 272, [Butter](https://blsdb.de/food?foodId=38752) 747, [Nudeln ohne Ei, gekocht](https://blsdb.de/food?foodId=40866) 146, [grünes Pesto](https://blsdb.de/food?foodId=42977) 542
+- [Vollmilchschokolade](https://blsdb.de/food?foodId=38789) 555, [Banane](https://blsdb.de/food?foodId=38158) 79, [Pellkartoffeln](https://blsdb.de/food?foodId=42682) 71
+
+**Volumen der Speisen.** Diese Küchenwerte enthalten je nach Zutat auch Luft zwischen Stücken. Schnitt, Brotsorte und Zubereitung beeinflussen den Platzbedarf. Beim Vermischen füllen kleinere Zutaten teils die Zwischenräume.
+
+- [FAO/INFOODS Density Database](https://www.fao.org/4/ap815e/ap815e.pdf), in g/ml für vergleichbare Lebensmittel und Zubereitungen. Weißbrot 0,42, Butter 0,911, kurze gekochte Nudeln 0,55, Haferflocken 0,34 (Mitte von 0,30 bis 0,38), Mandeln 0,46, gekochte Kartoffeln 0,59, gekochte Kidneybohnen 0,79, gewürfelte Paprika 0,51, Rapsöl 0,92 und geschnittene Möhren 0,54.
+- [USDA SR27, Obst](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf) liefert 109 g Apfelscheiben (09003) und 150 g Bananenscheiben (09040) je Cup. Hier entspricht ein Cup näherungsweise 240 ml.
+- Für Roggenvollkornbrot nehmen wir 170 ml je 100 g als Beispiel innerhalb des [Bereichs untersuchter Roggenbrote](https://pmc.ncbi.nlm.nih.gov/articles/PMC6722811/) an. Für Vollmilchschokolade verwenden wir näherungsweise 1,30 g/ml in Anlehnung an [feste Schokoladenkuvertüre](https://iifiir.org/fr/fridoc/determination-experimentale-de-la-chaleur-massique-et-de-la-masse-113130).
+- Für Gouda, Rindersalami, Pesto, Skyr und Magerquark setzen wir vereinfachend je 1 g/ml an. Diese fünf Werte sind eigene Schätzungen.
