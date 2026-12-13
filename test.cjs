@@ -4,6 +4,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
+assert.match(html,/<select id="wdFactor">[^]*?<option value="7700" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
 for (const name of ['Wie entsteht die Reihenfolge?', 'Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
  'Alle fünf Maße verstehen', 'Alle Umweltwerte als Tabelle', 'Saisonkalender für Deutschland',
@@ -28,7 +29,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:0,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -177,6 +178,11 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  }
  assert.match($('wdDaily').innerHTML,/241 kcal weniger/);
  assert.ok($('wdTotals').innerHTML.includes(F(241.2*365,0)));
+ assert.match($('wdTotals').innerHTML,/0,22/);
+ assert.match($('wdTiny').innerHTML,/0,94 kg Fettgewebe/);
+ assert.match($('wdScenarios').innerHTML,/8,0 kg/);
+ $('wdFactor').value=0;$('wdFactor').onchange();
+ assert.doesNotMatch($('wdTiny').innerHTML,/ kg/);
  assert.doesNotMatch($('wdTotals').innerHTML,/ kg/);
  assert.doesNotMatch($('wdScenarios').innerHTML,/ kg/);
  assert.ok($('wdScenarios').innerHTML.includes(F(168*365,0)+' kcal'));

@@ -76,7 +76,21 @@ main{padding-top:22px}
 .flow th:first-child{width:auto;min-width:145px;max-width:195px;text-align:left;position:sticky;left:0;background:#f3f6f0;white-space:normal;z-index:2}
 .flow thead th:first-child{z-index:4}.flow td:first-child{position:static}
 .flow th .nameBtn{font-size:.9rem}.matrix td,.matrix th{border-right:2px solid white;border-top:2px solid white;border-radius:6px}
-#seasonView .flow{max-height:26rem;overflow:auto}
+.panel:has(#calendar){overflow:clip}
+#seasonView{container-type:inline-size}
+#seasonView .flow{max-height:none;overflow:visible}
+#seasonView .seas{table-layout:fixed}
+#seasonView .seas th:first-child{width:9rem;min-width:0;hyphens:auto;overflow-wrap:anywhere}
+#seasonView .seas th:not(:first-child),#seasonView .seas td{padding-inline:0}
+#seasonView .seas thead th{position:sticky;top:0;z-index:4}
+@container(max-width:600px){
+ #seasonView .seas th:first-child{width:clamp(6.6rem,30cqw,8rem);padding-inline:2px}
+ #seasonView .seas th:not(:first-child) span{display:inline-block;writing-mode:vertical-rl;line-height:1;transform:rotate(180deg);vertical-align:middle}
+ #seasonView .seas th,#seasonView .seas td{font-size:.8rem}
+}
+@container(max-width:295px){
+ #seasonView .seas th:not(:first-child),#seasonView .seas td{font-size:.74rem}
+}
 .seas th:first-child{position:sticky;left:0;background:#fff;z-index:1}
 .seas thead th{position:sticky;top:0;background:#eef5f1;z-index:2}
 .seas thead th:first-child{z-index:3}
@@ -765,7 +779,7 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
  #wdFold[aria-expanded=true]{border-radius:14px 14px 0 0}
  .wdSum{display:none}
  #wdFold{display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;border:0;border-radius:14px;font-size:.89rem;position:sticky;top:0;z-index:1}
- #wdTiny{color:#d5eead}#wdChevron{font-size:1.2rem}
+ #wdTiny{color:#d5eead;min-width:0;overflow-wrap:anywhere}#wdTiny small{color:white;font-size:.75rem;margin-top:2px}#wdChevron{font-size:1.2rem}
  #wdFold[aria-expanded=false]+div{display:none}
  .wdInner{max-width:480px;margin:auto}
  #abnehmen :is(button,input,select,summary){scroll-margin-top:70px}
@@ -948,7 +962,7 @@ footer strong{color:var(--ink)}
  </div>
  <div id="wdOwnPanel" hidden><label>Täglich eingesparte kcal<input type="number" inputmode="decimal" min="0" step="any" id="wdOwn" value="200"></label><small>Dieser Wert ersetzt die Summe der Maßnahmen.</small></div>
  <div id="wdTotals" aria-live="polite"></div>
- <label class="wdFactor">Anzeige<select id="wdFactor"><option value="0">Nur Kalorien</option><option value="7700">+ Fettgewebe · 7.700 kcal/kg</option><option value="9440">+ reines Fett · 9.440 kcal/kg</option></select></label>
+ <label class="wdFactor">Anzeige<select id="wdFactor"><option value="0">Nur Kalorien</option><option value="7700" selected>+ Fettgewebe · 7.700 kcal/kg</option><option value="9440">+ reines Fett · 9.440 kcal/kg</option></select></label>
  <p class="wdCaution"><b>Keine Gewichtsprognose.</b> Ob du abnimmst, hängt davon ab, wie viel du insgesamt isst, trinkst und verbrauchst.</p>
  </div>
  </div>
@@ -2329,7 +2343,7 @@ function season(){
  const available=calendar.filter(d=>match(d,m)).map(a=>a[0]);
  markup('seasonView',`<div class="note"><b>${months[m]} · ${available.length} Sorten aus Deutschland</b><br>${available.join(', ')}</div>
  <p class="fine">Das Angebot umfasst auch Lagerware und geschützten Anbau. ${available.includes('Tomaten')?'Bei Tomaten macht es viel aus, ob das Gewächshaus beheizt wird. Frag nach der Anbauweise.':''}</p>
- <div class="flow" tabindex="0" role="region" aria-label="Alle ${calendar.length} Sorten im Jahresvergleich"><table class="seas"><thead><tr><th>Gemüse</th>${months.map((n,i)=>`<th class="${m===i?'now':''}">${n.slice(0,3)}</th>`).join('')}</tr></thead><tbody>${calendar.map(d=>`<tr><th scope="row">${d[0]}</th>${months.map((n,i)=>`<td class="${m===i?'now':''} ${match(d,i)?'yes':''}">${match(d,i)?'●':'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">● Typischer Angebotsmonat in Deutschland. Region und Wetter verschieben die Zeiträume. Monatswerte nach ${use('month','NDR')}. Weitere Sorten und Angebotsstärken im ${link('https://www.bzfe.de/kueche-und-alltag/einkaufen/der-saisonkalender','BZfE-Saisonkalender')}.</p>`);
+ <div class="flow"><table class="seas" aria-label="Alle ${calendar.length} Sorten im Jahresvergleich"><thead><tr><th scope="col">Gemüse</th>${months.map((n,i)=>`<th scope="col" aria-label="${n}" class="${m===i?'now':''}"><span>${n.slice(0,3)}</span></th>`).join('')}</tr></thead><tbody>${calendar.map(d=>`<tr><th scope="row">${d[0]}</th>${months.map((n,i)=>`<td class="${m===i?'now':''} ${match(d,i)?'yes':''}">${match(d,i)?'●':'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="fine">● Typischer Angebotsmonat in Deutschland. Region und Wetter verschieben die Zeiträume. Monatswerte nach ${use('month','NDR')}. Weitere Sorten und Angebotsstärken im ${link('https://www.bzfe.de/kueche-und-alltag/einkaufen/der-saisonkalender','BZfE-Saisonkalender')}.</p>`);
 }
 $('month').onchange=season;
 
@@ -3394,7 +3408,7 @@ const weightPage=(()=>{
   const amounts=measures.filter(k=>$('wdUse'+k).checked).map(k=>savings[k]);
   const daily=manual?readNumber($('wdOwn')):amounts.some(x=>x==null)?null:amounts.reduce((a,b)=>a+b,0);
   const title=daily==null?'Eingabe prüfen':daily===0?'0 kcal Änderung':diffText(daily);
-  markup('wdDaily',title);markup('wdTiny',daily==null?title:title+' / Tag');
+  markup('wdDaily',title);markup('wdTiny',daily==null?title:title+' / Tag'+(factor()?`<small>30 Tage ≈ ${kg(daily,30)} kg ${factor()===7700?'Fettgewebe':'reines Fett'}</small>`:''));
   if(daily==null){
    markup('wdTotals','<p>Bitte gib einen gültigen, nicht negativen Wert ein.</p>');return
   }
@@ -3403,7 +3417,7 @@ const weightPage=(()=>{
   markup('wdTotals',`<div class="wdHead">${heading} · bei täglicher Änderung</div>
     <div class="wdLedger${showKg?'':' kcalOnly'}"><span>Zeitraum</span><span>kcal</span>${showKg?'<span>≈ kg*</span>':''}
     ${[['Woche',7],['Monat',30],['Jahr',365]].map(([label,days])=>`<span>${label} <small>${days} T.</small></span><b>${kcalText(daily*days)}</b>${showKg?`<b>${kg(daily,days)}</b>`:''}`).join('')}</div>
-    ${showKg?'<small>* Nur der Energiegehalt von '+(factor()===7700?'Fettgewebe':'reinem Fett')+'. Appetit und Verbrauch können sich ändern.</small>':''}`);
+    ${showKg?'<small>* Grobe Umrechnung in kg '+(factor()===7700?'Fettgewebe':'reines Fett')+'. Appetit und Verbrauch können sich ändern.</small>':''}`);
  }
  function mode(own){
   manual=own;
