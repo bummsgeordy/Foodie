@@ -301,7 +301,7 @@ def preisdaten(html, foods):
             c = cent(c*p["raw"], p["cooked"])
             hinweis = (hinweis+" · " if hinweis else "")+f"Annahme {p['raw']} g Ausgangsware ≈ {p['cooked']} g gegart"
         f = artikel[i]
-        f["preisfelder"] = [stand, "EUR/l" if f["unit"]=="ml" else "EUR/kg", zahl(c/100),
+        f["preisfelder"] = [quelle.get("date", stand), "EUR/l" if f["unit"]=="ml" else "EUR/kg", zahl(c/100),
             zahl(round(c*f["m"]/100000,6)), zahl(round(c/100/f["p"],6)) if f["p"] else "",
             basis, quelle["product"], zahl(quelle["cents"]/100), quelle["grams"],
             quelle["source"] + (" über Wolt" if quelle["type"]=="w" else ""), quelle["url"], hinweis]
@@ -321,7 +321,7 @@ def lesen():
         pruefe(bool(x.get("code")) != bool(x.get("url")), f"{i} Nährwertquelle")
         pruefe(x["unit"] in ("g", "ml") and (x["e"] > 0 or i == 38763 and x["e"] == x["p"] == 0) and x["m"] > 0 and 0 <= x["p"] <= 100, f"{i} Basis")
         pruefe(all(x[k] is None or x[k] >= 0 for k in FELDER), f"{i} Negativer Nährwert")
-        if x.get("code"):
+        if x.get("code") or i==6:
             pruefe(all(k in x and (x[k] is None or isinstance(x[k],(float,int)) and x[k]>=0) for k in EXTRA), f"{i} BLS-Ergänzung")
             pruefe(bool(x.get('aaSource')), f"{i} Herkunft Aminosäuren")
         else:
@@ -338,11 +338,11 @@ def lesen():
         key, nr = FUNDSTELLEN[i]
         beleg = BELEGE[key]
         pruefe([x["page"], x["c"]] == beleg[1:3] and x["unit"] == "g", f"{i} CO₂-Quelle")
-        pruefe(not x.get("url") or x["proxy"], f"{i} Produkt braucht Ersatzwert-Markierung")
+        pruefe(not x.get("url") or i==6 or x["proxy"], f"{i} Produkt braucht Ersatzwert-Markierung")
         umwelt = [nr, x["land"], x["water"]]
         pruefe(umwelt == ([None] * 3 if nr is None else beleg[3:]), f"{i} Tabelle 7")
     aa = list(EXTRA)[-11:]
-    print("BLS-Zusatzwerte",sum(x.get(k) is not None for x in foods for k in EXTRA))
+    print("Zusatzwerte",sum(x.get(k) is not None for x in foods for k in EXTRA))
     print("Auswertbare Profile",sum(x["p"]>0 and all(x.get(k) is not None for k in aa) for x in foods))
     beispiele = re.search(r"const examples=\{(.*?)\};", html).group(1)
     rezepte = json.loads("{" + re.sub(r"([a-z]+):", r'"\1":', beispiele) + "}")
@@ -380,7 +380,7 @@ def erzeugen(foods):
     for x in sorted(foods, key=lambda x:x["n"].casefold()):
         i, unit = x["id"], x["unit"]
         code = x.get("code", "")
-        quelle = "BLS" if code else "Handel" if i in HAENDLER else "Produkt"
+        quelle = "USDA" if i==6 else "BLS" if code else "Handel" if i in HAENDLER else "Produkt"
         url = x.get("url", f"https://blsdb.de/food?foodId={i}")
         status = "fehlt" if x["c"] is None else "Ersatz" if x["proxy"] else "passend"
         counts[status] += 1
@@ -391,7 +391,7 @@ def erzeugen(foods):
         u_url = f"{IFEU}#page={19 if nr <= 18 else 20}" if nr else ""
         if nr:
             counts["umwelt"] += 1
-        notiz = HINWEISE.get(i,"")
+        notiz = "Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein" if i==6 else HINWEISE.get(i,"")
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
@@ -407,13 +407,13 @@ def erzeugen(foods):
 
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
 
-**So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
+**So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS- oder USDA-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
 **Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Die 54 französischen Modelle von ADEME, AGRIBALYSE® 3.2 (2024), stehen in eigenen Spalten. [Vergleich öffnen](https://bummsgeordy.github.io/Foodie/#portionen) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
-**Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
+**Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Neue Messgrößen.** Die BLS-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
@@ -422,6 +422,7 @@ def erzeugen(foods):
 | Datenart | Einträge |
 |---|---:|
 | BLS 4.0 | {counts['BLS']} |
+| USDA · [Ballaststoffe nach BLV](https://datafood.ch/de/lebensmittel/tempeh-nature/) | {counts['USDA']} |
 | Produkt- und Handelsseiten | {counts['Produkt']+counts['Handel']} |
 | Passende Klimakategorie | {counts['passend']} |
 | Klima-Ersatzwert | {counts['Ersatz']} |

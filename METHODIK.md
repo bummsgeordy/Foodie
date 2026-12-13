@@ -2,7 +2,7 @@
 
 [Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Datenstand 12. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
+Datenstand 13. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
 
 ## Vier verschiedene Fragen
 
@@ -137,7 +137,7 @@ Die Grundmengen stehen in [daten.csv](daten.csv). Für die Hauptzutaten gelten j
 
 ## Aminosäuren und Proteinqualität
 
-Der BLS 4.0 liefert je 100 g essbarem Anteil die Masse der Aminosäuren. Von 97 BLS-Lebensmitteln haben 90 sowohl positives Protein als auch alle erforderlichen Zahlen. Bei Vollmilch, Brokkoli, Zwiebel, Gurke und Pfeffer fehlt mindestens eine quantitative Angabe. Rapsöl und Jodsalz liefern kein Protein. Die 22 konkreten Produkte werden nicht durch generische Profile ergänzt.
+Der BLS 4.0 liefert je 100 g essbarem Anteil die Masse der Aminosäuren. Von 97 BLS-Lebensmitteln haben 90 sowohl positives Protein als auch alle erforderlichen Zahlen. Bei Vollmilch, Brokkoli, Zwiebel, Gurke und Pfeffer fehlt mindestens eine quantitative Angabe. Rapsöl und Jodsalz liefern kein Protein. Tempeh ergänzt die 90 Profile um ein vollständiges USDA-Aminosäuremuster. Die 21 konkreten Produkte werden nicht durch generische Profile ergänzt.
 
 | FAO 2013, Tab. 5, ältere Kinder bis Erwachsene | His | Ile | Leu | Lys | Met + Cys | Phe + Tyr | Thr | Trp | Val |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -240,7 +240,7 @@ Aus den erfassten Zutaten ergeben sich 70 × 0,7 + 160 × 0,2 + 45 × 0,8 + 25 �
 
 ## Grundpreise und Portionskosten
 
-Die [Preise und Quellen](https://bummsgeordy.github.io/Foodie/#preise) mit Recherchedatum 12. Dezember 2026 sind als `priceBook` in [index.html](index.html) hinterlegt. Das [Preisverzeichnis](QUELLEN.md#preisquellen) enthält die Packungsbeispiele und alle abgeleiteten Preise. Dieser Querschnitt verschiedener Produkte, Marken, Regionen und Angebotsarten kann keine Filialpreise vorhersagen.
+Die [Preise und Quellen](https://bummsgeordy.github.io/Foodie/#preise) mit Recherchedatum 12. Dezember 2026 (Tempeh am 13. Dezember) sind als `priceBook` in [index.html](index.html) hinterlegt. Das [Preisverzeichnis](QUELLEN.md#preisquellen) enthält die Packungsbeispiele und alle abgeleiteten Preise. Dieser Querschnitt verschiedener Produkte, Marken, Regionen und Angebotsarten kann keine Filialpreise vorhersagen.
 
 1. 99 Belege enthalten Cent und nutzbare Gramm bzw. Milliliter. Der Grundpreis in Cent je kg oder Liter wird als `round(Cent × 1.000 / Menge)` berechnet. Beispiel Rinderhack mit 6,29 € für 500 g ergibt 12,58 €/kg, für 125 g rund 1,57 €.
 2. Für Konserven gilt bei Abtropfen der essbare Anteil, bei stückigen Tomaten der gesamte Inhalt. Die Annahmen für Stückware und Dichten stehen jeweils am Produkt. Milch und ähnliche Drinks mit Nährwerten je 100 g verwenden näherungsweise 1 kg je Liter. Bei vly ist die Basis bereits 100 ml. Für 500 ml Rapsöl sind 460 g angesetzt.
@@ -270,7 +270,7 @@ Räuchertofu kann sowohl eine Hauptzutat mit 120 g als auch ein Belag mit 30 g s
 
 ### Protein
 
-Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunkel markierte Linie steht für 100 %. Der AAS ist das Minimum der Verhältnisse in Prozent, ohne Kappung und ohne Korrektur der ilealen Verdaulichkeit. Für Tempeh gilt nur im Portionsvergleich ein separat gekennzeichnetes USDA-Beispiel mit 20,29 g Protein und 0,368 g Methionin plus Cystin je 100 g. Daraus ergeben sich rund 79 % für die limitierende Gruppe. Das Markenprodukt behält seine eigenen 20,5 g Protein je 100 g. Die Näherung wird in keiner Mahlzeit als Aminosäureanalyse der Marke verwendet. Fehlt ein Profil, bleibt die Spalte offen.
+Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunkel markierte Linie steht für 100 %. Der AAS ist das Minimum der Verhältnisse in Prozent, ohne Kappung und ohne Korrektur der ilealen Verdaulichkeit. Für Tempeh gilt durchgehend USDA 174272 mit 20,29 g Protein und 0,368 g Methionin plus Cystin je 100 g. Cystin steht in der gemeinsamen Spalte für Cystein. Die schwefelhaltigen Aminosäuren erreichen rund 79 % des Referenzmusters und bilden hier das Minimum. Fehlt ein Profil, bleibt die Spalte offen.
 
 ### Umwelt
 
@@ -304,7 +304,7 @@ Die 20 Grafiken verwenden dieselben Datensätze, Preisänderungen, Portionsgrupp
 - **Nährstoffe** · Für die Mischung werden die Aminosäuremengen der trockenen Zutaten addiert und auf ihr gemeinsames Protein bezogen. Die Getränkegläser vergleichen gleiches Gewicht. Die parallelen Balken verwenden für beide Nährstoffe dieselbe Skala in Gramm.
 - **Umwelt** · Die Umweltvergleiche beruhen auf AGRIBALYSE, die Phasenmatrix separat auf dem deutschen Warenkorb des UBA. Flächen sind proportional zum Indikator. Der DQR läuft von 1 bis 5. Die Marke 3 ist eine redaktionelle Orientierung.
 
-Bei der Brotzeit ergeben 120 g Proteinquelle, 120 g Roggenvollkornbrot, 150 g Gemüse und 10 g Rapsöl genau 400 g. Jedes entfernte Gramm Brot wird durch ein Gramm Gemüse ersetzt. Die Ringe entsprechen Gewichtsanteilen. Energiedichte = kcal / 400 g. Proteindichte = 100 × Protein in g / kcal. Getränke bleiben separat. Die Beispielrechnung zum Wasserwechsel multipliziert die Etikettangabe mit der Trinkmenge und teilt durch 100. Sie erlaubt keine Prognose des Gewichtsverlaufs.
+Bei der Brotzeit ergeben 120 g Proteinquelle, 120 g Roggenvollkornbrot, 150 g Gemüse und 10 g Rapsöl genau 400 g. Jedes entfernte Gramm Brot wird durch ein Gramm Gemüse ersetzt. Die gestapelten Balken entsprechen Gewichtsanteilen, die grünen Einzelbalken der Energie je Teller. Energiedichte = kcal / 400 g. Proteindichte = 100 × Protein in g / kcal. Getränke bleiben separat. Die Beispielrechnung zum Wasserwechsel multipliziert die Etikettangabe mit der Trinkmenge und teilt durch 100. Sie erlaubt keine Prognose des Gewichtsverlaufs.
 
-Die glykämische Last ist der glykämische Index multipliziert mit den Gramm verfügbaren Kohlenhydraten pro Portion und geteilt durch 100. Beide Eingaben sind Beispiele und keinem konkreten Gericht zugeordnet. Die verlinkten Empfehlungen und Übersichtsarbeiten stehen auf der [Seite zur Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen).
+Die glykämische Last ist der glykämische Index multipliziert mit den Gramm verfügbaren Kohlenhydraten pro Portion und geteilt durch 100. Die sieben GI-Werte sind Literaturmittel für die genannte Zubereitung. Für die GL werden die verfügbaren Kohlenhydrate der zugeordneten BLS-Einträge aus der gewählten Masse geschätzt. Die Gewichte von Reis, Vollkornnudeln und Flocken gelten vor dem Kochen in Wasser, bei Konserven abgetropft. Die Schätzung setzt bei der Zubereitung gleichbleibende Kohlenhydratmengen voraus. Die GL-Balken zeigen ganze und halbe Portion auf derselben Skala für das gewählte Lebensmittel. Beim Wechsel des Lebensmittels ändert sich das Maximum. Die GI-Balken beziehen sich immer auf Glukose = 100. Der Ballaststoffvergleich nutzt je 60 g Brötchen oder je 75 g trockene Beilage, die Skala reicht von 0 bis 8 g Ballaststoffen. Die verlinkten Empfehlungen und Übersichtsarbeiten stehen auf der [Seite zur Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen).
 

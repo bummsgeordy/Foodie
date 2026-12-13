@@ -2,13 +2,13 @@
 
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Methodik](METHODIK.md) · [Quellen](QUELLEN.md) · [Alle Daten als CSV](daten.csv)
 
-**So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
+**So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS- oder USDA-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
 **Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Die 54 französischen Modelle von ADEME, AGRIBALYSE® 3.2 (2024), stehen in eigenen Spalten. [Vergleich öffnen](https://bummsgeordy.github.io/Foodie/#portionen) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
-**Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
+**Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Neue Messgrößen.** Die BLS-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
@@ -17,9 +17,10 @@
 | Datenart | Einträge |
 |---|---:|
 | BLS 4.0 | 97 |
-| Produkt- und Handelsseiten | 22 |
-| Passende Klimakategorie | 24 |
-| Klima-Ersatzwert | 38 |
+| USDA · [Ballaststoffe nach BLV](https://datafood.ch/de/lebensmittel/tempeh-nature/) | 1 |
+| Produkt- und Handelsseiten | 21 |
+| Passende Klimakategorie | 25 |
+| Klima-Ersatzwert | 37 |
 | Ohne Klimawert | 57 |
 | Mit fünf Umweltwerten | 27 |
 
@@ -224,7 +225,7 @@
 | Sojagranulat, trocken | [H765000](https://blsdb.de/food?foodId=38236) | 50,2 / 351 | [3-23](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-29](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 | Taifun Räuchertofu Klassik | [Produkt](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) | 19,0 / 163 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein |
 | Taifun Tofu natur | [Produkt](https://www.taifun-tofu.de/de/produkte/tofu-natur) | 15,0 / 131 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein |
-| Tempeh natur · Vagabohne | [Produkt](https://vagabohne.de/products/bio-tempeh-aus-sojabohnen-natur-1) | 20,5 / 213 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Tempeh allgemein |
+| Tempeh | [USDA](https://fdc.nal.usda.gov/food-details/174272/nutrients) | 20,3 / 192 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Passend. Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein |
 | Tofu natur | [H861000](https://blsdb.de/food?foodId=37935) | 15,5 / 115 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-32](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 
 <a name="gruppe-14"></a>

@@ -7,7 +7,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdGi:50,wdCarb:30,wdKcal:42,wdMl:330,dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -70,11 +70,22 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.ok(a.e>b.e&&a.b>b.b&&b.ratio>0);
   assert.equal(b.foods.reduce((s,f)=>s+f.m,0),400);
  }
- location.hash='#abnehmen';route();assert.match($('wdOutput').innerHTML,/139 kcal/);assert.match($('wdMath').innerHTML,/15,00/);
+ location.hash='#abnehmen';route();assert.match($('wdOutput').innerHTML,/139 kcal/);assert.match($('wdMath').innerHTML,/GL ≈ 42,2/);
+ assert.match($('wdCompare').innerHTML,/60 g Roggen&shy;vollkorn&shy;brot/);
+ assert.match($('wdCompare').innerHTML,/210 g Tomaten/);
+ assert.match($('wdQuality').innerHTML,/2,7 g mehr/);
+ for(const [i,gi,gl] of [[0,36,6.318],[1,37,7.16875],[2,39,3.92925],[3,40,7.55],[4,48,22.644],[5,55,17.589],[6,73,42.21225]]){
+  $('wdIndex'+i).onclick();
+  assert.ok($('wdMath').innerHTML.includes('GI '+gi+'<')&&$('wdMath').innerHTML.includes('GL ≈ '+F(gl)));
+  $('wdPortion').value*=2;$('wdPortion').oninput();
+  assert.ok($('wdMath').innerHTML.includes('GL ≈ '+F(2*gl)));
+ }
+ for(let i=0;i<3;i++){$('wdPair').value=i;$('wdPair').onchange();assert.doesNotMatch($('wdQuality').innerHTML,/undefined|NaN/)}
+ assert.equal(find(6).n,'Tempeh');assert.ok(aaRows.includes(find(6)));assert.equal(find(6).b,6.2);assert.equal(find(6).s,.0225);
  location.hash='#start';route();
 }
 
-assert.equal(aaRows.length,90);assert.equal(envRows.length,27);
+assert.equal(aaRows.length,91);assert.equal(envRows.length,27);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);
 near(calc(ch,'c',30),180);near(calc(rf,'c',50),50);
@@ -317,8 +328,8 @@ assert.equal(Object.values(footprintFR).filter(a=>a.code).length,54);
 const t120=pfData(37935,120),b120=pfData(41981,120),tmp120=pfData(6,120);
 near(t120.ef,13.2);near(t120.carbon,120);near(t120.mj,3.3);near(t120.water,30.96);near(t120.eut,21.12);
 near(b120.ef,402);near(b120.carbon,4284);near(b120.protein,22.9224);near(b120.cost,1.5096);
-near(tmp120.quality,100000*(.175+.193)/20.29/23);near(tmp120.protein,24.6);
-near(tmp120.d,20.5/213*100);near(tmp120.ef,24);
+near(tmp120.quality,100000*(.175+.193)/20.29/23);near(tmp120.protein,24.348);
+near(tmp120.d,20.29/192*100);near(tmp120.ef,24);
 assert.equal(pfData(1,30).quality,null);assert.equal(pfData(38683,150).ef,null);
 assert.equal(pfData(38263,250).quality,null);
 assert.equal(find(6).c,.7);assert.equal(find(41981).c,9.2);
@@ -362,7 +373,7 @@ console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrö�
 
 })();`);
 vm.runInNewContext(parts.join('\n')+`
-assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,38);
+assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,37);
 for(let f of foods){assert.ok((f.e>0||f.id===38763&&f.e===0&&f.p===0)&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
 for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}
 for(let filter of ['strict','all','none','']){ $('climate').value=filter;for(let t of ['table','bars','plot']){switchTab(t);assert.ok(!$('scatter').innerHTML.includes('NaN'))}}

@@ -11,7 +11,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 ## Neu am 13. Dezember 2026
 
 - [20 interaktive Grafiken](https://bummsgeordy.github.io/Foodie/#visualisierungen) · Filtere die Vorschauen nach Thema und öffne eine Grafik per Klick auf Bild oder Titel. Auf dem Handy öffnet „Grafik anpassen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://bummsgeordy.github.io/Foodie/#visualisierungen/preis-protein), die [15 Rezeptvarianten](https://bummsgeordy.github.io/Foodie/#visualisierungen/mahlzeiten) oder den [Aminosäuren-Mix](https://bummsgeordy.github.io/Foodie/#visualisierungen/proteinmix). Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
-- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Vergleiche zwei gleich schwere Brotzeiten. Ändere Gemüse, Proteinquelle und Brotmenge und prüfe dabei Energiedichte, Ballaststoffe und Protein. Ein Getränkerechner und ein Beispiel zur glykämischen Last ergänzen die Seite. Für die Beispiele gelten frei veränderbare Annahmen.
+- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Zwei Brotzeiten mit allen Zutaten vergleichen, Getränke tauschen und Ballaststoffe bei gleichen Mengen prüfen. Sieben GI-Beispiele mit einstellbarer Portionsgröße zeigen, wie sich die glykämische Last ändert.
 
 ## Gleiche Portion oder gleiche Proteinmenge?
 
@@ -24,7 +24,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 [Preise & Quellen](https://bummsgeordy.github.io/Foodie/#preise) · [Sortierbare Preistabelle](https://bummsgeordy.github.io/Foodie/#atlas/preise) · [Belegliste](QUELLEN.md#preisquellen)
 
-Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Im Laden können Preise abweichen.
+Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Im Laden können Preise abweichen.
 
 Wähle in der Übersicht „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Eingaben gelten in allen Ansichten bis zum Neuladen. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
 
@@ -80,19 +80,19 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 ## So belastbar sind die Daten
 
-**Stand 12. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0 und für 22 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
+**Stand 13. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0, für Tempeh aus USDA und Schweizer Nährwertdaten und für 21 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
 
 | Klimadaten | Anzahl | Interpretation |
 |---|---:|---|
-| Passende Kategorie | 24 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
-| Ersatzwert, gekennzeichnet mit `*` | 38 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
+| Passende Kategorie | 25 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
+| Ersatzwert, gekennzeichnet mit `*` | 37 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
 | Keine Zuordnung, angezeigt als `–` | 57 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
 
 Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 2.446 der 2.522 Felder enthalten Zahlen. Bei 90 Lebensmitteln lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 2.446 der 2.522 Felder enthalten Zahlen. Bei 90 BLS-Einträgen und zusätzlich für [Tempeh](https://fdc.nal.usda.gov/food-details/174272/nutrients) lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 

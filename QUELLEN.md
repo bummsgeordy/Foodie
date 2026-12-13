@@ -2,7 +2,7 @@
 
 [Zur Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 12. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 13. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
 
 ## Welche Quelle beantwortet welche Frage?
 
@@ -79,7 +79,7 @@ Die folgenden Angebote sind Recherchewege. Sie liefern keine stillen Ersatzwerte
 
 **So prüfst du eine Angabe.** Suche im [Belegregister](LEBENSMITTEL.md) nach Tofu natur. Öffne [H861000](https://blsdb.de/food?foodId=37935) und gehe zum Nährstoffgehalt je 100 g. Dort sind 15,51 g Protein und 115 kcal hinterlegt. In der prozentualen Energieverteilung steht eine andere Zahl. Beide Angaben haben unterschiedliche Nenner. Falls ein Direktlink nicht funktioniert, suche den BLS-Code in der [Datenbank](https://blsdb.de/) oder im Download der Version 4.0.
 
-**22 Produktbeispiele.** Die Verweise im Register führen zur jeweiligen Nährwerttabelle. Bei Seeberger und Nabio dienen REWE, bei nu3 die Shop Apotheke und bei weiteren Eigen- oder Handelsmarken die verlinkten Sortimentsseiten als Beleg. Für die verwendete Packung bitte Geschmacksrichtung und Bezugsmenge prüfen. Produktbeispiele stellen keine Bewertung der Marke dar.
+**21 Produktbeispiele.** Die Verweise im Register führen zur jeweiligen Nährwerttabelle. Bei Seeberger und Nabio dienen REWE, bei nu3 die Shop Apotheke und bei weiteren Eigen- oder Handelsmarken die verlinkten Sortimentsseiten als Beleg. Für die verwendete Packung bitte Geschmacksrichtung und Bezugsmenge prüfen. Produktbeispiele stellen keine Bewertung der Marke dar.
 
 | Besonderheit | Beleg und Entscheidung |
 |---|---|
@@ -175,7 +175,7 @@ Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte 
 **Recherche und Zuordnung am 12. Dezember 2026.** [Interaktive Ansicht](https://bummsgeordy.github.io/Foodie/#portionen) · [Berechnung](METHODIK.md#portionsvergleich) · [Maschinenlesbare Zuordnung](daten.csv)
 
 - [DGE-Ernährungskreis, Tabelle der Orientierungswerte](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/) für Portionsbeispiele. Die gleiche Masse für austauschbare Hauptzutaten ist eine Annahme dieser Website.
-- [FAO 2013, Tabelle 5](https://www.fao.org/4/i3124e/i3124e.pdf#page=38) und die [BLS-Einzelbelege](LEBENSMITTEL.md) für das Aminosäuremuster. Für Tempeh ist das separat bezeichnete allgemeine Profil von [USDA FoodData Central 174272](https://fdc.nal.usda.gov/food-details/174272/nutrients) hinterlegt, auch [hier tabellarisch einsehbar](https://whatyoueat.io/foods/174272-tempeh). Grundlage sind 20,29 g Protein des USDA-Datensatzes. Der Aminosäurenscore dieses Vergleichslebensmittels wird getrennt vom Markenprodukt berechnet.
+- [FAO 2013, Tabelle 5](https://www.fao.org/4/i3124e/i3124e.pdf#page=38) und die [BLS-Einzelbelege](LEBENSMITTEL.md) für das Aminosäuremuster. Für Tempeh gilt auf allen Seiten das allgemeine Profil [USDA FoodData Central 174272](https://fdc.nal.usda.gov/food-details/174272/nutrients) aus SR Legacy ([Tabelle](https://whatyoueat.io/foods/174272-tempeh)). Stand 13. Dezember 2026. Die 9 mg Natrium entsprechen rechnerisch 0,0225 g Salz. Nur die Ballaststoffe stammen aus dem separaten generischen Datensatz [Tempeh, nature · Schweizer Nährwertdatenbank BLV 7.1](https://datafood.ch/de/lebensmittel/tempeh-nature/) mit 6,2 g je 100 g. Die USDA-Kohlenhydrate enthalten Ballaststoffe. Aus unterschiedlichen Datensätzen wird hier keine Differenz für verwertbare Kohlenhydrate gebildet.
 - **ADEME, Daten AGRIBALYSE® v3.2, 2024.** [Datensatz](https://www.data.gouv.fr/datasets/agribalyse-synthese) · [Methodik der Lebenszyklusanalyse](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) · [Nutzungsbedingungen, Licence Ouverte](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). Verwendet wurden die aggregierten Ergebnisse aus der [archivierten CSV-Fassung von G. Peronato](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/environment.csv) mit [Importbeschreibung](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/get_data.py). Die französischen Datensätze sind Lebensmittelmodelle. Zuordnung, Darstellung und Umrechnung auf Portionen durch Foodie. Das Onlineportal kann inzwischen neuere Ergebnisse ausliefern.
 - **Visualisierung.** Ausgerichtete Balken mit gemeinsamer Basis je Messgröße nach [Cleveland & McGill 1984](https://doi.org/10.1080/01621459.1984.10478080). Die [ONS-Hinweise zu Achsen und Gittern](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) und [W3C zur Farbkodierung](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) begründen Nullpunkte, lesbare Teilstriche und zusätzliche Symbole. Zur Bedeutung der Gewichtung siehe [JRC, Composite Indicators Toolkit](https://knowledge-for-policy.ec.europa.eu/composite-indicators/toolkit_en/navigation-page/10-step-guide_en/step-6-weighting_en).
 
@@ -244,7 +244,7 @@ Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Ab DQR 3 kennzeichnet die 
 
 [Preise durchsuchen und ändern](https://bummsgeordy.github.io/Foodie/#preise) · [Kosten je Portion und je 10 g Protein sortieren](https://bummsgeordy.github.io/Foodie/#atlas/preise)
 
-**Recherche am 12. Dezember 2026 für Deutschland.** Für 99 Produkte sind öffentlich sichtbare Einzelbeispiele hinterlegt. Der Abruf umfasst auch indexierte Shopseiten. Preise, Verfügbarkeit und Rezepturen können sich seit der Erfassung geändert haben. Die Zahlen sind Schätzungen für einen Einkauf und keine repräsentative Stichprobe oder verbindliche Filialpreise. Wer seinen Laden kennt, kann alle Grundpreise im Browser ersetzen.
+**Recherche am 12. Dezember 2026 für Deutschland, Tempeh am 13. Dezember 2026.** Für 99 Produkte sind öffentlich sichtbare Einzelbeispiele hinterlegt. Der Abruf umfasst auch indexierte Shopseiten. Preise, Verfügbarkeit und Rezepturen können sich seit der Erfassung geändert haben. Die Zahlen sind Schätzungen für einen Einkauf und keine repräsentative Stichprobe oder verbindliche Filialpreise. Wer seinen Laden kennt, kann alle Grundpreise im Browser ersetzen.
 
 - EDEKA24 liefert 23 Packungsbeispiele. 55 weitere stammen von Märkten bei Wolt, darunter ein Nah & Gut. Bei Lieferdiensten können Aufschläge in den Produktpreisen enthalten sein. Links führen teils in das jeweilige Sortiment, wo sich der Artikel unter seinem Namen finden lässt.
 - Die Oberkeule nutzt einen zurückliegenden Prospektpreis von EDEKA Sonnenburg aus der KW 46/2026. Die drei Nutzermeldungen bei SupermarktCheck sind zeitlich weniger belastbar. Für 17 weitere Produkte, etwa Spezialitäten, dienen ergänzende Shops und Hersteller als Orientierung.
@@ -365,7 +365,7 @@ Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Ab DQR 3 kennzeichnet die 
 | [Sojaproteinisolat · Bulk, aromatisiert](https://bummsgeordy.github.io/Foodie/#preise/17) | Bulk Sojaprotein-Isolat | 24,99 € | 24,99 €/kg | [bulk.com](https://www.bulk.com/de/products/soja-protein-isolat-90-de/bpb-spi9-0000) | Regulärer Preis, 1-kg-Auswahl angenommen |
 | [Taifun Räuchertofu Klassik](https://bummsgeordy.github.io/Foodie/#preise/1) | Taifun Räuchertofu Klassik, 200 g | 3,09 € | 15,45 €/kg | [erdreich-bio.de](https://shop.erdreich-bio.de/produkte/detail/2338/raeuchertofu-klassik-200g) | – |
 | [Taifun Tofu natur](https://bummsgeordy.github.io/Foodie/#preise/7) | Taifun Tofu natur, 200 g | 1,99 € | 9,95 €/kg | [plantful.de](https://plantful.de/Taifun-Tofu-Natur-Bio-200-g) | – |
-| [Tempeh natur · Vagabohne](https://bummsgeordy.github.io/Foodie/#preise/6) | Vagabohne Bio-Tempeh Natur, 200 g | 3,99 € | 19,95 €/kg | [vagabohne.de](https://vagabohne.de/products/bio-tempeh-aus-sojabohnen-natur-1) | – |
+| [Tempeh](https://bummsgeordy.github.io/Foodie/#preise/6) | Tempeh Soja Natur, 200 g | 3,99 € | 19,95 €/kg | [Biohof Scharf](https://www.biohof-scharf.de/p/tempeh-soja-natur-28600) | Preisbeispiel vom 13.12.2026 |
 
 ### SupermarktCheck
 
@@ -401,3 +401,19 @@ Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahm
 | [Rote Linsen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/41008) | [Linsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38575) | 100 g | 225 g | 1,32 €/kg |
 | [Kichererbsen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/42409) | [Kichererbsen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38579) | 100 g | 225 g | 1,32 €/kg |
 | [Kidneybohnen, gekocht](https://bummsgeordy.github.io/Foodie/#preise/40096) | [Kidneybohnen, trocken](https://bummsgeordy.github.io/Foodie/#preise/38571) | 100 g | 225 g | 2,21 €/kg |
+
+## Abnehmen · 13. Dezember 2026
+
+[Interaktive Beispiele und medizinische Hinweise](https://bummsgeordy.github.io/Foodie/#abnehmen) · [WHO zur Adipositas](https://www.who.int/health-topics/obesity) · [Klinische Einordnung](https://pubmed.ncbi.nlm.nih.gov/39824205/) · [Funktion des Fettgewebes](https://pubmed.ncbi.nlm.nih.gov/35192055/) · [WHO zur Kohlenhydratqualität](https://www.who.int/publications/i/item/9789240073593) · [DGE zu Ballaststoffen](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/)
+
+| Zubereitung | GI, Glukose = 100 | BLS für die GL | Startportion | GI-Quelle |
+|---|---:|---|---|---|
+| Apfel, roh | 36 | 38147 | 150 g essbar | Atkinson |
+| Kichererbsen, Dose | 37 | 45895 | 125 g abgetropft | Sydney |
+| Vollmilch | 39 | 38263 | 250 g | Atkinson |
+| Kidneybohnen, Dose | 40 | 45370 | 125 g abgetropft | Sydney |
+| Vollkornspaghetti, gekocht | 48 | 37922 | 75 g Vollkornnudeln trocken | Atkinson |
+| Haferbrei aus Flocken | 55 | 37914 | 60 g Flocken trocken | Atkinson |
+| Weißer Reis, gekocht | 73 | 37919 | 75 g trocken | Atkinson |
+
+[Atkinson et al. 2008, Tabelle 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/) und [Universität Sydney 2022](https://glycemicindex.com/2022/01/legumes/) liefern Gruppenmittelwerte. Die BLS-Zuordnung dient der Portionsrechnung. Der GI wurde nicht an den konkreten BLS-Proben bestimmt. [Definitionen](https://glycemicindex.com/faqs/) · [Streuung und Datenqualität 2021](https://pubmed.ncbi.nlm.nih.gov/34258626/) · [Cochrane zu GI, GL und Gewichtsabnahme 2023](https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight).
