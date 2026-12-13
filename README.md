@@ -43,7 +43,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Bei Lieferdiensten sind Aufschläge möglich. Die Beispiele bilden keinen Marktdurchschnitt ab.
 
-Wähle in der Zutatensuche „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Eingaben gelten in allen Ansichten bis zum Neuladen. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
+Wähle in der Zutatensuche „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Grundpreise gelten in allen Ansichten. Auf Wunsch merkt sich der Browser die Eingaben. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
 
 ## Fünf Gerichte, drei Ernährungsweisen
 
@@ -55,10 +55,16 @@ Jedes Gericht gibt es vegetarisch, vegan und omnivor. Vergleiche übliche Portio
 
 Die Zutatensuche öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise“ stehen auch „Vegan“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
 
+## Vergleiche lesen
+
+Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://bummsgeordy.github.io/Foodie/#teller/tagesziel) ist ein veränderbares Beispiel.
+
+„Balance“ berücksichtigt Eiweiß, Klima, Ballaststoffe, Salz, gesättigte Fette und Preis. „Herz & Blutdruck“ betont Ballaststoffe, Salz und gesättigte Fette. „Nur Nährwerte“ lässt Klima und Preis außen vor.
+
 ## Schnell einsteigen
 
 1. Wähle in der [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutaten“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
-2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei Pareto-Optionen. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
+2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei gute Kompromisse. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
 3. Mit **Meine Portionen in der Heatmap vergleichen** siehst du die Zutaten der aktuellen Gruppe einschließlich derjenigen mit Datenlücken. Per Klick auf den Namen öffnest du die Details. **Zur Mahlzeit** übernimmt die angezeigte Menge. Unter der Mahlzeit kannst du zusätzliche Nährstoffe und das Aminosäuremuster aufklappen. Probiere dafür das Apfelmüsli aus.
 4. Probiere einen [Austausch](https://bummsgeordy.github.io/Foodie/#tausch). Die Jahresbilanz rechnet mit derselben Häufigkeit über 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
 
@@ -127,7 +133,8 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 
 - **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 - **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für die KI-generierten Bilder der vier Zutaten und fünf Portionsvergleiche speichere auch die Dateien `eiweissquellen.webp` und `portionen-*.webp` aus dem Repository neben `index.html`. Für externe Quellen ist eine Verbindung erforderlich.
-- **Teilen** überträgt den Link zur Ansicht. Mengen, Preise, Suchbegriffe und Ziele bleiben im Browser und gehen beim Neuladen verloren. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
+- **Teilen** überträgt den Link zur Ansicht. Der Link enthält keine eigenen Mengen, Preise, Suchbegriffe oder Tagesziele. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
+- **Mengen und Preise in diesem Browser merken** ist anfangs ausgeschaltet. Auf Wunsch bleiben Grundpreise, Portionsmengen im Finder, die eigene Mahlzeit sowie Zutaten und Mengen in Proteinqualität, Austausch und Umwelt lokal erhalten. Wer dasselbe Browserprofil nutzt, kann sie sehen. Ausschalten löscht die gespeicherte Kopie. Tagesziele und Angaben zum Abnehmen bleiben ungespeichert.
 - **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.
 
 ## Fehler melden

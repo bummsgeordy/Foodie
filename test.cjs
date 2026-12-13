@@ -37,6 +37,10 @@ const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]
 assert.equal(ids.length,new Set(ids).size);
 const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
 assert.equal(destinations.length,19);
+assert.equal(html.split('Das Wichtigste in einem Satz').length-1,18);
+assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dunkel bedeutet viel/);
+assert.match(html,/Lieber selten/);
+assert.match(html,/Wenn du Fisch isst/);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
 const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
@@ -46,10 +50,33 @@ function element(id){
 for(const id of ids)els[id]=element(id);
 const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
-const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
+const db=new Map();
+const localStorage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
+const env={console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
+ assert.equal(Object.keys(tryNext).length,18);
+ assert.ok(destinations.every(id=>id==='einstieg'||tryNext[id]));
+ assert.ok(profile.Balance.every(x=>x>0));
+ assert.ok(profile['Herz & Blutdruck'][4]>0);
+ assert.equal(profile['Nur Nährwerte'][1]+profile['Nur Nährwerte'][5],0);
+ assert.equal(heatTone('ca'),'more');assert.equal(heatTone('s'),'less');assert.equal(heatTone('e'),'neutral');
+ assert.ok($('heat').innerHTML.includes('EPA und DHA'));
+ assert.match($('heat').innerHTML,/dailyPart/);
+ assert.match($('winners').innerHTML,/dailyPart/);
+ assert.match(dailyPart('s',3),/>50 %</);
+ assert.match(dailyPart('b',30),/>100 %</);
+ assert.match(dailyPart('s',9),/>150 %</);
+ assert.match(dailyPart('s',.01),/&lt;1 %/);
+ assert.equal(dailyPart('s',null),'');
+ assert.match(dailyPart('f',10),/>45 %</);
+ $('dailyK').value=1800;
+ assert.match(dailyPart('f',10),/>50 %</);
+ assert.match(dayKey(),/20,0 g/);
+ $('dailyK').value=2000;
+ assert.equal(readPreferences(window.localStorage),null);
+ assert.equal(climateWater([{parts:{c:1,water:10}},{parts:{c:2,water:null}}]),'');
  assert.equal(mapPanel.hidden,true);
  mapButton.onclick();assert.equal(mapPanel.hidden,false);
  mapButton.onclick();assert.equal(mapPanel.hidden,true);
@@ -71,10 +98,13 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   const body=$('homeResult').innerHTML;
   assert.ok(body.includes(d.title)&&$('homeNotes').innerHTML.includes(d.title));
   assert.equal($('homeRecipe').href,'#gerichte/'+d.slug);
-  assert.equal((body.match(/<td /g)||[]).length,12);
+  assert.equal((body.match(/<td /g)||[]).length,18);
+  assert.equal((body.match(/class="dailyPart/g)||[]).length,9);
+  assert.equal($('homeNotes').innerHTML.includes('tradeWater'),d.slug!=='grill');
+  assert.equal(climateWater(plansFor(d)).includes('tradeWater'),d.slug!=='grill');
   for(const v of d.variants){
    const parts=plan(d,v).parts;
-   for(const k of ['p','b','cost','c'])assert.ok(body.includes(F(parts[k],['p','b'].includes(k)?1:2)));
+   for(const k of ['p','b','s','f','cost','c'])assert.ok(body.includes(F(parts[k],['p','b','f'].includes(k)?1:2)));
   }
   assert.ok(!/undefined|NaN|Infinity/.test(body+$('homeNotes').innerHTML));
  }
@@ -570,6 +600,21 @@ console.log('Neun gleich portionierte Gruppen, 56 Profile, 54 Umweltzuordnungen 
 location.hash='#start';route();
 
 
+assert.equal(readPreferences(window.localStorage),null);
+toggleMemory(true);
+custom.haupt37935=153;prices[37935]=0;mealTouched=true;loadMeal('pfanne');
+const saved=readPreferences(window.localStorage);
+assert.equal(saved.prices[37935],0);
+assert.equal(saved.amounts.haupt37935,153);
+assert.equal(saved.meal.length,meal.length);
+assert.deepEqual(Object.keys(JSON.parse(window.localStorage.getItem(memoryKey))).sort(),['amounts','meal','pairs','prices','version']);
+toggleMemory(false);
+persist();assert.equal(window.localStorage.getItem(memoryKey),null);
+const invalid=readPreferences({getItem:()=>JSON.stringify({version:1,meal:[[888888,1]],prices:{37935:-7,111111:22}})});
+assert.equal(invalid.meal,null);assert.equal(Object.keys(invalid.prices).length,0);
+const storage=window.localStorage;window.localStorage={setItem(){throw Error('blocked')}};
+toggleMemory(true);assert.equal(memoryOn,false);assert.ok(memoryError);window.localStorage=storage;
+console.log('Tagesbezug, Farbskalen, Zielkonflikte und freiwillige Speicherung geprüft');
 console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
 
 })();`);
