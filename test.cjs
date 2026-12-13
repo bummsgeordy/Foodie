@@ -21,6 +21,28 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  const e=explorer;
  const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};
  assert.equal(e.order.length,20);
+ for(const g of Object.values(portionGroups))for(const id of g.ids){
+  const r=e.data(id,g.m);
+  for(const k of ['c','fat','kh','f'])assert.equal(r[k],calc(find(id),k,g.m));
+ }
+ assert.equal(e.data(38618,30).c,180);
+ assert.equal(e.data(1,30).c,30);
+ location.hash='#visualisierungen';route();
+ assert.ok($('vxDetail').hidden&&!$('vxBrowse').hidden);
+ const links=[...$('vxAll').innerHTML.matchAll(/href="(#visualisierungen\\/[a-z-]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(links).size,20);
+ assert.equal($('vxAll').innerHTML.split('<svg ').length,21);
+ assert.doesNotMatch($('vxAll').innerHTML,/NaN|undefined|Infinity|<b>\\d/);
+ assert.doesNotMatch($('vxPick').innerHTML,/<option[^>]*>\\d/);
+ for(const [i,n] of e.order.entries()){
+  location.hash=links[i];route();
+  assert.ok(!$('vxDetail').hidden&&$('vxBrowse').hidden);
+  assert.equal($('vxPick').value,String(n));
+  assert.doesNotMatch($('vxTopic').textContent,/\\d/);
+  location.hash='#visualisierungen/'+String(n).padStart(2,'0');route();
+  assert.equal($('vxPick').value,String(n));
+ }
+
  for(const n of e.order){
   location.hash='#visualisierungen/'+n;route();valid(n,e.draw(n));
   const controls=e.draw(n).controls;

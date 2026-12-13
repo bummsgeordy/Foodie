@@ -462,7 +462,7 @@ main{padding-top:22px}
 .vxtop{margin:8px 0 20px;flex-wrap:wrap}
 .vxtop h1{margin:0}.vxnav{max-width:100%;gap:6px;min-width:0}
 .vxnav a{display:grid;place-items:center;flex:0 0 44px;height:44px;background:white;border-radius:12px;border:1px solid var(--line);font-size:1.35rem;text-decoration:none}
-.vxnav a:hover,#vxAll a:hover,#vxAll a[aria-current=page]{background:#e2eee3}
+.vxnav a:hover{background:#e2eee3}
 .vxbox,.vxlearn article,.vxdrink{padding:clamp(16px,2.4vw,36px);border:1px solid var(--line);border-radius:24px;background:white;min-width:0}
 .vxbox,.vxdrink,.vxlearn{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:16px clamp(20px,3vw,52px);margin:18px 0 30px}
 .vxintro{grid-column:1;grid-row:1}.vxcontrols{grid-column:2;grid-row:1/3;min-width:0;align-self:start;background:#f1f5ee;padding:20px;border-radius:17px}
@@ -478,10 +478,39 @@ main{padding-top:22px}
 .vxmain{grid-column:1;grid-row:2;font-variant-numeric:tabular-nums}
 .vxsvg{width:100%;max-width:660px;display:block;margin:auto;height:auto}
 .vxanswer{background:#e9f4e3;border-radius:14px;padding:14px 18px;font-size:1rem;margin:18px 0 12px;color:#114839}
-#vxAll{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:18px;margin:18px 0 30px}
-#vxAll h3{margin:0 0 6px;font-size:1rem}
-#vxAll a{display:flex;align-items:baseline;gap:9px;padding:9px 5px;text-decoration:none;border-radius:7px;line-height:1.3;font-size:.93rem}
-#vxAll b{font-size:.78rem;color:#a04220}
+
+#vxBrowse[hidden],#vxDetail[hidden]{display:none}
+#vxTopics{display:flex;flex-wrap:wrap;gap:7px}
+#vxTopics button{min-height:38px;border-radius:22px;font-size:.88rem}
+#vxTopics button[aria-pressed=true]{color:white;background:#155942;border-color:#155942}
+.vxBrowseBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0}
+#vxCount{color:var(--gray);font-size:.87rem;white-space:nowrap}
+#vxAll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+#vxAll a{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:12px;background:white;border:1px solid #d9e3da;padding:12px;border-radius:15px;text-decoration:none;color:#153f34;line-height:1.26;min-height:118px}
+#vxAll svg{display:block;width:100%;height:auto;aspect-ratio:1.12;background:#eff5ef;border-radius:10px;padding:3px}
+#vxAll a:nth-child(4n+2) svg{background:#fcf3e8}
+#vxAll a:nth-child(4n+3) svg{background:#eef4f7}
+#vxAll b{font-size:.98rem;letter-spacing:-.02em;display:block;font-weight:650}
+#vxAll small{display:block;font-size:.81rem;line-height:1.34;color:#50645c;margin-top:6px}
+#vxAll a:hover,#vxAll a:focus-visible{border-color:#548a76;background:#fcfefa;box-shadow:0 3px 14px #18423312}
+#vxAll a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
+#vxAll span{hyphens:auto;overflow-wrap:anywhere}
+.vxHome{display:inline-flex;align-items:center;gap:6px;margin:4px 0;font-weight:600;text-decoration:none}
+.vxHome:hover{text-decoration:underline}
+#visualisierungen>h1{margin:8px 0 10px}
+@media(max-width:1110px){#vxAll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){#vxAll{grid-template-columns:repeat(2,minmax(0,1fr))}.vxBrowseBar{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:590px){
+ #vxAll{gap:9px}
+ #vxAll a{display:flex;flex-direction:column;align-items:stretch;padding:10px;gap:9px}
+ #vxAll svg{height:75px;aspect-ratio:auto}
+ #vxAll b{font-size:.91rem}
+ #vxAll small{font-size:.79rem}
+ #vxTopics button{font-size:.81rem;padding:0 10px}
+ #vxTopics{gap:6px}
+}
+@media(max-width:350px){#vxAll{grid-template-columns:1fr}#vxAll a{display:grid;min-height:92px}}
+
 .vxscroll{overflow:auto;max-width:100%;margin:16px 0}
 table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-layout:auto;border-collapse:collapse}
 .vxt tr>*{position:static;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);font-size:inherit;line-height:1.4;white-space:normal;min-width:0;max-width:none;padding:10px 6px;text-align:right;letter-spacing:normal;text-transform:none}
@@ -555,7 +584,7 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 <nav aria-label="Hauptnavigation"><a href="#start">Übersicht</a><a href="#gerichte">Gerichte</a><a href="#ernaehrung">Ernährung</a><a href="#umwelt">Umwelt</a><a href="#gesellschaft">Gesellschaft</a><a href="#atlas">Alle Daten</a></nav><button id="share" class="outline" aria-label="Seite teilen"><i data-icon="share"></i><span>Teilen</span></button></div></header><div class="tools wrap" role="navigation" aria-label="Werkzeuge"><a href="#visualisierungen">Visualisierungen</a><a href="#abnehmen">Abnehmen</a><a href="#fleisch">Fleisch &amp; Fisch</a><a href="#tausch">Austausch</a><a href="#mix">Proteinqualität</a><a href="#teller">Mahlzeit</a><a href="#vergleich">Proteinvergleich</a><a href="#portionen">Portionsvergleich</a><a href="#gesundheit">Gesundheit</a><a href="#einkauf">Einkauf</a><a href="#preise">Preise</a><a href="#quellen">Quellen</a></div>
 <main class="wrap">
 <section id="start">
-<div class="hero"><div><div class="eyebrow"><i data-icon="leaf"></i> Einkauf in Deutschland</div><h1>Was passt auf deinen Teller?</h1><p>Vergleiche alltagstaugliche Portionen und entscheide, wie wichtig dir Protein, Klimabilanz und Preis sind.</p><div class="entrylinks"><a href="#visualisierungen">20 Grafiken</a><a href="#abnehmen">Abnehmen</a><a href="#portionen">Portionen vergleichen →</a><a href="#gerichte">5 Gerichte</a><a href="#fleisch">Fleisch &amp; Fisch</a></div></div><div id="art" aria-hidden="true"></div></div>
+<div class="hero"><div><div class="eyebrow"><i data-icon="leaf"></i> Einkauf in Deutschland</div><h1>Was passt auf deinen Teller?</h1><p>Vergleiche alltagstaugliche Portionen und entscheide, wie wichtig dir Protein, Klimabilanz und Preis sind.</p><div class="entrylinks"><a href="#visualisierungen">Grafiken</a><a href="#abnehmen">Abnehmen</a><a href="#portionen">Portionen vergleichen →</a><a href="#gerichte">5 Gerichte</a><a href="#fleisch">Fleisch &amp; Fisch</a></div></div><div id="art" aria-hidden="true"></div></div>
 <div class="guide">
 <div class="settings panel">
 <label>Wofür suchst du etwas?<select id="role"></select></label><div id="roleMass" class="fine"></div>
@@ -587,14 +616,19 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 <a href="#gesellschaft"><span>03 · Gesellschaft</span><strong>Wer steckt dahinter?</strong>Herkunft, Arbeit und Bezahlbarkeit →</a>
 </div></section>
 <section id="visualisierungen" hidden>
-<div class="vxtop"><h1>Visualisierungen</h1><div class="vxnav"><a id="vxBack" aria-label="Vorige Grafik">←</a><select id="vxPick" aria-label="Grafik auswählen"></select><a id="vxNext" aria-label="Nächste Grafik">→</a></div></div>
+<h1>Visualisierungen</h1>
+<div id="vxBrowse">
+<p>Wähle eine Vorschau und passe die Grafik an deine Frage an.</p>
+<div class="vxBrowseBar"><div id="vxTopics" role="group" aria-label="Themen filtern"></div><span id="vxCount" role="status"></span></div>
+<div id="vxAll"></div></div>
+<div id="vxDetail" hidden>
+<div class="vxtop"><a class="vxHome" href="#visualisierungen">← Alle Grafiken</a><div class="vxnav"><a id="vxBack" aria-label="Vorige Grafik">←</a><select id="vxPick" aria-label="Grafik auswählen"></select><a id="vxNext" aria-label="Nächste Grafik">→</a></div></div>
 <div class="vxbox">
- <div class="vxintro"><div class="eyebrow" id="vxNum"></div><h2 id="vxTitle"></h2><p id="vxHint"></p></div>
+ <div class="vxintro"><div class="eyebrow" id="vxTopic"></div><h2 id="vxTitle"></h2><p id="vxHint"></p></div>
  <aside class="vxcontrols"><button id="vxToggle" aria-expanded="false" aria-controls="vxFilters">Grafik anpassen ＋</button><div id="vxFilters"></div><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
  <div class="vxmain"><div id="vxResult"></div><div class="vxanswer" id="vxWhy" aria-live="polite"></div><p class="fine" id="vxMore"></p></div>
 </div>
-<h2 class="vxsub">Alle 20 Grafiken</h2><p class="fine">Die Nummern entsprechen dem Ideenatlas. Wähle eine Frage oder blättere mit den Pfeilen.</p>
-<div id="vxAll"></div></section>
+</div></section>
 <section id="abnehmen" hidden>
 <div class="eyebrow">Gewichtsabnahme · Orientierung für Erwachsene</div>
 <h1>Satt essen mit weniger Energie</h1>
@@ -618,7 +652,7 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
  <div class="vxmain"><div id="wdCompare"></div><div class="vxanswer" id="wdDiff" aria-live="polite"></div><p class="fine">Die Mengen zeigen ein Beispiel für eine Mahlzeit. Deine Portionsgröße hängt von deinem Bedarf ab. Auch energiedichte Zutaten wie Nüsse und Öl haben in kleinen Mengen Platz.</p></div>
 </div>
 <div class="vxlearn">
- <article><div class="eyebrow">Kohlenhydrate</div><h2>Vollkorn und Hülsenfrüchte</h2><p>Greife bei komplexen Kohlenhydraten zu Vollkornbrot, Haferflocken, Linsen oder Bohnen. Auch Weißbrot enthält komplexe Stärke. Verarbeitung, Struktur und Ballaststoffgehalt machen einen Unterschied.</p><p><b>Mindestens 30 g Ballaststoffe am Tag</b> sind der DGE-Richtwert für Erwachsene. Steigere die Menge allmählich und trinke ausreichend.</p><a href="#visualisierungen/18">Protein und Ballaststoffe vergleichen →</a></article>
+ <article><div class="eyebrow">Kohlenhydrate</div><h2>Vollkorn und Hülsenfrüchte</h2><p>Greife bei komplexen Kohlenhydraten zu Vollkornbrot, Haferflocken, Linsen oder Bohnen. Auch Weißbrot enthält komplexe Stärke. Verarbeitung, Struktur und Ballaststoffgehalt machen einen Unterschied.</p><p><b>Mindestens 30 g Ballaststoffe am Tag</b> sind der DGE-Richtwert für Erwachsene. Steigere die Menge allmählich und trinke ausreichend.</p><a href="#visualisierungen/ballaststoffe">Protein und Ballaststoffe vergleichen →</a></article>
  <article><div class="eyebrow">Fruktose</div><h2>Obst essen, Saft ersetzen</h2><p>Begrenze vor allem freie Zucker einschließlich Fruktose aus gesüßten Getränken, Säften, Honig, Sirup und Süßigkeiten. Auch Haushaltszucker liefert Fruktose.</p><p>Ein ganzer Apfel liefert Wasser und Ballaststoffe. Für eine Gewichtsabnahme musst du ganzes Obst üblicherweise nicht wegen seines Fruchtzuckers meiden.</p><a href="#gesundheit">Gesund essen im Alltag →</a></article>
 </div>
 <div class="vxbox weightbox">
@@ -2429,7 +2463,7 @@ $('pfMatrix').onclick=e=>{
 const explorer=(()=>{
 const titles={1:'Wer liegt vorne?',3:'Viel Protein für wenig Geld',5:'Protein auf dem Brot',6:'Eine Zutat tauschen',7:'Fünf Gerichte, drei Wege',11:'Das Salz steckt schon drin',12:'Ein Tausch mit Nebenwirkungen',13:'Wann ergänzen sich die Proteine?',15:'Der engste Punkt',16:'Gleiches Glas, anderes Calcium',18:'Ähnlich viel Protein, mehr Ballaststoffe?',19:'Was steckt im Umweltwert?',21:'In welcher Phase entsteht was?',23:'Wie groß ist der Abstand?',27:'Was kosten 10 g Protein?',33:'Was ändert der Brotbelag?',36:'Wann ist der Unterschied klein?',40:'Eine Handvoll im Vergleich',42:'Was ist dir wichtig?',48:'Wie sicher sind die Umweltdaten?'};
 const topics=[['Vergleichen',[1,3,6,27,42]],['Brot & Snacks',[5,33,36,40]],['Gerichte',[7,11,12]],['Nährstoffe',[13,15,16,18]],['Umwelt',[19,21,23,48]]];
-const order=topics.flatMap(t=>t[1]),pad=n=>String(n).padStart(2,'0'),url=n=>'#visualisierungen/'+pad(n);
+const order=topics.flatMap(t=>t[1]);
 const colors=['#096858','#bf542b','#5262a0','#8b5e91'],dyes=['#7155a3','#007862','#ba4a22'];
 const cfg={},fixed={5:'brot',16:'getr',33:'brot',36:'brot',40:'knabb'},groups=portionGroups;
 const entries=o=>Object.entries(o),opts=a=>Object.fromEntries(a.map(([k,v])=>[k,v])),sum=a=>a.reduce((s,n)=>s+n,0);
@@ -2454,7 +2488,7 @@ const txt=(x,y,t,a='middle',c='#213e37',sz=14)=>`<text x="${x}" y="${y}" fill="$
 const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width="1.5"/>`;
 const line=(x,y,X,Y,c='#cddcd6',sw=1,dash='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${dash}"/>`;
 const scale=x=>{let base=10**Math.floor(Math.log10(x||1));return Math.ceil((x||1)/base*2)/2*base};
-const data=(id,m)=>{let r=pfData(id,m);for(let k of ['e','b','s','ca','f','c','fat','kh'])r[k]=calc(r.f,k,m);return r};
+const data=(id,m)=>{const {f:food,...r}=pfData(id,m);for(const k of ['e','b','s','ca','f','c','fat','kh'])r[k]=calc(food,k,m);return r};
 const dominates=(a,b)=>a.cost<=b.cost&&a.protein>=b.protein&&(a.cost<b.cost||a.protein>b.protein);
 const frontier=rs=>rs.filter(r=>!rs.some(t=>dominates(t,r))).sort((a,b)=>a.cost-b.cost);
 const scoreFood=(id,m)=>({...(+id===6?pfTempeh:find(id)),m});
@@ -2682,16 +2716,125 @@ function display(onlyChart=false){
  const n=active,view=draw(n),i=order.indexOf(n);
  if(!onlyChart){
   $('vxPick').value=String(n);
-  $('vxTitle').textContent=titles[n];$('vxNum').textContent=pad(n)+' / '+topics.find(([,ids])=>ids.includes(n))[0];
+  $('vxTitle').textContent=titles[n];$('vxTopic').textContent=topics.find(([,ids])=>ids.includes(n))[0];
   $('vxBack').href=url(order[(i+order.length-1)%order.length]);$('vxNext').href=url(order[(i+1)%order.length]);
   markup('vxFilters',view.controls);
-  document.querySelectorAll('[data-vi]').forEach(a=>a.setAttribute('aria-current',+a.dataset.vi===n?'page':'false'));
  }
  if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Protein?';
  markup('vxHint',view.hint);markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
 }
-markup('vxPick',cells(topics,([t,arr])=>`<optgroup label="${t}">${cells(arr,n=>`<option value="${n}">${pad(n)} · ${titles[n]}</option>`)}</optgroup>`));
-markup('vxAll',cells(topics,([t,arr])=>`<div><h3>${t}</h3>${cells(arr,n=>`<a data-vi="${n}" href="${url(n)}"><b>${pad(n)}</b>${titles[n]}</a>`)}</div>`));
+// Vorschaubilder für die Startbeispiele. Zahlen stehen in den geöffneten Grafiken.
+const previews={
+ 1:['proteinrang','Protein nach Gewicht und Kalorien'],
+ 3:['preis-protein','Welche Zutaten lohnen sich?'],
+ 6:['tausch','Rinderhack und Tofu im Vergleich'],
+ 27:['proteinpreis','Kosten für dasselbe Proteinziel'],
+ 42:['prioritaeten','Protein, Preis oder Umwelt'],
+ 5:['brot','Eiweiß je Scheibe und Belag'],
+ 33:['belag','Cheddar und Räuchertofu'],
+ 36:['unterschiede','Drei Beläge im Detail'],
+ 40:['handvoll','Nüsse und Kerne pro Portion'],
+ 7:['mahlzeiten','Vegetarisch, vegan und omnivor'],
+ 11:['salz','Salzbeitrag jeder Zutat'],
+ 12:['rezeptwechsel','Soja- und Rinderbolognese'],
+ 13:['proteinmix','Bulgur und Linsen mischen'],
+ 15:['aminosaeuren','Limitierende Aminosäuren'],
+ 16:['calcium','Milch und Pflanzendrinks'],
+ 18:['ballaststoffe','Gegarte Hülsenfrüchte'],
+ 19:['umweltwert','Vier Umweltwirkungen im Vergleich'],
+ 21:['phasen','Vom Anbau bis zum Konsum'],
+ 23:['flaechen','Umweltbelastung als Fläche'],
+ 48:['datenqualitaet','Qualität der Umweltmodelle']
+};
+const url=n=>'#visualisierungen/'+previews[n][0];
+const readChart=part=>order.find(n=>previews[n][0]===part||String(n)===part||String(n).padStart(2,'0')===part);
+function thumbnails(){
+ const [green,rust,blue]=colors,ink='#19453f',pale='#dbe8e2',lime='#87b958';
+ const rect=(x,y,w,h,c,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+ const repeat=(n,fn)=>cells(Array.from({length:n}),(_,i)=>fn(i));
+ const group=k=>groups[k].ids.map(id=>data(id,groups[k].m));
+ const main=group('haupt'),bread=group('brot'),drinks=group('getr'),nuts=group('knabb');
+ const peak=(rs,k)=>Math.max(...rs.map(r=>r[k]));
+ const ranked=(rs,k)=>rs.slice().sort((a,b)=>a[k]-b[k]);
+ const preview={};
+ preview[1]=cells([green,rust],(c,i)=>{
+  let y=17+i*40;
+  return line(17,y,99,74-y,c,3.8,i?'6 4':'')+dot(17,y,6,c)+dot(99,74-y,6,c)
+ });
+ const xx=r=>10+92*r.cost/(peak(main,'cost')||1),yy=r=>64-54*r.protein/peak(main,'protein'),front=frontier(main);
+ preview[3]=line(8,7,8,66,'#95b3a8')+line(8,66,108,66,'#95b3a8')+cells(front,(r,i)=>i?line(xx(front[i-1]),yy(front[i-1]),xx(r),yy(r),green,2,'4 2'):'')+cells(main,r=>dot(xx(r),yy(r),4.4,front.includes(r)?green:rust));
+ preview[6]=txt(24,18,'A','middle',green,13)+txt(92,18,'B','middle',rust,13)+txt(58,19,'→','middle',ink,18)+cells(['protein','b','cost'],(k,i)=>{
+  const left=main[4][k],right=main[0][k],max=Math.max(left,right);
+  return cells([left,right],(v,j)=>rect(6+68*j,26+i*14,36,8,pale)+rect(6+68*j,26+i*14,36*v/max,8,colors[j]))+txt(58,35+i*14,right>left?'+':'−','middle',ink,15)
+ });
+ const costs=main.map(r=>r.cost/r.protein).sort((a,b)=>a-b);
+ preview[27]=txt(16,43,'€','middle',ink,22)+cells([0,2,5,7,9],(j,i)=>rect(32,9+12*i,74*costs[j]/(costs[9]||1),8,i===0?rust:green));
+ preview[42]=cells(['P','€','EF'],(t,i)=>rect(5+i*36,13,33,48,['#c7e7d2','#fae2ce','#dae6f4'][i],5)+txt(21+i*36,38,t,'middle',colors[i],14)+rect(12+36*i,47,19,4,colors[i]));
+ preview[5]=cells(ranked(bread,'protein').reverse().slice(0,6), (r,i)=>repeat(8,j=>rect(11+12*j,6+11*i,9,8,pale)+rect(11+12*j,6+11*i,9*Math.max(0,Math.min(1,r.protein-j)),8,green,1)));
+ const mirror=(rs,keys)=>line(58,5,58,69,'#9bbab0',1.5)+cells(keys,(k,i)=>cells(rs,(r,j)=>{
+  let w=peak(rs,k)>0?45*r[k]/peak(rs,k):0;
+  return rect(j?62:54-w,10+i*15,w,9,colors[j])
+ }));
+ preview[33]=mirror([bread[0],bread[6]],['protein','e','cost','c']);
+ const tight=[bread[0],bread[1],bread[3]].map(r=>r.protein);
+ preview[36]=txt(58,39,F(Math.max(...tight)-Math.min(...tight),2)+' g','middle',green,26)+line(14,53,102,53,green,2)+repeat(2,i=>line(14+88*i,48,14+88*i,58,green,2));
+ preview[40]=cells(ranked(nuts,'protein').reverse(),(r,i)=>{
+  const x=6+36*(i%3),y=8+32*Math.floor(i/3);
+  return rect(x,y,31,26,'#dcebdc',4)+rect(x+5,y+18,21*r.protein/peak(nuts,'protein'),4,green)+`<ellipse cx="${x+15}" cy="${y+9}" rx="7" ry="4" fill="#b87936" transform="rotate(-28 ${x+15} ${y+9})"/>`
+ });
+ const meals=menus.map((d,i)=>d.variants.map((v,j)=>recipe(i,j,'portion').parts.cost)),maxCost=Math.max(...meals.flat());
+ preview[7]=cells(meals,(a,i)=>{
+  let xs=a.map(v=>8+96*v/(maxCost||1)),y=10+i*13.5;
+  return line(7,y,109,y,'#ceded5')+line(Math.min(...xs),y,Math.max(...xs),y,ink,1.8)+cells(xs,(x,j)=>dot(x,y+(j-1)*3,3.9,dyes[j]))
+ });
+ const salt=recipe(3,1,'portion').fs.map(f=>calc(f,'s')).sort((a,b)=>b-a),total=sum(salt);
+ let h=0;
+ preview[11]=cells([...salt.slice(0,3),sum(salt.slice(3))],(s,i)=>{
+  let v=52*s/total;h+=v;
+  return rect(6+i*21,64-h,15,v,i?green:rust,1)+line(21+21*i,64-h,27+21*i,64-h,ink,1,'2 1')
+ })+rect(90,12,18,52,ink);
+ const [base,alt]=[2,1].map(j=>recipe(1,j,'portion').parts),diffs=['p','b','f','s','cost'].map(k=>base[k]>0?alt[k]/base[k]-1:0);
+ preview[12]=line(58,4,58,70,ink,1.5)+cells(diffs,(d,i)=>{
+  const w=Math.abs(d)*48/Math.max(...diffs.map(Math.abs));return rect(d<0?58-w:58,8+i*12,w,8,d<0?green:rust)
+ });
+ const mix=amino([scoreFood(38917,44),scoreFood(38575,56)]);
+ preview[13]=cells(mix.ratios,(v,i)=>rect(5+i*12,65-v/4,9,v/4,mix.score===v?rust:green))+line(4,40,112,40,ink,1.6,'4 3');
+ preview[15]=cells(ranked(main,'quality').reverse().filter((r,i)=>i%2===0||i===9),(r,i)=>rect(7,6+i*11,102,7,pale)+rect(7,6+i*11,r.quality*.61,7,r.quality<100?rust:green))+line(68,3,68,71,ink,1.6,'3 2');
+ preview[16]=cells(drinks,(r,i)=>{
+  let x=5+i*22,h=48*r.ca/peak(drinks,'ca');
+  return rect(x+1,60-h,15,h,'#29968c',1)+`<path d="M${x} 10 v47 q0 5 5 5 h7 q5 0 5 -5 V10" stroke="${ink}" stroke-width="2" fill="none"/>`
+ });
+ const pulses=group('huelsen').slice(0,3),maxG=Math.max(peak(pulses,'protein'),peak(pulses,'b'));
+ preview[18]=cells(pulses,(r,i)=>cells(['protein','b'],(k,j)=>rect(8+j*53,12+i*20,47,10,pale)+rect(8+j*53,12+i*20,47*r[k]/maxG,10,colors[j])));
+ preview[19]=mirror([main[0],main[2]],['carbon','water','mj','eut']);
+ preview[21]=cells(Object.values(chainData),([,,vs],i)=>cells(vs,(v,j)=>rect(7+j*21,4+i*9.6,18,7.3,v==null?'#e1e3e3':'rgba(0,105,82,'+(.10+.9*v/sum(vs))+')',1)));
+ const impact=ranked(main,'ef');
+ preview[23]=cells([0,3,6,9],(j,i)=>{
+  let size=44*Math.sqrt(impact[j].ef/impact[9].ef);return rect([4,21,41,68][i],60-size,size,size,green,1)
+ })+line(3,62,113,62,ink);
+ preview[48]=cells(main.slice(0,5),(r,i)=>rect(7,8+12*i,102,8,pale)+rect(7,8+12*i,(r.a.dqr-1)*25.5,8,green))+line(58,5,58,67,ink,2,'4 2');
+ return preview
+}
+
+let currentTopic='Alle';
+function gallery(){
+ const mini=thumbnails();
+ const shown=currentTopic==='Alle'?order:topics.find(([name])=>name===currentTopic)[1];
+ markup('vxAll',cells(shown,n=>`<a href="${url(n)}"><svg aria-hidden="true" focusable="false" viewBox="0 0 116 74">${mini[n]}</svg><span><b>${titles[n]}</b><small>${previews[n][1]}</small></span></a>`));
+ $('vxTopics').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===currentTopic)));
+ $('vxCount').textContent=shown.length+' Grafiken';
+}
+markup('vxTopics',cells(['Alle',...topics.map(([name])=>name)],name=>`<button value="${name}">${name}</button>`));
+$('vxTopics').onclick=e=>{let b=e.target.closest('button');if(b){currentTopic=b.value;gallery()}};
+function open(){
+ const n=readChart(location.hash.split('/')[1]);
+ $('vxDetail').hidden=!n;
+ $('vxBrowse').hidden=!!n;
+ if(!n){gallery();return}
+ toggle(false);active=n;display()
+}
+
+markup('vxPick',cells(topics,([t,arr])=>`<optgroup label="${t}">${cells(arr,n=>`<option value="${n}">${titles[n]}</option>`)}</optgroup>`));
 $('vxPick').onchange=e=>location.hash=url(+e.target.value);
 $('vxReset').onclick=()=>{delete cfg[active];display()};
 $('vxFilters').onchange=e=>{
@@ -2720,7 +2863,7 @@ function toggle(open){
  $('vxToggle').textContent=open?'Einstellungen schließen −':'Grafik anpassen ＋';
 }
 $('vxToggle').onclick=()=>toggle($('vxToggle').getAttribute('aria-expanded')!=='true');
-function open(){toggle(false);const num=Number(location.hash.split('/')[1]);active=order.includes(num)?num:1;display()}
+
 return {open,draw,cfg,order,frontier,data,choose,recipe};
 })();
 
@@ -2756,7 +2899,7 @@ const weightPage=(()=>{
  $('wdControls').oninput=compare;$('wdLoad').oninput=load;$('wdKcal').oninput=drink;$('wdMl').onchange=drink;
  return {open(){compare();drink();load()},plate}
 })();
-$('quellen').insertAdjacentHTML('beforeend','<div class="panel padded article"><h2>Neu im Dezember 2026</h2><p>Die <a href="#visualisierungen">20 Visualisierungen</a> nutzen die Portions-, Rezept- und Umweltdaten dieser Website. Die <a href="#abnehmen">Seite zur Gewichtsabnahme</a> führt die Leitlinie und Übersichtsarbeiten am Seitenende auf.</p></div>');
+$('quellen').insertAdjacentHTML('beforeend','<div class="panel padded article"><h2>Neu im Dezember 2026</h2><p>Die <a href="#visualisierungen">Visualisierungen</a> nutzen die Portions-, Rezept- und Umweltdaten dieser Website. Die <a href="#abnehmen">Seite zur Gewichtsabnahme</a> führt die Leitlinie und Übersichtsarbeiten am Seitenende auf.</p></div>');
 
 
 window.pageReady=id=>{
