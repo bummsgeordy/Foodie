@@ -417,3 +417,18 @@ Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahm
 | Weißer Reis, gekocht | 73 | 37919 | 75 g trocken | Atkinson |
 
 [Atkinson et al. 2008, Tabelle 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/) und [Universität Sydney 2022](https://glycemicindex.com/2022/01/legumes/) liefern Gruppenmittelwerte. Die BLS-Zuordnung dient der Portionsrechnung. Der GI wurde nicht an den konkreten BLS-Proben bestimmt. [Definitionen](https://glycemicindex.com/faqs/) · [Streuung und Datenqualität 2021](https://pubmed.ncbi.nlm.nih.gov/34258626/) · [Cochrane zu GI, GL und Gewichtsabnahme 2023](https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight).
+
+### Energie und Getränke · 13. Dezember 2026
+
+[Hall 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/) unterscheidet die klassische Näherung von 32,2 MJ pro kg bei angenommenem Verlust von Fettgewebe und 39,5 MJ pro kg reiner Fettmasse. Bei 4,184 kJ pro kcal ergibt das gerundet 7.700 und 9.440 kcal pro kg. [Hall et al. 2011](https://pubmed.ncbi.nlm.nih.gov/21872751/) erklären, weshalb sich die Gewichtsabnahme langfristig nicht linear aus einer Änderung der Energieaufnahme ableiten lässt.
+
+| Getränk und Etikettbeispiel | kcal je 100 ml | Startmenge |
+|---|---:|---:|
+| [Coca-Cola Original Taste](https://www.coca-cola.com/de/de/brands/brand-coca-cola) | 42 | 330 ml |
+| [Vollmilch 3,5 % · Schwarzwaldmilch](https://www.schwarzwaldmilch.de/produkt/grossverbraucher/frische-vollmilch-35-10l-eimer/) | 66 | 200 ml |
+| [Club-Mate Original](https://www.club-mate.de/produkte/) | 20 | 500 ml |
+| [Orangensaft · Valensina](https://www.valensina.de/produkt?id=11) | 43 | 200 ml |
+| [Apfelsaft · Rauch Happy Day](https://www.rauch.cc/de/brands/happy-day/happy-day-100-apfel-68235) | 46 | 200 ml |
+| [Bier · Bitburger Premium Pils](https://www.bitburger-international.com/de/produktdatenbank) | 40 | 500 ml |
+
+Die Mengen sind Rechenbeispiele. Abweichende Etikettwerte und Trinkmengen kann man eingeben. Beim Cappuccino wird nur der entfallende Milchanteil mit 100 ml Vollmilch pro Tasse angesetzt. Die Milch im Getränkerechner verwendet die Herstellerangabe pro 100 ml. Der Lebensmittelatlas und die GI-Portionsrechnung beziehen sich auf BLS-Werte pro 100 g.

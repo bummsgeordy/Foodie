@@ -7,7 +7,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -105,11 +105,12 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   for(const a of front)assert.ok(!rows.some(b=>b.protein>=a.protein&&b.cost<=a.cost&&(b.protein!==a.protein||b.cost!==a.cost)));
   assert.ok(front.length);
  }
- for(const p of [37935,38681,41255,45895,38285])for(const v of [38205,37929,38203]){
+ for(const p of [37935,38681,41255,45895,38285,38683,6,40199,45370,46106,39798,39702])for(const v of [38205,37929,38203,38211,38529,38192,38433,38256]){
   const a=weightPage.plate(p,v,0),b=weightPage.plate(p,v,80);
   assert.ok(a.e>b.e&&a.b>b.b&&b.ratio>0);
   assert.equal(b.foods.reduce((s,f)=>s+f.m,0),400);
  }
+ $('wdUseBread').checked=$('wdUseDrink').checked=true;
  location.hash='#abnehmen';route();assert.match($('wdOutput').innerHTML,/139 kcal/);assert.match($('wdMath').innerHTML,/GL ≈ 42,2/);
  assert.match($('wdCompare').innerHTML,/60 g Roggen&shy;vollkorn&shy;brot/);
  assert.match($('wdCompare').innerHTML,/210 g Tomaten/);
@@ -120,7 +121,31 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   $('wdPortion').value*=2;$('wdPortion').oninput();
   assert.ok($('wdMath').innerHTML.includes('GL ≈ '+F(2*gl)));
  }
- for(let i=0;i<3;i++){$('wdPair').value=i;$('wdPair').onchange();assert.doesNotMatch($('wdQuality').innerHTML,/undefined|NaN/)}
+ assert.match($('wdDaily').innerHTML,/241 kcal weniger/);
+ assert.ok($('wdTotals').innerHTML.includes(F(241.2*365,0)));
+ assert.ok($('wdTotals').innerHTML.includes('0,22'));
+ $('wdUseFiber').checked=true;$('wdUseFiber').onchange();
+ assert.match($('wdDaily').innerHTML,/238 kcal weniger/);
+ $('wdUseDrink').checked=$('wdUseBread').checked=false;$('wdUseBread').onchange();
+ assert.match($('wdDaily').innerHTML,/3 kcal mehr/);
+ $('wdUseFiber').checked=false;$('wdUseFiber').onchange();assert.match($('wdDaily').innerHTML,/0 kcal Änderung/);
+ $('wdUseDrink').checked=true;
+ for(const [key,n] of Object.entries({cola:139,milk:132,mate:100,orange:86,apple:92,beer:200,coffee:66,custom:0})){
+  $('wdDrink').value=key;$('wdDrink').onchange();
+  assert.ok($('wdOutput').innerHTML.includes(n+' kcal weniger pro Tag'));
+ }
+ $('wdMl').value=400;$('wdKcal').value=42;$('wdKcal').oninput();assert.match($('wdDaily').innerHTML,/168 kcal weniger/);
+ $('wdManual').onclick();$('wdOwn').value=100;$('wdOwn').oninput();
+ assert.match($('wdDaily').innerHTML,/100 kcal weniger/);
+ for(const x of ['700','3.000','36.500','0,09','0,39','4,7'])assert.ok($('wdTotals').innerHTML.includes(x),x);
+ $('wdFactor').value=9440;$('wdFactor').onchange();assert.ok($('wdTotals').innerHTML.includes('0,32'));
+ assert.equal($('wdScenarios').innerHTML.split('class="wdScenario"').length-1,4);
+ assert.ok($('wdScenarios').innerHTML.includes('6,5 kg'));
+ $('wdOwn').value='';$('wdOwn').oninput();assert.match($('wdDaily').innerHTML,/prüfen/);
+ $('wdAuto').onclick();assert.match($('wdDaily').innerHTML,/168 kcal weniger/);
+ $('wdMl').value='';$('wdMl').oninput();assert.match($('wdDaily').innerHTML,/prüfen/);
+ $('wdDrink').value='cola';$('wdDrink').onchange();
+ for(let i=0;i<weightPage.fiberPairs.length;i++){$('wdPair').value=i;$('wdPair').onchange();assert.doesNotMatch($('wdQuality').innerHTML,/undefined|NaN/)}
  assert.equal(find(6).n,'Tempeh');assert.ok(aaRows.includes(find(6)));assert.equal(find(6).b,6.2);assert.equal(find(6).s,.0225);
  location.hash='#start';route();
 }

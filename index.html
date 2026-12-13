@@ -700,6 +700,80 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
  .vxAmounts{font-size:.76rem}
 }
 </style>
+<style>
+.wdLayout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:clamp(16px,2.4vw,36px);align-items:start}
+.wdArticle{min-width:0;grid-area:1/1}
+.wdArticle>.wdGoal{margin-top:0}
+.wdBudget{grid-area:1/2;position:sticky;top:14px;min-width:0;max-height:calc(100dvh - 28px);overflow:auto;border-radius:20px;box-shadow:0 6px 24px #123e3612;border:1px solid #c9dbce;background:#fff;z-index:5;font-size:.92rem;font-variant-numeric:tabular-nums;line-height:1.35}
+.wdBudget small,.wdScenario small{display:block;color:#465f55;font-size:.8rem;line-height:1.3}
+.wdSum,#wdFold{background:#123e36;color:white}
+.wdSum{padding:12px 16px}.wdSum .eyebrow{color:#d5eead;font-size:.75rem;margin-bottom:3px}
+#wdDaily{font-size:1.44rem;font-weight:720;letter-spacing:-.03em}
+#wdFold{display:none}
+.wdInner{padding:12px 16px}
+.wdMode{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:#edf3ee;margin-bottom:12px}
+.wdMode button{min-width:0;min-height:36px;font-size:.86rem;border:0;background:transparent;padding:4px 2px;color:#245845;border-radius:10px}
+.wdMode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #163c3024;font-weight:700}
+#wdChecks label{display:grid;grid-template-columns:19px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--line);font-size:.89rem;font-weight:650}
+#wdChecks label small{font-weight:400;margin-top:2px;hyphens:auto}
+#wdChecks label b{text-align:right;font-size:.84rem;color:var(--pine)}
+#wdChecks label:has(input:not(:checked)) b{color:#64766b;text-decoration:line-through}
+#wdChecks input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--pine)}
+#wdChecks>small:last-child{margin-top:7px}
+.wdHead{font-weight:700;color:var(--pine);font-size:.84rem;margin:14px 0 6px}
+.wdLedger{display:grid;grid-template-columns:1.3fr 1fr .85fr;align-items:center;gap:7px 4px;background:#edf5ee;padding:10px;border-radius:12px;font-size:.89rem}
+.wdLedger>*:not(:nth-child(3n+1)){text-align:right}
+.wdLedger>*:nth-child(-n+3){font-size:.77rem;color:#3e6154}
+.wdLedger small{display:inline;font-size:.73rem}
+.wdLedger b:nth-child(3n){color:var(--pine)}
+.wdFactor,#wdOwnPanel label{display:block;font-weight:650;color:#23483f;font-size:.85rem;margin:10px 0 0}
+.wdFactor select,#wdOwnPanel input,#wdDrink{display:block;width:100%;margin:4px 0 6px;font-weight:500;min-height:40px;font-size:.88rem}
+.wdCaution{font-size:.81rem;line-height:1.4;margin:8px 0 0;color:#4f5144}
+.wdArticle .wdTools{grid-template-columns:1fr 1fr}
+.wdArticle .wdTools button{margin-bottom:5px}
+.wdArticle .wdGIs{grid-template-columns:1.15fr 1fr}
+.wdArticle .vxdrink{grid-template-columns:1fr 1.15fr;padding:var(--pad);gap:20px}
+.wdArticle .vxdrink>div{min-width:0}
+#wdDrinkSource a{color:#d1ef9c}
+#wdDrink{color:#123e36}
+#wdOutput{margin-top:8px}
+.wdScenario,.wdSceneTitle,.wdSceneBar>div{display:grid;gap:14px;align-items:center}
+.wdScenario{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:16px 0;font-size:.95rem}
+.wdSceneTitle{grid-template-columns:72px 1fr;gap:10px}
+.wdSceneTitle>div:first-child{display:flex;justify-content:center;align-items:center}
+.wdSceneTitle svg{width:44px;min-width:0}
+.wdSceneTitle small{margin-top:3px;font-size:.86rem}
+.wdSceneBar{font-variant-numeric:tabular-nums}
+.wdSceneBar>div{grid-template-columns:1fr 1fr;gap:5px;font-size:.85rem}
+.wdSceneBar b{color:var(--pine)}
+.wdSceneBar span b{white-space:nowrap;display:block;font-size:1.03rem}
+@media(min-width:941px) and (max-width:1160px){
+ .wdArticle .vxdrink,.wdArticle .wdGIs{grid-template-columns:minmax(0,1fr)}
+ .wdArticle .wdIdeas{gap:8px}.wdIdeas article{padding:0 8px}
+ .wdSceneTitle{grid-template-columns:52px 1fr}
+ .wdArticle .wdMeal{padding:12px}
+}
+@media(max-width:940px){
+ .wdLayout{display:block}
+ .wdBudget{top:6px;overflow:visible;margin-bottom:16px;border-radius:14px}
+ #wdBudgetBody{position:absolute;top:100%;left:0;right:0;background:white;max-height:calc(100dvh - 74px);overflow:auto;border-radius:0 0 14px 14px;box-shadow:0 12px 28px #112c2755}
+ #wdFold[aria-expanded=true]{border-radius:14px 14px 0 0}
+ .wdSum{display:none}
+ #wdFold{display:flex;gap:6px;align-items:center;justify-content:space-between;width:100%;padding:10px 12px;border:0;border-radius:14px;font-size:.89rem;position:sticky;top:0;z-index:1}
+ #wdTiny{color:#d5eead}#wdChevron{font-size:1.2rem}
+ #wdFold[aria-expanded=false]+div{display:none}
+ .wdInner{max-width:480px;margin:auto}
+ #abnehmen :is(button,input,select,summary){scroll-margin-top:70px}
+ #abnehmen .wdArticle .wdGIs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ #abnehmen .wdArticle .vxdrink,#abnehmen .wdArticle .wdTools,.wdScenario{grid-template-columns:minmax(0,1fr)}
+ .wdScenario{gap:10px}.wdSceneBar>div{display:flex;justify-content:space-between}
+ #wdFold{font-size:.8rem;padding:9px 8px}
+ #abnehmen .vxdrink input,#wdDrink,.wdBudget select,#wdOwnPanel input{font-size:16px}
+}
+@media print{.wdBudget{position:static;overflow:visible;max-height:none}#wdFold{display:none}#wdBudgetBody{display:block!important;position:static;max-height:none}.wdSum{display:block}}
+</style>
 </head>
 <body><header><div class="wrap top"><a class="brand" href="#start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Protein &amp; Klima</a>
 <nav aria-label="Hauptnavigation"><a href="#start">Übersicht</a><a href="#gerichte">Gerichte</a><a href="#ernaehrung">Ernährung</a><a href="#umwelt">Umwelt</a><a href="#gesellschaft">Gesellschaft</a><a href="#atlas">Alle Daten</a></nav><button id="share" class="outline" aria-label="Seite teilen"><i data-icon="share"></i><span>Teilen</span></button></div></header><div class="tools wrap" role="navigation" aria-label="Werkzeuge"><a href="#visualisierungen">Visualisierungen</a><a href="#abnehmen">Abnehmen</a><a href="#fleisch">Fleisch &amp; Fisch</a><a href="#tausch">Austausch</a><a href="#mix">Proteinqualität</a><a href="#teller">Mahlzeit</a><a href="#vergleich">Proteinvergleich</a><a href="#portionen">Portionsvergleich</a><a href="#gesundheit">Gesundheit</a><a href="#einkauf">Einkauf</a><a href="#preise">Preise</a><a href="#quellen">Quellen</a></div>
@@ -755,6 +829,30 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 <h1>Satt essen mit weniger Energie</h1>
 <p class="lead">Die Zahl auf der Waage allein sagt nicht, ob du krank bist. Sie sagt nichts über deinen Wert, deine Bedeutung für andere oder deine Schönheit aus.</p>
 <p class="wdWhy">Übergewicht ist zunächst eine Gewichtskategorie. <b>Adipositas</b> ist eine chronische Erkrankung, bei der sich übermäßig viel Körperfett ansammelt. Oft ist seine Funktion gestört. Es speichert dann schlechter Fett und kann Entzündungen fördern. Das kann Organe belasten und etwa Typ-2-Diabetes begünstigen.</p>
+<div class="wdLayout">
+<aside class="wdBudget" aria-label="Deine tägliche Energiebilanz">
+ <button id="wdFold" type="button" aria-expanded="false" aria-controls="wdBudgetBody"><span id="wdTinyTitle">Deine Bilanz</span> <b id="wdTiny"></b><span id="wdChevron" aria-hidden="true">＋</span></button>
+ <div id="wdBudgetBody">
+ <div class="wdSum"><div class="eyebrow">Deine Bilanz · pro Tag</div><div id="wdDaily" aria-live="polite"></div></div>
+ <div class="wdInner">
+ <div class="wdMode" role="group" aria-label="Berechnungsart">
+ <button id="wdAuto" type="button" aria-pressed="true">Maßnahmen</button>
+ <button id="wdManual" type="button" aria-pressed="false">Eigener Wert</button></div>
+ <div id="wdChecks">
+ <small>Welche Änderungen zählen?</small>
+ <label><input id="wdUseBread" type="checkbox" checked><span>Brotzeit<small id="wdBreadLabel"></small></span><b id="wdBreadSum"></b></label>
+ <label><input id="wdUseDrink" type="checkbox" checked><span>Getränk<small id="wdDrinkLabel"></small></span><b id="wdDrinkSum"></b></label>
+ <label><input id="wdUseFiber" type="checkbox"><span>Ballaststoffe<small id="wdFiberLabel"></small></span><b id="wdFiberSum"></b></label>
+ <small>„Mehr“ verringert die Ersparnis.</small>
+ </div>
+ <div id="wdOwnPanel" hidden><label>Täglich eingesparte kcal<input type="number" inputmode="decimal" min="0" step="any" id="wdOwn" value="200"></label><small>Dieser Wert ersetzt die Summe der Maßnahmen.</small></div>
+ <div id="wdTotals" aria-live="polite"></div>
+ <label class="wdFactor">Grobe Umrechnung<select id="wdFactor"><option value="7700">Fettgewebe · 7.700 kcal/kg</option><option value="9440">Reines Fett · 9.440 kcal/kg</option></select></label>
+ <p class="wdCaution"><b>Keine Gewichtsprognose.</b> Die kg sind Energiegegenwerte. Hunger und Verbrauch können sich ändern.</p>
+ </div>
+ </div>
+</aside>
+<div class="wdArticle">
 <div class="wdGoal">
  <div><h2>Wie funktioniert Abnehmen?</h2>Du nimmst ab, wenn du über längere Zeit mit Essen und Getränken weniger Energie aufnimmst, als dein Körper verbraucht. Das nennt man <b>Energiedefizit</b>.</div>
  <div><h2>Was hilft im Alltag?</h2>Wähle Mahlzeiten, die dir schmecken, lange satt machen und dich gut versorgen. Probiere zunächst <b>eine Änderung</b>, die du gerne beibehältst.</div>
@@ -769,25 +867,28 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
  <h2>Was passiert, wenn Gemüse einen Teil des Brots ersetzt?</h2>
  <p>Beide Brotzeiten wiegen <b>je 400 g</b>. Tausche einen Teil des Roggenvollkornbrots gegen die gleiche Menge Gemüse. So vergleichst du die Kalorien bei gleichem Gewicht.</p>
  <div id="wdControls" class="wdTools">
- <label>Proteinquelle auf beiden Tellern<select id="wdProtein"><option value="37935">Tofu natur</option><option value="38681">Körniger Frischkäse</option><option value="41255">Hähnchenbrust, gekocht</option><option value="45895">Kichererbsen, abgetropft</option><option value="38285">Magerquark</option></select></label>
- <label>Gemüse auf beiden Tellern<select id="wdVeg"><option value="38205">Tomaten</option><option value="37929">Rote Paprika</option><option value="38203">Gurke</option></select></label>
+ <label>Proteinquelle auf beiden Tellern<select id="wdProtein"><option value="37935">Tofu natur</option><option value="38681">Körniger Frischkäse</option><option value="41255">Hähnchenbrust, gekocht</option><option value="45895">Kichererbsen, abgetropft</option><option value="38285">Magerquark</option><option value="38683">Skyr natur</option><option value="6">Tempeh</option><option value="40199">Seitan</option><option value="45370">Kidneybohnen, abgetropft</option><option value="46106">Linsen, abgetropft</option><option value="39798">Rindersteak, gegrillt</option><option value="39702">Schweinefilet, Pfanne</option></select></label>
+ <label>Gemüse auf beiden Tellern<select id="wdVeg"><option value="38205">Tomaten</option><option value="37929">Rote Paprika</option><option value="38203">Gurke</option><option value="38211">Möhren</option><option value="38529">Eisbergsalat</option><option value="38192">Brokkoli</option><option value="38433">Spinat</option><option value="38256">Champignons</option></select></label>
  <label>Brot ersetzen · <output id="wdG" for="wdSwap"></output><input aria-label="Brot ersetzen in Gramm" id="wdSwap" type="range" min="0" max="80" step="5" value="60"></label>
  <button id="wdReset">Zurücksetzen</button></div>
+ <p class="fine">Gemüse roh gewogen, Hülsenfrüchte abgetropft, Fleisch gegart. Tempeh und Seitan wie gekauft, Zubereitung nach Packungsangabe. Zusätzliche Bratfette sind nicht eingerechnet.</p>
  <div id="wdCompare"></div>
  <div class="wdAnswer" id="wdDiff" aria-live="polite"></div>
 </div>
 <div class="vxdrink">
- <div><div class="eyebrow">Getränke</div><h2>Den Durst kalorienfrei löschen</h2><p>Trinke Wasser oder ungesüßten Tee. Wenn du Limo oder Saft ersetzt, sinkt auch die Menge an freien Zuckern, darunter Fruktose. Ganzes Obst liefert zusätzlich Ballaststoffe. Milch und Shakes kannst du als Teil der Mahlzeit einplanen.</p></div>
- <div><h3 style="color:white" id="wdDrinkName">Limonade gegen Wasser tauschen</h3><div class="vxinputs">
- <label>Täglich in ml<select id="wdMl"><option>200</option><option>250</option><option selected>330</option><option>500</option><option>750</option><option>1000</option></select></label>
- <label>kcal je 100 ml<input id="wdKcal" type="number" step="any" min="0" max="900" value="42"></label></div>
- <div id="wdOutput" aria-live="polite"></div><small>Beispiel mit 42 kcal je 100 ml. Du kannst den Wert auf deinem Etikett einsetzen.</small></div>
+ <div><div class="eyebrow">Getränke</div><h2>Den Durst kalorienfrei löschen</h2><p>Wasser oder ungesüßter Tee statt Limo oder Saft spart auch freie Zucker, darunter Fruktose. Ganzes Obst liefert zusätzlich Ballaststoffe.</p><p>Milch liefert Protein und Calcium. Plane sie als Teil der Mahlzeit ein. Beim Cappuccino zählt hier nur die Milch.</p></div>
+ <div><label>Was lässt du weg?<select id="wdDrink"></select></label>
+ <div class="vxinputs">
+ <label><span id="wdMlLabel">ml pro Tag</span><input type="number" id="wdMl" value="330" min="0" step="any" inputmode="decimal"></label>
+ <label>kcal je 100 ml<input id="wdKcal" type="number" step="any" min="0" max="900" value="42" inputmode="decimal"></label></div>
+ <div id="wdOutput" aria-live="polite"></div><small id="wdDrinkSource"></small></div>
 </div>
 <div class="wdBox">
  <div class="eyebrow">Kohlenhydratqualität</div>
  <h2>Wie viele Ballaststoffe stecken in der Portion?</h2>
  <p>Stärke ist ein komplexes Kohlenhydrat, auch im hellen Brötchen. Vollkorn und Hülsenfrüchte liefern dazu viele Ballaststoffe. Sie unterstützen die Verdauung und können länger satt halten.</p>
- <label>Gleiche Portionen vergleichen<select id="wdPair"><option value="0">Brötchen · je 60 g</option><option value="1">Reis und Vollkornnudeln · je 75 g trocken</option><option value="2">Reis und Bulgur · je 75 g trocken</option></select></label>
+ <label>Gleiche Portionen vergleichen<select id="wdPair"></select></label>
+ <p class="fine">Der Tausch geht vom ersten zum zweiten Lebensmittel. In der Bilanz kannst du ihn für eine weitere Mahlzeit aktivieren.</p>
  <div id="wdQuality" aria-live="polite"></div>
  <p class="fine">Die DGE empfiehlt Erwachsenen mindestens 30 g Ballaststoffe am Tag. Steigere die Menge langsam und trinke ausreichend.</p>
 </div>
@@ -811,6 +912,7 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
  <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/">Atkinson et al. 2008, Tabelle 1</a> für Apfel, Vollmilch, Vollkornspaghetti, Haferbrei und weißen Reis. <a href="https://glycemicindex.com/2022/01/legumes/">Universität Sydney 2022</a> für abgetropfte Konserven. <a href="https://glycemicindex.com/faqs/">GI und GL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34258626/">Internationale Tabellen 2021 und Streuung der Werte</a>.</p></details>
 </div>
 <details class="vxdet"><summary>Quellen, Grenzen und medizinische Hinweise</summary>
+<p>Die Umrechnung nutzt die Faustregel und den Energiegehalt von Fett nach <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/">Hall 2008</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/21872751/">Hall et al. 2011</a> beschreiben die dynamische Anpassung des Körpergewichts. Die Getränkewerte je 100 ml sind bei der Auswahl verlinkt und im <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md">Quellenverzeichnis</a> dokumentiert.</p>
 <p>Diese Beispiele richten sich an Erwachsene, für die eine Gewichtsabnahme sinnvoll ist. Bei Schwangerschaft, Essstörungen, Nierenerkrankungen oder blutzuckersenkenden Medikamenten die Ernährung individuell mit dem Behandlungsteam abstimmen. Eine Unterzuckerung muss auch bei einem Abnehmziel behandelt werden.</p>
 <ul>
 <li><a href="https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142">S3-Leitlinie Adipositas · 2024, Empfehlungen 5.11 und 5.16</a></li>
@@ -820,6 +922,19 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 <li><a href="https://www.diabetes.org.uk/living-with-diabetes/eating/carbohydrates-and-diabetes/glycaemic-index-and-diabetes">Diabetes UK · GI und Portionsgröße</a> · <a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane · GI, GL und Gewichtsabnahme, 2023</a></li>
 <li><a href="https://www.who.int/health-topics/obesity">WHO · Adipositas</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39824205/">Klinische Adipositas und Organfunktion</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35192055/">Funktion des Fettgewebes</a> · <a href="https://www.who.int/publications/i/item/9789240073593">WHO · Qualität von Kohlenhydraten</a></li>
 <li>Redaktioneller Stand 13.12.2026 · <a href="#quellen">Foodie-Nährwertdaten</a>. Die Beispiele berechnen weder individuelle Zielwerte noch eine Gewichtsprognose.</li></ul></details>
+<div class="wdBox wdExamples">
+ <div class="eyebrow">Vier Beispiele · jeden Tag</div>
+ <h2>Was macht eine kleine Änderung aus?</h2>
+ <p>Jede Zeile zeigt einen einzelnen Tausch, wenn sonst alles gleich bleibt. Die Beispiele werden nicht zu deiner Bilanz addiert.</p>
+ <div id="wdScenarios"></div>
+ <p id="wdScale" class="wdAnswer"></p>
+ <details class="vxdet"><summary>Wie wird gerechnet?</summary>
+ <p>Die Bilanz zieht die Energie der neuen Portion von der ursprünglichen ab. Ein Getränk wird durch Wasser ersetzt. Beim Cappuccino bleibt der Espresso. Der GI allein verändert die Kalorienmenge nicht. Den Ballaststofftausch kannst du für eine separate Mahlzeit einrechnen.</p>
+ <p>Alle Rechnungen verwenden ungerundete Werte, 7 Tage pro Woche, 30 Tage pro Monat und 365 Tage pro Jahr. Bei täglich 100 kcal weniger ergibt sich für Fettgewebe folgende Rechnung. 100 × 30 ÷ 7.700 ≈ 0,39 kg.</p>
+ <p>Die klassische Faustregel rechnet mit rund 7.700 kcal je kg Fettgewebe. Dieses enthält auch Wasser und andere Bestandteile. Für reines Körperfett entsprechen 39,5 MJ/kg rund 9.440 kcal/kg. Die Auswahl im Rechner gilt auch für die vier Beispiele.</p>
+ <p>Weniger Kalorien als bisher bedeuten erst dann ein Energiedefizit, wenn die Aufnahme unter dem Verbrauch liegt. Wasserhaushalt, Muskelmasse, Appetit und Energieverbrauch verändern sich. Eine lineare Hochrechnung überschätzt daher oft die langfristige Abnahme.</p></details>
+</div>
+</div></div>
 </section>
 
 <section id="ernaehrung" hidden><div class="eyebrow">01 · Ernährungsqualität</div>
@@ -3074,21 +3189,109 @@ const weightPage=(()=>{
     <div>${F(r.protein)} g Protein</div><div>${F(r.b)} g Ballaststoffe</div>
     <small>${F(r.ratio)} g Protein je 100 kcal</small>
     </div>`).join('')}</div>`);
-  markup('wdDiff',x?`<b>${x} g Brot durch ${x} g Gemüse ersetzt</b> · ${F(a.e-b.e,0)} kcal weniger bei gleichem Gewicht. Weil Vollkornbrot mehr Ballaststoffe pro Gramm liefert, sind es auch ${F(a.b-b.b)} g Ballaststoffe weniger. Die Proteinmenge pro 100 kcal steigt.`:'Beide Brotzeiten sind gleich. Bewege den Regler, um Brot durch Gemüse zu ersetzen.');
+  measure('Bread',a.e-b.e,x+' g Brot → '+veg);balance();
+  markup('wdDiff',x?`<b>${x} g Brot durch ${x} g Gemüse ersetzt</b> · ${F(a.e-b.e,0)} kcal weniger bei gleichem Gewicht. Weil Vollkornbrot mehr Ballaststoffe pro Gramm liefert, sind es auch ${F(a.b-b.b)} g Ballaststoffe weniger. Die Proteinmenge pro 100 kcal ${b.ratio>=a.ratio?'steigt':'sinkt'}.`:'Beide Brotzeiten sind gleich. Bewege den Regler, um Brot durch Gemüse zu ersetzen.');
  }
+ // Mengen und Voreinstellungen sind Beispiele, keine individuellen Ziele.
+ const drinks={
+  cola:['Coca-Cola Original Taste',42,330,'Coca-Cola','https://www.coca-cola.com/de/de/brands/brand-coca-cola'],
+  milk:['Vollmilch 3,5 %',66,200,'Schwarzwaldmilch','https://www.schwarzwaldmilch.de/produkt/grossverbraucher/frische-vollmilch-35-10l-eimer/'],
+  mate:['Club-Mate Original',20,500,'Club-Mate','https://www.club-mate.de/produkte/'],
+  orange:['Orangensaft',43,200,'Valensina Orange','https://www.valensina.de/produkt?id=11'],
+  apple:['Apfelsaft',46,200,'Rauch Happy Day Apfel','https://www.rauch.cc/de/brands/happy-day/happy-day-100-apfel-68235'],
+  beer:['Bier · Pils',40,500,'Bitburger Premium Pils','https://www.bitburger-international.com/de/produktdatenbank'],
+  coffee:['Cappuccino → Espresso',66,100],
+  custom:['Eigenes Getränk',0,250]
+ };
+ const fiberPairs=[
+  [60,38113,39608,'Weizen- und Dinkelvollkornbrötchen'],
+  [75,37919,37922,'Reis und Vollkornnudeln · trocken'],
+  [75,37919,38917,'Reis und Bulgur · trocken'],
+  [60,38113,38110,'Weizenbrötchen und Roggenvollkornbrot'],
+  [125,46106,45895,'Linsen und Kichererbsen · abgetropft'],
+  [125,45895,45370,'Kichererbsen und Kidneybohnen · abgetropft'],
+  [125,41008,40096,'Rote Linsen und Kidneybohnen · gekocht'],
+  [25,38435,38563,'Walnüsse und Mandeln'],
+  [25,38221,38565,'Haselnüsse und Pistazien'],
+  [150,38203,38211,'Gurke und Möhren · roh'],
+  [150,38205,38192,'Tomaten und Brokkoli · roh']
+ ];
+ const measures=['Bread','Drink','Fiber'],savings={};
+ let manual=false,expanded=false;
+ const factor=()=>+$('wdFactor').value||7700;
+ const readNumber=el=>el.value===''||!el.validity.valid||!Number.isFinite(+el.value*3650)||+el.value<0?null:+el.value;
+ const kcalText=n=>n===0?'0':Math.abs(n)<.5?'&lt; 1':F(Math.abs(n),0);
+ const kg=(n,days)=>{const v=Math.abs(n)*days/factor();return v===0?'0':v<.005?'&lt; 0,01':F(v,v>=1?1:2)};
+ const diffText=n=>n===0?'gleich viele kcal':kcalText(n)+' kcal '+(n>0?'weniger':'mehr');
+ function measure(key,n,label){
+  savings[key]=n;
+  $('wd'+key+'Label').textContent=label;
+  markup('wd'+key+'Sum',n==null?'Eingabe?':(n!==0&&Math.abs(n)<.05?'&lt; 0,1':F(Math.abs(n),Number.isInteger(n)?0:1))+' kcal'+(n<0?'<br>mehr':''));
+ }
+ function balance(){
+  const amounts=measures.filter(k=>$('wdUse'+k).checked).map(k=>savings[k]);
+  const daily=manual?readNumber($('wdOwn')):amounts.some(x=>x==null)?null:amounts.reduce((a,b)=>a+b,0);
+  const title=daily==null?'Eingabe prüfen':daily===0?'0 kcal Änderung':diffText(daily);
+  markup('wdDaily',title);markup('wdTiny',daily==null?title:title+' / Tag');
+  if(daily==null){
+   markup('wdTotals','<p>Bitte gib einen gültigen, nicht negativen Wert ein.</p>');return
+  }
+  const heading=daily<0?'Zusätzliche Energie':daily>0?'Ersparnis':'Keine Änderung';
+  markup('wdTotals',`<div class="wdHead">${heading} · grob geschätzt</div>
+    <div class="wdLedger"><span>Zeitraum</span><span>kcal</span><span>≈ kg</span>
+    ${[['Woche',7],['Monat',30],['Jahr',365]].map(([label,days])=>`<span>${label} <small>${days} T.</small></span><b>${kcalText(daily*days)}</b><b>${kg(daily,days)}</b>`).join('')}</div>`);
+ }
+ function mode(own){
+  manual=own;
+  $('wdTinyTitle').textContent=own?'Eigener Wert':'Deine Bilanz';
+  $('wdChecks').hidden=own;$('wdOwnPanel').hidden=!own;
+  $('wdManual').setAttribute('aria-pressed',String(own));$('wdAuto').setAttribute('aria-pressed',String(!own));
+  balance()
+ }
+ markup('wdDrink',Object.entries(drinks).map(([k,[name]])=>`<option value="${k}">${name}</option>`).join(''));
+ markup('wdPair',fiberPairs.map(([m,a,b,name],i)=>`<option value="${i}">${name} · je ${m} g</option>`).join(''));
  function drink(){
-  const input=$('wdKcal'),k=+input.value,m=+$('wdMl').value;
-  $('wdDrinkName').textContent=(k===42?'Limonade':'Dein Getränk')+' gegen Wasser tauschen';
-  markup('wdOutput',input.value===''||!Number.isFinite(k)||k<0||k>900?'Gib einen Wert von 0 bis 900 ein.':`<strong>${F(m*k/100,0)} kcal weniger pro Tag</strong>${m} ml Getränk → ${m} ml Wasser · ${F(7*m*k/100,0)} kcal weniger pro Woche, wenn alles andere gleich bleibt.`)
+  const key=$('wdDrink').value||'cola',[name,ref]=drinks[key],coffee=key==='coffee';
+  const [,standard,,maker,url]=coffee?drinks.milk:drinks[key];
+  const k=readNumber($('wdKcal')),m=readNumber($('wdMl')),n=k==null||k>900||m==null?null:m*k/100;
+  const desc=coffee?'Milch':key==='custom'?'Getränk':name;
+  $('wdMlLabel').textContent=coffee?'ml Milch pro Tag':'ml pro Tag';
+  markup('wdOutput',n==null?'Prüfe die Menge und den Energiegehalt (0 bis 900 kcal je 100 ml).':`<strong>${kcalText(n)} kcal weniger pro Tag</strong>${F(m,Number.isInteger(m)?0:1)} ml ${desc} ${coffee?'weniger im Kaffee':'durch Wasser ersetzt'} · ${kcalText(n*7)} kcal weniger pro Woche`);
+  markup('wdDrinkSource',url?`Vorgabe · ${link(url,maker)} · ${standard} kcal je 100 ml. ${k!==ref?'Du rechnest mit einem eigenen Wert.':'Menge und Etikettwert sind anpassbar.'}`:'Trage den Energiegehalt vom Etikett ein.');
+  measure('Drink',n,n==null?desc:F(m,Number.isInteger(m)?0:1)+' ml '+(coffee?'Milch im Kaffee':desc));balance()
  }
  function quality(){
-  const [m,a,b]=[[60,38113,39608],[75,37919,37922],[75,37919,38917]][+$('wdPair').value||0];
-  const pair=[find(a),find(b)],fiber=pair.map(f=>m*f.b/100);
+  const [m,a,b]=fiberPairs[+$('wdPair').value||0];
+  const pair=[find(a),find(b)],fiber=pair.map(f=>m*f.b/100),max=Math.max(8,Math.ceil(Math.max(...fiber)));
+  const diff=(pair[0].e-pair[1].e)*m/100;
+  const shortName=f=>f.n.split(',')[0];
   markup('wdQuality',`<div class="wdPair">${pair.map((f,i)=>`<div class="wdMeal"><h3>${m} g ${f.n.replace('Dinkelvollkornbrötchen','Dinkel&shy;vollkorn&shy;brötchen').replace('Vollkornnudeln','Vollkorn&shy;nudeln')}</h3>
   <div><strong>${F(fiber[i])} g</strong> Ballaststoffe</div>
-  ${bar(fiber[i],8,'#287562')}
+  ${bar(fiber[i],max,'#287562')}
   <div>${F(m*f.kh/100)} g verwertbare Kohlenhydrate</div><div>${F(m*f.e/100,0)} kcal</div></div>`).join('')}</div>
-  <div class="wdAnswer"><b>${F(fiber[1]-fiber[0])} g mehr Ballaststoffe</b> mit ${pair[1].n.split(',')[0]} bei fast gleicher Energie. Die gesamte Portion ${pair[1].n.split(',')[0]} liefert ${F(fiber[1]/30*100,0)} % des Tagesrichtwerts.</div>`)
+  <div class="wdAnswer"><b>${F(fiber[1]-fiber[0])} g mehr Ballaststoffe</b> und ${diffText(diff)} beim Wechsel von „${shortName(pair[0])}“ zu „${shortName(pair[1])}“. Damit erreichst du ${F(fiber[1]/30*100,0)} % des Tagesrichtwerts.</div>`);
+  measure('Fiber',diff,shortName(pair[0])+' → '+shortName(pair[1]));balance()
+ }
+ function examples(){
+  const icons={
+   bread:'<path fill="#d39851" d="M7 39V20C-5 3 48 3 36 20v19Z"/><path fill="#ffe1ad" d="M11 35V19C1 8 42 8 32 19v16Z"/><circle cx="34" cy="31" r="11" fill="#ca5433"/><path d="m34 25-7-5 7 1 4-6v6l6 1Z" fill="#246449"/>',
+   coffee:'<path d="M32 19q17-3 7 9l-8 2" stroke="#996130" fill="none" stroke-width="3"/><path d="M6 17h30q1 20-15 20T6 17" fill="#cd874d"/><ellipse cx="21" cy="17" rx="15" ry="5" fill="#784730"/><ellipse cx="21" cy="17" rx="9" ry="3" fill="#fff1d2"/><path d="M5 38h34M16 10q5-3 1-7m8 7q4-3 0-7" fill="none" stroke-linecap="round" stroke="#35715f" stroke-width="2.4"/>',
+   cola:'<path d="M9 5h30l-4 38H13Z" fill="#c6e0e0"/><path d="M12 14h24l-3 26H15Z" fill="#743b29"/><path d="m15 13 7-2 2 7-7 2zm11 4 6 1-1 6-6-1Z" fill="#d6b092"/><circle cx="20" cy="28" r="2" fill="#f3c796"/><circle cx="28" cy="33" r="1.6" fill="#f3c796"/>'
+  };
+  const milk=drinks.milk[1],cola=drinks.cola[1];
+  const cases=[
+   ['bread',1,'Halbe Brotmenge','60 g Roggenvollkornbrot durch 60 g Tomaten ersetzen',(find(38110).e-find(38205).e)*.6],
+   ['coffee',1,'Ein Cappuccino weniger','Espresso statt Cappuccino mit 100 ml Vollmilch',milk],
+   ['coffee',2,'Zwei Cappuccinos weniger','Je 100 ml Vollmilch weglassen, ohne Zucker gerechnet',2*milk],
+   ['cola',2,'Zwei Gläser Cola weniger','Je 200 ml Coca-Cola durch Wasser ersetzen',4*cola]
+  ];
+  const max=Math.max(...cases.map(c=>c[4]));
+  markup('wdScenarios',cases.map(([icon,count,label,detail,n])=>`<div class="wdScenario">
+    <div class="wdSceneTitle"><div aria-hidden="true">${(`<svg viewBox="0 0 48 48">${icons[icon]}</svg>`).repeat(count)}</div>
+    <div><b>${label}</b><small>${detail}</small></div></div>
+    <div class="wdSceneBar"><b>${kcalText(n)} kcal weniger pro Tag</b>${bar(n,max,'#23745b')}<div><span>30 Tage <b>≈ ${kg(n,30)} kg</b></span><span>Jahr <b>≈ ${kg(n,365)} kg</b></span></div></div>
+   </div>`).join(''));
+  markup('wdScale',`<b>Nur ein Energievergleich.</b> Die Balken zeigen täglich gesparte Kalorien. Die Kilogramm entsprechen rechnerisch ${factor()===7700?'Fettgewebe':'reinem Fett'} bei ${F(factor(),0)} kcal/kg. Die tatsächliche Gewichtsänderung kann stark abweichen.`)
  }
  // GI-Mittelwerte aus Atkinson 2008 und Sydney 2022. Portionen in Gramm für die BLS-Rechnung.
  const items=[
@@ -3122,8 +3325,26 @@ const weightPage=(()=>{
  items.forEach((_,i)=>$('wdIndex'+i).onclick=()=>chooseGI(i));
  chooseGI(selected);
  $('wdReset').onclick=()=>{$('wdProtein').value=37935;$('wdVeg').value=38205;$('wdSwap').value=60;compare()};
- $('wdControls').oninput=compare;portion.oninput=load;$('wdPair').onchange=quality;$('wdKcal').oninput=drink;$('wdMl').onchange=drink;
- return {open(){compare();drink();quality();load()},plate}
+ $('wdControls').oninput=compare;portion.oninput=load;$('wdPair').onchange=quality;
+ $('wdDrink').onchange=()=>{
+  const [,k,m]=drinks[$('wdDrink').value];
+  $('wdMl').value=m;$('wdKcal').value=k;drink()
+ };
+ $('wdKcal').oninput=$('wdMl').oninput=drink;
+ $('wdManual').onclick=()=>mode(true);$('wdAuto').onclick=()=>mode(false);
+ $('wdFactor').onchange=()=>{balance();examples()};
+ $('wdOwn').oninput=balance;
+ measures.forEach(key=>$('wdUse'+key).onchange=balance);
+ $('wdBudgetBody').onkeydown=event=>{
+  if(event.key==='Escape'&&expanded){$('wdFold').click();$('wdFold').focus()}
+ };
+ $('wdFold').onclick=()=>{
+  expanded=!expanded;
+  $('wdFold').setAttribute('aria-expanded',String(expanded));
+  $('wdChevron').textContent=expanded?'−':'＋'
+ };
+ return {open(){compare();drink();quality();load();examples()},plate,drinks,fiberPairs}
+
 })();
 
 $('quellen').insertAdjacentHTML('beforeend','<div class="panel padded article"><h2>Neu im Dezember 2026</h2><p>Die <a href="#visualisierungen">Visualisierungen</a> nutzen die Portions-, Rezept- und Umweltdaten dieser Website. Die <a href="#abnehmen">Seite zur Gewichtsabnahme</a> führt die Leitlinie und Übersichtsarbeiten am Seitenende auf.</p></div>');
