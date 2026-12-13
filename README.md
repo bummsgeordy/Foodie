@@ -2,20 +2,18 @@
 
 **[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
 
-Foodie hilft bei der Auswahl gesunder Lebensmittel und vergleicht Eiweißmenge, Eiweißqualität und Umweltwirkungen. Auf der Startseite findest du Ernährungsempfehlungen, vier pflanzliche Eiweißquellen und fünf Gerichte in je drei Varianten. Der Vergleich nutzt dieselben Daten und eigenen Preise wie die Rezeptansicht. Die Seite öffnet sich auch über [#einstieg](https://bummsgeordy.github.io/Foodie/#einstieg). Das Foodie-Logo und „Startseite“ führen von jeder Seite dorthin zurück. Die [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) behält ihre bisherige Adresse.
+Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Acht Einstiegsfragen führen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
 
-Die Seitenübersicht ist beim Laden geschlossen. „Alle Themen“ öffnet sie rechts neben dem Inhalt, auf schmaleren Bildschirmen über dem Inhalt. Über das Schließsymbol lässt sie sich wieder ausblenden.
-
-| Hauptthema | Weitere Ziele |
+| Hauptthema | Erste Anlaufstellen |
 | --- | --- |
-| Startseite | Grundlagen, pflanzliche Zutaten, Gerichte im Vergleich und Auswirkungen |
-| Abnehmen | Energiedichte, Sättigung und persönliche Bilanz |
-| Visualisierungen | 19 interaktive Vergleiche |
-| Ernährungsgrundlagen | Nährstoffe, Gesundheit, Proteinqualität, Proteinvergleich und Portionsvergleich |
-| Rezeptideen | Rezepte, eigene Mahlzeit und Austausch einer Zutat |
-| Zutaten finden | Zutatensuche, Fleisch und Fisch, Einkauf und Preise |
-| Umwelt | Umweltbilanz und [Saisonkalender](https://bummsgeordy.github.io/Foodie/#umwelt/kalender) |
-| Gesellschaft | Tierwohl und Arbeitsbedingungen |
+| [Start](https://bummsgeordy.github.io/Foodie/) | Acht Fragen, Grundlagen, Rezeptvergleich |
+| [Alltag](https://bummsgeordy.github.io/Foodie/alltag.html) | Situationen, kleine Veränderungen, Rezeptideen, Zubereitung, Wochenbudget und Preise |
+| [Vergleichen](https://bummsgeordy.github.io/Foodie/vergleichen.html) | Zutaten, Tausch, Mahlzeit, Tagespaare, 19 interaktive Visualisierungen und Portionsvergleiche |
+| [Grundlagen](https://bummsgeordy.github.io/Foodie/grundlagen.html) | Nährstoffe, Eiweißbedarf, Gesundheit, Evidenz, Beratung und Lebenssituationen |
+| [Abnehmen](https://bummsgeordy.github.io/Foodie/abnehmen.html) | Sättigung, Energiebilanz, dynamische Orientierung, Muskelerhalt, Gewicht halten |
+| [Umwelt & Gesellschaft](https://bummsgeordy.github.io/Foodie/umwelt.html) | Umweltbilanz, Saison, Tierwohl, Lieferketten und One Health |
+
+Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
 Alle Daten und Quellen stehen für alle Bereiche am Ende der Seitenübersicht und im Seitenfuß.
 
@@ -129,10 +127,14 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 
 **Prüfen** · Im Projektverzeichnis kontrolliert `python3 pruefen.py` Daten und Register. `node test.cjs` führt zusätzlich die JavaScript-Rechentests aus. Beide Prüfungen laufen ohne Pakete oder Netzzugriff.
 
+## Website neu erzeugen
+
+Die gemeinsame Vorlage liegt unter `foodie.in`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Für eine andere Domain dient die Umgebungsvariable `FOODIE_URL` mit abschließendem Schrägstrich. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
+
 ## Zugriff und Datenschutz
 
 - **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
-- **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für die KI-generierten Bilder der vier Zutaten und fünf Portionsvergleiche speichere auch die Dateien `eiweissquellen.webp` und `portionen-*.webp` aus dem Repository neben `index.html`. Für externe Quellen ist eine Verbindung erforderlich.
+- **Offline** das gesamte [Projekt als ZIP](https://github.com/bummsgeordy/Foodie/archive/refs/heads/main.zip) entpacken und index.html öffnen. Für die vollständige Pfadnavigation im Projektverzeichnis mit `python3 -m http.server 8000 --bind 127.0.0.1` starten und http://127.0.0.1:8000/ öffnen.
 - **Teilen** überträgt den Link zur Ansicht. Der Link enthält keine eigenen Mengen, Preise, Suchbegriffe oder Tagesziele. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
 - **Mengen und Preise in diesem Browser merken** ist anfangs ausgeschaltet. Auf Wunsch bleiben Grundpreise, Portionsmengen im Finder, die eigene Mahlzeit sowie Zutaten und Mengen in Proteinqualität, Austausch und Umwelt lokal erhalten. Wer dasselbe Browserprofil nutzt, kann sie sehen. Ausschalten löscht die gespeicherte Kopie. Tagesziele und Angaben zum Abnehmen bleiben ungespeichert.
 - **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.

@@ -455,3 +455,38 @@ Für die Speisen gelten die [Lebensmitteldaten](LEBENSMITTEL.md) und folgende Er
 - [USDA SR27, Obst](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg09.pdf) liefert 109 g Apfelscheiben (09003) und 150 g Bananenscheiben (09040) je Cup. Hier entspricht ein Cup näherungsweise 240 ml.
 - Für Roggenvollkornbrot nehmen wir 170 ml je 100 g als Beispiel innerhalb des [Bereichs untersuchter Roggenbrote](https://pmc.ncbi.nlm.nih.gov/articles/PMC6722811/) an. Für Vollmilchschokolade verwenden wir näherungsweise 1,30 g/ml in Anlehnung an [feste Schokoladenkuvertüre](https://iifiir.org/fr/fridoc/determination-experimentale-de-la-chaleur-massique-et-de-la-masse-113130).
 - Für Gouda, Rindersalami, Pesto, Skyr und Magerquark setzen wir vereinfachend je 1 g/ml an. Diese fünf Werte sind eigene Schätzungen.
+
+
+## Ergänzungen vom 13. Dezember 2026
+
+Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quellenregister der Seiten](erweiterung.js) verbunden. Modelle und Abgrenzungen stehen in der [Methodik](METHODIK.md). Die Koch- und Einkaufsbeispiele sind redaktionelle Vorschläge. Es handelt sich nicht um Verfügbarkeits- oder Preiszusagen. Das Bürobild ist eine KI-Illustration ohne Mengenbezug.
+
+- [DGE · Empfehlungen für Erwachsene](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/)
+- [MRI · BLS 4.0, Lebensmittelwerte (2025, CC BY 4.0)](https://blsdb.de/download)
+- [DGE · Pflanzliche Milchalternativen](https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/)
+- [DGE · Vegane Ernährung und Nährstoffe](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/)
+- [BfR · Lebensmittel kühlen](https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/)
+- [DGE · Protein, Fragen 5–7](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/)
+- [DGE · Protein im Sport](https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/)
+- [US-Ernährungsempfehlungen 2025–2030, S. 3](https://www.realfood.gov/documents/DGA.pdf#page=3)
+- [US-Fachgesellschaften · GLP-1 und Ernährung (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/)
+- [ESPEN · Adipositasmedikation, Tabelle und Fußnote (2026)](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf)
+- [Metaanalyse · Protein bei Energiereduktion (2026)](https://pubmed.ncbi.nlm.nih.gov/43119536/)
+- [Metaanalyse · Krafttraining und Abnehmen (2025)](https://pubmed.ncbi.nlm.nih.gov/40909191/)
+- [KDIGO · Nierenkrankheit, Kap. 3.3 (2024)](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf)
+- [AWMF · S3-Leitlinie Adipositas](https://register.awmf.org/de/leitlinien/detail/050-001)
+- [Hall et al. · Gewichtsdynamik, Lancet (2011)](https://pubmed.ncbi.nlm.nih.gov/21872751/)
+- [NIH · Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/)
+- [Cochrane · Salz und Blutdruck, 34 Studien](https://www.cochrane.org/evidence/CD004937_modest-salt-reduction-lowers-blood-pressure-all-ethnic-groups-all-levels-blood-pressure-without)
+- [Metaanalyse · Soja und Hormone bei Männern](https://pubmed.ncbi.nlm.nih.gov/33383165/)
+- [Liu et al. · Essenszeitfenster (2022)](https://pubmed.ncbi.nlm.nih.gov/35443107/)
+- [Hall et al. · Verarbeitungsgrad (2019)](https://pubmed.ncbi.nlm.nih.gov/31105044/)
+- [WHO · Süßungsmittel (2023)](https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline)
+- [DGE · Zöliakie](https://www.dge.de/presse/meldungen/2024/essen-und-trinken-bei-zoeliakie/)
+- [DGE · Schwangerschaft und Stillzeit](https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/)
+- [Gesund ins Leben · Hunger und Sättigung](https://www.gesund-ins-leben.de/fuer-fachkreise/ernaehrung-und-bewegung-fuer-kleinkinder/handlungsempfehlungen/essen-lernen/beachtung-von-hunger-und-saettigung/)
+- [diabinfo · Essen bei Diabetes](https://www.diabinfo.de/leben/diabetes-im-alltag/ernaehrungsformen.html)
+- [EASL · Fettleber, S. 20](https://easl.eu/wp-content/uploads/2022/04/nafld-nash-patientguideline_web.pdf#page=20)
+- [WHO · One Health (2026)](https://www.who.int/news-room/fact-sheets/detail/one-health)
+- [ifeu · Umweltbilanz, Deutschland (2020)](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland)
+- [ADEME · AGRIBALYSE, Frankreich](https://agribalyse.ademe.fr/)

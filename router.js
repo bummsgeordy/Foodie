@@ -1,0 +1,51 @@
+// Als Einstieg funktionieren neue Verzeichnisse und frühere Hash-Links.
+const homeURL=new URL('.',document.currentScript.src);
+const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
+function hashOf(url){
+ const fragment=url.hash.slice(1);
+ if(Object.hasOwn(paths,fragment.split('/')[0]))return '#'+fragment;
+ const id=byPath.get(url.pathname.replace(/index\.html$/,''));
+ return id?'#'+id+(fragment?'/'+fragment.replace(/^abschnitt-/,''):''):'';
+}
+function urlOf(hash){
+ const [id,...parts]=hash.replace(/^#/,'').split('/');
+ if(location.protocol==='file:')return new URL(hash.startsWith('#')?hash:'#'+hash,location.href);
+ const prefix=Object.hasOwn(paths,parts[0])?'abschnitt-':'';
+ return new URL((paths[id]||'')+(parts.length?'#'+prefix+parts.join('/'):'') ,homeURL);
+}
+const foodLocation={
+ get hash(){return hashOf(location)||'#einstieg'},
+ set hash(hash){visit(hash)}
+};
+function visit(hash,replace=false){
+ const url=urlOf(hash);
+ if(location.href!==url.href)history[replace?'replaceState':'pushState'](null,'',url);
+ route();
+}
+function updateAddress(){
+ const hash=foodLocation.hash;
+ if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))history.replaceState(null,'',urlOf(hash));
+ const canonical=document.querySelector('link[rel=canonical]');
+ if(canonical)canonical.href=new URL(paths[hash.slice(1).split('/')[0]],publicURL);
+}
+function refreshHref(a){
+ const href=a.getAttribute('href');
+ if(href?.startsWith('#')&&Object.hasOwn(paths,href.slice(1).split('/')[0]))a.href=urlOf(href);
+}
+function upgradeLinks(root){
+ if(root.nodeType!==1)return;
+ if(root.tagName==='A')refreshHref(root);
+ root.querySelectorAll('a[href^="#"]').forEach(refreshHref);
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.target||a.hasAttribute('download'))return;
+ const url=new URL(a.href);
+ if(url.origin!==location.origin||(!byPath.has(url.pathname)&&location.protocol!=='file:'))return;
+ const hash=hashOf(url);
+ if(hash){e.preventDefault();visit(hash)}
+});
+window.addEventListener('popstate',()=>route());
+new MutationObserver(records=>{
+ for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
+}).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});

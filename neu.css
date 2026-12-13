@@ -1,0 +1,99 @@
+
+.fxPage{padding-bottom:24px}
+.fxPage h1{max-width:28ch;text-wrap:balance}
+.fxPage h2,.fxPage h3,.fxCard h2,.fxCard h3,#fxEntry h2{margin:0 0 .65rem}
+.fxPage p,.fxCard p,.fxNotice{margin:12px 0}
+.fxPage>p:not(.oneLine){max-width:78ch}
+.fxPage small,.fxCard small,.fxPage figcaption,.fxRows small,.fxTable small,#fxDynamic small{display:block;color:#50695e;line-height:1.45;font-size:.86rem;font-weight:450}
+.fxPage a,.fxQuick a,.fxSources a,#fxEntry a,.fxNotice a{color:#075740;text-underline-offset:.2em;font-weight:630}
+.fxPage a:hover,.fxQuick a:hover,.fxSources a:hover{color:#803210}
+.fxGrid,.fxSplit,.fxChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 26px}
+.fxGrid>*:last-child:nth-child(odd){grid-column:1/-1}
+.fxChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+#fxEntry{margin:18px 0 34px}
+.fxChoice{display:flex;flex-direction:column;align-items:flex-start;background:#f1f6ee;border:1px solid #dfe9de;border-radius:15px;text-decoration:none;padding:17px;gap:7px;line-height:1.3}
+.fxChoice:nth-child(4n+2),.fxChoice:nth-child(4n+3){background:#fcf5e9;border-color:#efe3d1}
+.fxChoice strong{font-size:1.05rem;letter-spacing:-.02em}
+.fxChoice small{font-weight:460;color:#405b51}
+.fxChoice svg{height:28px;width:28px;stroke:#226349;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.fxChoice:hover{border-color:var(--green);box-shadow:0 2px 6px #19372610}
+.fxQuick,.fxFields,.fxControls,.fxCheck,.fxBetween{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.fxQuick a{font-size:.96rem}
+.fxBetween{justify-content:space-between;font-size:.94rem}
+.fxFields>*,.fxControls>*{flex:1 1 124px;min-width:0}
+.fxCard,.fxHighlight{padding:clamp(16px,2.4cqi,30px);background:white;border:1px solid #d8e3d9;border-radius:16px;min-width:0}
+.fxCard h3,.fxCard h2,.fxPage h3{line-height:1.23;letter-spacing:-.025em}
+.fxCard h3{color:#19543c;font-size:1.18rem}
+.fxCard p:last-child{margin-bottom:0}
+.fxNotice{background:#edf5eb;color:#1c4833;padding:16px 20px;border-radius:12px}
+.fxResult{display:block;color:#10593e;margin-block:12px}
+.fxPage figure{margin:0;display:flex;flex-flow:column}
+.fxPage figure img{flex:1;min-height:0;object-fit:cover;width:100%;height:auto;border-radius:16px}
+.fxPage figcaption{padding-top:6px}
+.fxSearch,.fxPage label{display:block;font-size:.94rem;font-weight:620;line-height:1.42;margin:9px 0}
+.fxSearch{padding:0 14px}
+#fxMatches a{display:block;padding:10px 15px}
+#fxMatches small{display:block}
+.fxPage select,.fxPage input:not([type=checkbox]),.fxSearch input{display:block;max-width:100%;width:100%;margin-top:5px;font:inherit;font-weight:450;font-size:1rem;height:44px;background:white;border-radius:9px;border:1px solid #8da597;padding:6px 10px;color:var(--ink)}
+.fxPage input[type=range]{accent-color:#216b4b;padding-inline:0}
+.fxPage input[type=checkbox]{accent-color:#146146;width:18px;height:18px;vertical-align:middle}
+.fxPage button{padding:9px 16px;border:1px solid #18583d;color:white;background:#18583d;border-radius:9px}
+.fxPage .fxCheck{gap:4px 16px}
+.fxRisk{padding:10px;background:#faf5eb;border-radius:7px}
+.fxOut{min-width:0}
+.fxRows{font-variant-numeric:tabular-nums;margin:22px 0 8px}
+.fxRows>div{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.24}
+.fxRows>div:first-child{font-size:.9em;color:#405c4e}
+.fxRows>div>*{text-align:right;padding:6px;border-radius:7px;min-width:0;overflow-wrap:anywhere}
+.fxRows>div>:first-child{text-align:left;font-weight:580;hyphens:auto}
+.fxRows i,.fxBar i{display:block;background:#a0b7ad;height:7px;border-radius:4px;margin-top:7px}
+.fxRows>div>:nth-child(3) i,.fxBar i{background:#176a4b}
+.fxGain{background:#d9eedc;color:#125436}.fxLess{background:#fff0df;color:#963c15}
+.fxHighlight{background:#124d3b;color:white;border:0;margin:0 0 22px}
+.fxHighlight h2,.fxHighlight a,.fxHighlight p,.fxHighlight a:hover{color:#fff}
+.fxHighlight strong{display:block;font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;letter-spacing:-.04em;margin-block:12px}
+.fxScroll{max-width:100%;overflow:auto;margin:18px 0}
+.fxTable{width:100%;min-width:610px;line-height:1.3;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fxTable th,.fxTable td{padding:12px 8px;text-align:right;white-space:normal;position:static}
+.fxTable th:first-child{text-align:left;max-width:240px}
+.fxWrite{height:62px;border-bottom:1px solid #aeb9af;margin-bottom:20px}
+.fxSources{margin:34px 0 10px;padding-block:20px;border-top:1px solid #cbd9cc;color:#526960;font-size:.9rem}
+.fxSources h2{font-size:1.1rem;margin:0}
+.fxSources a{display:inline-block;margin:6px 18px 4px 0;font-weight:510}
+#fxDynamic{border-left:3px solid #559177;background:#e8f4e7;padding:8px;margin:10px 0;font-size:.9rem}
+#fxCurve{margin-top:22px}
+.fxBar{margin:18px 0}.fxBar span{display:block;background:#e2ece4;border-radius:6px}.fxBar i{height:13px}
+.fxBar b{float:right}
+#siteLinks[hidden],#fxCurve[hidden],#fxDynamic[hidden]{display:none}
+@container(max-width:850px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.fxGrid,.fxSplit{grid-template-columns:minmax(0,1fr);gap:10px}
+.fxChoice{padding:12px}.fxChoice strong{font-size:.96rem}
+.fxChoice small{font-size:.815rem}
+.fxRows>div{gap:3px;font-size:.88rem;grid-template-columns:1.3fr 1fr 1fr 1.05fr}
+.fxRows>div>*{padding:4px 2px}
+.fxRows small{font-size:.8rem}
+.fxPage figure img{max-height:190px}
+.fxBar b{float:none;display:block}
+#pageLinks{gap:0 12px}
+#pageLinks a{font-size:.81rem;min-height:32px}
+}
+@media print{
+.fxPaper #contentStart>section:not(#beratung),.fxPaper #beratung>:not(#fxHandout),.fxPaper footer,.fxPaper #notice{display:none!important}
+.fxPaper #fxHandout{display:block}
+.fxPaper .fxCard{font-size:13pt;border:none}
+.fxPaper .fxCard h2{font-size:24pt}
+.fxPaper .fxWrite{height:26mm}
+.fxPaper a[href]::after{content:none}
+}
+
+
+.fxPage input[type=checkbox]{display:inline-block;margin:0 6px 0 0;min-height:0}
+.fxCheck label{display:flex;align-items:center}
+#wdChecks label.fxOftenWd{grid-template-columns:1fr 64px;align-items:center}
+#wdChecks label.fxOftenWd select{padding:3px 8px;min-height:32px}
+#fxDynamic small{font-size:.77rem}
+.fxPage figure img{max-height:430px}
+#fxEntry+.homeStory{margin-top:0}
+@media(max-width:680px){.fxPage figure img{max-height:190px}}

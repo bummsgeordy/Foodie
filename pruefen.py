@@ -1,4 +1,4 @@
-"""Prüft die Daten aus index.html und erzeugt das Register. Python 3.9+, offline."""
+"""Prüft die Daten aus foodie.in und erzeugt das Register. Python 3.9+, offline."""
 import argparse
 import csv
 import io
@@ -207,6 +207,7 @@ EXTRA = {
     "ph": "Phosphor_mg",
     "zn": "Zink_mg",
     "iod": "Iodid_ug",
+    "epa":"EPA_mg","dha":"DHA_mg","vitc":"Vitamin_C_mg","mono":"MUFA_g","poly":"PUFA_g",
     "ala": "Alpha_Linolensaeure_g",
     "chol": "Cholesterin_mg",
     "cys": "Cystein_g",
@@ -310,7 +311,7 @@ def preisdaten(html, foods):
 
 
 def lesen():
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / "foodie.in").read_text(encoding="utf-8")
     foods, _ = json.JSONDecoder().raw_decode(html.split("const foods = ", 1)[1])
     ids = {x["id"] for x in foods}
     pruefe(len(foods) == len(ids), "Doppelte Lebensmittel-ID")
@@ -374,7 +375,7 @@ def erzeugen(foods):
         *EXTRA.values(),"Aminosaeuren_Herkunft","Phosphatgestein_g_Aeq_pro_kg","Primaerenergie_kWh_Aeq_pro_kg",
         "Preis_Abruf","Grundpreis_Einheit","Grundpreis_geschaetzt","EUR_Beispielportion",
         "EUR_je_10_g_Protein","Preis_Basis_ID","Preisbeispiel","Bezugspreis_EUR",
-        "Bezugsmenge_g_oder_ml","Preisquelle","Preis_URL","Preishinweis",*PROFIL_SPALTEN])
+        "Bezugsmenge_g_oder_ml","Preisquelle","Preis_URL","Preishinweis",*PROFIL_SPALTEN,"EPA_Methode","DHA_Methode","Messgrenzen"])
     gruppen = {}
     counts = Counter()
     for x in sorted(foods, key=lambda x:x["n"].casefold()):
@@ -395,7 +396,7 @@ def erzeugen(foods):
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
-            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"],*x["profil"]])
+            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"],*x["profil"],*x.get("omegaMethod",["",""]),", ".join(k+" "+v for k,v in x.get("flags",{}).items())])
         beleg = f"[{code or quelle}]({url})"
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
@@ -413,7 +414,7 @@ def erzeugen(foods):
 
 **Preise.** Die [Preisseite](https://bummsgeordy.github.io/Foodie/#preise) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 26 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 31 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 

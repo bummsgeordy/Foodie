@@ -1,0 +1,315 @@
+
+{
+const external={
+ dge:['DGE · Empfehlungen für Erwachsene','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/'],
+ mri:['MRI · BLS 4.0, Lebensmittelwerte (2025, CC BY 4.0)','https://blsdb.de/download'],
+ milk:['DGE · Pflanzliche Milchalternativen','https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/'],
+ vegan:['DGE · Vegane Ernährung und Nährstoffe','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],
+ hygiene:['BfR · Lebensmittel kühlen','https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/'],
+ protein:['DGE · Protein, Fragen 5–7','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/'],
+ sport:['DGE · Protein im Sport','https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/'],
+ us:['US-Ernährungsempfehlungen 2025–2030, S. 3','https://www.realfood.gov/documents/DGA.pdf#page=3'],
+ glp:['US-Fachgesellschaften · GLP-1 und Ernährung (2025)','https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/'],
+ espen:['ESPEN · Adipositasmedikation, Tabelle und Fußnote (2026)','https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf'],
+ study:['Metaanalyse · Protein bei Energiereduktion (2026)','https://pubmed.ncbi.nlm.nih.gov/43119536/'],
+ exercise:['Metaanalyse · Krafttraining und Abnehmen (2025)','https://pubmed.ncbi.nlm.nih.gov/40909191/'],
+ kidney:['KDIGO · Nierenkrankheit, Kap. 3.3 (2024)','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf'],
+ obesity:['AWMF · S3-Leitlinie Adipositas','https://register.awmf.org/de/leitlinien/detail/050-001'],
+ hall:['Hall et al. · Gewichtsdynamik, Lancet (2011)','https://pubmed.ncbi.nlm.nih.gov/21872751/'],
+ nih:['NIH · Body Weight Planner','https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/'],
+ salt:['Cochrane · Salz und Blutdruck, 34 Studien','https://www.cochrane.org/evidence/CD004937_modest-salt-reduction-lowers-blood-pressure-all-ethnic-groups-all-levels-blood-pressure-without'],
+ soya:['Metaanalyse · Soja und Hormone bei Männern','https://pubmed.ncbi.nlm.nih.gov/33383165/'],
+ time:['Liu et al. · Essenszeitfenster (2022)','https://pubmed.ncbi.nlm.nih.gov/35443107/'],
+ process:['Hall et al. · Verarbeitungsgrad (2019)','https://pubmed.ncbi.nlm.nih.gov/31105044/'],
+ sweet:['WHO · Süßungsmittel (2023)','https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline'],
+ gluten:['DGE · Zöliakie','https://www.dge.de/presse/meldungen/2024/essen-und-trinken-bei-zoeliakie/'],
+ pregnancy:['DGE · Schwangerschaft und Stillzeit','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/'],
+ child:['Gesund ins Leben · Hunger und Sättigung','https://www.gesund-ins-leben.de/fuer-fachkreise/ernaehrung-und-bewegung-fuer-kleinkinder/handlungsempfehlungen/essen-lernen/beachtung-von-hunger-und-saettigung/'],
+ diabetes:['diabinfo · Essen bei Diabetes','https://www.diabinfo.de/leben/diabetes-im-alltag/ernaehrungsformen.html'],
+ liver:['EASL · Fettleber, S. 20','https://easl.eu/wp-content/uploads/2022/04/nafld-nash-patientguideline_web.pdf#page=20'],
+ health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],
+ ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland'],
+ fr:['ADEME · AGRIBALYSE, Frankreich','https://agribalyse.ademe.fr/'],
+ project:['Foodie · Belege und Rechenwege','https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md']
+};
+const renderers={},sourceList={}, intro={}, norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
+const fxLink=(id,t)=>`<a href="#${id}">${t} <span aria-hidden="true">→</span></a>`;
+const grid=(cards)=>`<div class="fxGrid">${cards.map(([h,p])=>`<article class="fxCard"><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>`;
+const optsFx=(id,title,items,sel=0)=>`<label>${title}<select id="${id}">${items.map((s,i)=>`<option value="${i}" ${sel===i?'selected':''}>${s}</option>`).join('')}</select></label>`;
+const inputFx=(id,title,v,min,max,step=1)=>`<label>${title}<input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}" inputmode="${step===1?'numeric':'decimal'}" autocomplete="off"></label>`;
+const ix=id=>+$(id).value;
+const money=x=>F(x,2)+' €', fmt=x=>F(x,Number.isInteger(x)?0:1);
+const nameFx=([id,m])=>`${fmt(m)} ${find(id).unit} ${find(id).n}`;
+const totalFx=(list,k)=>list.some(([id])=>find(id)[k]==null&&k!=='cost')?null:list.reduce((s,[id,m])=>s+m*(k==='cost'?rateOf(id)/1000:find(id)[k]/100),0);
+const foodLine=l=>l.map(nameFx).join(' · ');
+const stats=l=>['e','p','b','cost'].map((k,i)=>{let v=totalFx(l,k);return v==null?'offen':F(v,[0,1,1,2][i])+[' kcal',' g Eiweiß',' g Ballaststoffe',' €'][i]}).join(' · ');
+const matrix=(headers,rows)=>`<div class="fxScroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="fxTable"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const pageFx=(id,title,answer,content,src,next,draw)=>{
+ const el=document.createElement('section');el.id=id;el.hidden=true;el.className='fxPage';
+ $('contentStart').append(el);
+ intro[id]=answer;sourceList[id]=src;
+ el.innerHTML=`<div class="eyebrow">${pageIndex.get(id).group[1]}</div><h1>${title}</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>${answer}</p>${content}<div class="pageTry"><h2>Zum Ausprobieren</h2>${fxLink(...next)}</div>`;
+ if(draw){renderers[id]=draw;el.addEventListener('input',()=>draw())}
+};
+const outFx=id=>`<div id="${id}" class="fxOut" aria-live="polite"></div>`;
+const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['klein','Wie esse ich gesünder?','An einer vertrauten Mahlzeit anfangen'],['ersatz/hack','Wie esse ich weniger Fleisch?','Was beim Tauschen mitwechselt'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
+$('fxEntry').innerHTML=`<h2>Was möchtest du heute verändern?</h2><div class="fxChoices">${directions.map(([id,label,desc],i)=>`<a href="#${id}" class="fxChoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${[sitePages[1][3],'M3 19h6v-6h6V7h6M16 3h5v5','M4 8h16l-4-4M20 16H4l4 4',sitePages[4][3],'M4 20V9m8 11V4m8 16v-7','M21 7H3v13h18ZM3 7l14-4v4M21 12h-6v4h6',sitePages[5][3],sitePages[2][3]][i]}"/></svg><strong>${label}</strong><small>${desc} →</small></a>`).join('')}</div><div class="fxQuick">${fxLink('start','Zutaten finden')}${fxLink('gerichte','Rezeptideen')}${fxLink('visualisierungen','Visualisierungen')}</div><p class="fine">Im Zutatenfinder startet „Balance“ mit mehreren Kriterien. Ein Schwerpunkt verändert die Reihenfolge. Was dir bei Gesundheit, Umwelt, Genuss und Preis wichtig ist, entscheidest du.</p>`;
+const scenes=['Arbeit ohne Kühlschrank','Tankstelle','Bahnhof & Bäckerei','Supermarkt ohne Küche','Büro mit Kühlschrank','Kantine','Lieferdienst','Keine Lust zu kochen','Nur fünf Minuten'];
+const plate=[
+ ['Brotzeit mit Erdnussmus',[[38110,120],[38559,30],[38147,150],[38211,100]],'Obst und Gemüse ganz mitnehmen, vor dem Essen waschen und schneiden. Brot getrennt einpacken.',[0,2,3,7,8],true,true,5],
+ ['Knusprig und handlich',[[39608,80],[38563,25],[38147,150]],'Dazu Wasser. Falls es kein Vollkornbrötchen gibt, nimm ein einfaches Brötchen. Die Werte ändern sich dann.',[0,1,2,3,5,8],true,true,2],
+ ['Kleine Pause',[[38113,65],[38435,25],[38147,130]],'Brötchen, eine kleine Handvoll Walnüsse und ein Apfel. Für mehr Hunger eine zweite Portion Brot dazunehmen.',[0,1,2,3,8],true,true,2],
+ ['Brötchen und Skyr',[[39608,80],[38683,200],[38147,150]],'Skyr gekühlt kaufen und direkt essen. An einen Löffel denken.',[1,2,3,4,8],false,false,3],
+ ['Bunte Pause',[[45895,125],[38205,150],[39608,80],[38435,20]],'Kleine Dose mit Ringverschluss erst vor Ort öffnen, abgießen und mit den Tomaten essen. Gabel und ggf. Schüssel einpacken.',[0,3,4,7,8],true,false,5],
+ ['Hummusbrötchen',[[39608,90],[43318,50],[38203,100],[37929,75]],'Hummus aus der Kühlung direkt aufstreichen. Gurke und Paprika für den Biss dazu.',[2,3,4,5,6,7,8],false,false,5],
+ ['Hafer, Soja und Apfel',[[37914,60],[38240,200],[38147,120],[38435,20]],'Joghurtalternative bis zum Essen kühlen, Haferflocken einrühren. Den Apfel dazu essen.',[3,4,7,8],false,false,4],
+ ['Kartoffeln, Quark und Rohkost',[[38587,300],[38285,180],[38203,120],[37929,100],[38746,8]],'Pellkartoffeln und Quark wählen. Ein Teil der Beilage kann auch Gemüse sein.',[5,6],false,false,2],
+ ['Linsen und Reis',[[41008,180],[37919,65],[38205,120],[38433,100],[38746,10]],'Dal mit Reis und Gemüse bestellen. Der Reis ist hier vor dem Kochen gewogen. Saucen und Öl verändern die Bilanz.',[5,6,7],false,false,15],
+ ['Reis-Bowl mit Tofu',[[37919,75],[37935,130],[38211,100],[38203,100],[38559,20]],'Reis mit Gemüse und Tofu bestellen, Erdnusssauce dazu. Reisgewicht trocken. Nach tierischen Zutaten in der Sauce fragen.',[5,6],false,false,2],
+ ['Schnelle Gemüsepfanne',[[37935,150],[38557,150],[38211,80],[38746,10],[38110,80]],'Tofu anbraten. TK-Erbsen und Möhren nach Packungshinweis durchgaren. Brot dazu essen.',[7],false,false,15],
+ ['Soja, Brot und Obst',[[38581,200],[38110,100],[38147,150],[38563,20]],'Eine ungekühlt haltbare Einzelpackung Sojadrink erst zum Essen öffnen. Brot, Apfel und Mandeln dazu.',[0,1,2,3,4,7,8],true,true,2]
+];
+pageFx('alltag','Was kann ich jetzt essen?','Wähle deinen Ort und schau, welche Mahlzeit mit den Dingen vor Ort klappt.',`<div class="fxSplit"><div class="fxCard"><h2>Deine Pause</h2>${optsFx('fxScene','Wo bist du?',scenes)}${optsFx('fxDiet','Ernährungsweise',['Alle','Vegetarisch','Vegan'])}<div class="fxCheck">${['Ohne Kühlung','Ohne Besteck','Bis 5 Minuten'].map((t,i)=>`<label><input id="fxCheck${i}" type="checkbox"> ${t}</label>`).join('')}</div><button id="fxClear" type="button">Filter zurücksetzen</button></div><figure><img src="brotzeit.webp" width="1050" height="700" alt="Brot mit Erdnussmus, Apfel, Möhre und Wasser am Schreibtisch"><figcaption>Brotzeit für die Arbeit · KI-Illustration</figcaption></figure></div>${outFx('fxPlates')}<p class="fine">Beispiele für Erwachsene. Prüfe Allergene, Zutaten und Kühlung auf der Packung. Brot und Brötchen können tierische Zutaten enthalten. Restaurantportionen sind Modellrezepte. Wasser passt zu allen Vorschlägen.</p>`,'dge hygiene mri',['klein','Ein vertrautes Gericht verändern'],()=>{
+ const s=ix('fxScene'), chosen=plate.filter(([t,l,how,at,c,b,m])=>at.includes(s)&&(!ix('fxDiet')||l.every(([id])=>!find(id).animal||ix('fxDiet')===1&&[38683,38285].includes(id)))&&[c,b,m<=5].every((v,i)=>!$('fxCheck'+i).checked||v)).slice(0,3);
+ $('fxPlates').innerHTML=chosen.length?`<h2>${scenes[s]}</h2><p>Die Kosten gelten für die verbrauchten Zutaten zu geschätzten Supermarktpreisen. Verkaufspreise vor Ort können deutlich abweichen.</p>`+grid(chosen.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<br><strong class="fxResult">${stats(l)}</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`])):'<p class="fxNotice">Für diese Kombination fehlt ein passender Vorschlag. Für eine mitgebrachte Mahlzeit wähle „Arbeit ohne Kühlschrank“ oder entferne einen Filter.</p>';
+});
+$('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
+
+
+const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
+function fxCompare(a,b,keys){
+ return `<div class="fxRows"><div><b>Je Portion</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
+ const [title,u,d]=unitFx[k], x=a[k],y=b[k], valid=x!=null&&y!=null,delta=valid?+(y-x).toFixed(d):0;
+ const tone=delta===0||k==='e'?'':Math.sign(delta)*(['s','f','cost','c'].includes(k)?-1:1)>0?'fxGain':'fxLess';
+ const cell=n=>n==null?'offen':n>0&&n<.5*10**-d?'&lt; '+F(10**-d,d):F(n,d);
+ return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Grün markiert mehr Nährstoff bzw. weniger Salz, gesättigte Fette, Kosten oder Emissionen. Dein Bedarf hängt vom ganzen Tag ab.</small>`
+}
+const little=[
+ ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45],'Sojagranulat nach Packung einweichen, abgießen und kräftig anrösten. Hack ganz durchgaren. Die Wassermenge bestimmt die Konsistenz.'],
+ ['Brotbelag wechseln',[[38110,100],[38203,70]],[38277,30],[43318,30],'Hummus auf das Brot streichen, mit Gurke und Pfeffer ergänzen. Calcium im Tagesverlauf mitdenken.'],
+ ['Reis und Linsen',[[37929,150],[38201,40],[38746,8]],[37919,80],[38575,80],'Reis und Linsen trocken wiegen und je nach Garzeit getrennt kochen. Mit gebratener Paprika mischen.'],
+ ['Tofu im Curry',menus.find(x=>x.slug==='curry').base,[38867,120],[37935,120],'Tofu trocken tupfen, grob zupfen und kross braten. Geflügel sorgfältig getrennt vorbereiten und durchgaren.']
+];
+pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<p class="fine">Kochideen mit variablen Garerträgen. Emissionen bis zum Supermarkt, teilweise mit Ersatzkategorien. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
+ const [n,base,a,b,how]=little[ix('fxRecipe')],t=ix('fxBlend')/100,w=ix('fxOften')+1;
+ const prev=base.concat([a]),now=base.concat([[a[0],a[1]*(1-t)],[b[0],b[1]*t]].filter(x=>x[1]>0));
+ const parts=l=>Object.fromEntries(['p','e','b','f','s','cost','c'].map(k=>[k,k==='c'?l.reduce((s,[id,m])=>s+(find(id).c??0)*m/1000,0):totalFx(l,k)]));
+ const x=parts(prev),y=parts(now),missing=[...new Set([...prev,...now].filter(([id])=>find(id).c==null).map(([id])=>find(id).n))];
+ $('fxPct').textContent=F(t*100,0)+' %';
+ $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+ (ix('fxRecipe')===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Balken zeigen, was sich mit deiner Auswahl pro Portion verändert.');
+ $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',foodLine(now.slice(base.length))]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${how}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${money(Math.abs(x.cost-y.cost)*w)} ${x.cost>=y.cost?'gespart':'mehr'} · ${F(Math.abs(x.c-y.c)*w,2)} kg CO₂e ${x.c>=y.c?'weniger':'mehr'} in der Teilbilanz</div>`+fxCompare(x,y,['p','b','f','s','e','cost','c'])+`<p class="fine">${missing.length?'Klimasumme ohne '+missing.join(', ')+'.':''} Bei offenen Nährwerten entfällt die Differenz.</p>`;
+});
+const replacements=[
+ ['Milch → angereicherter Sojadrink',38263,38969,200,'ca iod b2 b12','Die Anreicherung kann die Calciumzufuhr erhalten. Vergleiche Calcium, Jod, B₂ und B₁₂ einzeln auf der Packung.'],
+ ['Milch → Sojadrink ohne Anreicherung',38263,38581,200,'ca iod b2 b12','Für Calcium helfen z. B. angereicherte Drinks oder calciumreiches Mineralwasser. Für Jod auf weitere Quellen achten.'],
+ ['Milch → Haferdrink',38263,38136,200,'ca iod b2 b12','In diesem Beispiel fällt Eiweiß weg. Probiere einen angereicherten Sojadrink oder ergänze das Frühstück mit einer Eiweißquelle.'],
+ ['Lachs → Tofu',38440,37935,120,'epa dha ala iod vd b12','Lachs liefert langkettige Omega-3-Fettsäuren. Bei dauerhaft fischfreier Ernährung kommen EPA und DHA aus Mikroalgenöl infrage. ALA lässt sich nur begrenzt und variabel umwandeln.'],
+ ['Rinderhack → Tofu',41981,37935,120,'fe zn b12','Eisen aus Pflanzen ist anders verfügbar. Paprika oder Zitrone liefern Vitamin C und können die Aufnahme verbessern. B₁₂ im Blick behalten.'],
+ ['Gouda → Hummus',38277,43318,30,'ca b12','Für den Rest des Tages eine Calciumquelle vorsehen, z. B. angereicherten Sojadrink. Prüfe den Salzgehalt deines Aufstrichs.'],
+ ['Joghurt → Sojajoghurt',38605,38240,150,'ca b12 b2 iod','Je nach Rezeptur unterscheiden sich Anreicherung und Eiweiß. Vergleiche ungesüßte Sorten auf derselben Bezugsmenge.'],
+ ['Ei → Tofu',38141,37935,100,'ca b12 iod vd','Verglichen werden die Zutaten vor dem Garen, Ei ohne Schale. Das Calcium im Tofu hängt vom Herstellungsverfahren ab. Für Rührtofu mit Kurkuma und Schnittlauch würzen.']
+];
+pageFx('ersatz','Was fehlt mir, wenn ich etwas ersetze?','Eine Portion verändert die Zufuhr. Ob du ausreichend versorgt bist, hängt davon ab, was du regelmäßig isst.',`<div class="fxCard">${optsFx('fxReplace','Austausch wählen',replacements.map(x=>x[0]),3)}<label>Menge pro Seite · <output id="fxAmount"></output><input id="fxEqual" type="range" min="50" max="200" value="100" step="10"></label><button id="fxResetPair">Übliche Portion</button></div>${outFx('fxNutrients')}<h2>Wenn du dauerhaft umstellst</h2>`+grid([['Vitamin B₁₂','Bei veganer Ernährung ist ein Vitamin-B₁₂-Präparat erforderlich. Die passende Versorgung und Kontrolle individuell klären.'],['Jod','Jodsalz anstelle von gewöhnlichem Salz verwenden, ohne die Salzmenge zu erhöhen. Jod in Pflanzendrinks gezielt prüfen.'],['Omega-3','Walnüsse, Leinsamen und Rapsöl liefern ALA. EPA und DHA werden getrennt ausgewiesen. Bei regelmäßigem Verzicht auf Fisch die Versorgung mitbedenken.'],['Was „offen“ bedeutet','Fehlende Angaben, Spuren und Werte unter der Messgrenze ergeben keine belastbare Differenz. Details stehen beim jeweiligen Lebensmittel.']]),'milk vegan mri',['tausch','Andere Zutaten selbst vergleichen'],()=>{
+ const [,a,b,m,ks,hint]=replacements[ix('fxReplace')],g=m*ix('fxEqual')/100;
+ $('fxAmount').textContent=fmt(g)+' g';
+ const keys=('p b f s '+ks).split(' '), vals=id=>Object.fromEntries(keys.map(k=>[k,totalFx([[id,g]],k)]));
+ $('fxNutrients').innerHTML=grid([['Bisher',nameFx([a,g])],['Variante',nameFx([b,g])]])+`<p class="fxNotice">${hint}</p>`+fxCompare(vals(a),vals(b),keys)+`<p class="fine">Jeweils gewogen, auch Getränke. 200 g entsprechen ungefähr einem kleinen Glas. Nährwerte aus dem BLS, je nach Marke unterschiedlich.</p>`;
+});
+$('fxResetPair').onclick=()=>{$('fxEqual').value=100;renderers.ersatz()};
+$('fxReplace').oninput=()=>{$('fxEqual').value=100};
+pageFx('kochen','Wie wird das richtig lecker?','Bräunung, Würze und Textur entscheiden mit, welche Zutat zu deinem Lieblingsgericht passt.',grid([
+ ['Tofu · knusprig','Festen Naturtofu trocken tupfen, grob zerreißen und mit etwas Stärke mischen. Mit wenig Öl in einer großen Pfanne anbraten. Erst zum Schluss würzen. Wird er weich? Kleinere Mengen auf einmal braten.'],
+ ['Tempeh · nussig','In dünne Scheiben schneiden, nach Packungsangabe durchgaren und mit Ingwer und Limette glasieren. Bei bitterem Geschmack vor dem Braten kurz dämpfen.'],
+ ['Seitan · bissfest','Gegarten Seitan quer zur Faser dünn schneiden, scharf anbraten und erst am Schluss in die Sauce geben. Zu langes Braten trocknet ihn aus. Enthält Gluten.'],
+ ['Rote Linsen · cremig','Abspülen, nach Packung kochen und in Tomatensauce einrühren. Für eine stückige Sauce bissfest gegarte Berglinsen wählen.'],
+ ['Bohnen · herzhaft','Vorgegarte Dosenbohnen abspülen, mit Kreuzkümmel und Zitrone erwärmen. Für einen cremigen Eintopf einen Teil zerdrücken. Getrocknete Bohnen vollständig nach Packungsanleitung garen.'],
+ ['Sojagranulat · krümelig','Nach Packung quellen lassen, abgießen und ausdrücken. Mit Pilzen und Tomatenmark bräunen. Bei wässriger Sauce erst die Flüssigkeit in der Pfanne verdampfen lassen.']
+]),'dge hygiene gluten',['klein','Das Sojagranulat in der Bolognese testen']);
+
+
+pageFx('bedarf','Wie viel Eiweiß brauche ich?','Bewegung, Alter und die aktuelle Lebenssituation bestimmen, welche Orientierung passt. Mehr ist nicht automatisch besser.',`<div class="fxSplit"><div class="fxCard"><h2>Deine Situation</h2><p>Beispielwerte zum Ändern. Die Angaben bleiben im Browser und werden von Foodie nicht gespeichert.</p><div class="fxFields">${inputFx('fxAge','Alter in Jahren',40,19,110)}${inputFx('fxHeight','Größe in cm',175,120,230)}${inputFx('fxMass','Gewicht in kg',70,30,300,0.1)}</div>${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Abnehmen mit Adipositasmedikation'])}${optsFx('fxTraining','Sport pro Woche',['Bis einschließlich 5 Stunden','Über 5 Stunden strukturiertes Training'])}<label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label></div>${outFx('fxProtein')}</div><h2>Warum unterscheiden sich die Zahlen?</h2>`+grid([
+ ['Alltag','Für gesunde normalgewichtige Erwachsene von 19 bis 64 Jahren empfiehlt die DGE 0,8 g/kg am Tag. Ab 65 gilt ein Schätzwert von 1,0 g/kg. Bei Übergewicht dient ein Gewicht im Normalbereich als Bezug.'],
+ ['Training','Bei mehr als fünf Stunden Sport pro Woche nennt die DGE abhängig von Belastung und Trainingsziel 1,2 bis 2,0 g/kg. Der obere Wert ist kein Pflichtziel.'],
+ ['USA und Gewichtsabnahme','Die US-Empfehlungen 2025–2030 nennen allgemein 1,2 bis 1,6 g/kg. Für die Abnahme diskutieren US-Fachgesellschaften einen ähnlichen Bereich. Bei Adipositas ist das geeignete Bezugsgewicht unsicher.'],
+ ['Medikamente','ESPEN orientiert sich bei Adipositasmedikation an 1,0 bis 1,5 g je kg angepasstem Gewicht, mindestens 60 g pro Tag. Erkrankungen und Verträglichkeit können andere Ziele erfordern.']
+]),'protein sport us glp espen kidney',['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
+ const a=ix('fxAge'),h=ix('fxHeight')/100,w=ix('fxMass'),goal=ix('fxGoal'),sport=ix('fxTraining'),bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h),target=$('fxProtein');
+ const msg=t=>target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p></div>`;
+ if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich die passende Menge mit deinem Behandlungsteam.');
+ if(['fxAge','fxHeight','fxMass'].some(id=>!$(id).value||!$(id).validity.valid))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
+ if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('In dieser Gewichtssituation sollte der Ernährungszustand individuell beurteilt werden.');
+ let ref=w,r=a>=65?1:.8,lo=r*w,hi=lo,how='DGE · '+(a>=65?'Schätzwert':'empfohlene Zufuhr')+' bei Normalgewicht',coef=F(r,1);
+ if(goal===3){
+ if(bmi<25)return msg('Diese Rechenhilfe ist für Erwachsene mit Übergewicht oder Adipositas unter ärztlich begleiteter Adipositastherapie ausgelegt.');
+ ref=adj;lo=Math.max(60,ref);hi=Math.max(60,1.5*ref);coef='1,0–1,5';
+ how=`ESPEN · Gewicht bei BMI 25 (${F(25*h*h,1)} kg) plus ein Viertel des Mehrgewichts. Das ist eine Rechengröße, kein Zielgewicht. Mindestens 60 g.`;
+ }else if(goal===1){
+ if(bmi<25||a>=65)return msg('Eine beabsichtigte Abnahme bei Normalgewicht oder ab 65 Jahren zuerst individuell einordnen. Kraft, Funktion und ausreichende Versorgung sind besonders wichtig.');
+ if(bmi>=30)return msg('Bei Adipositas kann das aktuelle Gewicht den Bedarf überschätzen. Ein Bereich von 1,2–1,6 g/kg wird bei Gewichtsabnahme diskutiert. Lege das Bezugsgewicht individuell fest.');
+ ref=w;coef='1,2–1,6';lo=1.2*ref;hi=1.6*ref;how='Beispiel für die aktive Abnahme mit dem aktuellen Gewicht. US-Fachgesellschaften diskutieren diesen Bereich. Eine allgemeingültige Bezugsgröße ist nicht gesichert. Dies ist kein individuelles Mindestziel.';
+ }else if(sport){
+ if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
+ lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab.';
+ }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
+ else if(bmi>=25){ref=22*h*h;hi=lo=r*ref;how='DGE · Beispielgewicht bei BMI 22 aus dem Normalbereich. Es ist kein Zielgewicht.'}
+ target.innerHTML=`<div class="fxHighlight"><span>Orientierung pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><p>${coef} g/kg × ${F(ref,1)} kg</p><p>${how}</p>${goal===2&&!sport?'<p>Bis fünf Stunden Sport pro Woche gilt für gesunde Erwachsene im Allgemeinen der normale Referenzwert.</p>':''}${goal===3||goal===1?'<p>Sportbereiche werden nicht dazuaddiert.</p>':''}${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
+});
+pageFx('muskeln','Kraft erhalten beim Abnehmen','Regelmäßiges Krafttraining und ausreichend Eiweiß helfen, fettfreie Masse zu erhalten. Gerade bei wenig Appetit zählt die gesamte Versorgung.',grid([
+ ['Was zeigt die Forschung?','Bei Energiereduktion blieben in 33 Studien mit 2.135 Teilnehmenden mit höherer Proteinzufuhr im Mittel 0,26 kg mehr fettfreie Masse erhalten (95-%-Konfidenzintervall 0,04–0,48 kg). Die Ergebnisse streuten. Fettfreie Masse enthält auch Wasser und andere Gewebe.'],
+ ['Was kann ich tun?','Plane zu Mahlzeiten eine Eiweißquelle, etwa Bohnen, Tofu, Joghurt oder Fisch. Finde ein Krafttraining, das du regelmäßig schaffst. Auch Treppensteigen und Aufstehen vom Stuhl können im Alltag zeigen, wie sich deine Kraft entwickelt.'],
+ ['Wenig Hunger unter GLP-1?','Kleinere Mahlzeiten können angenehmer sein. Probiere etwa Joghurt oder eine Sojaalternative mit Haferflocken und Obst. Achte auf Flüssigkeit, Ballaststoffe und die Nährstoffvielfalt. Bei Übelkeit langsam essen und Verträglichkeit beachten.'],
+ ['Wann Hilfe holen?','Anhaltendes Erbrechen, unzureichendes Trinken, Schwindel oder zunehmende Schwäche zeitnah ärztlich abklären. Bei schwerer Austrocknung oder starken anhaltenden Bauchschmerzen sofort medizinische Hilfe holen. Medikamente mit dem Behandlungsteam abstimmen.']
+])+`<p class="fxNotice">Die Forschung begründet kein einheitliches GLP-1-Ziel von 1,5 bis 1,8 g Eiweiß je Kilogramm tatsächlichem Körpergewicht. Gerade bei Adipositas ist entscheidend, mit welchem Gewicht gerechnet wird.</p>`,'espen glp exercise study obesity',['bedarf','Den Rechenweg ansehen']);
+pageFx('halten','Wie halte ich mein Gewicht?','Wähle Gewohnheiten, die du auch in einer stressigen Woche beibehalten kannst.',grid([
+ ['Wenn der Hunger zurückkommt','Nach einer Abnahme verbraucht der Körper oft weniger Energie. Hunger kann stärker werden. Das macht das Halten schwerer und sagt wenig über Willenskraft aus.'],
+ ['Pausen vorbereiten','Lege für zwei Arbeitstage eine sättigende Pausenmahlzeit fest. Plane auch eine Alternative, wenn der Termin länger dauert.'],
+ ['Die Umgebung mitgestalten','Stell Wasser griffbereit hin und richte einen Snack auf einem Teller an. Iss in Ruhe und prüfe vor dem Nachnehmen, ob du noch Hunger hast.'],
+ ['Schlaf und Stress','Beobachte eine Woche lang, wann Müdigkeit oder Anspannung das Essen beeinflussen. Eine frühere Pause oder ein vorbereitetes Abendessen kann helfen.'],
+ ['Was bleibt machbar?','Beurteile über mehrere Wochen auch Kraft, Wohlbefinden und Essverhalten. Eine einzelne Gewichtsschwankung ist wenig aussagekräftig.'],
+ ['Unterstützung nutzen','Bei anhaltendem Hunger, Essanfällen oder Sorgen um das Gewicht früh Unterstützung suchen. Behandlung und Medikamente gemeinsam mit dem Behandlungsteam planen.']
+]),'obesity hall glp',['alltag','Eine Alternative für stressige Tage finden']);
+window.foodBalance=(daily,show)=>{
+ const side=$('fxDynamic'),panel=$('fxCurve');
+ side.hidden=panel.hidden=!show;side.innerHTML=panel.innerHTML='';
+ if(!show)return;
+ if(daily==null||daily<=0||daily>500){
+ side.textContent=daily===0?'Bei unveränderter Zufuhr entsteht hier kein zusätzlicher Effekt.':'Dynamisches Beispiel für eine tägliche Reduktion bis 500 kcal.';
+ panel.hidden=true;return
+ }
+ const kg=daily*4.184/100;
+ const label=v=>v<.05?'unter 0,1':F(v,1);
+ side.innerHTML=`<b>Gewichtsmodell · 1 Jahr</b><br>etwa ${label(kg*.5)} kg weniger<small>Gruppenmittel für Erwachsene mit Übergewicht, bei dauerhaft geringerer Zufuhr. Keine persönliche Vorhersage.</small>`;
+ panel.innerHTML=`<h2>Warum flacht die Abnahme ab?</h2><p>Mit sinkendem Gewicht nimmt meist auch der Energieverbrauch ab. Bei dauerhaft ${F(daily,0)} kcal weniger pro Tag geht Halls Faustregel für Erwachsene mit Übergewicht von folgender Größenordnung aus.</p>`+
+ [[1,.5],[3,.95]].map(([yrs,x])=>`<div class="fxBar">Nach ${yrs===1?'einem Jahr':'drei Jahren'} <b>ca. ${label(kg*x)} kg weniger</b><span><i style="width:${x*100}%"></i></span></div>`).join('')+
+ `<p>Die Balken zeigen 50 % und 95 % der langfristig erwarteten Änderung. Gerechnet wird mit etwa 1 kg je 100 kJ dauerhaft veränderter täglicher Zufuhr. Das Energieäquivalent in der Bilanz rechnet dagegen nur Kalorien in Gewebemasse um.</p><small>Vereinfachtes Gruppenmodell. Foodie zeigt es für kleine Änderungen bis 500 kcal täglich. Voraussetzung ist ein zuvor stabiles Gewicht. Keine individuelle Prognose, keine Abbildung von Medikamenten, Schwangerschaft, Stillzeit oder Wachstum. Für eine individuelle Modellrechnung eignet sich der <a href="${external.nih[1]}">NIH Body Weight Planner</a>.</small>`;
+};
+$('abnehmen').querySelector('.wdGoal').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('muskeln','Muskeln & GLP-1')}${fxLink('bedarf','Eiweißbedarf')}${fxLink('halten','Gewicht halten')}</div>`);
+$('dayTarget').insertAdjacentHTML('afterbegin',fxLink('bedarf','Eiweißbedarf einordnen'));
+
+
+const foodDays=[
+ ['Mischkost',[[37914,65],[38263,200],[38147,150],[38435,20]],[[38110,120],[38903,60],[38277,30],[38203,150]],[[37922,90],[41981,110],[46102,180],[38211,100],[38746,10]],[[38683,150],[38563,25]]],
+ ['Kleine Änderungen',[[37914,65],[38263,200],[38147,150],[38435,20]],[[38110,120],[43318,55],[38277,30],[38203,150]],[[37922,90],[41981,55],[38236,22.5],[46102,180],[38211,100],[38746,10]],[[38683,150],[38563,25]]],
+ ['Flexitarisch',[[37914,70],[38969,200],[38147,150],[38435,20]],[[38110,120],[43318,70],[38203,150],[37929,100]],[[38587,300],[38440,120],[38192,200],[38746,10]],[[38285,150],[38563,25]]],
+ ['Vegetarisch',[[37914,70],[38683,200],[38147,150],[38435,20]],[[38110,120],[43318,70],[38203,150],[37929,100]],[[37922,90],[38575,45],[38277,25],[46102,180],[38211,100],[38746,10]],[[38263,200],[38563,25]]],
+ ['Vegan',[[37914,70],[38969,200],[38147,150],[38435,20]],[[38110,120],[43318,70],[38203,150],[37929,100]],[[37919,90],[37935,160],[38192,200],[38559,20],[38746,10]],[[38240,200],[38563,25]]],
+ ['Training',[[37914,85],[38683,250],[38147,150],[38435,20]],[[38110,140],[43318,70],[38203,150],[37929,100]],[[37919,100],[37935,200],[38192,200],[38559,25],[38746,10]],[[38285,200],[38563,25],[38147,150]]],
+ ['Weniger Energie',[[37914,50],[38683,180],[38147,150]],[[38110,90],[43318,60],[38203,200],[37929,150]],[[38587,270],[37935,150],[38192,240],[38746,10]],[[38285,150],[38435,20]]],
+ ['Preisbewusst',[[37914,70],[38581,200],[38147,150],[38559,20]],[[37919,80],[38575,65],[38211,100],[46102,140],[38746,10]],[[38587,300],[38557,150],[38285,150],[38746,10]],[[38110,80],[38559,20]]]
+];
+const dayLabels=['Frühstück','Mittagessen','Abendessen','Zwischendurch'];
+const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${dayLabels[i]}</b><br>${foodLine(l)}</p>`).join('');
+pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche, wie sich mehrere kleine Entscheidungen am Tag addieren. Die Beispiele enthalten unterschiedlich viel Energie.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Tage sind Rechenbeispiele ohne individuelles Energieziel. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
+ const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
+ const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
+ $('fxDays').innerHTML=fxCompare(...sums,keys)+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
+ days.map(d=>{const missing=d.slice(1).flat().filter(([id])=>keys.some(k=>k!=='cost'&&find(id)[k]==null));return missing.length?`<p class="fine">${d[0]} · Lücken bei ${[...new Set(missing.map(([id])=>find(id).n))].join(', ')}. Nur vollständige Nährstoffsummen werden gezeigt.</p>`:''}).join('');
+});
+const weekSets=[
+ [['Haferbrei mit Apfel',[[37914,70],[38581,200],[38147,150],[38559,20]]],['Linsenreis',[[37919,90],[38575,70],[38211,120],[46102,150],[38746,10]]],['Pellkartoffeln und Erbsen',[[38587,320],[38557,120],[38285,135],[38746,10]]],['Brot mit Erdnussmus',[[38110,70],[38559,15]]]],
+ [['Müsli',[[37914,70],[38969,200],[38147,150],[38435,25]]],['Vollkornnudeln mit Linsen',[[37922,90],[38575,60],[46102,150],[38211,100],[38746,10]]],['Tofu und Brokkoli',[[37919,80],[37935,130],[38192,200],[38746,10]]],['Rohkost und Erdnussmus',[[38211,100],[38559,30]]]],
+ [['Apfelquark',[[37914,60],[38285,200],[38147,150],[38435,25]]],['Gemüsepfanne',[[37919,80],[38557,120],[37935,125],[38211,100],[38746,10]]],['Kartoffel-Linsen-Teller',[[38587,280],[46106,135],[37929,130],[38205,130],[38746,10]]],['Brot und Nüsse',[[38110,70],[38563,25]]]]
+];
+pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauchst du oft nur einen Teil der Packung. Hier siehst du beides und die Reste für später.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Wochenbudget in €',50,1,1000)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Modell über sieben Tage mit vier Essgelegenheiten. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'mri project',['preise','Eigene Preise eintragen'],()=>{
+ if(['fxLimit','fxPersons'].some(k=>!$(k).value||!$(k).validity.valid)){$('fxBill').textContent='Bitte Budget und Personenzahl prüfen.';return}
+ const sequences=[[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,1,2,0,1,2,1]],seq=sequences[ix('fxBasket')], quantities=new Map();
+ for(const n of seq)for(const [,l] of weekSets[n])for(const [id,m] of l)quantities.set(id,(quantities.get(id)||0)+m*ix('fxPersons'));
+ let cash=0,used=0;
+ const rows=[...quantities].map(([id,m])=>{
+ const p=priceBook[id],packs=Math.ceil(m/p.grams),price=personal(id)?rateOf(id)*p.grams/1000:p.cents/100;
+ cash+=price*packs;used+=m/p.grams*price;
+ return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',packs*p.grams-m+' g',money(packs*price)]});
+ const gap=ix('fxLimit')-cash;
+ $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse · ${ix('fxPersons')} Pers.</span><strong>${money(cash)}</strong>${money(Math.abs(gap))} ${gap<0?'über':'unter'} deinem Budget · Verbrauch ${money(used)} · Restwert ${money(cash-used)}</div><h2>Deine Woche</h2>`+
+ grid([...new Set(seq)].map(n=>[seq.map((v,i)=>v===n?['Mo','Di','Mi','Do','Fr','Sa','So'][i]:'').filter(Boolean).join(' · '),weekSets[n].map(([t,l])=>`<b>${t}</b><br>${foodLine(l)}`).join('<br>')]))+
+ `<p>Je Person und Tag. Der einfache Warenkorb wiederholt denselben Beispieltag zur Kostenrechnung. Wechsle Gemüse, Eiweißquellen und Beilagen für mehr Vielfalt.</p>`+matrix(['Produkt','Einkauf','Verbrauch','Rest','Kasse'],rows)+`<p class="fxNotice">Tomatenreste passen in die nächste Sauce, Gemüse in eine Suppe. Teile Brot zum Einfrieren auf. Kühle geöffnete Produkte nach Packungshinweis. Haltbare Vorräte reduzieren den nächsten Einkauf.</p>`;
+});
+pageFx('wirkung','Was zählt wirklich?','Frage zuerst, was gemessen wurde. Ein Unterschied im Essen, ein veränderter Blutdruck und vermiedene Erkrankungen sind drei verschiedene Ergebnisse.',`<div class="fxHighlight"><span>Salz und Blutdruck · 34 randomisierte Studien</span><strong>−4,2 mmHg</strong>mittlere Veränderung des oberen Blutdruckwertes bei einer Salzreduktion um durchschnittlich 4,4 g am Tag. 95-%-Konfidenzintervall −5,2 bis −3,2 mmHg.</div>`+grid([
+ ['Was bedeutet das?','Die Studien mit insgesamt 3.230 Personen zeigen einen mittleren Effekt. Je nach Ausgangsblutdruck kann er anders ausfallen. Die Reduktion im Versuch ist kein persönliches Tagesziel.'],
+ ['Was kann ich ausprobieren?','Vergleiche bei Brot und Aufstrich den Salzgehalt je Portion. Eine Veränderung um 0,3 g Salz lässt sich nicht zuverlässig in eine persönliche Blutdruckänderung umrechnen.'],
+ ['Wie fallen Studien auf?','Achte auf Vergleichsgruppe, Dauer und Ergebnis. Ein kleiner Versuch unter Klinikbedingungen beantwortet andere Fragen als eine jahrelange Beobachtung.'],
+ ['Wie groß ist ein Unterschied?','Rechenbeispiel über zehn Jahre · Wenn 8 statt 10 von 100 Personen erkranken, sind das 2 weniger je 100 und relativ 20 % weniger. Diese Zahlen sind erfunden und gehören nicht zur Blutdruckstudie.']
+]),'salt dge',['visualisierungen/salz','Salz in der Mahlzeit entdecken']);
+pageFx('fragen','Was ist dran?','Bei Ernährungsfragen kommt es darauf an, welche Menge über welchen Zeitraum womit verglichen wurde.',grid([
+ ['Senkt Soja das Testosteron?','Eine Metaanalyse von 41 klinischen Studien fand bei Männern keinen statistisch belastbaren Einfluss von Soja oder Isoflavonen auf die untersuchten Testosteron- und Östrogenspiegel. Das lässt sich nicht auf jede Hormonfrage übertragen.'],
+ ['Ist Verarbeitung immer ungünstig?','In einer kontrollierten Studie mit 20 Erwachsenen nahmen die Teilnehmenden mit dem stark verarbeiteten Speiseplan rund 500 kcal pro Tag mehr auf. Jede Phase dauerte zwei Wochen. Das Ergebnis bewertet ganze Speisepläne. Eine einzelne Dose Bohnen kann sehr praktisch sein.'],
+ ['Sind Süßstoffe eine Abnehmstrategie?','Beim Ersatz von Zucker lassen sich Kalorien sparen. Für langfristige Gewichtskontrolle rät die WHO bedingt von Süßstoffen als Strategie ab. Die Empfehlung nimmt Menschen mit bestehendem Diabetes aus. Wasser ist eine einfache erste Wahl.'],
+ ['Muss ich Obst wegen Fruktose meiden?','Ganze Früchte gehören zu einer abwechslungsreichen Ernährung. Sie liefern Ballaststoffe und müssen gekaut werden. Saft lässt sich leicht in größeren Mengen trinken. Bei Unverträglichkeit individuell anpassen.'],
+ ['Muss ich abends aufhören zu essen?','In einer zwölfmonatigen Studie brachte ein festes Zeitfenster zusätzlich zur Energiereduktion keinen statistisch gesicherten Gewichtsvorteil. Wähle Essenszeiten, die für dich funktionieren.'],
+ ['Brauche ich Eiweißpulver?','Wenn Lebensmittel den Bedarf bereits decken, ist ein Pulver dafür entbehrlich. Bei wenig Zeit kann es praktisch sein. Prüfe zunächst die ganze Tagesmenge.'],
+ ['Ist glutenfrei für alle besser?','Bei Zöliakie ist eine strikt glutenfreie Ernährung notwendig. Ohne entsprechende Erkrankung liefert das Etikett „glutenfrei“ allein keinen Maßstab für die Ernährungsqualität.']
+]),'soya process sweet dge time sport gluten',['wirkung','Den Effekt einer Studie einordnen']);
+
+
+pageFx('leben','Wenn sich der Bedarf verändert','Je nach Lebensphase können andere Nährstoffe oder ein anderes Essverhalten wichtiger werden.',grid([
+ ['Im höheren Alter','Bei ungewolltem Gewichtsverlust, wenig Appetit oder nachlassender Kraft früh beraten lassen. Kleine energiereiche Mahlzeiten können dann hilfreicher sein als große Portionen mit wenig Energie. '+fxLink('bedarf','Referenzwerte')],
+ ['Kraftsport','Belastung und Erholung zusammen planen. Eine Mahlzeit mit Kohlenhydraten und Eiweiß kann z. B. aus Reis, Tofu und Gemüse bestehen. '+fxLink('tage','Beispieltage')],
+ ['Schwangerschaft und Stillzeit','Folsäure schon bei Kinderwunsch besprechen. Jod, Eisen und DHA verdienen besondere Aufmerksamkeit. Nahrungsergänzung und Lebensmittelsicherheit früh mit der betreuenden Praxis klären.'],
+ ['Kinder','Biete regelmäßig verschiedene Lebensmittel an und achte auf Hunger und Sättigung. Bei Kleinkindern Konsistenz und Stückgröße anpassen. Erwachsenenrechner und Abnehmziele passen hier nicht.'],
+ ['Diabetes','Die Menge verfügbarer Kohlenhydrate, Ballaststoffe und die ganze Mahlzeit betrachten. Bei Insulin oder Medikamenten mit Unterzuckerungsrisiko größere Ernährungsänderungen mit dem Behandlungsteam planen.'],
+ ['Chronische Nierenkrankheit','Eiweißziele hängen unter anderem vom Stadium, einer Dialyse und dem Ernährungszustand ab. Kalium und Phosphat nur nach individuellem Befund begrenzen.']
+]),'protein sport pregnancy child diabetes kidney',['beratung','Ein Thema für das nächste Gespräch wählen']);
+pageFx('onehealth','Was verbindet unseren Teller mit One Health?','Die Gesundheit von Menschen, Tieren, Pflanzen und Ökosystemen hängt zusammen. Eine Mahlzeit zeigt, wo sich diese Perspektiven berühren.',`<div class="fxHighlight"><span>Beispiel · Bolognese</span><h2>Halb Hack, halb pflanzlich</h2>Weniger Rinderhack verändert das Nährstoffprofil und die Nachfrage nach tierischen Zutaten. Über die Haltung der Tiere verrät die Rezeptur allein wenig.</div>`+grid([
+ ['Menschen','Sojagranulat bringt Ballaststoffe ins Gericht. Wie sich ein Tausch langfristig auswirkt, hängt von der übrigen Ernährung ab. '+fxLink('klein','Mengen verändern')],
+ ['Tiere','Platz, Beschäftigung, Gesundheit und Transport sind verschiedene Fragen. Ein Label kann Vorgaben zur Haltung belegen. Für Aussagen über Verletzungen oder Erkrankungen braucht es zusätzliche Beobachtungen. '+fxLink('gesellschaft','Tierwohl prüfen')],
+ ['Ökosysteme','Futteranbau und Tierhaltung brauchen Fläche, Wasser und Energie. Trockenheit vor Ort beeinflusst, wie schwer der Wasserbedarf wiegt. '+fxLink('umwelt','Umweltwirkungen')],
+ ['Gesellschaft','Bezahlbarkeit, verfügbare Zeit und Arbeitsbedingungen in der Lieferkette prägen unsere Wahl. Ein hoher Preis verrät wenig darüber, wie viel bei den Beschäftigten ankommt. '+fxLink('budget','Kassenbon ansehen')]
+])+`<h2>Ein gemeinsames Risiko</h2><p>Antibiotikaeinsatz kann resistente Bakterien begünstigen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehört deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health ifeu project',['gesellschaft','Eine Lieferkette ansehen']);
+$('fxBasket').oninput=()=>{$('fxLimit').value=[35,50,70][ix('fxBasket')]*ix('fxPersons')};
+const consult=[
+ ['Blutdruck','Wo steckt schon Salz drin?','Vergleiche Brot und Belag bei der tatsächlich gegessenen Menge.','Probiere einmal Hummus statt Käse. Prüfe den Salzgehalt beider Produkte.','visualisierungen/salz','salt'],
+ ['LDL-Cholesterin','Welche Fettquelle nutze ich täglich?','Tausche einen Teil gesättigter Fette gegen ungesättigte.','Verwende für die Gemüsepfanne Rapsöl anstelle von Butter.','ernaehrung','dge'],
+ ['Typ-2-Diabetes','Was trinke ich zum Essen?','Getränke sind ein guter Ausgangspunkt, um Zucker und Kohlenhydratmenge zu betrachten.','Wähle zu einer Mahlzeit Wasser. Bei Insulin oder Unterzuckerungsrisiko größere Änderungen absprechen.','abnehmen','diabetes'],
+ ['Fettleber','Was kann ich regelmäßig verändern?','Zuckerreiche Getränke, Essgewohnheiten und Bewegung gemeinsam betrachten.','Ersetze eine Limonade durch Wasser und plane nach dem Essen einen Spaziergang, wenn das zu dir passt.','halten','liver'],
+ ['Adipositas','Was hält mich satt?','Volumen, Eiweiß und Ballaststoffe können die Sättigung unterstützen.','Probiere mehr Gemüse zu einer Mahlzeit. Achte danach darauf, wie lange du dich angenehm satt fühlst.','abnehmen','obesity'],
+ ['Muskelerhalt','Wie erhalte ich im Alltag meine Kraft?','Eiweiß und regelmäßige Muskelbelastung zusammen denken.','Plane eine eiweißhaltige Mahlzeit und einen zu dir passenden Krafttermin.','muskeln','exercise'],
+ ['Pflanzenbetont essen','Wo fange ich an?','Ein vertrautes Gericht reicht für den ersten Versuch.','Ersetze in der nächsten Bolognese die Hälfte des Hacks durch eingeweichtes Sojagranulat. Bei veganer Ernährung B₁₂ supplementieren.','klein','vegan']
+];
+pageFx('beratung','Eine Frage für fünf Minuten','Wähle ein Thema und nimm einen konkreten Versuch mit nach Hause.',`<div class="fxControls">${optsFx('fxTalk','Gesprächsthema',consult.map(x=>x[0]))}<button id="fxPrint">Drucken oder als PDF sichern</button></div>${outFx('fxHandout')}`,'dge diabetes obesity',['tage','Eine Tagesmahlzeit besprechen'],()=>{
+ const [topic,title,reason,doIt,to,src]=consult[ix('fxTalk')];
+ $('fxHandout').innerHTML=`<div class="fxCard"><div class="eyebrow">Foodie · ${topic}</div><h2>${title}</h2><p>${reason}</p><p class="fxNotice"><b>Ein Versuch für diese Woche</b><br>${doIt}</p><h3>Wann passt das zu mir?</h3><div class="fxWrite"></div><h3>Was hat gut funktioniert?</h3><div class="fxWrite"></div><div class="fxBetween"><div>${fxLink(to,'Beispiel auf Foodie')}<br><small>${link(external[src][1],external[src][0])} · 13.12.2026<br>Zur Orientierung, keine individuelle Therapie.</small></div><img width="112" height="112" src="qr-${ix('fxTalk')}.svg" alt="QR-Code zum Beispiel"></div></div>`;
+});
+$('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
+pageFx('autor','Über Foodie','Foodie hilft dir, Ernährung, Umweltwirkungen und Kosten einer Mahlzeit zusammen zu betrachten.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich gesund und umweltbewusst essen kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Eiweiß war der Ausgangspunkt. Für eine gute Ernährung zählen auch Vielfalt, Genuss und das, was im Alltag machbar ist.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Konzept und Redaktion liegen bei mir. Bei Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Wir unterscheiden Referenzwerte, gemessene Effekte und Rechenbeispiele. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Der Eiweißrechner speichert deine persönlichen Angaben nicht.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
+$('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Regal</h2><p>Vergleiche zuerst den Grundpreis je Kilo oder Liter und die Nährwerte je 100 g bzw. 100 ml. Rechne danach auf deine Portion um. „Davon Zucker“ umfasst auch natürlich enthaltenen Zucker. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen.</p><p>Beispiel aus dem BLS · 200 g ungesüßter Sojadrink liefern mit Anreicherung rund 240 mg Calcium, ohne Anreicherung rund 29 mg. Prüfe auf deiner Packung zusätzlich Jod, B₂ und B₁₂.</p>${fxLink('ersatz','Drinks vergleichen')}</div>`);
+$('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Mehr Eiweiß bringt bei gedecktem Tagesbedarf nicht automatisch einen Vorteil. ${fxLink('bedarf','Bedarf einordnen')}</p>`);
+$('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
+$('abnehmen').querySelector('.wdArticle').insertAdjacentHTML('beforeend',`<p class="fxNotice">Wähle die Anzahl der Tage pro Woche für alle aktiven Maßnahmen. Der eigene Kalorienwert gilt direkt als Tagesmittel. Wähle jede Änderung nur einmal. Falls Brot und Ballaststofftausch dieselbe Portion betreffen, nutze eine der beiden Zeilen oder trage die gesamte Differenz als eigenen Wert ein.</p>`);
+const oldSources={einstieg:'dge ifeu',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
+for(const [id] of pageIndex){
+ const keys=(sourceList[id]||oldSources[id]||'mri ifeu').split(' ');
+ const el=$(id);
+ if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>Redaktionsstand · 13. Dezember 2026</p>${keys.map(k=>link(external[k][1],external[k][0])).join(' ')}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
+}
+// Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
+for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
+ const source=$(id).querySelector('.fxSources'),urls=new Set([...source.querySelectorAll('a')].map(a=>a.href));
+ for(const a of $(id).querySelectorAll('p a[href^="https://"]')){
+  if(a.closest('details,.fxSources,table,.pageTry')||!a.textContent.trim())continue;
+
+  if(!urls.has(a.href)){
+   const original=a.cloneNode(true);
+   const text=a.textContent.trim();
+   original.textContent=({'in Studien':'Lebensmitteltausch und Herz-Kreislauf-Risiko · Metaanalyse','schont meist Klima und Böden':'DGE · Pflanzliche Ernährung und Umwelt'})[text]||text;
+   source.append(original);urls.add(a.href)
+  }
+  a.replaceWith(a.textContent);
+ }
+}
+const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein sport tagesziel rechner',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
+$('fxQuery').oninput=()=>{
+ const q=norm($('fxQuery').value.trim());$('siteLinks').hidden=!!q;
+ const list=[...pageIndex].filter(([id,{page}])=>q.split(/\s+/).every(w=>norm(page.slice(1,3).join(' ')+' '+(terms[id]||'')+' '+intro[id]).includes(w)));
+ $('fxMatches').innerHTML=!q?'':list.map(([,x])=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
+};
+window.foodVisit=(id,part)=>{
+ if(id==='ersatz'&&part==='hack'){$('fxReplace').value=4;$('fxEqual').value=100}
+ if(id==='alltag'&&part==='tankstelle')$('fxScene').value=1;
+ renderers[id]?.();
+ $('fxQuery').value='';$('fxQuery').oninput();
+ document.querySelector('meta[name=description]').content=intro[id].slice(0,170);
+};
+
+}
