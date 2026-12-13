@@ -3,6 +3,12 @@
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
+assert.match(html,/<h1>Warum <span>Foodie[?]<[/]span><[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
+for(const id of ['diet','group']){
+ const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
+ assert.ok(options.includes('<option value="plant">Vegan</option>'));
+ assert.ok(options.includes('<option value="veg">Vegetarisch</option>'));
+}
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
 assert.match(html,/<select id="wdFactor">[^]*?<option value="7700" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
@@ -52,6 +58,8 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
  assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(destinations.slice().sort()));
  assert.equal(pageIndex.size,19);
+ assert.equal(pageIndex.get('ernaehrung').page[1],'Ernährungsgrundlagen');
+ assert.equal(pageIndex.get('gerichte').page[1],'Rezeptideen');
  assert.equal(pageIndex.get('vergleich').group[0],'ernaehrung');
  assert.equal(pageIndex.get('teller').group[0],'gerichte');
  assert.equal(pageIndex.get('preise').group[0],'start');
@@ -383,6 +391,8 @@ for (const diet of ['veg','plant','all']){
  assert.equal(selectedPortions().some(f=>f.animal),diet!=='plant');
 }
 $('diet').value='veg';
+$('group').value='plant';
+assert.ok(filter().length>0 && filter().every(f=>!f.animal));
 for (const [group,n] of [['cuts',28],['veg',91],['Fleisch',12],['Geflügel',9],['Fisch',3]]){
  $('group').value=group;assert.equal(filter().length,n)
 }

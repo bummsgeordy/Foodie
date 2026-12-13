@@ -2,7 +2,7 @@
 
 **[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
 
-Auf der Startseite findest du Ernährungsempfehlungen, vier pflanzliche Eiweißquellen und fünf Gerichte in je drei Varianten. Der Vergleich nutzt dieselben Daten und eigenen Preise wie die Rezeptansicht. Die Seite öffnet sich auch über [#einstieg](https://bummsgeordy.github.io/Foodie/#einstieg). Das Foodie-Logo und „Startseite“ führen von jeder Seite dorthin zurück. Die [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) behält ihre bisherige Adresse.
+Foodie hilft bei der Auswahl gesunder Lebensmittel und vergleicht Eiweißmenge, Eiweißqualität und Umweltwirkungen. Auf der Startseite findest du Ernährungsempfehlungen, vier pflanzliche Eiweißquellen und fünf Gerichte in je drei Varianten. Der Vergleich nutzt dieselben Daten und eigenen Preise wie die Rezeptansicht. Die Seite öffnet sich auch über [#einstieg](https://bummsgeordy.github.io/Foodie/#einstieg). Das Foodie-Logo und „Startseite“ führen von jeder Seite dorthin zurück. Die [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) behält ihre bisherige Adresse.
 
 Die Seitenübersicht ist beim Laden geschlossen. „Alle Themen“ öffnet sie rechts neben dem Inhalt, auf schmaleren Bildschirmen über dem Inhalt. Über das Schließsymbol lässt sie sich wieder ausblenden.
 
@@ -11,8 +11,8 @@ Die Seitenübersicht ist beim Laden geschlossen. „Alle Themen“ öffnet sie r
 | Startseite | Grundlagen, pflanzliche Zutaten, Gerichte im Vergleich und Auswirkungen |
 | Abnehmen | Energiedichte, Sättigung und persönliche Bilanz |
 | Visualisierungen | 19 interaktive Vergleiche |
-| Ernährung | Nährstoffe, Gesundheit, Proteinqualität, Proteinvergleich und Portionsvergleich |
-| Gerichte | Rezepte, eigene Mahlzeit und Austausch einer Zutat |
+| Ernährungsgrundlagen | Nährstoffe, Gesundheit, Proteinqualität, Proteinvergleich und Portionsvergleich |
+| Rezeptideen | Rezepte, eigene Mahlzeit und Austausch einer Zutat |
 | Zutaten finden | Zutatensuche, Fleisch und Fisch, Einkauf und Preise |
 | Umwelt | Umweltbilanz und [Saisonkalender](https://bummsgeordy.github.io/Foodie/#umwelt/kalender) |
 | Gesellschaft | Tierwohl und Arbeitsbedingungen |
@@ -53,7 +53,7 @@ Jedes Gericht gibt es vegetarisch, vegan und omnivor. Vergleiche übliche Portio
 
 [Fleisch und Fisch nach Zubereitung](https://bummsgeordy.github.io/Foodie/#fleisch) enthält 28 Datensätze zu elf Lebensmitteln mit Portionsbeispielen. Wähle Rohware oder eine im BLS verfügbare Zubereitung. Für die Umweltbilanz einer gegarten Portion benötigst du das Gewicht derselben Portion vor dem Garen.
 
-Die Zutatensuche öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise“ stehen auch „Nur pflanzlich“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
+Die Zutatensuche öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise“ stehen auch „Vegan“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
 
 ## Schnell einsteigen
 

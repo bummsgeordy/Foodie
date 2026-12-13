@@ -899,8 +899,8 @@ footer strong{color:var(--ink)}
 #einstieg h3{margin:18px 0 6px;letter-spacing:-.02em}
 #einstieg a:hover,#einstieg button[data-info]:hover{text-decoration-thickness:2px;color:#073929}
 .homeIntro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:clamp(22px,2.8vw,38px) 2% clamp(22px,2.8vw,38px) 4%;background:#e8f2de}
-.homeIntro h1 span,#homeBasics h2 span{display:block}
 .homeIntro h1 span{color:var(--green)}
+.homeIntro p strong{display:block;margin-top:.5em;text-wrap:pretty}
 .homeFind{display:inline-block;margin:7px 0 7px 16px;font-weight:600}
 .homeIntro p{font-size:clamp(1.06rem,1.3vw,1.23rem);margin:16px 0 20px;line-height:1.45}
 .homeAction{display:inline-block;background:var(--green);font-weight:630;padding:11px 18px;text-decoration:none;color:white;border-radius:6px}
@@ -1075,11 +1075,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  #siteLinks .mapMain{padding-block:4px}
 }
 @media(max-width:1219px){
- :root{--shell:min(95%,1200px)}
- #topTopics{gap:13px}
-}
-@media(max-width:1100px){
- :root{--bar:56px}
+ :root{--shell:min(95%,1200px);--bar:56px}
  #topTopics{display:none}
  #smallTopics,#mobileStart{display:flex;justify-content:space-between}
  #mobileStart a{display:flex;align-items:center;text-decoration:none;border-bottom:3px solid transparent;padding-top:3px;font-weight:630;color:#385748;min-height:var(--bar)}
@@ -1150,17 +1146,17 @@ body:has(#siteSheet[open]){overflow:hidden}
   <div class="homeGuide">
    <div class="homeIntro">
     <div>
-     <h1>Pflanzenbetont essen: <span>Warum?</span></h1>
-     <p>Wie wirkt sich deine Ernährung auf Gesundheit, Umwelt und Kosten aus? Foodie zeigt auch, was sie für Tiere und Menschen bedeutet.</p>
+     <h1>Warum <span>Foodie?</span></h1>
+     <p>Foodie hilft dir, gesund und umweltbewusst zu essen. Neben Ernährungstipps und Rezeptideen findest du hier einen Vergleich, der mir selbst gefehlt hat. <strong>Welche Lebensmittel liefern viel hochwertiges Eiweiß und schonen die Umwelt?</strong></p>
      <a class="homeAction" href="#einstieg/gerichte">Gerichte vergleichen</a><a href="#start" class="homeFind">Zutat finden</a>
     </div>
     <div id="homeArt" aria-hidden="true"></div>
    </div>
-   <div class="homeStory"><h2>Warum Foodie?</h2>
-    <p>Ich wollte gesund und umweltbewusst essen. Mir fehlte ein Vergleich, der auch Eiweißmenge und Eiweißqualität berücksichtigt. Deshalb gibt es Foodie. Für die Gesundheit zählt die Ernährung als Ganzes.</p>
+   <div class="homeStory"><h2>Warum pflanzenbetont essen?</h2>
+    <p>Wer öfter Gemüse und Hülsenfrüchte statt Fleisch isst, <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">schont meist Klima und Böden</a>. Auch das Herz kann profitieren. Menschen, die häufiger Linsen oder Bohnen statt Wurst aßen, hatten <a href="https://pubmed.ncbi.nlm.nih.gov/37968628/">in Studien</a> ein geringeres Risiko für Herz-Kreislauf-Erkrankungen.</p>
    </div>
    <section id="homeBasics" tabindex="-1">
-    <h2>Gesunde Ernährung kann und sollte pflanzenbetont sein. <span>Was heißt das?</span></h2>
+    <h2>Wie sieht das im Alltag aus?</h2>
     <p>Pflanzliche Lebensmittel bilden die Grundlage deiner Mahlzeiten. Fleisch, Fisch, Eier oder Milchprodukte können sie ergänzen.</p>
     <dl class="homeList">
      <dt>Täglich</dt><dd>Mindestens fünf Portionen Gemüse und Obst, eine kleine Handvoll Nüsse und rund 1,5 Liter Wasser oder ungesüßten Tee.</dd>
@@ -1212,7 +1208,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="guide">
 <div class="settings panel">
 <label>Wofür suchst du etwas?<select id="role"></select></label><div id="roleMass" class="fine"></div>
-<label style="margin-top:12px">Ernährungsweise<select id="diet"><option value="veg">Vegetarisch</option><option value="plant">Nur pflanzlich</option><option value="all">Alle · mit Fleisch &amp; Fisch</option></select></label>
+<label style="margin-top:12px">Ernährungsweise<select id="diet"><option value="veg">Vegetarisch</option><option value="plant">Vegan</option><option value="all">Alle · mit Fleisch &amp; Fisch</option></select></label>
 <div class="subt">Was zählt für dich?</div><div class="pills" id="profiles"></div>
 <button type="button" id="compactChoice" aria-controls="picks"></button>
 <button id="weightToggle" aria-expanded="false" aria-controls="weights">Gewichte anpassen</button><div id="weights"></div>
@@ -1235,9 +1231,9 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="bubble"></div>
 </div>
 <div class="gate">
-<a href="#ernaehrung"><span>01 · Ernährungsqualität</span><strong>Was steckt drin?</strong>Nährstoffvergleich und Eiweißkombinationen →</a>
-<a href="#umwelt"><span>02 · Umwelteinflüsse</span><strong>Wo entsteht die Last?</strong>Wasser, Flächen, Energie und Saison →</a>
-<a href="#gesellschaft"><span>03 · Gesellschaft</span><strong>Wer steckt dahinter?</strong>Herkunft, Arbeit und Bezahlbarkeit →</a>
+<a href="#ernaehrung"><span>Ernährungsgrundlagen</span><strong>Was steckt drin?</strong>Nährstoffvergleich und Eiweißkombinationen →</a>
+<a href="#umwelt"><span>Umwelt</span><strong>Wo entsteht die Last?</strong>Wasser, Flächen, Energie und Saison →</a>
+<a href="#gesellschaft"><span>Gesellschaft</span><strong>Wer steckt dahinter?</strong>Herkunft, Arbeit und Bezahlbarkeit →</a>
 </div></section>
 <section id="visualisierungen" hidden>
 <h1>Visualisierungen</h1>
@@ -1452,7 +1448,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="atlas" hidden><h1>Alle Lebensmittel</h1><p class="lead">Wähle im Filter die Messgrößen. Öffne ein Lebensmittel für Nährstoffe, Herkunft der Daten und die Beispielportion.</p><div class="toolbar"><div class="switch" id="views"><button data-view="table" aria-pressed="true"><i data-icon="table"></i>Tabelle</button><button data-view="bars"><i data-icon="bars"></i>Rangliste</button><button data-view="plot"><i data-icon="plot"></i>Diagramm</button></div><button id="csv" class="plain"><i data-icon="download"></i>CSV<span> exportieren</span></button></div>
 <div class="panel database">
 <div class="filters"><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Lebensmittel suchen …" aria-label="Lebensmittel suchen"></label>
-<select id="group" aria-label="Lebensmittelgruppe"><option value="">Alle Gruppen</option><option value="plant">Nur pflanzlich</option><option value="veg">Vegetarische Auswahl</option><option value="cuts">Fleisch, Wurst &amp; Fisch</option><option value="animal">Alle tierischen</option></select>
+<select id="group" aria-label="Lebensmittelgruppe"><option value="">Alle Gruppen</option><option value="plant">Vegan</option><option value="veg">Vegetarisch</option><option value="cuts">Fleisch, Wurst &amp; Fisch</option><option value="animal">Alle tierischen</option></select>
 <select id="climate" aria-label="Klimadaten"><option value="">Alle Daten</option><option value="all">Mit Klimadaten</option><option value="strict">Ohne Ersatzwerte</option><option value="none">Ohne Klimadaten</option></select>
 <select id="scope" aria-label="Messgrößen"><option value="base">Protein &amp; Klima</option><option value="portion">Pro Beispielportion</option><option value="price">Preise</option><option value="nutri">Weitere Nährwerte</option><option value="macro">Fett &amp; Kohlenhydrate</option><option value="min">Mineralstoffe</option><option value="vit">Vitamine</option><option value="aa">Aminosäuren</option><option value="earth">Umweltwirkungen</option></select></div>
 <div class="meta"><span id="hits" role="status"></span><button class="link" id="reset" hidden>Zurücksetzen</button><span id="key"></span></div>
@@ -2004,13 +2000,13 @@ const sitePages=[
  ['einstieg','Startseite','Einstieg und Beispiele','M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10'],
  ['abnehmen','Abnehmen','Sättigung und Kalorien','M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M7 8q5-4 10 0l-2 4H9ZM12 12l1-4'],
  ['visualisierungen','Visualisierungen','19 interaktive Grafiken','M3 3v18h18M7 16v-5m5 5V6m5 10V9'],
- ['ernaehrung','Ernährung','Nährstoffe je Portion','M4 20 15 9M6 18C0 5 13 6 21 3c-1 10-1 20-15 15ZM10 14v-4m3 1h4',[
+ ['ernaehrung','Ernährungsgrundlagen','Nährstoffe','M4 20 15 9M6 18C0 5 13 6 21 3c-1 10-1 20-15 15ZM10 14v-4m3 1h4',[
    ['gesundheit','Gesundheit','Tipps für den Alltag'],
    ['mix','Proteinqualität','Eiweiß kombinieren'],
    ['vergleich','Proteinvergleich','Gleich viel Eiweiß'],
    ['portionen','Portionsvergleich','Gleiche Portion']
  ]],
- ['gerichte','Gerichte','5 Gerichte, 15 Varianten','M2 10h20c-1 6-5 9-10 9S3 16 2 10ZM8 21h8M8 7c2-2-2-2 0-5m5 5c2-2-2-2 0-5m5 5c2-2-2-2 0-5',[
+ ['gerichte','Rezeptideen','5 Gerichte, 15 Varianten','M2 10h20c-1 6-5 9-10 9S3 16 2 10ZM8 21h8M8 7c2-2-2-2 0-5m5 5c2-2-2-2 0-5m5 5c2-2-2-2 0-5',[
    ['teller','Mahlzeit','Eigenen Teller planen'],
    ['tausch','Austausch','Eine Zutat ersetzen']
  ]],
@@ -2111,7 +2107,7 @@ function route(){
  markLocation('pageLinks',anchor?location.hash:'#'+id,anchor?'location':'page');
  markLocation('siteLinks','#'+id,'page');
  if(window.pageReady)window.pageReady(id);
- const title=id==='gerichte'&&window.pageReady?$('dishTitle').textContent:page[1];
+ const title=id==='gerichte'&&window.pageReady?page[1]+' · '+$('dishTitle').textContent:page[1];
  document.title=id==='einstieg'?'Foodie · Pflanzenbetont essen':title+' · Foodie';
  if(target){
   if(target.id==='calendar')target.open=true;

@@ -108,7 +108,7 @@ Die Grundmengen stehen in [daten.csv](daten.csv). Für die Hauptzutaten gelten j
 
 ### Pareto-Auswahl und persönliche Reihenfolge
 
-1. Filter und Mengen anwenden. Nur pflanzlich ist eine Zuordnung nach den erfassten Lebensmitteln, keine Prüfung der Zutaten auf Allergene oder eine Vegan-Zertifizierung.
+1. Filter und Mengen anwenden. „Vegan“ zeigt Lebensmittel ohne erfasste tierische Zutaten. Die Zuordnung ersetzt weder eine Allergenprüfung noch eine Vegan-Zertifizierung.
 2. Jedes Ziel mit Gewicht größer als null wird aktiv. Die Vergleichsgruppe verlangt Zahlen für jedes aktive Ziel. Ohne Klima-Gewicht ist ein Klimawert entbehrlich. Der Schalter für Klima-Ersatzwerte schließt sie bei aktivem Klimaziel aus. Fehlen zwei vergleichbare Portionen, entfällt die Rangliste.
 3. Protein und Ballaststoffe werden maximiert. CO₂e, Salz, gesättigte Fettsäuren und Portionspreis werden minimiert. Alle Größen gelten je Portion. Eine Portion ist dominiert, wenn es eine andere gibt, die bei allen aktiven Zielen mindestens gleich gut und bei mindestens einem besser ist. Andernfalls gehört sie zur Pareto-Menge. Identische Optionen können beide darin liegen.
 4. Zur Sortierung wird jede Größe mit positiver Zielrichtung als `(Wert − Minimum) / (Maximum − Minimum)` auf 0 bis 1 abgebildet. Bei negativer Zielrichtung gilt `1 − dieser Anteil`. Minimum und Maximum stammen aus allen vergleichbaren Portionen, einschließlich dominierter. Konstante Größen leisten keinen Beitrag. Die gewichtete Summe ordnet die Optionen. Die Kurztexte markieren nur den jeweils günstigsten angezeigten Wert eines aktiven Ziels unter allen gewerteten Portionen. Gleichstände sind möglich. Wenn alle denselben Wert anzeigen, entfällt der Hinweis. Exakte Gleichstände werden alphabetisch geordnet.
