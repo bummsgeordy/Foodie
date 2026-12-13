@@ -18,6 +18,10 @@ for (const name of ['Alle Produktquellen','Hinweise zu Zutaten und Hygiene','Tei
  const item=summaries.find(m=>m[2]===name);
  assert.ok(item&&!item[1].includes('open'),name);
 }
+for(const meal of ['tag','fruehstueck','mittag','snack','abend']){
+ const image=fs.readFileSync(__dirname+'/portionen-'+meal+'.webp');
+ assert.equal(image.toString('ascii',8,12),'WEBP');
+}
 const foot=html.split('<footer>')[1].split('</footer>')[0];
 for (const term of ['https://github.com/bummsgeordy"', 'https://github.com/bummsgeordy/Foodie/issues', 'Codex','medizinische Beratung']) assert.ok(foot.includes(term));
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
@@ -162,6 +166,11 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.ok(b.ml>a.ml&&b.grams>a.grams);
   $('dayView'+i).onclick();
   const figure=$('dayFigure').innerHTML;
+  const file='portionen-'+['tag','fruehstueck','mittag','snack','abend'][i]+'.webp';
+  assert.ok(figure.includes('src="'+file+'"')&&figure.includes('href="'+file+'"'));
+  assert.match(figure,/<img [^>]+alt="[^"]+"/);
+  const gauges=[...figure.matchAll(/dayGauge"[^>]*><i style="width:([0-9.]+)%/g)].map(m=>Number(m[1]));
+  assert.deepEqual(gauges,[100*a.ml/b.ml,100]);
   assert.ok(figure.includes(F(a.kcal,0)+' kcal')&&figure.includes(F(b.ml/a.ml)+'-mal'));
   assert.equal(($('dayMeals').innerHTML.match(/class="dayPair"/g)||[]).length,i?1:4);
   assert.doesNotMatch(figure,/NaN|undefined|Infinity/);

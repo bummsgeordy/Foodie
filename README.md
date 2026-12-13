@@ -109,7 +109,7 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 ## Zugriff und Datenschutz
 
 - **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
-- **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für externe Quellen ist eine Verbindung erforderlich.
+- **Offline** kannst du [index.html herunterladen](https://github.com/bummsgeordy/Foodie/raw/refs/heads/main/index.html), lokal speichern und per Doppelklick öffnen. Die Berechnungen funktionieren ohne Internet. Für die fünf KI-generierten Portionsbilder speichere auch die Dateien `portionen-*.webp` aus dem Repository neben `index.html`. Für externe Quellen ist eine Verbindung erforderlich.
 - **Teilen** überträgt den Link zur Ansicht. Mengen, Preise, Suchbegriffe und Ziele bleiben im Browser und gehen beim Neuladen verloren. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
 - **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.
 

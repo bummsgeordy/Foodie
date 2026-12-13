@@ -830,10 +830,18 @@ footer strong{color:var(--ink)}
 #dayTabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:16px 0}
 #dayTabs button{border:1px solid #bdcec3;color:#174e3f;min-height:40px;padding:6px 12px;font-size:.9rem;border-radius:30px}
 #dayTabs button[aria-pressed=true]{color:white;background:#145b43;border-color:#145b43}
-#dayFigure{margin:auto;max-width:575px;text-align:center;font-variant-numeric:tabular-nums}
-#dayFigure svg{display:block;width:100%;margin:2px auto}
+#dayFigure{margin:auto;max-width:700px;text-align:center;font-variant-numeric:tabular-nums}
+#dayFigure .dayPhoto{display:block;position:relative;cursor:zoom-in;margin:8px 0 12px;border-radius:14px;background:#f5eee4;overflow:hidden}
+#dayFigure .dayPhoto[hidden]{display:none}
+.dayPhoto img{display:block;width:100%;height:auto}
+.dayPhoto span{position:absolute;bottom:8px;right:8px;background:#152b25d9;color:white;font-size:.8rem;line-height:1.35;padding:5px 9px;border-radius:8px}
+.dayPhoto:focus-visible{outline:3px solid #145b43;outline-offset:3px}
+.dayGauge{display:block;background:#eeeae2;border-radius:6px;overflow:hidden;margin:6px 0 9px;height:9px}
+.dayGauge i{height:100%;display:block;background:currentColor;border-radius:inherit}
+#dayFigure .daySides{grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+.daySides>div>span:first-child{font-weight:650}
 .dayClaim{margin:0 auto 15px;font-size:1.04rem;line-height:1.35;text-wrap:balance}
-.daySides{display:grid;grid-template-columns:43% 43%;justify-content:space-between;font-size:.91rem;line-height:1.25}
+.daySides{display:grid;font-size:.91rem;line-height:1.25}
 .daySides>div:first-child{color:#884716}
 .daySides>div:last-child{color:#165b43}
 .daySides strong{display:block;font-size:clamp(1.32rem,5cqw,1.9rem);letter-spacing:-.03em}
@@ -848,12 +856,14 @@ footer strong{color:var(--ink)}
  #dayTabs{gap:4px}#dayTabs button{padding:5px 9px;font-size:.83rem}
  .dayPair{gap:6px;font-size:.84rem;line-height:1.46}
  .dayPair>div{padding:9px}
- .daySides{font-size:.84rem;grid-template-columns:46% 46%}
+ .daySides{font-size:.84rem}
+ .dayPhoto span{bottom:5px;right:5px;font-size:.73rem;padding:3px 6px}
  .daySides small{font-size:.77rem}
  .dayClaim{font-size:.98rem}
 }
 .dayClaim b{white-space:nowrap}
-.daySides>div{display:flex;flex-direction:column;justify-content:flex-end}
+.daySides>div{display:flex;flex-direction:column;justify-content:flex-start}
+.dayClaim+.daySides{align-items:end}
 @container(max-width:440px){
  #dayTabs{display:grid;grid-template-columns:1.26fr 1fr 1fr 1fr}
  #dayTabs button{padding:4px 2px;font-size:clamp(.75rem,4cqw,.86rem)}
@@ -1027,13 +1037,13 @@ footer strong{color:var(--ink)}
  <div id="dayNeed"></div>
  <div id="dayTabs" role="group" aria-label="Essensvolumen vergleichen"></div>
  <div id="dayFigure" aria-live="polite"></div>
- <p class="fine dayNote">Die Füllhöhe zeigt das geschätzte Volumen der Speisen vor dem Essen. Getränke zählen bei den Kalorien mit und bleiben beim Volumen außen vor.</p>
+ <p class="fine dayNote"><b>KI-Bild mit angenäherten Portionsgrößen.</b> Die Balken zeigen das geschätzte Essensvolumen im gleichen Maßstab. Getränke zählen nur bei den Kalorien mit.</p>
  <div id="dayMeals"></div>
  <p class="wdAnswer"><b>Was macht den Unterschied?</b> Gemüse und Obst bringen viel Wasser und Volumen mit. Zusammen mit Ballaststoffen und Protein kann das die Sättigung unterstützen. Wie satt du wirst, lässt sich an Litern allein nicht ablesen.</p>
  <details class="vxdet"><summary>Quellen und Annahmen zum Volumen</summary>
  <p>Der <a href="https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/">DGE-Schätzwert</a> für diese Frau ergibt sich aus (0,047 × 70 − 0,01452 × 40 + 3,21) × 239 × 1,5. Diese Formel verwendet Gewicht, Alter, Geschlecht und Aktivität. Sie benötigt keine Körpergröße. Der tatsächliche Bedarf ist individuell.</p>
  <p>Wir rechnen mit dem essbaren Anteil. Nudeln, Kartoffeln und Bohnen sind gekocht gewogen. Beim Cappuccino zählt die Milch, ohne Zucker. In beiden Beispielen kann zusätzlich Wasser getrunken werden. Die Mahlzeiten liefern paarweise auf ganze kcal gerundet gleich viel Energie.</p>
- <p>Wir addieren die geschätzten Einzelvolumina einschließlich Zwischenräumen. Vor allem bei Brot, Schnittgröße und gemischten Speisen schwanken die Werte. Die Muster illustrieren die Zutaten. Die Mengenangaben zeigen einen möglichen Tag, keine Ernährungsvorgabe.</p>
+ <p>Wir addieren die geschätzten Einzelvolumina einschließlich Zwischenräumen. Vor allem bei Brot, Schnittgröße und gemischten Speisen schwanken die Werte. Als Orientierung für die Bilder dienten die angegebenen Portionen, Glasschüsseln mit etwa 16 und 19 cm Durchmesser sowie Teller mit etwa 19 und 24 cm Durchmesser. Die Bilder sind keine maßstabsgetreuen Aufnahmen. Die Mengenangaben zeigen einen möglichen Tag, keine Ernährungsvorgabe.</p>
  <p><a href="https://www.fao.org/4/ap815e/ap815e.pdf">FAO/INFOODS · Dichten</a> · <a href="https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/">DGE · Energiedichte</a> · <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/mahlzeiten-geniessen/">Essgeschwindigkeit und Sättigung</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md#tagesvergleich">Alle Einzelwerte und Schätzungen</a></p>
  </details>
 </article>
@@ -3484,50 +3494,29 @@ const weightPage=(()=>{
    portionDay({apple:120,almond:28}),portionDay({rye:160,curd:180,carrot:130,pepper:90,oil:15})]
  ];
  const dayTotals=days.map(side=>Object.fromEntries(['grams','ml','food','drink','kcal'].map(key=>[key,side.reduce((n,r)=>n+r[key],0)])));
- function dayVessels(rows,index){
-  // Identische gerade Gefäße, gemeinsame lineare Skala ab null. Muster zeigen Zutaten symbolisch.
-  const ceiling=Math.ceil(Math.max(...rows.map(r=>r.ml))/200)*200;
-  const symbols=[
-   '<g transform="rotate(-13 12 12)"><path fill="#b77437" d="M4 21V10C-3 0 26 0 20 10V21Z"/><path fill="#ffe4ae" d="M6 19V9C1 2 23 2 18 9V19Z"/><path stroke="#dbac6f" stroke-width="2" d="M9 10h2m2 5h2"/></g>',
-   '<g transform="rotate(19 12 12)"><rect x="3" y="3" width="18" height="18" rx="3" fill="#6a3829"/><path fill="#ae6441" d="M5 5h14l-3 3H8v8l-3 3Z"/><rect x="8" y="8" width="9" height="9" fill="#88472e"/></g>',
-   '<path d="M4 4c18-4 18 15 1 15" fill="none" stroke="#bc7935" stroke-width="9"/><path d="M4 3c18-3 18 15 1 15" fill="none" stroke="#ffdb7d" stroke-width="6"/><path d="m9 0-1 6m10 3-6 1M9 15l2 6" stroke="#e6ab45" stroke-width="1.5"/>',
-   '<path fill="#ffd158" d="m2 18 9-15 11 8v9Z"/><circle cx="10" cy="13" r="2" fill="#cd8432"/><circle cx="17" cy="16" r="3" fill="#e2a13e"/>',
-   '<g transform="rotate(-28 12 12)"><path d="M5 7Q5 4 18 7L12 23Z" fill="#ed792d"/><path d="M12 7 6 2m6 5 1-7m0 7 6-5" stroke="#35703b" stroke-width="2.8"/><path d="M7 10h5m-2 5h4" stroke="#ba4e1b"/></g>',
-   '<path d="M4 20Q-2 1 22 2Q23 24 4 20" fill="#53915b"/><path d="M3 22 18 6m-7 9 1-8m-4 11 9-3" stroke="#bce9a0" stroke-width="1.7" fill="none"/>',
-   '<path d="M5 8C1 20 18 26 20 10Q19 3 12 6Q6 3 5 8" fill="#c44430"/><path d="M12 7Q16 0 20 3Q19 7 12 7" fill="#357141"/><path d="M8 10v4" stroke="#ffb28d" stroke-width="2" stroke-linecap="round"/>',
-   '<path fill="#8b3836" d="M3 12C3 0 22 0 22 11Q21 19 14 14Q10 10 11 18Q3 25 3 12"/><path d="M6 12Q8 5 14 6" stroke="#d1826c" stroke-width="1.5" fill="none"/>',
-   '<ellipse cx="12" cy="12" rx="8" ry="11" fill="#ffdf91" transform="rotate(42 12 12)"/><path d="M6 13h2m5-7h2m0 8h2" stroke="#c69046" stroke-width="2"/>',
-   '<path d="M8 1Q25 12 11 23Q-2 14 8 1" fill="#b06b39"/><path d="M8 5Q8 14 12 19" fill="none" stroke="#f3c080" stroke-width="1.8"/>',
-   '<path d="M3 19Q20 21 21 3L18 2Q16 14 2 15Z" fill="#ffc549" stroke="#996024" stroke-width="1.5"/>',
-   '<path d="M12 6Q24 1 21 16Q19 24 12 21Q1 24 3 10Q3 4 12 6" fill="#d9472f"/><path d="M12 8L10 1" stroke="#348153" stroke-width="3"/><path d="M7 10v5" stroke="#ffb28d" stroke-width="2.5"/>',
-   '<circle cx="12" cy="12" r="10" fill="#af5142" stroke="#7f392d" stroke-width="2"/><path d="M6 9h3m5 7h3m-9 1h2m4-10h2m-5 5h2" stroke="#ffd5aa" stroke-width="2.5"/>',
-   '<path d="M2 20V9Q12 -3 22 9V20Z" fill="#89512d" stroke="#5d351e" stroke-width="2"/><path d="M6 10l2 2m4-6v3m2 6 3-2M7 16h3" stroke="#f8d49b" stroke-width="2"/>'
-  ];
-  const menu=[
-   [[0,2,1,3],[4,7,8,6]], [[0,3,0,3],[9,10,9,10]], [[2,2,2,2],[8,7,11,8]],
-   [[1,1,1,1],[6,9,6,6]], [[0,3,12,0],[4,11,13,4]]
-  ][index];
-  const patterns=menu.map((icons,j)=>`<pattern id="wdFood${j}" patternUnits="userSpaceOnUse" width="96" height="48" patternTransform="scale(${index===3 && !j ? .48 : 1})">
-   <rect width="96" height="48" fill="${j?'#d7e8ba':'#f3d09d'}"/>
-   ${[...icons,icons[2],icons[3],icons[0],icons[1]].map((id,i)=>`<g transform="translate(${i%4*24} ${i<4?0:24}) rotate(${i%2?14:-15} 12 12)">${symbols[id]}</g>`).join('')}</pattern>`).join('');
-  const vessels=rows.map(({ml},i)=>{
-   const height=150*ml/ceiling,x=i?266:14;
-   return `<rect x="${x}" y="10" width="160" height="150" fill="#fff"/><rect x="${x}" y="${160-height}" width="160" height="${height}" fill="url(#wdFood${i})"/>
-   <path d="M${x} 8v152h160V8" stroke="${i?'#37775c':'#956137'}" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M${x} ${160-height}h160" stroke="${i?'#37775c':'#956137'}" stroke-width="2"/>`
-  }).join('');
-  const ticks=[0,.5,1].map(t=>`<path d="M175 ${160-t*150}h10m70 0h10" stroke="#94a69e" stroke-width="2"/><text x="220" y="${165-t*150}" fill="#405d53" text-anchor="middle" font-size="15">${t?F(ceiling*t,0)+' ml':'0'}</text>`).join('');
-  return `<svg aria-hidden="true" viewBox="0 0 440 171"><defs>${patterns}</defs>${vessels}${ticks}</svg>`
- }
+ const dayPhotos=[
+  ['tag','Links Käse- und Salamibrote, Pestonudeln und Schokolade. Rechts Hafer mit Banane, Kartoffeln mit Bohnen, Quarkbrote mit Gemüse, Apfel und Mandeln.'],
+  ['fruehstueck','Zwei Glasschüsseln mit Käsebrot links und Haferflocken, Skyr, Banane und Mandeln rechts.'],
+  ['mittag','Links eine teilweise mit Pestonudeln gefüllte Glasschüssel. Rechts eine volle Schüssel mit Kartoffeln, Kidneybohnen, Paprika und Quark.'],
+  ['snack','Links ein Stück Vollmilchschokolade, rechts ein Apfel mit Mandeln auf gleich großen Tellern.'],
+  ['abend','Zwei Weißbrote mit Salami und Käse links, drei Vollkornbrote mit Quark, Möhren und Paprika rechts.']
+ ];
  function dayView(index){
   const rows=index===0?dayTotals:days.map(side=>side[index-1]);
   const titles=[['Weißbrot & Co.','Vollkorn & Gemüse'],['Käsebrot','Hafer & Skyr'],['Nudeln & Pesto','Kartoffeln & Bohnen'],['Schokolade','Apfel & Mandeln'],['Salamibrot','Quark & Gemüse']][index];
   const unit=v=>v<1000?F(Math.round(v/10)*10,0)+' ml':F(v/1000)+' l';
   const pair=fn=>'<div class="daySides">'+rows.map(fn).join('')+'</div>';
   for(let j=0;j<=4;j++)$('dayView'+j).setAttribute('aria-pressed',String(index===j));
+  const [file,alt]=dayPhotos[index],src='portionen-'+file+'.webp';
+  const maxMl=Math.max(...rows.map(r=>r.ml));
   markup('dayFigure',`<div class="dayClaim"><b>Je ${F(rows[0].kcal,0)} kcal</b> · rechts etwa <b>${F(rows[1].ml/rows[0].ml)}-mal</b> so viel Volumen</div>`+
-   pair((r,j)=>`<div><span>${titles[j]}</span><strong>≈ ${unit(r.ml)}</strong></div>`)+dayVessels(rows,index)+
-   pair(r=>`<div><b>${F(r.grams,0)} g Essen</b><small>${F(r.food/r.grams,2)} kcal/g</small><small>${F(r.drink,0)} kcal aus Getränken</small></div>`));
+   pair((r,j)=>`<div><span>${titles[j]}</span></div>`)+
+   `<a class="dayPhoto" href="${src}" target="_blank" rel="noopener" title="Bild in voller Größe öffnen">
+     <img src="${src}" alt="${alt}" width="1536" height="1024" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true">
+     <span>Vergrößern ↗</span></a>`+
+   pair(r=>`<div><strong>≈ ${unit(r.ml)}</strong>
+    <span class="dayGauge" aria-hidden="true"><i style="width:${100*r.ml/maxMl}%"></i></span>
+    <b>${F(r.grams,0)} g Essen</b><small>${F(r.food/r.grams,2)} kcal/g</small><small>${F(r.drink,0)} kcal aus Getränken</small></div>`));
   markup('dayMeals',dayNames.map((name,i)=>index && index!==i+1 ? '' : `<div class="dayLabel">${name} · je ${F(days[0][i].kcal,0)} kcal</div><div class="dayPair">${days.map(side=>`<div>${side[i].labels}${side[i].drinkName?'<b>+ '+side[i].drinkName+'</b>':''}</div>`).join('')}</div>`).join(''));
  }
  markup('dayNeed',`<b>Beispiel für 70 kg · rund ${F(dailyNeed,0)} kcal am Tag</b><br>Frau, 40 Jahre, überwiegend sitzend · ${F(dailyNeed/1.5,0)} kcal in Ruhe × Aktivitätsfaktor 1,5. Beide Beispiele decken diesen geschätzten Tagesbedarf.`);
