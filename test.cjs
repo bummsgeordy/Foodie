@@ -7,7 +7,7 @@ const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
-const defaultValues={dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdGi:50,wdCarb:30,wdKcal:42,wdMl:330,dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -17,6 +17,41 @@ const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
 const env={console,document,events,setTimeout(){},clearTimeout(){},window:{addEventListener(){},scrollTo(){}},location:{hash:''},innerWidth:1000,assert};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
+{
+ const e=explorer;
+ const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};
+ assert.equal(e.order.length,20);
+ for(const n of e.order){
+  location.hash='#visualisierungen/'+n;route();valid(n,e.draw(n));
+  const controls=e.draw(n).controls;
+  for(const [,key,options] of controls.matchAll(/<select data-v="([^"]+)">([\\s\\S]*?)<\\/select>/g)){
+   for(const [,value] of options.matchAll(/value="([^"]+)"/g)){
+    e.choose(key,value);valid(n,e.draw(n));
+   }
+  }
+  delete e.cfg[n];
+ }
+ for(const i of [0,1,2,3,4])for(const j of [0,1,2])for(const basis of ['600','portion']){
+  e.cfg[11]={dish:i,variant:j,basis,factor:0};valid(11,e.draw(11));
+  e.cfg[12]={dish:i,a:j,b:(j+1)%3,basis};valid(12,e.draw(12));
+ }
+ for(const first of portionGroups.beil.ids)for(const second of portionGroups.trocken.ids)for(const x of [0,44,100]){
+  e.cfg[13]={first,second,x};valid(13,e.draw(13))
+ }
+ for(const g of Object.values(portionGroups)){
+  const rows=g.ids.map(id=>e.data(id,g.m)),front=e.frontier(rows);
+  for(const a of front)assert.ok(!rows.some(b=>b.protein>=a.protein&&b.cost<=a.cost&&(b.protein!==a.protein||b.cost!==a.cost)));
+  assert.ok(front.length);
+ }
+ for(const p of [37935,38681,41255,45895,38285])for(const v of [38205,37929,38203]){
+  const a=weightPage.plate(p,v,0),b=weightPage.plate(p,v,80);
+  assert.ok(a.e>b.e&&a.b>b.b&&b.ratio>0);
+  assert.equal(b.foods.reduce((s,f)=>s+f.m,0),400);
+ }
+ location.hash='#abnehmen';route();assert.match($('wdOutput').innerHTML,/139 kcal/);assert.match($('wdMath').innerHTML,/15,00/);
+ location.hash='#start';route();
+}
+
 assert.equal(aaRows.length,90);assert.equal(envRows.length,27);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);

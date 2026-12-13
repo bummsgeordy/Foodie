@@ -8,6 +8,11 @@ Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
 
+## Neu am 13. Dezember 2026
+
+- [20 interaktive Grafiken](https://bummsgeordy.github.io/Foodie/#visualisierungen) · Blättere zwischen den Fragen oder wähle direkt eine Grafik. Auf dem Handy öffnet „Grafik anpassen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://bummsgeordy.github.io/Foodie/#visualisierungen/03), die [15 Rezeptvarianten](https://bummsgeordy.github.io/Foodie/#visualisierungen/07) oder den [Aminosäuren-Mix](https://bummsgeordy.github.io/Foodie/#visualisierungen/13). Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
+- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Vergleiche zwei gleich schwere Brotzeiten. Ändere Gemüse, Proteinquelle und Brotmenge und prüfe dabei Energiedichte, Ballaststoffe und Protein. Ein Getränkerechner und ein Beispiel zur glykämischen Last ergänzen die Seite. Für die Beispiele gelten frei veränderbare Annahmen.
+
 ## Gleiche Portion oder gleiche Proteinmenge?
 
 - [Portionsvergleich](https://bummsgeordy.github.io/Foodie/#portionen) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.

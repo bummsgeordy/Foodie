@@ -293,3 +293,18 @@ Der EF-Score ist ein modellierter Umweltindikator. Ab einem DQR von 3 wird die h
 Die beiden Kurvenfelder bleiben linear und starten im Ursprung. Der Energieanstieg je Gramm Protein ist E / P in kcal, der Klimaanstieg 100 × C / P in g CO₂e. Die maximale sichtbare Proteinmenge X multipliziert mit dem größten sichtbaren Anstieg bestimmt den höchsten Endpunkt. Die y-Achse lässt darüber mindestens 7,5 % Luft und rundet auf vier bis sechs passende Teilintervalle. Die Klimagrafik wechselt ab 1.000 g am höchsten Endpunkt zu kg. Beim Ausblenden eines Ausreißers ändern sich beide Skalen. Die Ergebniskarten bleiben verfügbar.
 
 Die Automatik wählt eine zur Zielmenge passende Obergrenze. Bei festen Bereichen ist die x-Achse unabhängig vom Schieberegler. Fehlende Klimawerte erzeugen keine Linie. Die berechneten Mengen zum Erreichen eines Proteinziels können weit über typischen Portionen liegen.
+
+## Interaktive Grafiken und Gewichtsabnahme · 13. Dezember 2026
+
+Die 20 Grafiken verwenden dieselben Datensätze, Preisänderungen, Portionsgruppen und Rechenfunktionen wie die übrigen Seiten. Die Nummern entsprechen dem Ideenatlas. Ein Gruppenwechsel lädt passende Mengen. Vergleiche gleicher Proteinmengen sind Rechenbeispiele. Änderungen werden vor dem Runden berechnet.
+
+- **01, 03, 06, 27, 42** · Beim Rangvergleich zählt die Reihenfolge. Auf der Pareto-Grenze liegt eine Zutat, wenn es in der Gruppe keine andere mit höchstens dem gleichen Preis und mindestens ebenso viel Protein gibt, die in mindestens einem Merkmal strikt besser ist. Bei Gleichstand bleiben alle gleichwertigen Optionen erhalten.
+- **05, 33, 36, 40** · Die Felder zeigen je ein Gramm Protein. Die Spiegelbalken haben pro Zeile eine gemeinsame Skala. Die Spanne ist Maximum minus Minimum. Fixierte Snacks stehen vor den übrigen sortierten Kacheln.
+- **07, 11, 12** · Die gemeinsame Bezugsgröße ist eine Rezeptportion oder eine auf 600 kcal skalierte Menge. Im Wasserfall verändert der Regler danach nur den Beitrag der gewählten Zutat. Wo Angaben fehlen, werden Teilsummen markiert und Differenzen unterdrückt. Die relative Änderung beträgt 100 × (neu − alt) / alt bei einem Ausgangswert ab 0,01 in der jeweiligen Einheit.
+- **13, 15, 16, 18** · Für die Mischung werden die Aminosäuremengen der trockenen Zutaten addiert und auf ihr gemeinsames Protein bezogen. Die Getränkegläser vergleichen gleiches Gewicht. Die parallelen Balken verwenden für beide Nährstoffe dieselbe Skala in Gramm.
+- **19, 21, 23, 48** · Die Umweltvergleiche beruhen auf AGRIBALYSE, die Phasenmatrix separat auf dem deutschen Warenkorb des UBA. Flächen sind proportional zum Indikator. Der DQR läuft von 1 bis 5. Die Marke 3 ist eine redaktionelle Orientierung.
+
+Bei der Brotzeit ergeben 120 g Proteinquelle, 120 g Roggenvollkornbrot, 150 g Gemüse und 10 g Rapsöl genau 400 g. Jedes entfernte Gramm Brot wird durch ein Gramm Gemüse ersetzt. Die Ringe entsprechen Gewichtsanteilen. Energiedichte = kcal / 400 g. Proteindichte = 100 × Protein in g / kcal. Getränke bleiben separat. Die Beispielrechnung zum Wasserwechsel multipliziert die Etikettangabe mit der Trinkmenge und teilt durch 100. Sie erlaubt keine Prognose des Gewichtsverlaufs.
+
+Die glykämische Last ist der glykämische Index multipliziert mit den Gramm verfügbaren Kohlenhydraten pro Portion und geteilt durch 100. Beide Eingaben sind Beispiele und keinem konkreten Gericht zugeordnet. Die verlinkten Empfehlungen und Übersichtsarbeiten stehen auf der [Seite zur Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen).
+
