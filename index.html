@@ -522,7 +522,6 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 .vxlink{display:inline;padding:0;min-height:28px;text-align:inherit;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--green);font-size:inherit;overflow-wrap:anywhere}
 .vxdet{margin:12px 0;border-top:1px solid var(--line);font-size:.94rem}
 .vxdet summary{font-weight:650;padding:12px 0;color:#205943}.vxdet p,.vxlearn p,.vxdrink p{margin-bottom:10px}
-.vxunits{display:flex;gap:4px;margin:-8px 0 18px}.vxunits i{flex:1;aspect-ratio:1;max-width:30px;border-radius:4px;background:linear-gradient(to right,#08745e var(--part),#e2ebe6 var(--part))}
 .vxdish{border-bottom:1px solid var(--line);padding:10px 0;font-size:.93rem}.vxdish>a,.vxdish>.vxlink{width:23%;text-align:left;font-weight:650}.vxdish>div{flex:1;min-width:0}.vxvals{font-size:.86rem;gap:4px;flex-wrap:wrap}
 .vxline b{flex:none;font-size:.91rem;min-width:75px;text-align:right}
 .vxwater>div{display:grid;grid-template-columns:30% 1fr auto;align-items:center;gap:9px;font-size:.87rem;border-bottom:1px solid var(--line);padding:6px 0}
@@ -539,7 +538,6 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 .vxsquares>div>div{width:95%;aspect-ratio:1;display:grid;align-items:end;justify-items:center;border-bottom:1px solid var(--line)}.vxsquares i{aspect-ratio:1;background:#33756e}
 .vxmatrix>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px;border:1px solid transparent;border-radius:10px}.vxmatrix b{grid-column:1/-1;font-size:.89rem}.vxmatrix .vxsel{border-color:var(--green)}
 .vxmatrix button{display:block;padding:3px 0;font-size:.9rem;border:0;border-radius:7px}.vxmatrix small{display:block;font-size:.74rem}
-.vxzoom{display:grid;text-align:center;margin:15px auto 23px}.vxzoom strong{font-size:clamp(2rem,4vw,4.7rem);line-height:1.2;letter-spacing:-.04em;color:var(--green)}
 .vxdrink{background:#123e36;color:#fff;grid-template-columns:1.3fr 1fr;align-items:center}
 .vxdrink h2{color:#fff}.vxdrink .eyebrow,.vxdrink strong{color:#d1ef9c}.vxdrink label,.vxdrink small,.vxdrink p{color:#e6f4ef}
 .vxdrink strong{display:block;font-size:1.28rem}.vxdrink>div+div{background:#225348;border-radius:16px;padding:18px}.vxinputs label{flex:1}.vxinputs input,.vxinputs select{color:#123e36;margin:5px 0 2px}.vxdrink small{font-size:.82rem;display:block;margin:3px 0 10px}
@@ -634,6 +632,73 @@ table.vxt{width:100%;min-width:0;font-size:.92rem;background:transparent;table-l
 }
 .wdDose{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;margin:12px 0;font-size:.9rem}
 .wdDose .wdTrack{background:#d2e3da}
+</style>
+<style>
+.vxmain{container-type:inline-size}
+.vxSpread,.vxSpreadLine,.vxAmounts,.vxDishLine,.vxTrioHead,.vxGoals,.vxRank{display:grid;align-items:center;gap:12px}
+.vxSpread,.vxRank,.vxTrio{padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.vxSpread{grid-template-columns:24% 1fr}
+.vxSpread small{display:block;color:#546960}
+.vxSpread .vxlink,.vxRank .vxlink{text-align:left;font-weight:650;justify-self:start;hyphens:auto}
+.vxSpreadLine{grid-template-columns:4.7rem minmax(0,1fr) 5rem;line-height:1.9}
+.vxSpreadLine b,.vxRank b{text-align:right;white-space:nowrap}
+.vxunits{display:flex;gap:3px;height:15px}
+.vxunits i{flex:1;background:linear-gradient(to right,#08745e var(--part),#e2ebe6 var(--part));border-radius:3px}
+.vxSwapTop,.vxSwapNote{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vxSwapTop b{font-size:1.08rem;color:var(--green)}
+.vxSwapNote{justify-content:flex-end;margin-top:14px;font-size:.81rem;color:#315549}
+.vxSwapNote i{width:clamp(50px,20%,130px);background:linear-gradient(90deg,hsl(150 53% 95%),hsl(150 53% 60%));height:10px;border-radius:4px}
+.vxSwapTable .vxscroll{margin-top:5px}
+.vxSwapTable th:first-child{width:26%}
+.vxSwapTable tr>*:last-child{text-align:center;width:25%}
+.vxDiff{background:#edf0ee;color:#344d45;border-radius:9px;display:grid;place-items:center;line-height:1.3;padding:8px 3px;font-size:.92rem}
+.vxDiff[data-effect=better]{color:#07392c}.vxDiff[data-effect=worse]{color:#7a370e}
+.vxDiff small{font-size:.8em}.vxDiff b{white-space:nowrap}
+.vxGoals{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:7px}
+.vxGoals .vxstat{justify-content:flex-start;padding:12px 9px;hyphens:auto;border:1px solid var(--line);color:var(--ink);font-size:.86rem}
+.vxGoals small{font-size:.83rem;line-height:1.3}.vxGoals small span{white-space:nowrap}
+.vxGoals strong{font-size:clamp(.95rem,2.7cqw,1.29rem);letter-spacing:-.03em}
+.vxGoals button[aria-pressed=true]{border:2px solid #176345;padding:11px 8px}
+.vxGoals button:hover{background:#e5efdf}
+.vxRankTitle{margin:24px 0 6px;font-size:1.13rem}
+.vxRank{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 5.3rem;padding:6px 0}
+.vxRank .vxbar{border-radius:4px}
+.vxTrio{padding:0 0 12px;margin-bottom:20px}
+.vxDishLine,.vxTrioHead{grid-template-columns:5rem minmax(0,1fr) minmax(17rem,46%);min-height:44px}
+.vxTrioHead{background:#f0f5ef;border-radius:8px;padding:4px 0}
+.vxTrioHead a{grid-column:span 2;font-size:1rem;font-weight:700;padding-left:9px}
+.vxAmounts{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;font-size:.84rem;text-align:center;line-height:1.35}
+.vxRail{position:relative;height:36px;margin:0 7px}
+.vxRail:before,.vxRail em{position:absolute;background:#e1eae5;height:3px;top:17px;border-radius:3px}
+.vxRail:before{content:"";width:100%;left:0}
+.vxRail em{background:#82988e}
+.vxRail i{position:absolute;transform:translateX(-50%);line-height:14px;font-size:14px;font-style:normal;text-shadow:0 0 2px white}
+.vxRail i:first-of-type:after,.vxRail i:last-of-type:before{content:"";position:absolute;left:50%;width:1px;height:6px;background:currentColor}
+.vxRail i:first-of-type:after{top:12px}.vxRail i:last-of-type:before{bottom:12px}
+@container(max-width:640px){
+ .vxGoals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vxGoals .vxstat:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;text-align:left}
+ .vxGoals .vxstat:last-child strong{grid-row:1/3;grid-column:2;align-self:center;text-align:right}
+ .vxGoals small{font-size:.8rem}
+ .vxRank{grid-template-columns:1.25fr 1fr 4.7rem;font-size:.84rem;gap:7px}
+ .vxDishLine,.vxTrioHead{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px 0}
+ .vxDishLine{grid-template-columns:4.6rem minmax(0,1fr);font-size:.84rem;border-top:1px solid #edf2ef}
+ .vxTrioHead a,.vxDishLine .vxAmounts{grid-column:1/-1}
+ .vxAmounts{font-size:clamp(.75rem,3.8cqw,.87rem)}
+ .vxSpread{grid-template-columns:minmax(0,1fr);gap:5px}
+ .vxSpread>div:first-child{display:flex;align-items:center;gap:8px}
+ .vxSpreadLine{font-size:.86rem;gap:5px;grid-template-columns:4.3rem minmax(0,1fr) 4.5rem}
+ .vxSwapTable .vxt tr>*{font-size:.8rem;padding:7px 3px;hyphens:auto}
+ .vxSwapTable .vxDiff{font-size:.81rem}
+}
+@container(max-width:390px){
+ .vxSwapTable .vxt tr>*:last-child{width:28%}
+ .vxSwapTable .vxt tr>*:first-child{width:23%}
+ .vxSwapTable .vxDiff{font-size:.74rem;white-space:normal}
+ .vxSwapTable .vxDiff b{white-space:normal}
+ .vxSwapNote{justify-content:space-between;gap:4px;font-size:.74rem}
+ .vxAmounts{font-size:.76rem}
+}
 </style>
 </head>
 <body><header><div class="wrap top"><a class="brand" href="#start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Protein &amp; Klima</a>
@@ -2546,11 +2611,11 @@ $('pfMatrix').onclick=e=>{
 
 // Visualisierungen und Gewichtsabnahme nutzen dieselben Eingabedaten wie die Fachseiten.
 const explorer=(()=>{
-const titles={1:'Wer liegt vorne?',3:'Viel Protein für wenig Geld',5:'Protein auf dem Brot',6:'Eine Zutat tauschen',7:'Fünf Gerichte, drei Wege',11:'Das Salz steckt schon drin',12:'Ein Tausch mit Nebenwirkungen',13:'Wann ergänzen sich die Proteine?',15:'Der engste Punkt',16:'Gleiches Glas, anderes Calcium',18:'Ähnlich viel Protein, mehr Ballaststoffe?',19:'Was steckt im Umweltwert?',21:'In welcher Phase entsteht was?',23:'Wie groß ist der Abstand?',27:'Was kosten 10 g Protein?',33:'Was ändert der Brotbelag?',36:'Wann ist der Unterschied klein?',40:'Eine Handvoll im Vergleich',42:'Was ist dir wichtig?',48:'Wie sicher sind die Umweltdaten?'};
-const topics=[['Vergleichen',[1,3,6,27,42]],['Brot & Snacks',[5,33,36,40]],['Gerichte',[7,11,12]],['Nährstoffe',[13,15,16,18]],['Umwelt',[19,21,23,48]]];
+const titles={1:'Wer liegt vorne?',3:'Viel Protein für wenig Geld',5:'Protein auf dem Brot',6:'Eine Zutat tauschen',7:'Fünf Gerichte, drei Wege',11:'Das Salz steckt schon drin',12:'Ein Tausch mit Nebenwirkungen',13:'Wann ergänzen sich die Proteine?',15:'Der engste Punkt',16:'Gleiches Glas, anderes Calcium',18:'Ähnlich viel Protein, mehr Ballaststoffe?',19:'Was steckt im Umweltwert?',21:'In welcher Phase entsteht was?',23:'Wie groß ist der Abstand?',27:'Was kosten 10 g Protein?',33:'Was ändert der Brotbelag?',40:'Eine Handvoll im Vergleich',42:'Was ist dir wichtig?',48:'Wie sicher sind die Umweltdaten?'};
+const topics=[['Vergleichen',[1,3,6,27,42]],['Brot & Snacks',[5,33,40]],['Gerichte',[7,11,12]],['Nährstoffe',[13,15,16,18]],['Umwelt',[19,21,23,48]]];
 const order=topics.flatMap(t=>t[1]);
 const colors=['#096858','#bf542b','#5262a0','#8b5e91'],dyes=['#7155a3','#007862','#ba4a22'];
-const cfg={},fixed={5:'brot',16:'getr',33:'brot',36:'brot',40:'knabb'},groups=portionGroups;
+const cfg={},fixed={5:'brot',16:'getr',33:'brot',40:'knabb'},groups=portionGroups;
 const entries=o=>Object.entries(o),opts=a=>Object.fromEntries(a.map(([k,v])=>[k,v])),sum=a=>a.reduce((s,n)=>s+n,0);
 const names=ids=>opts(ids.map(i=>[i,footprintFR[i]?.name||find(i).n]));
 const forDish=i=>Object.fromEntries(menus[i].variants.map(([v],j)=>[j,stylesOfDiet[j]+' · '+v]));
@@ -2604,7 +2669,7 @@ function draw(n){
  const single=[7,11,12,13,21].includes(n);
  let gkey=fixed[n]||([18].includes(n)?'huelsen':'haupt');
  if(!single&&!fixed[n])gkey=select('group','Vergleichsgruppe',opts(entries(groups).map(([k,g])=>[k,g.label])),gkey);
- const g=groups[gkey],m=single||[1,15,27,48].includes(n)?g.m:+select('m',fixed[n]?g.label+' · je Portion':'Je Portion',opts(g.sizes.map(m=>[m,m+' g'])),g.m);
+ const g=groups[gkey],m=single||[1,15,27,48].includes(n)?g.m:+select('m',fixed[n]?g.label+' · je Portion':'Je Portion',opts(g.sizes.map(m=>[m,m+' g'])),n===42&&gkey==='haupt'?100:g.m);
  const rows=g.ids.map(i=>data(i,m));
 
  const selectId=(k,label,i)=>select(k,label,names(g.ids),g.ids[i]);
@@ -2642,17 +2707,36 @@ function draw(n){
   why=r.name+' · '+value(r.cost,'cost')+' für '+value(r.protein,'protein')+' Protein. '+(better.length?'Günstiger oder proteinreicher, ohne beim anderen Wert schlechter abzuschneiden · '+better.map(t=>t.name).join(', ')+'. ':'Keine Alternative ist in einem der beiden Merkmale besser und im anderen mindestens gleich gut.');
   more+=' Tippe auf einen Punkt. Die gestrichelte Linie verbindet die besten Kombinationen aus Preis und Protein. Punkte können sich überdecken. '+price;
  }else if(n===5){
-  const list=rows.slice().sort((a,b)=>b.protein-a.protein);
-  out=cells(list,r=>detailBox(r.name+' · '+value(r.protein,'protein',2),F(r.p,2)+' g Protein je 100 g × '+m+' / 100 = '+value(r.protein,'protein',2))+`<div class="vxunits" aria-hidden="true">${cells(Array.from({length:Math.ceil(list[0].protein)}),(_,i)=>`<i style="--part:${Math.min(1,Math.max(0,r.protein-i))*100}%"></i>`)}</div>`);
-  why='Ein volles Feld entspricht einem Gramm Protein auf der Scheibe. Tippe auf einen Belag für den Rechenweg.';
+  const ks=['protein','e','cost'],k=select('key','Sortieren nach', {protein:'Am meisten Protein',e:'Wenigste Kalorien',cost:'Niedrigster Preis'},'protein');
+  const list=rows.slice().sort((a,b)=>k==='protein'?b[k]-a[k]:a[k]-b[k]);
+  const maxima=ks.map(key=>Math.max(...list.map(r=>r[key])));
+  out=cells(list,r=>{
+   const units=cells(Array.from({length:Math.ceil(maxima[0])}),(_,i)=>`<i style="--part:${Math.min(1,Math.max(0,r.protein-i))*100}%"></i>`);
+   const lines=cells(ks,(key,i)=>`<div class="vxSpreadLine"><span>${dims[key][0]}</span><div aria-hidden="true">${i?bar(r[key],maxima[i],colors[i]):'<div class="vxunits">'+units+'</div>'}</div><b>${value(r[key],key,i?dims[key][2]:2)}</b></div>`);
+   return `<article class="vxSpread"><div>${point(r)}<small>${m} g Belag</small></div><div>${lines}</div></article>`
+  });
+  why='Ein ganzes grünes Feld steht für 1 g Protein. Vergleiche die orangefarbenen Energiebalken und die blauen Preisbalken jeweils untereinander.';
+  more+=' Jede Kennzahl hat für alle Beläge dieselbe Skala ab null. Tippe auf einen Belag für die Nährwerte. '+price;
  }else if(n===6){
   const [a,b]=pair(gkey==='haupt'?4:0,gkey==='haupt'?0:1);
   const ks=['protein','e','cost','b','s','quality','ef'];
-  out='<button data-vswap>⇄ Tausch umkehren</button>'+tbl(['Merkmal',point(a),point(b),'Änderung'],ks.map(k=>[dims[k][0],value(a[k],k),value(b[k],k),a[k]==null||b[k]==null?'k. A.':delta(b[k]-a[k],dims[k][2])+' '+(k==='quality'?'Pp.':dims[k][1])]));
-  why=a.name+' → '+b.name+' bei '+m+' g. Die Portion verändert sich um '+delta(b.protein-a.protein)+' g Protein und '+delta(b.cost-a.cost,2)+' €.';
-  more+=' Pp. = Prozentpunkte. '+price+' '+env+' '+aaNote;
+  const change=k=>{
+   const x=a[k],y=b[k];
+   if(x==null||y==null)return '<span class="vxDiff">k. A.</span>';
+   const diff=y-x;
+   if(Math.abs(diff)<1e-10)return '<span class="vxDiff">gleich</span>';
+   const better=['protein','b','quality'].includes(k)?y>x:y<x;
+   const intensity=Math.abs(diff)/Math.max(x,y);
+   const unit=k==='quality'?'Pp.':dims[k][1];
+   const shade=better?`hsl(150 53% ${95-35*intensity}%)`:'hsl(30 94% 93%)';
+   return `<span class="vxDiff" data-effect="${better?'better':'worse'}" style="background:${shade}"><b>${delta(diff,dims[k][2])} ${unit}</b><small>${better?'günstiger':'ungünstiger'}</small></span>`
+  };
+  out=`<div class="vxSwapTop"><b>${a.name} → ${b.name}</b><button data-vswap>⇄ Tausch umkehren</button></div>
+   <div class="vxSwapNote"><span>Günstiger</span><i aria-hidden="true"></i><span>Deutlich günstiger</span></div>
+   <div class="vxSwapTable">`+tbl(['Je '+m+' g',point(a),point(b),'Änderung'],ks.map(k=>[k==='ef'?'Umwelt (EF)':k==='quality'?'Amino&shy;säuren&shy;score':k==='b'?'Ballast&shy;stoffe':dims[k][0],value(a[k],k),value(b[k],k),change(k)]))+'</div>';
+  why='Grün markiert mehr Protein oder Ballaststoffe, einen höheren Aminosäurenscore sowie weniger Kalorien, Kosten, Salz oder Umweltbelastung. Orange zeigt die Gegenrichtung.';
+  more+=' Die Grünstärke zeigt die Differenz im Verhältnis zum größeren der beiden Werte. Die Unterschiede sind vor dem Runden berechnet. Jedes Merkmal zählt für sich. Grau bedeutet Gleichstand oder fehlende Daten (k. A.). Pp. = Prozentpunkte. '+price+' '+env+' '+aaNote;
  }
-
  else if([7,11,12].includes(n)){
   const basis=select('basis','Bezugsgröße',{portion:'Eine Rezeptportion',600:'Je 600 kcal'},'portion');
   hint=basis==='600'?'Auf 600 kcal normiert':'Je Rezeptportion';
@@ -2660,16 +2744,26 @@ function draw(n){
   src=linkTo('gerichte'+(n===7?'':'/'+d.slug),'Rezepte & Mengen');
   const get=j=>recipe(dish,j,basis);
   if(n===7){
-   const k=select('metric','Kennzahl',metrics('cost protein b e s f co'),'cost');
+   const extra=select('metric','Zusätzliche Zeile',{none:'Keine',...metrics('b s f co')},'none');
+   const keys=['cost','e','protein'];if(extra!=='none')keys.push(extra);
    const sets=menus.map((d,i)=>d.variants.map((v,j)=>recipe(i,j,basis)));
-   const vals=sets.map(set=>set.map(r=>dishVal(r,k))),max=scale(Math.max(...vals.flat()));
-   const glyph=(j,x,y)=>j===0?`<path d="M${x} ${y-6}l6 6 -6 6 -6 -6Z" fill="${dyes[0]}"/>`:j===1?dot(x,y,6,dyes[1]):`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${dyes[2]}"/>`;
-   out=cells(stylesOfDiet,(t,i)=>tag(['◆ ','● ','■ '][i]+t,dyes[i]))+cells(vals,(v,i)=>{
-    const x=t=>10+t/max*340;
-    return `<div class="vxdish"><a href="#gerichte/${menus[i].slug}">${menus[i].name} ↗</a><div>${svg(360,46,line(10,23,350,23,'#d7e5df',2)+line(x(Math.min(...v)),23,x(Math.max(...v)),23,'#77958a',3)+cells(v,(t,j)=>line(x(t),23,x(t),9+j*14,dyes[j],1.3)+glyph(j,x(t),9+j*14)),menus[i].name)}<div class="vxvals">${cells(v,(t,j)=>`<b style="color:${dyes[j]}">${['◆','●','■'][j]} ${value(t,k)}${gap(sets[i][j],k)}</b>`)}</div></div></div>`
-   });
-   why=dims[k][0]+' auf derselben Skala von 0 bis '+value(max,k)+'. Der Abstand zeigt den Unterschied zwischen den Rezepten.';
-   more=(k==='cost'?price:'')+(sets.flat().some(r=>gap(r,k))?' * Teilsumme. Mindestens eine Zutat hat keine Daten. Die Rezeptseite zeigt die Lücken.':' Die drei Werte stehen immer in derselben Reihenfolge.');
+   const maxima=Object.fromEntries(keys.map(k=>[k,scale(Math.max(...sets.flat().map(r=>dishVal(r,k))))]));
+   const symbols=['◆','●','■'];
+   const dishLine=(set,k)=>{
+    const xs=set.map(r=>100*dishVal(r,k)/maxima[k]),lo=Math.min(...xs),hi=Math.max(...xs);
+    const marks=cells(xs,(x,j)=>`<i style="left:${x}%;color:${dyes[j]};top:${j*11}px">${symbols[j]}</i>`);
+    const labels=cells(set,(r,j)=>`<b style="color:${dyes[j]}"><span aria-hidden="true">${symbols[j]}</span> ${k==='co'?fmt(dishVal(r,k),2):value(dishVal(r,k),k)}${gap(r,k)}</b>`);
+    return `<div class="vxDishLine"><span>${k==='co'?'Klima<br>kg CO₂e':dims[k][0]}</span>
+      <div class="vxRail" aria-hidden="true"><em style="left:${lo}%;width:${hi-lo}%"></em>${marks}</div>
+      <div class="vxAmounts">${labels}</div></div>`
+   };
+   out=cells(sets,(set,i)=>`<article class="vxTrio">
+    <div class="vxTrioHead"><a href="#gerichte/${menus[i].slug}">${menus[i].name} ↗</a>
+    <div class="vxAmounts">${cells(stylesOfDiet,(t,j)=>`<b style="color:${dyes[j]}">${symbols[j]} ${t}</b>`)}</div></div>
+    ${cells(keys,k=>dishLine(set,k))}
+   </article>`);
+   why='Gleiche Skala je Kennzahl für alle fünf Gerichte. Je weiter rechts der Punkt liegt, desto höher der Wert. '+keys.map(k=>dims[k][0]+' bis '+value(maxima[k],k)).join(' · ')+'.';
+   more=price+(extra!=='none'&&sets.flat().some(r=>gap(r,extra))?' * Teilsumme. Mindestens eine Zutat hat keine Daten. Die Rezeptseite zeigt die Lücken.':'');
   }else if(n===11){
    const j=+select('variant','Rezept',forDish(dish),1),r=get(j);
    const sorted=r.fs.map(f=>({...f,v:calc(f,'s')})).sort((a,b)=>b.v-a.v);
@@ -2766,12 +2860,6 @@ function draw(n){
   out=grid(stat(point(a),F(a.m)+' g')+stat(point(b),F(b.m)+' g'),2)+twoCols(a,b,['protein','e','cost','s','c'],true);
   why=same==='mass'?'Zwei Beläge mit gleichem Gewicht.':'Für '+value(a.protein,'protein')+' Protein braucht es '+F(b.m)+' g '+b.name+'. Das ist eine Rechenmenge.';
   more='Pro Zeile eine Skala. Die Balken beginnen innen. Die deutschen ifeu-Klimawerte enthalten Näherungen. „k. A.“ steht für fehlende Daten. '+price;
- }else if(n===36){
-  const k=select('key','Kennzahl',metrics('protein s cost e'),'protein'),d=+select('digits','Nachkommastellen',{1:'Eine',2:'Zwei',3:'Drei'},2);
-  const a=[0,1,3].map(i=>rows[i]),vs=a.map(r=>r[k]);
-  out='<div class="vxzoom"><small>'+dims[k][0]+' · Spanne</small><strong>'+value(Math.max(...vs)-Math.min(...vs),k,d)+'</strong></div>'+grid(cells(a,r=>stat(r.name,value(r[k],k,d))));
-  why='Die Spanne ist der Abstand zwischen dem kleinsten und dem größten Wert. Sie wird vor dem Runden berechnet.';
-  more='Kleine Unterschiede können im Alltag durch das Produkt oder die Scheibendicke verschwinden. Zusätzliche Dezimalstellen erhöhen die Messgenauigkeit nicht.';
  }else if(n===40){
   const k=select('key','Je Handvoll',metrics('protein b cost e s ef'),'protein');
   const a=rows.slice().sort((a,b)=>['cost','e','s','ef'].includes(k)?a[k]-b[k]:b[k]-a[k]);
@@ -2780,13 +2868,23 @@ function draw(n){
   why='Fixiere bis zu zwei Sorten vorn. Die übrigen sind nach '+dims[k][0]+(['cost','e','s','ef'].includes(k)?' aufsteigend':' absteigend')+' sortiert.';
   more+=' Erdnüsse sind botanisch Hülsenfrüchte. '+(k==='ef'?env:k==='cost'?price:'');
  }else if(n===42){
-  const k=select('key','Rangliste',metrics('protein cost ef'),'protein');
-  const sorted=k=>rows.filter(r=>r[k]!=null).sort((a,b)=>k==='protein'?b[k]-a[k]:a[k]-b[k]);
-  out=grid(cells(['protein','cost','ef'],(key,i)=>{
-   let a=sorted(key),f=a[0];return `<button data-vgoal="${key}" class="vxstat" aria-pressed="${key===k}"><small>${['Viel Protein','Kleiner Preis','Kleiner EF-Wert'][i]}</small><b>${a.filter(r=>r[key]===f[key]).map(r=>r.name).join(' · ')}</b><strong>${value(f[key],key)}</strong></button>`
-  }))+tbl(['Zutat',dims[k][0]],sorted(k).map(r=>[point(r),value(r[k],k)]));
-  why='Jedes Feld beantwortet genau eine Frage. Wähle eine davon, um die Reihenfolge aller Zutaten mit Daten zu sehen.';
-  more=env+' '+price;
+  const goals={protein:'Viel Protein',cost:'Kleiner Preis',ef:'Niedriger EF-Wert',e:'Wenig Energie',d:'Viel Protein je 100 kcal'};
+  const k=select('key','Rangliste',goals,'protein');
+  const higher=key=>key==='protein'||key==='d';
+  const sorted=key=>rows.filter(r=>r[key]!=null).sort((a,b)=>higher(key)?b[key]-a[key]:a[key]-b[key]);
+  const basis=key=>key==='d'?'je 100 kcal':'je '+m+' g';
+  const list=sorted(k),max=Math.max(0,...list.map(r=>r[k]));
+  hint=g.label+' · je '+m+' g und je 100 kcal';
+  out='<div class="vxGoals">'+cells(entries(goals),([key,goal])=>{
+   const ranked=sorted(key),f=ranked[0];
+   const name=ranked.filter(r=>r[key]===f[key]).map(r=>r.name).join(' · ');
+   return `<button data-vgoal="${key}" class="vxstat" aria-pressed="${key===k}" ${f?'':'disabled'}><small>${key==='d'?'Viel Protein':goal} <br><span>${basis(key)}</span></small><strong>${f?value(f[key],key):'k. A.'}</strong><b>${name}</b></button>`
+  })+'</div>';
+  out+=`<h3 class="vxRankTitle">${k==='d'?'Protein':k==='ef'?'Umweltbelastung (EF)':dims[k][0]} ${basis(k)}</h3>`+
+    cells(list,r=>`<div class="vxRank">${point(r)}${bar(r[k],max)}<b>${value(r[k],k)}</b></div>`);
+  if(list.length<rows.length)out+='<p class="fine">Ohne Daten für diese Kennzahl · '+rows.filter(r=>r[k]==null).map(r=>r.name).join(', ')+'</p>';
+  why='Wähle ein Ziel, um alle Zutaten danach zu sortieren. Die ersten vier Werte gelten für '+m+' g. Die letzte Karte vergleicht den Proteingehalt bei gleicher Energie (100 kcal).';
+  more=g.hint+' '+env+' Je weniger Umweltpunkte (µPt), desto geringer die modellierte Belastung. '+price;
  }else if(n===48){
   const mode=select('scope','Datensätze',{all:'Alle',high:'Nur DQR unter 3',warn:'DQR ab 3 oder fehlend'},'all');
   const list=rows.filter(r=>mode==='all'||(mode==='high'?r.a.dqr!=null&&r.a.dqr<3:r.a.dqr==null||r.a.dqr>=3)).sort((a,b)=>(a.a.dqr??6)-(b.a.dqr??6));
@@ -2812,14 +2910,13 @@ function display(onlyChart=false){
 const previews={
  1:['proteinrang','Protein nach Gewicht und Kalorien'],
  3:['preis-protein','Welche Zutaten lohnen sich?'],
- 6:['tausch','Rinderhack und Tofu im Vergleich'],
+ 6:['tausch','Was verbessert sich beim Tausch?'],
  27:['proteinpreis','Kosten für dasselbe Proteinziel'],
- 42:['prioritaeten','Protein, Preis oder Umwelt'],
- 5:['brot','Eiweiß je Scheibe und Belag'],
+ 42:['prioritaeten','Fünf Ziele im Vergleich'],
+ 5:['brot','Protein, Kalorien und Preis je Belag'],
  33:['belag','Cheddar und Räuchertofu'],
- 36:['unterschiede','Drei Beläge im Detail'],
  40:['handvoll','Nüsse und Kerne pro Portion'],
- 7:['mahlzeiten','Vegetarisch, vegan und omnivor'],
+ 7:['mahlzeiten','Preis, Kalorien und Protein je Rezept'],
  11:['salz','Salzbeitrag jeder Zutat'],
  12:['rezeptwechsel','Soja- und Rinderbolognese'],
  13:['proteinmix','Bulgur und Linsen mischen'],
@@ -2850,28 +2947,33 @@ function thumbnails(){
  preview[3]=line(8,7,8,66,'#95b3a8')+line(8,66,108,66,'#95b3a8')+cells(front,(r,i)=>i?line(xx(front[i-1]),yy(front[i-1]),xx(r),yy(r),green,2,'4 2'):'')+cells(main,r=>dot(xx(r),yy(r),4.4,front.includes(r)?green:rust));
  preview[6]=txt(24,18,'A','middle',green,13)+txt(92,18,'B','middle',rust,13)+txt(58,19,'→','middle',ink,18)+cells(['protein','b','cost'],(k,i)=>{
   const left=main[4][k],right=main[0][k],max=Math.max(left,right);
-  return cells([left,right],(v,j)=>rect(6+68*j,26+i*14,36,8,pale)+rect(6+68*j,26+i*14,36*v/max,8,colors[j]))+txt(58,35+i*14,right>left?'+':'−','middle',ink,15)
+  return cells([left,right],(v,j)=>rect(6+68*j,26+i*14,36,8,pale)+rect(6+68*j,26+i*14,36*v/max,8,colors[j]))+rect(47,24+i*14,22,12,(k==='cost'?right<left:right>left)?'#a4e7be':'#ffdfc5')+txt(58,34+i*14,right>left?'+':'−','middle',ink,13)
  });
  const costs=main.map(r=>r.cost/r.protein).sort((a,b)=>a-b);
  preview[27]=txt(16,43,'€','middle',ink,22)+cells([0,2,5,7,9],(j,i)=>rect(32,9+12*i,74*costs[j]/(costs[9]||1),8,i===0?rust:green));
- preview[42]=cells(['P','€','EF'],(t,i)=>rect(5+i*36,13,33,48,['#c7e7d2','#fae2ce','#dae6f4'][i],5)+txt(21+i*36,38,t,'middle',colors[i],14)+rect(12+36*i,47,19,4,colors[i]));
- preview[5]=cells(ranked(bread,'protein').reverse().slice(0,6), (r,i)=>repeat(8,j=>rect(11+12*j,6+11*i,9,8,pale)+rect(11+12*j,6+11*i,9*Math.max(0,Math.min(1,r.protein-j)),8,green,1)));
+ preview[42]=cells(['P','€','EF','kcal','P/kcal'],(t,i)=>{
+  const x=i<3?5+36*i:23+36*(i-3),y=i<3?6:39;
+  return rect(x,y,33,29,i===0?'#c7e7d2':'#e1ece7',4)+txt(x+16.5,y+15,t,'middle',ink,i===4?10:12)+rect(x+7,y+20,19,3,green)
+ });
+ preview[5]=cells(ranked(bread,'protein').reverse().slice(0,3),(r,i)=>cells(['protein','e','cost'],(k,j)=>{
+  let w=97*r[k]/(peak(bread,k)||1),y=5+23*i+6*j;
+  return rect(9,y,97,4,pale)+rect(9,y,w,4,colors[j])
+ }));
  const mirror=(rs,keys)=>line(58,5,58,69,'#9bbab0',1.5)+cells(keys,(k,i)=>cells(rs,(r,j)=>{
   let w=peak(rs,k)>0?45*r[k]/peak(rs,k):0;
   return rect(j?62:54-w,10+i*15,w,9,colors[j])
  }));
  preview[33]=mirror([bread[0],bread[6]],['protein','e','cost','c']);
- const tight=[bread[0],bread[1],bread[3]].map(r=>r.protein);
- preview[36]=txt(58,39,F(Math.max(...tight)-Math.min(...tight),2)+' g','middle',green,26)+line(14,53,102,53,green,2)+repeat(2,i=>line(14+88*i,48,14+88*i,58,green,2));
  preview[40]=cells(ranked(nuts,'protein').reverse(),(r,i)=>{
   const x=6+36*(i%3),y=8+32*Math.floor(i/3);
   return rect(x,y,31,26,'#dcebdc',4)+rect(x+5,y+18,21*r.protein/peak(nuts,'protein'),4,green)+`<ellipse cx="${x+15}" cy="${y+9}" rx="7" ry="4" fill="#b87936" transform="rotate(-28 ${x+15} ${y+9})"/>`
  });
- const meals=menus.map((d,i)=>d.variants.map((v,j)=>recipe(i,j,'portion').parts.cost)),maxCost=Math.max(...meals.flat());
- preview[7]=cells(meals,(a,i)=>{
-  let xs=a.map(v=>8+96*v/(maxCost||1)),y=10+i*13.5;
-  return line(7,y,109,y,'#ceded5')+line(Math.min(...xs),y,Math.max(...xs),y,ink,1.8)+cells(xs,(x,j)=>dot(x,y+(j-1)*3,3.9,dyes[j]))
- });
+ const meals=menus.map((d,i)=>d.variants.map((v,j)=>recipe(i,j,'portion')));
+ preview[7]=cells(meals.slice(0,2),(set,i)=>cells(['cost','e','protein'],(k,z)=>{
+  const max=Math.max(...meals.flat().map(r=>dishVal(r,k)))||1;
+  let xs=set.map(r=>8+96*dishVal(r,k)/max),y=8+36*i+11*z;
+  return line(7,y,109,y,'#ceded5')+line(Math.min(...xs),y,Math.max(...xs),y,ink,1.8)+cells(xs,(x,j)=>dot(x,y+(j-1)*2.8,3.8,dyes[j]))
+ }));
  const salt=recipe(3,1,'portion').fs.map(f=>calc(f,'s')).sort((a,b)=>b-a),total=sum(salt);
  let h=0;
  preview[11]=cells([...salt.slice(0,3),sum(salt.slice(3))],(s,i)=>{

@@ -20,7 +20,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
  const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};
- assert.equal(e.order.length,20);
+ assert.equal(e.order.length,19);
  for(const g of Object.values(portionGroups))for(const id of g.ids){
   const r=e.data(id,g.m);
   for(const k of ['c','fat','kh','f'])assert.equal(r[k],calc(find(id),k,g.m));
@@ -30,8 +30,8 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  location.hash='#visualisierungen';route();
  assert.ok($('vxDetail').hidden&&!$('vxBrowse').hidden);
  const links=[...$('vxAll').innerHTML.matchAll(/href="(#visualisierungen\\/[a-z-]+)"/g)].map(m=>m[1]);
- assert.equal(new Set(links).size,20);
- assert.equal($('vxAll').innerHTML.split('<svg ').length,21);
+ assert.equal(new Set(links).size,19);
+ assert.equal($('vxAll').innerHTML.split('<svg ').length,20);
  assert.doesNotMatch($('vxAll').innerHTML,/NaN|undefined|Infinity|<b>\\d/);
  assert.doesNotMatch($('vxPick').innerHTML,/<option[^>]*>\\d/);
  for(const [i,n] of e.order.entries()){
@@ -43,6 +43,46 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.equal($('vxPick').value,String(n));
  }
 
+ assert.ok(!e.order.includes(36));
+ assert.ok(!links.includes('#visualisierungen/unterschiede'));
+ for(const n of [5,6,7,42])delete e.cfg[n];
+ const priority=e.draw(42);
+ assert.match(priority.hint,/100 g und je 100 kcal/);
+ assert.equal(priority.out.split('data-vgoal=').length-1,5);
+ for(const key of ['protein','e','cost','d','ef']){
+  e.cfg[42]={key,m:150};const ranked=e.draw(42);
+  assert.equal(ranked.out.split('class="vxRank"').length-1,portionGroups.haupt.ids.length);
+  const a=portionGroups.haupt.ids.map(id=>e.data(id,150)).sort((x,y)=>['d','protein'].includes(key)?y[key]-x[key]:x[key]-y[key]);
+  assert.ok(ranked.out.split('class="vxRank"')[1].includes('data-vfood="'+a[0].id+'"'));
+  if(key==='d')assert.ok(ranked.out.includes(F(a[0].d,1)+' g'));
+ }
+ for(const m of [30,50]){
+  e.cfg[5]={m};const v=e.draw(5);
+  assert.equal(v.out.split('class="vxSpreadLine"').length-1,3*portionGroups.brot.ids.length);
+  assert.ok(v.out.includes(F(e.data(38618,m).cost,2)+' €'));
+  assert.ok(v.out.includes(F(e.data(38618,m).e,0)+' kcal'));
+ }
+ for(const [a,b] of [[41981,37935],[37935,41981],[38683,38683]]){
+  e.cfg[6]={a,b,group:a===38683?Object.keys(portionGroups).find(g=>portionGroups[g].ids.includes(a)):'haupt'};
+  const v=e.draw(6),x=e.data(a,120),y=e.data(b,120);
+  const effects=v.out.split('class="vxDiff"').slice(1);
+  assert.equal(effects.length,7);
+  ['protein','e','cost','b','s','quality','ef'].forEach((key,i)=>{
+   const diff=(y[key]-x[key])*(['protein','b','quality'].includes(key)?1:-1);
+   if(x[key]==null||y[key]==null||diff===0)assert.ok(!effects[i].includes('data-effect'));
+   else assert.ok(effects[i].includes(diff>0?'data-effect="better"':'data-effect="worse"'));
+  });
+ }
+ for(const basis of ['600','portion'])for(const metric of ['none','b','co','s','f']){
+  e.cfg[7]={basis,metric};const v=e.draw(7);valid(7,v);
+  assert.equal(v.out.split('class="vxTrio"').length-1,5);
+  assert.equal(v.out.split('class="vxDishLine"').length-1,metric==='none'?15:20);
+  for(let i=0;i<5;i++)for(let j=0;j<3;j++){
+   const r=e.recipe(i,j,basis).parts,part=v.out.split('class="vxTrio"')[i+1];
+   assert.ok(part.includes(F(r.cost,2)+' €')&&part.includes(F(r.e,0)+' kcal')&&part.includes(F(r.p,1)+' g'));
+  }
+ }
+ for(const n of [5,6,7,42])delete e.cfg[n];
  for(const n of e.order){
   location.hash='#visualisierungen/'+n;route();valid(n,e.draw(n));
   const controls=e.draw(n).controls;
