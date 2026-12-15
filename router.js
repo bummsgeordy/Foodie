@@ -17,6 +17,11 @@ const foodLocation={
  get hash(){return hashOf(location)||'#einstieg'},
  set hash(hash){visit(hash)}
 };
+// Geteilte Links führen direkt zur veröffentlichten Seite, auch aus einer Vorschau.
+function shareURL(){
+ const view=urlOf(foodLocation.hash);
+ return new URL(view.href.slice(homeURL.href.length),publicURL).href;
+}
 function visit(hash,replace=false){
  const url=urlOf(hash);
  if(location.href!==url.href)history[replace?'replaceState':'pushState'](null,'',url);

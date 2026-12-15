@@ -1,1 +1,18 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Seite nicht gefunden · Foodie</title><link rel="stylesheet" href="https://bummsgeordy.github.io/Foodie/foodie.css"><main class="wrap"><h1>Diese Seite ist umgezogen.</h1><p>Über „Alle Themen“ kannst du nach deinem Stichwort suchen.</p><a href="https://bummsgeordy.github.io/Foodie/">Foodie öffnen</a></main></html>
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Seite nicht gefunden · Foodie</title>
+<link rel="stylesheet" href="https://foodie.engert.me/foodie.css">
+<script>
+const oldPath=location.pathname.match(/^\/foodie(?:\/([^/]*))?$/i);
+if(oldPath){
+ const file=oldPath[1]||'';
+ if(["","alltag.html","alltag-kleine-veraenderungen.html","alltag-rezepte.html","alltag-kochen.html","alltag-budget.html","alltag-einkauf.html","alltag-preise.html","vergleichen.html","vergleichen-ersatz.html","vergleichen-austausch.html","vergleichen-mahlzeit.html","vergleichen-tage.html","vergleichen-grafiken.html","vergleichen-protein.html","vergleichen-portionen.html","grundlagen.html","grundlagen-gesundheit.html","grundlagen-wirkung.html","grundlagen-eiweiss.html","grundlagen-proteinqualitaet.html","grundlagen-fleisch-fisch.html","grundlagen-fragen.html","grundlagen-lebenssituationen.html","grundlagen-beratung.html","abnehmen.html","abnehmen-muskelerhalt.html","abnehmen-gewicht-halten.html","umwelt.html","umwelt-gesellschaft.html","umwelt-one-health.html","daten.html","quellen.html","ueber.html","index.html"].includes(file)){
+  const target=new URL(file==='index.html'?'':file,"https://foodie.engert.me/");
+  target.search=location.search;
+  target.hash=location.hash;
+  location.replace(target.href);
+ }
+}
+</script></head><body><main class="wrap"><h1>Seite nicht gefunden</h1>
+<p>Auf der Startseite kannst du unter „Alle Themen“ nach einem Stichwort suchen.</p>
+<a href="https://foodie.engert.me/">Zur Foodie-Startseite</a></main></body></html>

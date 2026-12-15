@@ -1,11 +1,43 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom'),paths=require('./wege.json');
-const root='https://bummsgeordy.github.io/Foodie/';
+const root=(process.env.FOODIE_URL||'https://'+fs.readFileSync('CNAME','utf8').trim()).replace(/\/?$/,'/');
+const qr=require('qrcode'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 const errors=[], seen=new Set();
+const urls=Object.values(paths).map(p=>root+p);
+const sitemap=new JSDOM(read('sitemap.xml'),{contentType:'text/xml'});
+assert.deepEqual([...sitemap.window.document.querySelectorAll('loc')].map(e=>e.textContent),urls);
+sitemap.window.close();
+assert(read('robots.txt').includes('Sitemap: '+root+'sitemap.xml'));
+const fallback=new JSDOM(read('404.html'),{url:root+'404.html'});
+const redirect=fallback.window.document.querySelector('script').textContent;
+assert.equal(fallback.window.document.querySelector('a').href,root);
+fallback.window.close();
+function moved(path){
+ let next;
+ const location=new URL(path,root);
+ location.replace=url=>{next=url};
+ vm.runInNewContext(redirect,{location,URL});
+ return next;
+}
+assert.equal(moved('/Foodie/#start'),root+'#start');
+assert.equal(moved('/Foodie/index.html'),root);
+assert.equal(moved('/Foodie/grundlagen-eiweiss.html?test=1#bedarf'),root+'grundlagen-eiweiss.html?test=1#bedarf');
+for(const unknown of ['/Foodie/xyz','/Foodie//example.org','/missing','/Foodie/unknown.html'])assert.equal(moved(unknown),undefined);
+for(const file of ['foodie.js','sitemap.xml','robots.txt','404.html','README.md','QUELLEN.md','METHODIK.md','LEBENSMITTEL.md']){
+ assert(!read(file).includes('bummsgeordy.github.io/'),file);
+}
+for(const file of ['README.md','QUELLEN.md','METHODIK.md','LEBENSMITTEL.md']){
+ const primary='https://'+read('CNAME').trim()+'/';
+ for(const match of read(file).matchAll(/https:\/\/[^\s)<>*]+/g)){
+  if(match[0].startsWith(primary))assert(Object.values(paths).includes(match[0].slice(primary.length).split('#')[0]),match[0]);
+ }
+}
+async function run(){
 for(const [id,p] of Object.entries(paths)){
  const raw=read(p||'index.html');
  const {window:w}=new JSDOM(raw,{url:root+p}),d=w.document;
  assert.equal(d.querySelectorAll('h1').length,1,id);
+ assert(!raw.includes('bummsgeordy.github.io/'),id);
  assert.equal(d.querySelector('link[rel=canonical]').href,root+p);
  assert(d.querySelector('meta[name=description]').content.length>15,id);
  assert(!seen.has(d.title),id);seen.add(d.title);
@@ -26,14 +58,19 @@ w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
 w.matchMedia=()=>({matches:true,addEventListener(){}});
 w.eval(read('foodie.js').replace('document.currentScript.src',JSON.stringify(root+'foodie.js')));
 const current=()=>d.querySelector('main>section:not([hidden])').id;
-const go=(path,id)=>{w.history.pushState(null,'',root+path);w.dispatchEvent(new w.PopStateEvent('popstate'));assert.equal(current(),id,path)};
+const go=(path,id)=>{w.history.pushState(null,'',root+path);w.dispatchEvent(new w.PopStateEvent('popstate'));assert.equal(current(),id,path);assert.equal(d.querySelector('link[rel=canonical]').href,root+paths[id])};
 const input=(id,v)=>{if(v!==undefined)$(id).value=v;$(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
 const check=id=>assert(!/NaN|undefined|Infinity|\[object Object\]/.test($(id).innerHTML),id);
 assert.equal(current(),'einstieg');assert.equal(w.location.hash,'#abschnitt-gerichte');
 for(const [id,p] of Object.entries(paths)){go(p,id);check(id)}
 for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':'start','#umwelt/kalender':'umwelt','#gerichte/spaghetti':'gerichte','#teller/tagesziel':'teller','#visualisierungen/proteinmix':'visualisierungen','#atlas/preise':'atlas'})){
- go(hash,id);assert.equal(w.location.pathname,'/Foodie/'+paths[id])
+ go(hash,id);assert.equal(w.location.pathname,new URL(root+paths[id]).pathname)
 }
+let shared;
+w.navigator.share=async({url})=>{shared=url};
+go(paths.visualisierungen+'?utm_source=old#salz','visualisierungen');
+await $('share').onclick();
+assert.equal(shared,root+paths.visualisierungen+'#salz');
 go('','einstieg');d.querySelector('#fxEntry a').click();assert.equal(current(),'alltag');
 for(let i=0;i<9;i++)for(let j=0;j<3;j++){input('fxScene',i);input('fxDiet',j);assert($('fxPlates').querySelector('.fxCard'),i+' / '+j);check('fxPlates')}
 go(paths.klein,'klein');assert($('fxMix').textContent.includes('0,39 €'));
@@ -42,7 +79,16 @@ go(paths.ersatz,'ersatz');assert.match($('fxNutrients').textContent,/836,4/);
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
-go(paths.beratung,'beratung');for(let i=0;i<7;i++){input('fxTalk',i);assert.equal($('fxHandout').querySelector('img').src,root+'qr-'+i+'.svg')}
+go(paths.beratung,'beratung');
+const handouts=['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html','abnehmen-gewicht-halten.html','abnehmen.html','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html'];
+assert.equal($('fxTalk').options.length,handouts.length);
+for(const [i,p] of handouts.entries()){
+ input('fxTalk',i);
+ await Promise.resolve();
+ assert.equal($('fxHandout').querySelector('img').src,root+'qr-'+i+'.svg');
+ assert.equal($('fxHandout').querySelector('a').href,root+p);
+ assert.equal(read('qr-'+i+'.svg'),await qr.toString(root+p,{type:'svg',margin:4}),'QR-Code '+i);
+}
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
@@ -68,3 +114,5 @@ input('fxQuery','Tankstelle');assert.match($('fxMatches').textContent,/Alltag/);
 if(errors.length)throw errors[0];
 w.close();
 console.log('OK · 34 Seiten, interne Links, alte Adressen, 27 Alltagssituationen mit Ernährungsfilter, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
+}
+run().catch(error=>{console.error(error);process.exitCode=1});

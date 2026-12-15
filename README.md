@@ -1,17 +1,17 @@
 # Foodie · Pflanzenbetont essen
 
-**[Website im Browser öffnen](https://bummsgeordy.github.io/Foodie/)**
+**[Website im Browser öffnen](https://foodie.engert.me/)**
 
 Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Acht Einstiegsfragen führen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
 
 | Hauptthema | Erste Anlaufstellen |
 | --- | --- |
-| [Start](https://bummsgeordy.github.io/Foodie/) | Acht Fragen, Grundlagen, Rezeptvergleich |
-| [Alltag](https://bummsgeordy.github.io/Foodie/alltag.html) | Situationen, kleine Veränderungen, Rezeptideen, Zubereitung, Wochenbudget und Preise |
-| [Vergleichen](https://bummsgeordy.github.io/Foodie/vergleichen.html) | Zutaten, Tausch, Mahlzeit, Tagespaare, 19 interaktive Visualisierungen und Portionsvergleiche |
-| [Grundlagen](https://bummsgeordy.github.io/Foodie/grundlagen.html) | Nährstoffe, Eiweißbedarf, Gesundheit, Evidenz, Beratung und Lebenssituationen |
-| [Abnehmen](https://bummsgeordy.github.io/Foodie/abnehmen.html) | Sättigung, Energiebilanz, dynamische Orientierung, Muskelerhalt, Gewicht halten |
-| [Umwelt & Gesellschaft](https://bummsgeordy.github.io/Foodie/umwelt.html) | Umweltbilanz, Saison, Tierwohl, Lieferketten und One Health |
+| [Start](https://foodie.engert.me/) | Acht Fragen, Grundlagen, Rezeptvergleich |
+| [Alltag](https://foodie.engert.me/alltag.html) | Situationen, kleine Veränderungen, Rezeptideen, Zubereitung, Wochenbudget und Preise |
+| [Vergleichen](https://foodie.engert.me/vergleichen.html) | Zutaten, Tausch, Mahlzeit, Tagespaare, 19 interaktive Visualisierungen und Portionsvergleiche |
+| [Grundlagen](https://foodie.engert.me/grundlagen.html) | Nährstoffe, Eiweißbedarf, Gesundheit, Evidenz, Beratung und Lebenssituationen |
+| [Abnehmen](https://foodie.engert.me/abnehmen.html) | Sättigung, Energiebilanz, dynamische Orientierung, Muskelerhalt, Gewicht halten |
+| [Umwelt & Gesellschaft](https://foodie.engert.me/umwelt.html) | Umweltbilanz, Saison, Tierwohl, Lieferketten und One Health |
 
 Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
@@ -19,25 +19,25 @@ Alle Daten und Quellen stehen für alle Bereiche am Ende der Seitenübersicht un
 
 Welche Zutaten liefern genug Protein, passen zu deiner Mahlzeit und belasten die Umwelt möglichst wenig? Foodie vergleicht 119 Lebensmittel, vom trockenen Sojagranulat bis zum belegten Brot als Mahlzeitenbeispiel. Für Portionen gilt der Einkauf in Deutschland. Im Portionsvergleich gilt für die Umweltwerte ein gesondertes französisches Modell.
 
-Zum Teilen genügt dieser Link · **https://bummsgeordy.github.io/Foodie/**
+Zum Teilen genügt dieser Link · **https://foodie.engert.me/**
 
 Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dateiliste erscheint, bist du im Quellcode. Über den Link oben kommst du zur interaktiven Ansicht.
 
 ## Neu am 13. Dezember 2026
 
-- [19 interaktive Grafiken](https://bummsgeordy.github.io/Foodie/#visualisierungen) · Filtere die Vorschauen nach Thema und öffne eine Grafik per Klick auf Bild oder Titel. Auf dem Handy öffnet „Auswahl und Einstellungen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://bummsgeordy.github.io/Foodie/#visualisierungen/preis-protein), die [15 Rezeptvarianten](https://bummsgeordy.github.io/Foodie/#visualisierungen/mahlzeiten) oder den [Aminosäuren-Mix](https://bummsgeordy.github.io/Foodie/#visualisierungen/proteinmix). [Was ist dir wichtig?](https://bummsgeordy.github.io/Foodie/#visualisierungen/prioritaeten) startet bei den Hauptzutaten mit 100 g und zeigt zusätzlich Protein je 100 kcal. Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
-- [Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen) · Zwei Brotzeiten mit allen Zutaten vergleichen, Getränke tauschen und Ballaststoffe bei gleichen Mengen prüfen. Die mitlaufende Bilanz rechnet ausgewählte Änderungen oder eine eigene tägliche Einsparung auf Woche, Monat und Jahr hoch. Standardmäßig zeigt sie auch den groben Energiegegenwert in kg Fettgewebe. Alternativ kannst du reines Fett oder nur Kalorien wählen. Daraus lässt sich keine Gewichtsabnahme vorhersagen. Sieben GI-Beispiele mit einstellbarer Portionsgröße zeigen, wie sich die glykämische Last ändert. Am Ende zeigen zwei Tagesmenüs mit jeweils rund 2.122 kcal, wie viel Platz das Essen einnimmt. Frühstück, Mittagessen, Snack und Abendessen lassen sich einzeln vergleichen.
+- [19 interaktive Grafiken](https://foodie.engert.me/vergleichen-grafiken.html) · Filtere die Vorschauen nach Thema und öffne eine Grafik per Klick auf Bild oder Titel. Auf dem Handy öffnet „Auswahl und Einstellungen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://foodie.engert.me/vergleichen-grafiken.html#preis-protein), die [15 Rezeptvarianten](https://foodie.engert.me/vergleichen-grafiken.html#mahlzeiten) oder den [Aminosäuren-Mix](https://foodie.engert.me/vergleichen-grafiken.html#proteinmix). [Was ist dir wichtig?](https://foodie.engert.me/vergleichen-grafiken.html#prioritaeten) startet bei den Hauptzutaten mit 100 g und zeigt zusätzlich Protein je 100 kcal. Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
+- [Gewichtsabnahme](https://foodie.engert.me/abnehmen.html) · Zwei Brotzeiten mit allen Zutaten vergleichen, Getränke tauschen und Ballaststoffe bei gleichen Mengen prüfen. Die mitlaufende Bilanz rechnet ausgewählte Änderungen oder eine eigene tägliche Einsparung auf Woche, Monat und Jahr hoch. Standardmäßig zeigt sie auch den groben Energiegegenwert in kg Fettgewebe. Alternativ kannst du reines Fett oder nur Kalorien wählen. Daraus lässt sich keine Gewichtsabnahme vorhersagen. Sieben GI-Beispiele mit einstellbarer Portionsgröße zeigen, wie sich die glykämische Last ändert. Am Ende zeigen zwei Tagesmenüs mit jeweils rund 2.122 kcal, wie viel Platz das Essen einnimmt. Frühstück, Mittagessen, Snack und Abendessen lassen sich einzeln vergleichen.
 
 ## Gleiche Portion oder gleiche Proteinmenge?
 
-- [Portionsvergleich](https://bummsgeordy.github.io/Foodie/#portionen) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.
-- [Proteinvergleich](https://bummsgeordy.github.io/Foodie/#vergleich) · Wähle drei Zutaten und ein Proteinziel. Die y-Achsen umfassen die eingeblendeten Linien bis zum rechten Rand. Verschiebe die Markierung in einer Grafik oder verwende den Regler. Ein Klick auf das Symbol neben einer Zutat blendet ihre Linie aus. Der Automatikmodus richtet die x-Achse am Ziel aus. Feste Bereiche bis 30, 60 und 140 g halten den Maßstab stabil.
+- [Portionsvergleich](https://foodie.engert.me/vergleichen-portionen.html) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://foodie.engert.me/vergleichen-portionen.html#huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.
+- [Proteinvergleich](https://foodie.engert.me/vergleichen-protein.html) · Wähle drei Zutaten und ein Proteinziel. Die y-Achsen umfassen die eingeblendeten Linien bis zum rechten Rand. Verschiebe die Markierung in einer Grafik oder verwende den Regler. Ein Klick auf das Symbol neben einer Zutat blendet ihre Linie aus. Der Automatikmodus richtet die x-Achse am Ziel aus. Feste Bereiche bis 30, 60 und 140 g halten den Maßstab stabil.
 
 **Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Der Gesamtwert für die Umwelt im Portionsvergleich stammt aus ADEME, AGRIBALYSE® 3.2 (2024). Die Einzelwirkungen lassen sich getrennt ansehen. Die übrigen Klimavergleiche verwenden wie bisher deutsche ifeu-Daten. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
 
 ## Preise vergleichen
 
-[Preise & Quellen](https://bummsgeordy.github.io/Foodie/#preise) · [Sortierbare Preistabelle](https://bummsgeordy.github.io/Foodie/#atlas/preise) · [Belegliste](QUELLEN.md#preisquellen)
+[Preise & Quellen](https://foodie.engert.me/alltag-preise.html) · [Sortierbare Preistabelle](https://foodie.engert.me/daten.html#abschnitt-preise) · [Belegliste](QUELLEN.md#preisquellen)
 
 Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Bei Lieferdiensten sind Aufschläge möglich. Die Beispiele bilden keinen Marktdurchschnitt ab.
 
@@ -45,38 +45,38 @@ Wähle in der Zutatensuche „Preis“ für die günstigste Portion oder verglei
 
 ## Fünf Gerichte, drei Ernährungsweisen
 
-[Zum Rezeptvergleich](https://bummsgeordy.github.io/Foodie/#gerichte) · [Burger](https://bummsgeordy.github.io/Foodie/#gerichte/burger) · [Spaghetti](https://bummsgeordy.github.io/Foodie/#gerichte/spaghetti) · [Curry](https://bummsgeordy.github.io/Foodie/#gerichte/curry) · [Grillteller](https://bummsgeordy.github.io/Foodie/#gerichte/grill) · [Reis-Bowl](https://bummsgeordy.github.io/Foodie/#gerichte/bowl)
+[Zum Rezeptvergleich](https://foodie.engert.me/alltag-rezepte.html) · [Burger](https://foodie.engert.me/alltag-rezepte.html#burger) · [Spaghetti](https://foodie.engert.me/alltag-rezepte.html#spaghetti) · [Curry](https://foodie.engert.me/alltag-rezepte.html#curry) · [Grillteller](https://foodie.engert.me/alltag-rezepte.html#grill) · [Reis-Bowl](https://foodie.engert.me/alltag-rezepte.html#bowl)
 
 Jedes Gericht gibt es vegetarisch, vegan und omnivor. Vergleiche übliche Portionen oder je 600 kcal. Skaliere die Einkaufsliste für mehrere Personen, ändere die Grundpreise und übernimm eine Portion in den Mahlzeitenrechner. Klimazahlen sind Teilsummen der erfassten Zutaten bis zur Kasse. Die Seite kennzeichnet fehlende Werte und nennt für jede Variante Fragen zu Herkunft, Tierhaltung und Arbeit.
 
-[Fleisch und Fisch nach Zubereitung](https://bummsgeordy.github.io/Foodie/#fleisch) enthält 28 Datensätze zu elf Lebensmitteln mit Portionsbeispielen. Wähle Rohware oder eine im BLS verfügbare Zubereitung. Für die Umweltbilanz einer gegarten Portion benötigst du das Gewicht derselben Portion vor dem Garen.
+[Fleisch und Fisch nach Zubereitung](https://foodie.engert.me/grundlagen-fleisch-fisch.html) enthält 28 Datensätze zu elf Lebensmitteln mit Portionsbeispielen. Wähle Rohware oder eine im BLS verfügbare Zubereitung. Für die Umweltbilanz einer gegarten Portion benötigst du das Gewicht derselben Portion vor dem Garen.
 
 Die Zutatensuche öffnet sich mit vegetarischer Auswahl. Unter „Ernährungsweise“ stehen auch „Vegan“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
 
 ## Vergleiche lesen
 
-Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://bummsgeordy.github.io/Foodie/#teller/tagesziel) ist ein veränderbares Beispiel.
+Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://foodie.engert.me/vergleichen-mahlzeit.html#tagesziel) ist ein veränderbares Beispiel.
 
 „Balance“ berücksichtigt Eiweiß, Klima, Ballaststoffe, Salz, gesättigte Fette und Preis. „Herz & Blutdruck“ betont Ballaststoffe, Salz und gesättigte Fette. „Nur Nährwerte“ lässt Klima und Preis außen vor.
 
 ## Schnell einsteigen
 
-1. Wähle in der [Zutatensuche](https://bummsgeordy.github.io/Foodie/#start) den Verwendungszweck, z. B. „Hauptzutaten“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
+1. Wähle in der [Zutatensuche](https://foodie.engert.me/vergleichen.html) den Verwendungszweck, z. B. „Hauptzutaten“. Ändere das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
 2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei gute Kompromisse. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
 3. Mit **Meine Portionen in der Heatmap vergleichen** siehst du die Zutaten der aktuellen Gruppe einschließlich derjenigen mit Datenlücken. Per Klick auf den Namen öffnest du die Details. **Zur Mahlzeit** übernimmt die angezeigte Menge. Unter der Mahlzeit kannst du zusätzliche Nährstoffe und das Aminosäuremuster aufklappen. Probiere dafür das Apfelmüsli aus.
-4. Probiere einen [Austausch](https://bummsgeordy.github.io/Foodie/#tausch). Die Jahresbilanz rechnet mit derselben Häufigkeit über 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
+4. Probiere einen [Austausch](https://foodie.engert.me/vergleichen-austausch.html). Die Jahresbilanz rechnet mit derselben Häufigkeit über 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
 
 | Bereich | Was lässt sich erkunden? |
 |---|---|
-| [Ernährungsqualität](https://bummsgeordy.github.io/Foodie/#ernaehrung) | Nährstoff-Heatmap mit sechs Ansichten. Farbe nur innerhalb derselben Spalte vergleichen. |
-| [Proteinqualität](https://bummsgeordy.github.io/Foodie/#mix) | Zwei Zutaten kombinieren. Die Anzeige trennt das BLS-Aminosäuremuster vom DIAAS eines publizierten Versuchs. |
-| [Umwelteinflüsse](https://bummsgeordy.github.io/Foodie/#umwelt) | Fünf Werte je Portion, sieben Umweltwirkungen der deutschen Ernährung nach Phasen, zwei französische Beispiele und Saisonkalender |
-| [Gesellschaft](https://bummsgeordy.github.io/Foodie/#gesellschaft) | Sozialdaten, Herkunft, Tierwohl, Nachweise und eigene Kosten |
-| [Gesundheit](https://bummsgeordy.github.io/Foodie/#gesundheit) | Zwölf kurze Einstiege mit direktem Weg zur passenden Ansicht und einer Fachquelle |
+| [Ernährungsqualität](https://foodie.engert.me/grundlagen.html) | Nährstoff-Heatmap mit sechs Ansichten. Farbe nur innerhalb derselben Spalte vergleichen. |
+| [Proteinqualität](https://foodie.engert.me/grundlagen-proteinqualitaet.html) | Zwei Zutaten kombinieren. Die Anzeige trennt das BLS-Aminosäuremuster vom DIAAS eines publizierten Versuchs. |
+| [Umwelteinflüsse](https://foodie.engert.me/umwelt.html) | Fünf Werte je Portion, sieben Umweltwirkungen der deutschen Ernährung nach Phasen, zwei französische Beispiele und Saisonkalender |
+| [Gesellschaft](https://foodie.engert.me/umwelt-gesellschaft.html) | Sozialdaten, Herkunft, Tierwohl, Nachweise und eigene Kosten |
+| [Gesundheit](https://foodie.engert.me/grundlagen-gesundheit.html) | Zwölf kurze Einstiege mit direktem Weg zur passenden Ansicht und einer Fachquelle |
 
 ## Das erste Beispiel in einer Minute
 
-1. Öffne [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) und wähle **Käsebrot**. Die Auswahl ersetzt die bisherigen Zutaten.
+1. Öffne [Mahlzeit](https://foodie.engert.me/vergleichen-mahlzeit.html) und wähle **Käsebrot**. Die Auswahl ersetzt die bisherigen Zutaten.
 2. Vergleiche mit **Tofubrot**. Brot und Tomate bleiben gleich. 50 g Räuchertofu ersetzen 30 g Cheddar.
 3. Schau auf Protein, Salz und CO₂e. Ändere danach die Portionen so, wie du tatsächlich essen würdest. Gib bei Bedarf die Grundpreise aus deinem Laden ein.
 
@@ -91,13 +91,13 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 | Frage | So gehst du vor |
 |---|---|
-| Was liefert eine Beispielportion? | [Lebensmittel](https://bummsgeordy.github.io/Foodie/#atlas) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
+| Was liefert eine Beispielportion? | [Lebensmittel](https://foodie.engert.me/daten.html) öffnen und „Pro Beispielportion“ wählen. Jede Zeile öffnet die Details. Auf kleinen Bildschirmen die Tabelle zur Seite wischen. |
 | Wie viel Protein bekomme ich für 100 kcal? | In der **Rangliste** die Proteindichte auswählen. Je nach Fragestellung auf ähnliche Lebensmittel eingrenzen. |
 | Wo liegen viel Protein und niedrige Emissionen zusammen? | Unter **Alle Daten → Diagramm** rechts unten suchen. Leere Kreise stehen für Ersatzwerte. Bei logarithmischer Skala entsprechen gleiche Abstände gleichen Faktoren. |
-| Welche Menge liefert jeweils 20 g Protein? | Im [Vergleich](https://bummsgeordy.github.io/Foodie/#vergleich) drei Zutaten wählen und den Schieberegler einstellen. Die Auswahl ist unabhängig von den Tabellenfiltern. |
-| Passt das zu meinem Tagesziel? | Unter [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) eigene Ziele eingeben. 80 g und 2.000 kcal sind frei gewählte Beispielwerte. |
-| Was sagen Herkunft, Bio-Logo und Fairtrade aus? | [Einkauf](https://bummsgeordy.github.io/Foodie/#einkauf) mit konkreten Fragen an Hersteller, Beispielen zur Ernte und Hinweisen zur Ernährung. |
-| Woher stammt eine Zahl? | Den Eintrag anklicken oder im [Belegregister](LEBENSMITTEL.md) nach dem Namen suchen. Unter [Quellen](https://bummsgeordy.github.io/Foodie/#quellen) stehen die wichtigsten Grenzen. |
+| Welche Menge liefert jeweils 20 g Protein? | Im [Vergleich](https://foodie.engert.me/vergleichen-protein.html) drei Zutaten wählen und den Schieberegler einstellen. Die Auswahl ist unabhängig von den Tabellenfiltern. |
+| Passt das zu meinem Tagesziel? | Unter [Mahlzeit](https://foodie.engert.me/vergleichen-mahlzeit.html) eigene Ziele eingeben. 80 g und 2.000 kcal sind frei gewählte Beispielwerte. |
+| Was sagen Herkunft, Bio-Logo und Fairtrade aus? | [Einkauf](https://foodie.engert.me/alltag-einkauf.html) mit konkreten Fragen an Hersteller, Beispielen zur Ernte und Hinweisen zur Ernährung. |
+| Woher stammt eine Zahl? | Den Eintrag anklicken oder im [Belegregister](LEBENSMITTEL.md) nach dem Namen suchen. Unter [Quellen](https://foodie.engert.me/quellen.html) stehen die wichtigsten Grenzen. |
 
 ## So belastbar sind die Daten
 
@@ -129,14 +129,14 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 
 ## Website neu erzeugen
 
-Die gemeinsame Vorlage liegt unter `foodie.in`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Für eine andere Domain dient die Umgebungsvariable `FOODIE_URL` mit abschließendem Schrägstrich. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
+Die gemeinsame Vorlage liegt unter `foodie.in`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Die Produktionsadresse kommt aus [CNAME](CNAME). Bei einem Domainwechsel auch die Links in der Dokumentation aktualisieren, das Register mit `python3 pruefen.py --schreiben` erneuern und die Website neu bauen. Für separate Testversionen kann `FOODIE_URL` eine abweichende Basisadresse vorgeben. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
 
 ## Zugriff und Datenschutz
 
 - **Online** läuft die Seite über GitHub Pages. Website und Quellcode sind öffentlich zugänglich. [GitHub protokolliert beim Aufruf IP-Adressen zu Sicherheitszwecken](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 - **Offline** das gesamte [Projekt als ZIP](https://github.com/bummsgeordy/Foodie/archive/refs/heads/main.zip) entpacken und index.html öffnen. Für die vollständige Pfadnavigation im Projektverzeichnis mit `python3 -m http.server 8000 --bind 127.0.0.1` starten und http://127.0.0.1:8000/ öffnen.
 - **Teilen** überträgt den Link zur Ansicht. Der Link enthält keine eigenen Mengen, Preise, Suchbegriffe oder Tagesziele. Die Seite enthält keine eigenen Tracker, externen Skripte oder Benutzerkonten.
-- **Mengen und Preise in diesem Browser merken** ist anfangs ausgeschaltet. Auf Wunsch bleiben Grundpreise, Portionsmengen im Finder, die eigene Mahlzeit sowie Zutaten und Mengen in Proteinqualität, Austausch und Umwelt lokal erhalten. Wer dasselbe Browserprofil nutzt, kann sie sehen. Ausschalten löscht die gespeicherte Kopie. Tagesziele und Angaben zum Abnehmen bleiben ungespeichert.
+- **Mengen und Preise in diesem Browser merken** ist anfangs ausgeschaltet. Auf Wunsch bleiben Grundpreise, Portionsmengen im Finder, die eigene Mahlzeit sowie Zutaten und Mengen in Proteinqualität, Austausch und Umwelt lokal erhalten. Diese Angaben sind an die jeweilige Webadresse gebunden. Nach dem Wechsel zu foodie.engert.me müssen frühere Eingaben bei Bedarf neu eingetragen werden. Wer dasselbe Browserprofil nutzt, kann sie sehen. Ausschalten löscht die gespeicherte Kopie. Tagesziele und Angaben zum Abnehmen bleiben ungespeichert.
 - **CSV exportieren** speichert die aktuell gefilterte Lebensmittelliste mit Rechenwerten, Preisquellen und gegebenenfalls selbst eingegebenen Preisen. Der Export enthält keinen persönlichen Mahlzeitenplan.
 
 ## Fehler melden

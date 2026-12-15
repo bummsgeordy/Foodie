@@ -1,14 +1,20 @@
 // npm ci && npm run build
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),qr=require('qrcode'),crypto=require('node:crypto');
-const paths=require('./wege.json'),publicURL=process.env.FOODIE_URL||'https://bummsgeordy.github.io/Foodie/';
+const paths=require('./wege.json');
 process.chdir(__dirname);
 const read=p=>fs.readFileSync(p,'utf8'),put=(p,s)=>fs.writeFileSync(p,s);
+const domain=read('CNAME').trim();
+if(!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(domain))throw Error('Ungültige Domain in CNAME');
+const base=new URL(process.env.FOODIE_URL||'https://'+domain+'/');
+if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.search||base.hash)throw Error('Ungültige FOODIE_URL');
+if(!base.pathname.endsWith('/'))base.pathname+='/';
+const publicURL=base.href;
 const raw=read('foodie.in');
 const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
- .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","location.href")
+ .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replaceAll("location.hash","foodLocation.hash")
  .replace("history.replaceState(null,'','#preise')","history.replaceState(null,'',urlOf('#preise'))")
  .replace("if(link.hash===hash)","if(hashOf(link)===hash)")
@@ -21,14 +27,10 @@ const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.str
 new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
 const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
-const site='http://localhost:7123/Foodie/';
+const site='http://localhost:7123'+base.pathname;
 const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title.replaceAll('&','&amp;')+'</title><meta name="description" content="'+desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><link rel="canonical" href="'+canonical+'"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
 async function run(){
 
- for(const [i,p] of ['visualisierungen/salz','ernaehrung','abnehmen','halten','abnehmen','muskeln','klein'].entries()){
- const [id,part]=p.split('/');
- put('qr-'+i+'.svg',await qr.toString(publicURL+paths[id]+(part?'#'+part:''),{type:'svg',margin:4}));
- }
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
  const {window}=dom,{document,history}=window;
  try{
@@ -38,6 +40,18 @@ async function run(){
  window.scrollTo=()=>{};
  window.matchMedia=()=>({matches:true,addEventListener(){}});
  window.eval(bundle.replace('document.currentScript.src',JSON.stringify(site+'foodie.js')));
+ // Die gedruckten QR-Codes verwenden dieselben Ziele wie die Links auf den Karten.
+ const picker=document.getElementById('fxTalk');
+ for(const option of picker.options){
+  picker.value=option.value;
+  picker.dispatchEvent(new window.Event('input',{bubbles:true}));
+  await Promise.resolve(); // Die Linkumstellung im MutationObserver abwarten.
+  const target=new URL(document.querySelector('#fxHandout a').href);
+  if(!target.href.startsWith(site)||target.pathname===base.pathname)throw Error('Ungültiges Druckziel '+target.href);
+  put('qr-'+option.value+'.svg',await qr.toString(publicURL+target.href.slice(site.length),{type:'svg',margin:4}));
+ }
+ picker.selectedIndex=0;
+ picker.dispatchEvent(new window.Event('input',{bubbles:true}));
  const page={evaluate:async(fn,props)=>{await Promise.resolve();return fn(props)}};
  for(const [id,p] of Object.entries(paths)){
  if(errors.length)throw Error('Fehler beim Start');
@@ -64,7 +78,27 @@ async function run(){
  if(errors.length)throw errors[0];
  }finally{window.close()}
  put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.values(paths).map(p=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
- put('404.html','<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Seite nicht gefunden · Foodie</title><link rel="stylesheet" href="'+publicURL+'foodie.css"><main class="wrap"><h1>Diese Seite ist umgezogen.</h1><p>Über „Alle Themen“ kannst du nach deinem Stichwort suchen.</p><a href="'+publicURL+'">Foodie öffnen</a></main></html>');
+ put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+publicURL+'sitemap.xml\n');
+ // GitHub leitet alte Links bereits um. Auch versehentlich übernommene
+ // Projektpfade auf der neuen Domain erreichen nur bekannte lokale Ziele.
+ put('404.html',`<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Seite nicht gefunden · Foodie</title>
+<link rel="stylesheet" href="${publicURL}foodie.css">
+<script>
+const oldPath=location.pathname.match(/^\\/foodie(?:\\/([^/]*))?$/i);
+if(oldPath){
+ const file=oldPath[1]||'';
+ if(${JSON.stringify([...Object.values(paths),'index.html'])}.includes(file)){
+  const target=new URL(file==='index.html'?'':file,${JSON.stringify(publicURL)});
+  target.search=location.search;
+  target.hash=location.hash;
+  location.replace(target.href);
+ }
+}
+</script></head><body><main class="wrap"><h1>Seite nicht gefunden</h1>
+<p>Auf der Startseite kannst du unter „Alle Themen“ nach einem Stichwort suchen.</p>
+<a href="${publicURL}">Zur Foodie-Startseite</a></main></body></html>\n`);
  console.log(Object.keys(paths).length+' Seiten generiert.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,5 +1,5 @@
 (()=>{
-const paths={"einstieg":"","alltag":"alltag.html","klein":"alltag-kleine-veraenderungen.html","gerichte":"alltag-rezepte.html","kochen":"alltag-kochen.html","budget":"alltag-budget.html","einkauf":"alltag-einkauf.html","preise":"alltag-preise.html","start":"vergleichen.html","ersatz":"vergleichen-ersatz.html","tausch":"vergleichen-austausch.html","teller":"vergleichen-mahlzeit.html","tage":"vergleichen-tage.html","visualisierungen":"vergleichen-grafiken.html","vergleich":"vergleichen-protein.html","portionen":"vergleichen-portionen.html","ernaehrung":"grundlagen.html","gesundheit":"grundlagen-gesundheit.html","wirkung":"grundlagen-wirkung.html","bedarf":"grundlagen-eiweiss.html","mix":"grundlagen-proteinqualitaet.html","fleisch":"grundlagen-fleisch-fisch.html","fragen":"grundlagen-fragen.html","leben":"grundlagen-lebenssituationen.html","beratung":"grundlagen-beratung.html","abnehmen":"abnehmen.html","muskeln":"abnehmen-muskelerhalt.html","halten":"abnehmen-gewicht-halten.html","umwelt":"umwelt.html","gesellschaft":"umwelt-gesellschaft.html","onehealth":"umwelt-one-health.html","atlas":"daten.html","quellen":"quellen.html","autor":"ueber.html"},publicURL="https://bummsgeordy.github.io/Foodie/";
+const paths={"einstieg":"","alltag":"alltag.html","klein":"alltag-kleine-veraenderungen.html","gerichte":"alltag-rezepte.html","kochen":"alltag-kochen.html","budget":"alltag-budget.html","einkauf":"alltag-einkauf.html","preise":"alltag-preise.html","start":"vergleichen.html","ersatz":"vergleichen-ersatz.html","tausch":"vergleichen-austausch.html","teller":"vergleichen-mahlzeit.html","tage":"vergleichen-tage.html","visualisierungen":"vergleichen-grafiken.html","vergleich":"vergleichen-protein.html","portionen":"vergleichen-portionen.html","ernaehrung":"grundlagen.html","gesundheit":"grundlagen-gesundheit.html","wirkung":"grundlagen-wirkung.html","bedarf":"grundlagen-eiweiss.html","mix":"grundlagen-proteinqualitaet.html","fleisch":"grundlagen-fleisch-fisch.html","fragen":"grundlagen-fragen.html","leben":"grundlagen-lebenssituationen.html","beratung":"grundlagen-beratung.html","abnehmen":"abnehmen.html","muskeln":"abnehmen-muskelerhalt.html","halten":"abnehmen-gewicht-halten.html","umwelt":"umwelt.html","gesellschaft":"umwelt-gesellschaft.html","onehealth":"umwelt-one-health.html","atlas":"daten.html","quellen":"quellen.html","autor":"ueber.html"},publicURL="https://foodie.engert.me/";
 // Als Einstieg funktionieren neue Verzeichnisse und frühere Hash-Links.
 const homeURL=new URL('.',document.currentScript.src);
 const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
@@ -19,6 +19,11 @@ const foodLocation={
  get hash(){return hashOf(location)||'#einstieg'},
  set hash(hash){visit(hash)}
 };
+// Geteilte Links führen direkt zur veröffentlichten Seite, auch aus einer Vorschau.
+function shareURL(){
+ const view=urlOf(foodLocation.hash);
+ return new URL(view.href.slice(homeURL.href.length),publicURL).href;
+}
 function visit(hash,replace=false){
  const url=urlOf(hash);
  if(location.href!==url.href)history[replace?'replaceState':'pushState'](null,'',url);
@@ -808,7 +813,7 @@ for(const root of ['foodHeader','smallTopics','pageLinks','siteMap','einstieg'])
 });
 
 window.addEventListener('hashchange',route);
-$('share').onclick=async()=>{if(location.protocol==='file:'){notice('Offline-Version · Zum Teilen die veröffentlichte Website öffnen.');return}const url=location.href;try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);notice('Link zur Ansicht kopiert. Eingaben bleiben privat.')}catch(err){if(err.name!=='AbortError')window.prompt('Link kopieren',url)}};
+$('share').onclick=async()=>{if(location.protocol==='file:'){notice('Offline-Version · Zum Teilen die veröffentlichte Website öffnen.');return}const url=shareURL();try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);notice('Link zur Ansicht kopiert. Eingaben bleiben privat.')}catch(err){if(err.name!=='AbortError')window.prompt('Link kopieren',url)}};
 const order=(arr,k,down)=>!k?arr:[...arr].sort((a,b)=>a[k]==null?(b[k]==null?0:1):b[k]==null?-1:(k==='n'?alpha(a,b):a[k]-b[k])*(down?-1:1)),downFirst=k=>['p','pm','d','b','bm','ca','fe','b2','b12','fol','vd','ala','iod','kal','mg','ph','zn',...Object.keys(aminos)].includes(k);
 function filter(){let q=$('query').value.toLowerCase().trim(),g=$('group').value,c=$('climate').value;
 return foods.filter(f=>[f.n,f.orig,f.code,f.g,f.cut!=null?(f.g==='Fisch'?'fisch':'fleisch')+' '+(f.prep==='Grill'?'grillen':f.prep==='Pfanne'?'braten':''):'',[38618,38277,38002,15].includes(f.id)?'käse':null,f.id===1?'räucher tofu':null,f.id===38570?'fava':null,f.id===2?'weizen':null].join(' ').toLowerCase().includes(q)&&(!g||(g==='plant'?!f.animal:g==='animal'?f.animal:g==='veg'?f.cut==null:g==='cuts'?f.cut!=null:f.g===g))&&(!c||(c==='none'?f.c==null:c==='strict'?f.c!=null&&!f.proxy:f.c!=null)))}

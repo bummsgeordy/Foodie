@@ -1,6 +1,6 @@
 # Wie Foodie rechnet
 
-[Website](https://bummsgeordy.github.io/Foodie/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
+[Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
 Datenstand 13. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
 
@@ -19,7 +19,7 @@ Der Atlas verknüpft drei Arten von Angaben. **Quellwerte** sind publizierte Nä
 
 ## Eine Mahlzeit nachrechnen
 
-In der Ansicht [Mahlzeit](https://bummsgeordy.github.io/Foodie/#teller) unterscheiden sich die Beispiele „Käsebrot“ und „Tofubrot“ ausschließlich im Belag. Die Portionsgewichte sind bewusst verschieden. Die Frage lautet, was eine Änderung am tatsächlich belegten Brot bewirkt.
+In der Ansicht [Mahlzeit](https://foodie.engert.me/vergleichen-mahlzeit.html) unterscheiden sich die Beispiele „Käsebrot“ und „Tofubrot“ ausschließlich im Belag. Die Portionsgewichte sind bewusst verschieden. Die Frage lautet, was eine Änderung am tatsächlich belegten Brot bewirkt.
 
 | Zutat | Menge | Protein je 100 g | kcal je 100 g | Salz je 100 g | kg CO₂e je kg | Zuordnung im ifeu-Bericht |
 |---|---:|---:|---:|---:|---:|---|
@@ -201,7 +201,7 @@ Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erst
 3. Im Projektordner mit Python 3.9 oder neuer `python3 pruefen.py --schreiben` ausführen. Das erzeugt [LEBENSMITTEL.md](LEBENSMITTEL.md) und [daten.csv](daten.csv) neu. Die CSV nutzt UTF-8 mit BOM, Semikolon als Feldtrenner und Dezimalkomma. Diese beiden Dateien nicht von Hand pflegen.
 4. Mit `python3 pruefen.py` prüfen. Das Skript liest nur Text und JSON, führt kein JavaScript aus und benötigt keinen Internetzugang. Es prüft IDs, Basiswerte, BLS-Codes, Klimafaktoren, Tabellenzuordnung und Übereinstimmung von CSV und Register. Es rechnet die vier Rezepte separat nach. Es kontrolliert weder die Erreichbarkeit externer Seiten noch die inhaltliche Richtigkeit neuer Eingaben gegen die Originalquellen.
 5. Mit `node test.cjs` die eingebettete JavaScript-Logik prüfen. Die Tests verwenden einen vereinfachten DOM-Ersatz, kontrollieren u. a. Pareto-Gleichstände, fehlende Werte, alle Profile, Aminosäuremuster und Umrechnungen. Zusätzlich in einem Browser blättern und die Diagramme testen.
-6. Zusammenfassungen in README und Website, Standdatum, Produkttexte und Rechenbeispiele mitprüfen. Im Browser die Suche nach Cheddar, einen Vergleich bei 20 g Protein, eine Mahlzeit mit und ohne vollständige Klimadaten und den CSV-Export testen. Gemeinsam veröffentlichen und anschließend die [Live-Seite](https://bummsgeordy.github.io/Foodie/) öffnen.
+6. Zusammenfassungen in README und Website, Standdatum, Produkttexte und Rechenbeispiele mitprüfen. Im Browser die Suche nach Cheddar, einen Vergleich bei 20 g Protein, eine Mahlzeit mit und ohne vollständige Klimadaten und den CSV-Export testen. Gemeinsam veröffentlichen und anschließend die [Live-Seite](https://foodie.engert.me/) öffnen.
 
 ### Kontrollwerte für die vier Beispiele
 
@@ -242,7 +242,7 @@ Aus den erfassten Zutaten ergeben sich 70 × 0,7 + 160 × 0,2 + 45 × 0,8 + 25 �
 
 ## Grundpreise und Portionskosten
 
-Die [Preise und Quellen](https://bummsgeordy.github.io/Foodie/#preise) mit Recherchedatum 12. Dezember 2026 (Tempeh am 13. Dezember) sind als `priceBook` in [foodie.in](foodie.in) hinterlegt. Das [Preisverzeichnis](QUELLEN.md#preisquellen) enthält die Packungsbeispiele und alle abgeleiteten Preise. Dieser Querschnitt verschiedener Produkte, Marken, Regionen und Angebotsarten kann keine Filialpreise vorhersagen.
+Die [Preise und Quellen](https://foodie.engert.me/alltag-preise.html) mit Recherchedatum 12. Dezember 2026 (Tempeh am 13. Dezember) sind als `priceBook` in [foodie.in](foodie.in) hinterlegt. Das [Preisverzeichnis](QUELLEN.md#preisquellen) enthält die Packungsbeispiele und alle abgeleiteten Preise. Dieser Querschnitt verschiedener Produkte, Marken, Regionen und Angebotsarten kann keine Filialpreise vorhersagen.
 
 1. 99 Belege enthalten Cent und nutzbare Gramm bzw. Milliliter. Der Grundpreis in Cent je kg oder Liter wird als `round(Cent × 1.000 / Menge)` berechnet. Beispiel Rinderhack mit 6,29 € für 500 g ergibt 12,58 €/kg, für 125 g rund 1,57 €.
 2. Für Konserven gilt bei Abtropfen der essbare Anteil, bei stückigen Tomaten der gesamte Inhalt. Die Annahmen für Stückware und Dichten stehen jeweils am Produkt. Milch und ähnliche Drinks mit Nährwerten je 100 g verwenden näherungsweise 1 kg je Liter. Bei vly ist die Basis bereits 100 ml. Für 500 ml Rapsöl sind 460 g angesetzt.
@@ -252,21 +252,21 @@ Die [Preise und Quellen](https://bummsgeordy.github.io/Foodie/#preise) mit Reche
 
 ## Portionsvergleich
 
-[Zur Ansicht](https://bummsgeordy.github.io/Foodie/#portionen) · [Quellen und Zuordnungen](QUELLEN.md#portionsvergleich)
+[Zur Ansicht](https://foodie.engert.me/vergleichen-portionen.html) · [Quellen und Zuordnungen](QUELLEN.md#portionsvergleich)
 
 Die Vergleichsgruppe legt die Bezugsmasse fest. Nur innerhalb einer Gruppe lässt sich der Preis oder die Umweltbelastung je Portion direkt vergleichen. Die Voreinstellungen sind Beispiele, keine Verzehrempfehlungen. Bei der Auswahl orientieren wir uns unter anderem an den DGE-Orientierungswerten für gesunde Erwachsene. Die Übertragung der Portionsmengen auf verwandte Zutaten und die angebotenen Varianten sind redaktionelle Entscheidungen.
 
 | Gruppe | Vergleichsmenge | Bezug |
 |---|---:|---|
-| [Hauptzutaten](https://bummsgeordy.github.io/Foodie/#portionen/haupt) | 120 g | Jeweils vor dem Braten wiegen, bei Fleisch und Fisch roh, bei Tofu, Tempeh und Seitan wie gekauft. Beim Ei zählt der Anteil ohne Schale. |
-| [Brotbelag](https://bummsgeordy.github.io/Foodie/#portionen/brot) | 30 g | Ein Belag pro Scheibe. Die Werte gelten für den Belag allein, ohne Brot oder Butter. |
-| [Hülsenfrüchte · gegart](https://bummsgeordy.github.io/Foodie/#portionen/huelsen) | 125 g | Essfertig gewogen, selbst gekocht oder aus der Dose abgetropft. Trockene Ware hat eine eigene Gruppe. |
-| [Nüsse & Kerne](https://bummsgeordy.github.io/Foodie/#portionen/knabb) | 25 g | Eine kleine Handvoll ohne Schale. Die 100-g-Spalte zeigt die Zusammensetzung. Für den Verzehr gilt die kleinere Vergleichsportion. |
-| [Joghurt, Quark & Skyr](https://bummsgeordy.github.io/Foodie/#portionen/bowl) | 150 g | Ein Becher oder eine kleine Schale, jeweils pur und ohne Toppings. |
-| [Milch & Pflanzendrinks](https://bummsgeordy.github.io/Foodie/#portionen/getr) | 250 g | Gleiche Getränkemasse für alle Sorten. 250 g entsprechen ungefähr einem Glas. Alle Nährwerte beziehen sich hier auf Gramm. |
-| [Reis, Nudeln & Bulgur](https://bummsgeordy.github.io/Foodie/#portionen/beil) | 75 g | Alle Beilagen werden trocken abgewogen. Je nach Wasseraufnahme unterscheiden sich die gekochten Mengen. |
-| [Hülsenfrüchte · trocken](https://bummsgeordy.github.io/Foodie/#portionen/trocken) | 60 g | Getrocknete Hülsenfrüchte vor Einweichen und Kochen. Im Vergleich „Hülsenfrüchte · gegart“ gilt das Gewicht nach dem Kochen. |
-| [Gemüse](https://bummsgeordy.github.io/Foodie/#portionen/gruen) | 110 g | Essbarer Anteil vor dem Garen. Gemüse dient hier als Beilage. Auch ein gutes Verhältnis pro 100 kcal kann mit wenig Protein je Portion einhergehen. |
+| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | 120 g | Jeweils vor dem Braten wiegen, bei Fleisch und Fisch roh, bei Tofu, Tempeh und Seitan wie gekauft. Beim Ei zählt der Anteil ohne Schale. |
+| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | 30 g | Ein Belag pro Scheibe. Die Werte gelten für den Belag allein, ohne Brot oder Butter. |
+| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | 125 g | Essfertig gewogen, selbst gekocht oder aus der Dose abgetropft. Trockene Ware hat eine eigene Gruppe. |
+| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | 25 g | Eine kleine Handvoll ohne Schale. Die 100-g-Spalte zeigt die Zusammensetzung. Für den Verzehr gilt die kleinere Vergleichsportion. |
+| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | 150 g | Ein Becher oder eine kleine Schale, jeweils pur und ohne Toppings. |
+| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | 250 g | Gleiche Getränkemasse für alle Sorten. 250 g entsprechen ungefähr einem Glas. Alle Nährwerte beziehen sich hier auf Gramm. |
+| [Reis, Nudeln & Bulgur](https://foodie.engert.me/vergleichen-portionen.html#beil) | 75 g | Alle Beilagen werden trocken abgewogen. Je nach Wasseraufnahme unterscheiden sich die gekochten Mengen. |
+| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | 60 g | Getrocknete Hülsenfrüchte vor Einweichen und Kochen. Im Vergleich „Hülsenfrüchte · gegart“ gilt das Gewicht nach dem Kochen. |
+| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | 110 g | Essbarer Anteil vor dem Garen. Gemüse dient hier als Beilage. Auch ein gutes Verhältnis pro 100 kcal kann mit wenig Protein je Portion einhergehen. |
 
 Räuchertofu kann sowohl eine Hauptzutat mit 120 g als auch ein Belag mit 30 g sein. Gleiches gilt für weitere Mehrfachverwendungen in der Übersicht. Bei der Auswahl einer Gruppe gilt deren Menge, im allgemeinen Datensatz die Beispielmenge für die primäre Verwendung. Mengen im Rezept und ausdrücklich gewählte Mengen bleiben davon unabhängig. Die 100-g- und die 100-kcal-Spalte bleiben bei einer Portionsänderung unverändert.
 
@@ -309,7 +309,7 @@ Die 19 Grafiken verwenden dieselben Datensätze, Preisänderungen, Portionsgrupp
 
 Bei der Brotzeit ergeben 120 g Proteinquelle, 120 g Roggenvollkornbrot, 150 g Gemüse und 10 g Rapsöl genau 400 g. Jedes entfernte Gramm Brot wird durch ein Gramm Gemüse ersetzt. Die gestapelten Balken entsprechen Gewichtsanteilen, die grünen Einzelbalken der Energie je Teller. Energiedichte = kcal / 400 g. Proteindichte = 100 × Protein in g / kcal. Das Getränk zählt separat zur Tagesbilanz. Die Beispielrechnung zum Wasserwechsel multipliziert die Etikettangabe mit der Trinkmenge und teilt durch 100. Sie erlaubt keine Prognose des Gewichtsverlaufs.
 
-Die glykämische Last ist der glykämische Index multipliziert mit den Gramm verfügbaren Kohlenhydraten pro Portion und geteilt durch 100. Die sieben GI-Werte sind Literaturmittel für die genannte Zubereitung. Für die GL werden die verfügbaren Kohlenhydrate der zugeordneten BLS-Einträge aus der gewählten Masse geschätzt. Die Gewichte von Reis, Vollkornnudeln und Flocken gelten vor dem Kochen in Wasser, bei Konserven abgetropft. Die Schätzung setzt bei der Zubereitung gleichbleibende Kohlenhydratmengen voraus. Die GL-Balken zeigen ganze und halbe Portion auf derselben Skala für das gewählte Lebensmittel. Beim Wechsel des Lebensmittels ändert sich das Maximum. Die GI-Balken beziehen sich immer auf Glukose = 100. Der Ballaststoffvergleich nutzt je 60 g Brot oder Brötchen, 75 g trockene Beilage, 125 g gegarte oder abgetropfte Hülsenfrüchte, 25 g Nüsse oder 150 g rohes Gemüse. Die Skala beider Balken beginnt bei null. Ihr Maximum ist der größere Ballaststoffwert in Gramm, auf ganze Gramm aufgerundet und mindestens 8 g. Die verlinkten Empfehlungen und Übersichtsarbeiten stehen auf der [Seite zur Gewichtsabnahme](https://bummsgeordy.github.io/Foodie/#abnehmen).
+Die glykämische Last ist der glykämische Index multipliziert mit den Gramm verfügbaren Kohlenhydraten pro Portion und geteilt durch 100. Die sieben GI-Werte sind Literaturmittel für die genannte Zubereitung. Für die GL werden die verfügbaren Kohlenhydrate der zugeordneten BLS-Einträge aus der gewählten Masse geschätzt. Die Gewichte von Reis, Vollkornnudeln und Flocken gelten vor dem Kochen in Wasser, bei Konserven abgetropft. Die Schätzung setzt bei der Zubereitung gleichbleibende Kohlenhydratmengen voraus. Die GL-Balken zeigen ganze und halbe Portion auf derselben Skala für das gewählte Lebensmittel. Beim Wechsel des Lebensmittels ändert sich das Maximum. Die GI-Balken beziehen sich immer auf Glukose = 100. Der Ballaststoffvergleich nutzt je 60 g Brot oder Brötchen, 75 g trockene Beilage, 125 g gegarte oder abgetropfte Hülsenfrüchte, 25 g Nüsse oder 150 g rohes Gemüse. Die Skala beider Balken beginnt bei null. Ihr Maximum ist der größere Ballaststoffwert in Gramm, auf ganze Gramm aufgerundet und mindestens 8 g. Die verlinkten Empfehlungen und Übersichtsarbeiten stehen auf der [Seite zur Gewichtsabnahme](https://foodie.engert.me/abnehmen.html).
 
 
 ### Tägliche Energiebilanz
@@ -335,7 +335,7 @@ Für die KI-generierten Bilder dienten die Zutatenmengen und typische Geschirrgr
 
 **Mahlzeiten.** Der Tauschregler interpoliert die beiden angegebenen Einsatzmengen. Für die Hälfte werden z. B. 55 g rohes Hack und 22,5 g trockenes Sojagranulat verwendet. Die gemeinsamen Bestandteile bleiben unverändert. Fehlt bei der Klimasumme ein Faktor, ist der erfasste Anteil als Teilbilanz gekennzeichnet. Die neuen Nährstoff- und Tagesvergleiche bilden nur vollständige Summen. Die Farbrichtung beschreibt die betrachtete Eigenschaft ohne individuelle Bedarfsprüfung. Für die Budgetrechnung werden alle Mengen einer Woche je Zutat summiert und auf die nächste ganze Packung aufgerundet. Modellpreis der Packung minus anteiliger Verbrauch ergibt den Restwert. Es handelt sich um Beispieltage ohne garantierte Nährstoffdeckung.
 
-**Protein.** Der freiwillige Rechner trennt DGE-Referenzwerte, die Sportspanne, die Diskussion zur aktiven Gewichtsabnahme sowie die Orientierung von ESPEN unter Adipositasmedikation. BMI 22 dient nur im allgemeinen Beispiel bei Übergewicht als Gewicht im Normalbereich. Für das ESPEN-Beispiel gilt Gewicht bei BMI 25 plus 25 % des darüberliegenden Gewichts. Die Grenzen des Rechners sind redaktionelle Einschränkungen. Der Rechner diagnostiziert keine Erkrankung. Eine aktive Auswahl medizinischer Besonderheiten unterbindet die Ausgabe. Die unterschiedlichen Fachquellen stehen unter [Eiweißbedarf](https://bummsgeordy.github.io/Foodie/grundlagen-eiweiss.html).
+**Protein.** Der freiwillige Rechner trennt DGE-Referenzwerte, die Sportspanne, die Diskussion zur aktiven Gewichtsabnahme sowie die Orientierung von ESPEN unter Adipositasmedikation. BMI 22 dient nur im allgemeinen Beispiel bei Übergewicht als Gewicht im Normalbereich. Für das ESPEN-Beispiel gilt Gewicht bei BMI 25 plus 25 % des darüberliegenden Gewichts. Die Grenzen des Rechners sind redaktionelle Einschränkungen. Der Rechner diagnostiziert keine Erkrankung. Eine aktive Auswahl medizinischer Besonderheiten unterbindet die Ausgabe. Die unterschiedlichen Fachquellen stehen unter [Eiweißbedarf](https://foodie.engert.me/grundlagen-eiweiss.html).
 
 **Gewichtsdynamik.** Die kcal-Bilanz verwendet die ausgewählten Tage geteilt durch sieben. Eigene Tageswerte ersetzen die Maßnahmen. Das sichtbare Energieäquivalent bleibt eine lineare Umrechnung. Getrennt davon verwendet Foodie die gerundeten Modellpunkte aus [Hall et al. 2011](https://pubmed.ncbi.nlm.nih.gov/21872751/), Zusammenfassung der Kernaussagen. Bei stabiler Ausgangslage entsprechen 100 kJ dauerhaft veränderter Energiezufuhr pro Tag langfristig etwa 1 kg verändertem Körpergewicht für einen durchschnittlichen Erwachsenen mit Übergewicht. Davon nach einem Jahr etwa 50 %, nach drei Jahren etwa 95 %. Beispiel bei 200 kcal weniger pro Tag ergeben sich 200 × 4,184 / 100 × 0,5 ≈ 4,2 kg nach einem Jahr. Die Anzeigegrenze von 500 kcal ist eine konservative Produktentscheidung. Es gibt keine persönliche Gewichtsprognose oder Simulation der Medikamentenwirkung. Der [NIH Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/) bietet ein umfassenderes Modell.
 
