@@ -223,6 +223,9 @@ function cook(id,level){
 const {gruppen,adresse,ziel,detail,zeile}=FoodieKapitel;
 const grafiken=explorer.thumbs();
 const skizzen={
+ herz:'<path d="M8 22H108 M8 52H108" stroke="#dce4ea" stroke-width="14"/><path d="M8 22h17.3" stroke="#126659" stroke-width="14"/><path d="M8 52h22.2" stroke="#456389" stroke-width="14"/>',
+ druck:'<path d="M8 37h100" stroke="#dce4ea" stroke-width="5"/><path d="M21 37H55" stroke="#126659" stroke-width="5"/><circle cx="38" cy="37" r="7" fill="#126659"/>',
+ verlauf:'<path d="M8 22H108 M8 52H108" stroke="#dce4ea" stroke-width="14"/><path d="M8 22h50M8 52h95" stroke="#126659" stroke-width="14"/>',
  glas:'<path d="M15 12h32l-4 50H19z" fill="#e1a553"/><path d="M69 12h32l-4 50H73z" fill="#73bac5"/><path d="M15 12h32l-4 50H19zM69 12h32l-4 50H73z" fill="none" stroke="#29584a" stroke-width="3"/><path d="M51 36h13m-5-5 5 5-5 5" stroke="#29584a" fill="none" stroke-width="3"/>',
  bilanz:'<rect x="7" y="6" width="102" height="62" rx="8" fill="#dbe9df"/><path stroke="#17614f" stroke-width="5" d="M18 18h80"/><path stroke="#b17432" stroke-width="8" stroke-dasharray="8 8" d="M17 33h80M17 50h80"/>',
  regler:'<path stroke="#82ae94" stroke-width="6" stroke-linecap="round" d="M14 16h88M14 37h88M14 58h88"/><g fill="#185c48"><circle cx="34" cy="16" r="9"/><circle cx="76" cy="37" r="9"/><circle cx="48" cy="58" r="9"/></g>',
@@ -234,7 +237,7 @@ function icon(key){
  if(key.startsWith('@'))return grafiken[key.slice(1)];
  const bild={'abnehmen/brotzeit':'bilder/brot.webp','abnehmen/faser':'eiweissquellen.webp','abnehmen/volumen':'portionen-fruehstueck.webp','gerichte':'bilder/bolognese.webp','kochen':'bilder/curry.webp','klein':'bilder/brot.webp'}[key];
  if(bild)return '<img src="'+bild+'" alt="" width="90" height="60" style="aspect-ratio:1.5;object-fit:cover">';
- const typ={'abnehmen/getraenk':'glas','abnehmen/bilanz':'bilanz','abnehmen/portion':'regler','umwelt/kalender':'kalender',tage:'kalender',budget:'kalender',bedarf:'regler',tausch:'regler',preise:'bilanz',atlas:'bilanz',ersatz:'regler','ersatz/hafer':'glas',teller:'teller',portionen:'teller',vergleich:'teller',start:'regler'}[key]||'lesen';
+ const typ={'wirkung':'herz','wirkung/blutdruck':'druck','abnehmen/fxCurve':'verlauf','abnehmen/getraenk':'glas','abnehmen/bilanz':'bilanz','abnehmen/portion':'regler','umwelt/kalender':'kalender',tage:'kalender',budget:'kalender',bedarf:'regler',tausch:'regler',preise:'bilanz',atlas:'bilanz',ersatz:'regler','ersatz/hafer':'glas',teller:'teller',portionen:'teller',vergleich:'teller',start:'regler'}[key]||'lesen';
  return '<svg aria-hidden="true" viewBox="0 0 116 74">'+skizzen[typ]+'</svg>';
 }
 /* Verzeichnis */
@@ -364,7 +367,7 @@ function detailPage(id,part){
  const chapter=katalog.groups[g]?.k;
  if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;
- const view=list|| (id==='quellen'?'quellen':id==='visualisierungen'?'grafiken':r?.calc?'rechner':'themen');
+ const view=list|| (id==='quellen'?'quellen':id==='visualisierungen'?'grafiken':r?.calc?'rechner':r?.graph&&id==='abnehmen'?'grafiken':'themen');
  header.classList.add('flat');
  markPrimary(view);
  showTabs(chapter||view,g);
@@ -395,31 +398,26 @@ function detailPage(id,part){
   reveal(document.getElementById('homePaths'));
   return true;
  }
- if(id==='abnehmen'&&Object.hasOwn(dest,part)){
-  jumpToExample(part);
+ if(id==='abnehmen'){
+  katalog.weightView(part);
+  const heading=document.querySelector('#abnehmen h1');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
+  return true;
+ }
+ if(id==='wirkung'){
+  const study=document.getElementById('wirkung');
+  const salt=part==='blutdruck';
+  study.classList.toggle('saltStudy',salt);
+  study.querySelector('h1').textContent=salt?'Was bringt weniger Salz für den Blutdruck?':'Was bringt eine mediterrane Ernährung bei KHK?';
+  document.title=study.querySelector('h1').textContent+' · Foodie';
+  study.querySelector('h1').tabIndex=-1;
+  study.querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
   return true;
  }
  return key===r?.dest&&!!part&&katalog.jump(r);
-}
-const dest={getraenk:'.vxdrink',brotzeit:'#wdControls',bilanz:'.wdLayout',volumen:'#dayHeading',faser:'#wdPair',portion:'#wdIndex'};
-function jumpToExample(part){
- if(!Object.hasOwn(dest,part))return;
- const item=document.querySelector('#abnehmen '+dest[part]);
- const target=item.closest('.wdBox')||item;
- const focus={getraenk:'Drink',brotzeit:'Bread',faser:'Fiber'}[part];
- const field=id=>document.getElementById(id);
- if(focus||part==='bilanz'){
-  field('wdAuto').click();
-  for(const key of ['Bread','Drink','Fiber'])field('wdUse'+key).checked=focus?key===focus:key!=='Fiber';
-  field('wdFactor').value='0';
-  field('wdFactor').dispatchEvent(new Event('change'));
- }
- const button=field('wdFold');
- const mobile=button.offsetHeight>0;
- if(mobile&&button.getAttribute('aria-expanded')!==String(part==='bilanz'))button.click();
- document.body.classList.toggle('noLedger',['portion','volumen','getraenk'].includes(part));
- const extra=mobile&&part!=='bilanz'&&!document.body.classList.contains('noLedger')?button.offsetHeight+8:0;
- reveal(target,extra);
 }
 shadow.addEventListener('click',e=>{
  const a=e.target.closest('a');

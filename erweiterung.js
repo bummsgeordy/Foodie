@@ -26,7 +26,21 @@ const external={
  study:['Metaanalyse · Protein bei Energiereduktion (2026)','https://pubmed.ncbi.nlm.nih.gov/43119536/'],
  exercise:['Metaanalyse · Krafttraining und Abnehmen (2025)','https://pubmed.ncbi.nlm.nih.gov/40909191/'],
  kidney:['KDIGO · Nierenkrankheit, Kap. 3.3 (2024)','https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf'],
- obesity:['AWMF · S3-Leitlinie Adipositas','https://register.awmf.org/de/leitlinien/detail/050-001'],
+ water:['DGE · Wasser und Getränke','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/am-besten-wasser-trinken/'],
+ sugar:['WHO · Freie Zucker','https://www.who.int/news-room/fact-sheets/detail/healthy-diet'],
+ obesity:['AWMF · S3-Leitlinie Adipositas, S. 142','https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142'],
+ cordio:['CORDIOPREV · Randomisierte Studie bei KHK (2022)','https://pubmed.ncbi.nlm.nih.gov/35525255/'],
+ salts:['DGE · Speisesalz','https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/'],
+ hypo:['diabinfo · Unterzuckerung','https://www.diabinfo.de/leben/info-ecke/haeufige-fragen/im-notfall.html'],
+ maintenance:['Übersichtsarbeit · Hunger nach Gewichtsabnahme','https://pubmed.ncbi.nlm.nih.gov/24070803/'],
+ emaGlp:['EMA · Warnhinweise am Beispiel von Semaglutid','https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf'],
+ giValues:['GI-Tabelle · Atkinson et al. (2008)','https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/'],
+ giMath:['Universität Sydney · GI und GL','https://glycemicindex.com/faqs/'],
+ giCans:['Universität Sydney · Hülsenfrüchte','https://glycemicindex.com/2022/01/legumes/'],
+ fiberGoal:['DGE · Ballaststoffe','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/'],
+ density:['DGE · Energiedichte','https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/'],
+ energyNeed:['DGE · Energiebedarf','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],
+ tissue:['Hall · Energiegehalt und Gewichtsänderung (2008)','https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/'],
  hall:['Hall et al. · Gewichtsdynamik, Lancet (2011)','https://pubmed.ncbi.nlm.nih.gov/21872751/'],
  nih:['NIH · Body Weight Planner','https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/'],
  salt:['Cochrane · Salz und Blutdruck, 34 Studien','https://www.cochrane.org/evidence/CD004937_modest-salt-reduction-lowers-blood-pressure-all-ethnic-groups-all-levels-blood-pressure-without'],
@@ -37,8 +51,8 @@ const external={
  gluten:['DGE · Zöliakie','https://www.dge.de/presse/meldungen/2024/essen-und-trinken-bei-zoeliakie/'],
  pregnancy:['DGE · Schwangerschaft und Stillzeit','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/'],
  child:['Gesund ins Leben · Hunger und Sättigung','https://www.gesund-ins-leben.de/fuer-fachkreise/ernaehrung-und-bewegung-fuer-kleinkinder/handlungsempfehlungen/essen-lernen/beachtung-von-hunger-und-saettigung/'],
- diabetes:['diabinfo · Essen bei Diabetes','https://www.diabinfo.de/leben/diabetes-im-alltag/ernaehrungsformen.html'],
- liver:['EASL · Fettleber, S. 20','https://easl.eu/wp-content/uploads/2022/04/nafld-nash-patientguideline_web.pdf#page=20'],
+ diabetes:['diabinfo · Ernährung bei Typ-2-Diabetes','https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html'],
+ liver:['EASL, EASD und EASO · Leitlinie zur metabolischen Fettleber (2024)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11519095/'],
  health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],
  ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland'],
  fr:['ADEME · AGRIBALYSE, Frankreich','https://agribalyse.ademe.fr/'],
@@ -395,12 +409,14 @@ pageFx('bedarf','Wie viel Eiweiß brauche ich?','Für gesunde Erwachsene mit Nor
  else {target.innerHTML=proteinBoard(w,a,goal===2);return}
  target.innerHTML=`<div class="fxHighlight"><span>Orientierung pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><p>${coef} g/kg × ${F(ref,1)} kg</p><p>${how}</p>${goal===2&&!sport?'<p>Mehr Eiweiß kann den Muskelaufbau beim Krafttraining unterstützen. Ein höheres Ziel hängt auch von deiner Körperzusammensetzung ab.</p>':''}${goal===3||goal===1?'<p>Sportbereiche werden nicht dazuaddiert.</p>':''}${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
 });
-pageFx('muskeln','Kraft erhalten beim Abnehmen','Regelmäßiges Krafttraining und ausreichend Eiweiß helfen, fettfreie Masse zu erhalten. Gerade bei wenig Appetit zählt die gesamte Versorgung.',grid([
- ['Was zeigt die Forschung?','Bei Energiereduktion blieben in 33 Studien mit 2.135 Teilnehmenden mit höherer Proteinzufuhr im Mittel 0,26 kg mehr fettfreie Masse erhalten (95-%-Konfidenzintervall 0,04–0,48 kg). Die Ergebnisse streuten. Fettfreie Masse enthält auch Wasser und andere Gewebe.'],
- ['Was kann ich tun?','Plane zu Mahlzeiten eine Eiweißquelle, etwa Bohnen, Tofu, Joghurt oder Fisch. Finde ein Krafttraining, das du regelmäßig schaffst. Auch Treppensteigen und Aufstehen vom Stuhl können im Alltag zeigen, wie sich deine Kraft entwickelt.'],
- ['Wenig Hunger unter GLP-1?','Kleinere Mahlzeiten können angenehmer sein. Probiere etwa Joghurt oder eine Sojaalternative mit Haferflocken und Obst. Achte auf Flüssigkeit, Ballaststoffe und die Nährstoffvielfalt. Bei Übelkeit langsam essen und Verträglichkeit beachten.'],
+pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Wenn du weniger isst, kann auch fettfreie Masse verloren gehen. Krafttraining hilft, mehr davon zu erhalten. Dazu gehört eine ausreichende Eiweißzufuhr.',grid([
+ ['Was kann ich heute tun?','Plane zu einer Mahlzeit eine Eiweißquelle ein, etwa Bohnen, Tofu, Joghurt oder Fisch. Überlege, wann ein Krafttraining in deine Woche passt. Fällt dir das Aufstehen vom Stuhl mit der Zeit leichter?'],
+ ['Was bringt Krafttraining?','In einer <a href="https://pubmed.ncbi.nlm.nih.gov/40909191/">Übersicht randomisierter Studien</a> verloren Erwachsene mit Übergewicht oder Adipositas mit Krafttraining weniger fettfreie Masse als mit einer Diät allein. Auf der Waage war kein klarer zusätzlicher Unterschied zu sehen.'],
+ ['Was bringt mehr Eiweiß?','In 33 Studien mit 2.135 Teilnehmenden mit Übergewicht oder Adipositas blieben bei höherer Eiweißzufuhr während einer Diät im Mittel 0,26 kg mehr fettfreie Masse erhalten (95-%-Konfidenzintervall 0,04 bis 0,48 kg). Die Ergebnisse streuten. Zur fettfreien Masse gehören auch Wasser und Organe.'],
+ ['Wie viel brauche ich?','Beispiele für gesunde Erwachsene findest du im <a href="#bedarf">Eiweißrechner</a>. Bei Nierenerkrankungen oder einer medizinischen Ernährungstherapie kläre dein Ziel im Behandlungsteam.'],
+ ['Wenig Appetit unter einem GLP-1-Medikament?','Kleinere Mahlzeiten können angenehmer sein. Probiere etwa Joghurt oder eine Sojaalternative mit Haferflocken und Obst. Achte auf Flüssigkeit, Ballaststoffe und die Nährstoffvielfalt. Bei Übelkeit langsam essen und Verträglichkeit beachten.'],
  ['Wann Hilfe holen?','Anhaltendes Erbrechen, unzureichendes Trinken, Schwindel oder zunehmende Schwäche zeitnah ärztlich abklären. Bei schwerer Austrocknung oder starken anhaltenden Bauchschmerzen sofort medizinische Hilfe holen. Medikamente mit dem Behandlungsteam abstimmen.']
-])+`<p class="fxNotice">Die Forschung begründet kein einheitliches GLP-1-Ziel von 1,5 bis 1,8 g Eiweiß je Kilogramm tatsächlichem Körpergewicht. Gerade bei Adipositas ist entscheidend, mit welchem Gewicht gerechnet wird.</p>`,'espen glp exercise study obesity',['bedarf','Den Rechenweg ansehen']);
+])+`<p class="fxNotice">Für alle Menschen unter GLP-1-Therapie lässt sich kein einheitliches Eiweißziel pro Kilogramm ableiten. Bei Adipositas ist auch wichtig, welches Gewicht für die Rechnung verwendet wird.</p>`,'exercise study glp espen emaGlp kidney',['beratung/kraft','Eine Frage zum Muskelerhalt vorbereiten']);
 pageFx('halten','Wie halte ich mein Gewicht?','Wähle Gewohnheiten, die du auch in einer stressigen Woche beibehalten kannst.',grid([
  ['Wenn der Hunger zurückkommt','Nach einer Abnahme verbraucht der Körper oft weniger Energie. Hunger kann stärker werden. Das macht das Halten schwerer und sagt wenig über Willenskraft aus.'],
  ['Pausen vorbereiten','Lege für zwei Arbeitstage eine sättigende Pausenmahlzeit fest. Plane auch eine Alternative, wenn der Termin länger dauert.'],
@@ -408,23 +424,36 @@ pageFx('halten','Wie halte ich mein Gewicht?','Wähle Gewohnheiten, die du auch 
  ['Schlaf und Stress','Beobachte eine Woche lang, wann Müdigkeit oder Anspannung das Essen beeinflussen. Eine frühere Pause oder ein vorbereitetes Abendessen kann helfen.'],
  ['Was bleibt machbar?','Beurteile über mehrere Wochen auch Kraft, Wohlbefinden und Essverhalten. Eine einzelne Gewichtsschwankung ist wenig aussagekräftig.'],
  ['Unterstützung nutzen','Bei anhaltendem Hunger, Essanfällen oder Sorgen um das Gewicht früh Unterstützung suchen. Behandlung und Medikamente gemeinsam mit dem Behandlungsteam planen.']
-]),'obesity hall glp',['alltag','Eine Alternative für stressige Tage finden']);
-window.foodBalance=(daily,show)=>{
- const side=$('fxDynamic'),panel=$('fxCurve');
- side.hidden=panel.hidden=!show;side.innerHTML=panel.innerHTML='';
- if(!show)return;
- if(daily==null||daily<=0||daily>500){
- side.textContent=daily===0?'Bei unveränderter Zufuhr entsteht hier kein zusätzlicher Effekt.':'Dynamisches Beispiel für eine tägliche Reduktion bis 500 kcal.';
- panel.hidden=true;return
+]),'obesity maintenance hall',['alltag','Eine Alternative für stressige Tage finden']);
+// Die Wochenbilanz und das dynamische Beispiel bleiben getrennt. Nur auf Wunsch wird ein Wert übertragen.
+let weekAverage=null;
+const drawModel=()=>{
+ const panel=$('fxCurve'),control=$('modelInput'),daily=control.valueAsNumber;
+ if(!Number.isFinite(daily)||daily<0||daily>500){
+  panel.innerHTML='<p>Bitte wähle für dieses Beispiel einen Wert zwischen 0 und 500 kcal pro Tag. Größere Änderungen bildet Foodie hier nicht ab.</p>';return;
  }
+ if(!daily){panel.textContent='Bei unveränderter Energiezufuhr ergibt sich im Modell keine zusätzliche Gewichtsänderung.';return}
  const kg=daily*4.184/100;
  const label=v=>v<.05?'unter 0,1':F(v,1);
- side.innerHTML=`<b>Gewichtsmodell · 1 Jahr</b><br>etwa ${label(kg*.5)} kg weniger<small>Gruppenmittel für Erwachsene mit Übergewicht, bei dauerhaft geringerer Zufuhr. Keine persönliche Vorhersage.</small>`;
- panel.innerHTML=`<h2>Warum flacht die Abnahme ab?</h2><p>Mit sinkendem Gewicht nimmt meist auch der Energieverbrauch ab. Bei dauerhaft ${F(daily,0)} kcal weniger pro Tag geht Halls Faustregel für Erwachsene mit Übergewicht von folgender Größenordnung aus.</p>`+
+ panel.innerHTML=`<h2>Im Modell für Erwachsene mit Übergewicht</h2><p>Angenommen, das Gewicht war zuvor stabil und die Energiezufuhr bleibt dauerhaft um ${F(daily,2)} kcal pro Tag niedriger.</p>`+
  [[1,.5],[3,.95]].map(([yrs,x])=>`<div class="fxBar">Nach ${yrs===1?'einem Jahr':'drei Jahren'} <b>ca. ${label(kg*x)} kg weniger</b><span><i style="width:${x*100}%"></i></span></div>`).join('')+
- `<p>Die Balken zeigen 50 % und 95 % der langfristig erwarteten Änderung. Gerechnet wird mit etwa 1 kg je 100 kJ dauerhaft veränderter täglicher Zufuhr. Das Energieäquivalent in der Bilanz rechnet dagegen nur Kalorien in Gewebemasse um.</p><small>Vereinfachtes Gruppenmodell. Foodie zeigt es für kleine Änderungen bis 500 kcal täglich. Voraussetzung ist ein zuvor stabiles Gewicht. Keine individuelle Prognose, keine Abbildung von Medikamenten, Schwangerschaft, Stillzeit oder Wachstum. Für eine individuelle Modellrechnung eignet sich der <a href="${external.nih[1]}">NIH Body Weight Planner</a>.</small>`;
+ '<p>Beide Balken vergleichen mit dem Ausgangsgewicht. Sie zeigen rund 50 und 95 % der langfristigen Änderung im Modell. Das ist keine persönliche Prognose.</p>';
 };
-$('abnehmen').querySelector('.wdGoal').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('muskeln','Muskeln & GLP-1')}${fxLink('bedarf','Eiweißbedarf')}${fxLink('halten','Gewicht halten')}</div>`);
+$('modelInput').oninput=drawModel;
+$('useWeek').onclick=()=>{
+ $('modelInput').value=weekAverage==null?'':String(Math.round(weekAverage*100)/100);
+ drawModel();
+ if(weekAverage==null||weekAverage<0)$('fxCurve').textContent='Prüfe die Wochenbilanz. Das Beispiel braucht eine gleichbleibende oder geringere Energiezufuhr.';
+};
+drawModel();
+window.foodBalance=daily=>{
+ weekAverage=daily;
+ const b=$('useWeek');
+ b.textContent=daily==null?'Wochenbilanz prüfen':daily<0?'Wochenbilanz ergibt mehr Energie':'Aus der Wochenbilanz übernehmen · '+F(daily,1)+' kcal/Tag';
+ b.disabled=daily==null||daily<0||daily>500;
+ if(daily>500)b.textContent='Wochenbilanz über 500 kcal/Tag · außerhalb des Modells';
+};
+$('abnehmen').querySelector('.wdGoal').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('muskeln','Kraft und Muskeln')}${fxLink('bedarf','Eiweißbedarf')}${fxLink('halten','Gewicht halten')}</div>`);
 $('dayTarget').insertAdjacentHTML('afterbegin',fxLink('bedarf','Eiweißbedarf einordnen'));
 
 
@@ -465,12 +494,29 @@ pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauch
  grid([...new Set(seq)].map(n=>[seq.map((v,i)=>v===n?['Mo','Di','Mi','Do','Fr','Sa','So'][i]:'').filter(Boolean).join(' · '),weekSets[n].map(([t,l])=>`<b>${t}</b><br>${foodLine(l)}`).join('<br>')]))+
  `<p>Je Person und Tag. Der einfache Warenkorb wiederholt denselben Beispieltag zur Kostenrechnung. Wechsle Gemüse, Eiweißquellen und Beilagen für mehr Vielfalt.</p>`+matrix(['Produkt','Einkauf','Verbrauch','Rest','Kasse'],rows)+`<p class="fxNotice">Tomatenreste passen in die nächste Sauce, Gemüse in eine Suppe. Teile Brot zum Einfrieren auf. Kühle geöffnete Produkte nach Packungshinweis. Haltbare Vorräte reduzieren den nächsten Einkauf.</p>`;
 });
-pageFx('wirkung','Was zählt wirklich?','Frage zuerst, was gemessen wurde. Ein Unterschied im Essen, ein veränderter Blutdruck und vermiedene Erkrankungen sind drei verschiedene Ergebnisse.',`<div class="fxHighlight"><span>Salz und Blutdruck · 34 randomisierte Studien</span><strong>−4,2 mmHg</strong>mittlere Veränderung des oberen Blutdruckwertes bei einer Salzreduktion um durchschnittlich 4,4 g am Tag. 95-%-Konfidenzintervall −5,2 bis −3,2 mmHg.</div>`+grid([
- ['Was bedeutet das?','Die Studien mit insgesamt 3.230 Personen zeigen einen mittleren Effekt. Je nach Ausgangsblutdruck kann er anders ausfallen. Die Reduktion im Versuch ist kein persönliches Tagesziel.'],
- ['Was kann ich ausprobieren?','Vergleiche bei Brot und Aufstrich den Salzgehalt je Portion. Eine Veränderung um 0,3 g Salz lässt sich nicht zuverlässig in eine persönliche Blutdruckänderung umrechnen.'],
- ['Wie fallen Studien auf?','Achte auf Vergleichsgruppe, Dauer und Ergebnis. Ein kleiner Versuch unter Klinikbedingungen beantwortet andere Fragen als eine jahrelange Beobachtung.'],
- ['Wie groß ist ein Unterschied?','Rechenbeispiel über zehn Jahre · Wenn 8 statt 10 von 100 Personen erkranken, sind das 2 weniger je 100 und relativ 20 % weniger. Diese Zahlen sind erfunden und gehören nicht zur Blutdruckstudie.']
-]),'salt dge',['visualisierungen/salz','Salz in der Mahlzeit entdecken']);
+const heartRows=[['Mediterran',87,502],['Fettarm',111,500]];
+const heartBars=heartRows.map(([name,count,total])=>{
+ const pct=100*count/total;
+ return `<div class="outcome"><span>${name}</span><b>${count} von ${total} · ${F(pct)} %</b><div aria-hidden="true"><i style="width:${pct}%"></i></div></div>`;
+}).join('');
+pageFx('wirkung','Was bringt eine mediterrane Ernährung bei KHK?','In einer Studie bekamen Menschen mit koronarer Herzkrankheit nach dem Zufallsprinzip eine mediterrane oder fettarme Ernährung empfohlen. Beide Gruppen erhielten sieben Jahre lang Beratung. In der mediterranen Gruppe hatten weniger Menschen ein schweres Herz-Kreislauf-Ereignis.',`
+<figure id="heartStudy"><h2>Wer hatte mindestens ein Ereignis?</h2>${heartBars}
+<figcaption>Die ganze Zeile entspricht jeweils 100 % der Gruppe. Der farbige Teil zeigt Menschen mit einem Ereignis.</figcaption></figure>
+<p>Umgerechnet waren es rund fünf Personen weniger je 100. Gezählt wurden unter anderem Herzinfarkte, Schlaganfälle und Eingriffe zur Wiederherstellung der Durchblutung.</p>
+<details><summary>Was lässt sich daraus schließen?</summary>
+<p>Der Unterschied der beobachteten Anteile beträgt 4,9 Prozentpunkte. Bezogen auf die fettarme Gruppe sind das rund 22 % weniger. Die Studienanalyse berücksichtigt zusätzlich die Zeit bis zum Ereignis. Je nach Anpassung lag die Hazard Ratio zwischen 0,719 (95-%-Konfidenzintervall 0,541 bis 0,957) und 0,753 (0,568 bis 0,998).</p>
+<p>Die <a href="${external.cordio[1]}">CORDIOPREV-Studie</a> stammt aus einem Zentrum in Spanien. Rund 83 % waren Männer. Sie verglich ganze Ernährungsweisen bei bestehender KHK. Der Vorteil lässt sich weder einer Zutat zuordnen noch als persönliches Risiko vorhersagen. Zu den Geldgebern gehörten öffentliche Stellen und Stiftungen aus dem Olivenölbereich.</p></details>
+<p>Eine Idee für die Küche ist ein Bohnensalat mit Gemüse und Olivenöl. Die Ernährung ergänzt die ärztliche Behandlung.</p>
+<p>${fxLink('wirkung/blutdruck','Wie wirkt weniger Salz auf den Blutdruck?')}</p>
+<section id="blutdruck"><h2>Was bringt weniger Salz für den Blutdruck?</h2>
+<p>In 34 randomisierten Studien mit 3.230 Teilnehmenden sank der obere Blutdruckwert im Mittel. Aus den Natriumwerten im Urin ergab sich ein Unterschied von etwa 4,4 g Salz pro Tag. Das ist ein Unterschied zwischen Gruppen und kein Tagesziel.</p>
+<figure class="pressure"><h3>Unterschied beim oberen Blutdruckwert</h3>
+<strong>−4,2 mmHg im Mittel</strong>
+<div class="ci" aria-hidden="true"><i></i></div><div class="ticks" aria-hidden="true"><span>−6</span><span>−4</span><span>−2</span><span>0</span></div>
+<figcaption>Die Linie zeigt das 95-%-Konfidenzintervall von −5,2 bis −3,2 mmHg. Es beschreibt die Unsicherheit des Mittelwerts. Bei einzelnen Menschen kann die Wirkung anders ausfallen.</figcaption></figure>
+<p>Die Studien dauerten mindestens vier Wochen und fielen unterschiedlich aus. Der Ausgangsblutdruck spielte dabei eine Rolle. Aus 0,3 g weniger Salz auf einem Brot kannst du keine persönliche Blutdruckänderung berechnen.</p>
+<p>Vergleiche beim Einkauf zwei Brote oder Aufstriche je 100 g und rechne dann auf deine Portion um.</p>
+<p>${fxLink('wirkung','Zur Studie über mediterrane Ernährung bei KHK')}</p></section>`,'cordio salt salts dge',['visualisierungen/salz','Salz in der Mahlzeit entdecken']);
 pageFx('fragen','Was ist dran?','Bei Ernährungsfragen kommt es darauf an, welche Menge über welchen Zeitraum womit verglichen wurde.',grid([
  ['Senkt Soja das Testosteron?','Eine Metaanalyse von 41 klinischen Studien fand bei Männern keinen statistisch belastbaren Einfluss von Soja oder Isoflavonen auf die untersuchten Testosteron- und Östrogenspiegel. Das lässt sich nicht auf jede Hormonfrage übertragen.'],
  ['Ist Verarbeitung immer ungünstig?','In einer kontrollierten Studie mit 20 Erwachsenen nahmen die Teilnehmenden mit dem stark verarbeiteten Speiseplan rund 500 kcal pro Tag mehr auf. Jede Phase dauerte zwei Wochen. Das Ergebnis bewertet ganze Speisepläne. Eine einzelne Dose Bohnen kann sehr praktisch sein.'],
@@ -500,15 +546,15 @@ $('fxBasket').oninput=()=>{$('fxLimit').value=[35,50,70][ix('fxBasket')]*ix('fxP
 const consult=[
  ['Blutdruck','Wo steckt schon Salz drin?','Vergleiche Brot und Belag bei der tatsächlich gegessenen Menge.','Probiere einmal Hummus statt Käse. Prüfe den Salzgehalt beider Produkte.','visualisierungen/salz','salt'],
  ['LDL-Cholesterin','Welche Fettquelle nutze ich täglich?','Tausche einen Teil gesättigter Fette gegen ungesättigte.','Verwende für die Gemüsepfanne Rapsöl anstelle von Butter.','ernaehrung','dge'],
- ['Typ-2-Diabetes','Was trinke ich zum Essen?','Getränke sind ein guter Ausgangspunkt, um Zucker und Kohlenhydratmenge zu betrachten.','Wähle zu einer Mahlzeit Wasser. Bei Insulin oder Unterzuckerungsrisiko größere Änderungen absprechen.','abnehmen','diabetes'],
+ ['Typ-2-Diabetes','Was trinke ich zum Essen?','Getränke sind ein guter Ausgangspunkt, um Zucker und Kohlenhydratmenge zu betrachten.','Wähle zu einer Mahlzeit Wasser. Bei Insulin oder Unterzuckerungsrisiko größere Änderungen absprechen.','abnehmen/getraenk','diabetes'],
  ['Fettleber','Was kann ich regelmäßig verändern?','Zuckerreiche Getränke, Essgewohnheiten und Bewegung gemeinsam betrachten.','Ersetze eine Limonade durch Wasser und plane nach dem Essen einen Spaziergang, wenn das zu dir passt.','halten','liver'],
- ['Adipositas','Was hält mich satt?','Volumen, Eiweiß und Ballaststoffe können die Sättigung unterstützen.','Probiere mehr Gemüse zu einer Mahlzeit. Achte danach darauf, wie lange du dich angenehm satt fühlst.','abnehmen','obesity'],
+ ['Adipositas','Was hält mich satt?','Volumen, Eiweiß und Ballaststoffe können die Sättigung unterstützen.','Probiere mehr Gemüse zu einer Mahlzeit. Achte danach darauf, wie lange du dich angenehm satt fühlst.','abnehmen/volumen','obesity'],
  ['Muskelerhalt','Wie erhalte ich im Alltag meine Kraft?','Eiweiß und regelmäßige Muskelbelastung zusammen denken.','Plane eine eiweißhaltige Mahlzeit und einen zu dir passenden Krafttermin.','muskeln','exercise'],
  ['Pflanzenbetont essen','Wo fange ich an?','Ein vertrautes Gericht reicht für den ersten Versuch.','Ersetze in der nächsten Bolognese die Hälfte des Hacks durch eingeweichtes Sojagranulat. Bei veganer Ernährung B₁₂ supplementieren.','klein','vegan']
 ];
-pageFx('beratung','Eine Frage für fünf Minuten','Wähle ein Thema und nimm einen konkreten Versuch mit nach Hause.',`<div class="fxControls">${optsFx('fxTalk','Gesprächsthema',consult.map(x=>x[0]))}<button id="fxPrint">Drucken oder als PDF sichern</button></div>${outFx('fxHandout')}`,'dge diabetes obesity',['tage','Eine Tagesmahlzeit besprechen'],()=>{
+pageFx('beratung','Was möchte ich beim nächsten Termin fragen?','Wähle dein Thema. Du kannst die Frage und eine Idee für den Alltag ausdrucken oder als PDF mitnehmen.',`<div class="fxControls">${optsFx('fxTalk','Gesprächsthema',consult.map(x=>x[0]))}<button id="fxPrint">Drucken oder als PDF sichern</button></div>${outFx('fxHandout')}`,'dge diabetes hypo obesity exercise liver vegan',['tage','Eine Tagesmahlzeit besprechen'],()=>{
  const [topic,title,reason,doIt,to,src]=consult[ix('fxTalk')];
- $('fxHandout').innerHTML=`<div class="fxCard"><div class="eyebrow">Foodie · ${topic}</div><h2>${title}</h2><p>${reason}</p><p class="fxNotice"><b>Ein Versuch für diese Woche</b><br>${doIt}</p><h3>Wann passt das zu mir?</h3><div class="fxWrite"></div><h3>Was hat gut funktioniert?</h3><div class="fxWrite"></div><div class="fxBetween"><div>${fxLink(to,'Beispiel auf Foodie')}<br><small>${link(external[src][1],external[src][0])} · 13.12.2026<br>Zur Orientierung, keine individuelle Therapie.</small></div><img width="112" height="112" src="qr-${ix('fxTalk')}.svg" alt="QR-Code zum Beispiel"></div></div>`;
+ $('fxHandout').innerHTML=`<div class="fxCard"><div class="eyebrow">Foodie · ${topic}</div><h2>${title}</h2><p>${reason}</p><p class="fxNotice"><b>Ein Versuch für diese Woche</b><br>${doIt}</p><h3>Wann passt das zu mir?</h3><div class="fxWrite"></div><h3>Was hat gut funktioniert?</h3><div class="fxWrite"></div><div class="fxBetween"><div>${fxLink(to,'Beispiel auf Foodie')}<br><small>${link(external[src][1],external[src][0])} · 16.12.2026<br>Zur Orientierung, keine individuelle Therapie.</small></div><img width="112" height="112" src="qr-${ix('fxTalk')}.svg" alt="QR-Code zum Beispiel"></div></div>`;
 });
 $('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()};
 window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
@@ -516,7 +562,7 @@ pageFx('autor','Über Foodie','Foodie hilft dir, Ernährung, Umweltwirkungen und
 $('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Regal</h2><p>Vergleiche zuerst den Grundpreis je Kilo oder Liter und die Nährwerte je 100 g bzw. 100 ml. Rechne danach auf deine Portion um. „Davon Zucker“ umfasst auch natürlich enthaltenen Zucker. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen.</p><p>Beispiel aus dem BLS · 200 g ungesüßter Sojadrink liefern mit Anreicherung rund 240 mg Calcium, ohne Anreicherung rund 29 mg. Prüfe auf deiner Packung zusätzlich Jod, B₂ und B₁₂.</p>${fxLink('ersatz/drinks','Drinks vergleichen')}</div>`);
 $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
-$('abnehmen').querySelector('.wdArticle').insertAdjacentHTML('beforeend',`<p class="fxNotice">Wähle die Anzahl der Tage pro Woche für alle aktiven Maßnahmen. Der eigene Kalorienwert gilt direkt als Tagesmittel. Wähle jede Änderung nur einmal. Falls Brot und Ballaststofftausch dieselbe Portion betreffen, nutze eine der beiden Zeilen oder trage die gesamte Differenz als eigenen Wert ein.</p>`);
+
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
 const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
@@ -525,7 +571,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
@@ -571,6 +617,11 @@ $('fxQuery').oninput=()=>{
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
+ if(id==='beratung'){
+  const topic=new URL(location.href).searchParams.get('von');
+  if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
+  else if(part==='kraft')$('fxTalk').value=5;
+ }
  if(id==='einstieg')showPath(part==='wissen');
  if(id==='ersatz'){
   const pair={drinks:8,hack:4,hafer:2,hummus:5};

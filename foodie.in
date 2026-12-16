@@ -1342,31 +1342,31 @@ body:has(#siteSheet[open]){overflow:hidden}
 </div>
 </div></section>
 <section id="abnehmen" hidden>
-<div class="eyebrow">Orientierung für Erwachsene</div>
+
 <h1>Satt essen mit weniger Energie</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Zum Abnehmen brauchst du über längere Zeit ein Energiedefizit – wasserreiche Lebensmittel, Ballaststoffe und genug Eiweiß können dir helfen, dabei satt zu bleiben.</p>
-<p class="lead">Die Zahl auf der Waage allein sagt nicht, ob du krank bist. Sie sagt nichts über deinen Wert, deine Bedeutung für andere oder deine Schönheit aus.</p>
-<p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die WHO stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
+<p class="oneLine">Du möchtest etwas verändern und trotzdem satt vom Tisch aufstehen? Vergleiche zuerst eine Mahlzeit oder ein Getränk. In der Wochenbilanz kannst du mehrere Änderungen kombinieren.</p>
+<p class="lead">Ob eine Gewichtsabnahme für dich sinnvoll ist, hängt auch von deiner Gesundheit und deinem Wohlbefinden ab. Die Zahl auf der Waage allein sagt darüber wenig aus.</p>
+<p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die Weltgesundheitsorganisation stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
 <div class="wdLayout">
-<aside class="wdBudget" aria-label="Deine tägliche Energiebilanz">
+<aside class="wdBudget" aria-label="Wochenbilanz der ausgewählten Änderungen">
  <button id="wdFold" type="button" aria-expanded="false" aria-controls="wdBudgetBody"><span id="wdTinyTitle">Deine Bilanz</span> <b id="wdTiny"></b><span id="wdChevron" aria-hidden="true">＋</span></button>
  <div id="wdBudgetBody">
- <div class="wdSum"><div class="eyebrow">Deine Bilanz · Tagesmittel</div><div id="wdDaily" aria-live="polite"></div></div>
+ <div class="wdSum"><div class="eyebrow">Unterschied pro Tag im Wochenschnitt</div><div id="wdDaily" aria-live="polite"></div></div>
  <div class="wdInner">
  <div class="wdMode" role="group" aria-label="Berechnungsart">
- <button id="wdAuto" type="button" aria-pressed="true">Maßnahmen</button>
+ <button id="wdAuto" type="button" aria-pressed="true">Auswahl</button>
  <button id="wdManual" type="button" aria-pressed="false">Eigener Wert</button></div>
  <div id="wdChecks">
  <small>Welche Änderungen zählen?</small>
- <label><input id="wdUseBread" type="checkbox" checked><span>Brotzeit<small id="wdBreadLabel"></small></span><b id="wdBreadSum"></b></label>
+ <label><input id="wdUseBread" type="checkbox"><span>Brotzeit<small id="wdBreadLabel"></small></span><b id="wdBreadSum"></b></label>
  <label><input id="wdUseDrink" type="checkbox" checked><span>Getränk<small id="wdDrinkLabel"></small></span><b id="wdDrinkSum"></b></label>
- <label><input id="wdUseFiber" type="checkbox"><span>Ballaststoffe · extra Mahlzeit<small id="wdFiberLabel"></small></span><b id="wdFiberSum"></b></label>
- <label class="fxOftenWd">Tage pro Woche<select id="fxWeek"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label><small>„Mehr“ verringert die Ersparnis. Nur getrennte Portionen addieren.</small>
+ <label><input id="wdUseFiber" type="checkbox"><span>Beilage · extra Mahlzeit<small id="wdFiberLabel"></small></span><b id="wdFiberSum"></b></label>
+ <label class="fxOftenWd">An so vielen Tagen pro Woche<select id="fxWeek"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label><small>Die Häufigkeit gilt für alle ausgewählten Änderungen. Zähle dieselbe Portion nur einmal.</small>
  </div>
- <div id="wdOwnPanel" hidden><label>Täglich eingesparte kcal<input type="number" inputmode="decimal" min="0" step="any" id="wdOwn" value="200"></label><small>Dieser Wert ersetzt die Summe der Maßnahmen.</small></div>
+ <div id="wdOwnPanel" hidden><label>Weniger kcal pro Tag im Schnitt<input type="number" inputmode="decimal" min="0" step="any" id="wdOwn" value="200"></label><small>Dieser Wert ersetzt die Summe deiner Auswahl.</small></div>
  <div id="wdTotals" aria-live="polite"></div>
- <label class="wdFactor">Anzeige<select id="wdFactor"><option value="0">Nur Kalorien</option><option value="7700" selected>+ Fettgewebe · 7.700 kcal/kg</option><option value="9440">+ reines Fett · 9.440 kcal/kg</option></select></label>
- <div id="fxDynamic"></div><p class="wdCaution"><b>Die Umrechnung ist keine Gewichtsprognose.</b> Ob du abnimmst, hängt davon ab, wie viel du insgesamt isst, trinkst und verbrauchst.</p>
+ <label class="wdFactor">Energie umrechnen (optional)<select id="wdFactor"><option value="0" selected>Nur Kilokalorien</option><option value="7700">+ Fettgewebe · 7.700 kcal/kg</option><option value="9440">+ reines Fett · 9.440 kcal/kg</option></select></label>
+<p class="wdCaution">Hier siehst du die Änderung der Energiezufuhr. Ob ein Defizit entsteht, hängt auch von deinem Verbrauch und dem übrigen Essen ab.</p>
  </div>
  </div>
 </aside>
@@ -1375,13 +1375,13 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div><h2>Wie funktioniert Abnehmen?</h2>Du nimmst ab, wenn du über längere Zeit mit Essen und Getränken weniger Energie aufnimmst, als dein Körper verbraucht. Das nennt man <b>Energiedefizit</b>.</div>
  <div><h2>Was hilft im Alltag?</h2>Wähle Mahlzeiten, die dir schmecken, lange satt machen und dich gut versorgen. Probiere zunächst <b>eine Änderung</b>, die du gerne beibehältst.</div>
 </div>
-<p class="fine"><b>Was zur Behandlung gehört.</b> Ernährung, Bewegung und die Arbeit an Gewohnheiten greifen ineinander. Die <a href="https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142">S3-Leitlinie</a> nennt für Erwachsene etwa 500–600 kcal Defizit pro Tag oder ein individuell bestimmtes Ziel. Ein Tausch allein ist noch kein Tagesziel.</p>
+<p class="fine"><b>Was zur Behandlung gehört.</b> Ernährung, Bewegung und die Arbeit an Gewohnheiten greifen ineinander. Die <a href="https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142">S3-Leitlinie</a> nennt im Rahmen der Adipositasbehandlung etwa 500–600 kcal Defizit pro Tag oder ein individuell bestimmtes Ziel. Plane ein persönliches Ziel gemeinsam mit einer Fachkraft.</p>
 <div class="wdIdeas">
  <article><h3>Viel auf dem Teller</h3>Wasserreiches Gemüse bringt Volumen und wenig Energie. Vollkorn und Bohnen liefern sättigende Ballaststoffe.</article>
  <article><h3>Genug Protein</h3>Tofu, Quark, Linsen oder Fisch helfen, den Proteinbedarf zu decken. Zusammen mit Krafttraining unterstützt das den Muskelerhalt.</article>
  <article><h3>Vielfalt und Geschmack</h3>Buntes Gemüse und Obst liefern Vitamine und Mineralstoffe. Nüsse und Rapsöl liefern wichtige Fette. Kräuter, Zitrone und Gewürze bringen Aroma.</article>
 </div>
-<div class="wdBox">
+<div class="wdBox" data-example="brotzeit">
  <div class="eyebrow">Energiedichte · Kalorien pro Gramm</div>
  <h2>Was passiert, wenn Gemüse einen Teil des Brots ersetzt?</h2>
  <p>Beide Brotzeiten wiegen <b>je 400 g</b>. Tausche einen Teil des Roggenvollkornbrots gegen die gleiche Menge Gemüse. So vergleichst du die Kalorien bei gleichem Gewicht.</p>
@@ -1394,43 +1394,44 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div id="wdCompare"></div>
  <div class="wdAnswer" id="wdDiff" aria-live="polite"></div>
 </div>
-<div class="vxdrink">
- <div><div class="eyebrow">Getränke</div><h2>Den Durst kalorienfrei löschen</h2><p>Wasser oder ungesüßter Tee statt Limo oder Saft spart auch freie Zucker, darunter Fruktose. Ganzes Obst liefert zusätzlich Ballaststoffe.</p><p>Milch liefert Protein und Calcium. Plane sie als Teil der Mahlzeit ein. Beim Cappuccino zählt hier nur die Milch.</p></div>
- <div><label>Was lässt du weg?<select id="wdDrink"></select></label>
+<div class="vxdrink" data-example="getraenk">
+  <div><p>Mit Wasser statt Limonade oder Saft nimmst du auch weniger freie Zucker auf. Milch liefert zusätzlich Eiweiß und Calcium. Das solltest du beim Austausch mitbedenken.</p></div>
+ <div><label>Getränk auswählen<select id="wdDrink"></select></label>
  <div class="vxinputs">
  <label><span id="wdMlLabel">ml pro Tag</span><input type="number" id="wdMl" value="330" min="0" step="any" inputmode="decimal"></label>
  <label>kcal je 100 ml<input id="wdKcal" type="number" step="any" min="0" max="900" value="42" inputmode="decimal"></label></div>
  <div id="wdOutput" aria-live="polite"></div><small id="wdDrinkSource"></small></div>
 </div>
-<div class="wdBox">
+<div class="wdBox" data-example="faser">
  <div class="eyebrow">Kohlenhydratqualität</div>
  <h2>Wie viele Ballaststoffe stecken in der Portion?</h2>
- <p>Stärke ist ein komplexes Kohlenhydrat, auch im hellen Brötchen. Vollkorn und Hülsenfrüchte liefern dazu viele Ballaststoffe. Sie unterstützen die Verdauung und können länger satt halten.</p>
+  <p>Vergleiche bei gleichem Gewicht Ballaststoffe und verwertbare Kohlenhydrate. Ballaststoffe unterstützen die Verdauung und können länger satt halten.</p>
  <label>Gleiche Portionen vergleichen<select id="wdPair"></select></label>
- <p class="fine">Der Tausch geht vom ersten zum zweiten Lebensmittel. In der Bilanz kannst du ihn für eine weitere Mahlzeit aktivieren.</p>
+  <p class="fine">Die Balken zeigen die Ballaststoffe. Die Wochenbilanz vergleicht die Energie der ersten mit der zweiten Portion.</p>
  <div id="wdQuality" aria-live="polite"></div>
  <p class="fine">Die DGE empfiehlt Erwachsenen mindestens 30 g Ballaststoffe am Tag. Steigere die Menge langsam und trinke ausreichend.</p>
 </div>
-<div class="wdBox">
+<div class="wdBox" data-example="portion">
  <div class="eyebrow">Blutzucker · Lebensmittel und Portion</div>
- <h2>Wie stark steigt der Blutzucker?</h2>
- <p>Der <b>glykämische Index (GI)</b> vergleicht den Blutzuckeranstieg über zwei Stunden bei gleicher Menge verwertbarer Kohlenhydrate. Traubenzucker hat den Referenzwert 100. Ein niedriger GI bedeutet im Test einen insgesamt geringeren Anstieg.</p>
+  <h2>Was ändert die Portionsgröße?</h2>
+  <p>Die glykämische Last (GL) verbindet die Art und Menge der Kohlenhydrate in einer Portion. Sie sagt deinen Blutzucker nicht vorher und eignet sich nicht für die Insulindosierung.</p>
  <div class="wdGIs">
- <div><h3>GI nach Zubereitung</h3><p class="fine">Wähle ein Lebensmittel für die Portionsrechnung.</p>
+  <div><h3>Glykämischer Index (GI)</h3>
  <div id="wdIndex"></div>
  <div class="wdKey"><span>Niedrig ≤ 55</span><span>Mittel 56–69</span><span>Hoch ≥ 70</span></div></div>
- <div class="wdCalc" id="wdLoad"><h3>Wie groß ist deine Portion?</h3>
- <p>Die <b>glykämische Last (GL)</b> berücksichtigt auch die Kohlenhydratmenge in deiner Portion.</p>
+ <div class="wdCalc" id="wdLoad"><label class="giPicker">Lebensmittel<select id="giSelect"></select></label><h3>Wie groß ist deine Portion?</h3>
+  <p>Bei Getreide zählt das Gewicht vor dem Kochen. Der GI wird am fertigen Gericht gemessen.</p>
  <label for="wdPortion" id="wdItem"></label>
  <input id="wdPortion" type="range" min="5" max="150" step="5" value="75">
  <div id="wdMath" aria-live="polite"></div></div>
  </div>
- <p class="wdAnswer">Ein niedriger GI allein macht ein Lebensmittel weder ausgewogen noch kalorienarm. Für die Gewichtsabnahme zeigen Ernährungsweisen mit niedrigem GI oder niedriger GL im Mittel wenig bis keinen zusätzlichen Vorteil.</p>
- <details open class="vxdet"><summary>Woher kommen die Werte?</summary><p>Für abgetropfte Konserven stammen die Mittelwerte aus je zwei Studien (Kichererbsen 37, Kidneybohnen 40). Atkinson et al. nennen für Kichererbsen und Kidneybohnen allgemein 28 und 24. Hier zählen die Werte für Dosenware. Sorte, Reife, Verarbeitung, Garzeit und die übrige Mahlzeit verändern die tatsächliche Wirkung. Die Grafik sagt keinen individuellen Blutzuckerwert voraus.</p>
+  <p>Der <b>glykämische Index (GI)</b> vergleicht die Blutzuckerreaktion im Test über zwei Stunden bei gleicher Menge verwertbarer Kohlenhydrate. Glukose hat den Vergleichswert 100. Die <b>glykämische Last (GL)</b> bezieht zusätzlich die Menge in deiner Portion ein.</p>
+  <p class="wdAnswer">Ein niedriger GI sagt wenig über die Kalorien aus. Bei Übergewicht oder Adipositas fanden Studien für Kost mit niedrigem GI oder niedriger GL im Mittel wenig bis keinen zusätzlichen Gewichtsverlust.</p>
+ <details class="vxdet"><summary>Woher kommen die Werte?</summary><p>Für abgetropfte Konserven stammen die Mittelwerte aus je zwei Studien (Kichererbsen 37, Kidneybohnen 40). Atkinson et al. nennen für Kichererbsen und Kidneybohnen allgemein 28 und 24. Hier zählen die Werte für Dosenware. Sorte, Reife, Verarbeitung, Garzeit und die übrige Mahlzeit verändern die tatsächliche Wirkung. Die Grafik sagt keinen individuellen Blutzuckerwert voraus.</p>
  <p>Für die GL kombiniert Foodie diese Werte mit den verfügbaren Kohlenhydraten aus dem Bundeslebensmittelschlüssel. Getreide wird trocken abgewogen und in Wasser gegart. Die Rechnung nimmt an, dass die Kohlenhydrate dabei erhalten bleiben. Alle Gewichte beziehen sich auf den essbaren Anteil.</p>
- <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/">Atkinson et al. 2008, Tabelle 1</a> für Apfel, Vollmilch, Vollkornspaghetti, Haferbrei und weißen Reis. <a href="https://glycemicindex.com/2022/01/legumes/">Universität Sydney 2022</a> für abgetropfte Konserven. <a href="https://glycemicindex.com/faqs/">GI und GL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34258626/">Internationale Tabellen 2021 und Streuung der Werte</a>.</p></details>
+ <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/">Atkinson et al. 2008, Tabelle 1</a> für Apfel, Vollmilch, Vollkornspaghetti, Haferbrei und weißen Reis. <a href="https://glycemicindex.com/2022/01/legumes/">Universität Sydney 2022</a> für abgetropfte Konserven. <a href="https://glycemicindex.com/faqs/">GI und GL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34258626/">Internationale Tabellen 2021 und Streuung der Werte</a>.</p><p><a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane · GI, GL und Gewichtsabnahme</a></p></details>
 </div>
-<details class="vxdet"><summary>Quellen, Grenzen und medizinische Hinweise</summary>
+<details data-example="hinweise" class="vxdet"><summary>Quellen, Grenzen und medizinische Hinweise</summary>
 <p>Für Erwachsene nennt die S3-Leitlinie als Gründe für eine Behandlung einen BMI ab 30 kg/m² oder einen BMI von 25 bis unter 30 kg/m², wenn z. B. Begleiterkrankungen, viel Bauchfett oder starker Leidensdruck hinzukommen. Entscheidend ist die persönliche Situation. Die Lancet-Kommission unterscheidet präklinische Adipositas bei erhaltener Organfunktion von klinischer Adipositas, wenn das überschüssige Fettgewebe Organe oder den Alltag erheblich beeinträchtigt.</p>
 <p>Die Umrechnung nutzt die Faustregel und den Energiegehalt von Fett nach <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/">Hall 2008</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/21872751/">Hall et al. 2011</a> beschreiben die dynamische Anpassung des Körpergewichts. Die Getränkewerte je 100 ml sind bei der Auswahl verlinkt und im <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md">Quellenverzeichnis</a> dokumentiert.</p>
 <p>Diese Beispiele richten sich an Erwachsene, für die eine Gewichtsabnahme sinnvoll ist. Bei Schwangerschaft, Essstörungen, Nierenerkrankungen oder blutzuckersenkenden Medikamenten die Ernährung individuell mit dem Behandlungsteam abstimmen. Eine Unterzuckerung muss auch bei einem Abnehmziel behandelt werden.</p>
@@ -1441,8 +1442,17 @@ body:has(#siteSheet[open]){overflow:hidden}
 <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO · freie Zucker und Obst</a></li>
 <li><a href="https://www.diabetes.org.uk/living-with-diabetes/eating/carbohydrates-and-diabetes/glycaemic-index-and-diabetes">Diabetes UK · GI und Portionsgröße</a> · <a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane · GI, GL und Gewichtsabnahme, 2023</a></li>
 <li><a href="https://www.who.int/health-topics/obesity">WHO · Adipositas</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39824205/">Klinische Adipositas und Organfunktion</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35192055/">Funktion des Fettgewebes</a> · <a href="https://www.who.int/publications/i/item/9789240073593">WHO · Qualität von Kohlenhydraten</a></li>
-<li>Redaktioneller Stand 13.12.2026 · <a href="#quellen">Foodie-Nährwertdaten</a>. Die Beispiele berechnen weder individuelle Zielwerte noch eine Gewichtsprognose.</li></ul></details>
-<div id="fxCurve" class="fxCard"></div><div class="wdBox wdExamples">
+<li>Redaktioneller Stand 16.12.2026 · <a href="#quellen">Foodie-Nährwertdaten</a>. Die Beispiele berechnen weder individuelle Zielwerte noch eine Gewichtsprognose.</li></ul></details>
+<div data-example="fxCurve" class="modelPane">
+<p>Wenn das Gewicht sinkt, braucht der Körper oft weniger Energie. Deshalb verläuft eine Abnahme meist langsamer, als eine einfache Hochrechnung vermuten lässt.</p>
+<label for="modelInput">Dauerhaft weniger kcal pro Tag im Beispiel</label>
+<input id="modelInput" type="number" step="any" min="0" max="500" inputmode="decimal" value="200">
+<button type="button" id="useWeek">Wert aus der Wochenbilanz übernehmen</button>
+<div id="fxCurve" aria-live="polite"></div>
+<details class="vxdet"><summary>Wie wird das Modell berechnet?</summary>
+<p>Hall und sein Team schätzen für Erwachsene mit Übergewicht bei zuvor stabilem Gewicht langfristig etwa 1 kg Änderung je 100 kJ dauerhaft veränderter täglicher Energiezufuhr. Eine Kilokalorie entspricht 4,184 kJ. Nach einem Jahr sind im Modell etwa 50 %, nach drei Jahren etwa 95 % der langfristigen Änderung erreicht.</p>
+<p>Foodie begrenzt das Beispiel auf 0 bis 500 kcal pro Tag. Das ist eine Anzeigegrenze und kein Zielwert. Das Modell bildet weder Medikamente noch Schwangerschaft, Stillzeit oder Wachstum ab. Für ein detaillierteres Modell gibt es den <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/">NIH Body Weight Planner</a>.</p></details></div>
+<div class="wdBox wdExamples" data-example="beispiele">
  <div class="eyebrow">Vier Beispiele · jeden Tag</div>
  <h2>Was macht eine kleine Änderung aus?</h2>
  <p>Jede Zeile zeigt einen einzelnen Tausch, wenn sonst alles gleich bleibt. Die Beispiele werden nicht zu deiner Bilanz addiert.</p>
@@ -1450,14 +1460,14 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div id="wdScenarios"></div>
  <details open class="vxdet"><summary>Wie wird gerechnet?</summary>
  <p>Die Bilanz zieht die Energie der neuen Portion von der ursprünglichen ab. Ein Getränk wird durch Wasser ersetzt. Beim Cappuccino bleibt der Espresso. Der GI allein verändert die Kalorienmenge nicht. Den Ballaststofftausch kannst du für eine separate Mahlzeit einrechnen.</p>
- <p>Alle Rechnungen verwenden ungerundete Werte, 7 Tage pro Woche, 30 Tage pro Monat und 365 Tage pro Jahr. 100 kcal weniger am Tag ergeben in 30 Tagen 3.000 kcal. So viel Energie steckt rechnerisch in rund 0,39 kg Fettgewebe.</p>
+ <p>Die vier Beispiele verwenden ungerundete Werte, 7 Tage pro Woche, 30 Tage pro Monat und 365 Tage pro Jahr. 100 kcal weniger am Tag ergeben in 30 Tagen 3.000 kcal. So viel Energie steckt rechnerisch in rund 0,39 kg Fettgewebe.</p>
  <p>Die klassische Faustregel rechnet mit rund 7.700 kcal je kg Fettgewebe. Dieses enthält auch Wasser und andere Bestandteile. Für reines Körperfett entsprechen 39,5 MJ/kg rund 9.440 kcal/kg. Die Auswahl im Rechner gilt auch für die vier Beispiele.</p>
  <p>Weniger Kalorien als bisher bedeuten erst dann ein Energiedefizit, wenn die Aufnahme unter dem Verbrauch liegt. Wasserhaushalt, Muskelmasse, Appetit und Energieverbrauch verändern sich. Eine lineare Hochrechnung überschätzt daher oft die langfristige Abnahme.</p></details>
 </div>
-<article class="wdBox dayCard" aria-labelledby="dayHeading">
+<article data-example="volumen" class="wdBox dayCard" aria-labelledby="dayHeading">
  <div class="eyebrow">Kleine Änderungen über den Tag</div>
  <h2 id="dayHeading">Gleiche Kalorien, mehr auf dem Teller</h2>
- <p><b>Dreimal 50 kcal weniger ergeben 150 kcal am Tag.</b> Nimm zuerst eine kleinere Portion. Ersetze einen Teil der energiereichen Zutaten durch Gemüse. So sinkt die Energiedichte und du hast trotzdem viel auf dem Teller. Iss langsam und warte vor dem Nachnehmen kurz ab. Bist du schon satt?</p>
+  <p>Wähle eine Mahlzeit und vergleiche die Bilder. Wie viel Platz braucht das Essen jeweils auf dem Teller?</p>
  <div id="dayNeed"></div>
  <div id="dayTabs" role="group" aria-label="Essensvolumen vergleichen"></div>
  <div id="dayFigure" aria-live="polite"></div>
@@ -1465,7 +1475,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div id="dayMeals"></div>
  <p class="wdAnswer"><b>Was macht den Unterschied?</b> Gemüse und Obst bringen viel Wasser und Volumen mit. Zusammen mit Ballaststoffen und Protein kann das die Sättigung unterstützen. Wie satt du wirst, lässt sich an Litern allein nicht ablesen.</p>
  <details class="vxdet"><summary>Quellen und Annahmen zum Volumen</summary>
- <p>Der <a href="https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/">DGE-Schätzwert</a> für diese Frau ergibt sich aus (0,047 × 70 − 0,01452 × 40 + 3,21) × 239 × 1,5. Diese Formel verwendet Gewicht, Alter, Geschlecht und Aktivität. Sie benötigt keine Körpergröße. Der tatsächliche Bedarf ist individuell.</p>
+ <p>Der <a href="https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/">DGE-Schätzwert</a> für das Tagesbeispiel ergibt sich aus (0,047 × 70 − 0,01452 × 40 + 3,21) × 239 × 1,5. Diese Formel verwendet Gewicht, Alter, Geschlecht und Aktivität. Sie benötigt keine Körpergröße. Der tatsächliche Bedarf ist individuell.</p>
  <p>Wir rechnen mit dem essbaren Anteil. Nudeln, Kartoffeln und Bohnen sind gekocht gewogen. Beim Cappuccino zählt die Milch, ohne Zucker. In beiden Beispielen kann zusätzlich Wasser getrunken werden. Die Mahlzeiten liefern paarweise auf ganze kcal gerundet gleich viel Energie.</p>
  <p>Wir addieren die geschätzten Einzelvolumina einschließlich Zwischenräumen. Vor allem bei Brot, Schnittgröße und gemischten Speisen schwanken die Werte. Als Orientierung für die Bilder dienten die angegebenen Portionen, Glasschüsseln mit etwa 16 und 19 cm Durchmesser sowie Teller mit etwa 19 und 24 cm Durchmesser. Die Bilder sind keine maßstabsgetreuen Aufnahmen. Die Mengenangaben zeigen einen möglichen Tag, keine Ernährungsvorgabe.</p>
  <p><a href="https://www.fao.org/4/ap815e/ap815e.pdf">FAO/INFOODS · Dichten</a> · <a href="https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/">DGE · Energiedichte</a> · <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/mahlzeiten-geniessen/">Essgeschwindigkeit und Sättigung</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md#tagesvergleich">Alle Einzelwerte und Schätzungen</a></p>
@@ -1503,7 +1513,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded"><h2>Saison und Anbau</h2><div id="tomato"></div><details open class="fold" id="calendar" tabindex="-1"><summary>Saisonkalender für Deutschland</summary><label>Monat<select id="month"></select></label><div id="seasonView"></div></details></div>
 <div class="panel padded"><details open class="fold" id="allEco"><summary>Alle Umweltwerte als Tabelle</summary><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></details></div></section>
 <section id="gesellschaft" hidden><h1>Wer steckt hinter dem Einkauf?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Das Herkunftsland allein verrät wenig darüber, wie Menschen arbeiten und Tiere gehalten werden.</p><div id="society"></div></section>
-<section id="gesundheit" hidden><h1>Gesund essen im Alltag</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Eine abwechslungsreiche Ernährung mit viel Gemüse, Vollkorn und Hülsenfrüchten ist eine gute Grundlage für deine Gesundheit.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
+<section id="gesundheit" hidden><h1>Gesund essen im Alltag</h1><p class="oneLine">Ob Herz, Knochen oder Verdauung – hier findest du zu jeder Frage einen Vorschlag für die Küche, einen Vergleich und die Quelle dazu.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
@@ -2236,7 +2246,7 @@ const sitePages=[
   [
    [
     "wirkung",
-    "Was zählt wirklich?",
+    "Ernährung bei KHK und Blutdruck",
     "Effekt und Evidenz"
    ],
    [
@@ -2725,7 +2735,7 @@ route();refresh();
 <script>
 ;(()=>{
 'use strict';
-const L={"bpi":"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1677796/full","diaas":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11252030/","calc":"https://www.diaas-calculator.com/protein-diaas-and-carbon-footprint-calculator","fao":"https://www.fao.org/4/i3124e/i3124e.pdf#page=38","study":"https://www.mdpi.com/2223-7747/10/10/1999","uba":"https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf","agT":"https://agribalyse.ademe.fr/app/aliments/20047_1","agL":"https://agribalyse.ademe.fr/app/aliments/20587","month":"https://www.ndr.de/ratgeber/verbraucher/Saisonkalender-fuer-heimisches-Gemuese-Obst-und-Salat,saisonkalender106.html","bz":"https://www.bzfe.de/fileadmin/resources/Bildung/BZfE_Infografik_Saisonkalender_gemuese_A4q_web.pdf","eu":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250828-1","egg":"https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/eier/eier-vom-einkauf-in-die-kueche","waste":"https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich","docs":"https://github.com/bummsgeordy/Foodie/blob/main/","fiber":"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/","heart":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele","dm":"https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html","ckd":"https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf#page=10","iod":"https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/","bones":"https://gesund.bund.de/osteoporose","upf":"https://www.dge.de/presse/meldungen/2025/hochverarbeitete-lebensmittel-dge-beleuchtet-kontroverses-thema/","older":"https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/","density":"https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/","veganfaq":"https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung"};
+const L={"bpi":"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1677796/full","diaas":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11252030/","calc":"https://www.diaas-calculator.com/protein-diaas-and-carbon-footprint-calculator","fao":"https://www.fao.org/4/i3124e/i3124e.pdf#page=38","study":"https://www.mdpi.com/2223-7747/10/10/1999","uba":"https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf","agT":"https://agribalyse.ademe.fr/app/aliments/20047_1","agL":"https://agribalyse.ademe.fr/app/aliments/20587","month":"https://www.ndr.de/ratgeber/verbraucher/Saisonkalender-fuer-heimisches-Gemuese-Obst-und-Salat,saisonkalender106.html","bz":"https://www.bzfe.de/fileadmin/resources/Bildung/BZfE_Infografik_Saisonkalender_gemuese_A4q_web.pdf","eu":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250828-1","egg":"https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/eier/eier-vom-einkauf-in-die-kueche","waste":"https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich","docs":"https://github.com/bummsgeordy/Foodie/blob/main/","fiber":"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/","heart":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele","dm":"https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html","ckd":"https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf#page=10","iod":"https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/","bones":"https://www.gesundheitsinformation.de/osteoporose.html","upf":"https://www.dge.de/presse/meldungen/2025/hochverarbeitete-lebensmittel-dge-beleuchtet-kontroverses-thema/","older":"https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/","density":"https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/","veganfaq":"https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung"};
 
 const by=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
 const opt=(values,sel)=>Object.entries(values).map(([v,n])=>`<option value="${v}" ${String(sel)===v?'selected':''}>${n}</option>`).join('');
@@ -3285,20 +3295,20 @@ function budget(){
  el.onchange=()=>{updatePriceInput(el,sel.value);budget()};
 });
 const topics=[
+ ['Gewicht & Sättigung','Ergänze eine Proteinquelle mit reichlich Gemüse und prüfe die Energie der ganzen Portion. Sättigung ist individuell.','abnehmen/volumen','Tagesmenüs vergleichen','density','DGE · Energiedichte'],
+ ['Typ-2-Diabetes','Tausche zuckrige Getränke gegen Wasser. Achte neben der Kohlenhydratmenge auf die Struktur, etwa ganze Hülsenfrüchte oder Vollkorn.','abnehmen/portion','Portionsgröße vergleichen','dm','diabinfo'],
+ ['Herz & Gefäße','Vergleiche Salz und gesättigte Fettsäuren pro Belag. Wähle zum Kochen öfter Rapsöl und ergänze Vollkorn.','visualisierungen/belag','Beläge vergleichen','heart','DGE · Öle'],
  ['Fleisch & Wurst','Für gesunde Erwachsene von 18 bis 65 Jahren empfiehlt die DGE bei Mischkost höchstens 300 g Fleisch und Wurst pro Woche. Vergleiche bei Aufschnitt auch Salz und gesättigte Fettsäuren.','fleisch','Portionen ansehen','cutMeat','DGE · Fleisch und Wurst'],
  ['Küchenhygiene','Rohes Fleisch von Salat trennen. Hackfleisch und Geflügel an allen Stellen mindestens zwei Minuten auf 70 °C erhitzen.','gerichte','Hauptgerichte ansehen','cutCare','BfR · Lebensmittelinfektionen'],
- ['Herz & Gefäße','Vergleiche Salz und gesättigte Fettsäuren pro Belag. Wähle zum Kochen öfter Rapsöl und ergänze Vollkorn.','tausch','Beläge tauschen','heart','DGE · Öle'],
- ['Typ-2-Diabetes','Tausche zuckrige Getränke gegen Wasser. Achte neben der Kohlenhydratmenge auf die Struktur, etwa ganze Hülsenfrüchte oder Vollkorn.','energy','Kohlenhydrate vergleichen','dm','diabinfo'],
- ['Gewicht & Sättigung','Ergänze eine Proteinquelle mit reichlich Gemüse und prüfe die Energie der ganzen Portion. Sättigung ist individuell.','teller','Mahlzeit anpassen','density','DGE · Energiedichte'],
  ['Muskeln im Alter','Plane auch morgens und mittags eine Eiweißquelle ein. Kombiniere bei pflanzlicher Kost z. B. Getreide und Hülsenfrüchte. Krafttraining gehört dazu.','mix','Proteinqualität prüfen','older','DGE · Alter'],
- ['Knochen & Osteoporose','Prüfe bei Milchersatz den Calciumzusatz. Beachte auch ausreichend Protein, Vitamin D und regelmäßige Bewegung.','minerals','Calcium vergleichen','bones','gesund.bund.de'],
- ['Schilddrüse','Salze sparsam und nimm dafür Jodsalz. Prüfe bei Pflanzendrinks den Jodzusatz. Selen ist separat zu betrachten und hier nicht erfasst.','minerals','Iodid nachsehen','iod','DGE · Jod'],
+ ['Knochen & Osteoporose','Prüfe bei Milchersatz den Calciumzusatz. Beachte auch ausreichend Protein, Vitamin D und regelmäßige Bewegung.','minerals','Calcium vergleichen','bones','IQWiG · Osteoporose'],
+ ['Schilddrüse','Salze sparsam und nimm dafür Jodsalz. Prüfe bei Pflanzendrinks den Jodzusatz. Für Selen enthält die Tabelle keine Werte.','minerals','Iodid nachsehen','iod','DGE · Jod'],
  ['Vegetarisch & vegan','Variiere die Eiweißquellen. Achte besonders auf B₁₂, Jod, Eisen, Calcium und Omega-3. Wer vegan isst, braucht ein B₁₂-Präparat.','vit','Vitamine ansehen','veganfaq','DGE · Fragen & Antworten'],
  ['Chronische Nierenkrankheit','Stimme Protein, Kalium, Phosphor und Natrium mit dem Behandlungsteam ab. Stadium, Laborwerte und Therapie entscheiden. Nutze die Tabelle als Gesprächshilfe.','minerals','Mineralstoffe ansehen','ckd','KDIGO · Leitlinie'],
  ['Darm & Ballaststoffe','Wechsle zwischen Vollkorn, Hülsenfrüchten, Gemüse und Obst. Erhöhe die Menge schrittweise und trinke ausreichend.','base','Ballaststoffe vergleichen','fiber','DGE · Ballaststoffe'],
  ['Verarbeitungsgrad','NOVA beschreibt die Verarbeitung. Prüfe zusätzlich Zutatenliste, Salz, Zucker, gesättigte Fette, Ballaststoffe und die tatsächliche Portion.','cardio','Zusammensetzung prüfen','upf','DGE · Einordnung']
 ];
-markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung':route}" ${hSets[route]?`data-heat="${route}"`:''}>${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei bekanntem G6PD-Mangel Ackerbohnen und Fava-Snacks meiden. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
+markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung':route}" ${hSets[route]?`data-heat="${route}"`:''}>${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei bekanntem G6PD-Mangel Ackerbohnen und Fava-Snacks meiden. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
 choose('[data-heat]',e=>{$('hSet').value=e.currentTarget.dataset.heat;$('hGroup').value='start';$('hBase').value='m';heat()},'click');
 $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Quellen zu den neuen Vergleichen</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
 <p><b>Orientierung pro Tag</b> · ${cite('fiberGoal')} · ${cite('saltGoal')} · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE · Gesättigte Fettsäuren</a>. 10 % der Tagesenergie geteilt durch 9 kcal je Gramm ergeben bei 2.000 kcal rund 22,2 g. Für die Prozentwerte zählt der ungerundete Wert.</p>
@@ -3891,9 +3901,9 @@ function draw(n){
    let before=0;
    out='<div class="vxwater">'+cells(list,([name,v,selected])=>{
     let left=before;before+=v;
-    return `<div><span>${selected?'● ':''}${name}</span><div class="vxstep"><i style="margin-left:${100*left/total}%;width:${100*v/total}%;background:${selected?colors[1]:colors[0]}"></i></div><b>+${fmt(v,2)}</b></div>`
+    return `<div><span>${selected?'● ':''}${name}</span><div class="vxstep"><i style="margin-left:${100*left/total}%;width:${100*v/total}%;background:${selected?colors[1]:colors[0]}"></i></div><b>${v>=.005?'+':''}${fmt(v,2)} g</b></div>`
    })+'<div><strong>Salz gesamt</strong>'+bar(total,total,'#193d38')+'<b>'+F(total,2)+' g</b></div></div>';
-   why=F(f.m*p/100,2)+' g '+f.n+' liefern '+fmt(f.v*p/100,2)+' g Salz. Insgesamt sind es '+F(total,2)+' g ('+F(total/6*100,0)+' % von 6 g pro Tag). Im Original stecken '+F(r.parts.s,2)+' g Salz.';
+   why=F(f.m*p/100,2)+' g '+f.n+' liefern '+fmt(f.v*p/100,2)+' g Salz. Insgesamt sind es '+F(total,2)+' g ('+F(total/6*100,0)+' % des DGE-Orientierungswerts von bis zu 6 g für den ganzen Tag). Im Original stecken '+F(r.parts.s,2)+' g Salz.';
    more='Alle Beiträge in Gramm Salz. Die Stufen setzen an der bisherigen Summe an. Natrium wird nicht zusätzlich gezählt. Die Änderung gilt nur hier und kann die Energie der Ausgangsportion verändern.';
   }else{
    const i=+select('a','Ausgangsrezept',forDish(dish),2),j=+select('b','Neue Variante',forDish(dish),1);
@@ -4204,11 +4214,11 @@ const weightPage=(()=>{
  // Mengen und Voreinstellungen sind Beispiele, keine individuellen Ziele.
  const drinks={
   cola:['Coca-Cola Original Taste',42,330,'Coca-Cola','https://www.coca-cola.com/de/de/brands/brand-coca-cola'],
-  milk:['Vollmilch 3,5 %',66,200,'Schwarzwaldmilch','https://www.schwarzwaldmilch.de/produkt/grossverbraucher/frische-vollmilch-35-10l-eimer/'],
+  milk:['Vollmilch 3,5 %',66,200,'Schwarzwaldmilch','https://www.schwarzwaldmilch.de/produkt/heimat-linie/haltbare-heimat-milch-35-1l-packung/'],
   mate:['Club-Mate Original',20,500,'Club-Mate','https://www.club-mate.de/produkte/'],
   orange:['Orangensaft',43,200,'Valensina Orange','https://www.valensina.de/produkt?id=11'],
   apple:['Apfelsaft',46,200,'Rauch Happy Day Apfel','https://www.rauch.cc/de/brands/happy-day/happy-day-100-apfel-68235'],
-  beer:['Bier · Pils',40,500,'Bitburger Premium Pils','https://www.bitburger-international.com/de/produktdatenbank'],
+  beer:['Bier · Pils',40,500,'Bitburger Premium Pils','https://www.bitburger-international.com/en/our-brands/bitburger/our-products/bitburger-premium-pils'],
   coffee:['Cappuccino → Espresso',66,100],
   custom:['Eigenes Getränk',0,250]
  };
@@ -4241,7 +4251,7 @@ const weightPage=(()=>{
   const amounts=measures.filter(k=>$('wdUse'+k).checked).map(k=>savings[k]);
   const freq=+$('fxWeek').value||7;
   const daily=manual?readNumber($('wdOwn')):amounts.some(x=>x==null)?null:amounts.reduce((a,b)=>a+b,0)*(freq/7);
-  if(window.foodBalance)window.foodBalance(daily,!!factor());
+  if(window.foodBalance)window.foodBalance(daily);
   const title=daily==null?'Eingabe prüfen':daily===0?'0 kcal Änderung':diffText(daily);
   markup('wdDaily',title);markup('wdTiny',daily==null?title:title+' / Tag'+(factor()?`<small>Energieäquivalent · 30 Tage ≈ ${kg(daily,30)} kg ${factor()===7700?'Fettgewebe':'reines Fett'}</small>`:''));
   if(daily==null){
@@ -4249,10 +4259,10 @@ const weightPage=(()=>{
   }
   const heading=daily<0?'Zusätzliche Energie':daily>0?'Ersparnis':'Keine Änderung';
   const showKg=!!factor();
-  markup('wdTotals',`<div class="wdHead">${heading} · im Tagesmittel</div>
+  markup('wdTotals',`<div class="wdHead">${heading} im Zeitraum</div>
     <div class="wdLedger${showKg?'':' kcalOnly'}"><span>Zeitraum</span><span>kcal</span>${showKg?'<span>≈ kg*</span>':''}
     ${[['Woche',7],['Monat',30],['Jahr',365]].map(([label,days])=>`<span>${label} <small>${days} T.</small></span><b>${kcalText(daily*days)}</b>${showKg?`<b>${kg(daily,days)}</b>`:''}`).join('')}</div>
-    ${showKg?'<small>* Energieäquivalent in kg '+(factor()===7700?'Fettgewebe':'reines Fett')+'. Appetit und Verbrauch können sich ändern.</small>':''}`);
+    ${showKg?'<small>* Energieäquivalent in kg '+(factor()===7700?'Fettgewebe':'reines Fett')+'. Reiner Energievergleich, keine Gewichtsprognose.</small>':''}`);
  }
  function mode(own){
   manual=own;
@@ -4269,7 +4279,7 @@ const weightPage=(()=>{
   const k=readNumber($('wdKcal')),m=readNumber($('wdMl')),n=k==null||k>900||m==null?null:m*k/100;
   const desc=coffee?'Milch':key==='custom'?'Getränk':name;
   $('wdMlLabel').textContent=coffee?'ml Milch pro Tag':'ml pro Tag';
-  markup('wdOutput',n==null?'Prüfe die Menge und den Energiegehalt (0 bis 900 kcal je 100 ml).':`<strong>${kcalText(n)} kcal weniger pro Tag</strong>${F(m,Number.isInteger(m)?0:1)} ml ${desc} ${coffee?'weniger im Kaffee':'durch Wasser ersetzt'} · ${kcalText(n*7)} kcal weniger pro Woche`);
+  markup('wdOutput',n==null?'Prüfe die Menge und den Energiegehalt (0 bis 900 kcal je 100 ml).':`<strong>${kcalText(n)} kcal weniger pro Tag</strong>${F(m,Number.isInteger(m)?0:1)} ml ${desc} ${coffee?'weniger im Kaffee':'durch Wasser ersetzt'} · ${kcalText(n*7)} kcal weniger in sieben Tagen, wenn du täglich tauschst`);
   markup('wdDrinkSource',url?`Vorgabe · ${link(url,maker)} · ${standard} kcal je 100 ml. ${k!==ref?'Du rechnest mit einem eigenen Wert.':'Menge und Etikettwert sind anpassbar.'}`:'Trage den Energiegehalt vom Etikett ein.');
   measure('Drink',n,n==null?desc:F(m,Number.isInteger(m)?0:1)+' ml '+(coffee?'Milch im Kaffee':desc));balance()
  }
@@ -4282,7 +4292,7 @@ const weightPage=(()=>{
   <div><strong>${F(fiber[i])} g</strong> Ballaststoffe</div>
   ${bar(fiber[i],max,'#287562')}
   <div>${F(m*f.kh/100)} g verwertbare Kohlenhydrate</div><div>${F(m*f.e/100,0)} kcal</div></div>`).join('')}</div>
-  <div class="wdAnswer"><b>${F(fiber[1]-fiber[0])} g mehr Ballaststoffe</b> und ${diffText(diff)} beim Wechsel von „${shortName(pair[0])}“ zu „${shortName(pair[1])}“. Damit erreichst du ${F(fiber[1]/30*100,0)} % des Tagesrichtwerts.</div>`);
+  <div class="wdAnswer"><b>${F(fiber[1]-fiber[0])} g mehr Ballaststoffe</b> und ${diffText(diff)} beim Wechsel von „${shortName(pair[0])}“ zu „${shortName(pair[1])}“. Die zweite Portion liefert ${F(fiber[1]/30*100,0)} % des Tagesrichtwerts.</div>`);
   measure('Fiber',diff,shortName(pair[0])+' → '+shortName(pair[1]));balance()
  }
  function examples(){
@@ -4305,13 +4315,13 @@ const weightPage=(()=>{
     <div><b>${label}</b><small>${detail}</small></div></div>
     <div class="wdSceneBar"><b>${kcalText(n)} kcal weniger pro Tag</b>${bar(n,max,'#23745b')}<div><span>30 Tage <b>${equivalent(n,30)}</b></span><span>Jahr <b>${equivalent(n,365)}</b></span></div></div>
    </div>`).join(''));
-  markup('wdScale',factor()?`<b>Die kg sind keine Abnehmprognose.</b> Sie zeigen, wie viel ${factor()===7700?'Fettgewebe':'reines Fett'} rechnerisch dieselbe Energie enthält. Der Körper passt seinen Verbrauch an.`:'Die Balken vergleichen die täglichen Einsparungen. Im Rechner kannst du zusätzlich den Energiegegenwert in Kilogramm anzeigen.')
+  markup('wdScale',factor()?`<b>Die kg sind keine Abnehmprognose.</b> Sie zeigen, wie viel ${factor()===7700?'Fettgewebe':'reines Fett'} rechnerisch dieselbe Energie enthält. Der Körper passt seinen Verbrauch an.`:'Die Balken vergleichen die tägliche Energiedifferenz. In der Wochenbilanz kannst du die Anzeige ändern.')
  }
  // GI-Mittelwerte aus Atkinson 2008 und Sydney 2022. Portionen in Gramm für die BLS-Rechnung.
  const items=[
   [38147,36,'Apfel · roh',150,'essbarer Anteil'],
   [45895,37,'Kichererbsen · Dose',125,'abgetropft'],
-  [38263,39,'Vollmilch',250,'Trinkmenge'],
+  [38263,39,'Vollmilch',250,'gewogen'],
   [45370,40,'Kidneybohnen · Dose',125,'abgetropft'],
   [37922,48,'Vollkornspaghetti · gekocht',75,'Nudeln trocken'],
   [37914,55,'Haferbrei · aus Flocken',60,'Flocken trocken'],
@@ -4321,20 +4331,22 @@ const weightPage=(()=>{
  const portion=$('wdPortion');
  function load(){
   const [id,gi,name,m,kind]=items[selected],g=+portion.value,kh=find(id).kh*g/100,gl=gi*kh/100,maxGL=gi*find(id).kh*(2*m)/10000;
-  $('wdItem').textContent=name+' · '+g+' g '+kind;
+  $('wdItem').textContent=g+' g '+(kind.endsWith('trocken')?kind:name.split(' · ')[0]+' · '+kind);
   portion.setAttribute('aria-valuetext',g+' Gramm '+kind);
   markup('wdMath',`<div class="wdResult"><b>GI ${gi}</b><strong>GL ≈ ${F(gl)}</strong></div>
-   <div>${gi} × ${F(kh,2)} g verwertbare Kohlenhydrate ÷ 100</div>
+   <div>${F(kh,2)} g verwertbare Kohlenhydrate × GI ${gi} ÷ 100</div>
    <div class="wdDose"><span>${g} g</span>${bar(gl,maxGL,'#287562')}<b>GL ${F(gl)}</b>
    <span>${F(g/2,g%2?1:0)} g</span>${bar(gl/2,maxGL,'#287562')}<b>GL ${F(gl/2)}</b></div>
-   <p>Halbe Portion, halbe GL. Der GI bleibt gleich.</p>
+   <p>Die halbe Portion hat rechnerisch die halbe GL. Der GI bleibt gleich.</p>
    <small>Gerechnet mit ${F(find(id).kh,2)} g Kohlenhydraten pro 100 g · ${link(src(find(id)),find(id).n)}. Gerundete Anzeige.</small>`);
  }
  function chooseGI(i){
-  selected=i;
+  selected=i;$('giSelect').value=i;
   items.forEach((_,j)=>$('wdIndex'+j).setAttribute('aria-pressed',String(i===j)));
   portion.max=2*items[i][3];portion.value=items[i][3];load()
  }
+ markup('giSelect',items.map(([,gi,name],i)=>`<option value="${i}">${name} · GI ${gi}</option>`).join(''));
+ $('giSelect').onchange=()=>chooseGI(+$('giSelect').value);
  markup('wdIndex',items.map(([,gi,name],i)=>`<button id="wdIndex${i}" type="button"><span>${name}</span>${bar(gi,100,gi<=55?'#23745b':gi<70?'#ad7517':'#aa472c')}<b>${gi}</b></button>`).join(''));
  items.forEach((_,i)=>$('wdIndex'+i).onclick=()=>chooseGI(i));
  chooseGI(selected);
@@ -4411,7 +4423,7 @@ const weightPage=(()=>{
     <b>${F(r.grams,0)} g Essen</b><small>${F(r.food/r.grams,2)} kcal/g</small><small>${F(r.drink,0)} kcal aus Getränken</small></div>`));
   markup('dayMeals',dayNames.map((name,i)=>index && index!==i+1 ? '' : `<div class="dayLabel">${name} · je ${F(days[0][i].kcal,0)} kcal</div><div class="dayPair">${days.map(side=>`<div>${side[i].labels}${side[i].drinkName?'<b>+ '+side[i].drinkName+'</b>':''}</div>`).join('')}</div>`).join(''));
  }
- markup('dayNeed',`<b>Beispiel für 70 kg · rund ${F(dailyNeed,0)} kcal am Tag</b><br>Frau, 40 Jahre, überwiegend sitzend · ${F(dailyNeed/1.5,0)} kcal in Ruhe × Aktivitätsfaktor 1,5. Beide Beispiele decken diesen geschätzten Tagesbedarf.`);
+ markup('dayNeed',`<b>Beispiel für eine Frau mit 70 kg · rund ${F(dailyNeed,0)} kcal am Tag</b><br>40 Jahre, überwiegend sitzend · ${F(dailyNeed/1.5,0)} kcal in Ruhe × Aktivitätsfaktor 1,5. Beide Beispiele decken diesen geschätzten Tagesbedarf.`);
  markup('dayTabs',['Ganzer Tag',...dayNames].map((name,i)=>`<button type="button" id="dayView${i}">${name}</button>`).join(''));
  for(let i=0;i<=4;i++)$('dayView'+i).onclick=()=>dayView(i);
  dayView(0);
@@ -4533,7 +4545,7 @@ let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>redraw(location.hash.slice(1).split('/')[0]||'einstieg'),120)});
 const tryNext={
  start:['Wechsle von „Balance“ zu „Herz & Blutdruck“. Welche Zutat rückt nach vorn?','Profile vergleichen','@profiles'],
- abnehmen:['Wähle ein Getränk und trage deine übliche Menge ein. Wie verändert sich die Tagesbilanz beim Wechsel zu Wasser?','Getränk auswählen','@wdDrink'],
+ abnehmen:['Wähle ein Getränk und trage deine übliche Menge ein. Wie viel ändert sich durch den Wechsel zu Wasser?','Getränk auswählen','#abnehmen/getraenk'],
  visualisierungen:['Welche Zutaten liefern viel Eiweiß für wenig Geld? Ändere die Portionsgröße und beobachte die Preise.','Preis und Eiweiß vergleichen','#visualisierungen/preis-protein'],
  ernaehrung:['Vergleiche zwei Brotbeläge. Wie viel Salz und gesättigte Fette liefert jeder davon?','Brotbeläge vergleichen','#visualisierungen/belag'],
  mix:['Verschiebe das Verhältnis von Bulgur und Linsen. Wann ist der kürzeste Balken am längsten?','Mischung ändern','#visualisierungen/proteinmix'],

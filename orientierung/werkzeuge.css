@@ -134,3 +134,109 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #einstieg .homeGuide #learn p a{font-weight:550}
 #einstieg .homeGuide #learn .fine{line-height:1.55}
 @media(max-width:365px){#bedarf .proteinCalc .fxFields{gap:4px}#bedarf .proteinCalc .fxFields label{font-size:12px}}
+
+/* Ein Thema je Adresse. Der Wechsel zwischen den Beispielen erhält die Eingaben. */
+.hasGuide :is(#abnehmen,#muskeln,#wirkung,#halten,#beratung,#gesundheit){max-width:880px;margin-inline:auto}
+.hasGuide #abnehmen[data-current]:not([data-current="index"])>:is(.oneLine,.lead,.wdWhy,#weightIndex),
+.hasGuide #abnehmen[data-current]:not([data-current="index"]) .wdArticle>:not([data-example]),
+.hasGuide #abnehmen [data-example][hidden],#abnehmen [data-example]>.eyebrow,
+.hasGuide #abnehmen [data-example]>h2,#abnehmen[data-current=bilanz] .wdArticle,
+#wirkung:not(.saltStudy) #blutdruck,#wirkung.saltStudy>:not(h1,#blutdruck,.pageTry,.fxSources),#blutdruck>h2{display:none!important}
+.hasGuide #abnehmen .wdLayout{display:block}
+.hasGuide #abnehmen .wdBox,.hasGuide #abnehmen .wdBudget{position:static;overflow:visible;max-height:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0}
+.hasGuide #abnehmen #wdBudgetBody{display:flex;flex-direction:column;position:static;max-height:none;overflow:visible;box-shadow:none;border:none}
+.hasGuide #abnehmen #wdFold{display:none}
+.hasGuide #abnehmen .wdSum{display:block;background:#eef5f3;color:#114e42;padding:14px 18px;border-radius:12px}
+.hasGuide #abnehmen .wdSum .eyebrow{color:#24443e;font-size:15px;text-transform:none;letter-spacing:normal}
+.hasGuide #abnehmen .wdInner{max-width:none;margin:0;padding:14px 0}
+.hasGuide #abnehmen .wdMode button{font-size:16px;min-height:44px}
+.hasGuide #abnehmen :is(select,input[type=number]),.hasGuide #beratung select{font-size:16px;border:1px solid #becbd4;background-color:white;color:#243340;min-height:44px;max-width:100%}
+#wdChecks label{font-size:16px;min-height:48px}
+.hasGuide #abnehmen #wdChecks small,.hasGuide #abnehmen :is(.wdBudget,.wdCaution,.wdHead) {font-size:14px}
+.weekIntro div,.healthLinks{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:15px 0}
+.healthLinks{border-top:1px solid #dfe4e7;padding:18px 0 0;margin-top:24px}
+.healthLinks a,.weekIntro a{font-size:15px;font-weight:600}
+.hasGuide #abnehmen .wdGoal{background:#f5f7f9;border-radius:12px;color:#314252;padding:17px}
+.hasGuide #abnehmen :is(h2,h3,.wdGoal h2),.hasGuide :is(#muskeln,#wirkung,#halten,#beratung,#gesundheit) :is(h2,h3){color:#182831;letter-spacing:-.02em}
+.hasGuide #abnehmen :is(.wdAnswer,.wdCalc,.wdMeal,.wdMode,.wdLedger,.wdTools),.hasGuide :is(#muskeln,#wirkung,#halten,#beratung,#gesundheit) :is(.fxNotice,.note){border-radius:11px;color:#233743;background:#f5f7f9}
+.hasGuide #abnehmen :is(.wdAnswer,.wdMeal:nth-child(2)){background:#eef5f3}
+.hasGuide #abnehmen .wdTools{padding:14px}
+.hasGuide #abnehmen .wdPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hasGuide #abnehmen .wdMeal{min-width:0;padding:clamp(9px,2.4vw,16px)}
+.hasGuide #abnehmen .wdMeal strong{font-size:clamp(1.15rem,4vw,1.65rem)}
+.hasGuide #abnehmen :is(.wdBox,.vxdrink) p{max-width:76ch}
+.hasGuide #abnehmen #wdLoad{min-width:0}
+#wdIndex button{min-height:44px}
+.hasGuide #abnehmen #wdMath .wdDose{grid-template-columns:auto minmax(24px,1fr) auto}
+#wdMath .wdDose b{white-space:nowrap}
+#wdMath .wdDose .wdTrack{min-width:0}
+.hasGuide #abnehmen .wdGIs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#wdBudgetBody,#abnehmen .modelPane{font-variant-numeric:tabular-nums}
+.modelPane label{display:block;font-weight:600}
+.modelPane input{width:7em;margin:7px 12px 8px 0}
+.modelPane button{font-size:15px}
+.modelPane button:disabled{opacity:.7}
+#fxCurve{margin:18px 0;padding:16px;background:#f5f7f9;border-radius:12px}
+#fxCurve h2{font-size:1.15rem}
+#fxCurve .fxBar{margin:16px 0}
+#fxCurve .fxBar span{height:12px}
+#fxCurve p:last-child{margin-bottom:0}
+#dayNeed{font-size:14px;color:#46576a;margin:15px 0}
+.hasGuide #abnehmen .dayCard{display:flex;flex-direction:column}
+#dayNeed{order:1}
+#dayMeals{order:2}
+#dayMeals~*{order:3}
+#dayTabs{flex-wrap:wrap}
+.hasGuide :is(#muskeln,#wirkung,#halten,#beratung,#gesundheit) :is(.fxCard,.panel){border-radius:0;border:0;border-top:1px solid #dfe4e7;box-shadow:none;padding:17px 0}
+.hasGuide :is(#muskeln,#halten,#gesundheit) :is(.fxGrid,.healthGrid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.hasGuide :is(#muskeln,#halten,#gesundheit) :is(.fxGrid,.healthGrid) :is(h2,h3){font-size:1.16rem;margin:0}
+.hasGuide #wirkung figure{background:#f5f7f9;margin:16px 0;padding:18px;border-radius:12px}
+.hasGuide #wirkung figure :is(h2,h3){font-size:1.1rem;margin:0 0 12px}
+#wirkung figcaption{color:#485868;margin-top:15px;font-size:14px;line-height:1.45}
+#wirkung summary{font-weight:650;color:#135c50;cursor:pointer}
+.outcome{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:15px;gap:5px}
+.outcome div,.ci{width:100%;height:14px;background:#dce4ea;border-radius:4px}
+.outcome i,.ci i{display:block;height:100%;border-radius:4px;background:#126659}
+.outcome+.outcome i{background:#456389}
+.pressure strong{color:#125948;font-size:1.35rem}
+.pressure .ci{margin-top:22px;height:4px}
+.ci i{width:33.333%;margin-left:13.333%;position:relative}
+.ci i:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#125948;width:13px;height:13px;border-radius:50%}
+.ticks{display:flex;justify-content:space-between;margin-top:8px;font-size:14px}
+@media(max-width:700px){
+ .hasGuide #abnehmen .wdGIs,.hasGuide :is(#muskeln,#halten,#gesundheit) :is(.fxGrid,.healthGrid){grid-template-columns:minmax(0,1fr)}
+ #abnehmen #wdIndex button{font-size:15px;grid-template-columns:minmax(0,1.7fr) minmax(45px,1fr) 2ch}
+ .hasGuide #abnehmen #wdLoad{padding:14px}
+ .hasGuide #abnehmen .wdTools{grid-template-columns:minmax(0,1fr)}
+ .hasGuide #abnehmen .wdGoal,.hasGuide #abnehmen .wdIdeas{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:355px){.hasGuide #abnehmen .wdPair{grid-template-columns:minmax(0,1fr)}}
+
+.hasGuide #contentStart :is(#abnehmen,#gesundheit,#muskeln,#wirkung,#beratung,#halten)>.pageTry{border-radius:10px;background:#f5f7f9}
+.hasGuide #abnehmen[data-current]:not([data-current="index"])>.pageTry,
+#contentStart #abnehmen .healthLinks[hidden],#abnehmen #wdLoad .giPicker{display:none!important}
+.hasGuide #abnehmen .lead{font-size:1rem;color:#40505c}
+#wdLoad h3{margin-top:5px}
+#wdChecks b{white-space:nowrap}
+#wdChecks label>span{overflow-wrap:anywhere}
+.hasGuide #abnehmen #wdChecks label b{font-size:14px}
+#wdChecks label:has(input:not(:checked)) b{color:#54646f;text-decoration:none}
+#wdChecks label:has(input:not(:checked)){opacity:.85}
+#wdChecks label small{display:block}
+#wdChecks label.fxOftenWd{grid-template-columns:1fr 76px}
+#wdFactor{width:100%}
+.hasGuide #abnehmen .healthLinks button{min-height:44px;background:#185e50;border:0;color:white}
+.hasGuide #abnehmen .wdBox>label{margin-top:14px}
+#blutdruck p:first-of-type{margin-top:0}
+.hasGuide #contentStart #wirkung>:is(.oneLine,section){margin-block:6px 12px}
+#contentStart #wirkung.saltStudy>#blutdruck{padding:0}
+@media(max-width:700px){
+ #abnehmen #wdLoad .giPicker{display:block!important;margin-bottom:12px}
+ #abnehmen #wdLoad{grid-row:1}
+ #abnehmen #wdLoad select{margin-top:5px}
+ #abnehmen #wdLoad p{font-size:15px;margin-top:3px}
+ #abnehmen #wdLoad .wdResult{margin-top:10px}
+ #abnehmen .wdBox[data-example=portion]>.wdGIs>div:first-child{margin-top:14px}
+ #abnehmen [data-example=portion] #wdIndex button{padding-block:10px}
+ #abnehmen #wdMath .wdDose{font-size:14px}
+}

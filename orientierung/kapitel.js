@@ -147,7 +147,7 @@ const gruppen={
   [
    "gewicht",
    "Abnehmen",
-   "Kalorienrechner",
+   "Bilanz & Muskeln",
    [
     [
      "abnehmen/getraenk",
@@ -156,8 +156,8 @@ const gruppen={
     ],
     [
      "abnehmen/bilanz",
-     "Kalorienbilanz",
-     "Brotzeit, Getränke und Wochentage wählen. Die Rechnung zeigt den Tagesdurchschnitt."
+     "Wochenbilanz",
+     "Wähle die Änderungen und die Tage pro Woche. Vergleiche den Tagesdurchschnitt."
     ],
     [
      "abnehmen/brotzeit",
@@ -168,6 +168,11 @@ const gruppen={
      "abnehmen/volumen",
      "Sättigung und Volumen",
      "Zwei Tagesmenüs mit gleicher Energie auf Bildern vergleichen."
+    ],
+    [
+     "abnehmen/fxCurve",
+     "Wie verändert sich das Gewicht mit der Zeit?",
+     "Sieh dir an, warum sich eine Gewichtsabnahme im Modell verlangsamt."
     ],
     [
      "muskeln",
@@ -193,30 +198,35 @@ const gruppen={
     ],
     [
      "abnehmen/faser",
-     "Kohlenhydrate im Vergleich",
+     "Ballaststoffe pro Portion",
      "Den Ballaststoffgehalt verschiedener Beilagen gegenüberstellen."
     ],
     [
      "beratung",
-     "Fragen für die Beratung",
-     "Typ-2-Diabetes auswählen und die Übersicht zum Gespräch mitnehmen."
+     "Für das nächste Gespräch",
+     "Eine Frage zu Typ-2-Diabetes vorbereiten und als Gesprächshilfe ausdrucken."
     ]
    ]
   ],
   [
    "khk",
    "Herz & Gefäße",
-   "Salz & Blutdruck",
+   "KHK & Blutdruck",
    [
+    [
+     "wirkung",
+     "Was bringt eine mediterrane Ernährung bei KHK?",
+     "Vergleiche, wie viele Menschen in beiden Gruppen ein Herz-Kreislauf-Ereignis hatten."
+    ],
     [
      "@salz",
      "Wo steckt das Salz?",
      "Die Menge einer Zutat ändern und ihren Salzanteil am Gericht ablesen."
     ],
     [
-     "wirkung",
+     "wirkung/blutdruck",
      "Salz und Blutdruck",
-     "Nachvollziehen, was eine Studie gemessen hat und was offenbleibt."
+     "Den mittleren Effekt einer Salzreduktion und die Unsicherheit in 34 Studien verstehen."
     ],
     [
      "@belag",

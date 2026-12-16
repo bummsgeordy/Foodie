@@ -69,7 +69,7 @@ Diese Kurztexte übersetzen allgemeine Empfehlungen in praktische Entscheidungen
 | Typ-2-Diabetes | [diabinfo · Ernährung bei Typ-2-Diabetes](https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html) |
 | Gewicht, Sättigung und Energiedichte | [DGE · Energiedichte](https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/) |
 | Muskelgesundheit im Alter | [DGE · Körperzusammensetzung und Nährstoffe](https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/) und [Referenzwerte für Protein](https://www.dge.de/wissenschaft/referenzwerte/protein/) |
-| Knochen | [gesund.bund.de · Osteoporose](https://gesund.bund.de/osteoporose) |
+| Knochen | [IQWiG · Osteoporose](https://www.gesundheitsinformation.de/osteoporose.html) |
 | Schilddrüse | [DGE · Jod](https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/) und [Fragen zu pflanzlicher Ernährung, u. a. Selen](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung) |
 | Vegetarische und vegane Kost | [DGE · Milchalternativen](https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/dge-positionspapier-milch-milchalternativen/) und [vegane Ernährung](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung) |
 | Chronische Nierenkrankheit | [KDIGO 2024, Executive Summary, Kapitel 3.3](https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf#page=10). Individualisierung von Natrium, Phosphor, Kalium und Protein. Keine pauschalen Verbotslisten. |
@@ -425,7 +425,29 @@ Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahm
 | [Kichererbsen, gekocht](https://foodie.engert.me/alltag-preise.html#42409) | [Kichererbsen, trocken](https://foodie.engert.me/alltag-preise.html#38579) | 100 g | 210 g | 1,42 €/kg |
 | [Kidneybohnen, gekocht](https://foodie.engert.me/alltag-preise.html#40096) | [Kidneybohnen, trocken](https://foodie.engert.me/alltag-preise.html#38571) | 100 g | 240 g | 2,08 €/kg |
 
-## Abnehmen · 13. Dezember 2026
+## Gesundheit · Prüfung vom 16. Dezember 2026
+
+[Kapitel](https://foodie.engert.me/#kapitel/gesundheit) · [Grafiken](https://foodie.engert.me/#kapitel/grafiken/gesundheit) · [Rechner](https://foodie.engert.me/#kapitel/rechner/gesundheit)
+
+Welche Aussagen tragen die jeweiligen Studien für Erwachsene mit Übergewicht, Typ-2-Diabetes oder bestehender koronarer Herzkrankheit? Welche Zahlen ergeben sich allein aus den gewählten Portionen? Gezielte Suche bei AWMF, DGE, EASD, Cochrane, PubMed und in den Originalpublikationen. Suchbegriffe umfassten „Energiedefizit“, „energy imbalance Hall“, „glycemic load“, „resistance exercise dietary weight loss“, „CORDIOPREV“ und „sodium reduction blood pressure“. Keine systematische Übersichtsarbeit. Bei neuen Empfehlungen, Korrekturen der Primärstudien, Änderungen der Produktwerte oder der Berechnungen erneut prüfen.
+
+### Herz und Gefäße
+
+- [CORDIOPREV, Lancet 2022](https://pubmed.ncbi.nlm.nih.gov/35525255/) · Randomisierte Studie mit 1.002 Personen mit KHK, ein spanisches Zentrum, 82,5 % Männer. Nach sieben Jahren erreichten 87/502 in der mediterranen und 111/500 in der fettarmen Gruppe den kombinierten Endpunkt aus Herzinfarkt, Revaskularisation, ischämischem Schlaganfall, peripherer arterieller Erkrankung oder kardiovaskulärem Tod. Die Grafik zeigt rohe Anteile. Die adjustierten Hazard Ratios reichen je nach Modell von 0,719 (95-%-KI 0,541 bis 0,957) bis 0,753 (0,568 bis 0,998). Beide Gruppen erhielten Beratung. Teilnehmende kannten die zugewiesene Ernährung. Öffentliche Förderung sowie Mittel aus Stiftungen mit Bezug zu Olivenöl. Geprüft anhand des Abstracts. Keine Hochrechnung auf Menschen ohne KHK oder auf einzelne Zutaten.
+- [Cochrane CD004937](https://www.cochrane.org/evidence/CD004937_modest-salt-reduction-lowers-blood-pressure-all-ethnic-groups-all-levels-blood-pressure-without) · 34 randomisierte Studien, 3.230 Personen, mindestens vier Wochen. Der Unterschied der 24-Stunden-Natriumausscheidung entspricht rund 4,4 g Salz täglich. Der obere Blutdruckwert lag im Mittel um 4,18 mmHg niedriger (95-%-KI −5,18 bis −3,18, I² 75 %). Die Grafik rundet auf eine Nachkommastelle. Der [Abgleich mit Huang et al., BMJ 2020](https://www.bmj.com/content/368/bmj.m315) zeigt eine vergleichbare Richtung bei anderer Studienauswahl und Natriumdifferenz. Die Übersichten können dieselben Studien enthalten. Ein persönlicher Effekt pro Gramm Salz lässt sich daraus nicht berechnen.
+
+### Typ-2-Diabetes und Beratung
+
+- [Europäische Empfehlungen der EASD](https://pubmed.ncbi.nlm.nih.gov/37069434/) und [diabinfo](https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html) zur Lebensmittelauswahl. [Diabetes UK](https://www.diabetes.org.uk/living-with-diabetes/eating/carbohydrates-and-diabetes/glycaemic-index-and-diabetes) zur Bedeutung der Portion. Der [Portionsrechner](https://foodie.engert.me/abnehmen.html#portion) modelliert weder Blutzucker noch Medikamente. Für die Ernährungstherapie gilt der vereinbarte Behandlungsplan. [Informationen zur Unterzuckerung](https://www.diabinfo.de/leben/info-ecke/haeufige-fragen/im-notfall.html).
+- Die Druckkarten enthalten Vorschläge für ein Gespräch. Bei [metabolischer Fettleber](https://pmc.ncbi.nlm.nih.gov/articles/PMC11519095/) sind der Austausch zuckerreicher Getränke und Bewegung Beispiele aus den Empfehlungen von EASL, EASD und EASO 2024.
+
+### Kraft, Appetit und Gewicht
+
+- Die [Übersicht zu Krafttraining, 2025](https://bmjopensem.bmj.com/content/11/3/e002363) vergleicht eine Gewichtsreduktion mit und ohne begleitendes Krafttraining. Die fettfreie Masse blieb mit Krafttraining besser erhalten (standardisierte Mittelwertdifferenz 0,40, moderate Evidenzsicherheit). Die Veränderung des Körpergewichts unterschied sich nicht klar.
+- Die [Metaanalyse zur Eiweißzufuhr, 2026](https://pubmed.ncbi.nlm.nih.gov/43119536/) umfasst 33 Studien mit 2.135 Teilnehmenden. Mittlere Differenz der fettfreien Masse 0,26 kg (95-%-KI 0,04 bis 0,48, I² 61 %). Einzelne Autoren geben Beziehungen zur Lebensmittelindustrie an. Für die Zahlen wurde die Zusammenfassung geprüft. Die Ergebnisse begründen keine allgemeine Dosierung und lassen keine direkte Aussage über einen individuellen Muskelzuwachs zu.
+- [Appetit nach Gewichtsabnahme](https://pubmed.ncbi.nlm.nih.gov/24070803/) · Physiologische Anpassungen können das Halten erschweren. Bei geringer Nahrungsaufnahme unter Medikamenten sind die [gemeinsamen Empfehlungen zu GLP-1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12612741/), das [ESPEN-Merkblatt](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf) und die [EMA-Produktinformation zu Semaglutid](https://www.ema.europa.eu/en/documents/product-information/wegovy-epar-product-information_en.pdf) herangezogen worden. Die Warnhinweise des eigenen Präparats sind maßgeblich.
+
+## Abnehmen · 16. Dezember 2026
 
 [S3-Leitlinie Adipositas 2024](https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=132) · Einordnung der DEGAM auf S. 25, Behandlungsgründe auf S. 132, Basistherapie auf S. 138 und individuelles Energiedefizit auf S. 142.
 
@@ -443,20 +465,20 @@ Bei Fleisch und Fisch ist die Zuordnung der Beispielportionen eine Küchenannahm
 
 [Atkinson et al. 2008, Tabelle 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/) und [Universität Sydney 2022](https://glycemicindex.com/2022/01/legumes/) liefern Gruppenmittelwerte. Die Werte für abgetropfte Konserven in Sydney beruhen auf je zwei Studien. Atkinson nennt für Kichererbsen 28 ± 9 und Kidneybohnen 24 ± 4 (Mittelwert ± Standardfehler). Das sind Vergleichswerte für die Gruppen allgemein, keine Unsicherheitsbereiche für die Dosenwerte. Die BLS-Zuordnung dient der Portionsrechnung. Der GI wurde nicht an den konkreten BLS-Proben bestimmt. [Definitionen](https://glycemicindex.com/faqs/) · [Streuung und Datenqualität 2021](https://pubmed.ncbi.nlm.nih.gov/34258626/) · [Cochrane zu GI, GL und Gewichtsabnahme 2023](https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight).
 
-### Energie und Getränke · 13. Dezember 2026
+### Energie und Getränke · 16. Dezember 2026
 
 [Hall 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/) unterscheidet die klassische Näherung von 32,2 MJ pro kg bei angenommenem Verlust von Fettgewebe und 39,5 MJ pro kg reiner Fettmasse. Bei 4,184 kJ pro kcal ergibt das gerundet 7.700 und 9.440 kcal pro kg. [Hall et al. 2011](https://pubmed.ncbi.nlm.nih.gov/21872751/) erklären, weshalb sich die Gewichtsabnahme langfristig nicht linear aus einer Änderung der Energieaufnahme ableiten lässt.
 
 | Getränk und Etikettbeispiel | kcal je 100 ml | Startmenge |
 |---|---:|---:|
 | [Coca-Cola Original Taste](https://www.coca-cola.com/de/de/brands/brand-coca-cola) | 42 | 330 ml |
-| [Vollmilch 3,5 % · Schwarzwaldmilch](https://www.schwarzwaldmilch.de/produkt/grossverbraucher/frische-vollmilch-35-10l-eimer/) | 66 | 200 ml |
+| [Vollmilch 3,5 % · Schwarzwaldmilch](https://www.schwarzwaldmilch.de/produkt/heimat-linie/haltbare-heimat-milch-35-1l-packung/) | 66 | 200 ml |
 | [Club-Mate Original](https://www.club-mate.de/produkte/) | 20 | 500 ml |
 | [Orangensaft · Valensina](https://www.valensina.de/produkt?id=11) | 43 | 200 ml |
 | [Apfelsaft · Rauch Happy Day](https://www.rauch.cc/de/brands/happy-day/happy-day-100-apfel-68235) | 46 | 200 ml |
-| [Bier · Bitburger Premium Pils](https://www.bitburger-international.com/de/produktdatenbank) | 40 | 500 ml |
+| [Bier · Bitburger Premium Pils](https://www.bitburger-international.com/en/our-brands/bitburger/our-products/bitburger-premium-pils) | 40 | 500 ml |
 
-Die Mengen sind Rechenbeispiele. Abweichende Etikettwerte und Trinkmengen kann man eingeben. Beim Cappuccino wird nur der entfallende Milchanteil mit 100 ml Vollmilch pro Tasse angesetzt. Die Milch im Getränkerechner verwendet die Herstellerangabe pro 100 ml. Der Lebensmittelatlas und die GI-Portionsrechnung beziehen sich auf BLS-Werte pro 100 g.
+Für Vollmilch dient die 1-Liter-Packung mit 275 kJ und 66 kcal pro 100 ml als Beleg. Die vorherige Produktseite nannte 298 kJ und 66 kcal, zwei rechnerisch unvereinbare Angaben. Die Mengen sind Rechenbeispiele. Abweichende Etikettwerte und Trinkmengen kann man eingeben. Beim Cappuccino wird nur der entfallende Milchanteil mit 100 ml Vollmilch pro Tasse angesetzt. Die Milch im Getränkerechner verwendet die Herstellerangabe pro 100 ml. Der Lebensmittelatlas und die GI-Portionsrechnung beziehen sich auf BLS-Werte pro 100 g.
 
 ### Tagesvergleich
 
