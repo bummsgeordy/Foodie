@@ -1503,7 +1503,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="aaInputs" class="two"></div><p class="fine">Die Linie markiert das FAO-Vergleichsmuster je Gramm Eiweiß. 100 % bedeuten hier keine Deckung des Tagesbedarfs.</p><div id="aaResult"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
 <section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Hier siehst du, wie sich Nährwerte, Preis und Umweltbilanz ändern, wenn du nur eine Zutat austauschst.</p>
-<div class="panel padded"><div id="swapPresets" class="pills"></div>
+<div class="panel padded"><p class="fine">Wähle ein Beispiel oder zwei eigene Zutaten. Die Tabelle gilt für einen Tausch. Die Jahresrechnung setzt 52 gleiche Wochen voraus.</p><div id="swapPresets" class="pills"></div>
 <div class="two" id="swapInputs"></div><div class="row stretch"><button id="turnSwap">⇄ Richtung wechseln</button><label class="inline">Pro Woche <input type="number" id="freq" value="3" min="1" max="21" step="1" inputmode="numeric"> Mal</label></div>
 <div id="swapResult" aria-live="polite"></div><details open class="fold"><summary>Weitere Nährstoffe und Umweltwerte</summary><div id="swapMore"></div></details><p class="fine">* ifeu-Ersatzwert. Eine Lücke bedeutet, dass der Unterschied offen bleibt. Bei rohen und trockenen Zutaten zählen die Gewichte vor dem Garen. Neue Portionsgrößen können auch die Energiezufuhr verändern.</p>
 <p><a href="#teller">Die ganze Mahlzeit berechnen</a> · <a href="#vergleich">Bei gleicher Proteinmenge vergleichen</a></p></div></section>
@@ -1522,22 +1522,38 @@ body:has(#siteSheet[open]){overflow:hidden}
 
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
-<h1>Ein Gericht, drei Varianten</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Vergleiche Nährwerte, Umweltbilanz und Kosten jeder Variante für den ganzen Teller, einschließlich Beilagen, Öl und Sauce.</p><p><button id="allDishes" class="nameBtn">Alle fünf in einer Tabelle ↓</button></p>
+<h1>Was möchtest du kochen?</h1>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle ein Gericht und eine Variante. Die Einkaufsliste passt sich der Portionszahl an.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
-<div class="panel padded dishPanel">
-<div class="dishTop"><div><h2 id="dishTitle"></h2><p id="dishTaste"></p></div><label>Bezugsmenge<select id="dishBasis"><option value="portion">Übliche Portion</option><option value="600">Je 600 kcal</option></select></label></div>
-<div id="dishSummary" aria-live="polite"></div>
-<details open class="fold"><summary>Weitere Nährwerte und Umweltwirkungen</summary><div id="dishMore"></div></details>
-<details open class="fold"><summary>Was steckt in den Zahlen?</summary><div id="dishScope"></div></details>
+<div class="panel padded" id="dishKitchen">
+<div class="dishTop"><div><h2 id="dishTitle"></h2><p id="dishTaste"></p></div><b id="dishTime"></b></div>
+<div class="dishSelectors">
+<label>Variante<select id="dishPick"></select></label>
+<label>Portionen<select id="dishPeople"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+<label>Pro Portion<select id="dishBasis"><option value="portion">Rezeptmenge</option><option value="600">600 kcal zum Vergleich</option></select></label>
 </div>
-<div class="panel padded">
-<div class="dishTop"><div><h2>Kochen &amp; einkaufen</h2><p id="dishCook"></p></div><label>Kochen für<select id="dishPeople"><option value="1">1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option><option value="6">6 Personen</option></select></label></div>
-<div id="dishList"></div>
+<p id="dishPriceLine" role="status"></p>
+<div class="dishActions"><button type="button" class="nameBtn" id="dishCompare">Drei Varianten vergleichen ↓</button><button type="button" class="nameBtn" id="allDishes">Alle fünf Gerichte ↓</button></div>
+<div class="dishWork">
+<div><h3>Einkaufsliste</h3><p class="fine">Hake ab, wovon du genug hast. Die Häkchen gelten auch bei anderen Rezepten, bis du die Seite neu lädst. Tippe auf die Zutat für ihre Nährwerte.</p><div id="dishList"></div>
+<div id="dishCash" role="status"></div>
+<details class="fold"><summary>Packungen, Preise und Reste</summary><div id="dishPacks"></div></details>
+</div>
+<div><h3>So geht’s</h3><ol id="dishCook"></ol><p id="dishSafety" class="fine"></p><div id="dishAdjust"></div></div>
+</div>
 <details class="fold"><summary>Grundpreise anpassen und Belege ansehen</summary><p class="fine">Alle Werte in €/kg für den verwendeten Anteil. Bei Eiern ohne Schale, bei Mais und Kichererbsen abgetropft. Änderungen gelten auf der ganzen Website.</p><div id="dishPrices"></div><button id="dishReset">Alle Schätzpreise wiederherstellen</button><p class="fine" id="dishEvidence"></p></details>
 <details class="fold"><summary>Hinweise zu Zutaten und Hygiene</summary><p id="dishHygiene"></p></details>
 </div>
-<div class="panel padded"><h2>Wer steckt hinter dem Gericht?</h2><div id="dishSociety"></div></div>
+
+<div class="panel padded dishPanel">
+<h2 id="dishCompareHeading" tabindex="-1">Drei Varianten pro Portion</h2>
+<p id="dishCompareInfo"></p><div id="dishDifferences"></div>
+<div id="dishSummary" aria-live="polite"></div>
+<div class="dishActions" id="dishFigures"></div>
+<details open class="fold"><summary>Weitere Nährwerte und Umweltwirkungen</summary><div id="dishMore"></div></details>
+<details open class="fold"><summary>Was steckt in den Zahlen?</summary><div id="dishScope"></div></details>
+</div>
+<div class="panel padded"><h2>Woher kommen die Zutaten?</h2><div id="dishSociety"></div></div>
 <div class="panel padded">
 <div class="dishTop"><div><h2>Alle fünf im Vergleich</h2><p id="dishMode"></p></div><label>Kennzahl<select id="dishMetric"><option value="c">Klima · kg CO₂e*</option><option value="cost">Kosten · €</option><option value="p">Protein · g</option><option value="e">Energie · kcal</option><option value="b">Ballaststoffe · g</option><option value="f">Gesättigte Fette · g</option><option value="s">Salz · g</option><option value="animal">Tierische Zutaten · g</option></select></label></div>
 <div id="dishBoard" tabindex="-1"></div></div>
@@ -1592,7 +1608,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="portionen" hidden>
 <div class="vTitle"><div><div class="eyebrow">9 Lebensmittelgruppen</div><h1>Was steckt in einer Portion?</h1></div><a href="#vergleich">Bei gleichem Protein vergleichen →</a></div>
 <p class="oneLine"><b>Das Wichtigste in einem Satz</b>Bei gleicher Portionsgröße kannst du Eiweißmenge, Eiweißqualität, Preis und Umweltbelastung direkt vergleichen.</p>
-<div class="panel profilePanel">
+<p class="fine"><a href="#portionen/pfFrom">Zwei Zutaten direkt vergleichen</a> · <a href="#tausch">Unterschiedliche Mengen wählen</a></p><div class="panel profilePanel">
  <div class="pfConfig">
   <label>Lebensmittelgruppe<select id="pfGroup"></select></label>
   <div><label for="pfMass">Menge pro Lebensmittel</label><select id="pfMass"></select></div>
@@ -1612,7 +1628,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <button id="pfReverse" aria-label="Auswahl umkehren" title="Auswahl umkehren">⇄</button>
  <label>Stattdessen<select id="pfTo"></select></label>
  </div>
- <div id="pfDelta" role="status"></div>
+ <div id="pfDelta" role="status"></div><p class="fine"><a href="#portionen">Lebensmittelgruppe und Portionsgröße ändern</a></p>
 </div>
 <div class="panel padded pfSources">
  <h2>Wie die Werte entstehen</h2>
@@ -1629,7 +1645,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <details class="fold"><summary>Einzelbelege und Datenqualität der aktuellen Gruppe</summary><div id="pfEvidence"></div></details>
  <p class="fine"><a href="#preise">Preise · Recherche 12.–13.12.2026</a> · <a href="#quellen">Weitere Quellen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md#portionsvergleich" target="_blank" rel="noopener noreferrer">Rechenwege und Zuordnung</a></p>
 </div></section>
-<section id="teller" hidden><h1>Deine Mahlzeit</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Passe die Zutaten und Mengen an und sieh direkt, was die ganze Mahlzeit kostet und wie viel sie zu deinem Tagesziel beiträgt.</p><p class="fine">Die <a href="#preise">geschätzten Grundpreise</a> kannst du ersetzen. <a href="#gerichte">15 weitere Gerichte mit Beispielpreisen</a>.</p>
+<section id="teller" hidden><h1>Deine Mahlzeit</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Passe die Zutaten und Mengen an und sieh direkt, was die ganze Mahlzeit kostet und wie viel sie zu deinem Tagesziel beiträgt.</p><p class="fine">Die <a href="#preise">geschätzten Grundpreise</a> kannst du ersetzen. <a href="#gerichte">Fünf Gerichte in 15 Varianten</a> · <a href="#teller/tagesziel">Tagesziel einstellen</a> · <a href="#tage">Ganze Tage vergleichen</a></p>
 <div class="panel padded"><div class="flex presets"><b>Beispiele</b><button data-meal="brot">Tofubrot</button><button data-meal="kaese">Käsebrot</button><button data-meal="pfanne">Linsenpfanne</button><button data-meal="muesli">Apfelmüsli</button><button class="link" id="clear">Leeren</button></div><div id="items"></div>
 <form id="addMeal" class="flex"><label class="grow">Weitere Zutat<select id="ingredient"></select></label><button class="primary"><i data-icon="plus"></i>Hinzufügen</button></form>
 <div id="sum" aria-live="polite"></div>
@@ -1641,11 +1657,20 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="fine">Der Strich im Balken entspricht 100 % des FAO-Referenzmusters pro Gramm Protein. Die Werte berücksichtigen die Verdaulichkeit nicht und geben keinen Tagesbedarf an. <a href="#mix">Rechenweg und Unterschied zum DIAAS</a></p></details>
 </div>
 <p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Gewürze und Öl zählen mit, wenn du sie in der Zutatenliste siehst. Kochwasser, Abfälle, Energie im Haushalt und Einkaufsfahrt bleiben außen vor. Nutze bei Mais und Hülsenfrüchten aus der Dose den Preis nach Abtropfgewicht, bei Dosentomaten den Preis mit Saft.</p></div>
-<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Tagesziel einordnen</h2><p>Gib eigene Zielwerte ein. Die Voreinstellung ist ein Rechenbeispiel, keine Bedarfsempfehlung.</p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
+<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Tagesziel einordnen</h2><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><p>Gib eigene Zielwerte ein. Die Voreinstellung ist ein Rechenbeispiel, keine Bedarfsempfehlung.</p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
 <section id="preise" hidden>
 <div class="eyebrow">Preisbeispiele · Recherche vom <time datetime="2026-12-12">12. Dezember 2026</time> · Tempeh vom 13. Dezember 2026</div>
-<h1>Preise &amp; Quellen</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Foodie berechnet den Preis der verwendeten Menge aus Schätzpreisen oder deinen eigenen Grundpreisen.</p>
+<h1>Was kosten deine Zutaten?</h1>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Suche eine Zutat und trage deinen Preis pro Kilo oder Liter ein. Foodie verwendet ihn auch in den Rezepten und im Wochenbudget.</p>
+<div class="panel padded pricePanel"><p class="fine">Die Beispielpreise stammen aus einzelnen Geschäften. <a href="#einstieg/kapitel/quellen/preisbeleg">So rechnet Foodie</a> · <a href="#budget">Wochenbudget</a></p>
+ <div class="priceFilter"><label>Lebensmittel oder Markt suchen<input id="priceQuery" placeholder="z. B. Tofu, Rinderhack, EDEKA24" type="search" autocomplete="off"></label>
+ <label>Preisquelle<select id="priceKind"><option value="">Alle Quellen</option><option value="e">EDEKA24</option><option value="w">Märkte über Wolt</option><option value="a">EDEKA-Prospekt</option><option value="o">Weitere Shops</option><option value="m">SupermarktCheck</option><option value="g">Aus Rohware berechnet</option><option value="own">Meine Änderungen</option></select></label>
+ <button id="priceClear">Filter löschen</button></div>
+ <div class="flex priceInfo"><b id="priceHits" role="status"></b><span>Änderungen gelten für alle Vergleiche.</span><button class="link" id="priceReset">Eigene Preise löschen</button></div>
+ <div id="priceList"></div>
+ <button id="priceMore">Weitere anzeigen</button>
+ <p class="fine">Nach Preis sortieren unter <a href="#atlas/preise">Alle Daten → Preise</a> · <a href="#gerichte">Gerichte vergleichen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md#preisquellen" target="_blank" rel="noopener noreferrer">Belegliste auf GitHub</a></p>
+</div>
 <div class="panel padded priceIntro">
  <div><h2>Woher kommen die Preise?</h2>
  <p>Von 99 Preisbeispielen stammen 55 von Märkten bei Wolt und 23 von EDEKA24. Hinzu kommen 17 weitere Shops, drei Preismeldungen bei SupermarktCheck und ein Aktionspreis aus dem EDEKA-Prospekt der KW 46/2026.</p>
@@ -1657,15 +1682,6 @@ body:has(#siteSheet[open]){overflow:hidden}
  <p>Für 17 gegarte Fleisch- und Fischportionen rechnen wir mit eigenen Annahmen zum Garverlust. Die Gewichte im Preisbeleg dienen der Umrechnung. Aus 100 g Trockenware werden je nach Sorte und Garzeit unterschiedlich große Portionen. Nach <a href="https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/sr28_doc.pdf#page=98">USDA, Tabelle 22</a> rechnen wir mit etwa 210 g Kichererbsen, 240 g Kidneybohnen oder 270 g Linsen.</p>
  <p>Vergleichsprodukte liefern nur den Preis. Nährwerte und Umweltbilanz behalten ihre eigenen <a href="#quellen">Quellen und Bezugsjahre</a>. Lieferung, Kochenergie und Reste sind ausgenommen.</p>
  </details></div>
-</div>
-<div class="panel padded pricePanel">
- <div class="priceFilter"><label>Lebensmittel oder Markt suchen<input id="priceQuery" placeholder="z. B. Tofu, Rinderhack, EDEKA24" type="search" autocomplete="off"></label>
- <label>Preisquelle<select id="priceKind"><option value="">Alle Quellen</option><option value="e">EDEKA24</option><option value="w">Märkte über Wolt</option><option value="a">EDEKA-Prospekt</option><option value="o">Weitere Shops</option><option value="m">SupermarktCheck</option><option value="g">Aus Rohware berechnet</option><option value="own">Meine Änderungen</option></select></label>
- <button id="priceClear">Filter löschen</button></div>
- <div class="flex priceInfo"><b id="priceHits" role="status"></b><span>Änderungen gelten für alle Vergleiche.</span><button class="link" id="priceReset">Eigene Preise löschen</button></div>
- <div id="priceList"></div>
- <button id="priceMore">Weitere anzeigen</button>
- <p class="fine">Nach Preis sortieren unter <a href="#atlas/preise">Alle Daten → Preise</a> · <a href="#gerichte">Gerichte vergleichen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md#preisquellen" target="_blank" rel="noopener noreferrer">Belegliste auf GitHub</a></p>
 </div>
 </section>
 <section id="einkauf" hidden></section><section id="quellen" hidden></section>
@@ -2695,9 +2711,9 @@ $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 
 const refs={"nuss":"https://www.destatis.de/DE/Themen/Querschnitt/Weihnachten/Advent/_inhalt2025.html","ilo":"https://www.ilo.org/projects-and-partnerships/projects/elimination-worst-forms-child-labour-seasonal-agriculture-hazelnut-0","saison":"https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Landwirtschaftliche-Betriebe/Tabellen/arbeitskraefte-bundeslaender.html","taifun":"https://www.taifun-tofu.de/media/pages/unsere-standards/e5e0d13c70-1753434403/2025_taifun_umwelterklaerung_bezugsjahr_2024.pdf#page=6","bvl":"https://www.bvl.bund.de/SharedDocs/Flyer/nach_Themen/12_Flyer_BLtU.pdf?__blob=publicationFile&v=7#page=2","bio":"https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_de","fair":"https://www.fairtrade-deutschland.de/fileadmin/DE/05_fuer_unternehmen/01_aktiv_werden/03_partner_werden/Fairtrade_Wegweiser-fuer-interessierte-Unternehmen.pdf#page=15","koro":"https://www.korodrogerie.de/kichererbsen-geroestet-und-gesalzen-1-kg","koro2":"https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g","dge":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/","vegan":"https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/","soja":"https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/dge-positionspapier-milch-milchalternativen/","protein":"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Protein-2021.pdf#page=7","fav":"https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf#page=4","lab2":"https://v-cert.org/de/ingredients/rennet/","fuenf":"https://www.dge.de/gesunde-ernaehrung/faq/lebensmittelbezogene-ernaehrungsempfehlungen-dge/","protein2":"https://www.dge.de/wissenschaft/referenzwerte/protein/","preis":"https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/pflicht-zur-angabe-des-grundpreises-ermoeglicht-direkten-preisvergleich-10621"}, ref=(k,t)=>link(refs[k],t);
 $('einkauf').innerHTML=`<div class="article"><h1>Bewusst einkaufen</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Vergleiche beim Einkauf Zutaten, die in deiner Lieblingsmahlzeit dieselbe Aufgabe erfüllen.</p>
-<div class="panel padded"><h2>Drei Vergleiche für den Alltag</h2>
-<div class="double"><div><h3>Was kommt aufs Brot?</h3>30 g Cheddar liefern rund 6,9 g Protein, 5,8 g gesättigte Fettsäuren und 0,44 g Salz. Bei 50 g Taifun Räuchertofu sind es 9,5 g Protein, 0,7 g gesättigte Fettsäuren und 0,85 g Salz. Der Tausch spart im Modell 130 g CO₂e, erhöht aber die Salzmenge. Beide Klimawerte sind Näherungen.<button data-meal="brot">Tofubrot ausprobieren</button></div>
-<div><h3>Wie viel Salz steckt im Belag?</h3>Je 100 g liefert Taifun Tofu natur 0,02 g Salz, die geräucherte Variante 1,7 g. Für mehr Geschmack kannst du Naturtofu mit Zitronensaft, Kräutern und Paprikapulver würzen. Vergleiche beim Aufschnitt die Salzmenge für die Scheiben, die du tatsächlich isst.<button data-preset="7,1,2">Beläge vergleichen</button></div></div>
+<div class="panel padded"><h2>Was verrät das Etikett?</h2><p>Vergleiche zuerst die Angaben je 100 g. Für deine Mahlzeit zählt dann, wie viel du tatsächlich verwendest. <a href="#preise">Grundpreis prüfen</a> · <a href="#budget">Wochenbudget planen</a></p>
+<div class="double"><div><h3>Was kommt aufs Brot?</h3>30 g Cheddar liefern rund 6,9 g Protein, 5,8 g gesättigte Fettsäuren und 0,44 g Salz. Bei 50 g Taifun Räuchertofu sind es 9,5 g Protein, 0,7 g gesättigte Fettsäuren und 0,85 g Salz. Für diese Mengen liegen die Emissionen im deutschen ifeu-Modell bis zur Kasse rund 130 g CO₂e niedriger. Beide Faktoren sind Näherungen. <a href="#visualisierungen/belag">Beläge bei gleichem Gewicht vergleichen</a><button data-meal="brot">Tofubrot ausprobieren</button></div>
+<div><h3>Wie viel Salz steckt im Belag?</h3>Je 100 g liefert <a href="https://www.taifun-tofu.de/de/produkte/tofu-natur">Taifun Tofu natur</a> 0,02 g Salz, die <a href="https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik">geräucherte Variante</a> 1,7 g. Für mehr Geschmack kannst du Naturtofu mit Zitronensaft, Kräutern und Paprikapulver würzen. Vergleiche beim Aufschnitt die Salzmenge für die Scheiben, die du tatsächlich isst.<button data-preset="7,1,2">Beläge vergleichen</button></div></div>
 <h3>Was passt ins Müsli?</h3><p>Im BLS enthalten 200 g ungesüßter Sojadrink mit und ohne Anreicherung jeweils 6,4 g Protein. Beim Calcium liegen sie mit 240 und rund 29 mg weit auseinander. Prüfe bei regelmäßigem Milchersatz auf dem Etikett zusätzlich Jod, Vitamin B₂ und B₁₂. Die Rezepturen unterscheiden sich.</p><p>${ref('soja','DGE zu Milchalternativen')} · ${link(src(find(38969)),'BLS angereichert')} · ${link(src(find(38581)),'BLS ohne Zusatz')}</p><button data-meal="muesli">Apfelmüsli anpassen</button></div>
 <div class="panel padded"><h2>Was kommt in die Pfanne?</h2><p>Für vier Portionen Bolognese kannst du 440 g Rinderhack, 180 g trockene Linsen mit 80 g Gouda oder 180 g trockenes Sojagranulat einplanen. Vergleiche Zutaten und Kosten für deinen Haushalt im <a href="#gerichte/spaghetti">Spaghetti-Vergleich</a>.</p></div><div class="panel padded"><h2>Den ganzen Tag im Blick</h2><p>Für gesunde Erwachsene von 18 bis 65 Jahren dienen die allgemeinen Empfehlungen der DGE als Rahmen. Beim Einkauf von Fleisch auch Herkunft, Haltung und Verarbeitung beachten. <a href="#fleisch">Portionen und Zubereitungen ansehen</a>.</p>
 <ul><li><b>Vielfalt planen.</b> Mindestens fünf Portionen Obst und Gemüse am Tag, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. Bevorzuge Vollkorn und pflanzliche Öle wie Rapsöl. Trink vor allem Wasser.</li>
@@ -3197,7 +3213,7 @@ const menus=[
  slug:'burger',name:'Burger',title:'Burger mit Kartoffelspalten',time:'35–40 Min.',
  base:[[38113,70],[38587,160],[38205,45],[38529,25],[38201,20],[38318,10],[38746,8],[38763,.5],[38324,.3]],
  taste:'Knusprige Kartoffeln, ein geröstetes Brötchen und scharfer Senf. Die kräftige Kruste verbindet alle drei Pattys.',
- cook:'Kartoffeln in Spalten schneiden, mit einem Teil des Öls mischen und im Ofen knusprig backen. Brötchen rösten und mit Senf, Salat, Tomaten und Zwiebeln belegen.',
+ cook:'Kartoffeln waschen, in Spalten schneiden und mit etwas Öl bei 200 °C Ober-/Unterhitze etwa 30 Minuten goldgelb backen. Zwischendurch wenden.',
  common:'Bei Salat und Tomaten zählen auch die Bedingungen der Saisonarbeit. Frage nach Erntebetrieb und Unterkünften.',
  variants:[
  ['Kichererbse & Gouda',[[45895,100],[37914,15],[38277,25]],'Kichererbsen zerdrücken, mit feinen Flocken und etwas Wasser binden. Patty braten und Gouda darauf schmelzen.','Milchviehhaltung und Futter für den Gouda prüfen. Die Hülsenfrüchte liefern Biss und binden das Patty.','dairy'],
@@ -3208,12 +3224,12 @@ const menus=[
  slug:'spaghetti',name:'Spaghetti',title:'Spaghetti Bolognese',time:'30–40 Min.',
  base:[[37922,85],[46102,180],[38211,60],[38201,40],[38256,60],[38746,8],[38763,.6],[38178,4]],
  taste:'Eine langsam eingekochte Tomatensauce mit gebräunten Pilzen und einer fein krümeligen Einlage.',
- cook:'Vollkornspaghetti kochen. Zwiebel, Möhre und Pilze fein würfeln und anrösten. Tomaten dazugeben, einkochen lassen und mit Basilikum abschließen.',
+ cook:'Zwiebel, Möhre und Pilze fein würfeln und in Öl bräunen. Dosentomaten zugeben. Die Sauce etwa 15 Minuten einkochen lassen. Inzwischen die Nudeln nach Packungsangabe kochen.',
  common:'Bei Dosentomaten können Anbau und Verarbeitung in verschiedenen Ländern liegen. Nach der Herkunft der Früchte und Schutz für Erntekräfte fragen.',
  variants:[
- ['Linsen & Gouda',[[38575,45],[38277,20]],'Linsen separat bissfest kochen, in der Sauce ziehen lassen und Käse fein darüberreiben.','Bei Linsen nach dem Anbaugebiet fragen. Für das Topping sind Milchviehhaltung und die Herkunft der Milch relevant.','dairy'],
+ ['Linsen & Gouda',[[38575,45],[38277,20]],'Linsen separat nach Packungsangabe gar kochen, in der Sauce ziehen lassen und Käse fein darüberreiben.','Bei Linsen nach dem Anbaugebiet fragen. Für das Topping sind Milchviehhaltung und die Herkunft der Milch relevant.','dairy'],
  ['Sojabolognese',[[38236,45]],'Feines Granulat einweichen, abgießen, gut anrösten und in der Sauce mitköcheln.','Trockengranulat ist lange lagerfähig. Eine Adresse der Abfüllfirma allein klärt die Arbeitsbedingungen im Sojaanbau nicht.','soy'],
- ['Rinderhack',[[41981,110]],'Hack vor dem Gemüse krümelig und vollständig durchbraten. Mit dem Gemüse in der Sauce schmoren.','Für Hack die Herkunftsangaben der Packung prüfen. Zusätzlich nach Beschäftigung und Arbeitsschutz in der Verarbeitung fragen.','labour']
+ ['Rinderhack',[[41981,110]],'Hack separat krümelig und vollständig durchbraten. In der Sauce mitköcheln lassen.','Für Hack die Herkunftsangaben der Packung prüfen. Zusätzlich nach Beschäftigung und Arbeitsschutz in der Verarbeitung fragen.','labour']
  ]},
 {
  slug:'curry',name:'Curry',title:'Tomaten-Spinat-Curry mit Reis',time:'25–35 Min.',
@@ -3230,7 +3246,7 @@ const menus=[
  slug:'grill',name:'Grillteller',title:'Grillteller mit Pfefferpilzen',time:'35–45 Min.',
  base:[[38587,250],[38192,150],[38256,100],[38201,30],[38324,.8],[38318,8],[38746,10],[38763,.4]],
  taste:'Dunkle Grillstreifen, viel schwarzer Pfeffer und eine kräftige Pilzsauce. Halloumi ist salziger und elastischer als Steak.',
- cook:'Kartoffeln im Ofen rösten und Brokkoli dämpfen. Zwiebel und Pilze anbraten, mit etwas Wasser ablöschen und Senf und Pfeffer einrühren.',
+ cook:'Kartoffeln waschen, klein schneiden und mit etwas Öl bei 200 °C Ober-/Unterhitze in etwa 30 Minuten goldgelb backen. Brokkoli in Röschen dämpfen. Zwiebel und Pilze anbraten, mit etwas Wasser ablöschen und Senf und Pfeffer einrühren.',
  common:'Auch beim Gemüseanbau zählen Arbeitszeit, Erntelohn und Schutzmaßnahmen. Der Preis am Regal zeigt die Verteilung der Erlöse nicht.',
  variants:[
  ['Halloumi',[[38648,90]],'In dicke Scheiben schneiden, auf beiden Seiten grillen und gleich servieren. Beim Nachsalzen die Käsewürze beachten.','Für Milch von Schaf, Ziege oder Kuh sind Haltung und Weidezugang relevant. Für vegetarischen Halloumi auf mikrobielles Lab achten.','dairy'],
@@ -3246,7 +3262,7 @@ const menus=[
  variants:[
  ['Omelettstreifen',[[38141,110]],'Zwei Eier aufschlagen, verquirlen, als dünnes Omelett durchstocken lassen und in Streifen schneiden.','Herkunft und Haltungsform am Erzeugercode ablesen. Einblicke in Tiergesundheit und Arbeitszeiten erfordern weitere Informationen.','eggs'],
  ['Knuspertofu',[[37935,140]],'Tofu trocken pressen, in Würfel schneiden und in der Pfanne rundum knusprig braten.','Transparent ausgewiesene Anbaubetriebe erleichtern Rückfragen zu Arbeitsbedingungen. Die Verpackungsadresse allein reicht dafür nicht.','soy'],
- ['Ofenlachs',[[38440,125]],'Lachs mit dem Öl bestreichen, im Ofen durchgaren und in grobe Stücke teilen.','Bei Zuchtlachs sind Aquakulturbetrieb, Besatz und Futter relevant. Zusätzlich nach Arbeitsbedingungen in der Verarbeitung fragen.','fish']
+ ['Ofenlachs',[[38440,125]],'Lachs mit dem Öl bestreichen, bei 180 °C Ober-/Unterhitze je nach Dicke etwa 15–20 Minuten vollständig durchgaren und in grobe Stücke teilen.','Bei Zuchtlachs sind Aquakulturbetrieb, Besatz und Futter relevant. Zusätzlich nach Arbeitsbedingungen in der Verarbeitung fragen.','fish']
  ]}
 ];
 const stylesOfDiet=['Vegetarisch','Vegan','Omnivor'];
@@ -3326,6 +3342,63 @@ makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70
 makePair('eco',envRows,['A · bisher','B · Alternative'],{'Seitan & Tofu':[40199,120,37935,120],'Milch & Soja':[38263,250,38969,250],'Reis & Kartoffeln':[37919,75,38587,250],'Gouda & Tofu':[38277,30,37935,30],'Steak & Seitan':[39213,120,40199,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Lachs & Ei':[38440,120,38141,120]},eco);
 function redraw(id){if(id==='vergleich')compare();if(id==='umwelt')drawEco();if(id==='start')drawHome()}
 let dishIndex=0;
+// Packungen beziehen sich auf die nutzbare Menge (z. B. das Abtropfgewicht).
+function packageLine(id,m){
+ const pack=priceBook[id],size=pack.grams;
+ const packs=Math.ceil(m/size-1e-10);
+ const price=personal(id)?rateOf(id)*size/1000:pack.cents/100;
+ return {packs,size,cash:packs*price,rest:Math.max(0,packs*size-m),used:m*price/size};
+}
+const pantry=new Set();
+function kitchenBill(){
+ const count=+$('dishPeople').value||1;
+ const d=menus[dishIndex],v=d.variants[+$('dishPick').value||0];
+ const items=plan(d,v,dishScale()).fs.filter(f=>!pantry.has(f.id));
+ let total=0;
+ const lines=items.map(f=>{
+  const {cash,rest,packs,size}=packageLine(f.id,f.m*count);
+  total+=cash;
+  return `<li><a href="#preise/${f.id}">${short(f)}</a> · ${F(cash,2)} €<br>${packs} × ${size} g · Rest ${F(rest,rest%1?1:0)} g${personal(f.id)?' · eigener Preis':''}</li>`;
+ });
+ markup('dishCash',`<b>Noch einzukaufen · ca. ${F(total,2)} €</b><br>Ganze Beispielpackungen für die offenen Zutaten.`);
+ markup('dishPacks','<ul>'+lines.join('')+'</ul><p class="fine">Die Packungsgrößen sind Beispiele, auch bei eigenen Grundpreisen. Gewichte beziehen sich auf den essbaren Anteil. Lose Ware kann günstiger sein. <a href="#einstieg/kapitel/quellen/preisbeleg">Preisquellen</a></p>');
+}
+function kitchenView(d,plans){
+ const count=+$('dishPeople').value||1,idx=+$('dishPick').value||0;
+ const {v,fs,parts}=plans[idx];
+ const mass=m=>F(m,Number.isInteger(m)?0:m<2?2:1)+' g';
+ const plural=count===1?'1 Portion':count+' Portionen';
+ const scaled=dishScale();
+ $('dishTime').textContent='ca. '+d.time;
+ markup('dishPriceLine',`<b>${F(parts.cost,2)} € pro Portion</b>${count>1?' · '+F(parts.cost*count,2)+' € für '+plural:''} · ${F(parts.e,0)} kcal je Portion<br><small>Verbrauchte Zutaten · ${fs.some(f=>personal(f.id))?'mit eigenen Preisen':'Schätzpreise'}${scaled?' · rechnerische Mengen, auch Bruchteile von Eiern oder Brötchen':''}</small>`);
+ const names={38141:'Ei ohne Schale',45895:'Kichererbsen, abgetropft',38207:'Mais, abgetropft',46102:'Dosentomaten mit Saft',37922:'Vollkornnudeln, trocken',37919:'Reis, trocken',38575:'Linsen, trocken',38236:'Sojagranulat, trocken',22:'Currypulver'};
+ markup('dishList',fs.map(f=>{
+  const g=f.m*count,name=names[f.id]||f.n;
+  return `<div class="dishItem"><input type="checkbox" aria-label="${name} vorrätig" data-pantry="${f.id}" ${pantry.has(f.id)?'checked':''}>${chip(f,name,+g.toFixed(4))}<b>${mass(g)}<small>${F(g*dishRate(f.id)/1000,2)} €</small></b></div>`;
+ }).join(''));
+ let step=v[2].replace('Zwei Eier',scaled?'Die abgewogene Eimenge für das Omelett':(2*count)+' Eier');
+ if(v[0]==='Eiercurry'&&scaled)step='Eier hart kochen, pellen und die berechnete Menge in Stücken in der Sauce erwärmen.';
+ const finish={
+  burger:'Brötchen rösten, mit Senf bestreichen und mit Salat, Tomate, Zwiebel und Patty belegen. Die Spalten dazu servieren.',
+  spaghetti:'Sauce abschmecken und mit Spaghetti und Basilikum anrichten.',
+  curry:'Die Sauce mit dem Reis servieren. Knusprige Stücke erst zum Schluss dazugeben.',
+  grill:'Kartoffeln und Brokkoli mit den Pfefferpilzen und der gegrillten Beilage anrichten.',
+  bowl:'Alles auf dem warmen Reis anrichten und das Dressing darüberträufeln.'
+ };
+ const order=[d.cook,step,finish[d.slug]];
+ markup('dishCook',order.map(x=>'<li>'+x+'</li>').join(''));
+ const advice=[];
+ if(idx===2)advice.push('Rohes Fleisch oder Fisch mit getrennten Utensilien vorbereiten. Beim Garen überall mindestens 70 °C für zwei Minuten erreichen.');
+ if(['bowl','curry'].includes(d.slug))advice.push('Reisreste möglichst innerhalb einer Stunde abkühlen, im Kühlschrank aufbewahren und innerhalb von 24 Stunden essen.');
+ if(fs.some(f=>f.id===38559))advice.push('Enthält Erdnüsse.');
+ if(fs.some(f=>[38277,38648].includes(f.id)))advice.push('Für die vegetarische Variante Käse mit mikrobiellem Lab wählen.');
+ markup('dishSafety',advice.join(' ')+' <a href="#einstieg/kapitel/quellen/kueche">Sicher zubereiten und aufbewahren</a>');
+ markup('dishAdjust',`<button class="adopt" data-take="${idx}">Eine Portion anpassen</button><p class="fine">Ersetzt die bisherige Auswahl in <a href="#teller">Deine Mahlzeit</a> durch eine Portion samt Grundpreisen.</p>`);
+ markup('dishCompareInfo',d.name+' · '+(scaled?'je 600 kcal':'je eine Rezeptportion')+'. Alle Varianten enthalten die Beilagen. Die Balken kannst du innerhalb einer Zeile vergleichen.');
+ markup('dishDifferences','<h3>Was ändert sich bei den Zutaten?</h3><div class="dishChoices">'+plans.map(({v,fs,parts},i)=>`<button data-variant="${i}" aria-pressed="${i===idx}"><b>${v[0]}</b><span>${fs.slice(d.base.length).map(f=>mass(f.m)+' '+(names[f.id]||f.n)+' · '+F(f.m*dishRate(f.id)/1000,2)+' €').join('<br>')}</span><strong>Mit Beilagen ${F(parts.cost,2)} €</strong></button>`).join('')+'</div><p class="fine">Wähle eine Variante, um ihre Einkaufsliste und Zubereitung zu sehen.</p>');
+ markup('dishFigures',`<a href="#visualisierungen/mahlzeiten">Alle 15 Varianten als Grafik</a><a href="#visualisierungen/rezeptwechsel">Zwei Varianten vergleichen</a><a href="#visualisierungen/salz">Salz je Zutat</a>`);
+ kitchenBill();
+}
 const dishRate=id=>rateOf(id);
 const dishScale=()=>$('dishBasis').value==='600';
 const dishKeys=['p','b','f','s','e','ca','fe','b12','fat','kh','zn','c','land','water','rock','prim'];
@@ -3371,6 +3444,9 @@ const percentRange=(a,k)=>{
  const v=a.map(o=>o.coverage[k]*100),lo=Math.floor(Math.min(...v)),hi=Math.floor(Math.max(...v));
  return (lo===hi?lo:lo+'–'+hi)+' %'
 };
+function matchingGaps(plans,k){
+ return new Set(plans.map(o=>o.miss[k].map(f=>f.id+':'+f.m).sort().join('|'))).size===1;
+}
 function climateWater(a){
  // Jede Paarung prüfen, auch wenn sie in der Gesamtreihung nicht vorne liegt.
  const pairs=[];
@@ -3378,8 +3454,7 @@ function climateWater(a){
   if(![x.parts.c,y.parts.c,x.parts.water,y.parts.water].every(Number.isFinite))continue;
   if(Math.round(x.parts.c*100)>=Math.round(y.parts.c*100)||Math.round(x.parts.water)<=Math.round(y.parts.water))continue;
   // Fehlende Werte gemeinsamer Zutaten heben sich nur bei gleichen Mengen auf.
-  const signature=(dish,key)=>dish.miss[key].map(f=>f.id+':'+f.m).sort().join('|');
-  const incomplete=['water','c'].some(key=>signature(x,key)!==signature(y,key));
+  const incomplete=['water','c'].some(key=>!matchingGaps([x,y],key));
   const result=incomplete?'Die Teilsummen laufen auseinander. Für geänderte Zutaten fehlen Werte. Ob hier weniger Treibhausgase mit höherer Wasserbelastung einhergehen, bleibt offen.':'Bei den erfassten Zutaten sinkt der CO₂-Fußabdruck, der Wasserfußabdruck steigt.';
   pairs.push(`<b>${x.v[0]}</b> statt <b>${y.v[0]}</b> · ${result}`)
  }
@@ -3395,20 +3470,21 @@ function dishResults(){
  const d=menus[dishIndex],a=plansFor(d);
  const cheapest=a.reduce((n,o,i)=>o.parts.cost<a[n].parts.cost?i:n,0);
  const richest=a.reduce((n,o,i)=>o.parts.p>a[n].parts.p?i:n,0);
+ const comparable=matchingGaps(a,'c');
  const light=a.reduce((n,o,i)=>o.parts.c<a[n].parts.c?i:n,0);
  const lower=100*(1-a[light].parts.c/a[2].parts.c);
  const quality=[
   'Die beiden Pattys mit Hülsenfrüchten liefern mehr Ballaststoffe als die Rindfleischvariante. Beim vegetarischen Burger fallen Gouda, Senf und Brötchen beim Salz ins Gewicht.',
   'Vollkornnudeln und Gemüse liefern in allen Varianten Ballaststoffe. Die Sojavariante kombiniert viel Protein mit wenig gesättigtem Fett.',
-  'Die Hähnchenbrust liefert hier am meisten Protein. Der Tofu bringt mehr Ballaststoffe mit. Alle drei Currys enthalten Erdnussmus.',
+  'Tofu trägt hier Ballaststoffe bei. Der Beitrag des Currypulvers ist unbekannt. Alle drei Currys enthalten Erdnussmus.',
   'Seitan liefert weniger gesättigte Fettsäuren als Steak und Halloumi, aber am meisten Salz. Bei Seitan und Grillkäse lohnt sich der Blick aufs Etikett.',
-  'Die Tofu-Bowl liefert hier die meisten Ballaststoffe. Wie viel EPA und DHA Lachs liefert, siehst du unter „Was fehlt beim Tausch?“.'
+  'Tofu steuert Ballaststoffe bei. Für Lachs fehlt der Ballaststoffwert in der Datenbank. Die Omega-3-Fettsäuren EPA und DHA findest du in den Details zum Lachs.'
  ][dishIndex];
- const detail=lower>.5?`Mit ${a[light].v[0]} fallen bei den erfassten Zutaten rund <b>${F(lower,0)} % weniger CO₂e</b> an als mit ${a[2].v[0]}.`:`Die omnivore Variante hat hier den niedrigsten erfassten Klimawert.`;
+ const detail=!comparable?'Für unterschiedlich große Zutatenmengen fehlen Klimawerte. Die Teilsummen erlauben keine Rangfolge der ganzen Gerichte.':lower>.5?`Mit ${a[light].v[0]} fallen bei den erfassten Zutaten rund <b>${F(lower,0)} % weniger CO₂e</b> an als mit ${a[2].v[0]}.`:`Die omnivore Variante hat hier den niedrigsten erfassten Klimawert.`;
  markup('dishSummary',dayKey()+dishTable(a,['cost','c','e','p','b','f','s','animal'],'Kosten, Klima und Ernährungsqualität')+
  `<div class="note">${quality}<br>${detail} Das meiste Protein liefert die Variante mit <b>${a[richest].v[0]}</b>. Der niedrigste Zutatenpreis liegt bei <b>${F(a[cheapest].parts.cost,2)} €</b> (${a[cheapest].v[0]}).</div>
  ${climateWater(a)}
- <p class="fine">* Teilbilanz bis zur Kasse mit Näherungen. Erfasst sind ${percentRange(a,'c')} der Zutatenmasse. Ohne ${unlisted(a,'c')}. ${unlisted(a,'b')?'≈ Ballaststoffe nur aus bezifferten Zutaten. Offen für '+unlisted(a,'b')+'. ':''}Kosten mit <a href="#preise">Schätzpreisen vom 12.12.2026</a> oder eigenen Eingaben. Die Balken zeigen das Verhältnis innerhalb einer Zeile.</p>`);
+ <p class="fine">* Teilbilanz bis zur Kasse mit Näherungen. Erfasst sind ${percentRange(a,'c')} der Zutatenmasse. Ohne ${unlisted(a,'c')}. ${unlisted(a,'b')?'≈ Ballaststoffe nur aus bezifferten Zutaten. Offen für '+unlisted(a,'b')+'. ':''}Kosten mit <a href="#preise">Schätzpreisen vom Dezember 2026</a> oder eigenen Eingaben. Die Balken zeigen das Verhältnis innerhalb einer Zeile.</p>`);
  const known=unlisted(a,'c');
  const gaps=['fe','b12','ca','fat','kh','zn'].filter(k=>unlisted(a,k));
  markup('dishMore',dishTable(a,['d','kh','fat','ca','fe','zn','b12','mass'],'Weitere Nährwerte')+
@@ -3421,17 +3497,7 @@ function dishResults(){
  <p><b>Rechengrundlage.</b> Pro Person, Gewichte vor dem Garen, Reis und Pasta trocken. Wasser zum Kochen, Einweichen oder Verdünnen bleibt außen vor. Mitgegessenes Öl und Salz zählen mit. Garverluste einzelner Nährstoffe sind nicht modelliert. Die 600-kcal-Ansicht skaliert alle Zutaten proportional und dient dem Vergleich. Geschmack und Sättigung sind individuell.</p>
  <p><b>Klima.</b> Nährwerte aus dem BLS 4.0 und einer Gewürzdeklaration. Umweltfaktoren aus ${link(pdf(8),'ifeu 2020, Tab. 1–4')} und ${link(pdf(19),'Tab. 7')}, Deutschland 2019. Ohne Fahrt, Kühlung und Kochen zu Hause. Die erfasste Gewichtsquote sagt nichts über den Anteil an den Emissionen aus. Ohne Klimafaktor bleiben ${known}.</p>
  <p><b>Ersatzkategorien.</b> ${proxy.join(' · ')}.</p><p><a href="#quellen">Quellen und Formeln</a> · ${link(L.docs+'LEBENSMITTEL.md','Belege je Zutat')}</p>`);
- const count=+$('dishPeople').value||1;
- const massText=m=>F(m,m<2?2:Number.isInteger(m)?0:1)+' g';
- function item(f,variant){
-  const g=f.m*count;
-  return `<div class="dlrow">${chip(f,short(f),+g.toFixed(4))}<span>${massText(g)}${variant?' · '+amount(g*dishRate(f.id)/1000,2)+' €':''}</span></div>`
- }
- const n=d.base.length;
- markup('dishList',`<p class="fine"><b>${d.time} · ${count===1?'1 Person':count+' Personen'} · ${dishScale()?'je 600 kcal. Für den Vergleich sind auch Bruchteile von Eiern oder Brötchen möglich.':'übliche Portionen.'}</b> Tippe für die Nährwerte der angezeigten Menge auf eine Zutat.</p>`+
- (dishScale()?'':`<h3>Gemeinsame Zutaten · ${F(count*a[0].fs.slice(0,n).reduce((s,f)=>s+f.m*dishRate(f.id)/1000,0),2)} €</h3><div class="baseList">${a[0].fs.slice(0,n).map(f=>item(f,false)).join('')}</div>`)+
- `<div class="dishGrid">${a.map(({v,fs,parts},i)=>`<article><div><small>${stylesOfDiet[i]}</small><h3>${v[0]}</h3></div><div>${fs.slice(dishScale()?0:n).map(f=>item(f,true)).join('')}</div><p>${v[2]}</p><div><b>${F(parts.cost*count,2)} € gesamt</b><small>${F(parts.cost,2)} € pro Person inkl. Beilagen</small><button class="adopt" data-take="${i}">Eine Portion anpassen</button></div></article>`).join('')}</div>
- <p class="fine">„Eine Portion anpassen“ übernimmt das ganze Gericht samt Grundpreisen in <a href="#teller">Deine Mahlzeit</a> und ersetzt dort die bisherige Auswahl. Kosten beziehen sich auf die verbrauchte Menge. Ganze Packungen, Energie und Arbeitszeit kosten gegebenenfalls mehr.</p>`);
+ kitchenView(d,a);
  markup('dishSociety',`<p>${d.common}</p><div class="dishGrid">${a.map(({v,parts},i)=>`<article><div><small>${stylesOfDiet[i]}</small><h3>${v[0]}</h3></div><p>${v[3]}</p><div><b>${F(parts.animal,0)} g tierische Zutaten</b><small>je Person · ${cite(v[4])}</small></div></article>`).join('')}</div>
  <p class="fine">Die Mengen zeigen, wo tierische Erzeugung beteiligt ist. Löhne, Arbeitsrechte und Tiergesundheit sind für diese Beispielrezepte unbekannt. Die Hinweise zeigen, was du beim Einkauf prüfen kannst. <a href="#gesellschaft">Arbeitsbedingungen und Bezahlbarkeit</a></p>`);
  overviewDishes();
@@ -3447,7 +3513,9 @@ function ongoingDish(){
  markup('dishTabs',menus.map((v,i)=>`<a href="#gerichte/${v.slug}" ${i===dishIndex?'aria-current="page"':''}>${v.name}</a>`).join(''));
  $('dishTitle').textContent=d.title;
  $('dishTaste').textContent=d.taste;
- $('dishCook').textContent=d.cook;
+ const variant=+$('dishPick').value||0;
+ markup('dishPick',opt(Object.fromEntries(d.variants.map(([name],i)=>[i,name+' · '+stylesOfDiet[i]])),variant));
+ $('dishPick').value=String(variant);
  dishEditor();dishResults();
 }
 function adoptDish(index){
@@ -3456,7 +3524,29 @@ function adoptDish(index){
  meal=plan(d,v,dishScale()).fs.map(f=>({id:f.id,m:+f.m.toFixed(2),price:dishRate(f.id)}));
  mealTouched=true;renderMeal();location.hash='teller';
 }
-$('dishList').onclick=e=>{const b=e.target.closest('[data-take]');if(b)adoptDish(+b.dataset.take)};
+$('dishList').onchange=e=>{
+ const id=+e.target.dataset.pantry;
+ if(!id)return;
+ if(e.target.checked)pantry.add(id);else pantry.delete(id);
+ kitchenBill();
+};
+$('dishCompare').onclick=()=>{$('dishCompareHeading').focus({preventScroll:true});$('dishCompareHeading').scrollIntoView({block:'start'})};
+$('dishDifferences').onclick=e=>{
+ const b=e.target.closest('[data-variant]');
+ if(!b)return;
+ $('dishPick').value=b.dataset.variant;dishResults();
+ $('dishPick').focus({preventScroll:true});
+ $('dishPick').scrollIntoView({block:'center'});
+};
+$('dishFigures').addEventListener('click',e=>{
+ const target=e.target.closest('a')?.hash.slice(1).split('/').pop();
+ const n={salz:11,rezeptwechsel:12,mahlzeiten:7}[target];
+ if(!n||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const variant=+$('dishPick').value;
+ explorer.cfg[n]={basis:$('dishBasis').value,dish:String(dishIndex),variant:String(variant),a:String(variant),b:variant===1?'2':'1'};
+});
+$('dishPick').onchange=dishResults;
+$('dishAdjust').onclick=e=>{const b=e.target.closest('[data-take]');if(b)adoptDish(+b.dataset.take)};
 $('dishPrices').onchange=e=>{
  const el=e.target,id=el.dataset.rate;
  if(!id)return;
@@ -3465,7 +3555,7 @@ $('dishReset').onclick=()=>{prices={};persist();dishEditor();dishResults()};
 $('dishPeople').onchange=$('dishBasis').onchange=dishResults;
 $('dishMetric').onchange=overviewDishes;
 $('allDishes').onclick=()=>{$('dishMetric').focus({preventScroll:true});$('dishMetric').scrollIntoView({block:'center'})};
-markup('dishEvidence','<a href="#preise">Alle Preisquellen und Rechenwege</a> · Stand 12. Dezember 2026. Über den Namen einer Zutat öffnest du den jeweiligen Preisbeleg.');
+markup('dishEvidence','<a href="#preise">Alle Preisquellen und Rechenwege</a> · Beispielpreise vom 12. und 13. Dezember 2026. Über den Namen einer Zutat öffnest du den jeweiligen Preisbeleg.');
 markup('dishHygiene','Brötchen, Vollkornspaghetti, Senf und Seitan ohne tierische Zusätze wählen. Für die vegetarischen Rezepte Käse mit mikrobiellem Lab verwenden. Die Rezepte können Allergene enthalten, unter anderem Erdnüsse, Weizen, Senf und Soja. '+safety());
 
 markup('cutFood',opt(cuts.map(c=>c.name),0));
@@ -3918,14 +4008,14 @@ function draw(n){
    const i=+select('a','Ausgangsrezept',forDish(dish),2),j=+select('b','Neue Variante',forDish(dish),1);
    const pct=select('mode','Unterschied',{pct:'In Prozent',abs:'In Originaleinheiten'},'pct')==='pct';
    const a=get(i),b=get(j),ks=['protein','b','f','s','e','cost'];
-   const dif=ks.map(k=>{let x=dishVal(a,k),y=dishVal(b,k);return gap(a,k)||gap(b,k)||x==null||y==null||pct&&x<.01?null:pct?100*(y-x)/x:y-x});
+   const dif=ks.map(k=>{let x=dishVal(a,k),y=dishVal(b,k);return (gap(a,k)||gap(b,k))&&(pct||!matchingGaps([a,b],k))||x==null||y==null||pct&&x<.01?null:pct?100*(y-x)/x:y-x});
    const max=Math.max(...dif.map(Math.abs),1);
    out='<div class="vxvals"><small>← weniger</small><b>0</b><small>mehr →</small></div>'+cells(ks,(k,i)=>{
     let v=dif[i],w=50*Math.abs(v)/(pct?max:Math.max(dishVal(a,k),dishVal(b,k),.001));
     return `<div class="vxchange"><b>${dims[k][0]}</b><span>${v==null?'k. A.':delta(v,pct?1:dims[k][2])+(pct?' %':' '+dims[k][1])}</span><div><i style="left:${50-(v<0?w:0)}%;width:${w}%;background:${colors[v<0?0:1]}"></i></div></div>`
    })+detailBox('Beide Ausgangswerte',tbl(['Kennzahl',stylesOfDiet[i],stylesOfDiet[j]],ks.map(k=>[dims[k][0],... [a,b].map(r=>value(dishVal(r,k),k)+gap(r,k))])));
    why=a.v[0]+' → '+b.v[0]+'. '+(pct?'Alle Zeilen haben dieselbe Prozentskala.':'Jede Zeile hat eine eigene Skala bis zum größeren Ausgangswert.');
-   more='Die Richtung sagt allein nichts über die Qualität. * Teilsummen bleiben beim Unterschied offen. Prozentangaben entfallen bei Ausgangswerten unter 0,01. '+price;
+   more='Die Richtung sagt allein nichts über die Qualität. * Teilsumme. Bei gleichen Lücken lässt sich der absolute Unterschied berechnen. Prozentwerte brauchen vollständige Daten und einen Ausgangswert ab 0,01. '+price;
   }
  }else if(n===13){
   const first=+select('first','Getreide',names(groups.beil.ids),38917),second=+select('second','Hülsenfrucht',names(groups.trocken.ids),38575);
@@ -4159,9 +4249,10 @@ function open(){
  $('vxBrowse').hidden=!!n;
  if(!n){gallery();return}
  active=n;
- // Beim Brotvergleich bestimmen alle vier Eingaben die dargestellten Portionen.
- $('vxToggle').hidden=n===33;
- toggle(n===33);
+ // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
+ const visible=[5,6,7,11,12,33,42].includes(n);
+ $('vxToggle').hidden=visible;
+ toggle(visible);
  display()
 }
 
@@ -4461,7 +4552,7 @@ const homeDishes={
  curry:{
   base:'Reis mit Tomaten und Spinat. Röste Ingwer und Curry kurz in Öl an. Erdnussmus macht die Sauce cremig.',
   foods:['Hähnchenbrust','Ei (ca. 2 Eier)','Naturtofu'],
-  finding:'Das Hähnchencurry liefert am meisten Eiweiß, das Tofucurry die meisten Ballaststoffe.',
+  finding:'Das Hähnchencurry liefert am meisten Eiweiß. Pro Rezeptportion kommen mit dem Tofu gut 2 g Ballaststoffe hinzu. Für das Currypulver fehlt der Wert in allen drei Varianten.',
   care:'Beim Eiercurry verrät der Stempel auf dem Ei, wo und wie die Hennen gehalten wurden. Über ihre Gesundheit sagt er wenig aus.',
   work:'Beim Reis können Angaben zur Erzeugergemeinschaft und zu den vereinbarten Preisen helfen, die Bedingungen vor Ort einzuschätzen.',
   idea:'Gib knusprig gebratene Tofuwürfel erst kurz vor dem Servieren ins Curry.'
@@ -4526,9 +4617,10 @@ function showHomeDish(slug){
  $('homeRecipe').href='#gerichte/'+d.slug;
  $('homeRecipe').textContent='Rezept und Mengen für '+d.name;
  const reduction=100*(1-portions[2].parts.c/portions[0].parts.c);
+ const comparable=matchingGaps([portions[2],portions[0]],'c');
  markup('homeNotes',`<h3>${d.title}</h3>
   <dl class="homeList">
-   <dt><a href="#einstieg/kapitel/umwelt">Umwelt</a></dt><dd>Bei den erfassten Zutaten verursacht die vegane Variante rund ${F(Math.abs(reduction),0)} % ${reduction>=0?'weniger':'mehr'} Treibhausgase als die mit ${slug==='bowl'?'Fisch':'Fleisch'}. ${gapNames('c')?'In der Klimabilanz fehlen '+gapNames('c')+'.':''} ${climateWater(portions)||'Bei den erfassten Zutaten gibt es hier keinen gegenläufigen Unterschied beim Wasserfußabdruck.'} <a href="#gerichte/${slug}">Umweltwerte zum Rezept</a></dd>
+   <dt><a href="#einstieg/kapitel/umwelt">Umwelt</a></dt><dd>${comparable?`Bei den erfassten Zutaten verursacht die vegane Variante rund ${F(Math.abs(reduction),0)} % ${reduction>=0?'weniger':'mehr'} Treibhausgase als die mit ${slug==='bowl'?'Fisch':'Fleisch'}.`:'Für den Tausch fehlen Klimawerte.'} ${gapNames('c')?'In der Klimabilanz fehlen '+gapNames('c')+'.':''} ${climateWater(portions)||'Bei den erfassten Zutaten gibt es hier keinen gegenläufigen Unterschied beim Wasserfußabdruck.'} <a href="#gerichte/${slug}">Umweltwerte zum Rezept</a></dd>
    <dt><a href="#gesellschaft">Tierwohl</a></dt><dd>${tips.care}</dd>
    <dt><a href="#gesellschaft">Arbeit und Herkunft</a></dt><dd>${tips.work}</dd>
    <dt><a href="#preise">Einkauf</a></dt><dd>Die Rechnung berücksichtigt nur die verwendeten Mengen. Mit dem Preis pro Kilo oder Liter kannst du die Kosten an deinen Einkauf anpassen.</dd>

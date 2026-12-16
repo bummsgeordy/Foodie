@@ -384,3 +384,66 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 @media(max-width:365px){
  #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxFilters{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Zutaten und Zubereitung stehen vor der Vertiefung. */
+#contentStart #dishKitchen .dishTop b{white-space:nowrap;color:var(--food-muted);font-size:.92rem}
+#gerichte .dishSelectors,#gerichte .dishWork{display:grid;grid-template-columns:1.55fr .55fr 1.15fr;gap:12px 18px}
+#gerichte .dishSelectors label{display:grid;min-width:0;gap:5px;font-weight:600;font-size:.94rem}
+#gerichte .dishSelectors select{min-width:0;width:100%;margin:0;font:inherit;font-weight:400}
+#gerichte :is(#dishPriceLine,#dishCash){background:var(--food-pale);padding:11px 15px;border-radius:8px;margin:14px 0 8px;line-height:1.45}
+#gerichte #dishPriceLine small,#gerichte #dishCash{font-size:.91rem;color:var(--food-muted)}
+#gerichte #dishCash b{color:var(--food-ink)}
+#gerichte .dishActions{display:flex;flex-wrap:wrap;gap:5px 20px;align-items:center;margin:10px 0 16px}
+#gerichte .dishActions :is(a,button){padding:4px 0;color:var(--food-link);font-weight:550;font-size:.95rem;background:none;text-decoration:underline;text-underline-offset:.2em;border:0;white-space:normal;text-align:left}
+#gerichte .dishWork{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 32px;border-top:1px solid var(--food-line);padding-block:15px}
+#gerichte .dishWork>div{min-width:0}
+#gerichte .dishWork h3{margin:0 0 8px}
+#gerichte :is(#dishPacks ul,#dishCook){padding-left:1.35rem;margin:10px 0}
+#gerichte li{margin-bottom:10px}
+#dishCook li::marker{font-weight:650;color:var(--food-link)}
+#gerichte .dishItem{display:grid;align-items:center;grid-template-columns:25px minmax(0,1fr) max-content;gap:8px;min-height:44px;border-bottom:1px solid var(--food-line)}
+#gerichte .dishItem input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--food-link)}
+#gerichte .dishItem button{font-size:.94rem;text-align:left;overflow-wrap:anywhere;white-space:normal;padding:5px 0}
+#gerichte .dishItem b{font-size:.93rem;font-weight:600}
+#gerichte .dishItem input:checked+button{text-decoration:line-through;color:var(--food-muted)}
+#gerichte #dishCompareHeading{scroll-margin-top:125px}
+#gerichte .dishWork .adopt{padding:10px 15px;margin-top:12px;white-space:normal;border-radius:8px}
+#gerichte #dishTime{display:block;margin-bottom:8px}
+#contentStart #fxDays .fxGrid,#contentStart #fxBill .fxGrid{margin-top:18px}
+#contentStart #fxBill .fxScroll{margin-block:14px}
+#contentStart .vxTrioHead{background:var(--food-pale)}
+@media(max-width:720px){
+ #gerichte .dishWork{grid-template-columns:minmax(0,1fr)}
+ #gerichte .dishSelectors{grid-template-columns:1fr 2fr;gap:9px}
+ #gerichte .dishSelectors label:first-child{grid-column:1/-1}
+ #contentStart #gerichte #dishKitchen{border:none;padding-inline:0}
+ #gerichte .dishActions{gap:4px 14px}
+ #gerichte .dishActions button{font-size:.9rem}
+ #gerichte .dishItem input{margin-left:2px}
+ #contentStart #fxBill .fxTable,#contentStart #fxBill :is(tbody,tr,td,th){display:block;min-width:0;width:100%;white-space:normal;text-align:left}
+ #contentStart #fxBill .fxTable thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #contentStart #fxBill .fxTable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-block:10px;border-top:1px solid var(--food-line)}
+ #contentStart #fxBill .fxTable tr>*{border:0;padding:4px}
+ #contentStart #fxBill .fxTable tbody th{grid-column:1/-1;max-width:none;background:var(--food-pale)}
+ #contentStart #fxBill .fxTable td::before{display:block;font-size:.85em;color:var(--food-muted);content:attr(data-label)}
+}
+
+#gerichte .dishItem b{text-align:right}
+#gerichte .dishItem b small{display:block;color:var(--food-muted);font-weight:400;font-size:.81rem}
+#gerichte .dishChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:12px}
+#gerichte .dishChoices button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:white;border:1px solid var(--food-line);padding:11px 13px;color:var(--food-body);line-height:1.45;white-space:normal;overflow-wrap:anywhere;font-weight:400;font-size:.93rem;gap:4px}
+#gerichte .dishChoices strong{margin-top:auto;font-size:.9rem}
+#gerichte .dishChoices button:is([aria-pressed=true],:hover){border-color:var(--food-link);background:var(--food-pale)}
+#gerichte .dishChoices b{color:var(--food-link);text-decoration:underline;text-underline-offset:.2em}
+#contentStart #gerichte #dishCook{padding-left:1.4rem}
+#contentStart #preise .pricePanel>p:first-child{margin:0 0 15px}
+#contentStart .fxRows b.fxDifference{background:var(--food-pale);color:var(--food-ink)}
+#contentStart #vxFilters label:has([data-v="a"],[data-v="b"],[data-v="basis"],[data-v="variant"],[data-v="ing"]){grid-column:1/-1}
+@media(max-width:680px){
+ #gerichte .dishChoices{grid-template-columns:minmax(0,1fr)}
+ #gerichte .dishItem{min-height:51px}
+ #contentStart #visualisierungen .vxbox .vxcontrols:has(#vxToggle[hidden]) #vxFilters label:has([data-v="a"],[data-v="b"],[data-v="basis"],[data-v="variant"],[data-v="ing"]){grid-column:1/-1}
+}
+#contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold>summary{padding-right:42px}
+#contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold:not([open])>summary{background:var(--food-pale)}
+#contentStart #gerichte #dishCompareHeading{scroll-margin-top:12px}

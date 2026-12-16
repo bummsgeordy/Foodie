@@ -146,8 +146,8 @@ assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal($('vxFilters').querySelector('.vxPrimary [data-v]').dataset.v,'x');
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
-assert.equal(entries().length,27);
-assert.equal(new Set(itemKeys()).size,27);
+assert.equal(entries().length,28);
+assert.equal(new Set(itemKeys()).size,28);
 const calculators=itemKeys();
 menu()[3].click();
 const topics=new Set(itemKeys());
@@ -402,6 +402,44 @@ for(const slug of ['belag','phasen','belag']){
  }
 }
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
+// Rezept, Vorräte und Grafiken benutzen dieselbe Auswahl.
+go(paths.gerichte+'#curry','gerichte');
+count('dishPick',0);count('dishPeople',5);
+assert.match($('dishCook').textContent,/10 Eier/);
+assert.match($('dishList').textContent,/550 g/);
+assert.match($('dishSafety').textContent,/24 Stunden/);
+const beforeCash=$('dishCash').textContent,consumed=$('dishPriceLine').textContent;
+$('dishList').querySelector('[data-pantry="38141"]').click();
+assert.notEqual($('dishCash').textContent,beforeCash);
+assert.equal($('dishPriceLine').textContent,consumed);
+for(const el of $('dishList').querySelectorAll('input:not(:checked)'))el.click();
+assert.match($('dishCash').textContent,/0,00 €/);
+for(const el of $('dishList').querySelectorAll('input:checked'))el.click();
+assert.equal($('dishCash').textContent,beforeCash);
+count('dishPick',1);
+assert.doesNotMatch($('dishCook').textContent,/Eier/);
+assert.match($('dishList').textContent,/800 g/);
+await Promise.resolve();
+$('dishFigures').querySelector('a[href$="#salz"]').click();
+assert.equal(current(),'visualisierungen');
+assert.equal($('vxFilters').querySelector('[data-v=dish]').value,'2');
+assert.equal($('vxFilters').querySelector('[data-v=variant]').value,'1');
+assert($('vxToggle').hidden);
+for(const slug of ['burger','spaghetti','curry','grill','bowl']){
+ go(paths.gerichte+'#'+slug,'gerichte');
+ for(const basis of ['600','portion'])for(let i=0;i<3;i++){
+  count('dishBasis',basis);count('dishPick',i);
+  for(const id of ['dishPriceLine','dishList','dishCash','dishPacks','dishCook','dishDifferences'])check(id);
+  assert.equal($('dishCook').children.length,3);
+  assert.equal($('dishPacks').querySelectorAll('li').length,$('dishList').children.length);
+  assert.equal($('dishDifferences').querySelector('[aria-pressed=true]').dataset.variant,String(i));
+  if(basis==='600')assert.match($('dishSummary').textContent,/keine Rangfolge/);
+ }
+}
+count('dishPeople',1);
+go(paths.tage,'tage');assert.match($('fxDays').textContent,/Je Tag/);
+go(paths.budget,'budget');input('fxLimit','50.82');input('fxBasket',1);assert.match($('fxBill').textContent,/Genau im Budget/);
+input('fxPersons','0');assert.match($('fxBill').textContent,/prüfen/);input('fxPersons',1);
 go(paths.beratung,'beratung');
 const handouts=['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html'];
 assert.equal($('fxTalk').options.length,handouts.length);

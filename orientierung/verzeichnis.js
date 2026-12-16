@@ -41,8 +41,8 @@ const cards={
   "sort"
  ],
  "rezeptwechsel": [
-  "Was ändert Soja in der Bolognese?",
-  "In der Sojavariante stecken mehr Ballaststoffe und weniger gesättigte Fette. Der Eiweißgehalt ändert sich wenig.",
+  "Was ändert sich zwischen zwei Rezeptvarianten?",
+  "Vergleiche bei einem Gericht zwei Varianten in Prozent oder in den jeweiligen Einheiten.",
   "Links von der Mitte bedeutet weniger, rechts mehr. Prüfe, welche Rezeptvariante als Ausgangspunkt dient.",
   "dish"
  ],
@@ -125,7 +125,7 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>g==='protein'?chapter(g):chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calc=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const calc=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
 const graph=new Set('einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
@@ -141,7 +141,7 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  }
 }
 const extra=[
- ...menus.map(m=>['rezepte','gerichte/'+m.slug,m.title,'Rezept in drei Varianten · '+m.time,'']),
+ ...menus.map(m=>['rezepte','gerichte/'+m.slug,m.title,m.time+' · '+m.variants.map(v=>v[0]).join(' / '),'']),
  ['planen','einstieg/ideen','Was möchtest du heute verändern?','Einstiege zu häufigen Fragen rund ums Essen.',''],
  ['mikro','ersatz/drinks','Haferdrink und Sojadrink','Nährstoffe beider Drinks bei gleichem Gewicht vergleichen.',''],
  ['gewicht','beratung/kraft','Muskelerhalt besprechen','Eine Frage zum Krafttraining für den nächsten Termin.',''],
@@ -181,6 +181,7 @@ for(const [dest,title,desc] of project)entries.set(dest,{dest,title,desc,topics:
 const rows=[...entries.values()];
 entries.get('einstieg/ausprobieren').img=icon('gerichte');
 entries.get('einstieg/gerichte').img=icon('kochen');
+for(const [slug,name] of [['spaghetti','bolognese'],['curry','curry']])entries.get('gerichte/'+slug).img='<img alt="" src="bilder/'+name+'.webp">';
 entries.get('wirkung/blutdruck').target='blutdruck';
 entries.get('umwelt/kalender').graph=true;
 entries.get('umwelt/kalender').target='calendar';
@@ -389,6 +390,12 @@ function weightView(part){
 
 // Dieselben Zuordnungen steuern Verzeichnis, Inhaltsseiten und Rückwege.
 const graphNotes={
+ mahlzeiten:['rezeptdaten','Rezeptmengen und Nährwerte'],
+ rezeptwechsel:['rezeptdaten','Vergleich der Rezeptvarianten'],
+ salz:['rezeptdaten','Salz und Tageswerte'],
+ tausch:['rezeptdaten','Nährwerte und Mengen'],
+ brot:['preisbeleg','Preisbeispiele'],
+ prioritaeten:['rezeptdaten','Nährwerte und Bezugsgrößen'],
  belag:['wasserbeleg','Umweltdaten der Beläge'],
  umweltwert:['wasserbeleg','Die vier Umweltwerte verstehen'],
  flaechen:['wasserbeleg','Einheiten und Gewichtung'],

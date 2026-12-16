@@ -330,7 +330,7 @@ const gruppen={
   [
    "rezepte",
    "Rezepte",
-   "Varianten & Zubereitung",
+   "Kochen & Mengen",
    [
     [
      "@mahlzeiten",
@@ -339,8 +339,18 @@ const gruppen={
     ],
     [
      "gerichte",
-     "Rezepte zum Nachkochen",
-     "Pro Gericht drei Varianten samt Mengen und Zubereitung ansehen."
+     "Rezepte und Einkaufsliste",
+     "Variante und Portionen wählen, Vorräte abhaken und Einkauf berechnen."
+    ],
+    [
+     "@rezeptwechsel",
+     "Zwei Rezeptvarianten vergleichen",
+     "Lies die Unterschiede in Gramm, Euro oder Prozent ab."
+    ],
+    [
+     "@salz",
+     "Salz je Zutat",
+     "Verändere die Menge einer Zutat und sieh, wie viel Salz die Portion enthält."
     ],
     [
      "kochen",

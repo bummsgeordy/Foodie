@@ -72,7 +72,7 @@ const nameFx=([id,m])=>`${fmt(m)} ${find(id).unit} ${find(id).n}`;
 const totalFx=(list,k)=>list.some(([id])=>find(id)[k]==null&&k!=='cost')?null:list.reduce((s,[id,m])=>s+m*(k==='cost'?rateOf(id)/1000:find(id)[k]/100),0);
 const foodLine=l=>l.map(nameFx).join(' · ');
 const stats=l=>['e','p','b','cost'].map((k,i)=>{let v=totalFx(l,k);return v==null?'offen':F(v,[0,1,1,2][i])+[' kcal',' g Eiweiß',' g Ballaststoffe',' €'][i]}).join(' · ');
-const matrix=(headers,rows)=>`<div class="fxScroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="fxTable"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((x,i)=>i?`<td>${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const matrix=(headers,rows)=>`<div class="fxScroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="fxTable"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((x,i)=>i?`<td data-label="${headers[i]}">${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const pageFx=(id,title,answer,content,src,next,draw)=>{
  const el=document.createElement('section');el.id=id;el.hidden=true;el.className='fxPage';
  $('contentStart').append(el);
@@ -99,9 +99,9 @@ const plate=[
  ['Soja, Brot und Obst',[[38581,200],[38110,100],[38147,150],[38563,20]],'Eine ungekühlt haltbare Einzelpackung Sojadrink erst zum Essen öffnen. Brot, Apfel und Mandeln dazu.',[0,1,2,3,4,7,8],true,true,2]
 ];
 const conditions=['Ohne Kühlung','Ohne Besteck','Bis 5 Minuten'];
-pageFx('alltag','Was kann ich jetzt essen?','Wähle deine Situation für passende Ideen.',`
+pageFx('alltag','Was kann ich jetzt essen?','Wo bist du gerade? Wähle eine Situation und grenze ein, wie viel Zeit du hast oder ob du etwas kühlen kannst.',`
 <div class="scenePicker">${optsFx('fxScene','Was passt gerade?',scenes)}
-<details id="sceneSettings"><summary id="sceneSummary">Ernährungsweise und Filter</summary>
+<details id="sceneSettings" open><summary id="sceneSummary">Ernährungsweise und Filter</summary>
 ${optsFx('fxDiet','Ernährungsweise',['Alle','Vegetarisch','Vegan'])}
 <div class="fxCheck">${conditions.map((t,i)=>`<label><input id="fxCheck${i}" type="checkbox"> ${t}</label>`).join('')}</div>
 <button id="fxClear" type="button">Filter zurücksetzen</button></details></div>
@@ -132,12 +132,12 @@ $('fxPlates').onclick=e=>{
 };
 $('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
 const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
-function fxCompare(a,b,keys){
- return `<div class="fxRows"><div><b>Je Portion</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
+function fxCompare(a,b,keys,basis="Je Portion"){
+ return `<div class="fxRows"><div><b>${basis}</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
  const [title,u,d]=unitFx[k], x=a[k],y=b[k], valid=x!=null&&y!=null,delta=valid?+(y-x).toFixed(d):0;
- const tone=delta===0||k==='e'?'':Math.sign(delta)*(['s','f','cost','c'].includes(k)?-1:1)>0?'fxGain':'fxLess';
+ const tone=delta?'fxDifference':'';
  const cell=n=>n==null?'offen':n>0&&n<.5*10**-d?'&lt; '+F(10**-d,d):F(n,d);
- return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Grün markiert mehr Nährstoff bzw. weniger Salz oder gesättigte Fette${keys.includes('cost')?', bei Kosten einen niedrigeren Preis':''}${keys.includes('c')?', beim Klima weniger Emissionen':''}. Dein Bedarf hängt vom ganzen Tag ab.</small>`
+ return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Plus heißt mehr, Minus heißt weniger. Foodie berechnet die Differenz vor dem Runden. Ob eine Menge zu dir passt, hängt von deinem Bedarf ab.</small>`
 }
 const little=[
  ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45]],
@@ -186,7 +186,8 @@ function setupBasket(root,id){
  function update(){
   const n=Number(select.value);
   lastCount=n;
-  list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off"><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
+  const checked=new Set([...list.querySelectorAll('input:checked')].map(e=>+e.dataset.food));
+  list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off" data-food="${food}" ${checked.has(food)?'checked':''}><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
  }
  select.onchange=update;
  return data=>{
@@ -212,10 +213,10 @@ function showPath(learn){
 function cookTip(i,t){
  const original=t<1,plant=t>0;
  return [
-  [plant?'Sojagranulat nach Packungsangabe einweichen, abgießen und anrösten.':'',original?'Hack vollständig durchbraten.':'','Zwiebel, Möhre und Pilze klein würfeln und mitbraten. Mit Tomaten einkochen, salzen und mit Spaghetti und Basilikum servieren.'],
+  [plant?'Sojagranulat nach Packungsangabe einweichen, abgießen und anrösten.':'',original?'Hack vollständig durchbraten, mindestens zwei Minuten bei mindestens 70 °C an allen Stellen.':'','Zwiebel, Möhre und Pilze klein würfeln und mitbraten. Mit Tomaten einkochen, salzen und mit Spaghetti und Basilikum servieren.'],
   [plant?'Hummus auf das Brot streichen.':'',original?'Mit Gouda belegen.':'','Gurkenscheiben darauflegen und nach Geschmack pfeffern.'],
-  [plant&&original?'Reis und Linsen je nach Garzeit getrennt kochen.':plant?'Linsen nach Packungsangabe garen.':'Reis kochen.','Mit gebratener Paprika mischen.'],
-  ['Reis kochen.',plant?'Tofu trocken tupfen, grob zupfen und knusprig braten.':'',original?'Hähnchen separat vorbereiten und vollständig durchgaren.':'','Zwiebel, Ingwer und Curry in Öl anschwitzen. Tomaten, Erdnussmus und Spinat zugeben und garen.',original?'Hähnchen unterheben.':'',plant?'Tofu zum Schluss dazugeben.':'']
+  [plant&&original?'Reis und Linsen je nach Garzeit getrennt kochen.':plant?'Linsen nach Packungsangabe garen.':'Reis kochen.','Zwiebel und Paprika in Öl anbraten und untermischen.'],
+  ['Reis kochen.',plant?'Tofu trocken tupfen, grob zupfen und knusprig braten.':'',original?'Hähnchen separat vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen.':'','Zwiebel, Ingwer und Curry in Öl anschwitzen. Tomaten, Erdnussmus und Spinat zugeben und garen.',original?'Hähnchen unterheben.':'',plant?'Tofu zum Schluss dazugeben.':'']
  ][i].filter(Boolean).join(' ');
 }
 // Alle Balken einer Zeile haben denselben Nullpunkt und Maßstab.
@@ -293,15 +294,15 @@ const swapNext=[
  ['gerichte/spaghetti','Drei ganze Bolognese-Rezepte vergleichen'],
  ['ersatz/hummus','Gouda und Hummus im Nährstoffvergleich'],
  ['kochen','Tipps zum Garen von Linsen'],
- ['gerichte/curry','Drei Curryrezepte mit eigenen Portionsgrößen ansehen']
+ ['gerichte/curry','Drei Curryrezepte mit 150 g Hähnchen, 160 g Tofu oder Ei ansehen']
 ];
-pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
+pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und 22,5 g trockenem Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
  const i=ix('fxRecipe'),[,base,a]=little[i],t=ix('fxBlend')/100,w=ix('fxOften')+1;
  const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
- $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+(i===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Balken zeigen, was sich mit deiner Auswahl pro Portion verändert.');
+ $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+(i===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Tabelle zeigt eine Portion, der Wochenwert berücksichtigt die Häufigkeit.');
  const diff=t?'Zutatenpreis · '+changeText((m.y.cost-m.x.cost)*w,'€')+'<br>'+climateNote(m,w):'Unverändert. Du hast noch nichts getauscht.';
- $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
+ $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p>${i===3?'<p class="fine">Im Regler bleibt die Einlage bei 120 g. Im Rezeptvergleich ändern sich auch die Portionsmengen.</p>':''}<div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
  swapList(m.now);
  $('klein').querySelector('.pageTry').innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
 });
@@ -334,7 +335,7 @@ pageFx('kochen','Wie wird das richtig lecker?','Bräunung, Würze und Textur ent
  ['Tofu · knusprig','Festen Naturtofu trocken tupfen, grob zerreißen und mit etwas Stärke mischen. Mit wenig Öl in einer großen Pfanne anbraten. Erst zum Schluss würzen. Wird er weich? Kleinere Mengen auf einmal braten.'],
  ['Tempeh · nussig','In dünne Scheiben schneiden, nach Packungsangabe durchgaren und mit Ingwer und Limette glasieren. Bei bitterem Geschmack vor dem Braten kurz dämpfen.'],
  ['Seitan · bissfest','Gegarten Seitan quer zur Faser dünn schneiden, scharf anbraten und erst am Schluss in die Sauce geben. Zu langes Braten trocknet ihn aus. Enthält Gluten.'],
- ['Rote Linsen · cremig','Abspülen, nach Packung kochen und in Tomatensauce einrühren. Für eine stückige Sauce bissfest gegarte Berglinsen wählen.'],
+ ['Rote Linsen · cremig','Abspülen, nach Packung kochen und in Tomatensauce einrühren. Für eine stückige Sauce Berglinsen vollständig garen und erst zum Schluss untermischen.'],
  ['Bohnen · herzhaft','Vorgegarte Dosenbohnen abspülen, mit Kreuzkümmel und Zitrone erwärmen. Für einen cremigen Eintopf einen Teil zerdrücken. Getrocknete Bohnen vollständig nach Packungsanleitung garen.'],
  ['Sojagranulat · krümelig','Nach Packung quellen lassen, abgießen und ausdrücken. Mit Pilzen und Tomatenmark bräunen. Bei wässriger Sauce erst die Flüssigkeit in der Pfanne verdampfen lassen.']
 ]),'dge hygiene gluten',['klein','Das Sojagranulat in der Bolognese testen']);
@@ -470,7 +471,7 @@ const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${
 pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche, wie sich mehrere kleine Entscheidungen am Tag addieren. Die Beispiele enthalten unterschiedlich viel Energie.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Tage sind Rechenbeispiele ohne individuelles Energieziel. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
- $('fxDays').innerHTML=fxCompare(...sums,keys)+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
+ $('fxDays').innerHTML=fxCompare(...sums,keys,"Je Tag")+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
  days.map(d=>{const missing=d.slice(1).flat().filter(([id])=>keys.some(k=>k!=='cost'&&find(id)[k]==null));return missing.length?`<p class="fine">${d[0]} · Lücken bei ${[...new Set(missing.map(([id])=>find(id).n))].join(', ')}. Nur vollständige Nährstoffsummen werden gezeigt.</p>`:''}).join('');
 });
 const weekSets=[
@@ -478,17 +479,17 @@ const weekSets=[
  [['Müsli',[[37914,70],[38969,200],[38147,150],[38435,25]]],['Vollkornnudeln mit Linsen',[[37922,90],[38575,60],[46102,150],[38211,100],[38746,10]]],['Tofu und Brokkoli',[[37919,80],[37935,130],[38192,200],[38746,10]]],['Rohkost und Erdnussmus',[[38211,100],[38559,30]]]],
  [['Apfelquark',[[37914,60],[38285,200],[38147,150],[38435,25]]],['Gemüsepfanne',[[37919,80],[38557,120],[37935,125],[38211,100],[38746,10]]],['Kartoffel-Linsen-Teller',[[38587,280],[46106,135],[37929,130],[38205,130],[38746,10]]],['Brot und Nüsse',[[38110,70],[38563,25]]]]
 ];
-pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauchst du oft nur einen Teil der Packung. Hier siehst du beides und die Reste für später.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Wochenbudget in €',50,1,1000)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Modell über sieben Tage mit vier Essgelegenheiten. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'project',['preise','Eigene Preise eintragen'],()=>{
+pageFx('budget','Was zahle ich wirklich an der Kasse?','Reicht dein Budget für sieben Tage? Die Rechnung geht davon aus, dass du alle Zutaten neu kaufst. Du siehst auch, welche Reste bleiben.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Budget für alle in €',50,1,1000,.01)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Sieben Tage mit je vier Mahlzeiten, ohne Vorräte. Das ist ein Kostenbeispiel. Die Pläne sind nicht auf deinen Nährstoffbedarf abgestimmt. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'project',['preise','Eigene Preise eintragen'],()=>{
  if(['fxLimit','fxPersons'].some(k=>!$(k).value||!$(k).validity.valid)){$('fxBill').textContent='Bitte Budget und Personenzahl prüfen.';return}
  const sequences=[[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,1,2,0,1,2,1]],seq=sequences[ix('fxBasket')], quantities=new Map();
  for(const n of seq)for(const [,l] of weekSets[n])for(const [id,m] of l)quantities.set(id,(quantities.get(id)||0)+m*ix('fxPersons'));
  let cash=0,used=0;
  const rows=[...quantities].map(([id,m])=>{
- const p=priceBook[id],packs=Math.ceil(m/p.grams),price=personal(id)?rateOf(id)*p.grams/1000:p.cents/100;
- cash+=price*packs;used+=m/p.grams*price;
- return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',packs*p.grams-m+' g',money(packs*price)]});
- const gap=ix('fxLimit')-cash;
- $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div><p>Davon verbrauchst du Lebensmittel für <b>${money(used)}</b>. Für <b>${money(cash-used)}</b> bleibt etwas übrig.</p><h2>Was steckt im Warenkorb?</h2>`+
+ const p=priceBook[id],line=packageLine(id,m),{packs}=line;
+ cash+=line.cash;used+=line.used;
+ return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',line.rest+' g',money(line.cash)]});
+ const gap=(Math.round(ix('fxLimit')*100)-Math.round(cash*100))/100;
+ $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div><p>Im Wochenplan verwendest du Zutaten für <b>${money(used)}</b>. Der Rest ist etwa <b>${money(cash-used)}</b> wert.</p><h2>Was steckt im Warenkorb?</h2>`+
  grid([...new Set(seq)].map(n=>[seq.map((v,i)=>v===n?['Mo','Di','Mi','Do','Fr','Sa','So'][i]:'').filter(Boolean).join(' · '),weekSets[n].map(([t,l])=>`<b>${t}</b><br>${foodLine(l)}`).join('<br>')]))+
  `<p>Je Person und Tag. Der einfache Warenkorb wiederholt denselben Beispieltag zur Kostenrechnung. Wechsle Gemüse, Eiweißquellen und Beilagen für mehr Vielfalt.</p>`+matrix(['Produkt','Einkauf','Verbrauch','Rest','Kasse'],rows)+`<p class="fxNotice">Tomatenreste passen in die nächste Sauce, Gemüse in eine Suppe. Teile Brot zum Einfrieren auf. Kühle geöffnete Produkte nach Packungshinweis. Haltbare Vorräte reduzieren den nächsten Einkauf.</p>`;
 });
@@ -540,7 +541,7 @@ pageFx('onehealth','Was verbindet unseren Teller mit One Health?','Die Gesundhei
  ['Ökosysteme','Futteranbau und Tierhaltung brauchen Fläche, Wasser und Energie. Trockenheit vor Ort beeinflusst, wie schwer der Wasserbedarf wiegt. '+fxLink('umwelt','Umweltwirkungen')],
  ['Gesellschaft','Bezahlbarkeit, verfügbare Zeit und Arbeitsbedingungen in der Lieferkette prägen unsere Wahl. Ein hoher Preis verrät wenig darüber, wie viel bei den Beschäftigten ankommt. '+fxLink('budget','Kassenbon ansehen')]
 ])+`<h2>Ein gemeinsames Risiko</h2><p>Werden Antibiotika zu häufig oder falsch eingesetzt, können sich resistente Bakterien leichter durchsetzen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehören deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health amr cows wbae ifeu mri',['gesellschaft','Eine Lieferkette ansehen']);
-$('fxBasket').oninput=()=>{$('fxLimit').value=[35,50,70][ix('fxBasket')]*ix('fxPersons')};
+// Das eingegebene Haushaltsbudget bleibt beim Wechsel des Warenkorbs gleich.
 const consult=[
  ['Blutdruck','Wo steckt schon Salz drin?','Vergleiche Brot und Belag bei der tatsächlich gegessenen Menge.','Probiere einmal Hummus statt Käse. Prüfe den Salzgehalt beider Produkte.','visualisierungen/salz','salt'],
  ['LDL-Cholesterin','Welche Fettquelle nutze ich täglich?','Tausche einen Teil gesättigter Fette gegen ungesättigte.','Verwende für die Gemüsepfanne Rapsöl anstelle von Butter.','ernaehrung','dge'],
@@ -562,6 +563,20 @@ $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNot
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
+const dailySources={
+ gerichte:'rezepte',kochen:'rezepte',alltag:'rezepte',klein:'tauschen',tausch:'tauschen',portionen:'tauschen',
+ tage:'planen',teller:'planen',preise:'einkaufen',einkauf:'einkaufen',budget:'einkaufen'
+};
+function dailyLinks(id){
+ const section=dailySources[id];
+ if(!section)return '';
+ const links=[['einstieg/kapitel/alltag/'+section,'Zurück zum Alltagsthema']];
+ if(['gerichte','kochen','alltag','klein','budget','tage'].includes(id))links.push(['einstieg/kapitel/quellen/kueche','Zubereitung und Hygiene']);
+ if(id==='kochen'||id==='alltag')links.push(['gerichte','Rezepte mit Mengen']);
+ if(section!=='einkaufen')links.push(['einstieg/kapitel/quellen/rezeptdaten','Nährwerte und Bezugsgrößen']);
+ if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
+ return '<p>Geprüft am 16.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
+}
 const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
  if(id==='autor'){
@@ -573,7 +588,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${['budget','onehealth'].includes(id)?'<p>Geprüft am 16.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+(id==='budget'?'preisbeleg':'sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${id==='onehealth'?'<p>Geprüft am 16.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
@@ -634,8 +649,8 @@ window.foodVisit=(id,part)=>{
  }
  if(id==='alltag'&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
  if(id==='klein'&&part){
-  const i=swapSlugs.indexOf(part.replace(/-ganz$/,''));
-  if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:50}
+  const i=swapSlugs.indexOf(part.replace(/-(ganz|bisher)$/,''));
+  if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50}
  }
  renderers[id]?.();
  $('fxQuery').value='';$('fxQuery').oninput();

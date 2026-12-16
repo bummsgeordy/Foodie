@@ -188,7 +188,8 @@ let selected,ratio;
 function shopping(){
  const count=Number($('portions').value);
  const rows=amounts(dishes[selected],levels[ratio]);
- $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off"><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
+ const checked=new Set([...$('ingredients').querySelectorAll('input:checked')].map(e=>+e.dataset.food));
+ $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off" data-food="'+id+'" '+(checked.has(id)?'checked':'')+'><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
  updateCost();
 }
 function updateCost(){
@@ -212,8 +213,12 @@ function cook(id,level){
  $('recipeName').textContent=d.title;
  $('recipeLead').textContent=d.lead;
  $('chart').innerHTML=bars(d,t);
- $('caption').innerHTML='Nur die ausgetauschten Zutaten. Vergleiche die Balken innerhalb einer Zeile. Länger heißt mehr. '+(id==='curry'?'Der Klimawert für Hähnchen ist ein Durchschnitt. ':'')+'<a class="cite" href="#quellen/rezeptdaten">[11]</a>';
- $('effect').textContent=(t===0?'Wenn du etwas austauschst, verändert sich Folgendes. ':'')+d.effect;
+ $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Der Klimawert für Hähnchen ist ein Durchschnitt. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. '+'<a class="cite" href="#quellen/rezeptdaten">[11]</a>';
+ $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
+ $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
+ const route=key=>site(key);
+ const target=id==='brot'?'visualisierungen/belag':'gerichte/'+(id==='curry'?'curry':'spaghetti');
+ $('moreMeals').innerHTML='<a href="'+route('klein/'+id+(t===1?'-ganz':!t?'-bisher':''))+'">Anteil selbst einstellen</a><a href="'+route(target)+'">'+(id==='brot'?'Weitere Beläge vergleichen':'Drei Rezeptvarianten')+'</a>';
  $('steps').innerHTML=d.cook(t).filter(Boolean).map(step=>'<li>'+step+'</li>').join('');
  $('flavour').innerHTML='<strong>Für den Geschmack</strong> · '+d.tip;
  $('why').innerHTML=d.links.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('');
@@ -406,7 +411,7 @@ function detailPage(id,part){
   document.getElementById('everydayTitle').textContent=title;
   document.title=title+' · Foodie';
  }
- const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':r?.g;
+ const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
  const chapter=katalog.groups[g]?.k;
  if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;

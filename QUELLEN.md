@@ -178,6 +178,13 @@ Hier sind Herkunftsangaben, Risikohinweise und Prüffragen getrennt. Es liegen k
 4. Eine unklare Angabe im Zweifel offenlassen. Bei einem Fehler bitte [ein Issue mit Datum, Link und Einheit](https://github.com/bummsgeordy/Foodie/issues/new) erstellen.
 
 
+## Umsetzung im Alltag · Prüfung vom 16. Dezember 2026
+
+- [BfR zur Küchenhygiene](https://www.bfr.bund.de/presse/infografiken/kuechenhygiene) und [Hinweise zu Geflügel](https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/) für getrennte Vorbereitung und vollständiges Durchgaren. Zeitangaben in den Rezepten sind Küchenschätzungen und ersetzen keine Kerntemperaturprüfung.
+- Für Reisreste folgt Foodie der speziellen Empfehlung der britischen [Food Standards Agency](https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker). Die kurze Aufbewahrung gilt hier für gekochten Reis. [BZfE zu Hülsenfrüchten](https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/huelsenfruechte/huelsenfruechte-vom-einkauf-in-die-kueche) erklärt Sorten, Garzeiten und Konserven.
+- [BLS 4.0](https://blsdb.de/download) mit Stichproben H861000, H765000, U010100 und V416100 für die beiden warmen Tauschbeispiele. Vergleich der Klimafaktoren mit ifeu 2020, Tabelle 3. Beim Einkauf stammen Produktwerte von [Taifun Natur](https://www.taifun-tofu.de/de/produkte/tofu-natur) und [Räuchertofu Klassik](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik).
+- Orientierungswerte für gesunde Erwachsene nach der DGE für [Ballaststoffe](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/), [Speisesalz](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz) und [gesättigte Fettsäuren](https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635). Die Tagespläne und Warenkörbe sind Rechenbeispiele. Die Preise haben weiterhin den unten ausgewiesenen Erhebungsstand.
+
 ## Ergänzungen für Fleisch, Fisch und Hauptgerichte
 
 In [LEBENSMITTEL.md](LEBENSMITTEL.md) führt jede Zeile direkt zum Datensatz, darunter die Garzustände von Rinderhack, gemischtem Hack, Rindersteak, Hähnchen, Pute, Schweinefilet, Lachs und Bratwurst. Der BLS ist die Nährwertquelle. Der ifeu-Bericht beschreibt den Fußabdruck bis zur Kasse, einschließlich der vorgelagerten Produktionsschritte. Für gegarte Gewichte setzt die App keinen pauschalen Umrechnungsfaktor an. Bei Rindfleisch und Hack weist die Studie auf erhebliche Unterschiede je nach Produktionssystem hin. Die Portionsgrößen sind redaktionelle Beispiele.

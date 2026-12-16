@@ -45,7 +45,11 @@ function updateAddress(){
 }
 function refreshHref(a){
  const href=a.getAttribute('href');
- if(href?.startsWith('#')&&Object.hasOwn(paths,href.slice(1).split('/')[0]))a.href=urlOf(href);
+ if(href?.startsWith('#')&&Object.hasOwn(paths,href.slice(1).split('/')[0])){
+  const url=urlOf(href);
+  if(a.closest('#dishFigures'))url.searchParams.set('von','alltag/rezepte');
+  a.href=url;
+ }
 }
 function upgradeLinks(root){
  if(root.nodeType!==1)return;

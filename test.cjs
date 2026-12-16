@@ -408,6 +408,17 @@ window.reportMeal(false);assert.ok($('mealDetails').hidden);
 assert.equal($('mealAA').innerHTML,'');
 console.log('Portionsübergabe, Nährstoffsummen und Mahlzeitenprofile geprüft');
 drawEco();assert.ok(!/NaN|undefined/.test($('ecoPlot').innerHTML));
+// Packungsgrenzen, Abtropfgewicht und notwendige Stückzahlen
+assert.equal(packageLine(45895,240).packs,1);
+assert.equal(packageLine(45895,241).packs,2);
+assert.equal(packageLine(45895,241).rest,239);
+assert.equal(packageLine(38141,550).packs,1);
+assert.equal(packageLine(38141,551).packs,2);
+near(packageLine(45895,120).cash,1.89);
+near(packageLine(45895,120).used,.945);
+assert(matchingGaps(menus[2].variants.map(v=>plan(menus[2],v)),'b'));
+assert(!matchingGaps(menus[2].variants.map(v=>plan(menus[2],v,true)),'b'));
+assert(!matchingGaps(menus[4].variants.map(v=>plan(menus[4],v)),'b'));
 // Varianten, Zutaten, Preise, Kataster und Übernahme in die individuelle Mahlzeit.
 assert.equal(menus.length,5);
 assert.equal(new Set(menus.map(d=>d.slug)).size,5);
