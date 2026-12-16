@@ -23,7 +23,7 @@ function linkGuide(root){
 const site=toolURL;
 /* Kapitel */
 const $=id=>shadow.getElementById(id);
-const titles={start:'Start',ernaehrung:'Grundlagen der Ernährung',protein:'Eiweißquellen',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen'};
+const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',protein:'Eiweißquellen',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen'};
 const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start');
 const foods=Object.fromEntries([0,1,3].flatMap(i=>{
  const [,base,a,b]=little[i];
@@ -49,7 +49,7 @@ const shortNames={
 };
 let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
 function menuState(){
- const small=phone.matches&&scrollY>Math.max(1,expanded-compactSize);
+ const small=!header.classList.contains('flat')&&phone.matches&&scrollY>Math.max(1,expanded-compactSize);
  if(opened&&(!small||Math.abs(openingY-scrollY)>50)){
   opened=false;
   if(shadow.activeElement?.closest('header'))shadow.activeElement.blur();
@@ -121,8 +121,8 @@ function showTabs(chapter,active){
 }
 function reveal(target,extra=0){
  const y=target.getBoundingClientRect().top+scrollY;
- const inset=phone.matches&&y>expanded+12?compactSize:expanded;
- target.tabIndex=-1;
+ const inset=!header.classList.contains("flat")&&phone.matches&&y>expanded+12?compactSize:expanded;
+ if(!target.matches('input,select,button,a'))target.tabIndex=-1;
  target.focus({preventScroll:true});
  window.scrollTo(0,Math.max(0,y-inset-12-extra));
  menuState();
@@ -220,14 +220,15 @@ function icon(key){
  const typ={'abnehmen/getraenk':'glas','abnehmen/bilanz':'bilanz','abnehmen/portion':'regler','umwelt/kalender':'kalender',tage:'kalender',budget:'kalender',bedarf:'regler',tausch:'regler',preise:'bilanz',atlas:'bilanz',ersatz:'regler','ersatz/hafer':'glas',teller:'teller',portionen:'teller',vergleich:'teller',start:'regler'}[key]||'lesen';
  return '<svg aria-hidden="true" viewBox="0 0 116 74">'+skizzen[typ]+'</svg>';
 }
+/* Verzeichnis */
 function tools(k,g,items){
- return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+icon(key)+'<span><b>'+title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
+ return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+icon(key)+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
 }
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
  const overview=document.createElement('p');
  overview.className='guide';
- overview.innerHTML='<a href="#themen/liste-'+chapter+'">Alle '+new Set(groups.flatMap(g=>g[3].map(item=>item[0]))).size+' Werkzeuge und Erklärungen im Überblick →</a>';
+ overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+titles[view]+'</a>').join(' · ');
  (article.querySelector('.lead')||article.querySelector('p')).after(overview);
  for(const [id,,,items] of groups){
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
@@ -246,57 +247,41 @@ function trackSection(){
 }
 window.addEventListener('scroll',trackSection,{passive:true});
 
-const directory=[["Ernährung","ernaehrung:Nährstoffe verstehen|Fett Trinken Ballaststoffe Vitamine Mineralstoffe Kohlenhydrate","bedarf:Wie viel Eiweiß brauche ich?|Proteinbedarf Referenzwert DGE","mix:Wie ergänzen sich Eiweißquellen?|Proteinqualität Aminosäuren","fleisch:Fleisch und Fisch richtig portionieren|Roh gegart Gewicht","fragen:Was ist dran an Ernährungsmythen?|Soja Zucker Verarbeitung Testosteron","leben:Ernährung in besonderen Lebenssituationen|Schwangerschaft Alter Diabetes"],["Gesundheit","wirkung:Wie wirkt weniger Salz auf den Blutdruck?|Herz Studien","gesundheit:Gesund essen im Alltag|Herz Kreislauf Diabetes Vollkorn DGE","abnehmen:Sättigung und Abnehmen|Hunger satt","muskeln:Muskeln beim Abnehmen erhalten|GLP-1 Medikamente","halten:Gewicht halten|Hunger Gewohnheiten","beratung:Kurzinfos zum Ausdrucken|Beratung Praxis"],["Umwelt & Gesellschaft","umwelt:Klima, Wasser und Saison|Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau","gesellschaft:Tierwohl und Arbeitsbedingungen|Lieferketten","onehealth:Was verbindet Mensch, Tier und Umwelt?|One Health"],["Kochen & einkaufen","alltag:Was esse ich unterwegs?|Bahnhof Büro Kantine keine Zeit","gerichte:Ein Gericht in drei Varianten|Tofu Curry Bolognese Burger","kochen:Zutaten zubereiten|Linsen Hülsenfrüchte","einkauf:Beim Einkauf entscheiden|Siegel Packung Etikett","budget:Ein Wochenbudget planen|Preise günstig","preise:Eigene Preise eintragen|Kosten Lebensmittel"],["Tauschen & vergleichen","klein:Eine Zutat schrittweise tauschen|Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat","ersatz:Welche Nährstoffe ändern sich beim Tausch?|Milch ersetzen Vitamin B12 Jod Calcium Eisen","tausch:Zwei Zutaten direkt vergleichen|Austausch Preis","start:Passende Zutaten finden|Lebensmittel Filter Protein","vergleich:Gleich viel Eiweiß vergleichen|Proteinvergleich","portionen:Gleiche Portionen vergleichen|Umweltwert","teller:Eine Mahlzeit zusammenstellen|Tagesziel","tage:Ganze Tage vergleichen|Tagesplan","visualisierungen:Alle Grafiken entdecken|Diagramme"],["Quellen & Daten","quellen:Quellen und Rechenwege|Belege Studien Methodik","atlas:Lebensmitteldaten nachschlagen|Daten BLS Bohnen","autor:Über Foodie|Autor"]];
-const shortcuts=[
- ['ernaehrung','Makro- und Mikronährstoffe, Ernährungsformen','vegetarisch vegan Mischkost omnivor kohlenhydrate fette vitamine'],
- ['protein','Pflanzliches und tierisches Eiweiß','Protein Soja Tofu Hülsenfrüchte'],
- ['gesundheit/diabetes','Essen bei Typ-2-Diabetes','Blutzucker Nudeln Kohlenhydrate'],
- ['gesundheit/khk','Koronare Herzkrankheit (KHK)','Herz Gefäße mediterran'],
- ['gesundheit/gewicht','Abnehmen','Gewicht'],
- ['umwelt','Klima, Wasser und Gesellschaft','Wasserverbrauch Treibhausgase Wasserknappheit Tierwohl faire Löhne'],
- ['alltag/bolognese/halb','Spaghetti Bolognese','Sojagranulat Hackfleisch'],
- ['alltag/curry/halb','Tomaten-Spinat-Curry','Tofu Hähnchen'],
- ['alltag/brot/halb','Brotzeit','Gouda Hummus Gurkenbrot']
-];
 const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
-function list(){
- const words=normalize($('search').value).split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
- const hits=(...parts)=>words.every(w=>normalize(parts.join(' ')).includes(w));
- const catalogue=Object.entries(gruppen).map(([k,groups])=>{
-  const content=groups.map(([g,name,example,items])=>{
-   const found=items.filter(([key,title,desc])=>hits(titles[k],name,title,desc,key,key.startsWith('@')?'Grafik Diagramm Visualisierung':'',/^abnehmen\/(getraenk|bilanz|brotzeit)$/.test(key)?'Kalorienrechner kcal Energiebilanz':'',key==='abnehmen/getraenk'?'Limonade Cola Getränk':'',key==='abnehmen/volumen'?'Sättigung':'',key==='bedarf'?'Bedarfsrechner Eiweißrechner':''));
-   return found.length?'<h3><a href="'+adresse(k,g)+'">'+name+' →</a></h3>'+tools(k,g,found):'';
-  }).join('');
-  return content?'<h2 id="liste-'+k+'">'+titles[k]+'</h2>'+content:'';
- }).join('');
- const groups=[['Direkt zu den Beispielen',...shortcuts],...directory.map(([name,...rows])=>[name,...rows.map(row=>{const [key,terms]=row.split('|');return [...key.split(':'),terms]})])];
- $('directory').innerHTML=catalogue+groups.map(([group,...rows],i)=>{
-  const items=rows.filter(([key,name,terms])=>hits(name,terms)&&(i===0||['quellen','autor'].includes(key)||words.length&&!catalogue));
-  return items.length?'<h2>'+group+'</h2>'+items.map(([id,text])=>i?'<a href="'+site(id)+'">'+text+' →</a>':'<a href="#'+id+'">'+text+' →</a>').join(''):'';
- }).join('')||'<p>Kein Eintrag gefunden. Versuche ein kürzeres Stichwort.</p>';
-}
-$('search').oninput=()=>{
- if(guideKey()!=='themen')history.replaceState(null,'',guideURL('themen'));
- list();linkGuide($('directory'));
-};
 const articles=[...shadow.querySelectorAll('article[data-view]')];
 for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live);
+// Die Quellenliste verweist auch beim direkten Einstieg auf die zugehörigen Kapitel.
+for(const ref of shadow.querySelectorAll('.ref[id]')){
+ const links=new Set([...shadow.querySelectorAll('.cite[href="#quellen/'+ref.id+'"]')].map(a=>a.closest('article').dataset.view));
+ if(!links.size)continue;
+ const usage=document.createElement('p');
+ usage.className='small';
+ usage.innerHTML='Verwendet in '+[...links].map(id=>'<a href="#'+id+'">'+titles[id]+'</a>').join(' · ');
+ ref.append(usage);
+}
 // Interne HTTPS-Ziele bleiben im selben Tab, damit Verlauf und Eingaben erhalten bleiben.
 for(const a of shadow.querySelectorAll('a[href^="https://"]')){
  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
 }
 
-function chapterPage(){
- const [raw,part,arg]=guideKey().split('/');
+function markPrimary(view){
+ for(const a of shadow.querySelectorAll('.links a')){
+  if(a.dataset.route===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+}
+function chapterPage(key){
+ let [raw,part,arg]=key.split('/');
+ if(raw==='themen'&&part==='grafiken'){raw='grafiken';part=''}
+ if(raw==='themen'&&part?.startsWith('liste-'))part=part.slice(6);
  const id=Object.hasOwn(titles,raw)?raw:'start';
  const prev=shadow.querySelector('article:not([hidden])')?.dataset.view;
  const dish=id==='alltag'&&Object.hasOwn(dishes,part);
  const keep=dish&&prev===id&&!!shadow.activeElement?.closest('.switch');
  const focus=keep&&shadow.activeElement?.closest('.switch')?.id;
- for(const a of articles)a.hidden=a.dataset.view!==id;
- for(const a of shadow.querySelectorAll('.links a')){
-  if(a.dataset.route===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
- }
+ const browse=katalog.views.includes(id);
+ for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id);
+ markPrimary(browse||id==='start'||id==='quellen'?id:'themen');
+ header.classList.toggle('flat',browse||id==='quellen');
  const chapter=id==='protein'?'ernaehrung':id;
  for(const link of shadow.querySelectorAll('.chapters a')){
   if(link.dataset.route===chapter)link.setAttribute('aria-current',chapter===id?'page':'true');
@@ -308,14 +293,10 @@ function chapterPage(){
  sizeHeader();
  reading=groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
  if(id==='alltag')cook(dish?part:selected,dish?arg:ratio);
- if(id==='themen'){
-  if(part==='grafiken')$('search').value='Grafik';
-  else if(part||prev!=='themen'||guideKey()==='themen')$('search').value='';
-  list();
- }
+ if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
  document.title='Foodie · '+titles[id]+(topic&&id!=='protein'?' · '+topic[1]:'');
- let target=!dish&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
+ let target=!browse&&!dish&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
  shadow.querySelectorAll('.focused').forEach(el=>el.classList.remove('focused'));
  shadow.querySelectorAll('.return').forEach(el=>el.remove());
  if(id==='quellen'&&target?.classList.contains('ref')){
@@ -341,31 +322,50 @@ function chapterPage(){
 
 
 // Dieselben Diagramme können aus mehreren Unterthemen geöffnet werden.
-const all=Object.entries(gruppen).flatMap(([k,rows])=>rows.flatMap(([g,name,,items])=>
- items.map(([key,title])=>({k,g,name,key:ziel(key),title}))));
-const defaults={quellen:'quellen',autor:'start',visualisierungen:'themen',einstieg:'start'};
 function detailPage(id,part){
  reading=[];
  const key=foodLocation.hash.slice(1);
- const from=new URL(location.href).searchParams.get('von');
- const matches=all.filter(row=>row.key===key);
- const found=matches.find(row=>row.k+'/'+row.g===from)||matches[0]||
-  (id==='visualisierungen'?null:all.find(row=>row.key.split('/')[0]===id));
- const chapter=found?.k||defaults[id]||'themen';
- for(const a of shadow.querySelectorAll('header a[data-route]')){
-  if(a.dataset.route===chapter)a.setAttribute('aria-current','true');
-  else a.removeAttribute('aria-current');
- }
- showTabs(chapter,found?.g);
- sizeHeader();
+ const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const r=katalog.entries.get(key)||katalog.entries.get(id);
+ const g=r?.topics.includes(from)?from:r?.g;
+ const chapter=katalog.groups[g]?.k;
+ if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
+ const list=history.state?.list;
+ const view=list|| (id==='quellen'?'quellen':id==='visualisierungen'?'grafiken':r?.calc?'rechner':'themen');
+ header.classList.add('flat');
+ markPrimary(view);
+ showTabs(chapter||view,g);
  const back=$('back');
- const a=document.createElement('a');
- a.href=found?adresse(found.k,found.g):'#'+chapter;
- a.textContent='← '+(found?.name||titles[chapter]);
- back.replaceChildren(a);
- if(matches.length)back.append('  ›  '+found.title);
+ const links=[];
+ if(list||r?.calc||r?.card){
+  const a=document.createElement('a');
+  a.textContent='← '+titles[view];
+  a.href=guideURL(view);
+  if(list&&history.state?.listURL){
+   a.href=history.state.listURL;
+   a.className='listReturn';
+  }
+  links.push(a);
+ }
+ if(chapter){
+  const a=document.createElement('a'),b=document.createElement('a');
+  a.href=guideURL(chapter);a.textContent=katalog.badge(chapter);
+  b.href=adresse(chapter,g);b.textContent=katalog.groups[g].label;
+  links.push(a,b);
+ }
+ back.replaceChildren();
+ for(const a of links){
+  if(back.childElementCount)back.append(' › ');
+  back.append(a);
+ }
+ back.hidden=!links.length;
  linkGuide(back);
- if(id==='abnehmen'&&part)jumpToExample(part);
+ sizeHeader();
+ if(id==='abnehmen'&&Object.hasOwn(dest,part)){
+  jumpToExample(part);
+  return true;
+ }
+ return key===r?.dest&&!!part&&katalog.jump(r);
 }
 const dest={getraenk:'.vxdrink',brotzeit:'#wdControls',bilanz:'.wdLayout',volumen:'#dayHeading',faser:'#wdPair',portion:'#wdIndex'};
 function jumpToExample(part){
@@ -383,7 +383,7 @@ function jumpToExample(part){
  const button=field('wdFold');
  const mobile=button.offsetHeight>0;
  if(mobile&&button.getAttribute('aria-expanded')!==String(part==='bilanz'))button.click();
- document.body.classList.toggle('noLedger',['portion','volumen'].includes(part));
+ document.body.classList.toggle('noLedger',['portion','volumen','getraenk'].includes(part));
  const extra=mobile&&part!=='bilanz'&&!document.body.classList.contains('noLedger')?button.offsetHeight+8:0;
  reveal(target,extra);
 }
@@ -391,12 +391,14 @@ shadow.addEventListener('click',e=>{
  const a=e.target.closest('a');
  if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||a.target||a.origin!==location.origin)return;
  e.preventDefault();
+ if(a.classList.contains('listReturn')){history.back();return}
  if(a.classList.contains('return')&&history.state?.from){history.back();return}
  const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
  const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
  if(location.href!==a.href){
   history.replaceState({...history.state,guideScroll:scrollY,focus:[...shadow.querySelectorAll('main a')].indexOf(a)},'',location.href);
-  history.pushState({from},'',a.href);
+  const list=a.hasAttribute('data-entry')?$('explore').dataset.list:null;
+  history.pushState({from,list,listURL:list?location.href:null},'',a.href);
  }
  route();
 });
@@ -418,18 +420,19 @@ linkGuide(shadow);
 document.body.classList.add('hasGuide');
 window.showFoodie=(id,part)=>{
  fold();
- const guide=id==='einstieg'&&(!part||part==='kapitel');
+ const gallery=id==='visualisierungen'&&document.getElementById('vxDetail').hidden;
+ const guide=gallery||id==='einstieg'&&(!part||part==='kapitel');
+ document.body.classList.toggle('drinkExample',id==='abnehmen'&&part==='getraenk');
  document.body.classList.toggle('onGuide',guide);
  document.body.classList.remove('noLedger');
  $('main').hidden=!guide;
  shadow.querySelector('footer').hidden=!guide;
  $('back').hidden=guide;
  if(guide){
-  chapterPage();
+  chapterPage(gallery?'grafiken':guideKey());
   document.querySelector('meta[name=description]').content='Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt.';
   return true;
  }
- detailPage(id,part);
- return id==='abnehmen'&&Object.hasOwn(dest,part);
+ return detailPage(id,part);
 };
 })();

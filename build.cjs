@@ -10,7 +10,7 @@ if(!['http:','https:'].includes(base.protocol)||base.username||base.password||ba
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const raw=read('foodie.in');
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css');
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
@@ -25,10 +25,11 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
-const guideStyle=read('orientierung/ansicht.css');
+const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css');
 const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
+ .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Orientierung */',()=>guide);
 const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.stringify(publicURL)+';\n'+read('router.js')+'\ndocument.body.innerHTML='+JSON.stringify(shell)+';\n'+script+'\nupgradeLinks(document.body);\n})();';
@@ -79,7 +80,7 @@ async function run(){
   // Ohne Skript führen die Kapitel auf die statisch erzeugten Fachseiten.
   const snapshot=document.createElement('div');
   snapshot.innerHTML=nav.outerHTML+'<main>'+start+'</main>'+footer.outerHTML;
-  const fallback={start:'',themen:paths.visualisierungen,quellen:paths.quellen,ernaehrung:paths.ernaehrung,
+  const fallback={start:'',grafiken:paths.visualisierungen,rechner:paths.bedarf,themen:paths.ernaehrung,quellen:paths.quellen,ernaehrung:paths.ernaehrung,
    gesundheit:paths.gesundheit,umwelt:paths.umwelt,alltag:paths.alltag,'alltag/bolognese/halb':paths.klein};
   for(const a of snapshot.querySelectorAll('a[data-route]'))a.href=site+(fallback[a.dataset.route]||'');
   for(const a of snapshot.querySelectorAll('a[data-live^="einstieg/"]'))a.href=site+paths.klein;

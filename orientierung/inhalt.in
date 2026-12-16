@@ -2,11 +2,11 @@
 <div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a id="context" href="#start"></a><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO Foodie</a><div class="links"><a href="#start">Start</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a></div></nav>
-<div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung">Grundlagen der Ernährung</a><a href="#gesundheit">Gesundheit</a><a href="#umwelt">Umwelt &amp; Gesellschaft</a><a href="#alltag">Umsetzung im Alltag</a></nav></div>
+<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a></div></nav>
+<div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="#alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
-<button id="fold" type="button">Menü schließen ↑</button></header>
-<div id="back" class="guideBack" hidden></div>
+<button id="fold" type="button">Menü schließen ↑</button>
+<div id="back" class="guideBack" hidden></div></header>
 <main id="main" tabindex="-1">
 <article data-view="start">
 <div class="welcome"><div><h1>Warum es Foodie gibt</h1>
@@ -144,10 +144,7 @@
 
 <a class="next" href="#ernaehrung"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>
 </article>
-<article data-view="themen" hidden><h1>Alle Themen</h1>
-<label for="search">Direkt zu einer Frage oder einem Werkzeug</label><br><input id="search" type="search" placeholder="z. B. Kalorienrechner, Eiweiß, Wasser">
-<div class="filters" id="grafiken"><a href="#themen/grafiken">Alle 19 Grafiken</a><a href="#themen">Alle Themen anzeigen</a></div>
-<div id="directory" class="directory"></div></article>
+<article data-view="themen" id="explore" hidden></article>
 <article data-view="quellen" hidden>
 <h1>Quellen und Rechenwege</h1>
 <p>Hier findest du die Belege zu den vier Kapiteln. Die Rezeptideen sind Vorschläge. Studien, Empfehlungen und die Berechnungen von Foodie beantworten jeweils andere Fragen.</p>

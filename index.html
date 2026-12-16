@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Start</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=7e1b90ad34"><script defer src="foodie.js?v=7e1b90ad34"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=e46d762a0a"><script defer src="foodie.js?v=e46d762a0a"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -211,11 +211,104 @@ button{font:inherit;color:var(--green);cursor:pointer}
 footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
 @media(hover:hover){.links a:hover{color:var(--green);border-color:var(--green)}}
 @media(max-width:350px){#context{font-size:.87rem!important}}
+/* Startseite und die vier weiteren Ziele bleiben auch auf schmalen Geräten lesbar. */
+header.flat :is(.chapters,.subnav){display:none}
+header>nav:first-child{min-height:54px}
+header .brand{font-size:1.28rem}
+header .brand svg{width:31px;height:31px}
+header .links a{min-height:44px;display:grid;align-content:center}
+.guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
+.guideBack a{padding:7px 0;color:#425460;text-decoration:none}
+.guideBack a:last-child{font-weight:650;color:var(--green)}
+.guideBack a:hover{text-decoration:underline}
+@media(max-width:700px){
+ header .links{gap:15px}
+ header .links a{font-size:15px}
+}
+@media(max-width:590px){
+ header>nav:first-child{min-height:48px;gap:12px;padding-inline:14px}
+ header .links{flex:auto;justify-content:space-between;gap:6px}
+ header .links a{font-size:clamp(12px,3.55vw,15px)}
+ header .brand svg{width:25px;height:25px}
+ .guideBack{width:calc(100% - 28px);font-size:clamp(12px,3.5vw,14px)}
+}
+@media(max-width:485px){header .brand span{display:none}}
+@media(max-width:365px){
+ header>nav:first-child{padding-inline:7px;gap:6px}
+ header .brand svg{width:21px}
+ .guideBack{gap:0 5px}
+}
+@media(max-width:319px){header .links{flex-wrap:wrap}}
+#explore{max-width:none;line-height:1.45}
+#explore .tabs,#explore .tabs a,#explore .result,#explore .subject>a,.endlinks{display:flex;align-items:center}
+#explore .tabs{padding-inline:0;min-height:0;justify-content:flex-start}
+#explore a{color:inherit;text-decoration:none}
+#explore #search{margin-top:16px;font-size:16px}
+#explore .subject a small{text-align:right}
+#explore h1{font-size:clamp(1.65rem,4vw,2.4rem);font-weight:720;letter-spacing:-.035em;margin:0 0 6px;line-height:1.14;color:#182831}
+#explore p{font-size:clamp(15px,2vw,17px);margin:0;color:#495a69;font-weight:400;line-height:1.45}
+#explore .tabs{gap:4px;flex-wrap:wrap;margin:18px 0 0;padding-bottom:14px;border-bottom:1px solid #dce1e4}
+#explore .tabs a{font-size:15px;gap:6px;border-radius:8px;min-height:39px;padding:5px 13px;background:#f3f5f7;font-weight:560}
+#explore .tabs a[aria-current]{background:#203b49;color:white}
+#explore .tabs small{font-size:.84em;font-weight:400}
+#explore h2{color:#152f3c;font-size:clamp(19px,2vw,24px);letter-spacing:-.025em;margin:28px 0 0}
+#explore h2 span,.result i{color:#176156;font-style:normal}
+#explore .results,#explore .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
+#explore .result{gap:16px;padding:18px 0;border-bottom:1px solid #e4e9ec}
+.sample{width:22%;flex:none}
+.sample svg,.sample img{display:block;width:100%;height:auto;border-radius:7px}
+.copy{display:grid;gap:4px;flex:1}
+.copy small{color:#166154;font-size:13px;font-weight:570}
+.copy b{font-size:17px;font-weight:660;line-height:1.25;letter-spacing:-.018em}
+.copy span{font-size:15px;color:#4c5b68}
+.result i{font-size:21px}
+#explore .subject h3{margin:18px 0 4px;color:#165c52;font-size:17px}
+#explore .subject>a{gap:6px;justify-content:space-between;font-size:15px;min-height:42px;border-bottom:1px solid #e6eaee;padding:6px 0}
+.subject small{font-size:12px;color:#466151;flex:none}
+#explore .endlinks{gap:15px;flex-wrap:wrap;color:#175d52;font-weight:600;font-size:15px;padding:26px 0}
+#explore a:hover b,#explore .subject a:hover{text-decoration:underline}
+@media(max-width:740px){
+ #explore .results,#explore .subjects{grid-template-columns:minmax(0,1fr)}
+ #explore .result{gap:11px;padding:15px 0}
+ #explore h2{margin-top:19px}
+ #explore .tabs a{font-size:clamp(12px,3.45vw,15px);padding:4px 7px;gap:4px}
+ #explore .tabs{margin-top:12px;gap:3px;padding-bottom:10px}
+ .copy b{font-size:16px}.copy span{font-size:14px}
+}
+#explore .tabs small{color:inherit;opacity:.85}
+@media(max-width:550px){
+ #explore .tabs{display:grid;grid-template-columns:repeat(5,auto)}
+ #explore .tabs a{display:grid;line-height:1.15;justify-items:center;gap:3px;padding:6px 2px}
+ #explore .tabs small{font-size:12px}
+}
+#explore #mode{float:right;padding:8px 11px;background:white;border:1px solid #c8d1d6;border-radius:8px;font-size:14px;min-height:36px;color:#195749}
+#explore .intro p{clear:both;padding-top:5px}
+#explore.compactList .results{grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:15px;margin-top:12px}
+#explore.compactList .result{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px 0}
+#explore.compactList .sample{display:flex;align-items:center;width:100%;height:78px;background:#f6f8fa;border-radius:9px}
+#explore.compactList .sample :is(img,svg){margin:auto;max-height:68px;object-fit:contain}
+#explore.compactList .copy b{font-size:15px}
+#explore.compactList .copy span,#explore.compactList .result i{display:none}
+#explore.compactList .copy small{font-size:12px}
+@media(min-width:741px){#explore.compactList .results{grid-template-columns:repeat(4,1fr)}}
+#explore.compactList .copy small{line-height:1.3}
+.chapters .short{display:none}
+@media(max-width:760px){
+ .chapters nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .chapters a:nth-child(-n+2){border-bottom:0}
+ .chapters a{font-size:clamp(.75rem,3.5vw,.94rem);padding:4px 1px}
+ .chapters a span{display:none}
+ .chapters a .short{display:block}
+}
+@media(max-width:550px){
+ #explore .tabs{justify-content:stretch;grid-template-columns:.7fr 1.35fr 1.5fr 1fr .9fr}
+}
 body{display:block}</style></head><body><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg> Foodie</a><div class="links"><a href="./" data-route="start" aria-current="page">Start</a><a href="./vergleichen-grafiken.html" data-route="themen">Themen</a><a href="./quellen.html" data-route="quellen">Quellen</a></div></nav>
-<div class="chapters"><nav aria-label="Kapitel"><a href="./grundlagen.html" data-route="ernaehrung">Grundlagen der Ernährung</a><a href="./grundlagen-gesundheit.html" data-route="gesundheit">Gesundheit</a><a href="./umwelt.html" data-route="umwelt">Umwelt &amp; Gesellschaft</a><a href="./alltag.html" data-route="alltag">Umsetzung im Alltag</a></nav></div>
+<nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./vergleichen-grafiken.html" data-route="grafiken">Grafiken</a><a href="./grundlagen-eiweiss.html" data-route="rechner">Rechner</a><a href="./grundlagen.html" data-route="themen">Themen</a><a href="./quellen.html" data-route="quellen">Quellen</a></div></nav>
+<div class="chapters"><nav aria-label="Kapitel"><a href="./grundlagen.html" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./grundlagen-gesundheit.html" data-route="gesundheit">Gesundheit</a><a href="./umwelt.html" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./alltag.html" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div>
 <nav class="subnav" aria-label="Unterthemen" hidden="" data-kapitel="start"></nav>
-</header><main><article data-view="start">
+
+<div id="back" class="guideBack" hidden=""></div></header><main><article data-view="start">
 <div class="welcome"><div><h1>Warum es Foodie gibt</h1>
 <p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>
 <p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p></div>
@@ -227,4 +320,4 @@ body{display:block}</style></head><body><header id="full">
 <a class="door" href="./umwelt.html" data-route="umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="./alltag.html" data-route="alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"></path></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden="true">→</span></a>
 </div>
-</article></main><footer><a href="./" data-route="start">Startseite</a><a href="./vergleichen-grafiken.html" data-route="themen">Alle Themen</a><a href="./quellen.html" data-route="quellen">Quellen</a><a data-live="autor" href="./ueber.html">Über mich</a><a data-live="atlas" href="./daten.html">Alle Daten</a><a data-live="einstieg/wissen" href="./alltag-kleine-veraenderungen.html">Fragen aus dem Alltag</a><a data-live="einstieg/ausprobieren" href="./alltag-kleine-veraenderungen.html">Schneller Vergleich</a><p class="fxSources">Die <a data-live="quellen" href="./quellen.html">Quellen und Rechenwege</a> findest du auch bei den einzelnen Themen.</p><p>Illustration und Rezeptbilder wurden mit KI erstellt. Die Bilder zeigen Serviervorschläge. Die Mengen stehen in der Einkaufsliste.</p><p>Konzept und Redaktion von <a href="https://github.com/bummsgeordy" target="_blank" rel="noopener">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen ohne individuelle medizinische Beratung.</p></footer></body></html>
+</article></main><footer><a href="./" data-route="start">Startseite</a><a href="./grundlagen.html" data-route="themen">Alle Themen</a><a href="./quellen.html" data-route="quellen">Quellen</a><a data-live="autor" href="./ueber.html">Über mich</a><a data-live="atlas" href="./daten.html">Alle Daten</a><a data-live="einstieg/wissen" href="./alltag-kleine-veraenderungen.html">Fragen aus dem Alltag</a><a data-live="einstieg/ausprobieren" href="./alltag-kleine-veraenderungen.html">Schneller Vergleich</a><p class="fxSources">Die <a data-live="quellen" href="./quellen.html">Quellen und Rechenwege</a> findest du auch bei den einzelnen Themen.</p><p>Illustration und Rezeptbilder wurden mit KI erstellt. Die Bilder zeigen Serviervorschläge. Die Mengen stehen in der Einkaufsliste.</p><p>Konzept und Redaktion von <a href="https://github.com/bummsgeordy" target="_blank" rel="noopener">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen ohne individuelle medizinische Beratung.</p></footer></body></html>

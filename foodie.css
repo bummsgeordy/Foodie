@@ -1410,3 +1410,62 @@ body.hasGuide{background:#fff;color:#27323b}
 .hasGuide :is(.wdSum,#wdFold){background:#233743}
 .hasGuide :is(.wdSum .eyebrow,#wdTiny){color:white}
 .hasGuide .sharePage{background:transparent;color:var(--green);text-decoration:underline;border:0;padding:0;font:inherit}
+/* Diagramme, Rechenbeispiele und Rückwege */
+#vxTopic,#vxTitle{display:none}
+#visualisierungen .vxbox{border:none;margin-top:0;padding:0;gap:16px 30px}
+#visualisierungen .vxmain{display:flex;flex-direction:column;gap:12px}
+#vxResult{order:-1}
+#visualisierungen .vxcontrols{background:#f5f7f9;border-radius:10px;padding:12px 15px;display:flex;flex-direction:column;gap:8px}
+#visualisierungen #vxFilters{display:grid!important;grid-template-columns:minmax(0,1fr);order:-1}
+#visualisierungen #vxFilters label{grid-column:1}
+#visualisierungen #vxToggle{margin:0;min-height:36px;padding:3px 0;text-align:left;background:transparent;color:#155d51}
+#visualisierungen #vxFilters :is(select,input){margin:4px 0 0}
+#visualisierungen .vxcontrols:has([aria-expanded=false]) :is(#vxReset,.fine){display:none}
+#visualisierungen #vxHint{margin:7px 0 0;font-weight:500;font-size:14px}
+@media(max-width:740px){
+ #visualisierungen .vxbox{gap:12px}
+}
+#visualisierungen .vxtop{display:none!important}
+#dPager{display:flex;justify-content:space-between;align-items:start;gap:15px;border-top:1px solid #dfe4e7;padding-top:18px}
+#dPager a{font-size:15px;max-width:48%}
+#dPager a+a{text-align:right}
+body.hasGuide #visualisierungen .vxbox .vxcontrols{padding:10px 12px!important;background:#f5f7f9!important}
+body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;background:transparent!important;text-align:left!important;padding:3px 0!important;min-height:34px}
+.calcLead,.calcFoot{display:none}
+.drinkExample #abnehmen .vxdrink{display:flex;flex-direction:column;gap:14px;border:0;padding:0;background:#fff}
+.drinkExample #abnehmen .vxdrink>div:nth-child(2){order:2}
+.drinkExample #abnehmen .vxdrink>div:nth-child(2) .eyebrow{display:none}
+.drinkExample #abnehmen .vxdrink .calcLead{display:block}
+.drinkExample #abnehmen .vxdrink .calcLead h2{color:#182831;font-size:clamp(25px,4vw,36px);margin:0 0 7px}
+.drinkExample #abnehmen .vxdrink .calcLead p{margin:0}
+.drinkExample #abnehmen .vxdrink .calcFoot{display:flex;flex-wrap:wrap;font-size:15px;gap:12px;order:3;background:white}
+.drinkExample #abnehmen .vxdrink>div:nth-child(3){background:#f5f7f9;border-radius:10px;padding:15px}
+#weightIndex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+#weightIndex h2{grid-column:1/-1;font-size:20px;letter-spacing:-.02em;color:#1c2834;margin:0 0 5px}
+#weightIndex a{padding:10px;border:1px solid #dfe4e7;text-decoration:none;border-radius:8px;font-size:16px;line-height:1.28}
+#weightIndex a:hover{background:#f5f7f9}
+#weightIndex span{display:block;color:#526370;font-size:14px;margin-top:4px}
+@media(max-width:640px){#weightIndex{grid-template-columns:repeat(2,minmax(0,1fr))}#weightIndex b{font-size:15px}}
+@media(max-width:375px){
+ #weightIndex a{padding:7px}#weightIndex b{font-size:14px}
+ .drinkExample #abnehmen .vxdrink input,.drinkExample #abnehmen .vxdrink select{min-width:0;width:100%}
+}
+
+#weightIndex a,#weightIndex span,#weightIndex b{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto}
+#weightIndex span{font-weight:400}
+#weightIndex b{color:#145c50}
+#abnehmen .wdBox label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#abnehmen .wdBox label select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+
+@media(max-width:390px){
+ #abnehmen .wdBox label:has(select){display:block;overflow:clip;overflow-clip-margin:4px}
+ #abnehmen .wdBox select:focus-visible{outline-offset:-3px}
+}
+
+#dIntro h1{font-size:clamp(1.65rem,4vw,2.4rem);font-weight:720;letter-spacing:-.035em;margin:0 0 6px;line-height:1.14;color:#182831}
+#dIntro p{font-size:clamp(15px,2vw,17px);margin:0;color:#495a69;font-weight:400;line-height:1.45}
+#visualisierungen #vxToggle{display:flex}
+#visualisierungen .vxcontrols:has(#vxToggle[aria-expanded=false]) #vxFilters label:not(.vxPrimary){display:none}
+#dPager{flex-wrap:wrap}
+#related{display:flex;flex-wrap:wrap;gap:15px;flex-basis:100%}
+#related a{max-width:100%;text-align:left}

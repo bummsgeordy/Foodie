@@ -1,0 +1,340 @@
+// Ein Eintrag je Ziel. Kapitel, Galerie und Rechner greifen auf dieselben Daten zu.
+const katalog=(()=>{
+const el=id=>document.getElementById(id);
+const main=$('explore');
+const A=(key,content,attr='')=>'<a href="'+site(key)+'" '+attr+'>'+content+'</a>';
+const cards={
+ "calcium": [
+  "Wie viel Calcium steckt im Glas?",
+  "Im Beispiel liefern Milch und angereicherter Sojadrink ähnlich viel Calcium, der Haferdrink deutlich weniger.",
+  "Vergleiche gleich große Gläser. Die Milligrammangabe gilt für die gewählte Menge. Achte beim Einkauf auf die Anreicherung.",
+  "m"
+ ],
+ "ballaststoffe": [
+  "Wie unterscheiden sich Linsen und Bohnen?",
+  "Rote Linsen und Kidneybohnen liefern hier ähnlich viel Eiweiß, die Bohnen mehr Ballaststoffe.",
+  "Vergleiche zuerst die Balken einer Farbe. Die Legende zeigt, welche Nährstoffe du gewählt hast.",
+  "m"
+ ],
+ "handvoll": [
+  "Was liefert eine Handvoll Nüsse?",
+  "Bei 25 g liegen Erdnüsse beim Eiweiß vor Mandeln und Walnüssen.",
+  "Der längste Balken zeigt den höchsten Wert. Du kannst zwei Sorten oben festhalten.",
+  "key"
+ ],
+ "proteinrang": [
+  "Was liefert mehr Eiweiß?",
+  "Pro 100 g liegt Seitan vorn, pro 100 kcal die Hähnchenbrust.",
+  "Lies jede Seite von oben nach unten. Kreuzen sich die Linien, wechselt die Reihenfolge. Die Höhe zeigt den Platz, nicht den Abstand.",
+  "key"
+ ],
+ "proteinmix": [
+  "Wie ergänzen sich Bulgur und Linsen?",
+  "Verschiebe das Mischverhältnis und beobachte den kürzesten Balken.",
+  "Jeder Balken steht für einen Eiweißbaustein oder eine Gruppe. Der kürzeste bestimmt den Vergleichswert. Die Linie markiert das Referenzmuster, keinen persönlichen Tagesbedarf.",
+  "x"
+ ],
+ "aminosaeuren": [
+  "Welcher Eiweißbaustein ist am knappsten?",
+  "Bei Tofu und Ei begrenzen unterschiedliche Aminosäuren den Vergleichswert.",
+  "Pro Lebensmittel siehst du die Aminosäuregruppe mit dem niedrigsten Verhältnis zum Referenzmuster. Die Verdaulichkeit ist hier nicht eingerechnet.",
+  "sort"
+ ],
+ "rezeptwechsel": [
+  "Was ändert Soja in der Bolognese?",
+  "In der Sojavariante stecken mehr Ballaststoffe und weniger gesättigte Fette. Der Eiweißgehalt ändert sich wenig.",
+  "Links von der Mitte bedeutet weniger, rechts mehr. Prüfe, welche Rezeptvariante als Ausgangspunkt dient.",
+  "dish"
+ ],
+ "salz": [
+  "Welche Zutat bringt am meisten Salz mit?",
+  "Im gezeigten Gericht liefert der Seitan mehr Salz als das beim Kochen zugesetzte Salz.",
+  "Jede Stufe fügt das Salz einer Zutat hinzu. Der letzte Balken zeigt die Summe. Ändere zum Beispiel die Menge einer Zutat.",
+  "factor"
+ ],
+ "belag": [
+  "Was ändert sich auf dem Brot?",
+  "Der Räuchertofu im Beispiel enthält weniger gesättigte Fette, aber etwas mehr Salz als Cheddar.",
+  "Die Balken beginnen in der Mitte. Vergleiche links und rechts innerhalb derselben Zeile.",
+  "unit"
+ ],
+ "phasen": [
+  "Wo entstehen die meisten Emissionen?",
+  "Im deutschen Modell entfallen zusammen rund 62 % auf Anbau und Tierhaltung.",
+  "Lies eine Zeile von links nach rechts. Je kräftiger die Farbe, desto größer der Anteil dieser Produktionsphase.",
+  "impact"
+ ],
+ "flaechen": [
+  "Wie weit liegen die Umweltwerte auseinander?",
+  "Die Quadrate zeigen Umweltwerte. Ihre Größe entspricht keiner landwirtschaftlichen Fläche.",
+  "Vergleiche die ganze Fläche der Quadrate. Ein doppelt so breites Quadrat steht für den vierfachen Wert.",
+  "key"
+ ],
+ "umweltwert": [
+  "Wie unterscheiden sich Tofu und Seitan?",
+  "Klima, Wasserknappheit, fossile Energie und Süßwasser lassen sich getrennt vergleichen.",
+  "Lies jede Zeile für sich. Der Gesamtwert darüber gewichtet 16 Umweltwirkungen, hier siehst du vier davon einzeln.",
+  "a"
+ ],
+ "datenqualitaet": [
+  "Wie verlässlich sind die Umweltdaten?",
+  "Ein kleinerer Wert steht hier für eine bessere Datengrundlage. Er sagt nichts über die Höhe der Emissionen aus.",
+  "Die Bewertung reicht von 1 bis 5. Die gestrichelte Linie bei 3 ist eine Orientierung von Foodie. Öffne eine Zeile für den verwendeten Datensatz.",
+  "scope"
+ ],
+ "preis-protein": [
+  "Wie viel Eiweiß bekomme ich für mein Geld?",
+  "Oben links liegen Zutaten mit viel Eiweiß und niedrigem Preis pro Portion.",
+  "Jeder Punkt steht für eine Zutat. Weiter rechts wird es teurer, weiter oben nimmt der Eiweißgehalt zu.",
+  "m"
+ ],
+ "proteinpreis": [
+  "Was kostet die gleiche Menge Eiweiß?",
+  "Für 10 g Eiweiß braucht man hier mehr Tofu als Putenbrust. Die Preise beziehen sich auf diese unterschiedlichen Mengen.",
+  "Der Balken zeigt den Preis für dein Eiweißziel. Darunter steht, wie viel du dafür von der jeweiligen Zutat bräuchtest.",
+  "grams"
+ ],
+ "mahlzeiten": [
+  "Wie unterscheiden sich 15 Rezeptvarianten?",
+  "Fünf Gerichte mit jeweils drei Varianten. Vergleiche Preis, Energie und Eiweiß.",
+  "Die drei Symbole stehen für die Rezeptvarianten. Weiter rechts bedeutet mehr. Vergleiche immer dieselbe Kennzahl.",
+  "basis"
+ ],
+ "tausch": [
+  "Was ändert ein Tausch von Hack zu Tofu?",
+  "Bei gleichem Gewicht hat der Tofu im Beispiel weniger Kalorien und weniger Eiweiß.",
+  "Lies von der bisherigen zur neuen Zutat. Die letzte Spalte zeigt den Unterschied. Die farbliche Bewertung richtet sich nach dem jeweils angenommenen Ziel.",
+  "m"
+ ],
+ "brot": [
+  "Wie viel steckt in einer Scheibe Belag?",
+  "Schon bei 30 g unterscheiden sich Aufstriche und Käse bei Eiweiß, Energie und Preis.",
+  "Vergleiche dieselbe Farbe über mehrere Beläge hinweg. Brot und Butter zählen hier nicht mit.",
+  "m"
+ ],
+ "prioritaeten": [
+  "Was passt zu meinem Ziel?",
+  "Bei Eiweiß, Preis und Umweltwert landen unterschiedliche Lebensmittel auf dem ersten Platz.",
+  "Wähle eine Kennzahl. Die Sortierung darunter richtet sich nach diesem Ziel. Achte auf die jeweils genannte Bezugsmenge.",
+  "key"
+ ]
+};
+
+const chapters={ernaehrung:'Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Alltag'};
+const chapter=k=>'einstieg/kapitel/'+k;
+const group=(k,g)=>g==='protein'?chapter(g):chapter(k)+'/'+g;
+const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
+const entries=new Map(),groups={};
+const calc=new Set('bedarf mix vergleich fleisch abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const graph=new Set('abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
+for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
+ for(const [g,label,tip,items] of list){
+  groups[g]={k,label};
+
+  items.forEach(([key,title,desc])=>{
+    const dest=FoodieKapitel.ziel(key), card=cards[key.slice(1)];
+    const r=entries.get(dest)||{dest,k,g,title:card?.[0]||title,desc:card?.[1]||desc,
+      img:icon(key),card,calc:calc.has(dest),graph:!!card||graph.has(dest),topics:[]};
+    r.topics.push(g);
+    entries.set(dest,r);
+  });
+ }
+}
+const extra=[
+ ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
+ ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
+ ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
+ ['planen','teller/dayTarget','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
+ ['makro','ernaehrung/heat','Welche Nährstoffe stecken wo?','Je kräftiger die Farbe, desto höher der Wert in derselben Spalte.','g','heat'],
+ ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
+ ['protein','bedarf/prCalories','Was bedeuten Energieanteile in Gramm?','Ändere die Tagesenergie und lies die Eiweißmenge für den Beispielanteil ab.','r','prCalories'],
+ ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
+ ['gewicht','abnehmen/fxCurve','Was zeigt das Gewichtsmodell über die Zeit?','Übertrage die Bilanz in ein Modell und lies nach, wo seine Grenzen liegen.','g','fxCurve'],
+ ['klima','umwelt/envAxis','Klima und Wasser im Vergleich','Ein Punkt pro Lebensmittel. Wähle für die Höhe Wasserknappheit, Fläche oder Energie.','g','envAxis'],
+ ['klima','umwelt/chain','Vom Acker bis zur Küche','Verfolge die einzelnen Schritte der Herstellung.','g','chain'],
+ ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
+ ['kosten','gesellschaft/budgetInputs','Was bedeutet der Preis für den Haushalt?','Verändere die Beispielwerte für das Haushaltsbudget.','r','budgetInputs'],
+ ['rezepte',chapter('alltag')+'/bolognese/halb','Bolognese','Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
+ ['rezepte',chapter('alltag')+'/curry/halb','Curry','Verändere die Zutaten und vergleiche die Varianten.','gr'],
+ ['rezepte',chapter('alltag')+'/brot/halb','Brotzeit','Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
+];
+for(const [g,dest,title,desc,kind,target] of extra){
+ entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
+}
+const rows=[...entries.values()];
+entries.get('umwelt/kalender').graph=true;
+entries.get('umwelt/kalender').target='calendar';
+entries.get('portionen').target='pfMatrix';
+const bars='<svg viewBox="0 0 116 74" aria-hidden="true"><path d="M12 16H76M12 58H53" stroke="#286858" stroke-width="10"/><path d="M12 37H103" stroke="#d88c47" stroke-width="10"/></svg>';
+const slider=entries.get('bedarf').img;
+const glyph=content=>'<svg aria-hidden="true" viewBox="0 0 116 74">'+content+'</svg>';
+const cells=glyph(Array.from({length:32},(_,i)=>'<rect x="'+(4+i%8*14)+'" y="'+(7+Math.floor(i/8)*16)+'" width="12" height="14" rx="2" fill="#146758" opacity="'+[.18,.52,.9,.35,.73][i%5]+'"/>').join(''));
+const samples={
+ heat:cells,calendar:cells,pfMatrix:cells,
+ chain:glyph('<path stroke="#aac3be" stroke-width="4" d="M15 37h89"/><g fill="#146758"><circle cx="15" cy="37" r="10"/><circle cx="57" cy="37" r="15"/><circle cx="101" cy="37" r="10"/></g>'),
+ envAxis:glyph('<g fill="#116552" opacity=".8"><circle cx="22" cy="49" r="13"/><circle cx="56" cy="42" r="9"/><circle cx="92" cy="22" r="19" fill="#b45931"/><circle cx="43" cy="19" r="6"/></g>'),
+ fxCurve:bars,ecoInputs:bars,
+ makrobild:glyph('<path d="M4 23h108M4 49h108" stroke="#5262a0" stroke-width="15"/><path d="M4 23h76M4 49h87" stroke="#a45232" stroke-width="15"/><path d="M4 23h47M4 49h60" stroke="#14674e" stroke-width="15"/>'),
+ belagbild:entries.get('visualisierungen/ballaststoffe').img
+};
+samples.plotAxis=samples.envAxis;
+samples.aaPresets=entries.get('visualisierungen/proteinmix').img;
+samples.pickPreset=glyph('<path d="M10 62L102 13M10 62L102 45" stroke="#146758" stroke-width="4"/><path d="M10 62L102 29" stroke="#a45232" stroke-width="4"/>');
+for(const [id,target] of Object.entries({mix:'aaPresets',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
+for(const r of rows){
+ if(samples[r.target])r.img=samples[r.target];
+ if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
+}
+
+const terms={
+ "ernaehrung": "Nährstoffe verstehen Fett Trinken Ballaststoffe Vitamine Mineralstoffe Kohlenhydrate",
+ "bedarf": "Wie viel Eiweiß brauche ich? Proteinbedarf Referenzwert DGE",
+ "mix": "Wie ergänzen sich Eiweißquellen? Proteinqualität Aminosäuren",
+ "fleisch": "Fleisch und Fisch richtig portionieren Roh gegart Gewicht",
+ "fragen": "Was ist dran an Ernährungsmythen? Soja Zucker Verarbeitung Testosteron",
+ "leben": "Ernährung in besonderen Lebenssituationen Schwangerschaft Alter Diabetes",
+ "wirkung": "Wie wirkt weniger Salz auf den Blutdruck? Herz Studien",
+ "gesundheit": "Gesund essen im Alltag Herz Kreislauf Diabetes Vollkorn DGE",
+ "abnehmen": "Sättigung und Abnehmen Hunger satt",
+ "muskeln": "Muskeln beim Abnehmen erhalten GLP-1 Medikamente",
+ "halten": "Gewicht halten Hunger Gewohnheiten",
+ "beratung": "Kurzinfos zum Ausdrucken Beratung Praxis",
+ "umwelt": "Klima, Wasser und Saison Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau",
+ "gesellschaft": "Tierwohl und Arbeitsbedingungen Lieferketten",
+ "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
+ "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
+ "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
+ "kochen": "Zutaten zubereiten Linsen Hülsenfrüchte",
+ "einkauf": "Beim Einkauf entscheiden Siegel Packung Etikett",
+ "budget": "Ein Wochenbudget planen Preise günstig",
+ "preise": "Eigene Preise eintragen Kosten Lebensmittel",
+ "klein": "Eine Zutat schrittweise tauschen Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat",
+ "ersatz": "Welche Nährstoffe ändern sich beim Tausch? Milch ersetzen Vitamin B12 Jod Calcium Eisen",
+ "tausch": "Zwei Zutaten direkt vergleichen Austausch Preis",
+ "start": "Passende Zutaten finden Lebensmittel Filter Protein",
+ "vergleich": "Gleich viel Eiweiß vergleichen Proteinvergleich",
+ "portionen": "Gleiche Portionen vergleichen Umweltwert",
+ "teller": "Eine Mahlzeit zusammenstellen Tagesziel",
+ "tage": "Ganze Tage vergleichen Tagesplan",
+ "visualisierungen": "Alle Grafiken entdecken Diagramme",
+ "quellen": "Quellen und Rechenwege Belege Studien Methodik",
+ "atlas": "Lebensmitteldaten nachschlagen Daten BLS Bohnen",
+ "autor": "Über Foodie Autor"
+};
+const views=['themen','grafiken','rechner'];
+const active=yes=>yes?'aria-current="page"':'';
+let compactList=false;
+function collection(view,filter){
+ main.dataset.list=view;
+ const topic=view==='themen', graphic=view==='grafiken';
+ const list=rows.filter(r=>topic||r[graphic?'graph':'calc']);
+ const within=k=>list.filter(r=>r.topics.some(g=>groups[g].k===k));
+ const filters=['alle',...Object.keys(chapters)].map(k=>A(chapter(view)+(k==='alle'?'':'/'+k),
+   (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
+ const intro=topic?'Vier Kapitel mit allen Unterthemen. Einige Werkzeuge passen zu mehreren Themen.':graphic?
+ 'Die Vorschauen zeigen Beispiele. Öffne eine Grafik, um selbst zu vergleichen.':
+ 'Wähle eine Frage und probiere eigene Mengen, Preise oder Zutaten aus.';
+ function entry(r,g,content,attr=''){
+  return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
+ }
+ function item(r){
+  const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
+  const type=view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':r.graph&&r.calc?'Vergleich':'Im Beitrag';
+  return entry(r,g,'<span class="sample" aria-hidden="true">'+(r.img||(r.calc?slider:bars))+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+r.desc+'</span></span><i aria-hidden="true">›</i>','class="result"');
+ }
+ function block(g,match){
+  const found=list.filter(r=>r.topics.includes(g)&&match(r,g));
+  if(!found.length)return '';
+  return '<div class="subject"><h3>'+A(group(groups[g].k,g),groups[g].label+' →')+'</h3>'+
+   found.map(r=>entry(r,g,r.title+'<small>'+[r.graph&&'Grafik',r.calc&&'Rechner'].filter(Boolean).join(' + ')+'</small>')).join('')+'</div>';
+ }
+ main.classList.toggle('compactList',compactList&&graphic);
+ main.innerHTML='<div class="intro">'+(graphic?'<button id="mode" type="button">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
+ (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
+ '<div id="directory"></div><div class="endlinks">'+A('einstieg','Startseite')+A('quellen','Daten & Rechenwege')+A('autor','Über Foodie')+'</div>';
+ function show(){
+  const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
+  function match(r,g){
+   const text=normalize([titles[groups[g].k],groups[g].label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
+   return words.every(w=>text.includes(w));
+  }
+  $('directory').innerHTML=Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
+   const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
+    (filter?within(k):list.filter(r=>r.k===k)).map(item).join('');
+   return html?'<section><h2>'+A(chapter(k),chapters[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
+  }).join('')||'<p role="status">Kein Eintrag gefunden. Versuche ein kürzeres Stichwort oder wähle „Alle“.</p>';
+ }
+ if(topic){
+  $('search').value=history.state?.query||'';
+  $('search').oninput=()=>{
+   history.replaceState({...history.state,query:$('search').value},'',location.href);
+   show();
+  };
+ }
+ if(graphic)$('mode').onclick=()=>{
+  compactList=!compactList;
+  main.classList.toggle('compactList',compactList);
+  $('mode').textContent=compactList?'Mit Erklärung':'Kompakt';
+ };
+ show();
+}
+const drink=document.querySelector('#abnehmen .vxdrink');
+const calcLead=document.createElement('div');
+calcLead.className='calcLead';
+calcLead.innerHTML='<h2>Wie viele Kalorien spare ich mit Wasser?</h2><p>Wähle das Getränk und die Menge, die du täglich durch Wasser ersetzen möchtest.</p>';
+drink.prepend(calcLead);
+const calcFoot=document.createElement('div');
+calcFoot.className='calcFoot';
+calcFoot.innerHTML=A('abnehmen/bilanz','Tagesbilanz ansehen →')+A('abnehmen','Alle Beispiele zum Abnehmen →')+A('quellen','Daten und Rechenwege →');
+drink.append(calcFoot);
+const articleMenu=document.createElement('nav');
+articleMenu.id='weightIndex';
+articleMenu.setAttribute('aria-label','Direkt zu den Beispielen');
+articleMenu.innerHTML='<h2>Was möchtest du vergleichen?</h2>'+
+ [['getraenk','Getränke','Kalorien pro Tag'],['brotzeit','Brotzeit','Zwei Teller vergleichen'],['volumen','Tagesmenüs','Gleiche Kalorien im Bild'],['faser','Ballaststoffe','Beilagen vergleichen'],['portion','Portionsgröße','Glykämische Last'],['bilanz','Tagesbilanz','Mehrere Änderungen']].map(([key,title,hint])=>
+ A('abnehmen/'+key,'<b>'+title+' ↘</b><span>'+hint+'</span>')).join('');
+el('abnehmen').querySelector('.lead').after(articleMenu);
+
+const charts=rows.filter(r=>r.card);
+const pager=document.createElement('div');
+pager.id='dPager';
+el('vxDetail').append(pager);
+const intro=document.createElement('div');
+intro.id='dIntro';
+document.querySelector('.vxintro').prepend(intro);
+// Die Standardbeispiele in der Galerie bleiben von persönlichen Änderungen unabhängig.
+window.foodChart=slug=>{
+ const r=entries.get('visualisierungen/'+slug);
+ if(!r)return;
+ const [title,,hint,field]=r.card;
+ const primary=el('vxFilters').querySelector('[data-v="'+field+'"]')?.closest('label');
+ if(primary)primary.classList.add('vxPrimary');
+ const changed=[...el('vxFilters').querySelectorAll('select')].some(s=>s.selectedOptions.length&&!s.selectedOptions[0].defaultSelected);
+ const heading=changed?el('vxTitle').textContent:title;
+ intro.innerHTML='<h1></h1><p></p>';
+ intro.firstChild.textContent=heading;
+ intro.lastChild.textContent=hint;
+ document.title=heading+' · Foodie';
+ const pos=charts.indexOf(r);
+ const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
+ pager.innerHTML=A(adjacent(-1).dest,'← '+adjacent(-1).title)+A(adjacent(1).dest,adjacent(1).title+' →')+
+ '<div id="related">'+A(group(r.k,r.g),'Zum Thema '+groups[r.g].label+' →')+A(chapter('grafiken')+'/'+r.k,'Grafiken zu '+chapters[r.k]+' →')+A('quellen','Quellen und Methoden →')+'</div>';
+};
+function jump(r){
+ if(!r?.target)return false;
+ const dest=el(r.target);
+ if(!dest)return false;
+ if(dest.tagName==='DETAILS')dest.open=true;
+ if(r.target==='fxCurve'){
+  document.body.classList.add('noLedger');
+  if(el('wdFactor').value==='0'){
+   el('wdFactor').value='7700';
+   el('wdFactor').dispatchEvent(new Event('change'));
+  }
+ }
+ const box=['calendar','priceQuery'].includes(dest.id)?dest:dest.hidden?el('wdFactor'):dest.closest('.panel,.fxCard,figure')||dest.closest('label')||dest;
+ reveal(box);
+ return true;
+}
+return {views,entries,groups,collection,badge,jump};
+})();

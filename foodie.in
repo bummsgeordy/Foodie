@@ -4034,6 +4034,7 @@ function display(onlyChart=false){
  }
  if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Protein?';
  markup('vxHint',view.hint);markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
+ window.foodChart?.(previews[n][0]);
 }
 // Vorschaubilder für die Startbeispiele. Zahlen stehen in den geöffneten Grafiken.
 const previews={
