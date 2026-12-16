@@ -79,6 +79,19 @@ assert.equal(guide.querySelectorAll('.door').length,4);
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
 assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,6);
+for(const a of guide.querySelectorAll('[data-tools] a')){
+ assert.equal(a.origin,w.location.origin);
+ assert.equal(a.target,'',a.href);
+}
+guide.querySelector('[data-tools="gewicht"] a').click();
+assert.equal(current(),'abnehmen');
+assert.equal(w.location.hash,'#getraenk');
+assert.match($('wdDaily').textContent,/139/);
+assert.equal(guide.querySelector('#shortcuts [aria-current]').dataset.topic,'gewicht');
+guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
+assert.equal(w.location.hash,'#kapitel/gesundheit/gewicht');
+go(paths.abnehmen+'#bilanz','abnehmen');
+$('wdFactor').value='7700';$('wdFactor').onchange();
 go('#kapitel/themen/grafiken','einstieg');
 assert.equal(guide.querySelectorAll('#directory .tools a').length,19);
 go('#kapitel/alltag/bolognese/halb','einstieg');

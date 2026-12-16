@@ -281,7 +281,10 @@ $('search').oninput=()=>{
 };
 const articles=[...shadow.querySelectorAll('article[data-view]')];
 for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live);
-for(const a of shadow.querySelectorAll('a[href^="https://"]:not([data-live])')){a.target='_blank';a.rel='noopener'}
+// Interne HTTPS-Ziele bleiben im selben Tab, damit Verlauf und Eingaben erhalten bleiben.
+for(const a of shadow.querySelectorAll('a[href^="https://"]')){
+ if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
+}
 
 function chapterPage(){
  const [raw,part,arg]=guideKey().split('/');
