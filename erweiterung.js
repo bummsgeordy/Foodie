@@ -586,4 +586,5 @@ window.foodVisit=(id,part)=>{
  document.querySelector('meta[name=description]').content=intro[id].slice(0,170);
 };
 
+/* Orientierung */
 }

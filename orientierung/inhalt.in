@@ -1,0 +1,177 @@
+<div id="compact">
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a id="context" href="#start"></a><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
+<div id="space"></div><header id="full">
+<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO Foodie</a><div class="links"><a href="#start">Start</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a></div></nav>
+<div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung">Grundlagen der Ernährung</a><a href="#gesundheit">Gesundheit</a><a href="#umwelt">Umwelt &amp; Gesellschaft</a><a href="#alltag">Umsetzung im Alltag</a></nav></div>
+<nav class="subnav" aria-label="Unterthemen" hidden></nav>
+<button id="fold" type="button">Menü schließen ↑</button></header>
+<div id="back" class="guideBack" hidden></div>
+<main id="main" tabindex="-1">
+<article data-view="start">
+<div class="welcome"><div><h1>Warum es Foodie gibt</h1>
+<p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>
+<p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p></div>
+<div><img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
+<p>Mit kurzen Erklärungen und Grafiken möchte ich zeigen, wie Ernährung, Gesundheit und Umwelt zusammenhängen. Was ändert sich zum Beispiel, wenn du in deiner Bolognese die Hälfte des Hacks durch Soja ersetzt? <a href="#alltag/bolognese/halb">Vergleiche selbst Nährwerte, Kosten und Klimabilanz.</a></p></div></div>
+<div class="doors">
+<a class="door" href="#ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Welche Nährstoffe brauchst du? Wie unterscheiden sich Ernährungsformen?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Wohlbefinden, Abnehmen, Typ‑2‑Diabetes und koronare Herzkrankheit</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article data-view="ernaehrung" hidden>
+<h1>Grundlagen der Ernährung</h1>
+<div class="lead"><p>Eine Schüssel Nudeln mit Tomatensauce lässt sich ganz unterschiedlich zubereiten. Mit Rinderhack, Sojagranulat oder einer Mischung aus beidem. Was ändert sich dadurch für deinen Körper?</p><img width="960" height="640" src="bilder/bolognese.webp" alt="Spaghetti mit einer Tomatensauce aus Pilzen, Möhren und einer krümeligen Einlage."></div>
+<h2 id="makro">Woher kommt die Energie?</h2>
+<p>Kohlenhydrate, Eiweiß und Fett sind die drei wichtigsten Energielieferanten. Sie heißen Makronährstoffe, weil wir sie in vergleichsweise großen Mengen brauchen. <a class="cite" href="#quellen/energie">[1]</a></p>
+<figure id="makrobild" style="margin-top:14px"></figure>
+<dl>
+<div id="kohlenhydrate"><dt>Kohlenhydrate</dt><dd>In Nudeln steckt vor allem Stärke. Bei der Verdauung wird sie zu Zuckerbausteinen zerlegt. Vollkornnudeln liefern zusätzlich mehr Ballaststoffe als helle Nudeln. <a class="cite" href="#quellen/energie">[1]</a> <a href="#gesundheit/diabetes">Was heißt das bei Diabetes?</a></dd></div>
+<div id="eiweiss"><dt>Eiweiß</dt><dd>Aus seinen Bausteinen, den Aminosäuren, bildet der Körper zum Beispiel Muskeln und Enzyme. Linsen, Tofu, Eier und Fleisch liefern alle Eiweiß, in unterschiedlichen Mengen. <a class="cite" href="#quellen/eiweissquellen">[2]</a> <a href="#protein">Pflanzliche und tierische Quellen vergleichen</a></dd></div>
+<div id="fette"><dt>Fett</dt><dd>Einige Fettsäuren müssen wir mit der Nahrung aufnehmen. Für die Sauce liefern Raps- oder Olivenöl mehr ungesättigte Fettsäuren als Butter. <a class="cite" href="#quellen/energie">[1]</a> <a href="#gesundheit/khk">Was bedeutet das fürs Herz?</a></dd></div>
+</dl>
+<div data-tools="makro"></div>
+<h2 id="mikro">Was brauche ich in kleinen Mengen?</h2>
+<p>Vitamine und Mineralstoffe heißen Mikronährstoffe. Sie liefern keine Energie, erfüllen aber wichtige Aufgaben. Eisen zum Beispiel hilft beim Sauerstofftransport, Calcium ist ein Baustein der Knochen. <a class="cite" href="#quellen/mikrodaten">[3]</a></p>
+<p><strong>Beim Kochen</strong> · Linsen enthalten Eisen. Vitamin C erleichtert die Aufnahme von pflanzlichem Eisen. Dazu passt ein Salat mit frischer Paprika. <a class="cite" href="#quellen/mikrodaten">[3]</a></p>
+
+<div data-tools="mikro"></div>
+<h2 id="formen">Welche Ernährungsform passt zu mir?</h2>
+<dl>
+<div><dt>Mischkost</dt><dd>Wer omnivor isst, kombiniert pflanzliche und tierische Lebensmittel. Wie oft Fleisch auf den Tisch kommt, kann sehr unterschiedlich sein.</dd></div>
+<div><dt>Vegetarisch</dt><dd>Fleisch und Fisch fallen weg. Bei der ovo-lacto-vegetarischen Variante bleiben Eier und Milchprodukte dabei. Hülsenfrüchte liefern zum Beispiel Eiweiß und Eisen.</dd></div>
+<div><dt>Vegan</dt><dd>Die Ernährung kommt ganz ohne tierische Lebensmittel aus. Vitamin B₁₂ muss über ein Präparat ergänzt werden. Besonders auf Jod, Calcium, Eisen, Eiweiß und Omega-3-Fettsäuren achten. <a class="cite" href="#quellen/formenbeleg">[4]</a></dd></div>
+</dl>
+<p>„Pflanzenbetont“ beschreibt, was den größten Teil des Essens ausmacht. Das kann auch eine Mischkost sein. Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse lassen sich auf viele Arten kombinieren. Die Auswahl der Lebensmittel zählt bei jeder Ernährungsform. <a class="cite" href="#quellen/formenbeleg">[4]</a></p>
+<p>Eine abwechslungsreiche, überwiegend pflanzliche Ernährung ist in Studien mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Sie kann auch die Umwelt entlasten. Wie viel ein Tausch bringt, hängt davon ab, welche Lebensmittel du wählst. <a class="cite" href="#quellen/tauschstudie">[5]</a> <a class="cite" href="#quellen/klimabeleg">[9]</a></p>
+<p class="note"><strong>Und wie schmeckt das?</strong> Probier einmal kräftig gebräunte Pilze in der Tomatensauce. Sie geben ihr eine herzhafte Note. Linsen oder Sojagranulat bringen Biss und können die Portion günstiger machen. <a class="cite" href="#quellen/preisbeleg">[12]</a></p>
+<div class="related"><a href="#gesundheit">Gesundheitliche Zusammenhänge</a><a href="#umwelt">Umweltbilanz</a></div>
+<div data-tools="formen"></div>
+<a class="next" href="#alltag/bolognese/halb"><small>Umsetzung im Alltag</small>Bolognese in drei Varianten kochen und vergleichen →</a>
+</article>
+<article data-view="protein" hidden>
+<div class="path"><a href="#start">Start</a> › <a href="#ernaehrung/eiweiss">Grundlagen der Ernährung</a> › <span>Eiweißquellen</span></div>
+<h1>Kann ich Fleisch durch pflanzliches Eiweiß ersetzen?</h1>
+<p>Ja. Entscheidend ist, was stattdessen auf dem Teller landet. In einer Bolognese bleibt die Eiweißmenge mit Sojagranulat fast gleich. Beim Wechsel von Gouda zu Hummus fällt sie bei gleichem Gewicht deutlich niedriger aus. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
+<figure class="photo"><img width="2172" height="724" src="eiweissquellen.webp" alt="Vier pflanzliche Eiweißquellen nebeneinander"><figcaption>Von links nach rechts siehst du rote Linsen, Tofu, Tempeh und Seitan.</figcaption></figure>
+<div data-tools="protein"></div><h2>Was spricht für einen Tausch?</h2>
+<p>Hülsenfrüchte liefern neben Eiweiß auch Ballaststoffe. Wer zum Beispiel Wurst durch Hülsenfrüchte ersetzt, hat in Beobachtungsstudien ein geringeres Risiko für Herz-Kreislauf-Erkrankungen. Andere Lebensgewohnheiten können dabei mitwirken. Der Befund lässt sich nicht auf jeden Austausch übertragen. <a class="cite" href="#quellen/tauschstudie">[5]</a></p>
+<h2>Wie ergänzen sich die Lebensmittel?</h2>
+<p>Getreide und Hülsenfrüchte enthalten die unentbehrlichen Aminosäuren in unterschiedlichen Anteilen. Sie ergänzen sich gut, etwa Reis und Bohnen oder Brot und Hummus. Auch die Auswahl über den Tag zählt. <a class="cite" href="#quellen/eiweissquellen">[2]</a></p>
+
+<h2>Was verändert sich außerdem?</h2>
+<p>Bei einem Wechsel von Milch zu einem Pflanzendrink lohnt der Blick aufs Etikett. Sind Calcium, Jod, Vitamin B₂ und B₁₂ zugesetzt? Der Eiweißgehalt allein gibt darüber keine Auskunft. <a class="cite" href="#quellen/mikrodaten">[3]</a></p>
+<div class="related"><a href="#ernaehrung/mikro">Mikronährstoffe</a><a href="#umwelt/klima">Klimabilanz</a></div>
+<a class="next" href="#alltag/brot/halb"><small>Umsetzung im Alltag</small>Gouda und Hummus auf dem Brot vergleichen →</a>
+</article>
+<article data-view="gesundheit" hidden>
+<h1>Ernährung und Gesundheit</h1>
+<div class="lead"><p>Manchmal geht es um eine Kleinigkeit, etwa den Hunger kurz nach dem Frühstück. Nach einer Diagnose fragst du dich vielleicht, welche deiner Lieblingsgerichte du weiterhin essen kannst.</p><img width="1536" height="1024" src="portionen-fruehstueck.webp" alt="Zwei Frühstücksideen mit Käsebrot und Müsli mit Banane."></div>
+<h2 id="wohlbefinden">Was tut mir im Alltag gut?</h2>
+<p>Wenn du nach dem Frühstück bald wieder Hunger hast, probier einmal Vollkornbrot mit deinem Lieblingsbelag. Vollkorn kann länger sättigen. Wie lange es dir reicht, hängt auch von der Portion ab. <a class="cite" href="#quellen/energie">[1]</a></p>
+<p>In Langzeitstudien erkranken Menschen, die viel Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse essen, seltener an Herz-Kreislauf-Erkrankungen und Typ-2-Diabetes. Die Studien beobachten ganze Ernährungsweisen. Andere Gewohnheiten können dabei ebenfalls eine Rolle spielen. <a class="cite" href="#quellen/tauschstudie">[5]</a></p>
+<div data-tools="wohlbefinden"></div>
+<h2 id="gewicht">Ich möchte abnehmen. Wo fange ich an?</h2>
+<p>Für eine Gewichtsabnahme muss der Körper über längere Zeit mehr Energie verbrauchen, als er aufnimmt. Welche Veränderung sich durchhalten lässt, ist sehr individuell. Falls du zum Essen oft Limonade trinkst, könnte Wasser mit Zitrone eine einfache erste Möglichkeit sein. <a class="cite" href="#quellen/gewichtbeleg">[6]</a></p>
+
+<div data-tools="gewicht"></div>
+<h2 id="diabetes">Kann ich bei Typ-2-Diabetes noch Nudeln essen?</h2>
+<p>Ja. Für den Blutzucker spielen die Menge und die Art der Kohlenhydrate eine Rolle. Vollkornnudeln mit Gemüse und Linsen sind eine Möglichkeit. Auch bei Vollkorn kommt es auf die Portion an. <a class="cite" href="#quellen/diabetesbeleg">[7]</a></p>
+<p>Wenn du Insulin zum Essen verwendest, müssen Kohlenhydratmenge und Insulindosis zusammenpassen. Besprich größere Änderungen mit deinem Diabetesteam.</p>
+<div class="related"><a href="#ernaehrung/kohlenhydrate">Kohlenhydrate verstehen</a><a href="#alltag/bolognese/halb">Ein Nudelgericht ansehen</a></div>
+<div data-tools="diabetes"></div>
+<h2 id="khk">Was hilft bei koronarer Herzkrankheit (KHK)?</h2>
+<p>Bei einer KHK sind Gefäße verengt, die das Herz mit Sauerstoff versorgen. Ernährung ist ein Teil der Behandlung. In einer spanischen Studie mit Menschen mit KHK traten unter einer mediterranen Ernährung im Verlauf von sieben Jahren insgesamt weniger schwere Herz-Kreislauf-Ereignisse auf als unter einer fettarmen Ernährung. <a class="cite" href="#quellen/herzbeleg">[8]</a></p>
+<p>Eine Möglichkeit für die Küche ist, Gemüse mit Olivenöl statt Butter zuzubereiten und öfter Hülsenfrüchte einzuplanen. Den Studienerfolg kann man keiner einzelnen Zutat zuschreiben.</p>
+<div class="related"><a href="#ernaehrung/fette">Fettqualität verstehen</a></div>
+<div data-tools="khk"></div><p class="note">Die Beispiele dienen der Orientierung. Bei einer Erkrankung hat die mit deinem Behandlungsteam vereinbarte Ernährung Vorrang.</p>
+<a class="next" href="#alltag/brot/halb"><small>Umsetzung im Alltag</small>Was ändert sich, wenn ich weniger Käse aufs Brot lege? →</a>
+</article>
+<article data-view="umwelt" hidden>
+<h1>Umwelt &amp; Gesellschaft</h1>
+<div class="lead"><p>Ein Brot mit Gouda oder mit Hummus? Beim Klima schneidet Hummus in unserem Beispiel günstiger ab. Beim Wasser sieht die Sache anders aus. Und wie es den Menschen geht, die die Zutaten herstellen, bleibt bei beiden offen.</p><img width="960" height="640" src="bilder/brot.webp" alt="Zwei Gurkenbrote, eines mit Gouda und eines mit Hummus."></div>
+<h2 id="klima">Warum macht die Zutat einen Unterschied?</h2>
+<p>Für Tierfutter braucht es Anbaufläche. Bei der Verdauung von Rindern entsteht außerdem Methan, ein Treibhausgas. Wer häufig Fleisch isst und einen Teil durch Hülsenfrüchte ersetzt, kann meist Emissionen und Flächenbedarf senken. <a class="cite" href="#quellen/klimabeleg">[9]</a></p>
+
+<div data-tools="klima"></div>
+<h2 id="wasser">Warum zählt, wo Wasser verbraucht wird?</h2>
+<p>Regen auf einem Feld und die Bewässerung mit knappem Grundwasser haben unterschiedliche Folgen. Der Wasserwert in dieser Grafik gewichtet deshalb den Verbrauch nach der Knappheit vor Ort. Er gibt keine Literzahl an. <a class="cite" href="#quellen/wasserbeleg">[10]</a></p>
+<figure id="belagbild" style="margin-top:15px"></figure>
+<p style="margin-top:13px">Das französische Modell vergleicht typische Produkte. Woher deine Kichererbsen kommen, wie sie angebaut wurden und welche weiteren Zutaten im Hummus stecken, kann das Ergebnis verändern.</p>
+<div class="related"><a href="#alltag/brot/ganz">Was ändert sich beim Belag noch?</a></div>
+<div data-tools="wasser"></div>
+<h2 id="arbeit">Wer hat mein Essen hergestellt?</h2>
+<img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Tomatenernte, Weide und Wildblumen am Fluss.">
+<p>Bei einer Dose Tomaten kannst du nachsehen, ob der Anbieter mehr als die Herkunft nennt. Wie werden Erntekräfte bezahlt? Wer überprüft das? Gibt es einen Weg, sich bei Problemen zu beschweren?</p>
+<p>Bei Käse kommt eine weitere Frage dazu. Wie werden die Kühe gehalten? Herkunft und Klimawerte allein geben darüber keinen Aufschluss. Für faire Bedingungen tragen auch Unternehmen und Politik Verantwortung. <a class="cite" href="#quellen/sozialbeleg">[13]</a></p>
+<p>Und was passiert am Feldrand? Wo finden Wildbienen Nahrung und andere Tiere einen Lebensraum?</p>
+
+<div data-tools="arbeit"></div>
+<h2 id="kosten">Kann ich mir das leisten?</h2>
+<p>In Modellrechnungen für Länder mit hohen Einkommen sind ausgewogene, stärker pflanzlich ausgerichtete Speisepläne häufig günstiger. Wie viel du tatsächlich ausgibst, hängt unter anderem von Preisen, Packungsgrößen und Resten ab. <a class="cite" href="#quellen/preisbeleg">[12]</a></p>
+<p>Mit den hinterlegten Schätzpreisen kostet die Sojabolognese pro Portion weniger als die Variante mit Rinderhack. Beim Wechsel von Gouda zu Hummus bleibt der Preis fast gleich.</p>
+<div data-tools="kosten"></div>
+<a class="next" href="#alltag/bolognese/ganz"><small>Umsetzung im Alltag</small>Was kostet eine Portion Bolognese? →</a>
+</article>
+<article data-view="alltag" hidden>
+<h1 id="rezepte">Umsetzung im Alltag</h1>
+<p>Wähle ein Gericht und vergleiche, was sich bei den Nährwerten, den Kosten und der Umweltbilanz ändert.</p>
+<div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
+<div class="recipe">
+<div><h2 id="recipeName"></h2>
+<p id="recipeLead"></p>
+<div id="ratios" role="group" aria-label="Anteil ersetzen" class="switch"></div>
+<div aria-live="polite" aria-atomic="true"><p id="effect"></p><p class="cost" id="cost"></p></div>
+<p class="small" style="margin-top:5px"><span id="basis">Schätzpreise für die verwendeten Zutaten vom Dezember 2026.</span> Ganze Packungen können mehr kosten. <a class="cite" href="#quellen/preisbeleg">[12]</a></p>
+</div>
+<figure><div id="chart"></div><figcaption id="caption"></figcaption></figure>
+</div>
+<div class="shop box"><div>
+<h2 style="margin-top:0">Einkaufsliste</h2>
+<label for="portions">Für wie viele Personen? </label>
+<select id="portions" aria-label="Anzahl der Portionen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<div id="ingredients" class="ingredients"></div>
+</div>
+<div>
+<h2 style="margin-top:0">So geht’s</h2><ol id="steps"></ol>
+<p class="note" id="flavour"></p>
+<h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
+</div></div>
+<h2 class="box">Mehr Ideen für deine Küche</h2><div data-tools="rezepte"></div><h2 id="tauschen">Welche Zutaten kann ich tauschen?</h2><div data-tools="tauschen"></div><h2 id="planen">Wie stelle ich Mahlzeiten zusammen?</h2><div data-tools="planen"></div><h2 id="einkaufen">Was brauche ich beim Einkauf?</h2><div data-tools="einkaufen"></div>
+
+
+<a class="next" href="#ernaehrung"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>
+</article>
+<article data-view="themen" hidden><h1>Alle Themen</h1>
+<label for="search">Direkt zu einer Frage oder einem Werkzeug</label><br><input id="search" type="search" placeholder="z. B. Kalorienrechner, Eiweiß, Wasser">
+<div class="filters" id="grafiken"><a href="#themen/grafiken">Alle 19 Grafiken</a><a href="#themen">Alle Themen anzeigen</a></div>
+<div id="directory" class="directory"></div></article>
+<article data-view="quellen" hidden>
+<h1>Quellen und Rechenwege</h1>
+<p>Hier findest du die Belege zu den vier Kapiteln. Die Rezeptideen sind Vorschläge. Studien, Empfehlungen und die Berechnungen von Foodie beantworten jeweils andere Fragen.</p>
+<p class="small">Stand · 16.12.2026 · <a data-live="quellen">Zum vollständigen Quellenverzeichnis von Foodie</a></p>
+<div id="backref" class="jump"></div>
+<h2>Grundlagen</h2>
+<section class="ref" id="energie"><h3>[1] Makronährstoffe und Vollkorn</h3>
+<p>Das Bundeszentrum für Ernährung erklärt <a href="https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/kohlenhydrate">Kohlenhydrate</a> und <a href="https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/fette">Fette</a>. Die <a href="https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/">Deutsche Gesellschaft für Ernährung (DGE)</a> nennt die Energiegehalte. Die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Empfehlungen zu Lebensmitteln</a> richten sich an gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost.</p></section>
+<section class="ref" id="eiweissquellen"><h3>[2] Eiweiß und Aminosäuren</h3><p><a href="https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/proteine">Bundeszentrum für Ernährung · Proteine</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/">DGE · Protein und unentbehrliche Aminosäuren</a>. Eiweißmenge und Aminosäuremuster sind unterschiedliche Merkmale.</p></section>
+<section class="ref" id="mikrodaten"><h3>[3] Vitamine und Mineralstoffe</h3><p>Bundeszentrum für Ernährung · <a href="https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/vitamine">Vitamine</a> und <a href="https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/mineralstoffe">Mineralstoffe und Aufnahme von Eisen</a>. DGE · <a href="https://www.dge.de/gesunde-ernaehrung/faq/eisen/">Eisen</a>, <a href="https://www.dge.de/gesunde-ernaehrung/faq/calcium/">Calcium</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/">Pflanzendrinks</a>. Anreicherung und Rezepturen variieren je nach Produkt.</p></section>
+<section class="ref" id="formenbeleg"><h3>[4] Ernährungsformen</h3><p><a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE · Pflanzenbetonte Ernährung</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">DGE · Vegane Ernährung und Vitamin B₁₂</a>. Die Übersicht orientiert sich an gesunden Erwachsenen. Für Schwangerschaft, Stillzeit, Kinder und ältere Menschen gelten besondere Überlegungen.</p></section>
+<h2>Gesundheit</h2>
+<section class="ref" id="tauschstudie"><h3>[5] Langfristige Ernährungsweisen</h3><p><a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE · Zusammenfassung auf Seite 3</a> und <a href="https://pubmed.ncbi.nlm.nih.gov/40789787/">Übersicht zu Typ-2-Diabetes</a>. Die Auswahl der Lebensmittel ist entscheidend. <a href="https://link.springer.com/article/10.1186/s12916-023-03093-1">Neuenschwander und Team, 2023</a> untersuchten unter anderem den rechnerischen Tausch von verarbeitetem Fleisch gegen Hülsenfrüchte in Beobachtungsstudien. Die Studien zeigen Zusammenhänge. Sie können den Effekt einer einzelnen Mahlzeit nicht vorhersagen. Das Team nennt eine Finanzierung durch die Alpro Foundation.</p></section>
+<section class="ref" id="gewichtbeleg"><h3>[6] Gewichtsabnahme</h3><p><a href="https://www.gesundheitsinformation.de/programme-und-medikamente-zum-abnehmen.html">IQWiG · Programme zum Abnehmen</a> und <a href="https://www.nice.org.uk/guidance/ng246/chapter/Physical-activity-and-diet">NICE NG246 · Abschnitt 1.16</a>. Die Aussagen beziehen sich auf Erwachsene mit Übergewicht oder Adipositas. Ein Getränketausch ist ein Beispiel ohne Abnehmversprechen.</p></section>
+<section class="ref" id="diabetesbeleg"><h3>[7] Typ-2-Diabetes</h3><p><a href="https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html">diabinfo · Abschnitt 3 zu Kohlenhydraten</a>. Einzelne Lebensmittel erlauben keine verlässliche Vorhersage des persönlichen Blutzuckerverlaufs oder der nötigen Insulindosis.</p></section>
+<section class="ref" id="herzbeleg"><h3>[8] Koronare Herzkrankheit</h3><p>IQWiG · <a href="https://www.gesundheitsinformation.de/koronare-herzkrankheit-khk.html">Krankheitsbild</a> und <a href="https://www.gesundheitsinformation.de/was-kann-ich-selbst-fuer-herz-und-gefaesse-tun.html">Ernährung und Fettqualität</a>. In der randomisierten <a href="https://pubmed.ncbi.nlm.nih.gov/35525255/">CORDIOPREV-Studie, 2022</a> erreichten 87 von 502 Personen unter mediterraner Ernährung und 111 von 500 unter fettarmer Ernährung den kombinierten Endpunkt, etwa Herzinfarkt, Schlaganfall oder einen Eingriff zur Wiederherstellung der Durchblutung. Beide Gruppen wurden ernährungsfachlich betreut. Die Studie fand an einem Zentrum statt. Rund 83 % waren Männer. Sie untersuchte Menschen mit bereits bestehender KHK.</p></section>
+<h2>Umwelt, Lebensmittel und Kosten</h2>
+<section class="ref" id="klimabeleg"><h3>[9] Treibhausgase und Flächenbedarf</h3><p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt · Tierhaltung</a> und <a href="https://pubmed.ncbi.nlm.nih.gov/37474804/">Scarborough und Team, 2023</a>. Die britische Studie verknüpft Ernährungsdaten mit Ökobilanzen. Für die Beispiele mit Fleisch nutzt Foodie <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">ifeu 2020, Seiten 13–14</a> für Deutschland, Bezugsjahr 2019, bis zum Einzelhandel. Bei der Hähnchenbrust steht der Durchschnittswert für Hähnchen.</p></section>
+<section class="ref" id="wasserbeleg"><h3>[10] Wasser und Brotbelag</h3><p><a href="https://pubmed.ncbi.nlm.nih.gov/31756252/">Harris und Team, 2020</a> unterscheiden Regenwasser von Oberflächen- und Grundwasser. Unsere Grafik nutzt für beide Beläge den französischen Datensatz AGRIBALYSE 3.2 der ADEME. Je kg haben <a href="https://agribalyse.ademe.fr/app/aliments/12736">Gouda</a> und <a href="https://agribalyse.ademe.fr/app/aliments/25621">Hummus</a> Klimawerte von 6,37 und 1,11 kg CO₂e. Der knappheitsgewichtete Wasserindikator liegt bei 0,861 und 1,27 m³ depriv. je kg. Diese Werte werden getrennt von deutschen Klimadaten verwendet.</p></section>
+<section class="ref" id="rezeptdaten"><h3>[11] Was die Grafiken vergleichen</h3><p>Max Rubner-Institut · <a href="https://blsdb.de/download">Bundeslebensmittelschlüssel 4.0, 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Die Angaben je 100 g wurden für die Rezeptmengen neu berechnet. <a href="https://github.com/bummsgeordy/Foodie/blob/b6f2603/LEBENSMITTEL.md">Lebensmittel und Einzelnachweise</a>.</p>
+<p>Für die Energieanteile werden die Gramm Kohlenhydrate und Eiweiß mit je vier, Fett mit neun Kilokalorien multipliziert und auf die Summe dieser drei Beiträge bezogen. Ballaststoffe sind nicht eingerechnet. Die Aufteilung ist eine Näherung für ein Rezept und keine Empfehlung.</p>
+<p>Die Balken für den Tausch vergleichen je Portion 110 g rohes Hack mit 45 g trockenem Sojagranulat, 120 g rohe Hähnchenbrust mit 120 g Tofu oder je 30 g Belag. Beim halben Tausch zählt je die Hälfte der beiden Mengen. Jede Zeile beginnt bei null und hat eine eigene Skala. Die übrigen Zutaten bleiben gleich. Die Grafiken geben keine Gesamtbilanz der Gerichte an.</p>
+<p>Die Kochideen stehen im <a data-live="gerichte">Rezeptvergleich</a>. Für den sicheren Umgang mit Geflügel siehe <a href="https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/">Bundesinstitut für Risikobewertung</a>.</p></section>
+<section class="ref" id="preisbeleg"><h3>[12] Preisbeispiele</h3><p><a href="https://pubmed.ncbi.nlm.nih.gov/34715058/">Springmann und Team, 2021</a> modellierten verschiedene Speisepläne. Die Ergebnisse unterscheiden sich zwischen Ländern. Foodie verwendet eigene <a href="https://github.com/bummsgeordy/Foodie/blob/b6f2603/QUELLEN.md#preisquellen">Beispielpreise vom 12. und 13. Dezember 2026</a>. Jede Menge in kg wird mit dem Grundpreis multipliziert, erst die Summe gerundet. Die Kosten umfassen nur die Zutaten. Eigene Preise im Preisrechner ersetzen die Beispielpreise für die Kostenberechnung.</p></section>
+<section class="ref" id="sozialbeleg"><h3>[13] Gesellschaft und Tierwohl</h3><p>Das <a href="https://doi.org/10.12767/buel.vi230.308">Gutachten des Wissenschaftlichen Beirats für Agrarpolitik, Ernährung und gesundheitlichen Verbraucherschutz</a> berücksichtigt soziale Mindeststandards, Gesundheit, Umwelt und Tierwohl. Die Fragen im Text sind Anregungen zur Prüfung. Es liegen keine Angaben zu den konkreten Betrieben der Beispielrezepte vor.</p></section>
+</article></main>
+<footer><a href="#start">Startseite</a><a href="#themen">Alle Themen</a><a href="#quellen">Quellen</a><a data-live="autor">Über mich</a><a data-live="atlas">Alle Daten</a><a data-live="einstieg/wissen">Fragen aus dem Alltag</a><a data-live="einstieg/ausprobieren">Schneller Vergleich</a><button type="button" class="sharePage">Seite teilen</button><p class="fxSources">Die <a data-live="quellen">Quellen und Rechenwege</a> findest du auch bei den einzelnen Themen.</p><p>Illustration und Rezeptbilder wurden mit KI erstellt. Die Bilder zeigen Serviervorschläge. Die Mengen stehen in der Einkaufsliste.</p><p>Konzept und Redaktion von <a href="https://github.com/bummsgeordy">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen ohne individuelle medizinische Beratung.</p></footer>

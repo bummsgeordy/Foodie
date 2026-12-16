@@ -23,6 +23,14 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('src="brotzeit.webp"', 'src="${homeURL.href}brotzeit.webp"')
  .replace('src="qr-', 'src="${homeURL.href}qr-')
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
+// In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
+const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
+const guideStyle=read('orientierung/ansicht.css');
+const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replaceAll('@@LOGO',logo);
+const guide=read('orientierung/wegweiser.js')
+ .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
+ .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
+script=script.replace('/* Orientierung */',()=>guide);
 const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.stringify(publicURL)+';\n'+read('router.js')+'\ndocument.body.innerHTML='+JSON.stringify(shell)+';\n'+script+'\nupgradeLinks(document.body);\n})();';
 new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
@@ -61,10 +69,22 @@ async function run(){
  const el=document.querySelector('main>section:not([hidden])');
  if(el?.id!==id||!el.querySelector('h1'))throw Error('Abschnitt fehlt: '+id+' / '+el?.id);
  const copy=el.cloneNode(true);
- // Die statische Startseite enthält auch die Wissensfragen, jedoch keine inaktiven Schalter.
  if(id==='einstieg'){
-  copy.querySelector('#learn').hidden=false;
-  copy.querySelectorAll('.ways,#mealChoices,#quickLevels,.toDish').forEach(n=>n.remove());
+  const view=document.getElementById('orientation').shadowRoot;
+  const start=view.querySelector('[data-view="start"]').outerHTML;
+  const footer=view.querySelector('footer').cloneNode(true);
+  footer.querySelector('button').remove();
+  const nav=view.querySelector('header').cloneNode(true);
+  nav.querySelector('#fold').remove();
+  // Ohne Skript führen die Kapitel auf die statisch erzeugten Fachseiten.
+  const snapshot=document.createElement('div');
+  snapshot.innerHTML=nav.outerHTML+'<main>'+start+'</main>'+footer.outerHTML;
+  const fallback={start:'',themen:paths.visualisierungen,quellen:paths.quellen,ernaehrung:paths.ernaehrung,
+   gesundheit:paths.gesundheit,umwelt:paths.umwelt,alltag:paths.alltag,'alltag/bolognese/halb':paths.klein};
+  for(const a of snapshot.querySelectorAll('a[data-route]'))a.href=site+(fallback[a.dataset.route]||'');
+  for(const a of snapshot.querySelectorAll('a[data-live^="einstieg/"]'))a.href=site+paths.klein;
+  const body=snapshot.innerHTML.replaceAll(site,'./');
+  return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
  }
  const controls=el.querySelectorAll('select');
  copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
@@ -78,7 +98,10 @@ async function run(){
  },{id,site,lead});
  if(/NaN|\[object Object\]|undefined|localhost:7123/.test(body))throw Error('Ungültiger Inhalt '+id+': '+body.match(/.{0,50}(NaN|\[object Object\]|undefined|localhost:7123).{0,55}/)?.[0]);
 
- put(p||'index.html',head(lead,title,desc,publicURL+p)+body+'</body></html>\n');
+ const opening=head(lead,title,desc,publicURL+p);
+ const startCSS=guideStyle.replaceAll(':host','body');
+ const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
+ put(p||'index.html',pageHead+body+'</body></html>\n');
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}

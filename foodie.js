@@ -798,6 +798,7 @@ function route(){
  if(window.foodVisit)window.foodVisit(id,part);
  const title=id==='gerichte'&&window.pageReady?page[1]+' · '+$('dishTitle').textContent:page[1];
  document.title=id==='einstieg'?'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title+' · Foodie';
+ if(window.showFoodie?.(id,part))return;
  if(target){
   if(target.id==='calendar')target.open=true;
   target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});
@@ -2563,7 +2564,11 @@ function toggle(open){
 }
 $('vxToggle').onclick=()=>toggle($('vxToggle').getAttribute('aria-expanded')!=='true');
 
-return {open,draw,cfg,order,frontier,data,choose,recipe};
+function thumbs(){
+ const mini=thumbnails();
+ return Object.fromEntries(order.map(n=>[previews[n][0],'<svg aria-hidden="true" viewBox="0 0 116 74">'+mini[n]+'</svg>']));
+}
+return {open,draw,cfg,order,frontier,data,choose,recipe,thumbs};
 })();
 
 const weightPage=(()=>{
@@ -3542,6 +3547,881 @@ window.foodVisit=(id,part)=>{
  $('fxQuery').value='';$('fxQuery').oninput();
  document.querySelector('meta[name=description]').content=intro[id].slice(0,170);
 };
+
+// Die Einführungen teilen Daten, Preise, Diagramme und Verlauf mit den Fachseiten.
+(()=>{
+document.getElementById('staticStart')?.remove();
+const host=document.createElement('div');
+host.id='orientation';
+document.body.prepend(host);
+const shadow=host.attachShadow({mode:'open'});
+shadow.innerHTML="<style>*{box-sizing:border-box}\n:host{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}\n:host{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}\n[hidden]{display:none!important}\na{color:var(--green);text-underline-offset:.2em;text-decoration-thickness:1px}\na:hover{text-decoration:underline;text-decoration-thickness:2px}\n:focus-visible{outline:3px solid #a25429;outline-offset:3px}\nmain:focus,[tabindex=\"-1\"]:focus{outline:none}\nheader{position:sticky;top:0;background:#fff;z-index:30;border-bottom:1px solid var(--line)}\nnav,.brand,.links{display:flex;align-items:center}\nnav,main,footer{max-width:calc(var(--wide) + 48px);margin:auto;padding-inline:24px}\nnav{justify-content:space-between;gap:12px;min-height:var(--head)}\n.brand{gap:7px;letter-spacing:-.055em;font-size:1.42rem;font-weight:740;text-decoration:none}\n.links{gap:24px}.links a{text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;color:#36424f;font-weight:570;font-size:.96rem}\n.links a[aria-current]{color:var(--green);border-color:var(--green)}\nmain{padding-top:27px;padding-bottom:38px;min-height:70vh}\narticle{max-width:740px;margin:auto}article[data-view=\"start\"],article[data-view=\"alltag\"]{max-width:none}\nh1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.19;color:var(--ink);letter-spacing:-.032em;text-wrap:balance}\nh1{font-size:clamp(1.75rem,4vw,2.24rem);margin-bottom:13px}\nh2{font-size:1.41rem;margin:30px 0 10px}\nh3{font-size:1.1rem;margin:18px 0 5px}\np{text-wrap:pretty;max-width:71ch}p+p{margin-top:11px}\nsmall,.small,.path,.ref,footer,figcaption{font-size:.91rem;line-height:1.48;color:var(--muted)}\n.path{padding:0 0 17px;display:flex;gap:.45em;flex-wrap:wrap;align-items:baseline}\n.path a{text-decoration:none}.path a:hover{text-decoration:underline}\n.welcome h1{font-weight:600;letter-spacing:-.04em;font-size:clamp(1.7rem,3.8vw,2.15rem)}\n.welcome p{max-width:61ch}\n.doors{border-top:1px solid #d3d9df}\n.door{display:grid;grid-template-columns:48px 1fr 24px;gap:16px;align-items:center;padding:17px 5px;border-bottom:1px solid var(--line);text-decoration:none}\n.door:hover{text-decoration:none;background:#f5f7f9}\n.door strong{font-size:1.19rem;line-height:1.24;letter-spacing:-.02em;color:var(--green);display:block;margin-bottom:3px}\n.door small{display:block;color:#44515c;font-size:1rem}\n.door>span:last-child{font-size:1.45rem;font-weight:400}\n.symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#e8f2de}\n.door:nth-child(2) .symbol{background:#fae9df;color:#914129}\n.door:nth-child(3) .symbol{background:#e4f0ef;color:#22645d}\n.door:nth-child(4) .symbol{background:#faefce;color:#836015}\n.symbol svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}\n.toc,.related,.switch,.jump{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}\n.toc{margin:15px 0 22px;padding:10px 0;border-block:1px solid var(--line);font-size:.94rem}\n.related,.jump{margin-top:11px;font-size:.94rem}\n.related a,.jump a,.toc a{padding:3px 0;font-weight:570}\n.cite{font-size:.8rem;margin-left:4px;vertical-align:.12em;font-weight:620;white-space:nowrap}\ndl{margin-top:15px}dl>div{display:grid;grid-template-columns:25% 1fr;gap:14px;border-top:1px solid var(--line);padding:11px 0}\ndt{font-weight:650;color:var(--ink)}dd a{font-size:.94rem}\n.note{padding:13px 18px;background:var(--pale);border-radius:11px;margin-top:16px}\n.note h3{margin:0 0 6px}\n.box{border-top:1px solid var(--line);padding-top:20px;margin-top:23px}\n.next{display:block;margin-top:24px;border-top:1px solid #b6cbbb;padding:17px 0 0;text-decoration:none;font-weight:620}\n.next small{display:block;font-weight:430;margin-bottom:4px}\n.ref{padding:14px 0;border-top:1px solid var(--line)}\n.ref h3{font-size:1rem;margin:0 0 4px;letter-spacing:0}\n.ref p+p{margin-top:5px}\n.ref:target,.ref.focused{background:#eaf2df;box-shadow:0 0 0 8px #eaf2df}\n.ref a{display:inline-block;padding:3px 0}\nfooter{padding-block:17px 30px;border-top:1px solid var(--line)}\nfooter>a{margin-right:16px;display:inline-block;padding:6px 0}\nfooter p{margin-top:5px;font-size:.84rem}\n.switch{gap:8px;margin:17px 0}\n.switch a,.pill{min-height:43px;padding:10px 18px;line-height:1.2;font-family:inherit;font-weight:610;font-size:.96rem;text-align:center;border-radius:24px;border:1px solid #a7bdac;color:var(--green);background:#fff;text-decoration:none;cursor:pointer}\n.switch a[aria-current],.pill[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}\n.recipe{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:start}\n.recipe h2{margin-top:0}.recipe .switch{margin:12px 0}\n.recipe .switch a{padding-inline:13px}\nfigure{background:var(--pale);border-radius:14px;padding:17px 18px}\nfigcaption{margin-top:9px;font-size:.85rem}\ntable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.89rem;line-height:1.23}\nth{font-weight:630;overflow-wrap:anywhere;hyphens:auto}\ntr>*{padding:9px 5px}tr th:first-child{text-align:left;padding-left:0;width:38%;font-weight:510}\ntd i{display:block;width:100%;height:10px;background:#d9e3da;border-radius:3px;overflow:hidden}\ntd b{display:block;height:100%;background:#237454}\n.eco td b{background:#296989}\ntd:nth-child(2) b{background:#687e74}\ntbody tr.boundary{border-top:1px solid #bed3c1}\ntd.active,th.active{background:#fff;border-inline:1px solid #bfd2bd}\nth.active{border-top:2px solid #146147}\n.shop{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:start}\n.shop h3{margin-top:12px}\n.cost{color:#14563c;margin-top:12px;font-size:1rem;font-weight:640}\nol{padding-left:22px;margin:8px 0}li{margin:6px 0}\nselect,input{font:inherit;color:var(--ink);background:white;border:1px solid #9ab6a7;padding:8px;border-radius:8px}\ninput[type=search]{width:100%;max-width:480px;margin:6px 0}\n.ingredients label{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);min-height:40px}\n.ingredients input{accent-color:var(--green);width:18px;height:18px;flex:none}\n.ingredients input:checked+span{text-decoration:line-through;color:var(--muted)}\n.ingredients b{font-size:.96rem;font-weight:590;white-space:nowrap;margin-left:auto}\n.directory a{display:block;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}\n.directory a:hover{text-decoration:underline}\n.mini{display:flex;align-items:center;gap:3px;min-height:20px;border-radius:5px;overflow:hidden;margin:12px 0 5px}\n.mini span{height:20px}.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:.87rem}\n.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}\n@media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h2{margin-top:14px}}\n@media(max-width:570px){\n:host{--head:55px}:host{font-size:1rem;line-height:1.44}nav,main,footer{padding-inline:17px}main{padding-top:18px}\n.brand{font-size:1.15rem;gap:4px}.brand svg{width:28px;height:28px}.links{gap:14px}.links a{font-size:.88rem}\n.welcome h1{font-size:1.56rem}\n.door{grid-template-columns:35px 1fr 17px;gap:10px;padding:14px 0}\n.door strong{font-size:1.08rem}.door small{font-size:.94rem;line-height:1.38}.symbol{width:35px;height:35px}.symbol svg{width:21px;height:21px}\nh1{font-size:1.66rem}h2{font-size:1.26rem;margin-top:24px}.toc{gap:6px 14px}.switch{gap:5px}.switch a,.recipe .switch a{flex:auto;font-size:.9rem;padding-inline:9px}\nfigure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.9rem)}tr>*{padding:8px 4px}\n}\n@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.door{grid-template-columns:1fr 16px}.symbol{display:none}main,footer{padding-inline:14px}}\n\n.chapters{background:#fff;border-top:1px solid #e8ebee}\n.chapters nav{min-height:0;gap:0;justify-content:space-between}\n.chapters a{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 12px;min-height:44px;line-height:1.25;color:#363f49;font-size:.96rem;font-weight:540;text-decoration:none;text-wrap:balance}\n.chapters a:hover{background:#f4f6f7}\n.chapters a[aria-current]{background:#f5f7f8;box-shadow:inset 0 -3px var(--green);font-weight:690;color:#114b35}\n.chapters a:focus-visible{outline-offset:-3px}\n.welcome{display:grid;grid-template-columns:1.18fr 1fr;gap:40px;align-items:center;margin:10px 0 28px}\n.landscape{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:12px;border-radius:11px}\n.welcome a{font-weight:600}\n.lead{display:grid;grid-template-columns:1fr 31%;align-items:center;gap:20px}\n.lead img{width:100%;height:auto;border-radius:12px}\n.photo{padding:0;background:none;margin:17px 0}\n.photo img{width:100%;height:auto;display:block;border-radius:10px}\n.photo figcaption{margin-top:5px}\n#dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0 23px}\n#dishes a{padding:0;border-radius:12px;overflow:hidden;font-size:1rem}\n#dishes img{width:100%;height:clamp(72px,15vw,120px);object-fit:cover;display:block}\n#dishes span{display:block;padding:9px 0}\n#dishes a:hover{box-shadow:0 0 0 2px var(--green)}\n#dishes a[aria-current]{box-shadow:0 0 0 1px var(--green)}\n@media(max-width:850px){.chapters a{font-size:.89rem;padding-inline:7px}.welcome{gap:26px}}\n@media(max-width:760px){\n .chapters nav{display:grid;grid-template-columns:1fr 1fr;padding-inline:8px}\n .chapters a{padding:5px 3px;min-height:40px;align-self:stretch}\n .chapters a:nth-child(-n+2){border-bottom:1px solid var(--line)}\n .welcome{display:block;margin:0 0 21px}\n .welcome p{max-width:none}\n .welcome .landscape{max-width:450px;width:100%;margin:12px auto}\n .lead{gap:13px}\n}\n@media(max-width:570px){\n .chapters a{font-size:.86rem}\n .lead{display:block}\n .lead img{object-fit:cover;aspect-ratio:2.6;margin:13px 0 0}\n #dishes{gap:7px;margin:13px 0 18px}\n #dishes a{font-size:.88rem}\n #dishes span{padding:7px 0}\n}\n@media(max-width:380px){.chapters a{font-size:.8rem}#dishes a{font-size:.8rem}}\n\n.subnav{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:4px}\n.subnav a{text-align:center;text-decoration:none;padding:7px 2px;line-height:1.26;border-radius:7px;display:grid;align-content:center;align-self:stretch}\n.subnav b{font-size:.94rem;color:#253744;font-weight:625}\n.subnav span{font-size:.81rem;color:#52606b;margin-top:3px}\n.subnav a:is(:hover,[aria-current]){background:#f3f5f7;text-decoration:none}\n.subnav a[aria-current] b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}\n.subnav a:focus-visible{outline-offset:-2px}\n@media(max-width:760px){\n .subnav{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}\n .subnav a{padding:4px 1px}\n .subnav b{font-size:.84rem}\n .subnav span{font-size:.755rem;margin-top:1px}\n}\n@media(max-width:370px){.subnav span{font-size:.69rem}.subnav b{font-size:.79rem}}\n@media(max-height:620px){.subnav span{display:none}.subnav a{min-height:34px}.subnav{gap:0}.chapters a{min-height:33px;padding-block:3px}:host{--head:46px}}\n\n.tools{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:17px}\n.tools a{border-top:1px solid var(--line);display:grid;align-items:center;grid-template-columns:64px 1fr 14px;gap:11px;padding:13px 0;text-decoration:none}\n.tools a:hover b{text-decoration:underline}\n.tools a:hover{background:#f5f7f9}\n.tools b{display:block;font-size:1rem;font-weight:640;line-height:1.24}\n.tools small{display:block;font-size:.885rem;line-height:1.39;color:#424f59;margin-top:4px}\n.tools svg,.tools img{display:block;width:100%;height:auto;border-radius:7px}\n.tools svg{background:#f5f7f9;padding:4px}\n.tools a>span:last-child{font-size:1rem;text-align:right}\n.tools+.next{margin-top:12px}\nh2[id]{border-top:1px solid var(--line);padding-top:18px}\n.guide{font-size:.92rem;margin:12px 0 0}.guide a{font-weight:550}.guide+h2[id]{margin-top:17px}\n.directory .tools{margin:0}.directory .tools a{border-bottom:0}.directory .tools a:hover{text-decoration:none}\n.filters{display:flex;flex-wrap:wrap;column-gap:18px;font-size:.95rem}.filters a{padding:7px 0}\n#recipeName{border:0;padding:0}\n.directory h3 a{padding-bottom:5px;border:none}\n.directory h3{margin-top:15px}\n@media(max-width:700px){.tools{grid-template-columns:1fr;gap:0}.tools a{padding:11px 0;grid-template-columns:59px 1fr 16px}.tools small{font-size:.86rem}.tools b{font-size:.96rem}}\n\n:host{display:contents;letter-spacing:normal}\nheader{box-shadow:0 2px 6px #17304706}\n.chapters a[aria-current]{background:white}\n.door strong{color:var(--ink)}\n.door:hover strong{color:var(--green)}\n.subnav a[aria-current] b{color:var(--green)}\n.guideBack{margin:12px auto 0;padding-inline:16px;width:min(100%,1232px);font-size:.92rem;color:var(--muted)}\nbutton{font:inherit;color:var(--green);cursor:pointer}\n#compact,#fold{display:none}\n@media(max-width:760px),(max-height:520px) and (max-width:1024px){\n /* Die volle Kopfzeile reserviert ihren Platz. Beim Wechsel verschiebt sich der Text nicht. */\n #compact{position:fixed;inset:0 0 auto;z-index:31;background:#fff;border-bottom:1px solid #dfe4e9;box-shadow:0 2px 8px #18394a0a;visibility:hidden;display:block}\n #compact .line{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px}\n #compact .line>a{display:flex;align-items:center;color:var(--ink);font-weight:655;letter-spacing:-.02em;text-decoration:none;font-size:.95rem;min-height:42px}\n #compact svg{width:26px;height:26px}\n #compact button,#fold{border:none;background:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:.89rem;font-weight:600;margin-left:auto;padding:0 4px}\n #compact button::before{content:\"\";width:15px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px}\n #compact nav{display:flex;gap:0;min-height:0;padding:0 4px;max-width:none;flex-wrap:wrap}\n #compact nav a{flex:auto;min-width:0;min-height:40px;padding:4px;display:grid;place-items:center;font-size:clamp(.77rem,3.55vw,.9rem);font-weight:535;text-decoration:none;line-height:1.2;color:#394651;text-align:center}\n #compact nav a[aria-current]{color:var(--green);font-weight:720;box-shadow:inset 0 -3px var(--green)}\n #compact nav a:focus-visible{outline-offset:-3px}\n :host([data-small]) #compact{visibility:visible}\n :host([data-small]) header{visibility:hidden}\n #fold{display:none}\n :host([data-open]) header{box-shadow:0 8px 18px #1223391f;max-height:90dvh;overflow-y:auto}\n :host([data-open]) #fold{display:flex;margin:0 auto;width:100%;border-top:1px solid var(--line);font-size:.85rem}\n :host([data-open]) header{position:fixed;inset:0 0 auto}\n :host([data-open]) #space{height:var(--expanded)}\n}\n@media print{header,#compact,.guideBack{display:none!important}}\n\nfooter .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}\n@media(hover:hover){.links a:hover{color:var(--green);border-color:var(--green)}}\n@media(max-width:350px){#context{font-size:.87rem!important}}\n</style><div id=\"compact\">\n<div class=\"line\"><a href=\"#start\" aria-label=\"Foodie – Startseite\"><svg width=\"37\" height=\"37\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" rx=\"13\" fill=\"#125740\"/><path d=\"M19 30Q6 29 7 15Q20 15 19 30\" fill=\"#ebf2b0\"/><path d=\"M21 29Q17 10 33 8Q35 24 21 29\" fill=\"#b1da79\"/><path d=\"M19 31 12 21M20 31 28 15\" fill=\"none\" stroke=\"#125740\" stroke-width=\"1.6\"/></svg></a><a id=\"context\" href=\"#start\"></a><button type=\"button\" aria-controls=\"full\" aria-expanded=\"false\" id=\"expand\">Menü</button></div>\n<nav id=\"shortcuts\" aria-label=\"Schnellnavigation\"></nav></div>\n<div id=\"space\"></div><header id=\"full\">\n<nav aria-label=\"Hauptnavigation\"><a class=\"brand\" href=\"#start\" aria-label=\"Foodie – Startseite\"><svg width=\"37\" height=\"37\" viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" rx=\"13\" fill=\"#125740\"/><path d=\"M19 30Q6 29 7 15Q20 15 19 30\" fill=\"#ebf2b0\"/><path d=\"M21 29Q17 10 33 8Q35 24 21 29\" fill=\"#b1da79\"/><path d=\"M19 31 12 21M20 31 28 15\" fill=\"none\" stroke=\"#125740\" stroke-width=\"1.6\"/></svg> Foodie</a><div class=\"links\"><a href=\"#start\">Start</a><a href=\"#themen\">Themen</a><a href=\"#quellen\">Quellen</a></div></nav>\n<div class=\"chapters\"><nav aria-label=\"Kapitel\"><a href=\"#ernaehrung\">Grundlagen der Ernährung</a><a href=\"#gesundheit\">Gesundheit</a><a href=\"#umwelt\">Umwelt &amp; Gesellschaft</a><a href=\"#alltag\">Umsetzung im Alltag</a></nav></div>\n<nav class=\"subnav\" aria-label=\"Unterthemen\" hidden></nav>\n<button id=\"fold\" type=\"button\">Menü schließen ↑</button></header>\n<div id=\"back\" class=\"guideBack\" hidden></div>\n<main id=\"main\" tabindex=\"-1\">\n<article data-view=\"start\">\n<div class=\"welcome\"><div><h1>Warum es Foodie gibt</h1>\n<p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>\n<p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p></div>\n<div><img class=\"landscape\" width=\"1600\" height=\"533\" src=\"bilder/umwelt.webp\" alt=\"Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.\">\n<p>Mit kurzen Erklärungen und Grafiken möchte ich zeigen, wie Ernährung, Gesundheit und Umwelt zusammenhängen. Was ändert sich zum Beispiel, wenn du in deiner Bolognese die Hälfte des Hacks durch Soja ersetzt? <a href=\"#alltag/bolognese/halb\">Vergleiche selbst Nährwerte, Kosten und Klimabilanz.</a></p></div></div>\n<div class=\"doors\">\n<a class=\"door\" href=\"#ernaehrung\"><span class=\"symbol\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6\"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Welche Nährstoffe brauchst du? Wie unterscheiden sich Ernährungsformen?</small></span><span aria-hidden=\"true\">→</span></a>\n<a class=\"door\" href=\"#gesundheit\"><span class=\"symbol\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5\"/></svg></span><span><strong>Gesundheit</strong><small>Wohlbefinden, Abnehmen, Typ‑2‑Diabetes und koronare Herzkrankheit</small></span><span aria-hidden=\"true\">→</span></a>\n<a class=\"door\" href=\"#umwelt\"><span class=\"symbol\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z\"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden=\"true\">→</span></a>\n<a class=\"door\" href=\"#alltag\"><span class=\"symbol\"><svg viewBox=\"0 0 24 24\"><path d=\"M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8\"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden=\"true\">→</span></a>\n</div>\n</article>\n<article data-view=\"ernaehrung\" hidden>\n<h1>Grundlagen der Ernährung</h1>\n<div class=\"lead\"><p>Eine Schüssel Nudeln mit Tomatensauce lässt sich ganz unterschiedlich zubereiten. Mit Rinderhack, Sojagranulat oder einer Mischung aus beidem. Was ändert sich dadurch für deinen Körper?</p><img width=\"960\" height=\"640\" src=\"bilder/bolognese.webp\" alt=\"Spaghetti mit einer Tomatensauce aus Pilzen, Möhren und einer krümeligen Einlage.\"></div>\n<h2 id=\"makro\">Woher kommt die Energie?</h2>\n<p>Kohlenhydrate, Eiweiß und Fett sind die drei wichtigsten Energielieferanten. Sie heißen Makronährstoffe, weil wir sie in vergleichsweise großen Mengen brauchen. <a class=\"cite\" href=\"#quellen/energie\">[1]</a></p>\n<figure id=\"makrobild\" style=\"margin-top:14px\"></figure>\n<dl>\n<div id=\"kohlenhydrate\"><dt>Kohlenhydrate</dt><dd>In Nudeln steckt vor allem Stärke. Bei der Verdauung wird sie zu Zuckerbausteinen zerlegt. Vollkornnudeln liefern zusätzlich mehr Ballaststoffe als helle Nudeln. <a class=\"cite\" href=\"#quellen/energie\">[1]</a> <a href=\"#gesundheit/diabetes\">Was heißt das bei Diabetes?</a></dd></div>\n<div id=\"eiweiss\"><dt>Eiweiß</dt><dd>Aus seinen Bausteinen, den Aminosäuren, bildet der Körper zum Beispiel Muskeln und Enzyme. Linsen, Tofu, Eier und Fleisch liefern alle Eiweiß, in unterschiedlichen Mengen. <a class=\"cite\" href=\"#quellen/eiweissquellen\">[2]</a> <a href=\"#protein\">Pflanzliche und tierische Quellen vergleichen</a></dd></div>\n<div id=\"fette\"><dt>Fett</dt><dd>Einige Fettsäuren müssen wir mit der Nahrung aufnehmen. Für die Sauce liefern Raps- oder Olivenöl mehr ungesättigte Fettsäuren als Butter. <a class=\"cite\" href=\"#quellen/energie\">[1]</a> <a href=\"#gesundheit/khk\">Was bedeutet das fürs Herz?</a></dd></div>\n</dl>\n<div data-tools=\"makro\"></div>\n<h2 id=\"mikro\">Was brauche ich in kleinen Mengen?</h2>\n<p>Vitamine und Mineralstoffe heißen Mikronährstoffe. Sie liefern keine Energie, erfüllen aber wichtige Aufgaben. Eisen zum Beispiel hilft beim Sauerstofftransport, Calcium ist ein Baustein der Knochen. <a class=\"cite\" href=\"#quellen/mikrodaten\">[3]</a></p>\n<p><strong>Beim Kochen</strong> · Linsen enthalten Eisen. Vitamin C erleichtert die Aufnahme von pflanzlichem Eisen. Dazu passt ein Salat mit frischer Paprika. <a class=\"cite\" href=\"#quellen/mikrodaten\">[3]</a></p>\n\n<div data-tools=\"mikro\"></div>\n<h2 id=\"formen\">Welche Ernährungsform passt zu mir?</h2>\n<dl>\n<div><dt>Mischkost</dt><dd>Wer omnivor isst, kombiniert pflanzliche und tierische Lebensmittel. Wie oft Fleisch auf den Tisch kommt, kann sehr unterschiedlich sein.</dd></div>\n<div><dt>Vegetarisch</dt><dd>Fleisch und Fisch fallen weg. Bei der ovo-lacto-vegetarischen Variante bleiben Eier und Milchprodukte dabei. Hülsenfrüchte liefern zum Beispiel Eiweiß und Eisen.</dd></div>\n<div><dt>Vegan</dt><dd>Die Ernährung kommt ganz ohne tierische Lebensmittel aus. Vitamin B₁₂ muss über ein Präparat ergänzt werden. Besonders auf Jod, Calcium, Eisen, Eiweiß und Omega-3-Fettsäuren achten. <a class=\"cite\" href=\"#quellen/formenbeleg\">[4]</a></dd></div>\n</dl>\n<p>„Pflanzenbetont“ beschreibt, was den größten Teil des Essens ausmacht. Das kann auch eine Mischkost sein. Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse lassen sich auf viele Arten kombinieren. Die Auswahl der Lebensmittel zählt bei jeder Ernährungsform. <a class=\"cite\" href=\"#quellen/formenbeleg\">[4]</a></p>\n<p>Eine abwechslungsreiche, überwiegend pflanzliche Ernährung ist in Studien mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Sie kann auch die Umwelt entlasten. Wie viel ein Tausch bringt, hängt davon ab, welche Lebensmittel du wählst. <a class=\"cite\" href=\"#quellen/tauschstudie\">[5]</a> <a class=\"cite\" href=\"#quellen/klimabeleg\">[9]</a></p>\n<p class=\"note\"><strong>Und wie schmeckt das?</strong> Probier einmal kräftig gebräunte Pilze in der Tomatensauce. Sie geben ihr eine herzhafte Note. Linsen oder Sojagranulat bringen Biss und können die Portion günstiger machen. <a class=\"cite\" href=\"#quellen/preisbeleg\">[12]</a></p>\n<div class=\"related\"><a href=\"#gesundheit\">Gesundheitliche Zusammenhänge</a><a href=\"#umwelt\">Umweltbilanz</a></div>\n<div data-tools=\"formen\"></div>\n<a class=\"next\" href=\"#alltag/bolognese/halb\"><small>Umsetzung im Alltag</small>Bolognese in drei Varianten kochen und vergleichen →</a>\n</article>\n<article data-view=\"protein\" hidden>\n<div class=\"path\"><a href=\"#start\">Start</a> › <a href=\"#ernaehrung/eiweiss\">Grundlagen der Ernährung</a> › <span>Eiweißquellen</span></div>\n<h1>Kann ich Fleisch durch pflanzliches Eiweiß ersetzen?</h1>\n<p>Ja. Entscheidend ist, was stattdessen auf dem Teller landet. In einer Bolognese bleibt die Eiweißmenge mit Sojagranulat fast gleich. Beim Wechsel von Gouda zu Hummus fällt sie bei gleichem Gewicht deutlich niedriger aus. <a class=\"cite\" href=\"#quellen/rezeptdaten\">[11]</a></p>\n<figure class=\"photo\"><img width=\"2172\" height=\"724\" src=\"eiweissquellen.webp\" alt=\"Vier pflanzliche Eiweißquellen nebeneinander\"><figcaption>Von links nach rechts siehst du rote Linsen, Tofu, Tempeh und Seitan.</figcaption></figure>\n<div data-tools=\"protein\"></div><h2>Was spricht für einen Tausch?</h2>\n<p>Hülsenfrüchte liefern neben Eiweiß auch Ballaststoffe. Wer zum Beispiel Wurst durch Hülsenfrüchte ersetzt, hat in Beobachtungsstudien ein geringeres Risiko für Herz-Kreislauf-Erkrankungen. Andere Lebensgewohnheiten können dabei mitwirken. Der Befund lässt sich nicht auf jeden Austausch übertragen. <a class=\"cite\" href=\"#quellen/tauschstudie\">[5]</a></p>\n<h2>Wie ergänzen sich die Lebensmittel?</h2>\n<p>Getreide und Hülsenfrüchte enthalten die unentbehrlichen Aminosäuren in unterschiedlichen Anteilen. Sie ergänzen sich gut, etwa Reis und Bohnen oder Brot und Hummus. Auch die Auswahl über den Tag zählt. <a class=\"cite\" href=\"#quellen/eiweissquellen\">[2]</a></p>\n\n<h2>Was verändert sich außerdem?</h2>\n<p>Bei einem Wechsel von Milch zu einem Pflanzendrink lohnt der Blick aufs Etikett. Sind Calcium, Jod, Vitamin B₂ und B₁₂ zugesetzt? Der Eiweißgehalt allein gibt darüber keine Auskunft. <a class=\"cite\" href=\"#quellen/mikrodaten\">[3]</a></p>\n<div class=\"related\"><a href=\"#ernaehrung/mikro\">Mikronährstoffe</a><a href=\"#umwelt/klima\">Klimabilanz</a></div>\n<a class=\"next\" href=\"#alltag/brot/halb\"><small>Umsetzung im Alltag</small>Gouda und Hummus auf dem Brot vergleichen →</a>\n</article>\n<article data-view=\"gesundheit\" hidden>\n<h1>Ernährung und Gesundheit</h1>\n<div class=\"lead\"><p>Manchmal geht es um eine Kleinigkeit, etwa den Hunger kurz nach dem Frühstück. Nach einer Diagnose fragst du dich vielleicht, welche deiner Lieblingsgerichte du weiterhin essen kannst.</p><img width=\"1536\" height=\"1024\" src=\"portionen-fruehstueck.webp\" alt=\"Zwei Frühstücksideen mit Käsebrot und Müsli mit Banane.\"></div>\n<h2 id=\"wohlbefinden\">Was tut mir im Alltag gut?</h2>\n<p>Wenn du nach dem Frühstück bald wieder Hunger hast, probier einmal Vollkornbrot mit deinem Lieblingsbelag. Vollkorn kann länger sättigen. Wie lange es dir reicht, hängt auch von der Portion ab. <a class=\"cite\" href=\"#quellen/energie\">[1]</a></p>\n<p>In Langzeitstudien erkranken Menschen, die viel Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse essen, seltener an Herz-Kreislauf-Erkrankungen und Typ-2-Diabetes. Die Studien beobachten ganze Ernährungsweisen. Andere Gewohnheiten können dabei ebenfalls eine Rolle spielen. <a class=\"cite\" href=\"#quellen/tauschstudie\">[5]</a></p>\n<div data-tools=\"wohlbefinden\"></div>\n<h2 id=\"gewicht\">Ich möchte abnehmen. Wo fange ich an?</h2>\n<p>Für eine Gewichtsabnahme muss der Körper über längere Zeit mehr Energie verbrauchen, als er aufnimmt. Welche Veränderung sich durchhalten lässt, ist sehr individuell. Falls du zum Essen oft Limonade trinkst, könnte Wasser mit Zitrone eine einfache erste Möglichkeit sein. <a class=\"cite\" href=\"#quellen/gewichtbeleg\">[6]</a></p>\n\n<div data-tools=\"gewicht\"></div>\n<h2 id=\"diabetes\">Kann ich bei Typ-2-Diabetes noch Nudeln essen?</h2>\n<p>Ja. Für den Blutzucker spielen die Menge und die Art der Kohlenhydrate eine Rolle. Vollkornnudeln mit Gemüse und Linsen sind eine Möglichkeit. Auch bei Vollkorn kommt es auf die Portion an. <a class=\"cite\" href=\"#quellen/diabetesbeleg\">[7]</a></p>\n<p>Wenn du Insulin zum Essen verwendest, müssen Kohlenhydratmenge und Insulindosis zusammenpassen. Besprich größere Änderungen mit deinem Diabetesteam.</p>\n<div class=\"related\"><a href=\"#ernaehrung/kohlenhydrate\">Kohlenhydrate verstehen</a><a href=\"#alltag/bolognese/halb\">Ein Nudelgericht ansehen</a></div>\n<div data-tools=\"diabetes\"></div>\n<h2 id=\"khk\">Was hilft bei koronarer Herzkrankheit (KHK)?</h2>\n<p>Bei einer KHK sind Gefäße verengt, die das Herz mit Sauerstoff versorgen. Ernährung ist ein Teil der Behandlung. In einer spanischen Studie mit Menschen mit KHK traten unter einer mediterranen Ernährung im Verlauf von sieben Jahren insgesamt weniger schwere Herz-Kreislauf-Ereignisse auf als unter einer fettarmen Ernährung. <a class=\"cite\" href=\"#quellen/herzbeleg\">[8]</a></p>\n<p>Eine Möglichkeit für die Küche ist, Gemüse mit Olivenöl statt Butter zuzubereiten und öfter Hülsenfrüchte einzuplanen. Den Studienerfolg kann man keiner einzelnen Zutat zuschreiben.</p>\n<div class=\"related\"><a href=\"#ernaehrung/fette\">Fettqualität verstehen</a></div>\n<div data-tools=\"khk\"></div><p class=\"note\">Die Beispiele dienen der Orientierung. Bei einer Erkrankung hat die mit deinem Behandlungsteam vereinbarte Ernährung Vorrang.</p>\n<a class=\"next\" href=\"#alltag/brot/halb\"><small>Umsetzung im Alltag</small>Was ändert sich, wenn ich weniger Käse aufs Brot lege? →</a>\n</article>\n<article data-view=\"umwelt\" hidden>\n<h1>Umwelt &amp; Gesellschaft</h1>\n<div class=\"lead\"><p>Ein Brot mit Gouda oder mit Hummus? Beim Klima schneidet Hummus in unserem Beispiel günstiger ab. Beim Wasser sieht die Sache anders aus. Und wie es den Menschen geht, die die Zutaten herstellen, bleibt bei beiden offen.</p><img width=\"960\" height=\"640\" src=\"bilder/brot.webp\" alt=\"Zwei Gurkenbrote, eines mit Gouda und eines mit Hummus.\"></div>\n<h2 id=\"klima\">Warum macht die Zutat einen Unterschied?</h2>\n<p>Für Tierfutter braucht es Anbaufläche. Bei der Verdauung von Rindern entsteht außerdem Methan, ein Treibhausgas. Wer häufig Fleisch isst und einen Teil durch Hülsenfrüchte ersetzt, kann meist Emissionen und Flächenbedarf senken. <a class=\"cite\" href=\"#quellen/klimabeleg\">[9]</a></p>\n\n<div data-tools=\"klima\"></div>\n<h2 id=\"wasser\">Warum zählt, wo Wasser verbraucht wird?</h2>\n<p>Regen auf einem Feld und die Bewässerung mit knappem Grundwasser haben unterschiedliche Folgen. Der Wasserwert in dieser Grafik gewichtet deshalb den Verbrauch nach der Knappheit vor Ort. Er gibt keine Literzahl an. <a class=\"cite\" href=\"#quellen/wasserbeleg\">[10]</a></p>\n<figure id=\"belagbild\" style=\"margin-top:15px\"></figure>\n<p style=\"margin-top:13px\">Das französische Modell vergleicht typische Produkte. Woher deine Kichererbsen kommen, wie sie angebaut wurden und welche weiteren Zutaten im Hummus stecken, kann das Ergebnis verändern.</p>\n<div class=\"related\"><a href=\"#alltag/brot/ganz\">Was ändert sich beim Belag noch?</a></div>\n<div data-tools=\"wasser\"></div>\n<h2 id=\"arbeit\">Wer hat mein Essen hergestellt?</h2>\n<img class=\"landscape\" width=\"1600\" height=\"533\" src=\"bilder/umwelt.webp\" alt=\"Tomatenernte, Weide und Wildblumen am Fluss.\">\n<p>Bei einer Dose Tomaten kannst du nachsehen, ob der Anbieter mehr als die Herkunft nennt. Wie werden Erntekräfte bezahlt? Wer überprüft das? Gibt es einen Weg, sich bei Problemen zu beschweren?</p>\n<p>Bei Käse kommt eine weitere Frage dazu. Wie werden die Kühe gehalten? Herkunft und Klimawerte allein geben darüber keinen Aufschluss. Für faire Bedingungen tragen auch Unternehmen und Politik Verantwortung. <a class=\"cite\" href=\"#quellen/sozialbeleg\">[13]</a></p>\n<p>Und was passiert am Feldrand? Wo finden Wildbienen Nahrung und andere Tiere einen Lebensraum?</p>\n\n<div data-tools=\"arbeit\"></div>\n<h2 id=\"kosten\">Kann ich mir das leisten?</h2>\n<p>In Modellrechnungen für Länder mit hohen Einkommen sind ausgewogene, stärker pflanzlich ausgerichtete Speisepläne häufig günstiger. Wie viel du tatsächlich ausgibst, hängt unter anderem von Preisen, Packungsgrößen und Resten ab. <a class=\"cite\" href=\"#quellen/preisbeleg\">[12]</a></p>\n<p>Mit den hinterlegten Schätzpreisen kostet die Sojabolognese pro Portion weniger als die Variante mit Rinderhack. Beim Wechsel von Gouda zu Hummus bleibt der Preis fast gleich.</p>\n<div data-tools=\"kosten\"></div>\n<a class=\"next\" href=\"#alltag/bolognese/ganz\"><small>Umsetzung im Alltag</small>Was kostet eine Portion Bolognese? →</a>\n</article>\n<article data-view=\"alltag\" hidden>\n<h1 id=\"rezepte\">Umsetzung im Alltag</h1>\n<p>Wähle ein Gericht und vergleiche, was sich bei den Nährwerten, den Kosten und der Umweltbilanz ändert.</p>\n<div class=\"switch\" id=\"dishes\" role=\"group\" aria-label=\"Gericht auswählen\"></div>\n<div class=\"recipe\">\n<div><h2 id=\"recipeName\"></h2>\n<p id=\"recipeLead\"></p>\n<div id=\"ratios\" role=\"group\" aria-label=\"Anteil ersetzen\" class=\"switch\"></div>\n<div aria-live=\"polite\" aria-atomic=\"true\"><p id=\"effect\"></p><p class=\"cost\" id=\"cost\"></p></div>\n<p class=\"small\" style=\"margin-top:5px\"><span id=\"basis\">Schätzpreise für die verwendeten Zutaten vom Dezember 2026.</span> Ganze Packungen können mehr kosten. <a class=\"cite\" href=\"#quellen/preisbeleg\">[12]</a></p>\n</div>\n<figure><div id=\"chart\"></div><figcaption id=\"caption\"></figcaption></figure>\n</div>\n<div class=\"shop box\"><div>\n<h2 style=\"margin-top:0\">Einkaufsliste</h2>\n<label for=\"portions\">Für wie viele Personen? </label>\n<select id=\"portions\" aria-label=\"Anzahl der Portionen\"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>\n<div id=\"ingredients\" class=\"ingredients\"></div>\n</div>\n<div>\n<h2 style=\"margin-top:0\">So geht’s</h2><ol id=\"steps\"></ol>\n<p class=\"note\" id=\"flavour\"></p>\n<h3>Was steckt dahinter?</h3><div id=\"why\" class=\"related\"></div>\n</div></div>\n<h2 class=\"box\">Mehr Ideen für deine Küche</h2><div data-tools=\"rezepte\"></div><h2 id=\"tauschen\">Welche Zutaten kann ich tauschen?</h2><div data-tools=\"tauschen\"></div><h2 id=\"planen\">Wie stelle ich Mahlzeiten zusammen?</h2><div data-tools=\"planen\"></div><h2 id=\"einkaufen\">Was brauche ich beim Einkauf?</h2><div data-tools=\"einkaufen\"></div>\n\n\n<a class=\"next\" href=\"#ernaehrung\"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>\n</article>\n<article data-view=\"themen\" hidden><h1>Alle Themen</h1>\n<label for=\"search\">Direkt zu einer Frage oder einem Werkzeug</label><br><input id=\"search\" type=\"search\" placeholder=\"z. B. Kalorienrechner, Eiweiß, Wasser\">\n<div class=\"filters\" id=\"grafiken\"><a href=\"#themen/grafiken\">Alle 19 Grafiken</a><a href=\"#themen\">Alle Themen anzeigen</a></div>\n<div id=\"directory\" class=\"directory\"></div></article>\n<article data-view=\"quellen\" hidden>\n<h1>Quellen und Rechenwege</h1>\n<p>Hier findest du die Belege zu den vier Kapiteln. Die Rezeptideen sind Vorschläge. Studien, Empfehlungen und die Berechnungen von Foodie beantworten jeweils andere Fragen.</p>\n<p class=\"small\">Stand · 16.12.2026 · <a data-live=\"quellen\">Zum vollständigen Quellenverzeichnis von Foodie</a></p>\n<div id=\"backref\" class=\"jump\"></div>\n<h2>Grundlagen</h2>\n<section class=\"ref\" id=\"energie\"><h3>[1] Makronährstoffe und Vollkorn</h3>\n<p>Das Bundeszentrum für Ernährung erklärt <a href=\"https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/kohlenhydrate\">Kohlenhydrate</a> und <a href=\"https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/fette\">Fette</a>. Die <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/\">Deutsche Gesellschaft für Ernährung (DGE)</a> nennt die Energiegehalte. Die <a href=\"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/\">Empfehlungen zu Lebensmitteln</a> richten sich an gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost.</p></section>\n<section class=\"ref\" id=\"eiweissquellen\"><h3>[2] Eiweiß und Aminosäuren</h3><p><a href=\"https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/proteine\">Bundeszentrum für Ernährung · Proteine</a> und <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/\">DGE · Protein und unentbehrliche Aminosäuren</a>. Eiweißmenge und Aminosäuremuster sind unterschiedliche Merkmale.</p></section>\n<section class=\"ref\" id=\"mikrodaten\"><h3>[3] Vitamine und Mineralstoffe</h3><p>Bundeszentrum für Ernährung · <a href=\"https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/vitamine\">Vitamine</a> und <a href=\"https://www.bzfe.de/essen-und-gesundheit/naehrstoffe/mineralstoffe\">Mineralstoffe und Aufnahme von Eisen</a>. DGE · <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/eisen/\">Eisen</a>, <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/calcium/\">Calcium</a> und <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/\">Pflanzendrinks</a>. Anreicherung und Rezepturen variieren je nach Produkt.</p></section>\n<section class=\"ref\" id=\"formenbeleg\"><h3>[4] Ernährungsformen</h3><p><a href=\"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3\">DGE · Pflanzenbetonte Ernährung</a> und <a href=\"https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/\">DGE · Vegane Ernährung und Vitamin B₁₂</a>. Die Übersicht orientiert sich an gesunden Erwachsenen. Für Schwangerschaft, Stillzeit, Kinder und ältere Menschen gelten besondere Überlegungen.</p></section>\n<h2>Gesundheit</h2>\n<section class=\"ref\" id=\"tauschstudie\"><h3>[5] Langfristige Ernährungsweisen</h3><p><a href=\"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3\">DGE · Zusammenfassung auf Seite 3</a> und <a href=\"https://pubmed.ncbi.nlm.nih.gov/40789787/\">Übersicht zu Typ-2-Diabetes</a>. Die Auswahl der Lebensmittel ist entscheidend. <a href=\"https://link.springer.com/article/10.1186/s12916-023-03093-1\">Neuenschwander und Team, 2023</a> untersuchten unter anderem den rechnerischen Tausch von verarbeitetem Fleisch gegen Hülsenfrüchte in Beobachtungsstudien. Die Studien zeigen Zusammenhänge. Sie können den Effekt einer einzelnen Mahlzeit nicht vorhersagen. Das Team nennt eine Finanzierung durch die Alpro Foundation.</p></section>\n<section class=\"ref\" id=\"gewichtbeleg\"><h3>[6] Gewichtsabnahme</h3><p><a href=\"https://www.gesundheitsinformation.de/programme-und-medikamente-zum-abnehmen.html\">IQWiG · Programme zum Abnehmen</a> und <a href=\"https://www.nice.org.uk/guidance/ng246/chapter/Physical-activity-and-diet\">NICE NG246 · Abschnitt 1.16</a>. Die Aussagen beziehen sich auf Erwachsene mit Übergewicht oder Adipositas. Ein Getränketausch ist ein Beispiel ohne Abnehmversprechen.</p></section>\n<section class=\"ref\" id=\"diabetesbeleg\"><h3>[7] Typ-2-Diabetes</h3><p><a href=\"https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html\">diabinfo · Abschnitt 3 zu Kohlenhydraten</a>. Einzelne Lebensmittel erlauben keine verlässliche Vorhersage des persönlichen Blutzuckerverlaufs oder der nötigen Insulindosis.</p></section>\n<section class=\"ref\" id=\"herzbeleg\"><h3>[8] Koronare Herzkrankheit</h3><p>IQWiG · <a href=\"https://www.gesundheitsinformation.de/koronare-herzkrankheit-khk.html\">Krankheitsbild</a> und <a href=\"https://www.gesundheitsinformation.de/was-kann-ich-selbst-fuer-herz-und-gefaesse-tun.html\">Ernährung und Fettqualität</a>. In der randomisierten <a href=\"https://pubmed.ncbi.nlm.nih.gov/35525255/\">CORDIOPREV-Studie, 2022</a> erreichten 87 von 502 Personen unter mediterraner Ernährung und 111 von 500 unter fettarmer Ernährung den kombinierten Endpunkt, etwa Herzinfarkt, Schlaganfall oder einen Eingriff zur Wiederherstellung der Durchblutung. Beide Gruppen wurden ernährungsfachlich betreut. Die Studie fand an einem Zentrum statt. Rund 83 % waren Männer. Sie untersuchte Menschen mit bereits bestehender KHK.</p></section>\n<h2>Umwelt, Lebensmittel und Kosten</h2>\n<section class=\"ref\" id=\"klimabeleg\"><h3>[9] Treibhausgase und Flächenbedarf</h3><p><a href=\"https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung\">Umweltbundesamt · Tierhaltung</a> und <a href=\"https://pubmed.ncbi.nlm.nih.gov/37474804/\">Scarborough und Team, 2023</a>. Die britische Studie verknüpft Ernährungsdaten mit Ökobilanzen. Für die Beispiele mit Fleisch nutzt Foodie <a href=\"https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13\">ifeu 2020, Seiten 13–14</a> für Deutschland, Bezugsjahr 2019, bis zum Einzelhandel. Bei der Hähnchenbrust steht der Durchschnittswert für Hähnchen.</p></section>\n<section class=\"ref\" id=\"wasserbeleg\"><h3>[10] Wasser und Brotbelag</h3><p><a href=\"https://pubmed.ncbi.nlm.nih.gov/31756252/\">Harris und Team, 2020</a> unterscheiden Regenwasser von Oberflächen- und Grundwasser. Unsere Grafik nutzt für beide Beläge den französischen Datensatz AGRIBALYSE 3.2 der ADEME. Je kg haben <a href=\"https://agribalyse.ademe.fr/app/aliments/12736\">Gouda</a> und <a href=\"https://agribalyse.ademe.fr/app/aliments/25621\">Hummus</a> Klimawerte von 6,37 und 1,11 kg CO₂e. Der knappheitsgewichtete Wasserindikator liegt bei 0,861 und 1,27 m³ depriv. je kg. Diese Werte werden getrennt von deutschen Klimadaten verwendet.</p></section>\n<section class=\"ref\" id=\"rezeptdaten\"><h3>[11] Was die Grafiken vergleichen</h3><p>Max Rubner-Institut · <a href=\"https://blsdb.de/download\">Bundeslebensmittelschlüssel 4.0, 2025</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Die Angaben je 100 g wurden für die Rezeptmengen neu berechnet. <a href=\"https://github.com/bummsgeordy/Foodie/blob/b6f2603/LEBENSMITTEL.md\">Lebensmittel und Einzelnachweise</a>.</p>\n<p>Für die Energieanteile werden die Gramm Kohlenhydrate und Eiweiß mit je vier, Fett mit neun Kilokalorien multipliziert und auf die Summe dieser drei Beiträge bezogen. Ballaststoffe sind nicht eingerechnet. Die Aufteilung ist eine Näherung für ein Rezept und keine Empfehlung.</p>\n<p>Die Balken für den Tausch vergleichen je Portion 110 g rohes Hack mit 45 g trockenem Sojagranulat, 120 g rohe Hähnchenbrust mit 120 g Tofu oder je 30 g Belag. Beim halben Tausch zählt je die Hälfte der beiden Mengen. Jede Zeile beginnt bei null und hat eine eigene Skala. Die übrigen Zutaten bleiben gleich. Die Grafiken geben keine Gesamtbilanz der Gerichte an.</p>\n<p>Die Kochideen stehen im <a data-live=\"gerichte\">Rezeptvergleich</a>. Für den sicheren Umgang mit Geflügel siehe <a href=\"https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/\">Bundesinstitut für Risikobewertung</a>.</p></section>\n<section class=\"ref\" id=\"preisbeleg\"><h3>[12] Preisbeispiele</h3><p><a href=\"https://pubmed.ncbi.nlm.nih.gov/34715058/\">Springmann und Team, 2021</a> modellierten verschiedene Speisepläne. Die Ergebnisse unterscheiden sich zwischen Ländern. Foodie verwendet eigene <a href=\"https://github.com/bummsgeordy/Foodie/blob/b6f2603/QUELLEN.md#preisquellen\">Beispielpreise vom 12. und 13. Dezember 2026</a>. Jede Menge in kg wird mit dem Grundpreis multipliziert, erst die Summe gerundet. Die Kosten umfassen nur die Zutaten. Eigene Preise im Preisrechner ersetzen die Beispielpreise für die Kostenberechnung.</p></section>\n<section class=\"ref\" id=\"sozialbeleg\"><h3>[13] Gesellschaft und Tierwohl</h3><p>Das <a href=\"https://doi.org/10.12767/buel.vi230.308\">Gutachten des Wissenschaftlichen Beirats für Agrarpolitik, Ernährung und gesundheitlichen Verbraucherschutz</a> berücksichtigt soziale Mindeststandards, Gesundheit, Umwelt und Tierwohl. Die Fragen im Text sind Anregungen zur Prüfung. Es liegen keine Angaben zu den konkreten Betrieben der Beispielrezepte vor.</p></section>\n</article></main>\n<footer><a href=\"#start\">Startseite</a><a href=\"#themen\">Alle Themen</a><a href=\"#quellen\">Quellen</a><a data-live=\"autor\">Über mich</a><a data-live=\"atlas\">Alle Daten</a><a data-live=\"einstieg/wissen\">Fragen aus dem Alltag</a><a data-live=\"einstieg/ausprobieren\">Schneller Vergleich</a><button type=\"button\" class=\"sharePage\">Seite teilen</button><p class=\"fxSources\">Die <a data-live=\"quellen\">Quellen und Rechenwege</a> findest du auch bei den einzelnen Themen.</p><p>Illustration und Rezeptbilder wurden mit KI erstellt. Die Bilder zeigen Serviervorschläge. Die Mengen stehen in der Einkaufsliste.</p><p>Konzept und Redaktion von <a href=\"https://github.com/bummsgeordy\">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen ohne individuelle medizinische Beratung.</p></footer>\n";
+const guideURL=key=>urlOf(key==='start'?'#einstieg':'#einstieg/kapitel/'+key).href;
+function toolURL(key,from){
+ const url=urlOf('#'+key);
+ if(from)url.searchParams.set('von',from);
+ else url.searchParams.delete('von');
+ return url.href;
+}
+function linkGuide(root){
+ for(const a of root.querySelectorAll('a[href^="#"]:not([data-route])')){
+  const key=a.getAttribute('href').slice(1);
+  a.dataset.route=key;
+  a.href=guideURL(key);
+ }
+}
+const site=toolURL;
+// Die Zuordnung wird von den Einführungen und den vollständigen Werkzeugen geteilt.
+const FoodieKapitel=(()=>{
+const gruppen={
+ "ernaehrung": [
+  [
+   "makro",
+   "Makronährstoffe",
+   "Energie & Ballaststoffe",
+   [
+    [
+     "@ballaststoffe",
+     "Ballaststoffe im Vergleich",
+     "Gegarte Bohnen, Erbsen und Linsen nach Portionsgröße vergleichen."
+    ],
+    [
+     "@handvoll",
+     "Eine Handvoll Nüsse",
+     "Eiweißgehalt von Nüssen und Kernen pro Portion ansehen."
+    ],
+    [
+     "ernaehrung",
+     "Nährstoffe im Detail",
+     "Kohlenhydrate, Fette, Eiweiß und Getränke genauer kennenlernen."
+    ],
+    [
+     "atlas",
+     "Lebensmitteldaten",
+     "Nährwerte einzelner Lebensmittel suchen, sortieren und nachprüfen."
+    ]
+   ]
+  ],
+  [
+   "protein",
+   "Eiweiß",
+   "Bedarf & Proteinmix",
+   [
+    [
+     "bedarf",
+     "Eiweißbedarf berechnen",
+     "Alter, Gewicht und Aktivität eingeben und die Berechnung nachvollziehen."
+    ],
+    [
+     "@proteinmix",
+     "Bulgur und Linsen mischen",
+     "Den Regler verschieben und das Aminosäuremuster beobachten."
+    ],
+    [
+     "@aminosaeuren",
+     "Welche Aminosäure ist knapp?",
+     "Sieh, welcher Baustein den Vergleich mit dem Referenzmuster begrenzt."
+    ],
+    [
+     "@proteinrang",
+     "Eiweiß pro Gramm oder Kalorie",
+     "Die Bezugsgröße wechseln und die Reihenfolge vergleichen."
+    ],
+    [
+     "vergleich",
+     "Gleich viel Eiweiß",
+     "Für ein Eiweißziel Portionsgröße und Kalorien vergleichen."
+    ],
+    [
+     "mix",
+     "Eiweißqualität verstehen",
+     "Nachlesen, wie sich verschiedene Eiweißquellen ergänzen."
+    ]
+   ]
+  ],
+  [
+   "mikro",
+   "Mikronährstoffe",
+   "Calcium & Vitamine",
+   [
+    [
+     "@calcium",
+     "Milch und Pflanzendrinks",
+     "Den Calciumgehalt für gleich große Gläser vergleichen."
+    ],
+    [
+     "ersatz/hafer",
+     "Was ändert sich mit Haferdrink?",
+     "Unter anderem Jod, Calcium und Vitamin B₁₂ nebeneinander ansehen."
+    ],
+    [
+     "ersatz",
+     "Nährstoffe beim Austausch",
+     "Zwei Lebensmittel wählen und die Unterschiede pro Portion prüfen."
+    ]
+   ]
+  ],
+  [
+   "formen",
+   "Ernährungsformen",
+   "Mischkost bis vegan",
+   [
+    [
+     "leben",
+     "Besondere Lebensphasen",
+     "Fragen rund um Schwangerschaft, Kindheit und Alter nachschlagen."
+    ],
+    [
+     "fragen",
+     "Was ist dran?",
+     "Aussagen zu Soja, Zucker und Verarbeitung anhand von Studien einordnen."
+    ],
+    [
+     "fleisch",
+     "Fleisch und Fisch portionieren",
+     "Rohes und gegartes Gewicht auseinanderhalten."
+    ],
+    [
+     "@rezeptwechsel",
+     "Bolognese mit Hack oder Soja",
+     "Vergleichen, welche Nährwerte sich beim Austausch verändern."
+    ]
+   ]
+  ]
+ ],
+ "gesundheit": [
+  [
+   "wohlbefinden",
+   "Wohlbefinden",
+   "Sättigung & Portionen",
+   [
+    [
+     "abnehmen/volumen",
+     "Gleiche Kalorien, andere Menge",
+     "Auf Bildern zwei Tagesmenüs und ihr Essensvolumen vergleichen."
+    ],
+    [
+     "abnehmen/faser",
+     "Ballaststoffe pro Portion",
+     "Zum Beispiel Reis und Vollkornnudeln bei gleicher Menge vergleichen."
+    ],
+    [
+     "gesundheit",
+     "Gesund essen im Alltag",
+     "Empfehlungen und ihre wissenschaftlichen Grundlagen nachlesen."
+    ],
+    [
+     "beratung",
+     "Für das nächste Gespräch",
+     "Eine Frage auswählen und eine kurze Übersicht ausdrucken."
+    ]
+   ]
+  ],
+  [
+   "gewicht",
+   "Abnehmen",
+   "Kalorienrechner",
+   [
+    [
+     "abnehmen/getraenk",
+     "Getränkerechner",
+     "Limo durch Wasser ersetzen. Wie viele Kalorien macht das bei deiner Menge aus?"
+    ],
+    [
+     "abnehmen/bilanz",
+     "Kalorienbilanz",
+     "Brotzeit, Getränke und Wochentage wählen. Die Rechnung zeigt den Tagesdurchschnitt."
+    ],
+    [
+     "abnehmen/brotzeit",
+     "Brotzeit verändern",
+     "Per Regler Brot durch Gemüse ersetzen und beide Teller vergleichen."
+    ],
+    [
+     "abnehmen/volumen",
+     "Sättigung und Volumen",
+     "Zwei Tagesmenüs mit gleicher Energie auf Bildern vergleichen."
+    ],
+    [
+     "muskeln",
+     "Muskeln erhalten",
+     "Nachlesen, welche Rolle Krafttraining und Eiweiß beim Abnehmen spielen."
+    ],
+    [
+     "halten",
+     "Gewicht halten",
+     "Ideen für Gewohnheiten finden, die auch in stressigen Wochen passen."
+    ]
+   ]
+  ],
+  [
+   "diabetes",
+   "Typ-2-Diabetes",
+   "Blutzucker & Portionen",
+   [
+    [
+     "abnehmen/portion",
+     "Glykämische Last berechnen",
+     "Lebensmittel wählen und die Portion verändern. Die Rechnung sagt deinen Blutzucker nicht vorher."
+    ],
+    [
+     "abnehmen/faser",
+     "Kohlenhydrate im Vergleich",
+     "Den Ballaststoffgehalt verschiedener Beilagen gegenüberstellen."
+    ],
+    [
+     "beratung",
+     "Fragen für die Beratung",
+     "Typ-2-Diabetes auswählen und die Übersicht zum Gespräch mitnehmen."
+    ]
+   ]
+  ],
+  [
+   "khk",
+   "Herz & Gefäße",
+   "Salz & Blutdruck",
+   [
+    [
+     "@salz",
+     "Wo steckt das Salz?",
+     "Die Menge einer Zutat ändern und ihren Salzanteil am Gericht ablesen."
+    ],
+    [
+     "wirkung",
+     "Salz und Blutdruck",
+     "Nachvollziehen, was eine Studie gemessen hat und was offenbleibt."
+    ],
+    [
+     "@belag",
+     "Käse oder Räuchertofu?",
+     "Unter anderem Salz und gesättigte Fette im Brotbelag vergleichen."
+    ]
+   ]
+  ]
+ ],
+ "umwelt": [
+  [
+   "klima",
+   "Klima & Fläche",
+   "Anbau bis Einkauf",
+   [
+    [
+     "@phasen",
+     "Wo entsteht die Belastung?",
+     "Die einzelnen Schritte vom Anbau bis zum Verzehr ansehen."
+    ],
+    [
+     "@flaechen",
+     "Wie groß sind die Unterschiede?",
+     "Größere Quadrate zeigen eine höhere Umweltbelastung, keine Landfläche."
+    ],
+    [
+     "umwelt/kalender",
+     "Saisonkalender",
+     "Für Gemüse nachsehen, wann es aus dem Freiland kommt."
+    ],
+    [
+     "umwelt",
+     "Klima und Anbau",
+     "Anbauweisen und Herkunft am Beispiel der Tomate vergleichen."
+    ]
+   ]
+  ],
+  [
+   "wasser",
+   "Wasser",
+   "Knappheit & Daten",
+   [
+    [
+     "@umweltwert",
+     "Vier Umweltwirkungen",
+     "Die einzelnen Beiträge zum Umweltwert eines Lebensmittels ansehen."
+    ],
+    [
+     "@datenqualitaet",
+     "Wie sicher sind die Daten?",
+     "Die Modellqualität für verschiedene Lebensmittel vergleichen."
+    ]
+   ]
+  ],
+  [
+   "arbeit",
+   "Arbeit & Tierwohl",
+   "Lieferketten & Natur",
+   [
+    [
+     "gesellschaft",
+     "Arbeit und Tierhaltung",
+     "Welche Fragen helfen beim Blick auf Lieferketten und Tierwohl?"
+    ],
+    [
+     "onehealth",
+     "Mensch, Tier und Umwelt",
+     "An Beispielen erfahren, was „One Health“ bedeutet."
+    ]
+   ]
+  ],
+  [
+   "kosten",
+   "Kosten",
+   "Preise im Vergleich",
+   [
+    [
+     "@preis-protein",
+     "Eiweiß fürs Geld",
+     "Im Punktdiagramm Preis und Eiweiß verschiedener Zutaten vergleichen."
+    ],
+    [
+     "@proteinpreis",
+     "Was kosten 10 g Eiweiß?",
+     "Für dieselbe Eiweißmenge die Preise unterschiedlicher Zutaten ansehen."
+    ],
+    [
+     "budget",
+     "Was zahle ich an der Kasse?",
+     "Zwischen dem Preis der Portion und dem Einkauf ganzer Packungen unterscheiden."
+    ]
+   ]
+  ]
+ ],
+ "alltag": [
+  [
+   "rezepte",
+   "Rezepte",
+   "Varianten & Zubereitung",
+   [
+    [
+     "@mahlzeiten",
+     "15 Rezeptvarianten",
+     "Fünf Gerichte nach Preis, Kalorien und Eiweiß vergleichen."
+    ],
+    [
+     "gerichte",
+     "Rezepte zum Nachkochen",
+     "Pro Gericht drei Varianten samt Mengen und Zubereitung ansehen."
+    ],
+    [
+     "kochen",
+     "Geschmack und Konsistenz",
+     "Tipps zum Würzen und Bräunen verschiedener Zutaten nachlesen."
+    ],
+    [
+     "alltag",
+     "Unterwegs essen",
+     "Eine Situation auswählen und passende Ideen finden."
+    ]
+   ]
+  ],
+  [
+   "tauschen",
+   "Zutaten tauschen",
+   "Tausch & Vergleich",
+   [
+    [
+     "klein",
+     "Schrittweise tauschen",
+     "Die Hälfte oder die ganze Zutat in vertrauten Gerichten ersetzen."
+    ],
+    [
+     "@tausch",
+     "Eine Zutat wechseln",
+     "Auf einen Blick erkennen, welche Werte steigen oder sinken."
+    ],
+    [
+     "tausch",
+     "Eigene Mengen vergleichen",
+     "Zwei Zutaten und ihre Portionen festlegen und die Unterschiede ablesen."
+    ],
+    [
+     "@brot",
+     "Was kommt aufs Brot?",
+     "Eiweiß, Kalorien und Preis je Belag nebeneinander ansehen."
+    ],
+    [
+     "portionen",
+     "Gleiche Portionen",
+     "Lebensmittel nach Nährwerten und Umweltwirkung gegenüberstellen."
+    ],
+    [
+     "@prioritaeten",
+     "Fünf Ziele im Vergleich",
+     "Wie schneiden Lebensmittel je nach Preis, Eiweiß oder Umweltwert ab?"
+    ]
+   ]
+  ],
+  [
+   "planen",
+   "Mahlzeiten planen",
+   "Teller & Tagesbilanz",
+   [
+    [
+     "teller",
+     "Eigene Mahlzeit zusammenstellen",
+     "Zutaten und Mengen hinzufügen und den Beitrag zum Tagesziel sehen."
+    ],
+    [
+     "tage",
+     "Zwei Tage vergleichen",
+     "Nachvollziehen, wie sich einzelne Mahlzeiten über den Tag summieren."
+    ],
+    [
+     "start",
+     "Zutaten finden",
+     "Lebensmittel filtern und die Reihenfolge nach deinem Ziel ändern."
+    ]
+   ]
+  ],
+  [
+   "einkaufen",
+   "Einkauf",
+   "Budget & Preise",
+   [
+    [
+     "budget",
+     "Wochenbudget planen",
+     "Verbrauch, ganze Packungen und Reste gegenüberstellen."
+    ],
+    [
+     "preise",
+     "Eigene Preise eintragen",
+     "Den Grundpreis deiner Packung einsetzen und den Portionspreis prüfen."
+    ],
+    [
+     "einkauf",
+     "Etiketten lesen",
+     "Angaben auf der Packung und Siegel einordnen."
+    ]
+   ]
+  ]
+ ]
+};
+const adresse=(kapitel,thema)=>thema==='protein'?'#protein':'#'+kapitel+'/'+thema;
+const ziel=key=>key.startsWith('@')?'visualisierungen/'+key.slice(1):key;
+const detail=(kapitel,thema,key)=>toolURL(ziel(key),kapitel+'/'+thema);
+function zeile(root,kapitel,auswahl,pfad=''){
+ const nav=root.querySelector('.subnav');
+ const liste=gruppen[kapitel]||[];
+ if(nav.dataset.kapitel!==kapitel){
+  nav.dataset.kapitel=kapitel;
+  nav.hidden=!liste.length;
+  nav.innerHTML=liste.map(([id,name,tipp])=>'<a data-topic="'+id+'" href="'+pfad+adresse(kapitel,id)+'"><b>'+name+'</b><span>'+tipp+'</span></a>').join('');
+ }
+ for(const a of nav.children){
+  if(a.dataset.topic===auswahl)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ }
+}
+return {gruppen,adresse,ziel,detail,zeile};
+})();
+
+const $=id=>shadow.getElementById(id);
+const titles={start:'Start',ernaehrung:'Grundlagen der Ernährung',protein:'Eiweißquellen',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen'};
+const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start');
+const foods=Object.fromEntries([0,1,3].flatMap(i=>{
+ const [,base,a,b]=little[i];
+ const {env}=mixture(i,1);
+ return [a,b,...base].map(([id],j)=>{
+  const item=find(id);
+  return [id,{...item,n:product(id),k:item.kh,c:j<2?env[j]?.c:item.c,water:env[j]?.water}];
+ });
+}));
+function ingredients(i){
+ const [,rest,[a,m],[b,n]]=little[i];
+ return {a,b,m,n,rest,index:i};
+}
+
+// Das große Menü bleibt im Layout, auch wenn nur die Leseleiste zu sehen ist.
+const header=$('full'), compact=$('compact');
+const phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)');
+const shortNames={
+ makro:'Makros',protein:'Eiweiß',mikro:'Mikros',formen:'Kostformen',
+ wohlbefinden:'Wohlbefinden',gewicht:'Abnehmen',diabetes:'Diabetes',khk:'Herz',
+ klima:'Klima',wasser:'Wasser',arbeit:'Arbeit & Tier',kosten:'Kosten',
+ rezepte:'Rezepte',tauschen:'Tauschen',planen:'Planen',einkaufen:'Einkauf'
+};
+let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
+function menuState(){
+ const small=phone.matches&&scrollY>Math.max(1,expanded-compactSize);
+ if(opened&&(!small||Math.abs(openingY-scrollY)>50)){
+  opened=false;
+  if(shadow.activeElement?.closest('header'))shadow.activeElement.blur();
+ }
+ if(small&&!opened&&shadow.activeElement?.closest('header')){
+  opened=true;
+  openingY=scrollY;
+ }
+ host.toggleAttribute('data-small',small&&!opened);
+ host.toggleAttribute('data-open',opened);
+ $('expand').setAttribute('aria-expanded',String(opened));
+ const h=small&&!opened?compactSize:expanded;
+ if(visible!==h){
+  visible=h;
+  document.documentElement.style.setProperty('--bar',h+'px','important');
+ }
+}
+function sizeHeader(){
+ if(!opened){
+  expanded=header.offsetHeight;
+  host.style.setProperty('--expanded',expanded+'px');
+ }
+ compactSize=compact.offsetHeight;
+ menuState();
+}
+function fold(focus=false){
+ opened=false;
+ if(shadow.activeElement?.closest('header'))shadow.activeElement.blur();
+ host.removeAttribute('data-open');
+ sizeHeader();
+ if(focus)$('expand').focus({preventScroll:true});
+}
+$('expand').onclick=()=>{
+ openingY=scrollY;
+ opened=true;
+ menuState();
+ $('fold').focus({preventScroll:true});
+};
+$('fold').onclick=()=>fold(true);
+document.addEventListener('keydown',e=>{if(opened&&e.key==='Escape')fold(true)});
+document.addEventListener('pointerdown',e=>{if(opened&&!e.composedPath().includes(header))fold()});
+document.addEventListener('focusin',e=>{
+ if(opened&&!e.composedPath().includes(header))fold();
+});
+if(window.ResizeObserver){
+ const observer=new ResizeObserver(sizeHeader);
+ observer.observe(header);observer.observe(compact);
+}
+window.addEventListener('resize',sizeHeader);
+window.addEventListener('scroll',menuState,{passive:true});
+function showTabs(chapter,active){
+ zeile(shadow,chapter,active);
+ const strip=$('shortcuts');
+ if(strip.dataset.chapter!==chapter){
+  strip.dataset.chapter=chapter;
+  const groups=gruppen[chapter];
+  $('context').textContent=titles[chapter]||'Foodie';
+  $('context').href=guideURL(chapter||'start');
+  const links=groups?groups.map(([id,label])=>[id,label,shortNames[id],adresse(chapter,id)]):
+   Object.keys(gruppen).map((id,i)=>[id,titles[id],['Ernährung','Gesundheit','Umwelt','Alltag'][i],'#'+id]);
+  strip.innerHTML=links.map(([id,label,word,url])=>'<a data-topic="'+id+'" aria-label="'+label+'" href="'+url+'">'+word+'</a>').join('');
+  linkGuide(header);
+  linkGuide(strip);
+ }
+ for(const a of strip.children){
+  if(a.dataset.topic===active)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ }
+}
+function reveal(target,extra=0){
+ const y=target.getBoundingClientRect().top+scrollY;
+ const inset=phone.matches&&y>expanded+12?compactSize:expanded;
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ window.scrollTo(0,Math.max(0,y-inset-12-extra));
+ menuState();
+}
+
+const num=(n,d=2)=>n.toLocaleString('de-DE',{maximumFractionDigits:d});
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const dishes={
+ bolognese:{name:'Bolognese',title:'Spaghetti Bolognese',lead:'Was wird aus deiner Sauce, wenn du Rinderhack durch Sojagranulat ersetzt?',...ingredients(0),keys:['b','p','f','c'],effect:'Mit Soja bekommst du mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. Die Emissionen sinken.',tip:'Lass die fein gehackten Champignons erst bräunen, bevor du die Tomaten dazugibst. So wird die Sauce herzhafter.',
+ cook:t=>['Zwiebel, Pilze und Möhre klein würfeln. Die Spaghetti nach Packungsangabe kochen.',t?'Sojagranulat nach Packungsangabe einweichen, abgießen und in etwas Öl kräftig anrösten. Beiseitestellen.':'',t<1?'Rinderhack in der Pfanne krümelig braten und vollständig durchgaren.':'','Das Gemüse in Rapsöl anbraten. Tomaten und '+(t===1?'Sojagranulat':t?'beide Einlagen':'Hack')+' dazugeben. Etwa eine Viertelstunde einkochen lassen. Mit Salz abschmecken und mit Basilikum und Nudeln servieren.'],
+ links:[['protein','Eiweißquellen'],['gesundheit/diabetes','Kohlenhydrate bei Diabetes'],['umwelt/klima','Fleisch und Klima']]},
+ curry:{name:'Curry',title:'Tomaten-Spinat-Curry',lead:'Wie verändert sich das Curry mit knusprigem Tofu statt Hähnchenbrust?',...ingredients(3),keys:['b','p','ca','f','c'],effect:'Der Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß. Die Menge an gesättigten Fetten steigt leicht. Im Modell sinken die Emissionen.',tip:'Röste den Ingwer und das Currypulver kurz mit den Zwiebeln an. Das Erdnussmus macht die Tomatensauce cremig.',
+ cook:t=>['Reis nach Packungsangabe garen. Zwiebel und Ingwer fein würfeln.',t?'Tofu trocken tupfen, grob zupfen, in einem Teil des Öls knusprig braten und beiseitestellen.':'',t<1?'Hähnchen mit separatem Brett und Messer vorbereiten. In etwas Öl rundum anbraten und vollständig durchgaren. Hände und Geräte gründlich reinigen.':'','Zwiebel, Ingwer und Currypulver in Öl anschwitzen. Tomaten, Erdnussmus und etwas Wasser einrühren. Spinat darin garen. Mit Salz abschmecken.'+(t<1?' Hähnchen unterheben.':'')+(t?' Tofu kurz vor dem Servieren darübergeben.':'')+' Dazu den Reis reichen.'],
+ links:[['ernaehrung/mikro','Calcium und Eisen'],['protein','Eiweiß und Soja'],['umwelt/arbeit','Arbeit und Tierwohl']]},
+ brot:{name:'Brotzeit',title:'Gurkenbrot',lead:'Wie schmeckt dir Hummus als Alternative zu Gouda?',...ingredients(1),keys:['b','p','ca','f','c','water'],effect:'Mit Hummus enthält dein Brot mehr Ballaststoffe und weniger gesättigte Fette, aber auch weniger Eiweiß und Calcium. Der Belag verursacht im Modell weniger Treibhausgase, belastet knappe Wasservorräte jedoch stärker.',tip:'Gurke in dünne Scheiben hobeln und erst kurz vor dem Essen auflegen. Wenn du magst, gib etwas Pfeffer oder frische Kresse dazu.',
+ cook:t=>['Gurke waschen und in Scheiben schneiden.',(t?'Hummus auf das Brot streichen. ':'')+(t<1?'Mit Gouda belegen. ':'')+'Die Gurkenscheiben darauf verteilen.'],
+ links:[['ernaehrung/mikro','Calcium'],['gesundheit/wohlbefinden','Sättigung'],['umwelt/wasser','Wasserknappheit']]}
+};
+const levels={bisher:0,halb:.5,ganz:1},names={bisher:'Bisher',halb:'Hälfte tauschen',ganz:'Ganz tauschen'};
+const amounts=(d,t)=>mixture(d.index,t).now;
+const total=(rows,key)=>rows.reduce((s,[id,m])=>s+foods[id][key]*m/100,0);
+const lab={b:'Ballaststoffe',p:'Eiweiß',f:'Gesättigte Fette',ca:'Calcium',c:'Treibhausgase',water:'Wasserknappheit'};
+function bars(d,active,keys=d.keys,short=false){
+ const steps=short?[0,1]:[0,.5,1],words=short?['Gouda','Hummus']:['Bisher','Hälfte','Ganz'];
+ const attr=j=>steps[j]===active?' class="active"':'';
+ return '<table aria-label="Vergleich der ausgetauschten Zutaten"><thead><tr><th scope="col">'+(short?'Brotbelag':'Tausch')+'</th>'+words.map((w,j)=>'<th scope="col"'+attr(j)+'>'+w+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>{
+  if([foods[d.a][k],foods[d.b][k]].some(n=>!Number.isFinite(n)))return '<tr><th scope="row">'+lab[k]+'</th><td colspan="'+steps.length+'">Keine vollständigen Vergleichsdaten</td></tr>';
+  const x=d.m*foods[d.a][k],y=d.n*foods[d.b][k],max=Math.max(x,y);
+  return '<tr class="'+(k==='c'?'eco boundary':k==='water'?'eco':'')+'"><th scope="row">'+lab[k]+'</th>'+steps.map((t,j)=>{
+   const z=x*(1-t)+y*t;
+   return '<td'+attr(j)+'><i role="img" aria-label="'+(!j?'Ausgangswert':z>x?'mehr als bisher':z<x?'weniger als bisher':'gleich viel')+'"><b style="width:'+(max?100*z/max:0)+'%"></b></i></td>'
+  }).join('')+'</tr>'
+ }).join('')+'</tbody></table>';
+}
+function basics(){
+ const d=dishes.bolognese;
+ const parts=[['k','Kohlenhydrate',4,'#14674e'],['p','Eiweiß',4,'#a45232'],['fat','Fett',9,'#516fa3']];
+ function energy(t,title){
+  const r=amounts(d,t),values=parts.map(([k,label,m])=>total(r,k)*m),sum=values.reduce((a,b)=>a+b),pct=values.map(x=>Math.round(x*100/sum));pct[pct.indexOf(Math.max(...pct))]+=100-pct.reduce((a,b)=>a+b);
+  return '<h3>'+title+'</h3><div class="mini" aria-hidden="true">'+parts.map(([k,l,m,color],j)=>'<span style="background:'+color+';flex:'+values[j]+'"></span>').join('')+'</div><div class="legend">'+parts.map(([k,l,m,color],j)=>'<span><i style="background:'+color+'"></i>'+l+' '+pct[j]+' %</span>').join('')+'</div>';
+ }
+ $('makrobild').innerHTML='<strong>Wie verteilt sich die Energie?</strong>'+energy(0,'Spaghetti mit Rinderhack')+energy(1,'Spaghetti mit Sojagranulat')+'<figcaption>Die Anteile beziehen sich auf die Energie aus Kohlenhydraten, Eiweiß und Fett im ganzen Gericht. In der Variante mit Soja ist der Fettanteil kleiner. Die Werte sind Rezeptbeispiele. <a class="cite" href="#quellen/rezeptdaten">[11]</a></figcaption><div class="jump"><a href="#alltag/bolognese/ganz">Zum Rezept →</a></div>';
+ $('belagbild').innerHTML=bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
+}
+let selected,ratio;
+function shopping(){
+ const count=Number($('portions').value);
+ const rows=amounts(dishes[selected],levels[ratio]);
+ $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off"><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
+ updateCost();
+}
+function updateCost(){
+ const count=Number($('portions').value);
+ const rows=amounts(dishes[selected],levels[ratio]);
+ const cost=totalFx(rows,'cost');
+ const own=rows.some(([id])=>personal(id));
+ $('basis').textContent=own?'Mit deinen eingegebenen Preisen und sonst mit Schätzpreisen.':'Schätzpreise für die verwendeten Zutaten vom Dezember 2026.';
+ $('cost').textContent=eur(cost)+' pro Portion'+(count>1?' · '+eur(cost*count)+' für '+count+' Portionen':'');
+}
+$('portions').onchange=shopping;
+function cook(id,level){
+ if(!Object.hasOwn(dishes,id))id='bolognese';
+ if(!Object.hasOwn(levels,level))level='halb';
+ if(selected===id&&ratio===level){updateCost();return}
+ selected=id;ratio=level;
+ const d=dishes[id],t=levels[level];
+ const opt=(key,label,state)=>'<a href="#alltag/'+key+'"'+(state?' aria-current="true"':'')+'>'+label+'</a>';
+ $('dishes').innerHTML=Object.entries(dishes).map(([k,item])=>opt(k+'/'+level,'<img alt="" width="960" height="640" src="bilder/'+k+'.webp"><span>'+item.name+'</span>',k===id)).join('');
+ $('ratios').innerHTML=Object.entries(names).map(([k,label])=>opt(id+'/'+k,label,k===level)).join('');
+ $('recipeName').textContent=d.title;
+ $('recipeLead').textContent=d.lead;
+ $('chart').innerHTML=bars(d,t);
+ $('caption').innerHTML='Nur die ausgetauschten Zutaten. Vergleiche die Balken innerhalb einer Zeile. Länger heißt mehr. '+(id==='curry'?'Der Klimawert für Hähnchen ist ein Durchschnitt. ':'')+'<a class="cite" href="#quellen/rezeptdaten">[11]</a>';
+ $('effect').textContent=(t===0?'Wenn du etwas austauschst, verändert sich Folgendes. ':'')+d.effect;
+ $('steps').innerHTML=d.cook(t).filter(Boolean).map(step=>'<li>'+step+'</li>').join('');
+ $('flavour').innerHTML='<strong>Für den Geschmack</strong> · '+d.tip;
+ $('why').innerHTML=d.links.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('');
+ shopping();
+}
+
+const {gruppen,adresse,ziel,detail,zeile}=FoodieKapitel;
+const grafiken=explorer.thumbs();
+const skizzen={
+ glas:'<path d="M15 12h32l-4 50H19z" fill="#e1a553"/><path d="M69 12h32l-4 50H73z" fill="#73bac5"/><path d="M15 12h32l-4 50H19zM69 12h32l-4 50H73z" fill="none" stroke="#29584a" stroke-width="3"/><path d="M51 36h13m-5-5 5 5-5 5" stroke="#29584a" fill="none" stroke-width="3"/>',
+ bilanz:'<rect x="7" y="6" width="102" height="62" rx="8" fill="#dbe9df"/><path stroke="#17614f" stroke-width="5" d="M18 18h80"/><path stroke="#b17432" stroke-width="8" stroke-dasharray="8 8" d="M17 33h80M17 50h80"/>',
+ regler:'<path stroke="#82ae94" stroke-width="6" stroke-linecap="round" d="M14 16h88M14 37h88M14 58h88"/><g fill="#185c48"><circle cx="34" cy="16" r="9"/><circle cx="76" cy="37" r="9"/><circle cx="48" cy="58" r="9"/></g>',
+ teller:'<g stroke="#76a18b" stroke-width="2" fill="white"><circle cx="29" cy="37" r="26"/><circle cx="87" cy="37" r="26"/></g><g fill="#eab560"><circle cx="29" cy="37" r="11"/><circle cx="87" cy="37" r="20"/></g><path fill="#278269" d="M29 26a11 11 0 0 1 11 11H29zM87 17a20 20 0 0 1 20 20H87z"/>',
+ lesen:'<path d="M58 19Q36 6 13 12v44q20-6 45 7 24-13 45-7V12Q80 6 58 19Z" fill="#d1e8d1" stroke="#277361" stroke-width="3"/><path d="M58 19v44M22 24l23 4M22 35l23 4M69 28l23-4M69 39l23-4" stroke="#277361" stroke-width="3"/>',
+ kalender:'<rect x="14" y="9" width="88" height="56" rx="6" fill="#d4e9dc"/><path stroke="#1b644c" stroke-width="8" d="M14 18h88"/><path stroke="#469478" stroke-width="10" stroke-dasharray="10 10" d="M23 35h70M23 52h70"/><path stroke="#ce9238" stroke-width="10" d="M43 35h10"/>'
+};
+function icon(key){
+ if(key.startsWith('@'))return grafiken[key.slice(1)];
+ const bild={'abnehmen/brotzeit':'bilder/brot.webp','abnehmen/faser':'eiweissquellen.webp','abnehmen/volumen':'portionen-fruehstueck.webp','gerichte':'bilder/bolognese.webp','kochen':'bilder/curry.webp','klein':'bilder/brot.webp'}[key];
+ if(bild)return '<img src="'+bild+'" alt="" width="90" height="60" style="aspect-ratio:1.5;object-fit:cover">';
+ const typ={'abnehmen/getraenk':'glas','abnehmen/bilanz':'bilanz','abnehmen/portion':'regler','umwelt/kalender':'kalender',tage:'kalender',budget:'kalender',bedarf:'regler',tausch:'regler',preise:'bilanz',atlas:'bilanz',ersatz:'regler','ersatz/hafer':'glas',teller:'teller',portionen:'teller',vergleich:'teller',start:'regler'}[key]||'lesen';
+ return '<svg aria-hidden="true" viewBox="0 0 116 74">'+skizzen[typ]+'</svg>';
+}
+function tools(k,g,items){
+ return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+icon(key)+'<span><b>'+title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
+}
+for(const [chapter,groups] of Object.entries(gruppen)){
+ const article=shadow.querySelector('[data-view="'+chapter+'"]');
+ const overview=document.createElement('p');
+ overview.className='guide';
+ overview.innerHTML='<a href="#themen/liste-'+chapter+'">Alle '+new Set(groups.flatMap(g=>g[3].map(item=>item[0]))).size+' Werkzeuge und Erklärungen im Überblick →</a>';
+ (article.querySelector('.lead')||article.querySelector('p')).after(overview);
+ for(const [id,,,items] of groups){
+  const mount=shadow.querySelector('[data-tools="'+id+'"]');
+  mount.innerHTML=tools(chapter,id,items);
+ }
+}
+let reading=[];
+function trackSection(){
+ if(!reading.length||!header.offsetHeight)return;
+ const edge=visible+Math.min(135,innerHeight*.16);
+ const last=window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
+ // Am Seitenende können mehrere Sprungziele dieselbe Scrollposition haben.
+ const direct=last&&reading.find(([key,el])=>guideKey().split('/')[1]===key&&el.getBoundingClientRect().top>=visible-1);
+ const current=direct||reading.filter(([,el])=>el.getBoundingClientRect().top<=edge||last).at(-1);
+ showTabs(reading[0][2],current?.[0]||(reading[0][2]==='alltag'?'rezepte':null));
+}
+window.addEventListener('scroll',trackSection,{passive:true});
+
+const directory=[["Ernährung","ernaehrung:Nährstoffe verstehen|Fett Trinken Ballaststoffe Vitamine Mineralstoffe Kohlenhydrate","bedarf:Wie viel Eiweiß brauche ich?|Proteinbedarf Referenzwert DGE","mix:Wie ergänzen sich Eiweißquellen?|Proteinqualität Aminosäuren","fleisch:Fleisch und Fisch richtig portionieren|Roh gegart Gewicht","fragen:Was ist dran an Ernährungsmythen?|Soja Zucker Verarbeitung Testosteron","leben:Ernährung in besonderen Lebenssituationen|Schwangerschaft Alter Diabetes"],["Gesundheit","wirkung:Wie wirkt weniger Salz auf den Blutdruck?|Herz Studien","gesundheit:Gesund essen im Alltag|Herz Kreislauf Diabetes Vollkorn DGE","abnehmen:Sättigung und Abnehmen|Hunger satt","muskeln:Muskeln beim Abnehmen erhalten|GLP-1 Medikamente","halten:Gewicht halten|Hunger Gewohnheiten","beratung:Kurzinfos zum Ausdrucken|Beratung Praxis"],["Umwelt & Gesellschaft","umwelt:Klima, Wasser und Saison|Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau","gesellschaft:Tierwohl und Arbeitsbedingungen|Lieferketten","onehealth:Was verbindet Mensch, Tier und Umwelt?|One Health"],["Kochen & einkaufen","alltag:Was esse ich unterwegs?|Bahnhof Büro Kantine keine Zeit","gerichte:Ein Gericht in drei Varianten|Tofu Curry Bolognese Burger","kochen:Zutaten zubereiten|Linsen Hülsenfrüchte","einkauf:Beim Einkauf entscheiden|Siegel Packung Etikett","budget:Ein Wochenbudget planen|Preise günstig","preise:Eigene Preise eintragen|Kosten Lebensmittel"],["Tauschen & vergleichen","klein:Eine Zutat schrittweise tauschen|Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat","ersatz:Welche Nährstoffe ändern sich beim Tausch?|Milch ersetzen Vitamin B12 Jod Calcium Eisen","tausch:Zwei Zutaten direkt vergleichen|Austausch Preis","start:Passende Zutaten finden|Lebensmittel Filter Protein","vergleich:Gleich viel Eiweiß vergleichen|Proteinvergleich","portionen:Gleiche Portionen vergleichen|Umweltwert","teller:Eine Mahlzeit zusammenstellen|Tagesziel","tage:Ganze Tage vergleichen|Tagesplan","visualisierungen:Alle Grafiken entdecken|Diagramme"],["Quellen & Daten","quellen:Quellen und Rechenwege|Belege Studien Methodik","atlas:Lebensmitteldaten nachschlagen|Daten BLS Bohnen","autor:Über Foodie|Autor"]];
+const shortcuts=[
+ ['ernaehrung','Makro- und Mikronährstoffe, Ernährungsformen','vegetarisch vegan Mischkost omnivor kohlenhydrate fette vitamine'],
+ ['protein','Pflanzliches und tierisches Eiweiß','Protein Soja Tofu Hülsenfrüchte'],
+ ['gesundheit/diabetes','Essen bei Typ-2-Diabetes','Blutzucker Nudeln Kohlenhydrate'],
+ ['gesundheit/khk','Koronare Herzkrankheit (KHK)','Herz Gefäße mediterran'],
+ ['gesundheit/gewicht','Abnehmen','Gewicht'],
+ ['umwelt','Klima, Wasser und Gesellschaft','Wasserverbrauch Treibhausgase Wasserknappheit Tierwohl faire Löhne'],
+ ['alltag/bolognese/halb','Spaghetti Bolognese','Sojagranulat Hackfleisch'],
+ ['alltag/curry/halb','Tomaten-Spinat-Curry','Tofu Hähnchen'],
+ ['alltag/brot/halb','Brotzeit','Gouda Hummus Gurkenbrot']
+];
+const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
+function list(){
+ const words=normalize($('search').value).split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
+ const hits=(...parts)=>words.every(w=>normalize(parts.join(' ')).includes(w));
+ const catalogue=Object.entries(gruppen).map(([k,groups])=>{
+  const content=groups.map(([g,name,example,items])=>{
+   const found=items.filter(([key,title,desc])=>hits(titles[k],name,title,desc,key,key.startsWith('@')?'Grafik Diagramm Visualisierung':'',/^abnehmen\/(getraenk|bilanz|brotzeit)$/.test(key)?'Kalorienrechner kcal Energiebilanz':'',key==='abnehmen/getraenk'?'Limonade Cola Getränk':'',key==='abnehmen/volumen'?'Sättigung':'',key==='bedarf'?'Bedarfsrechner Eiweißrechner':''));
+   return found.length?'<h3><a href="'+adresse(k,g)+'">'+name+' →</a></h3>'+tools(k,g,found):'';
+  }).join('');
+  return content?'<h2 id="liste-'+k+'">'+titles[k]+'</h2>'+content:'';
+ }).join('');
+ const groups=[['Direkt zu den Beispielen',...shortcuts],...directory.map(([name,...rows])=>[name,...rows.map(row=>{const [key,terms]=row.split('|');return [...key.split(':'),terms]})])];
+ $('directory').innerHTML=catalogue+groups.map(([group,...rows],i)=>{
+  const items=rows.filter(([key,name,terms])=>hits(name,terms)&&(i===0||['quellen','autor'].includes(key)||words.length&&!catalogue));
+  return items.length?'<h2>'+group+'</h2>'+items.map(([id,text])=>i?'<a href="'+site(id)+'">'+text+' →</a>':'<a href="#'+id+'">'+text+' →</a>').join(''):'';
+ }).join('')||'<p>Kein Eintrag gefunden. Versuche ein kürzeres Stichwort.</p>';
+}
+$('search').oninput=()=>{
+ if(guideKey()!=='themen')history.replaceState(null,'',guideURL('themen'));
+ list();linkGuide($('directory'));
+};
+const articles=[...shadow.querySelectorAll('article[data-view]')];
+for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live);
+for(const a of shadow.querySelectorAll('a[href^="https://"]:not([data-live])')){a.target='_blank';a.rel='noopener'}
+
+function chapterPage(){
+ const [raw,part,arg]=guideKey().split('/');
+ const id=Object.hasOwn(titles,raw)?raw:'start';
+ const prev=shadow.querySelector('article:not([hidden])')?.dataset.view;
+ const dish=id==='alltag'&&Object.hasOwn(dishes,part);
+ const keep=dish&&prev===id&&!!shadow.activeElement?.closest('.switch');
+ const focus=keep&&shadow.activeElement?.closest('.switch')?.id;
+ for(const a of articles)a.hidden=a.dataset.view!==id;
+ for(const a of shadow.querySelectorAll('.links a')){
+  if(a.dataset.route===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ }
+ const chapter=id==='protein'?'ernaehrung':id;
+ for(const link of shadow.querySelectorAll('.chapters a')){
+  if(link.dataset.route===chapter)link.setAttribute('aria-current',chapter===id?'page':'true');
+  else link.removeAttribute('aria-current');
+ }
+ const groups=gruppen[chapter]||[];
+ const active=id==='protein'?'protein':dish||id==='alltag'&&!part?'rezepte':part;
+ showTabs(chapter,active);
+ sizeHeader();
+ reading=groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
+ if(id==='alltag')cook(dish?part:selected,dish?arg:ratio);
+ if(id==='themen'){
+  if(part==='grafiken')$('search').value='Grafik';
+  else if(part||prev!=='themen'||guideKey()==='themen')$('search').value='';
+  list();
+ }
+ const topic=groups.find(g=>g[0]===active);
+ document.title='Foodie · '+titles[id]+(topic&&id!=='protein'?' · '+topic[1]:'');
+ let target=!dish&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
+ shadow.querySelectorAll('.focused').forEach(el=>el.classList.remove('focused'));
+ shadow.querySelectorAll('.return').forEach(el=>el.remove());
+ if(id==='quellen'&&target?.classList.contains('ref')){
+  target.classList.add('focused');
+  const from=history.state?.from;
+  if(from){
+   if(Object.hasOwn(titles,from.id)){
+    const el=document.createElement('a');el.className='return';el.href=guideURL(from.id);el.textContent='← Zurück zu „'+titles[from.id]+'“';target.append(el);
+   }
+  }
+ }
+ if(keep&&part){
+  if(focus)$(focus).querySelector('[aria-current]').focus({preventScroll:true});
+  if($('recipeName').getBoundingClientRect().top<visible)window.scrollTo(0,0);
+ }else if(target){
+  reveal(target);
+ }else{
+  $('main').focus({preventScroll:true});window.scrollTo(0,0);
+ }
+ linkGuide(shadow);
+ menuState();trackSection();
+}
+
+
+// Dieselben Diagramme können aus mehreren Unterthemen geöffnet werden.
+const all=Object.entries(gruppen).flatMap(([k,rows])=>rows.flatMap(([g,name,,items])=>
+ items.map(([key,title])=>({k,g,name,key:ziel(key),title}))));
+const defaults={quellen:'quellen',autor:'start',visualisierungen:'themen',einstieg:'start'};
+function detailPage(id,part){
+ reading=[];
+ const key=foodLocation.hash.slice(1);
+ const from=new URL(location.href).searchParams.get('von');
+ const matches=all.filter(row=>row.key===key);
+ const found=matches.find(row=>row.k+'/'+row.g===from)||matches[0]||
+  (id==='visualisierungen'?null:all.find(row=>row.key.split('/')[0]===id));
+ const chapter=found?.k||defaults[id]||'themen';
+ for(const a of shadow.querySelectorAll('header a[data-route]')){
+  if(a.dataset.route===chapter)a.setAttribute('aria-current','true');
+  else a.removeAttribute('aria-current');
+ }
+ showTabs(chapter,found?.g);
+ sizeHeader();
+ const back=$('back');
+ const a=document.createElement('a');
+ a.href=found?adresse(found.k,found.g):'#'+chapter;
+ a.textContent='← '+(found?.name||titles[chapter]);
+ back.replaceChildren(a);
+ if(matches.length)back.append('  ›  '+found.title);
+ linkGuide(back);
+ if(id==='abnehmen'&&part)jumpToExample(part);
+}
+const dest={getraenk:'.vxdrink',brotzeit:'#wdControls',bilanz:'.wdLayout',volumen:'#dayHeading',faser:'#wdPair',portion:'#wdIndex'};
+function jumpToExample(part){
+ if(!Object.hasOwn(dest,part))return;
+ const item=document.querySelector('#abnehmen '+dest[part]);
+ const target=item.closest('.wdBox')||item;
+ const focus={getraenk:'Drink',brotzeit:'Bread',faser:'Fiber'}[part];
+ const field=id=>document.getElementById(id);
+ if(focus||part==='bilanz'){
+  field('wdAuto').click();
+  for(const key of ['Bread','Drink','Fiber'])field('wdUse'+key).checked=focus?key===focus:key!=='Fiber';
+  field('wdFactor').value='0';
+  field('wdFactor').dispatchEvent(new Event('change'));
+ }
+ const button=field('wdFold');
+ const mobile=button.offsetHeight>0;
+ if(mobile&&button.getAttribute('aria-expanded')!==String(part==='bilanz'))button.click();
+ document.body.classList.toggle('noLedger',['portion','volumen'].includes(part));
+ const extra=mobile&&part!=='bilanz'&&!document.body.classList.contains('noLedger')?button.offsetHeight+8:0;
+ reveal(target,extra);
+}
+shadow.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||a.target||a.origin!==location.origin)return;
+ e.preventDefault();
+ if(a.classList.contains('return')&&history.state?.from){history.back();return}
+ const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
+ const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
+ if(location.href!==a.href){
+  history.replaceState({...history.state,guideScroll:scrollY,focus:[...shadow.querySelectorAll('main a')].indexOf(a)},'',location.href);
+  history.pushState({from},'',a.href);
+ }
+ route();
+});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('popstate',()=>{
+ if(history.state?.guideScroll!=null){
+  shadow.querySelectorAll('main a')[history.state.focus]?.focus({preventScroll:true});
+  window.scrollTo(0,history.state.guideScroll);
+  menuState();trackSection();
+ }
+});
+const sharePage=shadow.querySelector('.sharePage');
+sharePage.onclick=()=>document.getElementById('share').click();
+const shareDetail=sharePage.cloneNode(true);
+shareDetail.onclick=sharePage.onclick;
+document.querySelector('footer .footLinks').append(shareDetail);
+basics();
+linkGuide(shadow);
+document.body.classList.add('hasGuide');
+window.showFoodie=(id,part)=>{
+ fold();
+ const guide=id==='einstieg'&&(!part||part==='kapitel');
+ document.body.classList.toggle('onGuide',guide);
+ document.body.classList.remove('noLedger');
+ $('main').hidden=!guide;
+ shadow.querySelector('footer').hidden=!guide;
+ $('back').hidden=guide;
+ if(guide){
+  chapterPage();
+  document.querySelector('meta[name=description]').content='Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt.';
+  return true;
+ }
+ detailPage(id,part);
+ return id==='abnehmen'&&Object.hasOwn(dest,part);
+};
+})();
 
 }
 

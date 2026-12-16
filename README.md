@@ -2,16 +2,16 @@
 
 **[Website im Browser öffnen](https://foodie.engert.me/)**
 
-Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Die Startseite erklärt, warum eine pflanzenbetonte Auswahl sinnvoll sein kann. Unter [Im Alltag ausprobieren](https://foodie.engert.me/#ausprobieren) kannst du Zutaten ganz oder teilweise tauschen und die Mengen für eine bis sechs Portionen auf einer Einkaufsliste abhaken. Bei Bolognese, Curry und Brotzeit zeigen Balken die Nährstoffe und Umweltwirkungen der getauschten Zutaten im direkten Vergleich. [Grundlagen verstehen](https://foodie.engert.me/#wissen) führt über sechs Fragen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
+Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Genuss, Umwelt und Gesellschaft. Auf der [Startseite](https://foodie.engert.me/) führen vier Kapitel zu den Unterthemen. Beim Scrollen auf dem Handy bleiben das Kapitel und die vier Unterthemen sichtbar. „Menü“ öffnet die vollständige Übersicht an derselben Lesestelle.
 
-| Hauptthema | Erste Anlaufstellen |
+| Kapitel | Beispiele |
 | --- | --- |
-| [Start](https://foodie.engert.me/) | Einstieg, Einkaufsliste, Grundlagen, acht weitere Fragen und Rezeptvergleich |
-| [Alltag](https://foodie.engert.me/alltag.html) | Situationen, kleine Veränderungen, Rezeptideen, Zubereitung, Wochenbudget und Preise |
-| [Vergleichen](https://foodie.engert.me/vergleichen.html) | Zutaten, Tausch, Mahlzeit, Tagespaare, 19 interaktive Visualisierungen und Portionsvergleiche |
-| [Grundlagen](https://foodie.engert.me/grundlagen.html) | Nährstoffe, Eiweißbedarf, Evidenz und Lebenssituationen |
-| [Ernährung & Gesundheit](https://foodie.engert.me/grundlagen-gesundheit.html) | Alltag, Beratung, Abnehmen, Sättigung, Muskelerhalt und Gewicht halten |
-| [Umwelt & Gesellschaft](https://foodie.engert.me/umwelt.html) | Umweltbilanz, Saison, Tierwohl, Lieferketten und One Health |
+| [Grundlagen der Ernährung](https://foodie.engert.me/#kapitel/ernaehrung) | Nährstoffe, Eiweißbedarf, Ernährungsformen |
+| [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit) | Sättigung, Kalorienbilanz, Diabetes, Herz und Gefäße |
+| [Umwelt & Gesellschaft](https://foodie.engert.me/#kapitel/umwelt) | Klima, Wasserknappheit, Arbeit und Tierwohl, Kosten |
+| [Umsetzung im Alltag](https://foodie.engert.me/#kapitel/alltag) | Rezepte, Zutatentausch, Tagesplanung und Einkauf |
+
+[Alle Themen](https://foodie.engert.me/#kapitel/themen) enthält die Suche und den Zugang zu den 19 Grafiken. Die [Quellen](https://foodie.engert.me/#kapitel/quellen) erklären, worauf die Einführungen beruhen. [Fragen aus dem Alltag](https://foodie.engert.me/#wissen) und der [schnelle Vergleich](https://foodie.engert.me/#ausprobieren) sind weiterhin verfügbar.
 
 Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
@@ -129,7 +129,7 @@ Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Ami
 
 ## Website neu erzeugen
 
-Die gemeinsame Vorlage liegt unter `foodie.in`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Die Produktionsadresse kommt aus [CNAME](CNAME). Bei einem Domainwechsel auch die Links in der Dokumentation aktualisieren, das Register mit `python3 pruefen.py --schreiben` erneuern und die Website neu bauen. Für separate Testversionen kann `FOODIE_URL` eine abweichende Basisadresse vorgeben. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
+Die gemeinsame Vorlage liegt unter `foodie.in`. Im Ordner `orientierung/` liegen Einführungen, Kapitelzuordnung, Navigation und Gestaltung. Die Rezeptbeispiele verwenden die bestehenden Daten und Preise. Die Bilddateien liegen unter `bilder/`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Die Produktionsadresse kommt aus [CNAME](CNAME). Bei einem Domainwechsel auch die Links in der Dokumentation aktualisieren, das Register mit `python3 pruefen.py --schreiben` erneuern und die Website neu bauen. Für separate Testversionen kann `FOODIE_URL` eine abweichende Basisadresse vorgeben. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
 
 ## Zugriff und Datenschutz
 

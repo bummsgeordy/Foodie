@@ -2415,6 +2415,7 @@ function route(){
  if(window.foodVisit)window.foodVisit(id,part);
  const title=id==='gerichte'&&window.pageReady?page[1]+' · '+$('dishTitle').textContent:page[1];
  document.title=id==='einstieg'?'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title+' · Foodie';
+ if(window.showFoodie?.(id,part))return;
  if(target){
   if(target.id==='calendar')target.open=true;
   target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});
@@ -4179,7 +4180,11 @@ function toggle(open){
 }
 $('vxToggle').onclick=()=>toggle($('vxToggle').getAttribute('aria-expanded')!=='true');
 
-return {open,draw,cfg,order,frontier,data,choose,recipe};
+function thumbs(){
+ const mini=thumbnails();
+ return Object.fromEntries(order.map(n=>[previews[n][0],'<svg aria-hidden="true" viewBox="0 0 116 74">'+mini[n]+'</svg>']));
+}
+return {open,draw,cfg,order,frontier,data,choose,recipe,thumbs};
 })();
 
 const weightPage=(()=>{
