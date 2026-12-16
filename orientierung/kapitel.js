@@ -255,11 +255,11 @@ const gruppen={
     [
      "umwelt/kalender",
      "Saisonkalender",
-     "Für Gemüse nachsehen, wann es aus dem Freiland kommt."
+     "Heimisches Gemüse nach Monat finden, einschließlich Lagerware und geschütztem Anbau."
     ],
     [
      "umwelt",
-     "Klima und Anbau",
+     "Wie wichtig ist die Herkunft bei Tomaten?",
      "Anbauweisen und Herkunft am Beispiel der Tomate vergleichen."
     ]
    ]
@@ -270,9 +270,14 @@ const gruppen={
    "Knappheit & Daten",
    [
     [
+     "@belag",
+     "Was ändert sich auf dem Brot?",
+     "Beläge bei gleichem Gewicht oder gleicher Eiweißmenge vergleichen."
+    ],
+    [
      "@umweltwert",
      "Vier Umweltwirkungen",
-     "Die einzelnen Beiträge zum Umweltwert eines Lebensmittels ansehen."
+     "Wasserknappheit, Klima, fossile Energie und Überdüngung gegenüberstellen."
     ],
     [
      "@datenqualitaet",
@@ -288,12 +293,12 @@ const gruppen={
    [
     [
      "gesellschaft",
-     "Arbeit und Tierhaltung",
+     "Wer steckt hinter dem Einkauf?",
      "Welche Fragen helfen beim Blick auf Lieferketten und Tierwohl?"
     ],
     [
      "onehealth",
-     "Mensch, Tier und Umwelt",
+     "Was verbindet unseren Teller mit One Health?",
      "An Beispielen erfahren, was „One Health“ bedeutet."
     ]
    ]
@@ -315,7 +320,7 @@ const gruppen={
     ],
     [
      "budget",
-     "Was zahle ich an der Kasse?",
+     "Was zahle ich wirklich an der Kasse?",
      "Zwischen dem Preis der Portion und dem Einkauf ganzer Packungen unterscheiden."
     ]
    ]

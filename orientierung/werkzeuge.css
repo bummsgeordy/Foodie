@@ -329,3 +329,58 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart .database :is(th,td){border-color:var(--food-line)}
 #contentStart :is(#dishTabs a,.entrylinks a,.toDish){border-radius:8px}
 #contentStart :is(#dishTabs a[aria-current],.entrylinks a:first-child){background:var(--food-link);border-color:var(--food-link);color:white}
+
+/* Ein Werkzeug pro Ansicht. Die Weiterwege bleiben an derselben Stelle. */
+#contentStart :is(#umwelt,#gesellschaft) [data-impact][hidden],#visualisierungen .vxcontrols #vxToggle[hidden]{display:none!important}
+#contentStart :is(#umwelt,#gesellschaft) [data-impact]{
+ border:0;background:white;min-width:0;margin:0 0 24px;padding:0;box-shadow:none
+}
+#contentStart :is(#umwelt,#gesellschaft) [data-impact] :is(.portionBlock,.journey b,.fold summary){
+ background:var(--food-pale);color:var(--food-ink);border-radius:8px
+}
+#contentStart :is(#umwelt,#gesellschaft) :is(.portionBlock,.fields,.two,.row,select,label){min-width:0;max-width:100%}
+#contentStart :is(#umwelt,#gesellschaft) :is(select,input){font-size:1rem}
+#contentStart .impactLinks{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;width:100%;margin-top:24px;
+ color:var(--food-body);height:auto;white-space:normal
+}
+#contentStart .impactLinks h2{grid-column:1/-1;margin:0 0 10px}
+#contentStart .impactLinks a{display:block;white-space:normal;border:0;border-top:1px solid var(--food-line);padding:12px 0;font-size:1rem;color:var(--food-link);line-height:1.35}
+#contentStart .impactLinks b{font-weight:620}
+#contentStart .impactLinks small{display:block;color:var(--food-muted);font-size:.9rem;margin-top:3px;font-weight:400}
+#contentStart .impactLinks a:hover b{text-decoration:underline}
+#contentStart :is(#umwelt,#gesellschaft) .oneLine .impactRef{font-size:.88rem;color:var(--food-link)}
+#contentStart :is(#umwelt,#gesellschaft) .rememberBox{font-size:.93rem;margin:20px 0}
+#contentStart #umwelt .ecoLine .econ{grid-template-columns:minmax(0,1fr) minmax(124px,auto)}
+#contentStart #umwelt .econ span{font-variant-numeric:tabular-nums}
+#contentStart #umwelt #ecoPresets{margin-bottom:13px;gap:6px;flex-wrap:wrap}
+#contentStart #umwelt .phase{font-variant-numeric:tabular-nums}
+#contentStart #umwelt .phase span{min-width:0;overflow-wrap:anywhere}
+#contentStart #umwelt .stack{max-width:100%}
+#contentStart #umwelt .seas td.now{outline:1px solid var(--food-link);outline-offset:-1px}
+#contentStart #gesellschaft .facts strong{font-size:1.65rem;letter-spacing:-.02em;color:var(--food-link);font-weight:680}
+#contentStart #gesellschaft #budgetResult>div+div{margin-top:10px}
+#contentStart :is(#budget,#onehealth) .fxHighlight{line-height:1.45}
+#contentStart #onehealth .fxCard{border:0;border-top:1px solid var(--food-line);padding:14px 0 0;border-radius:0}
+#contentStart #onehealth .fxGrid{gap:16px 30px}
+#contentStart #visualisierungen #vxFilters label{color:var(--food-body)}
+#contentStart #visualisierungen .vxmatrix small{color:inherit}
+#contentStart #visualisierungen .vxmatrix button{min-width:0;padding-inline:1px}
+#contentStart #visualisierungen :is(.vxanswer,.vxstat){background:var(--food-pale);color:var(--food-ink);border-radius:9px}
+#contentStart #visualisierungen .vxcontrols select{font-size:1rem}
+#contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxReset{margin-top:2px}
+@media(max-width:700px){
+ #contentStart .impactLinks{grid-template-columns:minmax(0,1fr)}
+ #contentStart #umwelt .phase{grid-template-columns:9px minmax(0,1fr) minmax(0,1fr) 52px;font-size:.84rem;gap:6px}
+ #contentStart #umwelt .phase span:nth-child(3){text-align:right}
+ #contentStart #umwelt .ecoLine{display:block}
+ #contentStart #umwelt #ecoPresets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contentStart #umwelt #ecoPresets button{white-space:normal;font-size:.87rem;line-height:1.25;padding-inline:6px}
+ #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxFilters label{grid-column:auto;font-size:.87rem}
+ #contentStart #visualisierungen #vxFilters label:has([data-v="a"]){order:-2}
+ #contentStart #visualisierungen #vxFilters label:has([data-v="b"]){order:-1}
+}
+@media(max-width:365px){
+ #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxFilters{grid-template-columns:minmax(0,1fr)!important}
+}

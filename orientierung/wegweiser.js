@@ -397,6 +397,8 @@ function detailPage(id,part){
  const key=foodLocation.hash.slice(1);
  const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
  const r=katalog.entries.get(key)||katalog.entries.get(id);
+ const impact=id==='umwelt'||id==='gesellschaft';
+ if(impact)katalog.impactView(id,part);
  if(id==='einstieg'){
   const topic=sectionsByPage.einstieg.find(([key])=>key===part);
   for(const el of document.querySelector('.homeGuide').children)el.hidden=el.id!==(topic?.[2]||'homePaths');
@@ -423,8 +425,8 @@ function detailPage(id,part){
  paintPath(parents,label||pageTitle);
  if(label)document.title=label+' · Foodie';
  sizeHeader();
- if(id==='einstieg'){
-  const title=document.getElementById('everydayTitle');
+ if(impact||id==='einstieg'){
+  const title=document.getElementById(id).querySelector('h1');
   title.tabIndex=-1;
   title.focus({preventScroll:true});
   window.scrollTo(0,0);

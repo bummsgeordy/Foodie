@@ -55,11 +55,11 @@ const cards={
  "belag": [
   "Was ändert sich auf dem Brot?",
   "Der Räuchertofu im Beispiel enthält weniger gesättigte Fette, aber etwas mehr Salz als Cheddar.",
-  "Die Balken beginnen in der Mitte. Vergleiche links und rechts innerhalb derselben Zeile.",
+  "Wähle zwei Beläge. Vergleiche sie bei gleichem Gewicht oder bei gleicher Eiweißmenge. Jede Zeile hat eine eigene Skala.",
   "unit"
  ],
  "phasen": [
-  "Wo entstehen die meisten Emissionen?",
+  "Wann entstehen welche Umweltwirkungen?",
   "Im deutschen Modell entfallen zusammen rund 62 % auf Anbau und Tierhaltung.",
   "Lies eine Zeile von links nach rechts. Je kräftiger die Farbe, desto größer der Anteil dieser Produktionsphase.",
   "impact"
@@ -71,14 +71,14 @@ const cards={
   "key"
  ],
  "umweltwert": [
-  "Wie unterscheiden sich Tofu und Seitan?",
+  "Wie unterscheiden sich zwei Lebensmittel?",
   "Klima, Wasserknappheit, fossile Energie und Süßwasser lassen sich getrennt vergleichen.",
-  "Lies jede Zeile für sich. Der Gesamtwert darüber gewichtet 16 Umweltwirkungen, hier siehst du vier davon einzeln.",
+  "Vergleiche die beiden Seiten immer Zeile für Zeile. Der Gesamtwert oben fasst 16 unterschiedlich gewichtete Wirkungen zusammen.",
   "a"
  ],
  "datenqualitaet": [
   "Wie verlässlich sind die Umweltdaten?",
-  "Ein kleinerer Wert steht hier für eine bessere Datengrundlage. Er sagt nichts über die Höhe der Emissionen aus.",
+  "Die Datenqualität sagt etwas über das Modell aus. Wie hoch die Emissionen sind, ist eine andere Frage.",
   "Die Bewertung reicht von 1 bis 5. Die gestrichelte Linie bei 3 ist eine Orientierung von Foodie. Öffne eine Zeile für den verwendeten Datensatz.",
   "scope"
  ],
@@ -160,10 +160,11 @@ const extra=[
  ['protein','bedarf/prCalories','Was bedeuten Energieanteile in Gramm?','Ändere die Tagesenergie und lies die Eiweißmenge für den Beispielanteil ab.','r','prCalories'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],
- ['klima','umwelt/envAxis','Klima und Wasser im Vergleich','Ein Punkt pro Lebensmittel. Wähle für die Höhe Wasserknappheit, Fläche oder Energie.','g','envAxis'],
+ ['wasser','umwelt/envAxis','Klima und Wasser im Vergleich','Wähle die zweite Achse und vergleiche die Beispielportionen.','g','envAxis'],
+ ['wasser','umwelt/tabelle','Alle fünf Werte als Tabelle','27 Lebensmittel mit Mengen, Einheiten und Rechenweg nachschlagen.',''],
  ['klima','umwelt/chain','Vom Acker bis zur Küche','Verfolge die einzelnen Schritte der Herstellung.','g','chain'],
  ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
- ['kosten','gesellschaft/budgetInputs','Was bedeutet der Preis für den Haushalt?','Verändere die Beispielwerte für das Haushaltsbudget.','r','budgetInputs'],
+ ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
  ['rezepte',chapter('alltag')+'/bolognese/halb','Bolognese','Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
  ['rezepte',chapter('alltag')+'/curry/halb','Curry','Verändere die Zutaten und vergleiche die Varianten.','gr'],
  ['rezepte',chapter('alltag')+'/brot/halb','Brotzeit','Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
@@ -226,7 +227,11 @@ const terms={
  "halten": "Gewicht halten Hunger Gewohnheiten",
  "beratung": "Kurzinfos zum Ausdrucken Beratung Praxis",
  "umwelt": "Klima, Wasser und Saison Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau",
- "gesellschaft": "Tierwohl und Arbeitsbedingungen Lieferketten",
+ "gesellschaft": "Tierwohl und Arbeitsbedingungen Lieferketten Haselnüsse Saisonkräfte Eiercode Herkunft Fairtrade",
+ "gesellschaft/budgetInputs":"Grundpreis Preis pro Portion Eiweißpreis Haushaltsbudget",
+ "umwelt/kalender":"Gemüse Saison Angebot Ernte Freiland Lagerware",
+ "umwelt/tabelle":"Wasserverbrauch Fläche Energie Vergleich ifeu Phosphat",
+ "visualisierungen/belag":"Brotvergleich Cheddar Käse Gouda Hummus Tofu Brotbelag Salz",
  "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
  "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
@@ -382,6 +387,67 @@ function weightView(part){
 }
 
 
+// Dieselben Zuordnungen steuern Verzeichnis, Inhaltsseiten und Rückwege.
+const graphNotes={
+ belag:['wasserbeleg','Umweltdaten der Beläge'],
+ umweltwert:['wasserbeleg','Die vier Umweltwerte verstehen'],
+ flaechen:['wasserbeleg','Einheiten und Gewichtung'],
+ datenqualitaet:['wasserbeleg','Was die Datenqualität bedeutet'],
+ phasen:['klimabeleg','Deutsches Modell und Bilanzgrenzen'],
+ 'preis-protein':['preisbeleg','Preisquellen und Rechenweg'],
+ proteinpreis:['preisbeleg','Preisquellen und Rechenweg']
+};
+const impactViews={
+ umwelt:['Eine Tomate aus der Nähe oder eine aus Südeuropa? Im Winter kann die Heizung im Gewächshaus fürs Klima mehr ausmachen als der Transport.','klimabeleg'],
+ 'umwelt/ecoInputs':['Wähle zwei Lebensmittel und passe die Mengen an. Vergleiche die beiden Balken einer Zeile. Je kürzer der Balken, desto geringer die Belastung in diesem Vergleich.','klimabeleg'],
+ 'umwelt/envAxis':['Was schneidet bei beiden Werten günstig ab? Sieh dir die Kreise unten links an. Tippe auf einen Kreis, um die Portion zu sehen.','klimabeleg'],
+ 'umwelt/chain':['Was trägt am meisten zur Umweltbelastung bei? Wähle eine Wirkung. Die Werte gelten für die Ernährung in Deutschland pro Person und Jahr, einschließlich Getränken.','klimabeleg'],
+ 'umwelt/kalender':['Wähle einen Monat. Die Übersicht enthält auch Lagerware und Gemüse aus geschütztem Anbau.','klimabeleg'],
+ 'umwelt/tabelle':['Die Tabelle zeigt alle Lebensmittel mit Werten für Klima, Wasserknappheit, Fläche, Primärenergie und Phosphatgestein aus dem deutschen Modell.','klimabeleg'],
+ gesellschaft:['Was wissen wir über den Weg eines Lebensmittels? Wähle ein Beispiel und prüfe, welche Fragen zu Arbeit und Tierhaltung offenbleiben.','sozialbeleg'],
+ 'gesellschaft/budgetInputs':['Vergleiche den Preis pro Portion und für die gleiche Menge Eiweiß. Wenn du einen Grundpreis änderst, gilt er auch in den anderen Rechnern.','preisbeleg']
+};
+const siblings={
+ umwelt:['umwelt/ecoInputs','umwelt/envAxis','umwelt/chain','umwelt/kalender','umwelt/tabelle'],
+ gesellschaft:['gesellschaft','gesellschaft/budgetInputs','budget','onehealth']
+};
+el('society').prepend(el('journeyPanel'));
+for(const id of Object.keys(siblings)){
+ const nav=document.createElement('nav');
+ nav.className='impactLinks';
+ nav.setAttribute('aria-label','Weitere Vergleiche und Erklärungen');
+ el(id).querySelector('.pageTry').replaceWith(nav);
+}
+function impactView(id,part){
+ const page=el(id);
+ const key=Object.hasOwn(impactViews,id+'/'+part)?id+'/'+part:id;
+ const [intro,ref]=impactViews[key];
+ const current=entries.get(key);
+ const title=page.querySelector('h1');
+ title.textContent=current.title;
+ page.querySelector('.oneLine').innerHTML=intro+' '+A(chapter('quellen')+'/'+ref,'Belege','class="impactRef"');
+ for(const panel of page.querySelectorAll('[data-impact]')){
+  panel.hidden=panel.dataset.impact!==(key===id?'overview':part);
+ }
+ const links=id==='umwelt'&&key!==id?[id,...siblings[id]]:siblings[id];
+ page.querySelector('.impactLinks').innerHTML='<h2>Weiter zum Thema</h2>'+links.filter(dest=>dest!==key).map(dest=>{
+  const r=entries.get(dest);
+  return A(dest,'<b>'+r.title+' →</b><small>'+r.desc+'</small>');
+ }).join('');
+ const sources=page.querySelector('.fxSources');
+ sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Geprüft am 16.12.2026</p>'+
+  A(chapter('quellen')+'/'+ref,'Quellen zu '+(ref==='preisbeleg'?'den Preisen':ref==='sozialbeleg'?'Arbeit und Tierwohl':'Klima und Anbau'))+
+  A('quellen','Daten und Rechenwege');
+ if(id==='umwelt'&&['ecoInputs','envAxis','tabelle'].includes(part)){
+  sources.insertAdjacentHTML('beforeend','<p>ifeu, Deutschland 2019, bis zur Kasse. Wert je kg × Portionsgewicht in Gramm ÷ 1.000. Für das Klima werden kg CO₂e noch in g umgerechnet. Die Wasserwerte sind nach Knappheit gewichtet.</p>'+link(pdf(19),'ifeu 2020 · Tabelle 7')+A('atlas','Lebensmitteldaten'));
+ }
+ if(part==='envAxis')drawEco();
+ if(part==='chain')sources.insertAdjacentHTML('beforeend',link(L.uba+'#page=112','UBA · Tabelle 22')+use('agL','ADEME · Linsen')+use('agT','ADEME · Tomaten'));
+ if(part==='kalender')sources.insertAdjacentHTML('beforeend',use('month','NDR · Angebotsmonate'));
+ if(id==='gesellschaft'&&!part)sources.insertAdjacentHTML('beforeend',use('saison','Destatis · Landwirtschaft')+use('nuss','Destatis · Haselnüsse')+use('eu','Eurostat · EU-SILC'));
+ if(part==='budgetInputs')sources.insertAdjacentHTML('beforeend',A('preise','Einzelpreise und Packungsgrößen'));
+ document.querySelector('meta[name=description]').content=intro;
+}
 const charts=rows.filter(r=>r.card);
 const pager=document.createElement('div');
 pager.id='dPager';
@@ -397,15 +463,18 @@ window.foodChart=slug=>{
  const primary=el('vxFilters').querySelector('[data-v="'+field+'"]')?.closest('label');
  if(primary)primary.classList.add('vxPrimary');
  const changed=[...el('vxFilters').querySelectorAll('select')].some(s=>s.selectedOptions.length&&!s.selectedOptions[0].defaultSelected);
- const heading=changed?el('vxTitle').textContent:title;
+ const heading=slug==='proteinpreis'||(changed&&!graphNotes[slug])?el('vxTitle').textContent:title;
  intro.innerHTML='<h1></h1><p></p>';
  intro.firstChild.textContent=heading;
  intro.lastChild.textContent=hint;
  document.title=heading+' · Foodie';
  const pos=charts.indexOf(r);
  const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
+ const origin=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const topic=r.topics.includes(origin)?origin:r.g;
+ const parent=groups[topic].k;
  pager.innerHTML=A(adjacent(-1).dest,'← '+adjacent(-1).title)+A(adjacent(1).dest,adjacent(1).title+' →')+
- '<div id="related">'+(slug==='salz'?A('wirkung/blutdruck','Salz und Blutdruck →')+A('visualisierungen/belag','Salz im Belag →'):slug==='belag'?A('wirkung','Studie zur KHK →')+A('visualisierungen/salz','Salz im Gericht →'):'')+A(group(r.k,r.g),'Zum Thema '+groups[r.g].label+' →')+A(chapter('grafiken')+'/'+r.k,'Grafiken zu '+chapters[r.k]+' →')+A('quellen','Daten und Rechenwege →')+'</div>';
+ '<div id="related">'+(graphNotes[slug]?A(chapter('quellen')+'/'+graphNotes[slug][0],graphNotes[slug][1]+' →'):'')+(slug==='salz'?A('wirkung/blutdruck','Salz und Blutdruck →')+A('visualisierungen/belag','Salz im Belag →'):slug==='belag'?A('wirkung','Studie zur KHK →')+A('visualisierungen/salz','Salz im Gericht →'):'')+A(group(parent,topic),'Zum Thema '+groups[topic].label+' →')+A(chapter('grafiken')+'/'+parent,'Grafiken zu '+chapters[parent]+' →')+A('quellen','Daten und Rechenwege →')+'</div>';
 };
 function jump(r){
  if(!r?.target)return false;
@@ -421,5 +490,5 @@ function toolsFor(g,items){
  const additions=extra.filter(([topic,key])=>topic===g&&!key.startsWith(chapter(''))).map(([,key,title,desc])=>[key,title,desc]);
  return items.concat(additions);
 }
-return {views,entries,groups,collection,badge,jump,weightView,toolsFor};
+return {views,entries,groups,collection,badge,jump,weightView,toolsFor,impactView};
 })();

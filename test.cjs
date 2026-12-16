@@ -8,16 +8,18 @@ for(const id of ['diet','group']){
  assert.ok(options.includes('<option value="plant">Vegan</option>'));
  assert.ok(options.includes('<option value="veg">Vegetarisch</option>'));
 }
+ assert.match(html, /data-impact="kalender"><div id="calendar"[^>]*><label>Monat<select id="month"/);
+ assert.match(html, /data-impact="tabelle" id="allEco">[^]*?<div id="envTable"/);
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
 assert.match(html,/<select id="wdFactor">[^]*?<option value="0" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
 for (const name of ['Wie entsteht die Reihenfolge?', 'Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
- 'Alle fünf Maße verstehen', 'Alle Umweltwerte als Tabelle', 'Saisonkalender für Deutschland',
+ 'Was bedeuten die fünf Werte?',
  'Weitere Nährwerte und Umweltwirkungen', 'Was steckt in den Zahlen?', 'Übliche Mengen und Proteinqualität',
  'Umweltgesamtwert und vier Einzelwirkungen', 'Weitere Nährstoffe der Mahlzeit', 'Aminosäuremuster der Mahlzeit',
  'Gewichte und Annahmen', 'Weitere Nährstoffe und Aminosäuren', 'Formeln und Tagesziel',
- 'Was steckt in den fünf Phasen?', 'Zwei Produktketten im französischen Modell',
- 'Woran erkenne ich belastbare Nachweise?', 'Tierwohl und vegetarische Zutaten prüfen']) {
+ 'Was steckt in den fünf Phasen?', 'Wie viel macht der Transport bei Tomaten und Linsen aus?',
+ 'Woran erkenne ich belastbare Nachweise?', 'Was verraten Eiercode und Zutatenliste?']) {
  assert.match(summaries.find(m=>m[2]===name)?.[1]||'',/\bopen\b/,name);
 }
 for (const name of ['Alle Produktquellen','Hinweise zu Zutaten und Hygiene','Teilen und Datenschutz']){
@@ -41,7 +43,7 @@ assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dun
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:0,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',envAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:0,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',plotAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -110,7 +112,6 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  for(const [id,anchors] of Object.entries(sectionsByPage))for(const [slug] of anchors){
   location.hash='#'+id+'/'+slug;route();assert.ok($('pageLinks').innerHTML.includes(location.hash))
  }
- assert.ok($('calendar').open);
  for(const [id,{group}] of pageIndex){
   location.hash='#'+id;route();
   if(group[4])for(const [child] of group[4])assert.ok($('pageLinks').innerHTML.includes('#'+child));
@@ -126,6 +127,26 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  }
  assert.equal(e.data(38618,30).c,180);
  assert.equal(e.data(1,30).c,30);
+ // Französisches Modell für die Haupttabelle. Bei fehlenden Angaben kein Nullbalken.
+ const gouda=e.data(38277,30),hummus=e.data(43318,30);
+ assert.ok(Math.abs(gouda.carbon-191.1)<1e-8&&Math.abs(hummus.carbon-33.3)<1e-8);
+ assert.ok(Math.abs(gouda.water-25.83)<1e-8&&Math.abs(hummus.water-38.1)<1e-8);
+ assert.equal(hummus.c,null);
+ for(const a of portionGroups.brot.ids)for(const b of portionGroups.brot.ids)for(const unit of ['mass','protein']){
+  e.cfg[33]={a,b,m:30,unit};
+  const v=e.draw(33);
+  valid(33,v);
+  const primary=v.out.split('<details')[0];
+  assert.ok(primary.includes('Wasserknappheit')&&!primary.includes('k. A.'));
+  const mass=unit==='mass'?30:30*find(a).p/find(b).p;
+  assert.ok(primary.includes(F(mass)+' g'));
+ }
+ delete e.cfg[33];
+ e.cfg[19]={group:'bowl',a:38683,b:38285};
+ const incomplete=e.draw(19);
+ assert.match(incomplete.why,/Skyr/);
+ assert.ok(!incomplete.out.includes('class="vxbar"'));
+ delete e.cfg[19];
  location.hash='#visualisierungen';route();
  assert.ok($('vxDetail').hidden&&!$('vxBrowse').hidden);
  const links=[...$('vxAll').innerHTML.matchAll(/href="(#visualisierungen\\/[a-z-]+)"/g)].map(m=>m[1]);
@@ -293,6 +314,9 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  location.hash='#start';route();
 }
 
+assert.deepEqual(chainData.climate[2],[936,848,147,132,804]);
+assert.equal(chainData.climate[2].reduce((a,b)=>a+b),2867);
+assert.equal(chainData.land[2].filter(v=>v==null).length,3);
 assert.equal(calendar.length,34);
 const availableIn=m=>calendar.filter(d=>inSeason(d,m)).map(d=>d[0]);
 assert.equal(availableIn(12).length,17);

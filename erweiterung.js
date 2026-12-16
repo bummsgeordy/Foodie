@@ -53,6 +53,9 @@ const external={
  child:['Gesund ins Leben · Hunger und Sättigung','https://www.gesund-ins-leben.de/fuer-fachkreise/ernaehrung-und-bewegung-fuer-kleinkinder/handlungsempfehlungen/essen-lernen/beachtung-von-hunger-und-saettigung/'],
  diabetes:['diabinfo · Ernährung bei Typ-2-Diabetes','https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html'],
  liver:['EASL, EASD und EASO · Leitlinie zur metabolischen Fettleber (2024)','https://pmc.ncbi.nlm.nih.gov/articles/PMC11519095/'],
+ wbae:['WBAE · Nachhaltigere Ernährung (2020)','https://doi.org/10.12767/buel.vi230.308'],
+ cows:['EFSA · Wohlergehen von Milchkühen (2023)','https://www.efsa.europa.eu/de/plain-language-summary/welfare-dairy-cows'],
+ amr:['WHO · Antibiotikaresistenzen','https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance'],
  health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],
  ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland'],
  fr:['ADEME · AGRIBALYSE, Frankreich','https://agribalyse.ademe.fr/'],
@@ -475,7 +478,7 @@ const weekSets=[
  [['Müsli',[[37914,70],[38969,200],[38147,150],[38435,25]]],['Vollkornnudeln mit Linsen',[[37922,90],[38575,60],[46102,150],[38211,100],[38746,10]]],['Tofu und Brokkoli',[[37919,80],[37935,130],[38192,200],[38746,10]]],['Rohkost und Erdnussmus',[[38211,100],[38559,30]]]],
  [['Apfelquark',[[37914,60],[38285,200],[38147,150],[38435,25]]],['Gemüsepfanne',[[37919,80],[38557,120],[37935,125],[38211,100],[38746,10]]],['Kartoffel-Linsen-Teller',[[38587,280],[46106,135],[37929,130],[38205,130],[38746,10]]],['Brot und Nüsse',[[38110,70],[38563,25]]]]
 ];
-pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauchst du oft nur einen Teil der Packung. Hier siehst du beides und die Reste für später.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Wochenbudget in €',50,1,1000)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Modell über sieben Tage mit vier Essgelegenheiten. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'mri project',['preise','Eigene Preise eintragen'],()=>{
+pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauchst du oft nur einen Teil der Packung. Hier siehst du beides und die Reste für später.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Wochenbudget in €',50,1,1000)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Modell über sieben Tage mit vier Essgelegenheiten. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'project',['preise','Eigene Preise eintragen'],()=>{
  if(['fxLimit','fxPersons'].some(k=>!$(k).value||!$(k).validity.valid)){$('fxBill').textContent='Bitte Budget und Personenzahl prüfen.';return}
  const sequences=[[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,1,2,0,1,2,1]],seq=sequences[ix('fxBasket')], quantities=new Map();
  for(const n of seq)for(const [,l] of weekSets[n])for(const [id,m] of l)quantities.set(id,(quantities.get(id)||0)+m*ix('fxPersons'));
@@ -485,7 +488,7 @@ pageFx('budget','Was zahle ich wirklich an der Kasse?','Für eine Portion brauch
  cash+=price*packs;used+=m/p.grams*price;
  return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',packs*p.grams-m+' g',money(packs*price)]});
  const gap=ix('fxLimit')-cash;
- $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse · ${ix('fxPersons')} Pers.</span><strong>${money(cash)}</strong>${money(Math.abs(gap))} ${gap<0?'über':'unter'} deinem Budget · Verbrauch ${money(used)} · Restwert ${money(cash-used)}</div><h2>Deine Woche</h2>`+
+ $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div><p>Davon verbrauchst du Lebensmittel für <b>${money(used)}</b>. Für <b>${money(cash-used)}</b> bleibt etwas übrig.</p><h2>Was steckt im Warenkorb?</h2>`+
  grid([...new Set(seq)].map(n=>[seq.map((v,i)=>v===n?['Mo','Di','Mi','Do','Fr','Sa','So'][i]:'').filter(Boolean).join(' · '),weekSets[n].map(([t,l])=>`<b>${t}</b><br>${foodLine(l)}`).join('<br>')]))+
  `<p>Je Person und Tag. Der einfache Warenkorb wiederholt denselben Beispieltag zur Kostenrechnung. Wechsle Gemüse, Eiweißquellen und Beilagen für mehr Vielfalt.</p>`+matrix(['Produkt','Einkauf','Verbrauch','Rest','Kasse'],rows)+`<p class="fxNotice">Tomatenreste passen in die nächste Sauce, Gemüse in eine Suppe. Teile Brot zum Einfrieren auf. Kühle geöffnete Produkte nach Packungshinweis. Haltbare Vorräte reduzieren den nächsten Einkauf.</p>`;
 });
@@ -531,12 +534,12 @@ pageFx('leben','Wenn sich der Bedarf verändert','Je nach Lebensphase können an
  ['Diabetes','Die Menge verfügbarer Kohlenhydrate, Ballaststoffe und die ganze Mahlzeit betrachten. Bei Insulin oder Medikamenten mit Unterzuckerungsrisiko größere Ernährungsänderungen mit dem Behandlungsteam planen.'],
  ['Chronische Nierenkrankheit','Eiweißziele hängen unter anderem vom Stadium, einer Dialyse und dem Ernährungszustand ab. Kalium und Phosphat nur nach individuellem Befund begrenzen.']
 ]),'protein sport pregnancy child diabetes kidney',['beratung','Ein Thema für das nächste Gespräch wählen']);
-pageFx('onehealth','Was verbindet unseren Teller mit One Health?','Die Gesundheit von Menschen, Tieren, Pflanzen und Ökosystemen hängt zusammen. Eine Mahlzeit zeigt, wo sich diese Perspektiven berühren.',`<div class="fxHighlight"><span>Beispiel · Bolognese</span><h2>Halb Hack, halb pflanzlich</h2>Weniger Rinderhack verändert das Nährstoffprofil und die Nachfrage nach tierischen Zutaten. Über die Haltung der Tiere verrät die Rezeptur allein wenig.</div>`+grid([
+pageFx('onehealth','Was verbindet unseren Teller mit One Health?','Die Gesundheit von Menschen, Tieren, Pflanzen und Ökosystemen hängt zusammen. Eine Mahlzeit zeigt, wo sich diese Perspektiven berühren.',`<div class="fxHighlight"><span>Beispiel · Bolognese</span><h2>Wie sieht das bei einer Bolognese aus?</h2>Wenn du die Hälfte des Rinderhacks durch Sojagranulat ersetzt, brauchst du weniger Fleisch. Wie die Tiere gelebt haben, bleibt offen. ${fxLink('einstieg/kapitel/alltag/bolognese/halb','Beispiel ansehen')}</div>`+grid([
  ['Menschen','Sojagranulat bringt Ballaststoffe ins Gericht. Wie sich ein Tausch langfristig auswirkt, hängt von der übrigen Ernährung ab. '+fxLink('klein','Mengen verändern')],
  ['Tiere','Platz, Beschäftigung, Gesundheit und Transport sind verschiedene Fragen. Ein Label kann Vorgaben zur Haltung belegen. Für Aussagen über Verletzungen oder Erkrankungen braucht es zusätzliche Beobachtungen. '+fxLink('gesellschaft','Tierwohl prüfen')],
  ['Ökosysteme','Futteranbau und Tierhaltung brauchen Fläche, Wasser und Energie. Trockenheit vor Ort beeinflusst, wie schwer der Wasserbedarf wiegt. '+fxLink('umwelt','Umweltwirkungen')],
  ['Gesellschaft','Bezahlbarkeit, verfügbare Zeit und Arbeitsbedingungen in der Lieferkette prägen unsere Wahl. Ein hoher Preis verrät wenig darüber, wie viel bei den Beschäftigten ankommt. '+fxLink('budget','Kassenbon ansehen')]
-])+`<h2>Ein gemeinsames Risiko</h2><p>Antibiotikaeinsatz kann resistente Bakterien begünstigen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehört deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health ifeu project',['gesellschaft','Eine Lieferkette ansehen']);
+])+`<h2>Ein gemeinsames Risiko</h2><p>Werden Antibiotika zu häufig oder falsch eingesetzt, können sich resistente Bakterien leichter durchsetzen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehören deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health amr cows wbae ifeu mri',['gesellschaft','Eine Lieferkette ansehen']);
 $('fxBasket').oninput=()=>{$('fxLimit').value=[35,50,70][ix('fxBasket')]*ix('fxPersons')};
 const consult=[
  ['Blutdruck','Wo steckt schon Salz drin?','Vergleiche Brot und Belag bei der tatsächlich gegessenen Menge.','Probiere einmal Hummus statt Käse. Prüfe den Salzgehalt beider Produkte.','visualisierungen/salz','salt'],
@@ -559,7 +562,7 @@ $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNot
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
-const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
+const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
  if(id==='autor'){
   $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';
@@ -570,10 +573,10 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${['budget','onehealth'].includes(id)?'<p>Geprüft am 16.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+(id==='budget'?'preisbeleg':'sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
-for(const id of ['abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
+for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
  const source=$(id).querySelector('.fxSources'),urls=new Set([...source.querySelectorAll('a')].map(a=>a.href));
  for(const a of $(id).querySelectorAll('p a[href^="https://"]')){
   if(a.closest('details,.fxSources,table,.pageTry')||!a.textContent.trim())continue;
@@ -621,7 +624,10 @@ window.foodVisit=(id,part)=>{
   if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
   else if(part==='kraft')$('fxTalk').value=5;
  }
- if(id==='einstieg')showPath(part==='wissen');
+ if(id==='einstieg'){
+  showPath(part==='wissen');
+  if(part==='folgen')$('impactDish').value=homeChoice;
+ }
  if(id==='ersatz'){
   const pair={drinks:8,hack:4,hafer:2,hummus:5};
   if(Object.hasOwn(pair,part)){$('fxReplace').value=pair[part];$('fxEqual').value=100}

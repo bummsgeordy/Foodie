@@ -151,7 +151,7 @@ assert.equal(new Set(itemKeys()).size,27);
 const calculators=itemKeys();
 menu()[3].click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,92);
+assert.equal(topics.size,93);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 // Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
 const routeKey=a=>a.pathname+a.hash;
@@ -362,6 +362,45 @@ assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/);
 go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
+go('#folgen','einstieg');
+for(const slug of ['burger','spaghetti','grill','curry','bowl']){
+ $('impactDish').value=slug;
+ $('impactDish').dispatchEvent(new w.Event('change',{bubbles:true}));
+ await Promise.resolve(); // Die Linknormalisierung läuft im MutationObserver.
+ assert($('homeNotes').querySelector('a[href$="#'+slug+'"]'),slug);
+ if(slug==='burger')assert.match($('homeNotes').textContent,/fehlen Werte/);
+}
+go('#kapitel/umwelt/wasser','einstieg');
+guide.querySelector('[data-tools="wasser"] a[href$="#belag"]').click();
+assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/umwelt/wasser');
+assert($('related').querySelector('a[href$="#kapitel/umwelt/wasser"]'));
+// Jedes Umweltwerkzeug startet mit eigener Überschrift und direktem Quellenweg.
+for(const [part,control] of [['ecoInputs','ecoM0'],['envAxis','ecoAxis'],['chain','chainPick'],['kalender','month'],['tabelle','envTable']]){
+ go(paths.umwelt+'#'+part,'umwelt');
+ const panel=$('umwelt').querySelector('[data-impact]:not([hidden])');
+ assert.equal(panel.dataset.impact,part);
+ assert(panel.contains($(control)));
+ assert.equal($('umwelt').querySelectorAll('[data-impact]:not([hidden])').length,1);
+ assert.equal(guide.querySelector('#trail span').textContent,$('umwelt').querySelector('h1').textContent);
+ assert.equal($('umwelt').querySelector('.impactRef').hash,'#kapitel/quellen/klimabeleg');
+ check('umwelt');
+}
+go(paths.gesellschaft+'#budgetInputs','gesellschaft');
+assert.equal($('journeyPanel').hidden,true);
+assert.equal($('budgetFields').closest('[data-impact]').hidden,false);
+go(paths.gesellschaft,'gesellschaft');
+assert.equal($('journeyPanel').hidden,false);
+assert.equal($('budgetFields').closest('[data-impact]').hidden,true);
+for(const slug of ['belag','phasen','belag']){
+ go(paths.visualisierungen+'#'+slug,'visualisierungen');
+ assert.equal($('vxToggle').hidden,slug==='belag');
+ assert.equal($('vxToggle').getAttribute('aria-expanded'),String(slug==='belag'));
+ if(slug==='belag'){
+  assert.equal($('vxFilters').querySelectorAll('select').length,4);
+  $('vxReset').click();
+  assert($('vxToggle').hidden);
+ }
+}
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
 go(paths.beratung,'beratung');
 const handouts=['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html'];

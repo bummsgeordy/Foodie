@@ -1291,7 +1291,9 @@ body:has(#siteSheet[open]){overflow:hidden}
    </section>
    <section id="homeImpact" tabindex="-1">
     <h2>Was bedeutet die Wahl für Mensch, Tier und Umwelt?</h2>
-    <div id="homeNotes"></div>
+    <label>Gericht auswählen<select id="impactDish"></select></label>
+    <div id="homeNotes" aria-live="polite"></div>
+    <p><a href="#einstieg/gerichte">Die drei Varianten vergleichen</a> · <a href="#einstieg/kapitel/quellen/sozialbeleg">Arbeit und Tierwohl</a></p>
     <div class="homeLinks"><a href="#teller">Eigene Mahlzeit planen</a><a href="#visualisierungen">Alle Grafiken ansehen</a></div>
    </section>
   </div>
@@ -1506,14 +1508,15 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="swapResult" aria-live="polite"></div><details open class="fold"><summary>Weitere Nährstoffe und Umweltwerte</summary><div id="swapMore"></div></details><p class="fine">* ifeu-Ersatzwert. Eine Lücke bedeutet, dass der Unterschied offen bleibt. Bei rohen und trockenen Zutaten zählen die Gewichte vor dem Garen. Neue Portionsgrößen können auch die Energiezufuhr verändern.</p>
 <p><a href="#teller">Die ganze Mahlzeit berechnen</a> · <a href="#vergleich">Bei gleicher Proteinmenge vergleichen</a></p></div></section>
 <section id="umwelt" hidden><h1>Mehr als der CO₂-Fußabdruck</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Eine Portion mit kleinem CO₂-Fußabdruck kann im Anbau viel Wasser aus trockenen Regionen beanspruchen.</p>
-<div class="panel padded"><h2>Zwei Portionen, fünf Umweltwirkungen</h2>
-<div class="pills" id="ecoPresets"></div><div class="two" id="ecoInputs"></div><div id="ecoPair"></div>
-<details open class="fold"><summary>Alle fünf Maße verstehen</summary><div id="ecoInfo"></div></details>
+<div class="panel padded" data-impact="ecoInputs">
+<div class="pills" id="ecoPresets"></div><div class="two" id="ecoFields"></div><div id="ecoPair" aria-live="polite"></div>
+<details open class="fold"><summary>Was bedeuten die fünf Werte?</summary><div id="ecoInfo"></div></details>
 </div>
-<div class="panel padded"><div class="row stretch"><h2>Die Portionen im Vergleich</h2><label>Höhe der Blasen<select id="envAxis"><option value="water">Wasserknappheit</option><option value="land">Fläche</option><option value="prim">Energiebedarf</option><option value="rock">Phosphat</option></select></label></div><p class="muted">Unten links sind beide Belastungen gering. Vergleiche ähnlich verwendete Zutaten und achte auf ihre Portionsgröße.</p><div id="ecoPlot"></div></div>
-<div class="panel padded"><h2>Vom Acker bis zur Küche</h2><div id="chain"></div></div>
-<div class="panel padded"><h2>Saison und Anbau</h2><div id="tomato"></div><details open class="fold" id="calendar" tabindex="-1"><summary>Saisonkalender für Deutschland</summary><label>Monat<select id="month"></select></label><div id="seasonView"></div></details></div>
-<div class="panel padded"><details open class="fold" id="allEco"><summary>Alle Umweltwerte als Tabelle</summary><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></details></div></section>
+<div class="panel padded" data-impact="envAxis"><div class="row stretch"><label>Senkrechte Achse<select id="ecoAxis"><option value="water">Wasserknappheit</option><option value="land">Fläche</option><option value="prim">Energiebedarf</option><option value="rock">Phosphat</option></select></label></div><p class="muted">Weiter rechts steigen die Treibhausgase, weiter oben der zweite Wert. Die Kreisfläche zeigt die Kalorien der jeweiligen Beispielportion.</p><div id="ecoPlot"></div></div>
+<div class="panel padded" data-impact="chain"><div id="chainModel"></div></div>
+<div class="panel padded" data-impact="overview"><div id="tomato"></div><p>Beim Einkauf kannst du nach der Anbauweise fragen. Die Entfernung allein sagt wenig darüber aus, ob ein Gewächshaus beheizt wurde.</p></div>
+<div class="panel padded" data-impact="kalender"><div id="calendar" tabindex="-1"><label>Monat<select id="month"></select></label><div id="seasonView" aria-live="polite"></div></div></div>
+<div class="panel padded" data-impact="tabelle" id="allEco"><p class="fine">Die Mengen stehen unter dem Namen. Ein Stern kennzeichnet eine Näherung. Auf schmalen Bildschirmen kannst du die Tabelle seitlich verschieben.</p><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></div></section>
 <section id="gesellschaft" hidden><h1>Wer steckt hinter dem Einkauf?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Das Herkunftsland allein verrät wenig darüber, wie Menschen arbeiten und Tiere gehalten werden.</p><div id="society"></div></section>
 <section id="gesundheit" hidden><h1>Gesund essen im Alltag</h1><p class="oneLine">Ob Herz, Knochen oder Verdauung – hier findest du zu jeder Frage einen Vorschlag für die Küche, einen Vergleich und die Quelle dazu.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
@@ -2417,7 +2420,6 @@ function route(){
  document.title=id==='einstieg'?'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title+' · Foodie';
  if(window.showFoodie?.(id,part))return;
  if(target){
-  if(target.id==='calendar')target.open=true;
   target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});
  }else{
   window.scrollTo(0,0);
@@ -2691,7 +2693,7 @@ if(d.meal){mealTouched=true;loadMeal(d.meal);location.hash='teller'}
 if(d.preset){preset(d.preset.split(',').map(Number));location.hash='vergleich'}});
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 
-const refs={"nuss":"https://www.destatis.de/DE/Themen/Querschnitt/Weihnachten/Advent/_inhalt2025.html","ilo":"https://www.ilo.org/publications/elimination-worst-forms-child-labour-seasonal-agriculture-hazelnut-2","saison":"https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Landwirtschaftliche-Betriebe/Tabellen/arbeitskraefte-bundeslaender.html","taifun":"https://www.taifun-tofu.de/media/pages/unsere-standards/18ecb5ef7b-1752751934/taifun_nachhaltigkeitsbericht_2024.pdf#page=9","bvl":"https://www.bvl.bund.de/SharedDocs/Flyer/nach_Themen/12_Flyer_BLtU.pdf?__blob=publicationFile&v=7#page=2","bio":"https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_de","fair":"https://www.fairtrade-deutschland.de/fileadmin/DE/05_fuer_unternehmen/01_aktiv_werden/03_partner_werden/Fairtrade_Wegweiser-fuer-interessierte-Unternehmen.pdf#page=15","koro":"https://www.korodrogerie.de/kichererbsen-geroestet-und-gesalzen-1-kg","koro2":"https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g","dge":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/","vegan":"https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/","soja":"https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/dge-positionspapier-milch-milchalternativen/","protein":"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Protein-2021.pdf#page=7","fav":"https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf#page=4","lab2":"https://v-cert.org/de/ingredients/rennet/","fuenf":"https://www.dge.de/gesunde-ernaehrung/faq/lebensmittelbezogene-ernaehrungsempfehlungen-dge/","protein2":"https://www.dge.de/wissenschaft/referenzwerte/protein/","preis":"https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/pflicht-zur-angabe-des-grundpreises-ermoeglicht-direkten-preisvergleich-10621"}, ref=(k,t)=>link(refs[k],t);
+const refs={"nuss":"https://www.destatis.de/DE/Themen/Querschnitt/Weihnachten/Advent/_inhalt2025.html","ilo":"https://www.ilo.org/projects-and-partnerships/projects/elimination-worst-forms-child-labour-seasonal-agriculture-hazelnut-0","saison":"https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Landwirtschaftliche-Betriebe/Tabellen/arbeitskraefte-bundeslaender.html","taifun":"https://www.taifun-tofu.de/media/pages/unsere-standards/e5e0d13c70-1753434403/2025_taifun_umwelterklaerung_bezugsjahr_2024.pdf#page=6","bvl":"https://www.bvl.bund.de/SharedDocs/Flyer/nach_Themen/12_Flyer_BLtU.pdf?__blob=publicationFile&v=7#page=2","bio":"https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_de","fair":"https://www.fairtrade-deutschland.de/fileadmin/DE/05_fuer_unternehmen/01_aktiv_werden/03_partner_werden/Fairtrade_Wegweiser-fuer-interessierte-Unternehmen.pdf#page=15","koro":"https://www.korodrogerie.de/kichererbsen-geroestet-und-gesalzen-1-kg","koro2":"https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g","dge":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/","vegan":"https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/","soja":"https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/dge-positionspapier-milch-milchalternativen/","protein":"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Protein-2021.pdf#page=7","fav":"https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf#page=4","lab2":"https://v-cert.org/de/ingredients/rennet/","fuenf":"https://www.dge.de/gesunde-ernaehrung/faq/lebensmittelbezogene-ernaehrungsempfehlungen-dge/","protein2":"https://www.dge.de/wissenschaft/referenzwerte/protein/","preis":"https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/pflicht-zur-angabe-des-grundpreises-ermoeglicht-direkten-preisvergleich-10621"}, ref=(k,t)=>link(refs[k],t);
 $('einkauf').innerHTML=`<div class="article"><h1>Bewusst einkaufen</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Vergleiche beim Einkauf Zutaten, die in deiner Lieblingsmahlzeit dieselbe Aufgabe erfüllen.</p>
 <div class="panel padded"><h2>Drei Vergleiche für den Alltag</h2>
 <div class="double"><div><h3>Was kommt aufs Brot?</h3>30 g Cheddar liefern rund 6,9 g Protein, 5,8 g gesättigte Fettsäuren und 0,44 g Salz. Bei 50 g Taifun Räuchertofu sind es 9,5 g Protein, 0,7 g gesättigte Fettsäuren und 0,85 g Salz. Der Tausch spart im Modell 130 g CO₂e, erhöht aber die Salzmenge. Beide Klimawerte sind Näherungen.<button data-meal="brot">Tofubrot ausprobieren</button></div>
@@ -2738,14 +2740,14 @@ route();refresh();
 <script>
 ;(()=>{
 'use strict';
-const L={"bpi":"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1677796/full","diaas":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11252030/","calc":"https://www.diaas-calculator.com/protein-diaas-and-carbon-footprint-calculator","fao":"https://www.fao.org/4/i3124e/i3124e.pdf#page=38","study":"https://www.mdpi.com/2223-7747/10/10/1999","uba":"https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf","agT":"https://agribalyse.ademe.fr/app/aliments/20047_1","agL":"https://agribalyse.ademe.fr/app/aliments/20587","month":"https://www.ndr.de/ratgeber/verbraucher/Saisonkalender-fuer-heimisches-Gemuese-Obst-und-Salat,saisonkalender106.html","bz":"https://www.bzfe.de/fileadmin/resources/Bildung/BZfE_Infografik_Saisonkalender_gemuese_A4q_web.pdf","eu":"https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20250828-1","egg":"https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/eier/eier-vom-einkauf-in-die-kueche","waste":"https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich","docs":"https://github.com/bummsgeordy/Foodie/blob/main/","fiber":"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/","heart":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele","dm":"https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html","ckd":"https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf#page=10","iod":"https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/","bones":"https://www.gesundheitsinformation.de/osteoporose.html","upf":"https://www.dge.de/presse/meldungen/2025/hochverarbeitete-lebensmittel-dge-beleuchtet-kontroverses-thema/","older":"https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/","density":"https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/","veganfaq":"https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung"};
+const L={"bpi":"https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1677796/full","diaas":"https://pmc.ncbi.nlm.nih.gov/articles/PMC11252030/","calc":"https://www.diaas-calculator.com/protein-diaas-and-carbon-footprint-calculator","fao":"https://www.fao.org/4/i3124e/i3124e.pdf#page=38","study":"https://www.mdpi.com/2223-7747/10/10/1999","uba":"https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf","agT":"https://agribalyse.ademe.fr/app/aliments/20047_1","agL":"https://agribalyse.ademe.fr/app/aliments/20587","month":"https://www.ndr.de/ratgeber/verbraucher/Saisonkalender-fuer-heimisches-Gemuese-Obst-und-Salat,saisonkalender106.html","bz":"https://www.bzfe.de/fileadmin/resources/Bildung/BZfE_Infografik_Saisonkalender_gemuese_A4q_web.pdf","eu":"https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261007-2","egg":"https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/eier/eier-vom-einkauf-in-die-kueche","waste":"https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich","docs":"https://github.com/bummsgeordy/Foodie/blob/main/","fiber":"https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/","heart":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele","dm":"https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html","ckd":"https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf#page=10","iod":"https://www.dge.de/presse/meldungen/2025/neue-referenzwerte-fuer-die-jodzufuhr/","bones":"https://www.gesundheitsinformation.de/osteoporose.html","upf":"https://www.dge.de/presse/meldungen/2025/hochverarbeitete-lebensmittel-dge-beleuchtet-kontroverses-thema/","older":"https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/aeltere-menschen/koerperzusammensetzung-und-kritische-naehrstoffe-im-alter/","density":"https://www.dge.de/wissenschaft/fachinformationen/niedrige-energiedichte-bei-lebensmitteln/","veganfaq":"https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung"};
 
 const by=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
 const opt=(values,sel)=>Object.entries(values).map(([v,n])=>`<option value="${v}" ${String(sel)===v?'selected':''}>${n}</option>`).join('');
 const choose=(sel,fn,ev='change')=>by(sel).forEach(n=>n.addEventListener(ev,fn));
 const markup=(el,html)=>{$(el).innerHTML=html};
 const use=(k,n)=>link(L[k]||refs[k],n);
-const specs={p:['Protein','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',2],e:['Energie','kcal',0],c:['Klima','g CO₂e',0],ca:['Calcium','mg',0],fe:['Eisen','mg',2],land:['Fläche','m²·a Äq.',3],water:['Wasser','l Äq.',0],prim:['Primärenergie','kWh Äq.',2],rock:['Phosphatgestein','g Äq.',2],cost:['Preis','€',2],...nutrients};
+const specs={p:['Protein','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',2],e:['Energie','kcal',0],c:['Klima','g CO₂e',0],ca:['Calcium','mg',0],fe:['Eisen','mg',2],land:['Fläche','m²·a Äq.',3],water:['Wasserknappheit','l Äq.',1],prim:['Primärenergie','kWh Äq.',2],rock:['Phosphatgestein','g Äq.',2],cost:['Preis','€',2],...nutrients};
 const ecoKeys=['c','water','land','prim','rock'];
 const calc=(f,k,m=f.m)=>k==='cost'?(f.cost??null):f[k]==null?null:f[k]*m/(k==='c'?1:ecoKeys.includes(k)?1000:100);
 const num=(v,k)=>v==null?'–':k==='rock'&&v!==0?'≈ '+F(v,Math.max(0,1-Math.floor(Math.log10(Math.abs(v))))):amount(v,specs[k][2]);
@@ -2931,8 +2933,8 @@ function drawHome(){
  markup('plotHint',(x==='b'?'Oben rechts':'Oben links')+' liegen günstige Kombinationen dieser beiden Größen. Für die grünen Punkte zählen alle aktiven Ziele.');
  bubbles('bubble',board.valid.map(x=>x.f),x,'p',x==='e'?'b':'e',selectedP,v=>selectedP=v,new Set(board.front.map(x=>x.f.id)))
 }
-function drawEco(){bubbles('ecoPlot',envRows,'c',$('envAxis').value,'e',selectedE,v=>selectedE=v)}
-$('envAxis').onchange=drawEco;
+function drawEco(){bubbles('ecoPlot',envRows,'c',$('ecoAxis').value,'e',selectedE,v=>selectedE=v)}
+$('ecoAxis').onchange=drawEco;
 
 
 const hSets={base:['Überblick',['p','b','ca','s','f','e','fe','b12','iod']],cardio:['Herz & Stoffwechsel',['s','f','b','ala','fat','chol','sugar']],minerals:['Mineralstoffe',['ca','kal','mg','ph','na','fe','zn','iod']],vit:['Vitamine',['b2','fol','b12','vd']],energy:['Energie & Kohlenhydrate',['e','p','kh','sugar','b','fat']],amino:['Aminosäuren',Object.keys(aminos)]};
@@ -3000,7 +3002,7 @@ function savePair(key){
 }
 function makePair(key,rows,labels,presets,cb){
  markup(key+'Presets',Object.keys(presets).map(n=>`<button>${n}</button>`).join(''));
- markup(key+'Inputs',labels.map((n,i)=>`<div class="portionBlock"><label>${n}<select id="${key}Sel${i}">${options(rows)}</select></label><label><span id="${key}U${i}">Gramm</span><input id="${key}M${i}" type="number" step="1" inputmode="numeric" min="${key==='aa'?0:1}" max="1000" required></label></div>`).join(''));
+ markup(key+(key==='eco'?'Fields':'Inputs'),labels.map((n,i)=>`<div class="portionBlock"><label>${n}<select id="${key}Sel${i}">${options(rows)}</select></label><label><span id="${key}U${i}">Gramm</span><input id="${key}M${i}" type="number" step="1" inputmode="numeric" min="${key==='aa'?0:1}" max="1000" required></label></div>`).join(''));
  choose('#'+key+'Presets button',e=>loadPair(key,...presets[e.currentTarget.textContent]),'click');
  for(let i=0;i<2;i++){
   const sel=$(key+'Sel'+i),m=$(key+'M'+i);
@@ -3100,14 +3102,14 @@ function eco(){
  const left=ecoKeys.filter(k=>calc(a,k)<calc(b,k)-1e-10),right=ecoKeys.filter(k=>calc(a,k)>calc(b,k)+1e-10);
  const describe=ks=>ks.map(k=>specs[k][0]).join(', ');
  const note=left.length&&right.length?`Niedriger bei ${short(a)} · ${describe(left)}. Niedriger bei ${short(b)} · ${describe(right)}.`:left.length||right.length?`Niedriger bei ${short(left.length?a:b)} · ${describe(left.length?left:right)}.`:'Die Werte stimmen überein.';
- markup('ecoPair',`<div class="note">${note}</div><div class="ecoLegend"><div><i></i>${chip(a)} · ${qty(a)}</div><div><i></i>${chip(b)} · ${qty(b)}</div></div>${ecoKeys.map(k=>{
+ markup('ecoPair',`<div class="note">${note}</div><div class="ecoLegend"><div><i></i>A · ${chip(a)} · ${qty(a)}</div><div><i></i>B · ${chip(b)} · ${qty(b)}</div></div>${ecoKeys.map(k=>{
  const max=Math.max(calc(a,k),calc(b,k));
- return `<div class="ecoLine"><b>${specs[k][0]}</b><div>${[a,b].map((f,i)=>`<div class="econ"><div class="track"><i style="width:${max?100*calc(f,k)/max:0}%;background:${i?'#b75126':'#1c7660'}"></i></div><span>${value(f,k)}</span></div>`).join('')}</div></div>`;
+ return `<div class="ecoLine"><b>${specs[k][0]}</b><div>${[a,b].map((f,i)=>`<div class="econ"><div class="track"><i style="width:${max?100*calc(f,k)/max:0}%;background:${i?'#b75126':'#1c7660'}"></i></div><span><span class="impactSide">${i?'B':'A'} · </span>${value(f,k)}</span></div>`).join('')}</div></div>`;
  }).join('')}<p class="fine">Je Zeile entspricht der längste Balken dem höheren Wert. Die Umweltwerte sind grobe Schätzungen. * Näherung aus ähnlicher Kategorie. ${envRows.length} von 119 Einträgen lassen sich in allen fünf Dimensionen vergleichen. ${link(pdf(19),'ifeu 2020, Tab. 7')} · Bezugsjahr 2019, bis zur Kasse in Deutschland.</p>`);
 }
 markup('ecoInfo',`<div class="steps">${[
  ['Klima','Gramm CO₂-Äquivalente bündeln die Wirkung verschiedener Treibhausgase. Veränderte Landnutzung, Energie und Landwirtschaft fließen in die Bilanz ein.'],
- ['Wasser','Liter Wasser-Äquivalente gewichten den Verbrauch mit der regionalen Wasserknappheit. Die Zahl ist kein tatsächliches Wasservolumen.'],
+ ['Wasserknappheit','Liter Wasser-Äquivalente gewichten den Verbrauch mit der regionalen Wasserknappheit. Die Zahl ist kein tatsächliches Wasservolumen.'],
  ['Fläche','Naturflächenbelegung als Quadratmeter-Jahre gegenüber einer versiegelten Referenzfläche. Das ist kein direktes Maß für Artenverlust.'],
  ['Primärenergie','Der Bedarf an Primärenergie in kWh-Äquivalenten umfasst die Vorkette bis zum Verkauf. Die heimische Herdplatte kommt hinzu.'],
  ['Phosphat','Gramm Phosphatgestein-Äquivalente zeigen den Ressourcenbedarf. Phosphor im Essen und die Überdüngung von Gewässern sind andere Größen.']
@@ -3115,7 +3117,7 @@ markup('ecoInfo',`<div class="steps">${[
 markup('envTable',grid(envRows,ecoKeys,true,false));
 const phases=['Pflanzenbau inkl. Futter','Tierhaltung','Verarbeitung','Handel','Konsum'];
 const chainData={
- climate:['Treibhausgase','kg CO₂e',[936,848,147,132,804],'Anbau und Tierhaltung machen rund 62 % aus. Betrachtet man nur Lebensmittel ohne Getränke bis zum Handel, entfallen 71 % der Emissionen auf tierische Produkte. Ein möglicher Schritt ist, öfter Hülsenfrüchte statt Fleisch zu wählen.'],
+ climate:['Treibhausgase','kg CO₂e',[936,848,147,132,804],'Anbau einschließlich Futter und Tierhaltung ergeben zusammen rund 62 % der Treibhausgase. Der Rest verteilt sich auf Verarbeitung, Handel und Konsum. Ein möglicher Schritt ist, öfter Hülsenfrüchte statt Fleisch zu wählen.'],
  water:['Wasserknappheit','m³ Welt-Äq.',[1216,18,2.7,2.5,10],'Im Modell dominiert der Anbau. Prüfe bei bewässerten Kulturen Herkunft und Wasserknappheit in der Anbauregion.'],
  energy:['Energieaufwand','MJ Äq.',[8782,3336,2234,2522,15114],'Fast die Hälfte entsteht beim Konsum. Mengen passend kochen und Geräte effizient nutzen sind mögliche Ansatzpunkte.'],
  marine:['Überdüngung der Meere','kg N-Äq.',[7.1,3.5,.11,.10,.66],'Stickstoffeinträge hängen stark mit Anbau und Tierhaltung zusammen. Die Transportentfernung allein sagt darüber wenig.'],
@@ -3124,19 +3126,19 @@ const chainData={
  land:['Landnutzung','m²',[1373,421,null,null,null],'Anbau einschließlich Futter belegt den größten Teil der erfassten Fläche. Diese Flächen sind anders definiert als im Portionsvergleich.']
 };
 const phaseColors=['#17624f','#bd542a','#6e6295','#a2822c','#33749b','#52714d'];
-function stageDiagram(labels,vals,unit,fixed=false){
+function stageDiagram(labels,vals,unit,sharesOnly=false){
  let total=vals.reduce((s,v)=>s+(v??0),0),digits=unit==='kg N-Äq.'||unit==='kg P-Äq.'?2:unit==='m³ Welt-Äq.'?1:0;
- const share=v=>fixed?v:100*v/total;
+ const share=v=>100*v/total;
  return `<div class="stack" aria-hidden="true">${vals.map((v,i)=>v?`<i style="flex:${v};background:${phaseColors[i]}">${share(v)>13?F(share(v),0)+' %':''}</i>`:'').join('')}</div>`+
- labels.map((n,i)=>`<div class="phase"><i style="background:${phaseColors[i]}"></i><span>${n}</span><span>${vals[i]==null?'nicht erfasst':fixed?'':F(vals[i],digits)+' '+unit}</span><b>${vals[i]==null?'–':amount(share(vals[i]),1)+' %'}</b></div>`).join('');
+ labels.map((n,i)=>`<div class="phase"><i style="background:${phaseColors[i]}"></i><span>${n}</span><span>${vals[i]==null?'nicht erfasst':sharesOnly?'':F(vals[i],digits)+' '+unit}</span><b>${vals[i]==null?'–':amount(share(vals[i]),1)+' %'}</b></div>`).join('');
 }
-markup('chain',`<p>Was verursacht die Ernährung in Deutschland pro Person und Jahr? Wähle eine Wirkung für den gesamten Warenkorb einschließlich Getränken.</p>
+markup('chainModel',`
 <div class="fields"><label>Umweltwirkung<select id="chainPick">${opt(Object.fromEntries(Object.entries(chainData).map(([k,a])=>[k,a[0]])))}</select></label></div>
-<div id="stages" aria-live="polite"></div><p class="fine">${link(L.uba+'#page=111','UBA Texte 164/2026, S. 111–112, Tab. 22')} · Status quo ohne Verpackung, Warenkorb überwiegend auf Basis von Mehrjahresmitteln 2019–2022. Anteile aus den gerundeten Phasenwerten. Sie gelten für die gesamte Ernährung. Die ifeu-Portionswerte oben haben eine andere Bilanzgrenze und enthalten Verpackungen. Die beiden Modelle dürfen nicht addiert werden.</p>
+<div id="stages" aria-live="polite"></div><p class="fine">${link(L.uba+'#page=111','UBA Texte 164/2026, S. 111–112, Tab. 22')} · Status quo ohne Verpackung, Warenkorb überwiegend auf Basis von Mehrjahresmitteln 2019–2022. Anteile aus den gerundeten Phasenwerten. Sie gelten für die gesamte Ernährung. Die ifeu-Werte für einzelne Portionen haben eine andere Bilanzgrenze und enthalten Verpackungen. Die beiden Modelle dürfen nicht addiert werden.</p>
 <details open class="fold"><summary>Was steckt in den fünf Phasen?</summary><div class="steps">${[
  ['Anbau','Ertrag, Düngung, Bewässerung, Flächennutzung und Futter zählen. Bei Milch beginnt die Kette auch auf dem Futteracker.'],['Tierhaltung','Fütterung, Verdauung und Wirtschaftsdünger beeinflussen die Emissionen. Der Flächenbedarf des Futters steckt bereits im Anbau.'],['Verarbeitung','Mahlen, Trocknen oder Erhitzen benötigt Energie. Trockenprodukte benötigen oft zusätzliche Energie in der Küche.'],['Handel','Transport, Lagerung und Kühlung gehören zur Lieferkette. Der Handelsanteil ist keine isolierte Zahl für alle Transporte.'],['Konsum','Von 804 kg CO₂e entfallen im Modell etwa 25 % auf Einkaufsfahrten und knapp 75 % auf Kochen, Kühlen und Spülen. Fahrten bündeln und den Topf abdecken sind praktische Ansatzpunkte. '+link(L.uba+'#page=115','S. 115–116')],['Reste','2024 fielen in deutschen Haushalten rund 56,7 kg Lebensmittelabfälle pro Kopf an, einschließlich nicht essbarer Teile. Plane vor dem Einkauf eine Restemahlzeit ein. '+use('waste','UBA')+' · '+link('https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260929-1','Eurostat · Definition')]
 ].map(([n,t])=>`<div><h3>${n}</h3>${t}</div>`).join('')}</div></details>
-<details open class="fold"><summary>Zwei Produktketten im französischen Modell</summary><p>Wie wichtig sind Verpackung und Transport? AGRIBALYSE 3.2 zeigt dafür Anteile am <b>gewichteten Umweltindikator PEF</b>. Sie lassen sich weder als CO₂-Anteile lesen noch direkt auf den deutschen Einkauf übertragen.</p>
+<details open class="fold"><summary>Wie viel macht der Transport bei Tomaten und Linsen aus?</summary><p>Wie wichtig sind Verpackung und Transport? AGRIBALYSE 3.2 zeigt dafür Anteile am <b>gewichteten Umweltindikator PEF</b>. Sie lassen sich weder als CO₂-Anteile lesen noch direkt auf den deutschen Einkauf übertragen.</p>
 <label>Beispiel<select id="frCase"><option value="0">Tomate, roh</option><option value="1">Grüne Linsen, gekocht</option></select></label><div id="frChart"></div></details>
 <p class="fine"><a href="#gesellschaft">Zu den Menschen entlang der Lieferkette →</a></p>`);
 function chain(){
@@ -3145,10 +3147,10 @@ function chain(){
 }
 function french(){
  const l=+$('frCase').value;
- markup('frChart',stageDiagram(['Anbau','Verarbeitung','Verpackung','Transport','Vertrieb','Konsum'],l?[47.2,.2,14.4,11.3,9.1,17.5]:[62.4,0,0,28.8,4.9,3.8],'',true)+`<p class="fine">${use(l?'agL':'agT','ADEME · AGRIBALYSE 3.2')} · Prozentwerte wie im Portal, Summe rundungsbedingt unter 100 %. Null bezieht sich nur auf das Modell.</p>`)
+ markup('frChart',stageDiagram(['Anbau','Verarbeitung','Verpackung','Transport','Vertrieb','Konsum'],l?[.0419,.000208,.0128,.0101,.0081,.0156]:[.0533,0,0,.0246,.00426,.00329],'',true)+`<p class="fine">${use(l?'agL':'agT','ADEME · AGRIBALYSE 3.2')} · Anteile aus den sechs veröffentlichten Phasenwerten. Rundungen können die Summe leicht verändern. Null gilt hier nur im Modell. ${link('https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-etape/raw','Phasenwerte (CSV)')}</p>`)
 }
 $('chainPick').onchange=chain;$('frCase').onchange=french;
-markup('tomato',`<p>Für 150 g frische Tomaten macht das beheizte Gewächshaus im Winter mehr aus als der Unterschied zwischen den beiden anderen Anbauformen.</p>${miniBars([['DE · Saison',45],['Südeuropa¹',60],['DE · Winter²',435]],435,' g')}<p class="fine">g CO₂e je 150 g · ¹ Freiland · ² beheiztes Gewächshaus. ${link(pdf(10),'ifeu, Tab. 1')} · drei Szenarien, keine Vorhersage für deine Tomate.</p>`);
+markup('tomato',`<p>Bei 150 g Tomaten liegt der Klimawert für das beheizte deutsche Wintergewächshaus deutlich über dem für Freilandware aus Südeuropa.</p>${miniBars([['DE · Saison',45],['Südeuropa¹',60],['DE · Winter²',435]],435,' g')}<p class="fine">g CO₂e je 150 g · ¹ Freiland · ² beheiztes Gewächshaus. ${link(pdf(10),'ifeu, Tab. 1')} · drei Szenarien, keine Vorhersage für deine Tomate.</p>`);
 const months='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
 // NDR-Angebotsmonate, Start und Ende einschließlich. Winterintervalle laufen über den Jahreswechsel.
 const calendar=[
@@ -3174,21 +3176,21 @@ function season(){
 $('month').onchange=season;
 
 
-markup('society',`<div class="panel padded"><h2>Drei Zahlen, drei verschiedene Fragen</h2>
+markup('society',`<div class="panel padded" data-impact="overview"><h2>Was die Zahlen aussagen</h2>
 <div class="steps facts">${[
  ['27,7 %','Saisonarbeit in Deutschland','2023 waren 242.800 von 875.900 Arbeitskräften in der Landwirtschaft Saisonkräfte. Auf sie entfielen 11,9 % der Arbeitsleistung.','saison','Destatis · Betriebe'],
  ['71 %','Herkunft von Haselnüssen','Dieser Anteil der deutschen Haselnussimporte kam 2024 aus der Türkei. Die ILO arbeitet dort gegen Kinderarbeit in der Saisonernte. Der Anteil beschreibt Importe, keine Verstoßquote.','nuss','Destatis · Importe'],
- ['8,5 %','Bezahlbarkeit in der EU','2024 konnten sich so viele Menschen in der EU nicht jeden zweiten Tag eine Mahlzeit mit Fleisch, Fisch oder einer vegetarischen Entsprechung leisten. Ein EU-Wert, keine Deutschlandquote.','eu','Eurostat · EU-SILC']
+ ['8,5 %','Bezahlbarkeit in der EU','2025 konnten sich so viele Menschen in der EU nicht jeden zweiten Tag eine Mahlzeit mit Fleisch, Fisch oder einer vegetarischen Entsprechung leisten. Ein EU-Wert, keine Deutschlandquote.','eu','Eurostat · EU-SILC']
 ].map(([v,n,t,k,u])=>`<div><strong>${v}</strong><h3>${n}</h3><p>${t}</p>${use(k,u)}${k==='nuss'?' · '+use('ilo','ILO-Projekt'):''}</div>`).join('')}</div>
 <p class="fine">Diese Statistiken haben unterschiedliche Bezugsgruppen. Es gibt keinen gemeinsamen Nenner für einen Vergleich der drei Prozentwerte.</p></div>
-<div class="panel padded"><h2>Welcher Weg ist belegt?</h2><p>Wähle ein Beispiel. Die Pfeile zeigen dokumentierte Stationen und den deutschen Absatzmarkt. Die tatsächliche Transportroute kann Zwischenstopps haben.</p>
-<label>Produkt<select id="journey"></select></label><div id="journeyText"></div>
+<div class="panel padded" data-impact="overview" id="journeyPanel">
+<label>Produkt<select id="journey"></select></label><div id="journeyText" aria-live="polite"></div><p class="fine">Die Pfeile zeigen typische Schritte. Die Angaben zu Marken stammen vom Anbieter. Die genaue Route deiner Packung bleibt offen.</p>
 <details open class="fold"><summary>Woran erkenne ich belastbare Nachweise?</summary><p>Suche nach Anbaubetrieb oder Kooperative, Vertragsbedingungen, unabhängigen Kontrollen und einem Beschwerdeweg. Frage, was bei einem Verstoß nachweislich behoben wurde. Ein Ländername reicht dafür nicht aus.</p>
 <p>Bei ${use('fair','Fairtrade')} gibt es je nach Rohstoff Mindestpreise und Prämien. Ein existenzsichernder Lohn je Arbeitskraft lässt sich daraus allein nicht ableiten. Die Herkunft beim ${use('bio','EU-Bio-Logo')} kann mehrere Länder zusammenfassen. Das ovale ${use('bvl','Identitätskennzeichen')} auf Milchprodukten benennt den zugelassenen Betrieb und belegt keine deutsche Rohmilch.</p></details>
-<details open class="fold"><summary>Tierwohl und vegetarische Zutaten prüfen</summary><p>Beim Ei steht die erste Ziffer des Erzeugercodes für die Haltung. Die Null kennzeichnet ökologische Erzeugung. Schaue direkt auf das Ei. Der Code beschreibt die Haltungsform, die tatsächliche Tiergesundheit lässt sich daraus nicht ablesen. ${use('egg','BZfE · Eier')}</p><p>Bei Käse und Molke ist für eine vegetarische Auswahl auch die Labquelle relevant. Frage bei unklarer Angabe nach mikrobiellem oder tierischem Lab. ${use('lab2','V-Label · Lab')}</p></details></div>
-<div class="panel padded"><h2>Was ist für mich bezahlbar?</h2><p>Die <a href="#preise">Schätzpreise</a> lassen sich durch eigene Regalpreise ersetzen. Plane bei Trockenware auch Zeit und Energie fürs Kochen ein. Bei Mais und Hülsenfrüchten aus der Dose zählt das Abtropfgewicht, bei Dosentomaten auch der Saft.</p>
-<div class="two" id="budgetInputs"></div><div id="budgetResult" class="note" role="status"></div>
-<p class="fine">Eigene Grundpreise gelten für alle Vergleiche. Über „Filter, Preise &amp; Portionen“ kannst du sie in der <a href="#start">Zutatensuche</a> gewichten. <a href="#teller">Eine Mahlzeit kalkulieren</a> · ${use('preis','Grundpreise verstehen')}</p></div>`);
+<details open class="fold"><summary>Was verraten Eiercode und Zutatenliste?</summary><p>Beim Ei steht die erste Ziffer des Erzeugercodes für die Haltung. Die Null kennzeichnet ökologische Erzeugung. Schaue direkt auf das Ei. Der Code beschreibt die Haltungsform, die tatsächliche Tiergesundheit lässt sich daraus nicht ablesen. ${use('egg','BZfE · Eier')}</p><p>Bei Käse und Molke ist für eine vegetarische Auswahl auch die Labquelle relevant. Frage bei unklarer Angabe nach mikrobiellem oder tierischem Lab. ${use('lab2','V-Label · Lab')}</p></details></div>
+<div class="panel padded" data-impact="budgetInputs">
+<div class="two" id="budgetFields"></div><div id="budgetResult" class="note" role="status"></div>
+<p class="fine">Bei Trockenware kommen Zeit und Energie fürs Kochen hinzu. Bei Mais und Hülsenfrüchten aus der Dose zählt das Abtropfgewicht, bei Dosentomaten auch der Saft. <a href="#preise">Grundpreise prüfen</a> · <a href="#start">Zutaten finden</a> · <a href="#teller">Eine Mahlzeit kalkulieren</a> · ${use('preis','Grundpreise verstehen')}</p></div>`);
 // Je ein essbarer Anteil vor dem Garen. Keine Schalen oder nicht verzehrten Garflüssigkeiten.
 const menus=[
 {
@@ -3268,23 +3270,23 @@ Object.assign(L,{cutWork:supply.labour[1],cutFish:supply.fish[1],cutMeat:supply.
 const chains=[
  ['Fleisch · Hack, Steak, Geflügel','Aufzucht & Futter','Schlachtung & Zerlegung','cutWork','Das Arbeitsschutzkontrollgesetz betrifft unter anderem die Fleischwirtschaft. Prüfe, wie Schichtzeiten, Unterbringung und Arbeitsschutz im konkreten Betrieb geregelt sind.'],
  ['Lachs · Aquakultur','Zucht & Futter','Verarbeitung & Kühlung','cutFish','Bei Lachs aus Aquakultur nach der Zuchtregion, dem Futter und den Haltungsbedingungen fragen. Das Herkunftsland allein belegt keine Arbeitsstandards.'],
- ['Tofu · Taifun','Deutschland, Österreich, Frankreich','Vertragsanbau von Sojabohnen','taifun','Der Bericht 2024 nennt Anbauländer für die Tofu-Sojabohnen. Offen bleiben die einzelne Charge, weitere Zutaten und die Entlohnung.'],
+ ['Tofu · Taifun','Deutschland, Österreich, Frankreich','Vertragsanbau von Sojabohnen','taifun','Die Umwelterklärung für 2024 nennt Anbauländer für die Tofu-Sojabohnen. Offen bleiben die einzelne Charge, weitere Zutaten und die Entlohnung.'],
  ['Geröstete Kichererbsen · KoRo','USA','Spanien · Verarbeitung','koro','Die Produktseite nennt Herkunft und Verarbeitung. Verkehrsmittel, Zwischenlager und Arbeitsbedingungen sind damit nicht belegt.'],
  ['Geröstete schwarze Sojabohnen · KoRo','China','Niederlande · Verarbeitung','koro2','Die Röstung und die Ernte können in verschiedenen Ländern erfolgen. Es fehlen eine nachvollziehbare Route und betriebliche Sozialdaten.'],
- ['Haselnüsse · Importstatistik','Türkei · 71 % der Importe','Betrieb und Verarbeitung offen','ilo','Die ILO dokumentiert ein regionales Risiko und Gegenmaßnahmen. Bei einer konkreten Packung helfen Rückverfolgbarkeit und Nachweise über Abhilfe.']
+ ['Haselnüsse · Importstatistik','Türkei · 71 % der deutschen Importe 2024','Betrieb und Verarbeitung offen','ilo','Die ILO dokumentiert ein regionales Risiko und Gegenmaßnahmen. Bei einer konkreten Packung helfen Rückverfolgbarkeit und Nachweise über Abhilfe.']
 ];
 markup('journey',opt(chains.map(c=>c[0]),0));
 function journey(){
  const [n,a,b,k,t]=chains[$('journey').value];
- markup('journeyText',`<div class="journey">${[a,b,'Deutschland · Markt'].map(x=>`<b>${x}</b>`).join('<span>→</span>')}</div><p>${t} ${use(k,k==='ilo'?'ILO-Projekt':k==='cutWork'?'BMAS':k==='cutFish'?'Verbraucherzentrale':'Angabe des Unternehmens')}</p>`)
+ markup('journeyText',`<div class="journey">${[a,b,'Deutschland · Markt'].map(x=>`<b>${x}</b>`).join('<span>→</span>')}</div><p>${t} ${k==='ilo'?use('nuss','Destatis 2024')+' · ':''}${use(k,k==='ilo'?'ILO-Projekt':k==='cutWork'?'BMAS':k==='cutFish'?'Verbraucherzentrale':'Angabe des Unternehmens')}</p>`)
 }
 $('journey').onchange=journey;
-markup('budgetInputs',[0,1].map(i=>`<div class="portionBlock"><label>Zutat ${i+1}<select id="budget${i}">${options(foods)}</select></label><label><span id="bu${i}">€/kg</span><input id="eur${i}" type="number" step="any" min="0" max="9999" placeholder="Preis" inputmode="decimal"></label></div>`).join(''));
+markup('budgetFields',[0,1].map(i=>`<div class="portionBlock"><label>Zutat ${i+1}<select id="budget${i}">${options(foods)}</select></label><label><span id="bu${i}">€/kg</span><input id="eur${i}" type="number" step="any" min="0" max="9999" placeholder="Preis" inputmode="decimal"></label></div>`).join(''));
 function budget(){
  const res=[0,1].map(i=>{
  const f=find($('budget'+i).value),price=clean($('eur'+i));$('bu'+i).textContent=f.unit==='ml'?'€/l':'€/kg';
- return `<div><b>${short(f)} · ${qty(f)}</b> · ${price==null?'Grundpreis eingeben':F(price*f.m/1000,2)+' € pro Portion'+(f.p>0?' · '+F(price/f.p,2)+' € je 10 g Protein':'')}</div>`});
- markup('budgetResult',res.join(''));
+ return `<div><b>${short(f)} · ${qty(f)}</b> · ${price==null?'Gültigen Grundpreis von 0 bis 9.999 € eingeben':F(price*f.m/1000,2)+' € pro Portion'+(f.p>0?' · '+F(price/f.p,2)+' € je 10 g Eiweiß':' · Kein Eiweißpreis berechenbar')}</div>`});
+ markup('budgetResult',res.join('')+'<p class="fine">Für 10 g Eiweiß teilen wir den Grundpreis je kg oder Liter durch die Gramm Eiweiß je 100 g oder 100 ml. Das Ergebnis ist ein rechnerischer Preis. Die Portionen können unterschiedlich groß sein.</p>');
 }
 [38575,37935].forEach((id,i)=>{
  const sel=$('budget'+i),el=$('eur'+i);sel.value=id;
@@ -3375,7 +3377,11 @@ function climateWater(a){
  for(const x of a)for(const y of a){
   if(![x.parts.c,y.parts.c,x.parts.water,y.parts.water].every(Number.isFinite))continue;
   if(Math.round(x.parts.c*100)>=Math.round(y.parts.c*100)||Math.round(x.parts.water)<=Math.round(y.parts.water))continue;
-  pairs.push(`<b>${x.v[0]}</b> statt <b>${y.v[0]}</b> · Bei den erfassten Zutaten sinkt der CO₂-Fußabdruck, der Wasserfußabdruck steigt.`)
+  // Fehlende Werte gemeinsamer Zutaten heben sich nur bei gleichen Mengen auf.
+  const signature=(dish,key)=>dish.miss[key].map(f=>f.id+':'+f.m).sort().join('|');
+  const incomplete=['water','c'].some(key=>signature(x,key)!==signature(y,key));
+  const result=incomplete?'Die Teilsummen laufen auseinander. Für geänderte Zutaten fehlen Werte. Ob hier weniger Treibhausgase mit höherer Wasserbelastung einhergehen, bleibt offen.':'Bei den erfassten Zutaten sinkt der CO₂-Fußabdruck, der Wasserfußabdruck steigt.';
+  pairs.push(`<b>${x.v[0]}</b> statt <b>${y.v[0]}</b> · ${result}`)
  }
  if(!pairs.length)return '';
  return `<div class="tradeWater">${pairs.join(' ')} <small>Der Wasserwert berücksichtigt die Knappheit am Anbauort. Erfasst sind je nach Variante nur ${percentRange(a,'water')} der Zutatenmasse. Für das ganze Gericht bleibt die Reihenfolge offen.</small></div>`
@@ -3799,16 +3805,16 @@ function draw(n){
  const single=[7,11,12,13,21].includes(n);
  let gkey=fixed[n]||([18].includes(n)?'huelsen':'haupt');
  if(!single&&!fixed[n])gkey=select('group','Vergleichsgruppe',opts(entries(groups).map(([k,g])=>[k,g.label])),gkey);
- const g=groups[gkey],m=single||[1,15,27,48].includes(n)?g.m:+select('m',fixed[n]?g.label+' · je Portion':'Je Portion',opts(g.sizes.map(m=>[m,m+' g'])),n===42&&gkey==='haupt'?100:g.m);
+ const g=groups[gkey],m=single||[1,15,27,48].includes(n)?g.m:+select('m',n===33?'Menge links':fixed[n]?g.label+' · je Portion':'Je Portion',opts(g.sizes.map(m=>[m,m+' g'])),n===42&&gkey==='haupt'?100:g.m);
  const rows=g.ids.map(i=>data(i,m));
 
  const selectId=(k,label,i)=>select(k,label,names(g.ids),g.ids[i]);
- function pair(i,j){let a=selectId('a','Ausgangsprodukt',i),b=selectId('b','Vergleichsprodukt',j);return [a,b].map(id=>rows.find(r=>r.id==id))}
+ function pair(i,j){let a=selectId('a',n===33?'Belag links':'Ausgangsprodukt',i),b=selectId('b',n===33?'Belag rechts':'Vergleichsprodukt',j);return [a,b].map(id=>rows.find(r=>r.id==id))}
  if(!single){hint=[1,15,27,48].includes(n)?g.label:g.label+' · je '+m+' g';src=linkTo('portionen/'+gkey,'Portionen & Daten');more=g.hint}
  const price='Geschätzte Einkaufspreise einschließlich deiner Änderungen. '+linkTo('preise','Preise anpassen');
  const env='AGRIBALYSE 3.2 · französische Modellwerte. Der EF-Gesamtwert gewichtet 16 Wirkungen. Fehlende Zuordnungen bleiben offen.';
  const twoCols=(a,b,ks,mirror=false)=>tbl([a.name,'Kennzahl',b.name],ks.map(k=>{
-  const max=Math.max(a[k]||0,b[k]||0),fmtSide=(r,i)=>value(r[k],k)+dailyPart(k,r[k])+(mirror?bar(r[k],max,colors[i]):'');
+  const max=Math.max(a[k]||0,b[k]||0),fmtSide=(r,i)=>value(r[k],k)+dailyPart(k,r[k])+(mirror&&a[k]!=null&&b[k]!=null?bar(r[k],max,colors[i]):'');
   return ['<div class="vxleft">'+fmtSide(a,0)+'</div>',dims[k][0],fmtSide(b,1)]
  }));
  if(n===1){
@@ -3956,8 +3962,8 @@ function draw(n){
  }else if(n===19){
   const [a,b]=pair(0,gkey==='haupt'?2:1);
   out=grid(stat(point(a),value(a.ef,'ef'))+stat(point(b),value(b.ef,'ef')),2)+twoCols(a,b,['carbon','water','mj','eut'],true);
-  why='Oben steht der Gesamtwert. In jeder Zeile zeigt der längere Balken die größere Belastung. Vergleiche jeweils links mit rechts.';
-  more=env+' Wasser steht für knappheitsgewichtete Liter-Äquivalente und Süßwasser für den potenziellen Nährstoffeintrag. Die vier Werte haben verschiedene Einheiten.';
+  why=[a,b].some(r=>r.ef==null)?'Kein vollständiger Vergleich. Für '+[a,b].filter(r=>r.ef==null).map(r=>r.name).join(' und ')+' fehlt ein passendes Modell. Wähle eine andere Zutat.':'Je Zeile steht der längere Balken für die höhere Belastung. Jede Zeile hat eine eigene Einheit.';
+  more=env+' Wasser berücksichtigt regionale Knappheit. Süßwasser zeigt das Potenzial zur Überdüngung in Phosphor-Äquivalenten. '+[a,b].filter(r=>r.a.code).map(r=>link(frenchURL(r.a.code),r.name+' · DQR '+F(r.a.dqr,2))).join(' · ');
  }else if(n===21){
   const which=select('impact','Wirkung im Detail',opts(entries(chainData).map(([k,a])=>[k,a[0]])),'climate'),mode=select('mode','Zellbeschriftung',{rel:'Anteil in Prozent',abs:'Wert und Zeileneinheit'},'rel');
   const [name,u,values,story]=chainData[which];
@@ -3967,11 +3973,11 @@ function draw(n){
   })+'</div>'+tbl([name,u,'Anteil'],phases.map((p,j)=>[p,values[j]==null?'–':F(values[j],2),values[j]==null?'–':fmt(100*values[j]/sum(values),2)+' %']));
   const cell=q.cell??0;
   out='<div class="vxanswer">'+phases[cell]+' · '+name+' · '+(values[cell]==null?'nicht bewertet':F(values[cell],2)+' '+u+' im Jahr')+'</div>'+out;
-  why=story;more='Farbe nach Anteil innerhalb der Zeile. Wähle eine Zeile für die Rohwerte. UBA, Tabelle 22, ohne Verpackung. „–“ bedeutet nicht bewertet. Anteile beziehen sich auf die erfassten Phasen des Warenkorbs.';src=linkTo('umwelt','Deutsches Modell');
+  why=story;more='Farbe nach Anteil innerhalb der Zeile. Wähle eine Zelle für den Modellwert. UBA, Tabelle 22, ohne Verpackung. „–“ bedeutet nicht bewertet. Anteile beziehen sich auf die erfassten Phasen des Warenkorbs.';src=linkTo('umwelt/chain','Deutsches Modell');
  }
 
  else if(n===23){
-  let k=select('key','Fläche',metrics('ef carbon water mj eut'),'ef');
+  let k=select('key','Gezeigte Umweltwirkung',metrics('ef carbon water mj eut'),'ef');
   const list=rows.filter(r=>r[k]!=null).sort((a,b)=>a[k]-b[k]),max=list.at(-1)?.[k];
   const count=select('count','Auswahl',{four:'Vier Beispiele',all:'Alle mit Daten'},'four');
   let show=count==='all'||list.length<=4?list:[list[0],list[Math.round((list.length-1)/3)],list[Math.round((list.length-1)*2/3)],list.at(-1)];
@@ -3982,16 +3988,17 @@ function draw(n){
   const grams=range('grams','Proteinziel',5,40,5,10,' g');
   const list=rows.filter(r=>r.p>0).map(r=>data(r.id,grams*100/r.p)).sort((a,b)=>a.cost-b.cost);
   hint=g.label+' · gleiches Proteinziel';
-  out=cells(list,r=>`<div class="vxprice">${point(r)}<b>${value(r.cost,'cost')}</b>${bar(r.cost,list.at(-1).cost)}<small>${F(r.m,0)} g · ${value(r.e,'e')}${r.m>g.sizes.at(-1)?' · über der Vergleichsportion':''}</small></div>`);
+  out=cells(list,r=>`<div class="vxprice">${point(r)}<b>${value(r.cost,'cost')}</b>${bar(r.cost,list.at(-1).cost)}<small>${F(r.m,0)} g · ${value(r.e,'e')}${r.m>g.sizes.at(-1)?' · über der größten Auswahlmenge':''}</small></div>`);
   why='So viel kosten '+grams+' g Protein. Diese Rechenmengen können weit über einer üblichen Portion von '+g.m+' g liegen.';
   more='Der Preis berücksichtigt weder Aminosäureprofil noch Packungsreste. '+price;
  }else if(n===33){
-  const [a,t]=pair(0,6),same=select('unit','Vergleichen',{mass:'Gleiches Gewicht',protein:'Gleich viel Protein'},'mass');
+  const [a,t]=pair(0,6),same=select('unit','Vergleichsbasis',{mass:'Gleiches Gewicht',protein:'Gleich viel Protein'},'mass');
   const b=same==='mass'?t:data(t.id,a.protein*100/t.p);
-  hint='Nur Belag · '+F(a.m)+' g und '+F(b.m)+' g';
-  out=grid(stat(point(a),F(a.m)+' g')+stat(point(b),F(b.m)+' g'),2)+twoCols(a,b,['protein','e','cost','s','f','c'],true)+dayKey(['s','f']);
-  why=same==='mass'?'Zwei Beläge mit gleichem Gewicht.':'Für '+value(a.protein,'protein')+' Protein braucht es '+F(b.m)+' g '+b.name+'. Das ist eine Rechenmenge.';
-  more='Pro Zeile eine Skala. Die Balken beginnen innen. Die deutschen ifeu-Klimawerte enthalten Näherungen. „k. A.“ steht für fehlende Daten. '+price;
+  hint='Ohne Brot · '+fmt(a.m,0)+' g '+a.name+' und '+F(b.m,Number.isInteger(b.m)?0:1)+' g '+b.name;
+  out=grid(stat(point(a),F(a.m)+' g')+stat(point(b),F(b.m)+' g'),2)+twoCols(a,b,['protein','e','cost','s','f','carbon','water'],true)+dayKey(['s','f']);
+  why=same==='mass'?'Gleiche Menge auf beiden Seiten. Die Werte gelten nur für den Belag.':'Für so viel Eiweiß wie in '+F(a.m)+' g '+a.name+' brauchst du rechnerisch '+F(b.m)+' g '+b.name+'.';
+  more='Klima und Wasserknappheit aus AGRIBALYSE 3.2 für beide Beläge. Die Liter-Äquivalente berücksichtigen die Knappheit am Anbauort. '+[a,b].map(r=>link(frenchURL(r.a.code),r.name)).join(' · ')+'. '+price;
+  out+=detailBox('Klimawerte bis zur Kasse in Deutschland',twoCols(a,b,['c'])+'<p>ifeu 2020, einschließlich Verpackung. „k. A.“ bedeutet fehlende Zuordnung. '+[a,b].map(r=>find(r.id).proxy?r.name+' als Näherung über '+find(r.id).proxy+'.':'').join(' ')+'</p>',false);
  }else if(n===40){
   const k=select('key','Je Handvoll',metrics('protein b cost e s ef'),'protein');
   const a=rows.slice().sort((a,b)=>['cost','e','s','ef'].includes(k)?a[k]-b[k]:b[k]-a[k]);
@@ -4096,7 +4103,7 @@ function thumbnails(){
   let w=peak(rs,k)>0?45*r[k]/peak(rs,k):0;
   return rect(j?62:54-w,10+i*15,w,9,colors[j])
  }));
- preview[33]=mirror([bread[0],bread[6]],['protein','e','cost','c']);
+ preview[33]=mirror([bread[0],bread[6]],['protein','e','cost','carbon']);
  preview[40]=cells(ranked(nuts,'protein').reverse(),(r,i)=>{
   const x=6+36*(i%3),y=8+32*Math.floor(i/3);
   return rect(x,y,31,26,'#dcebdc',4)+rect(x+5,y+18,21*r.protein/peak(nuts,'protein'),4,green)+`<ellipse cx="${x+15}" cy="${y+9}" rx="7" ry="4" fill="#b87936" transform="rotate(-28 ${x+15} ${y+9})"/>`
@@ -4151,7 +4158,11 @@ function open(){
  $('vxDetail').hidden=!n;
  $('vxBrowse').hidden=!!n;
  if(!n){gallery();return}
- toggle(false);active=n;display()
+ active=n;
+ // Beim Brotvergleich bestimmen alle vier Eingaben die dargestellten Portionen.
+ $('vxToggle').hidden=n===33;
+ toggle(n===33);
+ display()
 }
 
 markup('vxPick',cells(topics,([t,arr])=>`<optgroup label="${t}">${cells(arr,n=>`<option value="${n}">${titles[n]}</option>`)}</optgroup>`));
@@ -4517,12 +4528,14 @@ function showHomeDish(slug){
  const reduction=100*(1-portions[2].parts.c/portions[0].parts.c);
  markup('homeNotes',`<h3>${d.title}</h3>
   <dl class="homeList">
-   <dt><a href="#umwelt">Umwelt</a></dt><dd>Bei den erfassten Zutaten verursacht die vegane Variante rund ${F(Math.abs(reduction),0)} % ${reduction>=0?'weniger':'mehr'} Treibhausgase als die mit ${slug==='bowl'?'Fisch':'Fleisch'}. ${climateWater(portions)||'Bei den erfassten Zutaten gibt es hier keinen gegenläufigen Unterschied beim Wasserfußabdruck.'} <a href="#gerichte/${slug}">Umweltwerte zum Rezept</a></dd>
+   <dt><a href="#einstieg/kapitel/umwelt">Umwelt</a></dt><dd>Bei den erfassten Zutaten verursacht die vegane Variante rund ${F(Math.abs(reduction),0)} % ${reduction>=0?'weniger':'mehr'} Treibhausgase als die mit ${slug==='bowl'?'Fisch':'Fleisch'}. ${gapNames('c')?'In der Klimabilanz fehlen '+gapNames('c')+'.':''} ${climateWater(portions)||'Bei den erfassten Zutaten gibt es hier keinen gegenläufigen Unterschied beim Wasserfußabdruck.'} <a href="#gerichte/${slug}">Umweltwerte zum Rezept</a></dd>
    <dt><a href="#gesellschaft">Tierwohl</a></dt><dd>${tips.care}</dd>
    <dt><a href="#gesellschaft">Arbeit und Herkunft</a></dt><dd>${tips.work}</dd>
    <dt><a href="#preise">Einkauf</a></dt><dd>Die Rechnung berücksichtigt nur die verwendeten Mengen. Mit dem Preis pro Kilo oder Liter kannst du die Kosten an deinen Einkauf anpassen.</dd>
   </dl><p class="homeVegan"><strong>Zum Ausprobieren</strong> · ${tips.idea}</p>`);
 }
+markup('impactDish',opt(Object.fromEntries(menus.map(m=>[m.slug,m.name])),homeChoice));
+$('impactDish').onchange=()=>showHomeDish($('impactDish').value);
 markup('homeTabs',Object.keys(homeDishes).map(key=>`<button type="button" data-dish="${key}" aria-controls="homeResult homeNotes">${menus.find(d=>d.slug===key).name}</button>`).join(''));
 $('homeTabs').onclick=e=>{if(e.target.dataset.dish)showHomeDish(e.target.dataset.dish)};
 
@@ -4553,8 +4566,8 @@ const tryNext={
  ernaehrung:['Vergleiche zwei Brotbeläge. Wie viel Salz und gesättigte Fette liefert jeder davon?','Brotbeläge vergleichen','#visualisierungen/belag'],
  mix:['Verschiebe das Verhältnis von Bulgur und Linsen. Wann ist der kürzeste Balken am längsten?','Mischung ändern','#visualisierungen/proteinmix'],
  tausch:['Teste „Hack & Tofu“ mit derselben Menge auf beiden Seiten. Was passiert mit Preis und Klimabilanz?','Tausch auswählen','@swapPresets'],
- umwelt:['Welche Gemüsearten haben jetzt Saison und kommen aus dem Freiland?','Saisonkalender öffnen','#umwelt/kalender'],
- gesellschaft:['Vergleiche zwei Zutaten nach ihren Kosten pro Portion und pro 10 g Eiweiß.','Preise vergleichen','@budgetInputs'],
+ umwelt:['Welches Gemüse wird in diesem Monat aus Deutschland angeboten?','Saisonkalender öffnen','#umwelt/kalender'],
+ gesellschaft:['Vergleiche zwei Zutaten nach ihren Kosten pro Portion und pro 10 g Eiweiß.','Preise vergleichen','#gesellschaft/budgetInputs'],
  gesundheit:['Wie viel Salz steckt schon im Gericht, bevor du nachsalzt? Verändere die Menge einer Zutat.','Salzquellen entdecken','#visualisierungen/salz'],
  gerichte:['Stelle die Bezugsmenge auf 600 kcal. Welche Variante liefert dann am meisten Eiweiß?','Bezugsmenge wählen','@dishBasis'],
  fleisch:['Wähle Lachs und vergleiche die Angaben für 100 g roh und 100 g gegart.','Zubereitung wählen','@cutFood'],
@@ -4577,8 +4590,9 @@ choose('[data-jump]',e=>{
 },'click');
 const memoryMarkup=`<div class="rememberBox"><label><input type="checkbox" autocomplete="off" data-remember> Mengen und Preise in diesem Browser merken</label>
  <small>Für eigene Preise, Portionen im Finder, deine Mahlzeit und Zutatenpaare. <span data-memory-state role="status"></span></small></div>`;
-for(const id of ['portions','items','priceList','dishPrices','budgetResult','ecoInputs','swapInputs','aaInputs']){
+for(const id of ['portions','items','priceList','dishPrices','budgetResult','ecoFields','swapInputs','aaInputs']){
  if(id==='aaInputs')$('aaResult').insertAdjacentHTML('afterend',memoryMarkup);
+ else if(id==='ecoFields'||id==='budgetResult')$(id==='ecoFields'?'ecoPair':'budgetResult').insertAdjacentHTML('afterend',memoryMarkup);
  else $(id).insertAdjacentHTML('beforebegin',memoryMarkup)
 }
 choose('[data-remember]',e=>toggleMemory(e.target.checked));
