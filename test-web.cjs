@@ -73,6 +73,32 @@ await $('share').onclick();
 assert.equal(shared,root+paths.visualisierungen+'#salz');
 go('','einstieg');
 const guide=$('orientation').shadowRoot;
+const navLinks=selector=>[...guide.querySelectorAll(selector)].map(a=>[a.textContent,a.href]);
+for(const [id,path] of Object.entries(paths)){
+ go(path,id);
+ assert.equal(guide.querySelectorAll('footer').length,1,id);
+ assert.equal(d.querySelectorAll('footer').length,0,id);
+ assert.deepEqual(navLinks('footer .footerNav a'),navLinks('#full .links a'),id);
+ assert.equal(guide.querySelectorAll('#full .links a[aria-current]').length,1,id);
+ if(!d.body.classList.contains('onGuide'))assert(guide.querySelector('#back a[href]'),id);
+}
+for(const [key,tab] of [['wissen','themen'],['ausprobieren','rechner']]){
+ guide.querySelector('footer [data-live="einstieg/'+key+'"]').click();
+ assert.equal(current(),'einstieg');
+ assert.equal(w.location.hash,'#'+key);
+ assert.equal(guide.querySelector('#full .links a[aria-current]').dataset.route,tab);
+ go('#kapitel/themen','einstieg');
+ assert([...guide.querySelectorAll('#directory [data-entry]')].some(a=>a.hash==='#'+key),key);
+}
+go('#kapitel/ernaehrung','einstieg');
+guide.querySelector('[data-basis="mass"]').click();
+assert.match(guide.querySelector('#energyRows b').textContent,/ g$/);
+guide.querySelector('[data-basis="energy"]').click();
+assert.equal(guide.querySelectorAll('#energyRows .legend').length,2);
+for(const row of guide.querySelectorAll('#energyRows .legend')){
+ assert.equal([...row.querySelectorAll('b')].reduce((n,b)=>n+parseInt(b.textContent),0),100);
+}
+go('','einstieg');
 assert(d.body.classList.contains('onGuide'));
 assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Warum es Foodie gibt/);
 assert.equal(guide.querySelectorAll('.door').length,4);
@@ -95,8 +121,8 @@ const menu=()=>[...guide.querySelectorAll('#full .links a')];
 assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Grafiken','Rechner','Themen','Quellen']);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
 const itemKeys=()=>entries().map(a=>a.pathname+a.hash);
-assert.equal(entries().length,38);
-assert.equal(new Set(itemKeys()).size,38);
+assert.equal(entries().length,40);
+assert.equal(new Set(itemKeys()).size,40);
 const graphics=itemKeys();
 go(paths.visualisierungen,'visualisierungen');
 assert.deepEqual(itemKeys(),graphics);
@@ -120,12 +146,12 @@ assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal($('vxFilters').querySelector('.vxPrimary [data-v]').dataset.v,'x');
 assert.equal(guide.querySelector('#back a').textContent,'← Grafiken');
 menu()[2].click();
-assert.equal(entries().length,25);
-assert.equal(new Set(itemKeys()).size,25);
+assert.equal(entries().length,26);
+assert.equal(new Set(itemKeys()).size,26);
 const calculators=itemKeys();
 menu()[3].click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,72);
+assert.equal(topics.size,79);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 guide.querySelector('#search').value='Getränkerechner';
 guide.querySelector('#search').dispatchEvent(new w.Event('input'));
@@ -157,7 +183,7 @@ go('#kapitel/alltag/bolognese/halb','einstieg');
 assert.match(guide.getElementById('cost').textContent,/2,48/);
 go('#wissen','einstieg');
 assert(!d.body.classList.contains('onGuide'));
-assert.match($('einstieg').querySelector('h1').textContent,/Ernährung verstehen. Bewusst entscheiden. Genussvoll essen./);
+assert.equal($('einstieg').querySelector('h1').textContent,'Fragen aus dem Alltag');
 assert.equal($('learn').querySelectorAll('details').length,6);
 assert.equal($('quickTitle').textContent,'Spaghetti Bolognese');
 assert.match(d.querySelector('.whyFood p').textContent,/Gesundheit.*Umwelt/);

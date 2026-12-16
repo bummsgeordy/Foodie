@@ -125,8 +125,8 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>g==='protein'?chapter(g):chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calc=new Set('bedarf mix vergleich fleisch abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser budget preise klein ersatz tausch portionen teller tage'.split(' '));
-const graph=new Set('abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
+const calc=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const graph=new Set('einstieg/ausprobieren abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
   groups[g]={k,label};
@@ -141,6 +141,11 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  }
 }
 const extra=[
+ ['formen','einstieg/grundlagen','Was empfiehlt die DGE für den Alltag?','Lebensmittelauswahl bei Mischkost.',''],
+ ['formen','einstieg/warum','Warum pflanzenbetont essen?','Gesundheit und Umwelt im Vergleich.',''],
+ ['protein','einstieg/zutaten','Welche Alternativen zu Fleisch gibt es?','Linsen, Tofu, Tempeh und Seitan.',''],
+ ['rezepte','einstieg/gerichte','Ein Gericht, drei Varianten','Rezeptvarianten pro Portion gegenüberstellen.','g'],
+ ['arbeit','einstieg/folgen','Was bedeutet die Wahl für Mensch, Tier und Umwelt?','Vom Anbau bis zum Einkauf.',''],
  ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
@@ -162,6 +167,8 @@ for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
 }
 const rows=[...entries.values()];
+entries.get('einstieg/ausprobieren').img=icon('gerichte');
+entries.get('einstieg/gerichte').img=icon('kochen');
 entries.get('umwelt/kalender').graph=true;
 entries.get('umwelt/kalender').target='calendar';
 entries.get('portionen').target='pfMatrix';
@@ -187,6 +194,8 @@ for(const r of rows){
 }
 
 const terms={
+ "einstieg/wissen":"Alltagsfragen Frühstück Wasser Getränke Vollkorn Haferdrink Sättigung Lebensmittelabfälle",
+ "einstieg/ausprobieren":"Bolognese Brotzeit Curry Soja Hummus schneller Vergleich",
  "ernaehrung": "Nährstoffe verstehen Fett Trinken Ballaststoffe Vitamine Mineralstoffe Kohlenhydrate",
  "bedarf": "Wie viel Eiweiß brauche ich? Proteinbedarf Referenzwert DGE",
  "mix": "Wie ergänzen sich Eiweißquellen? Proteinqualität Aminosäuren",
@@ -251,7 +260,7 @@ function collection(view,filter){
  main.classList.toggle('compactList',compactList&&graphic);
  main.innerHTML='<div class="intro">'+(graphic?'<button id="mode" type="button">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
  (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
- '<div id="directory"></div><div class="endlinks">'+A('einstieg','Startseite')+A('quellen','Daten & Rechenwege')+A('autor','Über Foodie')+'</div>';
+ '<div id="directory"></div>'+(topic?'<div class="endlinks">'+A('autor','Über Foodie')+A('quellen','Daten und Rechenwege')+'</div>':'');
  function show(){
   const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
   function match(r,g){

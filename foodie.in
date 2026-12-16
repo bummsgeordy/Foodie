@@ -1176,37 +1176,11 @@ body:has(#siteSheet[open]){overflow:hidden}
 <nav id="pageLinks" aria-label="Unterseiten" hidden></nav>
 <section id="einstieg">
   <div class="homeGuide">
-   <div class="homeIntro">
-    <div>
-     <h1>Ernährung verstehen. <br>Bewusst entscheiden. <br><span>Genussvoll essen.</span></h1>
-     <p>Foodie zeigt dir an vertrauten Gerichten, wie du öfter pflanzlich essen kannst und was sich dadurch verändert.</p>
-    </div>
-    <div id="homeArt" aria-hidden="true"></div>
-   </div>
-   <div class="whyFood">
-    <h2>Warum pflanzenbetont essen?</h2>
-    <p>Weil du damit deine Gesundheit unterstützen und die Umwelt entlasten kannst – besonders, wenn du bisher viel Fleisch isst.</p>
-   </div>
-<div class="reasons">
-<div><h2>Was bringt das für die Gesundheit?</h2><p>Eine Kost mit viel Gemüse, Obst, Vollkorn, Hülsenfrüchten und Nüssen ist in Langzeitstudien mit einem geringeren Risiko für Typ-2-Diabetes und Herz-Kreislauf-Erkrankungen verbunden.</p></div>
-<div><h2>Was bringt das für die Umwelt?</h2><p>Bohnen oder Linsen statt Rindfleisch sparen meist Treibhausgase und Fläche. Auch der Wasserverbrauch kann sinken. Das hängt von Anbauort und Bewässerung ab.</p></div>
-</div>
-<details class="explain"><summary>Was sagen Studien und Empfehlungen?</summary>
-<p><b>Was bedeutet pflanzenbetont?</b> Pflanzliche Lebensmittel bilden die Basis. Fisch, Eier, Fleisch und Milchprodukte können dazugehören. Auch eine Mischkost kann also pflanzenbetont sein.</p>
-<p><b>Eine Orientierung.</b> Die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Deutsche Gesellschaft für Ernährung</a> empfiehlt eine überwiegend pflanzliche Auswahl. Die Empfehlungen hier richten sich an gesunde Erwachsene von 18 bis 65 Jahren in Deutschland, die auch tierische Lebensmittel essen.</p>
-<p><b>Die Auswahl zählt.</b> Besonders günstig schneiden Ernährungsmuster mit vielen vollwertigen pflanzlichen Lebensmitteln ab. Mehr Süßgetränke oder Weißbrot haben diesen Vorteil nicht. <a href="https://pubmed.ncbi.nlm.nih.gov/40789787/">Studienübersicht zu Typ-2-Diabetes</a></p>
-<p><b>Was wurde beobachtet?</b> In acht Langzeitstudien war der rechnerische Austausch von verarbeitetem Fleisch wie Wurst durch Hülsenfrüchte mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Andere Lebensgewohnheiten können das Ergebnis mit erklären. Daraus lässt sich keine Wirkung einer einzelnen Mahlzeit ableiten.</p>
-<p><a href="https://link.springer.com/article/10.1186/s12916-023-03093-1">Neuenschwander und Team, 2023</a> berichten über finanzielle Unterstützung durch die Alpro Foundation. Die Geldgeber hatten laut Autorenteam keinen Einfluss auf die Auswertung.</p>
-<p><b>Warum kann die Umwelt profitieren?</b> Rinder geben bei der Verdauung Methan ab. Auch der Anbau von Futter braucht Platz. Eine <a href="https://pubmed.ncbi.nlm.nih.gov/37474804/">britische Studie</a> vergleicht den Flächenbedarf und die Emissionen unterschiedlicher Ernährungsweisen.</p>
-<p><b>Was ist mit Wasser?</b> Laut einer <a href="https://pubmed.ncbi.nlm.nih.gov/31756252/">weltweiten Studienübersicht</a> brauchen gesündere Ernährungsweisen im Schnitt weniger Regenwasser als die übliche Kost. Beim Wasser aus Flüssen, Seen und Grundwasser zeigte sich kein eindeutiger Unterschied. Wo Wasser knapp ist, fällt Bewässerung besonders ins Gewicht.</p>
-<p><b>Wie entsteht die Umweltbilanz?</b> Futter, Anbau, Verarbeitung und Transport spielen eine Rolle. Klima und Flächenbedarf sind zwei Aspekte. Auch Wasserknappheit, Lebensmittelabfälle und Arbeitsbedingungen gehören zur Frage, wie nachhaltig Essen ist.</p>
-<p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt über Tierhaltung und Flächen</a> · <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE über pflanzenbetonte Ernährung</a></p>
-<small>Quellen dieser Einführung geprüft am 16.12.2026. Die Zahlen bei den Gerichten sind Modellrechnungen von Foodie.</small></details>
-<div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
- <h2>Wie sieht das konkret im Alltag aus?</h2>
+   <div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
+ <h1 id="everydayTitle">Fragen aus dem Alltag</h1>
  <div class="ways" role="group" aria-label="Wie möchtest du einsteigen?">
-  <button type="button" aria-controls="practice" aria-pressed="true">Im Alltag ausprobieren</button>
-  <button type="button" aria-controls="learn" aria-pressed="false">Grundlagen verstehen</button>
+  <button type="button" aria-controls="practice" aria-pressed="true">Schneller Vergleich</button>
+  <button type="button" aria-controls="learn" aria-pressed="false">Fragen aus dem Alltag</button>
  </div>
  <div id="practice">
   <div id="mealChoices" class="mealChoices" role="group" aria-label="Gericht oder Situation wählen"></div>
@@ -1230,7 +1204,7 @@ body:has(#siteSheet[open]){overflow:hidden}
   </div>
  </div>
 <div class="knowledge" id="learn" hidden>
-<h2>Fragen aus dem Alltag</h2>
+
 <p>Eine Mahlzeit lässt sich auf viele Arten zusammenstellen. Was möchtest du genauer wissen?</p>
 <details open><summary>Was hält mich beim Frühstück länger satt?</summary>
 <p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
@@ -1250,6 +1224,26 @@ body:has(#siteSheet[open]){overflow:hidden}
 </div>
 </div>
    <div id="fxEntry"></div>
+<div id="homeWhy" class="whyFood" tabindex="-1">
+    <h2>Warum pflanzenbetont essen?</h2>
+    <p>Weil du damit deine Gesundheit unterstützen und die Umwelt entlasten kannst – besonders, wenn du bisher viel Fleisch isst.</p>
+   </div>
+<div class="reasons">
+<div><h2>Was bringt das für die Gesundheit?</h2><p>Eine Kost mit viel Gemüse, Obst, Vollkorn, Hülsenfrüchten und Nüssen ist in Langzeitstudien mit einem geringeren Risiko für Typ-2-Diabetes und Herz-Kreislauf-Erkrankungen verbunden.</p></div>
+<div><h2>Was bringt das für die Umwelt?</h2><p>Bohnen oder Linsen statt Rindfleisch sparen meist Treibhausgase und Fläche. Auch der Wasserverbrauch kann sinken. Das hängt von Anbauort und Bewässerung ab.</p></div>
+</div>
+<details class="explain"><summary>Was sagen Studien und Empfehlungen?</summary>
+<p><b>Was bedeutet pflanzenbetont?</b> Pflanzliche Lebensmittel bilden die Basis. Fisch, Eier, Fleisch und Milchprodukte können dazugehören. Auch eine Mischkost kann also pflanzenbetont sein.</p>
+<p><b>Eine Orientierung.</b> Die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Deutsche Gesellschaft für Ernährung</a> empfiehlt eine überwiegend pflanzliche Auswahl. Die Empfehlungen hier richten sich an gesunde Erwachsene von 18 bis 65 Jahren in Deutschland, die auch tierische Lebensmittel essen.</p>
+<p><b>Die Auswahl zählt.</b> Besonders günstig schneiden Ernährungsmuster mit vielen vollwertigen pflanzlichen Lebensmitteln ab. Zuckerreiche Getränke und Weißbrot zählen ebenfalls als pflanzlich. Es kommt daher auf die Auswahl an. <a href="https://pubmed.ncbi.nlm.nih.gov/40789787/">Studienübersicht zu Typ-2-Diabetes</a></p>
+<p><b>Was wurde beobachtet?</b> In acht Langzeitstudien war der rechnerische Austausch von verarbeitetem Fleisch wie Wurst durch Hülsenfrüchte mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Andere Lebensgewohnheiten können das Ergebnis mit erklären. Daraus lässt sich keine Wirkung einer einzelnen Mahlzeit ableiten.</p>
+<p><a href="https://link.springer.com/article/10.1186/s12916-023-03093-1">Neuenschwander und Team, 2023</a> berichten über finanzielle Unterstützung durch die Alpro Foundation. Die Geldgeber hatten laut Autorenteam keinen Einfluss auf die Auswertung.</p>
+<p><b>Warum kann die Umwelt profitieren?</b> Rinder geben bei der Verdauung Methan ab. Auch der Anbau von Futter braucht Platz. Eine <a href="https://pubmed.ncbi.nlm.nih.gov/37474804/">britische Studie</a> vergleicht den Flächenbedarf und die Emissionen unterschiedlicher Ernährungsweisen.</p>
+<p><b>Was ist mit Wasser?</b> Laut einer <a href="https://pubmed.ncbi.nlm.nih.gov/31756252/">weltweiten Studienübersicht</a> brauchen gesündere Ernährungsweisen im Schnitt weniger Regenwasser als die übliche Kost. Beim Wasser aus Flüssen, Seen und Grundwasser zeigte sich kein eindeutiger Unterschied. Wo Wasser knapp ist, fällt Bewässerung besonders ins Gewicht.</p>
+<p><b>Wie entsteht die Umweltbilanz?</b> Futter, Anbau, Verarbeitung und Transport spielen eine Rolle. Klima und Flächenbedarf sind zwei Aspekte. Auch Wasserknappheit, Lebensmittelabfälle und Arbeitsbedingungen gehören zur Frage, wie nachhaltig Essen ist.</p>
+<p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt über Tierhaltung und Flächen</a> · <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE über pflanzenbetonte Ernährung</a></p>
+<small>Quellen dieser Einführung geprüft am 16.12.2026. Die Zahlen bei den Gerichten sind Modellrechnungen von Foodie.</small></details>
+
    <section id="homeBasics" tabindex="-1">
     <h2>Was empfiehlt die DGE für den Alltag?</h2>
     <p>Pflanzliche Lebensmittel bilden die Grundlage deiner Mahlzeiten. Fleisch, Fisch, Eier oder Milchprodukte können sie ergänzen.</p>
@@ -1481,17 +1475,18 @@ body:has(#siteSheet[open]){overflow:hidden}
 </section>
 
 <section id="ernaehrung" hidden>
-<h1>Was liefert eine Portion?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Vergleiche bei gleicher Menge, welche Zutaten viel Eiweiß und Ballaststoffe, aber wenig Salz und gesättigte Fette liefern.</p><p class="fine"><a href="#gerichte">Vergleiche dazu fünf Hauptgerichte</a> oder wähle <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a>.</p>
-<div class="panel padded"><h2>Nährstoff-Heatmap</h2>
+<h1>Nährstoffe vergleichen</h1>
+<p class="oneLine">Wie unterscheiden sich zwei Lebensmittel? Vergleiche die Zahlen innerhalb einer Spalte. Je kräftiger die Farbe, desto höher der Wert in dieser Auswahl.</p>
+<div class="panel padded heatPanel">
 <div class="fields"><label>Auswahl<select id="hGroup"></select></label><label>Nährstoffe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
-<div id="hNote" class="note"></div>
+<p id="hBasis" class="fine"></p>
 <div id="heatKey"></div>
-<div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Je kräftiger die Farbe, desto höher der Wert in dieser Spalte. Die Skala reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
-<div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
-<div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Tagesplanung und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
-<section id="mix" hidden><h1>Wie ergänzt sich das Eiweiß?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Zwei Eiweißquellen können sich ergänzen, wenn die eine reichlich von den Aminosäuren liefert, die bei der anderen knapp sind.</p>
-<div class="panel padded"><h2>Aminosäuren im Mix</h2><div class="pills" id="aaPresets"></div>
-<div id="aaInputs" class="two"></div><p class="fine">Der kürzeste Balken zeigt die im Verhältnis zum Referenzmuster knappste Aminosäure.</p><div id="aaResult"></div><div id="aaEvidence"></div></div>
+<div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Die Skala jeder Spalte reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
+<div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
+<div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
+<section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Getreide und Hülsenfrüchte liefern die Bausteine von Eiweiß in unterschiedlichen Anteilen. Ändere die Mengen und beobachte den kürzesten Balken.</p>
+<div class="panel padded"><div class="pills" aria-label="Beispiel wählen" id="aaPresets"></div>
+<div id="aaInputs" class="two"></div><p class="fine">Die Linie markiert das FAO-Vergleichsmuster je Gramm Eiweiß. 100 % bedeuten hier keine Deckung des Tagesbedarfs.</p><div id="aaResult"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
 <section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Hier siehst du, wie sich Nährwerte, Preis und Umweltbilanz ändern, wenn du nur eine Zutat austauschst.</p>
 <div class="panel padded"><div id="swapPresets" class="pills"></div>
@@ -1558,8 +1553,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="fine" id="footnote"></div>
 </section>
 <section id="vergleich" hidden>
-<div class="vTitle"><div><h1>Gleiche Menge Protein</h1></div><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></div>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Für dieselbe Menge Eiweiß brauchst du je nach Zutat unterschiedlich große Portionen mit unterschiedlich vielen Kalorien.</p>
+<div class="vTitle"><div><h1>Gleich viel Eiweiß</h1></div><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></div>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle eine Eiweißmenge und vergleiche Portionen und Kalorien. Das Beispiel ist kein persönliches Tagesziel.</p>
 <div class="panel padded curvesBox">
 <div class="pickTop"><label>Beispiele aus einer Gruppe<select id="pickPreset" aria-label="Beispielgruppe"></select></label>
 <div class="pickGuide">Linien einzeln ein- oder ausblenden, um kleine Unterschiede zu sehen.</div></div>
@@ -1670,14 +1665,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 </aside>
 </div>
 <dialog id="siteSheet" aria-label="Seitenübersicht"></dialog>
-<footer><div class="wrap">
- <p><strong>Konzept und Redaktion von <a href="https://github.com/bummsgeordy">@bummsgeordy</a></strong> · Mit Codex programmiert.<br>
- Hinweise zu Quellen und Prüfstand auf den Themenseiten.<br>
- Ernährung aus verschiedenen Blickwinkeln. Keine medizinische Beratung.</p>
- <div class="footLinks"><a href="#autor">Über Foodie</a><a href="#einstieg">Zur Startseite</a><a href="#atlas">Alle Daten</a><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler oder Vorschläge auf GitHub melden ↗</a>
- <a href="#quellen">Daten, Rechenwege und Grenzen</a>
- <a href="https://github.com/bummsgeordy/Foodie#readme">Anleitung und Dokumentation ↗</a></div>
-</div></footer>
+
 <dialog id="detail"><div id="content"></div></dialog><div id="notice" role="status" hidden></div><script>
 const foods = [
 {"id":37935,"n":"Tofu natur","g":"Soja & Seitan","m":120,"c":1,"page":14,"proxy":"","orig":"Tofu","code":"H861000","p":15.51,"e":115,"s":0.032,"f":0.924,"b":1.3,"ca":185,"fe":2.84,"land":0.5,"water":7000,"unit":"g","animal":false,"fat":5.63,"kh":0,"sugar":0,"vd":0,"b2":0.07,"fol":21.8,"b12":null,"na":13,"kal":135,"mg":77.7,"ph":214,"zn":1.46,"iod":6,"ala":0.477,"chol":null,"cys":0.22,"his":0.42,"ile":0.77,"leu":1.29,"lys":1,"met":0.2,"phe":0.87,"thr":0.6,"trp":0.21,"tyr":0.52,"vln":0.79,"aaSource":"Analyse","rock":3,"prim":3,"vitc":null,"mono":1.171,"poly":3.427,"epa":1.0,"dha":null,"flags":{"b12":"<LOD","vitc":"<LOD","dha":"<LOD","chol":"<LOD"},"omegaMethod":["Analyse","Analyse"]},
@@ -2327,7 +2315,7 @@ const sitePages=[
 ];
 const referencePages=[["atlas", "Alle Daten", "119 Lebensmittel", "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"], ["quellen", "Quellen", "Belege und Methoden", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"], ["autor", "Über Foodie", "Autor und Arbeitsweise", "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6"]];
 const sectionsByPage={
- einstieg:[['ausprobieren','Ausprobieren','homePaths'],['wissen','Ernährung verstehen','homePaths'],['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
+ einstieg:[['ausprobieren','Schneller Vergleich','homePaths'],['wissen','Fragen aus dem Alltag','homePaths'],['warum','Warum pflanzenbetont essen?','homeWhy'],['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
  teller:[['tagesziel','Tagesziel','dayTarget']],
  umwelt:[['kalender','Saisonkalender','calendar']]
 };
@@ -2945,12 +2933,12 @@ const heatColors={
  neutral:['#fafbfa','#f1f3f2','#e8ecea','#dee4e2','#d4ddda','#c7d4d0']
 };
 function heatKey(keys){
- const tones={more:'↑ Mehr meist günstig',less:'↓ Weniger meist günstig',neutral:'Menge ohne Wertung'};
+ const tones={more:'Eiweiß, Ballaststoffe, Calcium',less:'Salz, Natrium, gesättigte Fette',neutral:'Weitere Nährstoffe'};
  return '<div class="keyline">'+Object.keys(tones).filter(t=>keys.some(k=>heatTone(k)===t)).map(t=>`<span><i aria-hidden="true" style="background:linear-gradient(to right,${heatColors[t].join(',')})"></i>${tones[t]}</span>`).join('')+'<span>– keine Angabe</span></div>'+dayKey(keys)
 }
 function grid(arr,keys,port=true,heat=true){
  let max=keys.map(k=>Math.max(0,...arr.map(f=>calc(f,k,port?f.m:100)??0)));
- return `<table class="matrix"><thead><tr><th>Lebensmittel<small>Menge</small></th>${keys.map(k=>`<th data-nutrient="${k}">${heat?({more:'↑&nbsp;',less:'↓&nbsp;',neutral:''})[heatTone(k)]:''}${specs[k][0]}<small>${specs[k][1]}</small></th>`).join('')}</tr></thead><tbody>${arr.map(f=>{
+ return `<table class="matrix"><thead><tr><th>Lebensmittel<small>Menge</small></th>${keys.map(k=>`<th data-nutrient="${k}">${specs[k][0]}<small>${specs[k][1]}</small></th>`).join('')}</tr></thead><tbody>${arr.map(f=>{
  let m=port?f.m:100;
  return `<tr><th scope="row">${chip(f,wrapName(short(f)),m)}<small>${m} ${f.unit}</small>${fishTag(f)}</th>${keys.map((k,i)=>{
  const v=calc(f,k,m),t=max[i]&&v!=null?v/max[i]:0,tone=heatTone(k);
@@ -2975,8 +2963,10 @@ function heat(){
   },'click')
  }
 
- const note={base:'Die Hauptzutaten vergleichst du hier bei gleichem Gewicht.',cardio:'Vergleiche bei Brotbelag zuerst Salz und gesättigte Fettsäuren. Der Gesamtzucker enthält auch natürlich vorkommende Zucker.',minerals:'Iodid ist die im BLS ausgewiesene Größe. Die Werte hängen u. a. von Fütterung und Anreicherung ab. Mineralstoffgehalt und Aufnahme können sich unterscheiden.',vit:'B₂ und B₁₂ können bei Pflanzendrinks zugesetzt sein. Prüfe das konkrete Etikett. Eine fehlende Zahl lässt keinen Rückschluss auf die Versorgung zu.',energy:'Kohlenhydrate sind hier die verfügbaren Kohlenhydrate. Ballaststoffe sind separat ausgewiesen. Eine Blutzuckerkurve lässt sich daraus nicht ableiten.',amino:'Die Tabelle zeigt Gramm. Für die Einordnung je Gramm Protein nutze den <a href="#mix">Aminosäurevergleich</a>.'};
- const hint=group==='mine'?`<b>${roleNames[$('role').value]} · ${list.length} Zutaten</b><br>${normal?'Die Mengen aus der Zutatensuche gelten auch hier.':'Alle Mengen sind auf 100 g bzw. 100 ml umgerechnet.'} Auch Zutaten ohne Wertung bleiben sichtbar. <a href="#start">Portionen ändern</a>`:set==='base'&&group!=='start'?'Wähle die Mengen, die du vergleichen möchtest. Ein Strich bedeutet, dass für diesen Nährstoff keine belastbare Zahl vorliegt.':note[set];
+ const sameMass=list.length&&list.every(f=>f.m===list[0].m&&f.unit===list[0].unit);
+ markup('hBasis',(!normal?'Je 100 g bzw. 100 ml.':sameMass?'Je '+list[0].m+' '+list[0].unit+'.':'Die Mengen stehen unter dem Namen und können unterschiedlich sein.')+' Ein Strich bedeutet, dass ein Wert fehlt.');
+ const note={base:'Achte auch auf die Zubereitung. Trocken gewogene und gekochte Lebensmittel enthalten unterschiedlich viel Wasser.',cardio:'Vergleiche bei Brotbelag zuerst Salz und gesättigte Fettsäuren. Der Gesamtzucker enthält auch natürlich vorkommende Zucker.',minerals:'Iodid ist die im BLS ausgewiesene Größe. Die Werte hängen u. a. von Fütterung und Anreicherung ab. Mineralstoffgehalt und Aufnahme können sich unterscheiden.',vit:'B₂ und B₁₂ können bei Pflanzendrinks zugesetzt sein. Prüfe das konkrete Etikett. Eine fehlende Zahl lässt keinen Rückschluss auf die Versorgung zu.',energy:'Kohlenhydrate sind hier die verfügbaren Kohlenhydrate. Ballaststoffe sind separat ausgewiesen. Eine Blutzuckerkurve lässt sich daraus nicht ableiten.',amino:'Die Tabelle zeigt Gramm. Für die Einordnung je Gramm Protein nutze den <a href="#mix">Aminosäurevergleich</a>.'};
+ const hint=group==='mine'?`<b>${roleNames[$('role').value]} · ${list.length} Zutaten</b><br>${normal?'Die Mengen aus der Zutatensuche gelten auch hier.':'Alle Mengen sind auf 100 g bzw. 100 ml umgerechnet.'} Auch Zutaten ohne Wertung bleiben sichtbar. <a href="#start">Portionen ändern</a>`:note[set];
  const keys=hSets[set][1];
  const hints=[keys.includes('ca')&&list.some(f=>[1,7,37935].includes(f.id))&&tofuHint,keys.includes('b12')&&list.some(f=>f.id===6)&&tempehHint].filter(Boolean);
  markup('hNote',hint+(hints.length?'<div class="fine">'+hints.join(' ')+'</div>':''));
@@ -4520,7 +4510,7 @@ function showHomeDish(slug){
 }
 markup('homeTabs',Object.keys(homeDishes).map(key=>`<button type="button" data-dish="${key}" aria-controls="homeResult homeNotes">${menus.find(d=>d.slug===key).name}</button>`).join(''));
 $('homeTabs').onclick=e=>{if(e.target.dataset.dish)showHomeDish(e.target.dataset.dish)};
-$('homeArt').innerHTML=art.innerHTML.replaceAll('grain','homeGrain');
+
 
 
 window.pageReady=id=>{
@@ -4573,7 +4563,8 @@ choose('[data-jump]',e=>{
 const memoryMarkup=`<div class="rememberBox"><label><input type="checkbox" autocomplete="off" data-remember> Mengen und Preise in diesem Browser merken</label>
  <small>Für eigene Preise, Portionen im Finder, deine Mahlzeit und Zutatenpaare. <span data-memory-state role="status"></span></small></div>`;
 for(const id of ['portions','items','priceList','dishPrices','budgetResult','ecoInputs','swapInputs','aaInputs']){
- $(id).insertAdjacentHTML('beforebegin',memoryMarkup)
+ if(id==='aaInputs')$('aaResult').insertAdjacentHTML('afterend',memoryMarkup);
+ else $(id).insertAdjacentHTML('beforebegin',memoryMarkup)
 }
 choose('[data-remember]',e=>toggleMemory(e.target.checked));
 memoryReady=true;memoryUI();

@@ -19,8 +19,8 @@ const gruppen={
     ],
     [
      "ernaehrung",
-     "Nährstoffe im Detail",
-     "Kohlenhydrate, Fette, Eiweiß und Getränke genauer kennenlernen."
+     "Nährstoffe vergleichen",
+     "Portionsgrößen wählen und Nährstoffgehalte in einer farbigen Tabelle vergleichen."
     ],
     [
      "atlas",
@@ -36,7 +36,7 @@ const gruppen={
    [
     [
      "bedarf",
-     "Eiweißbedarf berechnen",
+     "Wie viel Eiweiß brauche ich?",
      "Alter, Gewicht und Aktivität eingeben und die Berechnung nachvollziehen."
     ],
     [
@@ -422,6 +422,11 @@ const gruppen={
   ]
  ]
 };
+// Auch die beiden früheren Einstiege sind aus den passenden Kapiteln erreichbar.
+const alltagsfragen=['einstieg/wissen','Fragen aus dem Alltag','Frühstück, Eiweiß, Fett, Trinken und Pflanzendrinks.'];
+gruppen.ernaehrung[0][3].push(alltagsfragen);
+gruppen.alltag.find(([g])=>g==='planen')[3].push(alltagsfragen);
+gruppen.alltag.find(([g])=>g==='tauschen')[3].unshift(['einstieg/ausprobieren','Schneller Vergleich','Ein Gericht wählen und die Hälfte oder die ganze Zutat tauschen.']);
 const adresse=(kapitel,thema)=>thema==='protein'?'#protein':'#'+kapitel+'/'+thema;
 const ziel=key=>key.startsWith('@')?'visualisierungen/'+key.slice(1):key;
 const detail=(kapitel,thema,key)=>toolURL(ziel(key),kapitel+'/'+thema);

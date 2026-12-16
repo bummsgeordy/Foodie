@@ -70,20 +70,17 @@ async function run(){
  const el=document.querySelector('main>section:not([hidden])');
  if(el?.id!==id||!el.querySelector('h1'))throw Error('Abschnitt fehlt: '+id+' / '+el?.id);
  const copy=el.cloneNode(true);
+ const view=document.getElementById('orientation').shadowRoot;
+ const footer=view.querySelector('footer').cloneNode(true);
+ footer.querySelector('button').remove();
+ const nav=view.querySelector('header').cloneNode(true);
+ nav.querySelector('#fold').remove();
+ nav.querySelector('#back').remove();
+ nav.querySelector('.subnav').remove();
  if(id==='einstieg'){
-  const view=document.getElementById('orientation').shadowRoot;
   const start=view.querySelector('[data-view="start"]').outerHTML;
-  const footer=view.querySelector('footer').cloneNode(true);
-  footer.querySelector('button').remove();
-  const nav=view.querySelector('header').cloneNode(true);
-  nav.querySelector('#fold').remove();
-  // Ohne Skript führen die Kapitel auf die statisch erzeugten Fachseiten.
   const snapshot=document.createElement('div');
   snapshot.innerHTML=nav.outerHTML+'<main>'+start+'</main>'+footer.outerHTML;
-  const fallback={start:'',grafiken:paths.visualisierungen,rechner:paths.bedarf,themen:paths.ernaehrung,quellen:paths.quellen,ernaehrung:paths.ernaehrung,
-   gesundheit:paths.gesundheit,umwelt:paths.umwelt,alltag:paths.alltag,'alltag/bolognese/halb':paths.klein};
-  for(const a of snapshot.querySelectorAll('a[data-route]'))a.href=site+(fallback[a.dataset.route]||'');
-  for(const a of snapshot.querySelectorAll('a[data-live^="einstieg/"]'))a.href=site+paths.klein;
   const body=snapshot.innerHTML.replaceAll(site,'./');
   return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
  }
@@ -93,7 +90,7 @@ async function run(){
  for(const e of copy.querySelectorAll('select'))e.replaceWith(e.options[e.selectedIndex]?.textContent||'');
  copy.querySelectorAll('input,button').forEach(n=>n.replaceWith(n.tagName==='BUTTON'?n.textContent:n.value==='on'?'':n.value));
  const helper=document.createElement('div');
- helper.innerHTML='<header id="foodHeader"><div class="siteTop"><a class="brand" href="'+site+'">Foodie</a>'+document.getElementById('topTopics').outerHTML+'</div></header>'+document.getElementById('smallTopics').outerHTML+'<main id="contentStart">'+document.getElementById('pageLinks').outerHTML+'<noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript>'+copy.outerHTML+'</main>'+document.querySelector('footer').outerHTML;
+ helper.innerHTML='<div class="staticNav">'+nav.querySelector('nav').outerHTML+'</div><main id="contentStart"><noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript>'+copy.outerHTML+'</main><div class="staticFooter">'+footer.outerHTML+'</div>';
  helper.querySelectorAll('[href],[src]').forEach(a=>{for(const key of ['href','src']){const v=a.getAttribute(key);if(v?.startsWith(site))a.setAttribute(key,lead+v.slice(site.length)||'./')}});
  return {body:helper.innerHTML.replace(/[ \t]+\n/g,"\n"),title:document.title,desc:document.querySelector('meta[name=description]').content};
  },{id,site,lead});

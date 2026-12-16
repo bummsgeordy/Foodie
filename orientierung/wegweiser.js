@@ -6,7 +6,12 @@ host.id='orientation';
 document.body.prepend(host);
 const shadow=host.attachShadow({mode:'open'});
 shadow.innerHTML=/* Vorlage */;
-const guideURL=key=>urlOf(key==='start'?'#einstieg':'#einstieg/kapitel/'+key).href;
+// Ein gemeinsamer Rahmen um die Kapitel und die älteren, interaktiven Fachseiten.
+const frame=document.getElementById('pageFrame');
+frame.slot='fachseiten';
+host.append(frame);
+shadow.querySelector('.footerNav').innerHTML=shadow.querySelector('#full .links').innerHTML;
+const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
  if(from)url.searchParams.set('von',from);
@@ -160,11 +165,23 @@ function bars(d,active,keys=d.keys,short=false){
 function basics(){
  const d=dishes.bolognese;
  const parts=[['k','Kohlenhydrate',4,'#14674e'],['p','Eiweiß',4,'#a45232'],['fat','Fett',9,'#516fa3']];
- function energy(t,title){
-  const r=amounts(d,t),values=parts.map(([k,label,m])=>total(r,k)*m),sum=values.reduce((a,b)=>a+b),pct=values.map(x=>Math.round(x*100/sum));pct[pct.indexOf(Math.max(...pct))]+=100-pct.reduce((a,b)=>a+b);
-  return '<h3>'+title+'</h3><div class="mini" aria-hidden="true">'+parts.map(([k,l,m,color],j)=>'<span style="background:'+color+';flex:'+values[j]+'"></span>').join('')+'</div><div class="legend">'+parts.map(([k,l,m,color],j)=>'<span><i style="background:'+color+'"></i>'+l+' '+pct[j]+' %</span>').join('')+'</div>';
+ function renderEnergy(basis){
+  const grams=basis==='mass';
+  const recipes=[0,1].map(t=>parts.map(([k])=>total(amounts(d,t),k)));
+  const max=Math.max(...recipes.map(values=>values.reduce((sum,n)=>sum+n,0)));
+  const rows=recipes.map((mass,i)=>{
+   const values=mass.map((n,j)=>n*parts[j][2]),sum=values.reduce((a,b)=>a+b);
+   const pct=values.map(n=>Math.round(100*n/sum));
+   pct[pct.indexOf(Math.max(...pct))]+=100-pct.reduce((a,b)=>a+b);
+   const bar=parts.map(([k,l,m,color],j)=>'<span style="background:'+color+';width:'+100*(grams?mass[j]/max:values[j]/sum)+'%"></span>').join('');
+   const labels=parts.map(([k,l,m,color],j)=>'<span><i style="background:'+color+'"></i>'+l+' <b>'+(grams?num(mass[j],1)+' g':pct[j]+' %')+'</b></span>').join('');
+   return '<h3>Mit '+(i?'Sojagranulat':'Rinderhack')+'</h3><div class="mini" aria-hidden="true">'+bar+'</div><div class="legend">'+labels+'</div>';
+  }).join('');
+  $('energyRows').innerHTML=rows+'<p class="small">'+(grams?'Die Balken zeigen die Gramm dieser drei Nährstoffe pro Portion. Wasser und Ballaststoffe sind nicht eingerechnet.':'Jeder Balken entspricht 100 % der Energie aus diesen drei Nährstoffen. In der Sojavariante entfällt ein kleinerer Anteil auf Fett.')+'</p>';
+  for(const button of $('makrobild').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.basis===basis));
  }
- $('makrobild').innerHTML='<strong>Wie verteilt sich die Energie?</strong>'+energy(0,'Spaghetti mit Rinderhack')+energy(1,'Spaghetti mit Sojagranulat')+'<figcaption>Die Anteile beziehen sich auf die Energie aus Kohlenhydraten, Eiweiß und Fett im ganzen Gericht. In der Variante mit Soja ist der Fettanteil kleiner. Die Werte sind Rezeptbeispiele. <a class="cite" href="#quellen/rezeptdaten">[11]</a></figcaption><div class="jump"><a href="#alltag/bolognese/ganz">Zum Rezept →</a></div>';
+ for(const button of $('makrobild').querySelectorAll('button'))button.onclick=()=>renderEnergy(button.dataset.basis);
+ renderEnergy('energy');
  $('belagbild').innerHTML=bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
 }
 let selected,ratio;
@@ -265,7 +282,7 @@ for(const a of shadow.querySelectorAll('a[href^="https://"]')){
 }
 
 function markPrimary(view){
- for(const a of shadow.querySelectorAll('.links a')){
+ for(const a of shadow.querySelectorAll('.links a,.footerNav a')){
   if(a.dataset.route===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
 }
@@ -280,7 +297,18 @@ function chapterPage(key){
  const focus=keep&&shadow.activeElement?.closest('.switch')?.id;
  const browse=katalog.views.includes(id);
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id);
- markPrimary(browse||id==='start'||id==='quellen'?id:'themen');
+ const list=history.state?.list;
+ markPrimary(list||(browse||id==='start'||id==='quellen'?id:'themen'));
+ const back=$('listBack');
+ back.hidden=!list;
+ back.replaceChildren();
+ if(list){
+  const a=document.createElement('a');
+  a.href=history.state.listURL;
+  a.className='listReturn';
+  a.textContent='← '+titles[list];
+  back.append(a);
+ }
  header.classList.toggle('flat',browse||id==='quellen');
  const chapter=id==='protein'?'ernaehrung':id;
  for(const link of shadow.querySelectorAll('.chapters a')){
@@ -327,7 +355,12 @@ function detailPage(id,part){
  const key=foodLocation.hash.slice(1);
  const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
  const r=katalog.entries.get(key)||katalog.entries.get(id);
- const g=r?.topics.includes(from)?from:r?.g;
+ if(id==='einstieg'){
+  const title=part==='wissen'?'Fragen aus dem Alltag':'Schneller Vergleich';
+  document.getElementById('everydayTitle').textContent=title;
+  document.title=(r?.title||title)+' · Foodie';
+ }
+ const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':r?.g;
  const chapter=katalog.groups[g]?.k;
  if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;
@@ -336,17 +369,14 @@ function detailPage(id,part){
  markPrimary(view);
  showTabs(chapter||view,g);
  const back=$('back');
- const links=[];
- if(list||r?.calc||r?.card){
-  const a=document.createElement('a');
-  a.textContent='← '+titles[view];
-  a.href=guideURL(view);
-  if(list&&history.state?.listURL){
-   a.href=history.state.listURL;
-   a.className='listReturn';
-  }
-  links.push(a);
+ const home=document.createElement('a');
+ home.textContent='← '+titles[view];
+ home.href=guideURL(view);
+ if(list&&history.state?.listURL){
+  home.href=history.state.listURL;
+  home.className='listReturn';
  }
+ const links=[home];
  if(chapter){
   const a=document.createElement('a'),b=document.createElement('a');
   a.href=guideURL(chapter);a.textContent=katalog.badge(chapter);
@@ -361,6 +391,10 @@ function detailPage(id,part){
  back.hidden=!links.length;
  linkGuide(back);
  sizeHeader();
+ if(id==='einstieg'&&['wissen','ausprobieren'].includes(part)){
+  reveal(document.getElementById('homePaths'));
+  return true;
+ }
  if(id==='abnehmen'&&Object.hasOwn(dest,part)){
   jumpToExample(part);
   return true;
@@ -389,7 +423,7 @@ function jumpToExample(part){
 }
 shadow.addEventListener('click',e=>{
  const a=e.target.closest('a');
- if(!a||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||a.target||a.origin!==location.origin)return;
+ if(!a||a.getRootNode()!==shadow||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||a.target||a.origin!==location.origin)return;
  e.preventDefault();
  if(a.classList.contains('listReturn')){history.back();return}
  if(a.classList.contains('return')&&history.state?.from){history.back();return}
@@ -397,7 +431,7 @@ shadow.addEventListener('click',e=>{
  const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
  if(location.href!==a.href){
   history.replaceState({...history.state,guideScroll:scrollY,focus:[...shadow.querySelectorAll('main a')].indexOf(a)},'',location.href);
-  const list=a.hasAttribute('data-entry')?$('explore').dataset.list:null;
+  const list=a.closest('#directory')?$('explore').dataset.list:null;
   history.pushState({from,list,listURL:list?location.href:null},'',a.href);
  }
  route();
@@ -412,9 +446,7 @@ window.addEventListener('popstate',()=>{
 });
 const sharePage=shadow.querySelector('.sharePage');
 sharePage.onclick=()=>document.getElementById('share').click();
-const shareDetail=sharePage.cloneNode(true);
-shareDetail.onclick=sharePage.onclick;
-document.querySelector('footer .footLinks').append(shareDetail);
+
 basics();
 linkGuide(shadow);
 document.body.classList.add('hasGuide');
@@ -426,7 +458,7 @@ window.showFoodie=(id,part)=>{
  document.body.classList.toggle('onGuide',guide);
  document.body.classList.remove('noLedger');
  $('main').hidden=!guide;
- shadow.querySelector('footer').hidden=!guide;
+
  $('back').hidden=guide;
  if(guide){
   chapterPage(gallery?'grafiken':guideKey());

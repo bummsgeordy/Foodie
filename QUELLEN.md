@@ -4,6 +4,16 @@
 
 **Dokumentationsstand 16. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
 
+## Ernährungsgrundlagen und Rechner
+
+Stand 16. Dezember 2026. Gezielter Abgleich der Aussagen und Modellannahmen mit Fachgesellschaften, Leitlinien und ausgewählten Studien. Für einzelne Studien war nur die Zusammenfassung zugänglich. Die Prüfung umfasst keine systematische Literaturrecherche und keine individuelle Bedarfsberechnung.
+
+- **Energie im Bolognese-Beispiel.** Foodie rechnet mit 4 kcal je Gramm verwertbarer Kohlenhydrate und Eiweiß sowie 9 kcal je Gramm Fett. Der Nenner umfasst nur diese drei Beiträge. Auch Ballaststoffe liefern Energie, deshalb kann die Summe vom Energiegehalt der Portion abweichen. [DGE zur Energiezufuhr](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/)
+- **Eiweiß.** Für gesunde Erwachsene gelten die altersbezogenen [DGE-Referenzwerte](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/). Die [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/2557) unterscheidet den mittleren Bedarf vom Referenzwert für die Bevölkerung. Die [DGE ordnet das US-Planungsziel gesondert ein](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/). Das [FAO-Muster in Tabelle 5](https://www.fao.org/4/i3124e/i3124e.pdf#page=38) dient dem Vergleich von Aminosäuren je Gramm Protein. Für einen DIAAS wären zusätzlich Daten zur Verdaulichkeit einzelner Aminosäuren nötig.
+- **Lebensmittelauswahl.** Die DGE erläutert die Versorgung mit [Vitamin B12 bei veganer Ernährung](https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/), die [Eisenaufnahme](https://www.dge.de/gesunde-ernaehrung/faq/eisen/) und die Unterschiede zwischen [Pflanzendrinks](https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/). Die [Metaanalyse zu Lebensmittelwechseln](https://link.springer.com/article/10.1186/s12916-023-03093-1) untersucht langfristige Zusammenhänge in Beobachtungsstudien. Aus einer veränderten Portion lässt sich keine persönliche Risikosenkung berechnen.
+
+Bei geänderten Referenzwerten, Rezepturen oder Nährwertdaten die jeweiligen Texte, Beispiele, Verweise und Rechentests gemeinsam prüfen.
+
 ## Einstieg und Brotbelag
 
 Geprüft am 16. Dezember 2026. Bei einer Aktualisierung der DGE-Empfehlungen oder des verwendeten Umweltmodells erneut prüfen.
@@ -505,7 +515,7 @@ Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DG
 
 - [EFSA · Mittlerer Bedarf und Referenzwert](https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=19)
 - [USA und Kanada · Referenzwerte (EAR und RDA)](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html)
-- [USA · Wissenschaftlicher Hintergrund zur Leitlinie](https://cdn.realfood.gov/Scientific%20Report%20Appendices_FINAL_1.28.26.pdf#page=349)
+- [USA · Wissenschaftlicher Hintergrund zur Leitlinie](https://www.realfood.gov/documents/Scientific%20Report%20Appendices_FINAL_1.28.26.pdf#page=349)
 - [Nordische Empfehlungen · Protein, Tabelle 11 (2023)](https://pub.norden.org/nord2023-003/recommendations.html)
 - [AHRQ · Systematische Übersicht zum Bedarf (2025)](https://pubmed.ncbi.nlm.nih.gov/40388554/)
 - [Metaanalyse · Zwei Messmethoden im Vergleich (2025)](https://pubmed.ncbi.nlm.nih.gov/40914512/)
@@ -514,5 +524,5 @@ Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DG
 - [Metaanalyse · Protein und Krafttraining](https://pubmed.ncbi.nlm.nih.gov/28698222/)
 - [Metaanalyse · Kurzfristige und längerfristige Sättigung](https://pubmed.ncbi.nlm.nih.gov/32768415/)
 - [DGE · Einordnung der US-Empfehlungen (2026)](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/)
-- [USA · Bewertung der Studienlage, Kapitel Protein](https://cdn.realfood.gov/Scientific%20Report_508.pdf#page=57)
+- [USA · Bewertung der Studienlage, Kapitel Protein](https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=57)
 - [DGE · Übersichtsarbeit zu Herz-Kreislauf-Erkrankungen (2025)](https://pubmed.ncbi.nlm.nih.gov/40802072/)

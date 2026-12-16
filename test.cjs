@@ -1,9 +1,8 @@
-
 // Rechentests für die mitgelieferte Website. Kein Netzwerk und keine externen Pakete.
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/foodie.in','utf8');
-assert.match(html,/<h1>Ernährung verstehen[.] <br>Bewusst entscheiden[.] <br><span>Genussvoll essen[.]<[/]span><[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
+assert.match(html,/<h1 id="everydayTitle">Fragen aus dem Alltag<[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
 for(const id of ['diet','group']){
  const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
  assert.ok(options.includes('<option value="plant">Vegan</option>'));
@@ -29,7 +28,7 @@ for(const meal of ['tag','fruehstueck','mittag','snack','abend']){
  const image=fs.readFileSync(__dirname+'/portionen-'+meal+'.webp');
  assert.equal(image.toString('ascii',8,12),'WEBP');
 }
-const foot=html.split('<footer>')[1].split('</footer>')[0];
+const foot=fs.readFileSync(__dirname+'/orientierung/inhalt.in','utf8').split('<footer>')[1].split('</footer>')[0];
 for (const term of ['https://github.com/bummsgeordy"', 'https://github.com/bummsgeordy/Foodie/issues', 'Codex','medizinische Beratung']) assert.ok(foot.includes(term));
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
@@ -37,7 +36,7 @@ const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]
 assert.equal(ids.length,new Set(ids).size);
 const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
 assert.equal(destinations.length,19);
-assert.equal(html.split('Das Wichtigste in einem Satz').length-1,18);
+assert.equal(html.split('class="oneLine"').length-1,18);
 assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dunkel bedeutet viel/);
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);
@@ -626,4 +625,3 @@ for(let filter of ['strict','all','none','']){ $('climate').value=filter;for(let
 for(let k of Object.keys(examples)){loadMeal(k);assert.ok(sum('c')>0)}
 loadMeal('kaese');let co=sum('c');loadMeal('brot');assert.equal(co-sum('c'),130);add(11,30);assert.equal(sum('c'),null);assert.ok($('sum').innerHTML.includes('Keine Gesamtemission'));console.log('OK');
 `,env,{timeout:15000});
-

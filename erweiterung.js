@@ -1,17 +1,16 @@
-
 {
 const external={
  position:['DGE · Einordnung der US-Empfehlungen (2026)', 'https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/'],
- usreview:['USA · Bewertung der Studienlage, Kapitel Protein', 'https://cdn.realfood.gov/Scientific%20Report_508.pdf#page=57'],
+ usreview:['USA · Bewertung der Studienlage, Kapitel Protein', 'https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=57'],
  heartreview:['DGE · Übersichtsarbeit zu Herz-Kreislauf-Erkrankungen (2025)', 'https://pubmed.ncbi.nlm.nih.gov/40802072/'],
- efsa:['EFSA · Mittlerer Bedarf und Referenzwert','https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf#page=19'],
+ efsa:['EFSA · Mittlerer Bedarf und Referenzwert','https://www.efsa.europa.eu/en/efsajournal/pub/2557'],
  dri:['USA und Kanada · Referenzwerte (EAR und RDA)','https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html'],
- usbase:['USA · Wissenschaftlicher Hintergrund zur Leitlinie','https://cdn.realfood.gov/Scientific%20Report%20Appendices_FINAL_1.28.26.pdf#page=349'],
+ usbase:['USA · Wissenschaftlicher Hintergrund zur Leitlinie','https://www.realfood.gov/documents/Scientific%20Report%20Appendices_FINAL_1.28.26.pdf#page=349'],
  nordic:['Nordische Empfehlungen · Protein, Tabelle 11 (2023)','https://pub.norden.org/nord2023-003/recommendations.html'],
  ahrq:['AHRQ · Systematische Übersicht zum Bedarf (2025)','https://pubmed.ncbi.nlm.nih.gov/40388554/'],
  methods:['Metaanalyse · Zwei Messmethoden im Vergleich (2025)','https://pubmed.ncbi.nlm.nih.gov/40914512/'],
  isotope:['Stoffwechselstudie · Junge Erwachsene (2026)','https://pubmed.ncbi.nlm.nih.gov/42727777/'],
- muscle:['Metaanalyse · Fettfreie Masse mit und ohne Training oder Diät','https://pubmed.ncbi.nlm.nih.gov/31794597/'],
+ muscle:['Metaanalyse · Fettfreie Masse mit und ohne Training oder Diät','https://pmc.ncbi.nlm.nih.gov/articles/PMC7231581/'],
  lifting:['Metaanalyse · Protein und Krafttraining','https://pubmed.ncbi.nlm.nih.gov/28698222/'],
  hunger:['Metaanalyse · Kurzfristige und längerfristige Sättigung','https://pubmed.ncbi.nlm.nih.gov/32768415/'],
  dge:['DGE · Empfehlungen für Erwachsene','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/'],
@@ -22,7 +21,7 @@ const external={
  protein:['DGE · Protein, Fragen 5–7','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/'],
  sport:['DGE · Protein im Sport','https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/'],
  us:['US-Ernährungsempfehlungen 2025–2030, S. 3','https://www.realfood.gov/documents/DGA.pdf#page=3'],
- glp:['US-Fachgesellschaften · GLP-1 und Ernährung (2025)','https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/'],
+ glp:['US-Fachgesellschaften · GLP-1 und Ernährung (2025)','https://pmc.ncbi.nlm.nih.gov/articles/PMC12612741/'],
  espen:['ESPEN · Adipositasmedikation, Tabelle und Fußnote (2026)','https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf'],
  study:['Metaanalyse · Protein bei Energiereduktion (2026)','https://pubmed.ncbi.nlm.nih.gov/43119536/'],
  exercise:['Metaanalyse · Krafttraining und Abnehmen (2025)','https://pubmed.ncbi.nlm.nih.gov/40909191/'],
@@ -65,7 +64,7 @@ const pageFx=(id,title,answer,content,src,next,draw)=>{
  if(draw){renderers[id]=draw;el.addEventListener('input',e=>{if(!e.target.closest('#swapBasket'))draw()})}
 };
 const outFx=id=>`<div id="${id}" class="fxOut" aria-live="polite"></div>`;
-const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['einstieg/wissen','Wie esse ich gesünder?','Grundlagen für den Alltag'],['klein/bolognese','Wie esse ich weniger Fleisch?','Mit der halben Menge anfangen'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
+const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['einstieg/kapitel/ernaehrung','Grundlagen der Ernährung','Grundlagen für den Alltag'],['klein/bolognese','Wie esse ich weniger Fleisch?','Mit der halben Menge anfangen'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
 $('fxEntry').innerHTML=`<h2>Was möchtest du heute verändern?</h2><div class="fxChoices">${directions.map(([id,label,desc],i)=>`<a href="#${id}" class="fxChoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${[sitePages[1][3],'M3 19h6v-6h6V7h6M16 3h5v5','M4 8h16l-4-4M20 16H4l4 4',sitePages[4][3],'M4 20V9m8 11V4m8 16v-7','M21 7H3v13h18ZM3 7l14-4v4M21 12h-6v4h6',sitePages[5][3],sitePages[2][3]][i]}"/></svg><strong>${label}</strong><small>${desc} →</small></a>`).join('')}</div><div class="fxQuick">${fxLink('start','Zutaten finden')}${fxLink('gerichte','Rezeptideen')}${fxLink('visualisierungen','Visualisierungen')}</div><p class="fine">Im Zutatenfinder startet „Balance“ mit mehreren Kriterien. Ein Schwerpunkt verändert die Reihenfolge. Was dir bei Gesundheit, Umwelt, Genuss und Preis wichtig ist, entscheidest du.</p>`;
 const scenes=['Arbeit ohne Kühlschrank','Tankstelle','Bahnhof & Bäckerei','Supermarkt ohne Küche','Büro mit Kühlschrank','Kantine','Lieferdienst','Keine Lust zu kochen','Nur fünf Minuten'];
 const plate=[
@@ -303,7 +302,7 @@ $('quickNext').addEventListener('click',e=>{
 const replacements=[
  ['Milch → angereicherter Sojadrink',38263,38969,200,'ca iod b2 b12','Die Anreicherung kann die Calciumzufuhr erhalten. Vergleiche Calcium, Jod, B₂ und B₁₂ einzeln auf der Packung.'],
  ['Milch → Sojadrink ohne Anreicherung',38263,38581,200,'ca iod b2 b12','Für Calcium helfen z. B. angereicherte Drinks oder calciumreiches Mineralwasser. Für Jod auf weitere Quellen achten.'],
- ['Milch → Haferdrink',38263,38136,200,'ca iod b2 b12','In diesem Beispiel fällt Eiweiß weg. Probiere einen angereicherten Sojadrink oder ergänze das Frühstück mit einer Eiweißquelle.'],
+ ['Milch → Haferdrink',38263,38136,200,'ca iod b2 b12','Der Haferdrink liefert hier weniger Eiweiß als Milch. Probiere einen angereicherten Sojadrink oder ergänze das Frühstück mit einer Eiweißquelle.'],
  ['Lachs → Tofu',38440,37935,120,'epa dha ala iod vd b12','Lachs liefert langkettige Omega-3-Fettsäuren. Bei dauerhaft fischfreier Ernährung kommen EPA und DHA aus Mikroalgenöl infrage. ALA lässt sich nur begrenzt und variabel umwandeln.'],
  ['Rinderhack → Tofu',41981,37935,120,'fe zn b12','Eisen aus Pflanzen ist anders verfügbar. Paprika oder Zitrone liefern Vitamin C und können die Aufnahme verbessern. B₁₂ im Blick behalten.'],
  ['Gouda → Hummus',38277,43318,30,'ca b12','Für den Rest des Tages eine Calciumquelle vorsehen, z. B. angereicherten Sojadrink. Prüfe den Salzgehalt deines Aufstrichs.'],
@@ -311,7 +310,7 @@ const replacements=[
  ['Ei → Tofu',38141,37935,100,'ca b12 iod vd','Verglichen werden die Zutaten vor dem Garen, Ei ohne Schale. Das Calcium im Tofu hängt vom Herstellungsverfahren ab. Für Rührtofu mit Kurkuma und Schnittlauch würzen.'],
  ['Haferdrink → angereicherter Sojadrink',38136,38969,200,'ca iod b2 b12','Beide Drinks sind ungesüßt. Der Sojadrink liefert mehr Eiweiß. Die Anreicherung kann je nach Marke anders ausfallen.']
 ];
-pageFx('ersatz','Was fehlt mir, wenn ich etwas ersetze?','Eine Portion verändert die Zufuhr. Ob du ausreichend versorgt bist, hängt davon ab, was du regelmäßig isst.',`<div class="fxCard">${optsFx('fxReplace','Austausch wählen',replacements.map(x=>x[0]),3)}<label>Menge pro Seite · <output id="fxAmount"></output><input id="fxEqual" type="range" min="50" max="200" value="100" step="10"></label><button id="fxResetPair">Übliche Portion</button></div>${outFx('fxNutrients')}<h2>Wenn du dauerhaft umstellst</h2>`+grid([['Vitamin B₁₂','Bei veganer Ernährung ist ein Vitamin-B₁₂-Präparat erforderlich. Die passende Versorgung und Kontrolle individuell klären.'],['Jod','Jodsalz anstelle von gewöhnlichem Salz verwenden, ohne die Salzmenge zu erhöhen. Jod in Pflanzendrinks gezielt prüfen.'],['Omega-3','Walnüsse, Leinsamen und Rapsöl liefern ALA. EPA und DHA werden getrennt ausgewiesen. Bei regelmäßigem Verzicht auf Fisch die Versorgung mitbedenken.'],['Was „offen“ bedeutet','Fehlende Angaben, Spuren und Werte unter der Messgrenze ergeben keine belastbare Differenz. Details stehen beim jeweiligen Lebensmittel.']]),'milk vegan mri',['tausch','Andere Zutaten selbst vergleichen'],()=>{
+pageFx('ersatz','Was ändert sich beim Austausch?','Für beide Lebensmittel gilt dasselbe Gewicht. Eine einzelne Portion zeigt, wie sich die Nährstoffe unterscheiden. Ob du ausreichend versorgt bist, lässt sich daraus allein nicht ablesen.',`<div class="fxCard">${optsFx('fxReplace','Austausch wählen',replacements.map(x=>x[0]),3)}<label>Menge je Lebensmittel · <output id="fxAmount"></output><input id="fxEqual" type="range" min="50" max="200" value="100" step="10"></label><button id="fxResetPair">Übliche Portion</button></div>${outFx('fxNutrients')}<h2>Wenn du dauerhaft umstellst</h2>`+grid([['Vitamin B₁₂','Bei veganer Ernährung ist ein Vitamin-B₁₂-Präparat erforderlich. Die passende Versorgung und Kontrolle individuell klären.'],['Jod','Jodsalz anstelle von gewöhnlichem Salz verwenden, ohne die Salzmenge zu erhöhen. Jod in Pflanzendrinks gezielt prüfen.'],['Omega-3','Walnüsse, Leinsamen und Rapsöl liefern ALA. EPA und DHA werden getrennt ausgewiesen. Bei regelmäßigem Verzicht auf Fisch die Versorgung mitbedenken.'],['Was „offen“ bedeutet','Fehlende Angaben, Spuren und Werte unter der Messgrenze ergeben keine belastbare Differenz. Details stehen beim jeweiligen Lebensmittel.']]),'milk vegan mri',['tausch','Andere Zutaten selbst vergleichen'],()=>{
  const [,a,b,m,ks,hint]=replacements[ix('fxReplace')],g=m*ix('fxEqual')/100;
  $('fxAmount').textContent=fmt(g)+' g';
  const keys=('p b f s '+ks).split(' '), vals=id=>Object.fromEntries(keys.map(k=>[k,totalFx([[id,g]],k)]));
@@ -343,12 +342,13 @@ function proteinBoard(w,age,strength){
   const grams=F(w*from,0)+(from===to?'':'–'+F(w*to,0))+' g';
   return `<div class="prLine"><div><b>${name}</b> <b>${grams}</b></div><small>${caption}</small><div class="prTrack" aria-hidden="true"><i style="left:${left}%;width:${width}%"></i></div></div>`;
  };
- const insight=strength?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':older?'Im höheren Alter zählen auch Kraft, Appetit und eine ausreichende Energiezufuhr. Bei nachlassender Kraft lohnt eine individuelle Beratung.':'Etwas mehr als 0,8 g/kg kann sinnvoll sein, etwa wenn dich eiweißreichere Mahlzeiten besser sättigen. Wie viel du brauchst, hängt auch von deinem Alltag ab.';
- return `<div class="fxCard prBoard"><h2>Eiweiß pro Tag bei ${fmt(w)} kg</h2><p>${insight}</p>`+
+ const insight=strength?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':older?'Im höheren Alter zählen auch Kraft, Appetit und eine ausreichende Energiezufuhr. Bei nachlassender Kraft lohnt eine individuelle Beratung.':'Der Referenzwert enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
+ return `<div class="fxCard prBoard"><div class="prAnswer"><span>Eiweiß pro Tag bei ${fmt(w)} kg</span><strong>${F(w*(older?1:.8),0)} g</strong><small>${older?'DGE-Schätzwert ab 65 Jahren · 1,0':'DGE-Empfehlung · 0,8'} g/kg × ${fmt(w)} kg</small></div><p>${insight}</p>
+  <details class="prComparison" ${$('fxProtein').querySelector('.prComparison[open]')?'open':''}><summary>Deutschland, Europa und USA vergleichen</summary><p>Die europäischen Referenzwerte sollen den Bedarf fast aller Gesunden decken. Die US-Leitlinie formuliert ein Ziel für die Essensplanung. Deshalb unterscheiden sich die Zahlen.</p>`+
   scale('Deutschland · DGE',older?'Schätzwert ab 65 Jahren · 1,0 g/kg':'Empfohlene Zufuhr · 0,8 g/kg',older?1:.8)+
   scale('Europa · EFSA','Referenzwert für Erwachsene · 0,83 g/kg',.83)+
   scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,1.6)+
-  `<small>Alle Zeilen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die US-Spanne richtet sich auch nach dem Energiebedarf. Das obere Ende ist kein Pflichtziel.</small>${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
+  `<small>Alle Zeilen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die US-Spanne richtet sich auch nach dem Energiebedarf. Das obere Ende ist kein Pflichtziel.</small></details>${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
 }
 function moreProtein(){
  const oat=find(38136),soy=find(38969);
@@ -365,11 +365,11 @@ function moreProtein(){
  ['Mahlzeiten planen','Auch in den USA liegt der klassische Referenzwert (RDA) bei 0,8 g/kg. Die US-Ernährungsleitlinien 2025–2030 setzen für die Lebensmittelauswahl ein höheres Ziel. Sie gewichten mögliche Vorteile für den Muskelerhalt stärker. Die DGE sieht bislang keinen Beleg dafür, dass gesunde Erwachsene generell von dauerhaft mehr Eiweiß profitieren.'],
  ['Was neuere Messungen zeigen','Eine Metaanalyse fand bei Menschen ohne sportliches Training einen mittleren Bedarf von 0,64 g/kg mit der klassischen Stickstoffbilanz und 0,88 g/kg mit einer Methode, die den Abbau markierter Aminosäuren misst. Solche Kurzzeitmessungen lassen offen, welche Menge langfristig am gesündesten ist.'],
  ['Was du davon merkst','Bei gleicher Energie kann mehr Eiweiß kurzfristig besser sättigen. Ob das dauerhaft anhält, ist offen. Ohne Kaloriendefizit und ohne Krafttraining zeigte sich in kontrollierten Studien kein klarer Zusatznutzen für die fettfreie Körpermasse.'],
- ['Krafttraining und Abnehmen','Beim Krafttraining kann mehr Eiweiß den Muskelaufbau unterstützen. Beim Abnehmen hilft es, fettfreie Masse zu erhalten. Die Effekte sind im Mittel klein. Für mehr als fünf Stunden Sport pro Woche nennt die DGE je nach Ziel und Belastung 1,2 bis 2,0 g/kg.'],
- ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Bei Adipositasmedikation nennt ESPEN 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen.']
+ ['Krafttraining und Abnehmen','Beim Krafttraining kann mehr Eiweiß den Muskelaufbau unterstützen. Bei einer energiereduzierten Ernährung kann es Menschen mit Übergewicht helfen, fettfreie Masse zu erhalten. Der durchschnittliche zusätzliche Effekt auf die fettfreie Masse ist klein und variiert zwischen den Studien. Für mehr als fünf Stunden Sport pro Woche nennt die DGE je nach Ziel und Belastung 1,2 bis 2,0 g/kg.'],
+ ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß brauche ich?','Während die DGE gesunden Erwachsenen von 19 bis 64 Jahren täglich 0,8 g/kg empfiehlt, nennen die US-Leitlinien 1,2 bis 1,6 g/kg als Ziel.',`<p class="fxNotice"><b>Sind 0,8 g/kg das Minimum?</b> Nein. Die DGE rechnet bereits einen Zuschlag für individuelle Unterschiede ein. Der Wert ist auch keine Obergrenze.</p><div class="fxSplit"><div class="fxCard"><h2>Deine Situation</h2><p>Beispielwerte zum Ändern. Die Angaben bleiben im Browser und werden von Foodie nicht gespeichert.</p><div class="fxFields">${inputFx('fxAge','Alter in Jahren',40,19,110)}${inputFx('fxHeight','Größe in cm',175,120,230)}${inputFx('fxMass','Gewicht in kg',70,30,300,0.1)}</div>${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Abnehmen mit Adipositasmedikation'])}${optsFx('fxTraining','Sport pro Woche',['Bis einschließlich 5 Stunden','Über 5 Stunden strukturiertes Training'])}<label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label></div>${outFx('fxProtein')}</div>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
+pageFx('bedarf','Wie viel Eiweiß brauche ich?','Für gesunde Erwachsene mit Normalgewicht nennt die DGE von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g/kg.',`<div class="fxSplit proteinCalc"><div class="fxCard"><h2>Deine Angaben</h2><p>Ändere die Beispielwerte. Deine Angaben bleiben hier im Browser und werden nicht gespeichert.</p><div class="fxFields">${inputFx('fxAge','Alter in Jahren',40,19,110)}${inputFx('fxHeight','Größe in cm',175,120,230)}${inputFx('fxMass','Gewicht in kg',70,30,300,0.1)}</div>${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Abnehmen mit Adipositasmedikation'])}${optsFx('fxTraining','Sport pro Woche',['Bis einschließlich 5 Stunden','Über 5 Stunden strukturiertes Training'])}<label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label></div>${outFx('fxProtein')}</div><p class="fine">Die Ergebnisse sind Orientierungswerte. Die DGE berücksichtigt individuelle Unterschiede bereits in ihrer Empfehlung. Sie ist weder Mindestmenge noch Obergrenze. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
  const kcal=ix('prCalories'),grams=kcal*.15/4;
  $('prEnergy').textContent=F(kcal,0)+' kcal';
  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem Beispielgewicht von 70 kg entspricht das rund ${F(grams/70,2)} g/kg.`;
@@ -377,7 +377,7 @@ pageFx('bedarf','Wie viel Eiweiß brauche ich?','Während die DGE gesunden Erwac
  const msg=t=>target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p></div>`;
  if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich die passende Menge mit deinem Behandlungsteam.');
  if(['fxAge','fxHeight','fxMass'].some(id=>!$(id).value||!$(id).validity.valid))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
- if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('In dieser Gewichtssituation sollte der Ernährungszustand individuell beurteilt werden.');
+ if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
  let ref=w,r=a>=65?1:.8,lo=r*w,hi=lo,how='DGE · '+(a>=65?'Schätzwert':'empfohlene Zufuhr')+' bei Normalgewicht',coef=F(r,1);
  if(goal===3){
  if(bmi<25)return msg('Diese Rechenhilfe ist für Erwachsene mit Übergewicht oder Adipositas unter ärztlich begleiteter Adipositastherapie ausgelegt.');
@@ -391,7 +391,7 @@ pageFx('bedarf','Wie viel Eiweiß brauche ich?','Während die DGE gesunden Erwac
  if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab.';
  }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
- else if(bmi>=25){ref=22*h*h;hi=lo=r*ref;how='DGE · Beispielgewicht bei BMI 22 aus dem Normalbereich. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
+ else if(bmi>=25){ref=22*h*h;hi=lo=r*ref;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
  else {target.innerHTML=proteinBoard(w,a,goal===2);return}
  target.innerHTML=`<div class="fxHighlight"><span>Orientierung pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><p>${coef} g/kg × ${F(ref,1)} kg</p><p>${how}</p>${goal===2&&!sport?'<p>Mehr Eiweiß kann den Muskelaufbau beim Krafttraining unterstützen. Ein höheres Ziel hängt auch von deiner Körperzusammensetzung ab.</p>':''}${goal===3||goal===1?'<p>Sportbereiche werden nicht dazuaddiert.</p>':''}${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
 });
@@ -517,7 +517,7 @@ $('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Reg
 $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 $('abnehmen').querySelector('.wdArticle').insertAdjacentHTML('beforeend',`<p class="fxNotice">Wähle die Anzahl der Tage pro Woche für alle aktiven Maßnahmen. Der eigene Kalorienwert gilt direkt als Tagesmittel. Wähle jede Änderung nur einmal. Falls Brot und Ballaststofftausch dieselbe Portion betreffen, nutze eine der beiden Zeilen oder trage die gesamte Differenz als eigenen Wert ein.</p>`);
-intro.einstieg='Ernährung verstehen. Bewusst entscheiden. Genussvoll essen. Entdecke pflanzenbetonte Gerichte und vergleiche Nährstoffe und Umweltwirkungen.';
+intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
 const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
  const keys=(sourceList[id]||oldSources[id]||'mri ifeu').split(' ');
@@ -525,7 +525,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
@@ -553,8 +553,8 @@ const shortcuts=[
  ['budget','Wochenbudget','Günstig einkaufen und Reste einplanen','günstiger preiswert günstig essen'],
  ['ersatz/hafer','Milch und Haferdrink','Calcium und Jod vergleichen','Hafermilch'],
  ...scenes.map((scene,i)=>['alltag/'+sceneSlugs[i],scene,'Alltag · passende Mahlzeiten',['Erdnussmus Pausenbrot','','Baeckerei','Kichererbsen ohne Küche','Buero','','','ohne Kochen Gemüsepfanne','5 Minuten schnell'][i]]),
- ['einstieg/wissen','Grundlagen verstehen','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
- ['einstieg/ausprobieren','Im Alltag ausprobieren','Bolognese, Curry und Brotzeit']
+ ['einstieg/wissen','Fragen aus dem Alltag','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
+ ['einstieg/ausprobieren','Schneller Vergleich','Bolognese, Curry und Brotzeit']
 ];
 const searchItems=[
  ...shortcuts.map(([id,name,hint,extra=''])=>({page:[id,name,hint],words:norm([name,hint,extra].join(' '))})),
