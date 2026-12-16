@@ -1179,26 +1179,31 @@ body:has(#siteSheet[open]){overflow:hidden}
    <div class="homeIntro">
     <div>
      <h1>Ernährung verstehen. <br>Bewusst entscheiden. <br><span>Genussvoll essen.</span></h1>
-     <p>Entdecke, wie dein Essen deine Gesundheit und unsere Umwelt beeinflusst – und welche Möglichkeiten zu deinem Alltag passen.</p>
+     <p>Foodie zeigt dir an vertrauten Gerichten, wie du öfter pflanzlich essen kannst und was sich dadurch verändert.</p>
     </div>
     <div id="homeArt" aria-hidden="true"></div>
    </div>
    <div class="whyFood">
     <h2>Warum pflanzenbetont essen?</h2>
-    <p>Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse bilden die Basis. Auch Fisch, Eier, Fleisch oder Milchprodukte können dazugehören.</p>
+    <p>Weil du damit deine Gesundheit unterstützen und die Umwelt entlasten kannst – besonders, wenn du bisher viel Fleisch isst.</p>
    </div>
 <div class="reasons">
-<div><h2>Was bringt das für die Ernährung?</h2><p>Linsen und Bohnen liefern Eiweiß und Ballaststoffe zugleich. Auch Vollkornbrot ist reich an Ballaststoffen und kann länger satt halten als Weißbrot.</p></div>
-<div><h2>Was bedeutet das für die Umwelt?</h2><p>Linsen statt Rindfleisch sparen meist Fläche und Treibhausgase. Denn Tierfutter braucht Anbaufläche und Rinder geben bei der Verdauung Methan ab.</p></div>
+<div><h2>Was bringt das für die Gesundheit?</h2><p>Eine Kost mit viel Gemüse, Obst, Vollkorn, Hülsenfrüchten und Nüssen ist in Langzeitstudien mit einem geringeren Risiko für Typ-2-Diabetes und Herz-Kreislauf-Erkrankungen verbunden.</p></div>
+<div><h2>Was bringt das für die Umwelt?</h2><p>Bohnen oder Linsen statt Rindfleisch sparen meist Treibhausgase und Fläche. Auch der Wasserverbrauch kann sinken. Das hängt von Anbauort und Bewässerung ab.</p></div>
 </div>
 <details class="explain"><summary>Was sagen Studien und Empfehlungen?</summary>
+<p><b>Was bedeutet pflanzenbetont?</b> Pflanzliche Lebensmittel bilden die Basis. Fisch, Eier, Fleisch und Milchprodukte können dazugehören. Auch eine Mischkost kann also pflanzenbetont sein.</p>
 <p><b>Eine Orientierung.</b> Die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Deutsche Gesellschaft für Ernährung</a> empfiehlt eine überwiegend pflanzliche Auswahl. Die Empfehlungen hier richten sich an gesunde Erwachsene von 18 bis 65 Jahren in Deutschland, die auch tierische Lebensmittel essen.</p>
+<p><b>Die Auswahl zählt.</b> Besonders günstig schneiden Ernährungsmuster mit vielen vollwertigen pflanzlichen Lebensmitteln ab. Mehr Süßgetränke oder Weißbrot haben diesen Vorteil nicht. <a href="https://pubmed.ncbi.nlm.nih.gov/40789787/">Studienübersicht zu Typ-2-Diabetes</a></p>
 <p><b>Was wurde beobachtet?</b> In acht Langzeitstudien war der rechnerische Austausch von verarbeitetem Fleisch wie Wurst durch Hülsenfrüchte mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Andere Lebensgewohnheiten können das Ergebnis mit erklären. Daraus lässt sich keine Wirkung einer einzelnen Mahlzeit ableiten.</p>
 <p><a href="https://link.springer.com/article/10.1186/s12916-023-03093-1">Neuenschwander und Team, 2023</a> berichten über finanzielle Unterstützung durch die Alpro Foundation. Die Geldgeber hatten laut Autorenteam keinen Einfluss auf die Auswertung.</p>
+<p><b>Warum kann die Umwelt profitieren?</b> Rinder geben bei der Verdauung Methan ab. Auch der Anbau von Futter braucht Platz. Eine <a href="https://pubmed.ncbi.nlm.nih.gov/37474804/">britische Studie</a> vergleicht den Flächenbedarf und die Emissionen unterschiedlicher Ernährungsweisen.</p>
+<p><b>Was ist mit Wasser?</b> Laut einer <a href="https://pubmed.ncbi.nlm.nih.gov/31756252/">weltweiten Studienübersicht</a> brauchen gesündere Ernährungsweisen im Schnitt weniger Regenwasser als die übliche Kost. Beim Wasser aus Flüssen, Seen und Grundwasser zeigte sich kein eindeutiger Unterschied. Wo Wasser knapp ist, fällt Bewässerung besonders ins Gewicht.</p>
 <p><b>Wie entsteht die Umweltbilanz?</b> Futter, Anbau, Verarbeitung und Transport spielen eine Rolle. Klima und Flächenbedarf sind zwei Aspekte. Auch Wasserknappheit, Lebensmittelabfälle und Arbeitsbedingungen gehören zur Frage, wie nachhaltig Essen ist.</p>
 <p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt über Tierhaltung und Flächen</a> · <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE über pflanzenbetonte Ernährung</a></p>
 <small>Quellen dieser Einführung geprüft am 16.12.2026. Die Zahlen bei den Gerichten sind Modellrechnungen von Foodie.</small></details>
 <div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
+ <h2>Wie sieht das konkret im Alltag aus?</h2>
  <div class="ways" role="group" aria-label="Wie möchtest du einsteigen?">
   <button type="button" aria-controls="practice" aria-pressed="true">Im Alltag ausprobieren</button>
   <button type="button" aria-controls="learn" aria-pressed="false">Grundlagen verstehen</button>
@@ -1206,18 +1211,22 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div id="practice">
   <div id="mealChoices" class="mealChoices" role="group" aria-label="Gericht oder Situation wählen"></div>
   <div class="quickLayout">
-   <article class="fxCard">
-    <div class="eyebrow" id="quickTime"></div><h2 id="quickTitle"></h2>
+   <div class="quickIntro">
+    <h3 id="quickTitle"></h3>
     <div class="mealChoices" id="quickLevels" role="group" aria-label="Wie viel möchtest du ersetzen?">
      <button type="button" aria-pressed="true">Zur Hälfte tauschen</button><button type="button" aria-pressed="false">Ganz tauschen</button>
     </div>
     <div aria-live="polite" aria-atomic="true" id="quickText"></div>
-    <button class="link" id="quickJump" type="button">Zur Einkaufsliste ↓</button>
-    <h3>So geht’s</h3><p id="quickCook"></p>
-    <details id="quickDetails"><summary>Preis, Eiweiß und Klima im Detail</summary><div id="quickMetrics"></div></details>
+   </div>
+   <aside id="quickVisual" aria-label="Zutaten im Vergleich"></aside>
+   <div class="quickExtras">
+    <details id="quickRecipe"><summary>Einkaufsliste und Zubereitung</summary>
+     <div id="quickBasket"></div>
+     <h3>So geht’s · <span id="quickTime"></span></h3><p id="quickCook"></p>
+    </details>
+    <details id="quickDetails"><summary>Mengen, Nährwerte und Quellen</summary><div id="quickMetrics"></div></details>
     <div class="homeLinks" id="quickNext"></div>
-   </article>
-   <aside class="fxCard" id="quickBasket" tabindex="-1" aria-label="Einkaufsliste"></aside>
+   </div>
   </div>
  </div>
 <div class="knowledge" id="learn" hidden>
@@ -1242,7 +1251,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 </div>
    <div id="fxEntry"></div>
    <section id="homeBasics" tabindex="-1">
-    <h2>Wie sieht das im Alltag aus?</h2>
+    <h2>Was empfiehlt die DGE für den Alltag?</h2>
     <p>Pflanzliche Lebensmittel bilden die Grundlage deiner Mahlzeiten. Fleisch, Fisch, Eier oder Milchprodukte können sie ergänzen.</p>
     <dl class="homeList">
      <dt>Täglich</dt><dd>Mindestens fünf Portionen Gemüse und Obst, eine kleine Handvoll Nüsse und rund 1,5 Liter Wasser oder ungesüßten Tee.</dd>
@@ -1836,6 +1845,9 @@ const portionGroups = {
   "trocken":{"label":"Hülsenfrüchte · trocken","m":60,"sizes":[40,50,60,75,90],"hint":"Getrocknete Hülsenfrüchte vor Einweichen und Kochen. Im Vergleich „Hülsenfrüchte · gegart“ gilt das Gewicht nach dem Kochen.","ids":[38575,38579,38571,38576,38570],"pair":[38579,38575]},
   "gruen":{"label":"Gemüse","m":110,"sizes":[80,100,110,150,200],"hint":"Essbarer Anteil vor dem Garen. Gemüse dient hier als Beilage. Auch ein gutes Verhältnis pro 100 kcal kann mit wenig Protein je Portion einhergehen.","ids":[38192,38211,38205,38433,37929,38203,38529,38557],"pair":[38192,38433]}
 };
+function isSpreadPair(id1,id2){
+ return (id1===38277&&id2===43318)||(id1===43318&&id2===38277);
+}
 const footprintFR = {
   "1":{"name":"Räuchertofu","code":"20912","label":"Tofu fumé, préemballé","prep":"Poêle","dqr":2.01,"ef":0.206,"c":2.13,"water":1.11,"eut":0.000517,"mj":30.8,"note":"Räuchertofu allgemein, kein Markenprofil"},
   "6":{"name":"Tempeh","code":"20917","label":"Tempeh","prep":"Pas de préparation","dqr":2.78,"ef":0.2,"c":2.37,"water":1.18,"eut":0.000387,"mj":35.6,"note":"Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell"},
@@ -2519,7 +2531,7 @@ function drawCurve(arr,k,t,max){
  const values=arr.map((f,i)=>{
   const slope=curveSlope(f,k);
   const label=!curveOn[i]?'aus':slope==null?'–':amount(slope*t/scale,scale===1000?2:0)+(k==='carbon'?mark(f):'');
-  return `<span style="--series:${colors[i]}" aria-label="${f.n} · ${curveOn[i]&&slope==null?'kein Klimawert':label}"><i>${curveSigns[i]}</i>${label}</span>`
+  return `<span style="--series:${colors[i]}" aria-label="${f.n} · ${curveOn[i]&&slope==null?'kein deutscher ifeu-Wert':label}"><i>${curveSigns[i]}</i>${label}</span>`
  }).join('');
  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${plot}</svg><div class="curveReadings">${values}</div>`
 }
@@ -2531,7 +2543,7 @@ function compare(){
  const arr=[0,1,2].map(i=>find($('pick'+i).value));
  for(const k of ['energy','carbon'])drawCurve(arr,k,t,max);
  const shown=arr.filter((f,i)=>curveOn[i]),notices=[];
- if(shown.some(f=>f.c==null))notices.push('Ohne Klimawert · '+shown.filter(f=>f.c==null).map(f=>f.n).join(', ')+'.');
+ if(shown.some(f=>f.c==null))notices.push('Ohne deutschen ifeu-Wert in der Kurve · '+shown.filter(f=>f.c==null).map(f=>f.n).join(', ')+'.');
  if(['energy','carbon'].some(k=>{const v=shown.map(f=>curveSlope(f,k)).filter(x=>x!=null);return v.length!==new Set(v).size}))notices.push('Identische Werte liegen übereinander. Die Symbole unter der Grafik zeigen die Einzelwerte.');
  $('curveMessage').textContent=notices.join(' ');$('curveMessage').hidden=!notices.length;
  $('compareResult').innerHTML=arr.map((f,i)=>{
@@ -2539,7 +2551,7 @@ function compare(){
   return `<div class="curveCard" style="--series:${colors[i]}">
    <button class="nameBtn" data-info="${f.id}" ${m<=20000?'data-portion="'+m.toFixed(5)+'"':''}><i>${curveSigns[i]}</i>${f.n}</button>
    <div><strong>${F(m,0)} ${f.unit}</strong> · ${F(t*f.e/f.p,0)} kcal</div>
-   <div>${f.c==null?'Klimawert fehlt':F(100*t*f.c/f.p,0)+' g CO₂e'+mark(f)} · ca. ${amount(rateOf(f.id)*m/1000,2)} €</div>
+   <div>${f.id===43318?F(m*footprintFR[f.id].c,0)+' g CO₂e (AGRIBALYSE, FR)':f.c==null?'Klimawert fehlt':F(100*t*f.c/f.p,0)+' g CO₂e'+mark(f)} · ca. ${amount(rateOf(f.id)*m/1000,2)} €</div>
    <small>Salz ${f.s==null?'–':F(t*f.s/f.p,2)+' g'} · gesättigte Fettsäuren ${f.f==null?'–':F(t*f.f/f.p,1)+' g'}</small>
    ${m>20000?'<small>Rechenmenge über 20 kg. Die Detailansicht zeigt die Beispielportion.</small>':''}</div>`
  }).join('');
@@ -2642,7 +2654,7 @@ function fishTag(f){
  return f.g==='Fisch'?`<small class="fishTag">EPA und DHA · ${F(f.epa+f.dha,0)} mg / 100 g</small>`:''
 }
 function totals(){const valid=meal.length&&[...$('items').querySelectorAll('input')].every(x=>x.validity.valid);let el=$('sum');if(!valid)el.innerHTML='<p class="fine">'+(meal.length?'Prüfe Mengen (0,1 bis 20.000) und Preise (0 bis 9.999).':'Füge eine Zutat hinzu.')+'</p>';else{
-const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klimabilanz','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':amount(sum(k),d)+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission berechenbar. Klimawert fehlt für '+missing.join(', ')+'. '+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
+const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klimabilanz','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':amount(sum(k),d)+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission im deutschen Modell berechenbar. Ohne ifeu-Wert · '+missing.join(', ')+'. '+(meal.some(x=>x.id===43318)?'Hummus separat nach AGRIBALYSE (Frankreich) · '+F(meal.filter(x=>x.id===43318).reduce((v,x)=>v+x.m*footprintFR[x.id].c,0),1)+' g CO₂e. ':'')+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
 if(valid||!meal.length)persist();
 if(window.reportMeal)window.reportMeal(valid);
 let p=+$('dailyP').value,e=+$('dailyK').value;$('daily').innerHTML=p>0&&e>0&&4*p<=e&&$('dailyP').validity.valid&&$('dailyK').validity.valid?`<p>Im Tagesmittel brauchst du dafür <b>${F(100*p/e)} g Protein pro 100 kcal</b>. Das entspricht etwa ${F(400*p/e)} % der Energie.</p>${valid?'<p>Die Mahlzeit liefert '+F(100*sum('p')/p,0)+' % des Proteinziels und '+F(100*sum('e')/e,0)+' % des Energieziels. Ihre Proteindichte beträgt '+F(sum('e')?100*sum('p')/sum('e'):null)+' g pro 100 kcal.</p>':''}`:'Bitte prüfe die Zielwerte. Protein allein liefert rund 4 kcal je Gramm.'}
@@ -2654,12 +2666,13 @@ function detail(f,portion){
  const given=Number.isFinite(+portion)&&+portion>=.1&&+portion<=20000;
  const selected=given?+portion:f.m;
  const picked={...f,m:selected,pm:selected*f.p/100,em:selected*f.e/100,cm:f.c==null?null:selected*f.c};
- let per='100 '+f.unit,cl=f.c==null?'Keine passende ifeu-Kategorie.':(f.proxy?'Ersatzwert für „'+f.proxy+'“. ':'Passende Lebensmittelgruppe. ')+link(pdf(f.page),'ifeu S. '+f.page);let note=({4:'Mischung mit 33 % Ackerbohnen, Mandeln und Kichererbsen.',8:'Salz unter 0,01 g pro 100 g.',11:'KoRo nennt China als Herkunft und die Niederlande als Verarbeitungsland.',10:'KoRo nennt die USA als Herkunft und Spanien als Verarbeitungsland.',38002:'Ballaststoffgehalt unter der Nachweisgrenze.',12:'Der Aufstrich enthält 23 % weiße Bohnen.',38969:'Calcium und Vitamine zugesetzt. Prüfe die Anreicherung auf der Packung.'})[f.id]||'';
+ const spread=f.id===43318?footprintFR[f.id]:null;
+ let per='100 '+f.unit,cl=spread?link('https://agribalyse.ademe.fr/app/aliments/'+spread.code,'AGRIBALYSE 3.2 · Frankreich')+' · '+F(spread.c,2)+' kg CO₂e/kg. Separat vom deutschen ifeu-Modell ausgewiesen.':f.c==null?'Keine passende ifeu-Kategorie.':(f.proxy?'Ersatzwert für „'+f.proxy+'“. ':'Passende Lebensmittelgruppe. ')+link(pdf(f.page),'ifeu S. '+f.page);let note=({4:'Mischung mit 33 % Ackerbohnen, Mandeln und Kichererbsen.',8:'Salz unter 0,01 g pro 100 g.',11:'KoRo nennt China als Herkunft und die Niederlande als Verarbeitungsland.',10:'KoRo nennt die USA als Herkunft und Spanien als Verarbeitungsland.',38002:'Ballaststoffgehalt unter der Nachweisgrenze.',12:'Der Aufstrich enthält 23 % weiße Bohnen.',38969:'Calcium und Vitamine zugesetzt. Prüfe die Anreicherung auf der Packung.'})[f.id]||'';
 $('content').innerHTML=`<div class="row"><strong>${f.g}</strong><button class="square" aria-label="Schließen" data-close>${icon('close')}</button></div><h2>${f.n}</h2><p class="muted">${f.orig||'Produktbeispiel'} · je ${per}${f.n.includes('Dose')?', abgetropft':''}</p>
 ${fishTag(f)}${foodHint(f.id)?'<p class="fine">'+foodHint(f.id)+'</p>':''}${window.pfNote?.(f,selected)||''}${priceDetails(f,selected)}
 ${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]} <small>${metrics[k][1].replace(' / 100 g Protein',' / 100 g Protein').replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
 ${dayKey(undefined,true)}${f.cut!=null?`<a href="#fleisch/${f.id}" onclick="$('detail').close()">Portionsgrößen und Zubereitungen ansehen →</a><p class="fine">${cuts[f.cut].sizes} ${cuts[f.cut].ids[0]!==f.id?'Umweltwerte beziehen sich auf das Einkaufsgewicht.':''}</p>`:''}${extrasDetail(f)}<p class="fine">${note} ${[4,5,38570].includes(f.id)?'<b>Bei G6PD-Mangel Ackerbohnen meiden.</b>':''}</p><p class="fine">${link(src(f),f.id===6?'USDA 174272':f.code?'BLS 4.0 · '+f.code:'Produktangaben')} · ${cl} ${f.land?link(pdf(f.id===37935||f.id===40199||f.id===38236||f.id===37919||f.id===38232||f.id===38205||[38746,41981,39213,43597].includes(f.id)?20:19),'Weitere Umweltwerte'):''}</p>
-<div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal${f.c==null?' · Klimawert fehlt':' · '+val(picked,'cm')+' g CO₂e'}</div>
+<div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal${spread?' · '+F(spread.c*selected,1)+' g CO₂e (Frankreich)':f.c==null?' · Klimawert fehlt':' · '+val(picked,'cm')+' g CO₂e'}</div>
 <div class="flex"><button class="primary" data-add="${f.id}" data-portion="${selected}">${location.hash.split('/')[0]==='#teller'&&meal.some(x=>x.id===f.id)?'Menge erneut hinzufügen':'Zur Mahlzeit'}</button>${f.p?'<button data-compare="'+f.id+'">Vergleichen</button>':''}</div>`;$('detail').showModal()}
 document.addEventListener('click',e=>{let b=e.target.closest('button,[data-row]');if(!b)return;let d=b.dataset;
 if(d.info||d.row)detail(find(d.info||d.row),d.item==null?d.portion:meal[+d.item]?.m);if('close' in d)$('detail').close();
@@ -2701,11 +2714,12 @@ $('quellen').innerHTML=`<div class="article"><h1>Quellen &amp; Rechenwege</h1><p
 <div class="panel padded"><h2>Belege nachschlagen</h2><p>Auf GitHub findest du zu jedem Lebensmittel die Nährwertquelle und, soweit vorhanden, die genaue Tabellenzeile der Umweltstudie. Dort kannst du auch die Rechnung für eine ganze Mahlzeit nachvollziehen.</p><p><a href="https://github.com/bummsgeordy/Foodie/blob/main/LEBENSMITTEL.md" target="_blank" rel="noopener noreferrer">Alle 119 Lebensmittel</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md" target="_blank" rel="noopener noreferrer">Rechenbeispiele und Annahmen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md" target="_blank" rel="noopener noreferrer">Quellen zu Gesundheit und Lieferketten</a></p></div>
 <div class="panel padded"><h2>Was wurde geprüft?</h2><p>Die Ausgangsversion enthielt 58 Einträge. Nur fünf verwiesen direkt auf konkrete Produktnährwerte. Alle sechs Grundformeln wurden nachgerechnet. Die aktuelle Auswahl enthält 97 Datensätze aus dem Bundeslebensmittelschlüssel sowie Tempeh und 21 konkrete Produkte. Öffne eine Tabellenzeile für den Einzelnachweis.</p>
 <p>Beispielsweise wurde für Naturtofu der gerundete Ansatz von 15 g Protein und 145 kcal durch 15,51 g und 115 kcal je 100 g aus dem ${link(src(find(37935)),'BLS')} ersetzt. Bei Cheddar gilt eine definierte Fettstufe. Aus pauschalen Schätzungen für Pulver, Snacks und Aufstriche wurden Produktbeispiele. Statt eines unbestimmten Sojaquarks ist eine Sojaalternative nach Skyr-Art ohne Klimawert enthalten. Die Beispiele sind keine Markenempfehlung.</p>
-<div class="summary"><div><b>25</b><small>passende Klimakategorien</small></div><div><b>37</b><small>Klima-Ersatzwerte *</small></div><div><b>57</b><small>ohne Klimawert</small></div></div>
+<div class="summary"><div><b>25</b><small>passende Klimakategorien</small></div><div><b>37</b><small>Klima-Ersatzwerte *</small></div><div><b>57</b><small>ohne ifeu-Klimawert</small></div></div>
 <details open><summary>Nährwerte und Bezugsmenge</summary><p>Max Rubner-Institut (2025), ${link('https://blsdb.de/download','Bundeslebensmittelschlüssel (BLS), Version 4.0')}, Deutsche Nährstoffdatenbank, Karlsruhe. ${link('https://doi.org/10.25826/Data20251217-134202-0','DOI')}. ${link('https://creativecommons.org/licenses/by/4.0/deed.de','CC BY 4.0')}. Auswahl, Kurzbezeichnungen, Rundung, Verknüpfungen und abgeleitete Kennzahlen wurden für diese Seite erstellt. Bei Problemen mit einem Direktlink den angegebenen BLS-Code in der Datenbank suchen.</p>
 <p>Für Tempeh verwenden wir durchgehend ein allgemeines Profil aus Sojabohnen. Nährwerte und Aminosäuren nach <a href="https://fdc.nal.usda.gov/food-details/174272/nutrients">USDA 174272</a>, Ballaststoffe ergänzend nach <a href="https://datafood.ch/de/lebensmittel/tempeh-nature/">Schweizer Nährwertdatenbank 7.1</a>. Der USDA-Gesamtwert für Kohlenhydrate enthält Ballaststoffe. Verfügbare Kohlenhydrate bleiben deshalb offen. Tempeh ist keine verlässliche B₁₂-Quelle. Beim Tofu hängt der Calciumgehalt unter anderem vom Gerinnungsmittel ab. <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">DGE · vegane Ernährung</a></p><p>Bezugsmenge sind 100 g essbarer Anteil, auch bei BLS-Getränken. Nur vly ist je 100 ml angegeben und hat keinen CO₂e-Wert. Obst und Gemüse sind roh, sofern nichts anderes angegeben ist. Mais und Hülsenfrüchte aus der Dose werden abgetropft gewogen, Tomaten mit Saft. Bei Konserven ist die Bezugsmasse im Klimamodell unsicher. Bei Ei, Schalen, Strünken und anderen nicht verzehrten Anteilen kann das Einkaufsgewicht höher liegen. Packungsangaben haben bei konkreten Produkten Vorrang.</p>
 <p>Werte unter der Nachweisgrenze und fehlende Angaben bleiben offen. Bei Wheaty ergänzt ${link('https://www.gruener-bote.de/Produkte/?showProduct=WHE13','der Händler')} die Ballaststoffangabe. Bei der Linsenpasta nennt dm weniger als 0,01 g Salz. Kleine Rundungsunterschiede sind möglich.</p></details>
-<details open><summary>Klimabilanz bis zur deutschen Supermarktkasse</summary><p>Reinhardt, Gärtner und Wagner (ifeu, 2020), ${link(pdf(1),'Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland')}. Bezugsjahr 2019. Tabellen 1 bis 4, Seiten 8–16. <b>Von 119 Lebensmitteln haben 25 eine passende Klimakategorie, 37 einen Ersatzwert und 57 keinen Klimawert.</b> Für Pute übernehmen wir den Hähnchenwert. Das ist besonders unsicher. CO₂e fasst die Klimawirkung verschiedener Treibhausgase als CO₂-Äquivalente zusammen.</p><p>Das Modell umfasst landwirtschaftliche Vorleistungen, Produktion, Verarbeitung, Verpackung einschließlich ihrer Entsorgung und Vertrieb bis zum Verkauf. Die Durchschnittswerte berücksichtigen unter anderem Importmix, Anbauverfahren und Transporte. Einkaufsfahrt, häusliche Kühlung, Zubereitung, Spülen und persönliche Verluste bleiben außen vor. Eine Mahlzeit hier summiert nur die Einkaufswerte der Zutaten.</p><p>* markiert eine angenäherte Kategorie, etwa Hartkäse wie Emmentaler für Cheddar, Mischbrot für Dinkelvollkornbrot oder Tofu für Räuchertofu. Auch eine passende Kategorie ist ein Modellwert. Es gibt keine chargenspezifischen Produktbilanzen. Kleine Unterschiede sind kein verlässlicher Rangabstand. Der Filter „Ohne Ersatzwerte“ zeigt nur Einträge mit passender Klimakategorie.</p></details>
+<details><summary>Warum gibt es für Hummus einen französischen Klimawert?</summary><p>In der deutschen Tabelle hat Hummus keine passende Kategorie. Für den Vergleich der Brotbeläge nutzen wir daher zwei Datensätze von ADEME aus AGRIBALYSE 3.2. ${link('https://agribalyse.ademe.fr/app/aliments/25621','Hummus')} kommt auf ${F(footprintFR[43318].c,2)} kg CO₂e/kg, ${link('https://agribalyse.ademe.fr/app/aliments/12736','Gouda')} auf ${F(footprintFR[38277].c,2)} kg CO₂e/kg. Beides sind französische Durchschnittswerte. Sie bleiben von den deutschen Summen getrennt.</p></details>
+<details open><summary>Klimabilanz bis zur deutschen Supermarktkasse</summary><p>Reinhardt, Gärtner und Wagner (ifeu, 2020), ${link(pdf(1),'Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland')}. Bezugsjahr 2019. Tabellen 1 bis 4, Seiten 8–16. <b>Von 119 Lebensmitteln haben 25 eine passende Klimakategorie, 37 einen Ersatzwert und 57 keinen ifeu-Klimawert.</b> Für Pute übernehmen wir den Hähnchenwert. Das ist besonders unsicher. CO₂e fasst die Klimawirkung verschiedener Treibhausgase als CO₂-Äquivalente zusammen.</p><p>Das Modell umfasst landwirtschaftliche Vorleistungen, Produktion, Verarbeitung, Verpackung einschließlich ihrer Entsorgung und Vertrieb bis zum Verkauf. Die Durchschnittswerte berücksichtigen unter anderem Importmix, Anbauverfahren und Transporte. Einkaufsfahrt, häusliche Kühlung, Zubereitung, Spülen und persönliche Verluste bleiben außen vor. Eine Mahlzeit hier summiert nur die Einkaufswerte der Zutaten.</p><p>* markiert eine angenäherte Kategorie, etwa Hartkäse wie Emmentaler für Cheddar, Mischbrot für Dinkelvollkornbrot oder Tofu für Räuchertofu. Auch eine passende Kategorie ist ein Modellwert. Es gibt keine chargenspezifischen Produktbilanzen. Kleine Unterschiede sind kein verlässlicher Rangabstand. Der Filter „Ohne Ersatzwerte“ zeigt nur Einträge mit passender Klimakategorie.</p></details>
 <details open><summary>Wasser, Flächen und soziale Bedingungen</summary><p>Die ${link(pdf(19),'ifeu-Tabelle 7, S. 19–20')} enthält für eine Teilmenge zusätzliche Indikatoren. Liter Wasser-Äquivalente gewichten Wasserverbrauch nach regionaler Knappheit. Sie entsprechen keiner am Wasserzähler ablesbaren Menge. Fläche bezeichnet hier Quadratmeter-Jahre an Naturflächenbelegung, umgerechnet auf eine vollständig versiegelte Referenzfläche. Die Werte bilden Biodiversität, Tierwohl, Arbeitsrechte und Einkommen nicht umfassend ab. Unter <a href="#einkauf">Einkauf</a> findest du dazu konkrete Prüffragen und Belege. Ein Gesamtscore würde eine subjektive Gewichtung voraussetzen.</p></details>
 <details open><summary>Formeln und Tagesziel</summary><p>P steht für Gramm Protein, E für kcal je 100 g, C für kg CO₂e pro kg, T für Gramm Zielprotein und M für Gramm Lebensmittel.</p>
 <ul><li>Protein je 100 kcal = 100 × P / E</li><li>kg CO₂e je 100 g Protein = 10 × C / P</li><li>kg CO₂e je 1.000 kcal = 100 × C / E</li><li>Menge für T = 100 × T / P</li><li>kcal für T = T × E / P</li><li>g CO₂e für T = 100 × T × C / P</li><li>g CO₂e je Portion = M × C. Preis je Portion = M × Grundpreis / 1.000.</li></ul><p>Bei vly gilt die Volumenbasis in ml und der Preis pro Liter. Ohne Protein entfällt der Vergleich bei gleicher Proteinmenge. Der Tagesanteil verwendet rund 4 kcal je Gramm Protein. Die App bestimmt keinen persönlichen Bedarf. ${ref('protein2','DGE-Referenzwerte')} und ${ref('protein','Hinweise zur Proteinqualität')} geben Kontext. Die Berechnung gewichtet weder Verdaulichkeit noch Aminosäurenprofil.</p></details>
@@ -3063,9 +3077,12 @@ function swap(){
  markup('swapMore','');
  if(!a.m||!b.m||!freq){markup('swapResult',bad+' Häufigkeit von 1 bis 21 wählen.');return}
  for(const x of [a,b])x.cost=rateOf(x.id)*x.m/1000;
+ const fr=isSpreadPair(a.id,b.id);
+ // pair() liefert lokale Kopien, die deutschen Stammdaten bleiben unverändert.
+ if(fr)for(const x of [a,b])x.c=footprintFR[x.id].c;
  const c=diff(a,b,'c');
- const table=ks=>`<div class="flow"><table class="swapT"><thead><tr><th>Pro Tausch</th><th>Bisher</th><th>Neu</th><th>Differenz</th></tr></thead><tbody>${ks.map(k=>`<tr><th scope="row">${specs[k][0]}<small>${specs[k][1]}</small></th><td>${value(a,k,a.m,false)}${dailyPart(k,calc(a,k))}</td><td>${value(b,k,b.m,false)}${dailyPart(k,calc(b,k))}</td><td><b>${sign(diff(a,b,k),k)}</b></td></tr>`).join('')}</tbody></table></div>`;
- markup('swapResult',`<div class="note"><b>${c==null?'Klimadifferenz offen':(Math.abs(c)<1e-10?'Kein Unterschied beim Klima':`${amount(Math.abs(c)*freq*52/1000,1)} kg CO₂e ${c<0?'weniger':'mehr'} pro Jahr`)}</b> ${c==null?'Mindestens ein Klimawert fehlt.':`· bei ${freq===1?'einem Wechsel':freq+' Wechseln'} pro Woche über 52 Wochen. ${a.proxy||b.proxy?'Die Schätzung enthält Ersatzwerte.':''}`} Nur bis zur Supermarktkasse.</div>
+ const table=ks=>`<div class="flow"><table class="swapT"><thead><tr><th>Pro Tausch</th><th>Bisher</th><th>Neu</th><th>Differenz</th></tr></thead><tbody>${ks.map(k=>`<tr><th scope="row">${specs[k][0]}<small>${specs[k][1]}</small></th><td>${value(fr&&k==='c'?{...a,proxy:''}:a,k,a.m,false)}${dailyPart(k,calc(a,k))}</td><td>${value(fr&&k==='c'?{...b,proxy:''}:b,k,b.m,false)}${dailyPart(k,calc(b,k))}</td><td><b>${sign(diff(a,b,k),k)}</b></td></tr>`).join('')}</tbody></table></div>`;
+ markup('swapResult',`<div class="note"><b>${c==null?'Klimadifferenz offen':(Math.abs(c)<1e-10?'Kein Unterschied beim Klima':`${amount(Math.abs(c)*freq*52/1000,1)} kg CO₂e ${c<0?'weniger':'mehr'} pro Jahr`)}</b> ${c==null?'Keine gemeinsamen Klimawerte im deutschen Modell.':`· bei ${freq===1?'einem Wechsel':freq+' Wechseln'} pro Woche über 52 Wochen. ${!fr&&(a.proxy||b.proxy)?'Die Schätzung enthält Ersatzwerte.':''}`} ${fr?'Beide Klimawerte nach AGRIBALYSE 3.2, Frankreich.':'Nur bis zur Supermarktkasse.'}</div>
  <p class="fine">${chip(a,short(a)+' · '+qty(a))} → ${chip(b,short(b)+' · '+qty(b))} · Neu minus bisher${[a,b].some(f=>[4,5,38570].includes(f.id))?' · Bei G6PD-Mangel Ackerbohnen meiden.':''}</p>
  ${dayKey()}${table(['p','e','c','cost','s','f','b','ca'])}<p class="fine"><a href="#preise">Schätzpreise und eigene Eingaben</a> · Preisunterschied für ${F(freq,0)} Wechsel pro Woche über 52 Wochen · <b>${sign(diff(a,b,'cost')*freq*52,'cost')} €</b></p>`);
  markup('swapMore',table(['fe','b12','b2','iod','kal','ph','kh','leu','ala','fat','mg','zn','land','water','rock','prim']));
@@ -3642,7 +3659,7 @@ function renderProfile(){
  ${fields.map(k=>pfCell(r,k,maxima[k])).join('')}</tr>`).join('')}</tbody></table>`);
  const flags=[hasMissing?'– Angabe fehlt.':'',rows.some(r=>r.a.dqr>=3)?'† Erhöhte Modellunsicherheit (DQR ab 3).':'',!pfEco&&g.ids.includes(6)?'* Tempeh nach allgemeinem USDA-Profil.':''].filter(Boolean).join(' ');
  markup('pfLegend',`<p>${pfEco?'<b>Wasser</b> ist knappheitsgewichtet. <b>Süßwasser</b> zeigt das Überdüngungspotenzial. Die vier Einzelwirkungen sind im Gesamtwert enthalten.':'<span class="pfKey" aria-hidden="true"></span> Die Marke bei <b>100 % AAS</b> zeigt das FAO-Muster. Der Score berücksichtigt keine Verdaulichkeit. <a href="#preise">Preise</a> sind Schätzungen oder eigene Eingaben.'}</p>
- <p><b>Umwelt · Frankreich</b> · EF-Gesamtwert in Mikropunkten (µPt) aus 16 Wirkungen, kleiner ist günstiger. ADEME · AGRIBALYSE® 3.2 (2024). Die übrigen Klimavergleiche nutzen ifeu für Deutschland. ${flags}</p>
+ <p><b>Umwelt · Frankreich</b> · EF-Gesamtwert in Mikropunkten (µPt) aus 16 Wirkungen, kleiner ist günstiger. ADEME · AGRIBALYSE® 3.2 (2024). Auch der Tausch von Gouda gegen Hummus nutzt AGRIBALYSE. Die übrigen Klimavergleiche nutzen ifeu für Deutschland. ${flags}</p>
  <p>Jede Spalte beginnt bei null und hat eine eigene Skala. Balken nur innerhalb derselben Spalte und Gruppe vergleichen.</p>`);
  $('pfBase').textContent='Je '+m+' g';
  renderPfPair();renderPfEvidence(rows)

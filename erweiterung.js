@@ -121,7 +121,7 @@ function fxCompare(a,b,keys){
  const [title,u,d]=unitFx[k], x=a[k],y=b[k], valid=x!=null&&y!=null,delta=valid?+(y-x).toFixed(d):0;
  const tone=delta===0||k==='e'?'':Math.sign(delta)*(['s','f','cost','c'].includes(k)?-1:1)>0?'fxGain':'fxLess';
  const cell=n=>n==null?'offen':n>0&&n<.5*10**-d?'&lt; '+F(10**-d,d):F(n,d);
- return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Grün markiert mehr Nährstoff bzw. weniger Salz, gesättigte Fette, Kosten oder Emissionen. Dein Bedarf hängt vom ganzen Tag ab.</small>`
+ return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Grün markiert mehr Nährstoff bzw. weniger Salz oder gesättigte Fette${keys.includes('cost')?', bei Kosten einen niedrigeren Preis':''}${keys.includes('c')?', beim Klima weniger Emissionen':''}. Dein Bedarf hängt vom ganzen Tag ab.</small>`
 }
 const little=[
  ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45]],
@@ -145,32 +145,38 @@ function mixture(i,t){
  const [,base,a,b]=little[i];
  const changed=[[a[0],+(a[1]*(1-t)).toFixed(2)],[b[0],+(b[1]*t).toFixed(2)]].filter(([,m])=>m>0);
  const prev=[a,...base],now=[...changed,...base];
- const missing=[a,b].filter(([id])=>t>0&&find(id).c==null).map(([id])=>product(id));
- // Für die Differenz fallen identische Mengen weg, auch bei unbekanntem Faktor.
- const climate=!t?0:missing.length?null:t*(b[1]*find(b[0]).c-a[1]*find(a[0]).c)/1000;
- const parts=rows=>Object.fromEntries(['p','e','b','f','s','cost'].map(k=>[k,totalFx(rows,k)]));
- return {prev,now,changed,missing,climate,x:parts(prev),y:parts(now)};
+ // Beim Brotbelag stammen beide Faktoren aus derselben französischen Bilanz.
+ const fr=isSpreadPair(a[0],b[0]);
+ const env=[a,b].map(([id])=>fr?footprintFR[id]:find(id));
+ const missing=[a,b].filter((_,j)=>t>0&&env[j]?.c==null).map(([id])=>product(id));
+ const emissions=[a,b].map(([,g],j)=>env[j]?.c==null?null:g*env[j].c/1000);
+ // Identische Zutaten fallen aus der Differenz heraus.
+ const climate=!t?0:missing.length?null:t*(emissions[1]-emissions[0]);
+ const parts=rows=>Object.fromEntries(['p','e','b','f','s','ca','cost'].map(k=>[k,totalFx(rows,k)]));
+ return {prev,now,changed,missing,climate,fr,env,emissions,x:parts(prev),y:parts(now)};
 }
 function climateNote(m,w=1){
  if(m.climate==null)return 'Für '+m.missing.join(' und ')+' fehlt ein Klimawert. Ob der Tausch Emissionen spart, bleibt offen.';
- return 'Klimamodell für den Tausch · '+changeText(m.climate*w,'kg CO₂e');
+ return 'Klimamodell für den Tausch · '+changeText(m.climate*w,'kg CO₂e')+(m.fr?' (AGRIBALYSE, Frankreich)':' (ifeu, Deutschland)');
+}
+function climateSource(m){
+ if(!m.fr)return 'ifeu · Klimawerte bis zur Supermarktkasse, teils mit Ersatzwerten.';
+ return 'ADEME · AGRIBALYSE 3.2, Frankreich. '+m.env.map(a=>`<a href="https://agribalyse.ademe.fr/app/aliments/${a.code}">${a.name}</a> ${F(a.c,2)} kg CO₂e/kg`).join(' · ')+'. Der Wasserwert gewichtet den Verbrauch nach der örtlichen Wasserknappheit. Er lässt sich nicht als Literzahl ablesen.';
 }
 function setupBasket(root,id){
- root.innerHTML=`<div class="basketHead"><h3>Einkaufsliste</h3><select id="${id}" aria-label="Anzahl der Portionen">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} ${n===1?'Portion':'Portionen'}</option>`).join('')}</select></div><div class="basketRows"></div><strong role="status"></strong><small>Für die verwendeten Mengen, mit Schätzpreisen oder deinen <a href="#preise">eigenen Preisen</a>. Ganze Packungen können mehr kosten.</small>`;
+ root.innerHTML=`<div class="basketHead"><h3>Einkaufsliste</h3><select id="${id}" aria-label="Anzahl der Portionen">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} ${n===1?'Portion':'Portionen'}</option>`).join('')}</select></div><div class="basketRows"></div>`;
  const select=$(id),list=root.querySelector('.basketRows');
  let rows,lastCount;
  function update(){
   const n=Number(select.value);
   lastCount=n;
   list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off"><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
-  root.querySelector('strong').textContent='Zutaten gesamt · '+money(totalFx(rows,'cost')*n);
  }
  select.onchange=update;
  return data=>{
   const same=JSON.stringify(data)===JSON.stringify(rows);
   rows=data;
   if(!same||lastCount!==Number(select.value))update();
-  else root.querySelector('strong').textContent='Zutaten gesamt · '+money(totalFx(rows,'cost')*Number(select.value));
  };
 }
 const quickList=setupBasket($('quickBasket'),'quickCount');
@@ -196,14 +202,45 @@ function cookTip(i,t){
   ['Reis kochen.',plant?'Tofu trocken tupfen, grob zupfen und knusprig braten.':'',original?'Hähnchen separat vorbereiten und vollständig durchgaren.':'','Zwiebel, Ingwer und Curry in Öl anschwitzen. Tomaten, Erdnussmus und Spinat zugeben und garen.',original?'Hähnchen unterheben.':'',plant?'Tofu zum Schluss dazugeben.':'']
  ][i].filter(Boolean).join(' ');
 }
+// Alle Balken einer Zeile haben denselben Nullpunkt und Maßstab.
+// Die unveränderten Zutaten sind hier wie bei der Klimadifferenz ausgeklammert.
+function swapChart(i,m,ratio){
+ const [,,a,b]=little[i], steps=[0,.5,1], labels=['Bisher','Hälfte','Ganz'];
+ const cell=(t,html)=>`<span class="${t===ratio?'chosen':''}">${html}</span>`;
+ function row(key,label,values,environment=false){
+  if(values.some(v=>v==null))return '';
+  const [x,y]=values,max=Math.max(x,y);
+  const bars=steps.map(t=>{
+   const value=x*(1-t)+y*t;
+   return cell(t,`<i><b style="width:${max?100*value/max:0}%"></b></i>`);
+  }).join('');
+  const trend=y>x?'mehr als bisher':y<x?'weniger als bisher':'gleich viel wie bisher';
+  return `<div class="swapLine${environment?' eco':''}" data-metric="${key}" role="img" aria-label="${label} · Bei halbem und ganzem Tausch ${trend}."><span>${label}</span>${bars}</div>`;
+ }
+ const keys=i===0?['b','p','f']:i===3?['b','p','ca','f']:['b','p','f','ca'];
+ return `<h3>Was verändert sich?</h3>
+  <div class="swapLine swapHeader"><span>Nährstoffe</span>${steps.map((t,j)=>cell(t,labels[j])).join('')}</div>
+  ${keys.map(k=>row(k,unitFx[k][0],[totalFx([a],k),totalFx([b],k)])).join('')}
+  <div class="ecoHeader">Umwelt</div>
+  ${row('climate','Treibhausgase',m.emissions,true)}
+  ${m.fr?row('water','Wasserknappheit',[a,b].map(([,g],j)=>g*m.env[j].water/1000),true):''}
+  <p class="chartKey">Nur die getauschten Zutaten zählen. Innerhalb einer Zeile bedeutet ein längerer Balken mehr vom jeweiligen Nährstoff oder eine höhere Umweltbelastung.</p>`;
+}
+const swapIdeas={
+ 0:['das Rinderhack','des Rinderhacks','Sojagranulat','Die Sauce liefert mehr Ballaststoffe und weniger gesättigte Fette. Der Eiweißgehalt bleibt fast gleich.'],
+ 3:['die Hähnchenbrust','der Hähnchenbrust','Naturtofu','Dieser Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß als Hähnchen. Auch die Menge an gesättigten Fetten steigt leicht.'],
+ 1:['den Gouda','des Goudas','Hummus','Hummus liefert mehr Ballaststoffe, aber weniger gesättigte Fette, Calcium und Eiweiß.']
+};
 function quickDraw(){
  const i=quickIndex,travel=i===4;
  for(const b of $('mealChoices').children)b.setAttribute('aria-pressed',String(+b.dataset.choice===i));
  $('quickLevels').hidden=travel;
+ $('quickVisual').hidden=travel;
  Array.from($('quickLevels').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(quickRatio===(j+1)/2)));
- $('quickTime').textContent=choices.find(([id])=>id===i)[2]+' · pro Portion';
+ $('quickTime').textContent=choices.find(([id])=>id===i)[2];
  $('quickTitle').textContent=travel?'Brotzeit zum Mitnehmen':['Spaghetti Bolognese','Gurkenbrot mit Hummus','','Tomaten-Spinat-Curry'][i];
  if(travel){
+  $('quickVisual').replaceChildren();
   const [,rows,tip]=plate[0];
   $('quickText').innerHTML='<p>Vollkornbrot mit Erdnussmus, Apfel und Möhren. Dafür brauchst du unterwegs keinen Kühlschrank.</p><p class="fxNotice">In fünf Minuten eingepackt. Bei einer Erdnussallergie ist dieses Beispiel ungeeignet.</p>';
   $('quickCook').textContent='Brot bestreichen und zusammenklappen. '+tip;
@@ -214,22 +251,23 @@ function quickDraw(){
   return;
  }
  const m=mixture(i,quickRatio),{prev,changed,x,y}=m;
- const change=(key,label)=>F(Math.abs(y[key]-x[key]),1)+' g '+(y[key]>x[key]?'mehr ':'weniger ')+label;
- const note=i===0?change('b','Ballaststoffe')+' bei ähnlich viel Eiweiß.':i===1?change('b','Ballaststoffe')+' und '+change('p','Eiweiß')+'.':change('p','Eiweiß')+'.';
- $('quickText').innerHTML=`<p>Statt ${amounts(prev.slice(0,1))} nimmst du <strong>${amounts(changed)}</strong>.</p><div class="fxNotice">${note}<br>${climateNote(m)}<br>Zutatenpreis · ${changeText(y.cost-x.cost,'€')}</div>`;
+ const [whole,part,substitute,nutrients]=swapIdeas[i];
+ const effect=m.climate==null?climateNote(m):m.climate>=0?'Die Emissionen sinken bei diesem Tausch nicht.':m.fr?'Im französischen Modell sinken die Emissionen, während die Belastung knapper Wasservorräte steigt.':'Bei der Herstellung entstehen weniger Treibhausgase.';
+ $('quickText').innerHTML=`<p>Ersetze <strong>${quickRatio===1?whole+' komplett':'die Hälfte '+part}</strong> durch <strong>${substitute}</strong>.</p><p>${nutrients} ${effect}</p>`;
+ $('quickVisual').innerHTML=swapChart(i,m,quickRatio);
  $('quickCook').textContent=cookTip(i,quickRatio);
- $('quickMetrics').innerHTML=fxCompare(x,y,['cost','p','b','s','f','e'])+`<p>${climateNote(m)}</p><small>Modell bis zur Supermarktkasse, teils mit Ersatzwerten. Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
- $('quickNext').innerHTML=fxLink('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),'Anteil genauer einstellen')+fxLink('preise','Preise anpassen');
+ $('quickMetrics').innerHTML=`<p>Pro Portion verwendest du statt ${amounts(prev.slice(0,1))} <strong>${amounts(changed)}</strong>. Die Tabelle zeigt das ganze Gericht.</p>`+fxCompare(x,y,['p','b','s','f','ca','e'])+`<p>${climateNote(m)}</p><small>${climateSource(m)} Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. Die Menge bleibt gleich, deshalb lässt sich der Unterschied trotzdem zeigen. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
+ $('quickNext').innerHTML=fxLink('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),'Anteil genauer einstellen');
  quickList(m.now);
 }
 function chooseQuick(i){
  quickIndex=i;
  $('quickDetails').open=false;
+ $('quickRecipe').open=false;
  quickDraw();
 }
 $('mealChoices').onclick=e=>{if(e.target.dataset.choice!=null)chooseQuick(+e.target.dataset.choice)};
 Array.from($('quickLevels').children).forEach((btn,j)=>btn.onclick=()=>{quickRatio=(j+1)/2;quickDraw()});
-$('quickJump').onclick=()=>{$('quickBasket').focus();$('quickBasket').scrollIntoView({block:'start'})};
 for(const btn of document.querySelectorAll('.ways button'))btn.onclick=()=>{
  selectPath(btn.getAttribute('aria-controls')==='learn');
  btn.focus({preventScroll:true});
@@ -246,13 +284,13 @@ const swapNext=[
  ['kochen','Tipps zum Garen von Linsen'],
  ['gerichte/curry','Drei Curryrezepte mit eigenen Portionsgrößen ansehen']
 ];
-pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Emissionen bis zum Supermarkt, teilweise mit Ersatzkategorien. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
+pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
  const i=ix('fxRecipe'),[,base,a]=little[i],t=ix('fxBlend')/100,w=ix('fxOften')+1;
  const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
  $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+(i===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Balken zeigen, was sich mit deiner Auswahl pro Portion verändert.');
  const diff=t?'Zutatenpreis · '+changeText((m.y.cost-m.x.cost)*w,'€')+'<br>'+climateNote(m,w):'Unverändert. Du hast noch nichts getauscht.';
- $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet.</p>`;
+ $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
  swapList(m.now);
  $('klein').querySelector('.pageTry').innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
 });
@@ -479,8 +517,8 @@ $('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Reg
 $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 $('abnehmen').querySelector('.wdArticle').insertAdjacentHTML('beforeend',`<p class="fxNotice">Wähle die Anzahl der Tage pro Woche für alle aktiven Maßnahmen. Der eigene Kalorienwert gilt direkt als Tagesmittel. Wähle jede Änderung nur einmal. Falls Brot und Ballaststofftausch dieselbe Portion betreffen, nutze eine der beiden Zeilen oder trage die gesamte Differenz als eigenen Wert ein.</p>`);
-intro.einstieg='Ernährung verstehen. Bewusst entscheiden. Genussvoll essen. Entdecke pflanzenbetonte Gerichte und vergleiche Nährwerte, Kosten und Umweltwirkungen.';
-const oldSources={einstieg:'dge ifeu',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
+intro.einstieg='Ernährung verstehen. Bewusst entscheiden. Genussvoll essen. Entdecke pflanzenbetonte Gerichte und vergleiche Nährstoffe und Umweltwirkungen.';
+const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
  const keys=(sourceList[id]||oldSources[id]||'mri ifeu').split(' ');
  const el=$(id);

@@ -64,7 +64,7 @@ async function run(){
  // Die statische Startseite enthält auch die Wissensfragen, jedoch keine inaktiven Schalter.
  if(id==='einstieg'){
   copy.querySelector('#learn').hidden=false;
-  copy.querySelectorAll('.ways,#mealChoices,#quickLevels,#quickJump,.toDish').forEach(n=>n.remove());
+  copy.querySelectorAll('.ways,#mealChoices,#quickLevels,.toDish').forEach(n=>n.remove());
  }
  const controls=el.querySelectorAll('select');
  copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);

@@ -401,6 +401,9 @@ def erzeugen(foods):
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
         detail = x["proxy"] or ("Passend" if key else "Offen")
+        if i in (38277, 43318):
+            profil = dict(zip(PROFIL_SPALTEN, x["profil"]))
+            detail = (detail if key else "Ohne ifeu-Wert") + f'. [Brotbelag · AGRIBALYSE FR]({profil["FR_Umweltquelle"]}) · {profil["FR_Klima_kg_CO2e_pro_kg"]} kg CO₂e/kg'
         if notiz:
             detail += ". " + notiz
         gruppen.setdefault(x["g"], []).append(f'| {x["n"]} | {beleg} | {kompakt(x["p"])} / {x["e"]} | {co} | {umwelt} | {detail} |')
@@ -429,7 +432,7 @@ def erzeugen(foods):
 | Produkt- und Handelsseiten | {counts['Produkt']+counts['Handel']} |
 | Passende Klimakategorie | {counts['passend']} |
 | Klima-Ersatzwert | {counts['Ersatz']} |
-| Ohne Klimawert | {counts['fehlt']} |
+| Ohne ifeu-Klimawert | {counts['fehlt']} |
 | Mit fünf Umweltwerten | {counts['umwelt']} |
 
 ## Nach Lebensmittelgruppe

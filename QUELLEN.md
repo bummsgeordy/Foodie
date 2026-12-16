@@ -2,7 +2,15 @@
 
 [Zur Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 13. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 16. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+
+## Einstieg und Brotbelag
+
+Geprüft am 16. Dezember 2026. Bei einer Aktualisierung der DGE-Empfehlungen oder des verwendeten Umweltmodells erneut prüfen.
+
+- **Gesundheit.** Die [DGE zu pflanzenbasierter Ernährung, S. 3](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3) fasst Beobachtungen zu Herz-Kreislauf-Erkrankungen und Typ-2-Diabetes zusammen. Die [Metaanalyse zu Typ-2-Diabetes von 2025](https://pubmed.ncbi.nlm.nih.gov/40789787/) unterscheidet nach der Qualität der pflanzlichen Auswahl. Diese Befunde beziehen sich auf Ernährungsweisen. Eine konkrete Risikoreduktion für ein Rezept lässt sich daraus nicht ableiten.
+- **Umwelt.** [Scarborough und Team, 2023](https://pubmed.ncbi.nlm.nih.gov/37474804/) verknüpfen britische Ernährungsdaten mit Ökobilanzen. [Harris und Team, 2020](https://pubmed.ncbi.nlm.nih.gov/31756252/) vergleichen gesündere mit üblichen Ernährungsweisen. Beim Regenwasser ergab sich ein niedrigerer Fußabdruck, beim Oberflächen- und Grundwasser kein eindeutiger Unterschied. Der Vergleich gilt für Ernährungsmuster und lässt sich nicht pauschal auf jeden Austausch übertragen.
+- **Brotbelag.** In der [Originaltabelle der ADEME](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/raw) wurden [Gouda, 12736](https://agribalyse.ademe.fr/app/aliments/12736) und [Hummus, 25621](https://agribalyse.ademe.fr/app/aliments/25621) gegen die vorhandenen AGRIBALYSE-3.2-Profile geprüft. Für Gouda und Hummus gelten 6,37 und 1,11 kg CO₂e/kg sowie 0,861 und 1,27 m³ depriv./kg. Die Werte beschreiben französische Durchschnittsprodukte. Rezepturen, Herkunft und Wasserknappheit am Anbauort können abweichen.
 
 ## Welche Quelle beantwortet welche Frage?
 

@@ -21,7 +21,7 @@
 | Produkt- und Handelsseiten | 21 |
 | Passende Klimakategorie | 25 |
 | Klima-Ersatzwert | 37 |
-| Ohne Klimawert | 57 |
+| Ohne ifeu-Klimawert | 57 |
 | Mit fünf Umweltwerten | 27 |
 
 ## Nach Lebensmittelgruppe
@@ -109,7 +109,7 @@
 | Erbsen, tiefgekühlt | [G760200](https://blsdb.de/food?foodId=38557) | 4,9 / 77 | [1-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Passend |
 | Erbsen, trocken | [G760400](https://blsdb.de/food?foodId=38576) | 23,0 / 311 | [1-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 2,3 | – | Passend |
 | Erbsenmehl | [H710400](https://blsdb.de/food?foodId=38960) | 20,9 / 280 | – | – | Offen |
-| Hummus | [H960000](https://blsdb.de/food?foodId=43318) | 5,9 / 324 | – | – | Offen |
+| Hummus | [H960000](https://blsdb.de/food?foodId=43318) | 5,9 / 324 | – | – | Ohne ifeu-Wert. [Brotbelag · AGRIBALYSE FR](https://agribalyse.ademe.fr/app/aliments/25621) · 1,11 kg CO₂e/kg |
 | Kichererbsen, Dose | [H720902](https://blsdb.de/food?foodId=45895) | 7,5 / 136 | [1-41](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,3 | – | Abtropfgewicht unklar. Nährwerte abgetropft |
 | Kichererbsen, gekocht | [G770432](https://blsdb.de/food?foodId=42409) | 8,4 / 151 | – | – | Offen |
 | Kichererbsen, trocken | [G770400](https://blsdb.de/food?foodId=38579) | 18,6 / 317 | – | – | Offen |
@@ -131,7 +131,7 @@
 | Cheddar, mind. 50 % i. Tr. | [M303700](https://blsdb.de/food?foodId=38618) | 23,0 / 387 | [2-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 6 | – | Hartkäse wie Emmentaler |
 | Feta | [M012200](https://blsdb.de/food?foodId=38002) | 15,7 / 284 | [2-12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 7 | – | Passend. Ballaststoffe unter Nachweisgrenze |
 | Frischkäse · Almette Natur | [Produkt](https://www.almette.de/produkt/almette-natur/) | 5,6 / 263 | [2-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,5 | – | Frischkäse allgemein |
-| Gouda, 48 % i. Tr. | [M402600](https://blsdb.de/food?foodId=38277) | 22,5 / 379 | [2-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,7 | [7-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Käse im Durchschnitt |
+| Gouda, 48 % i. Tr. | [M402600](https://blsdb.de/food?foodId=38277) | 22,5 / 379 | [2-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,7 | [7-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Käse im Durchschnitt. [Brotbelag · AGRIBALYSE FR](https://agribalyse.ademe.fr/app/aliments/12736) · 6,37 kg CO₂e/kg |
 | Halloumi, Grillkäse | [M524500](https://blsdb.de/food?foodId=38648) | 21,5 / 315 | [2-8](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 5,7 | [7-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Käse im Durchschnitt. Für vegetarische Gerichte auf mikrobielles Lab achten. |
 | Hühnerei, roh | [E111100](https://blsdb.de/food?foodId=38141) | 13,2 / 135 | [2-3](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 3 | [7-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Ei, Schalenanteil unberücksichtigt |
 | Joghurt mit Magermilchpulver | [M148300](https://blsdb.de/food?foodId=38605) | 4,2 / 74 | [2-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,7 | – | Naturjoghurt im Becher |

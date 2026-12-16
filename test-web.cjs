@@ -75,8 +75,13 @@ go('','einstieg');
 assert.match($('einstieg').querySelector('h1').textContent,/Ernährung verstehen. Bewusst entscheiden. Genussvoll essen./);
 assert.equal($('learn').querySelectorAll('details').length,6);
 assert.equal($('quickTitle').textContent,'Spaghetti Bolognese');
-assert.match($('quickText').textContent,/4,1 g mehr Ballaststoffe/);
-assert.match($('quickText').textContent,/0,48 kg CO₂e weniger/);
+assert.match(d.querySelector('.whyFood p').textContent,/Gesundheit.*Umwelt/);
+assert.match(d.querySelector('.reasons').textContent,/Typ-2-Diabetes.*Herz-Kreislauf.*Treibhausgase.*Wasserverbrauch/s);
+assert.match($('quickText').textContent,/Hälfte des Rinderhacks.*Sojagranulat/);
+assert.match($('quickMetrics').textContent,/0,48 kg CO₂e weniger/);
+const bars=key=>[...$('quickVisual').querySelectorAll(`[data-metric="${key}"] b`)].map(el=>parseFloat(el.style.width));
+assert.deepEqual(bars('b'),[0,50,100]);
+assert(!$('quickRecipe').open&&!$('quickDetails').open);
 const count=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
 count('quickCount',2);
 assert.match($('quickBasket').textContent,/110\s*g/);assert.match($('quickBasket').textContent,/45\s*g/);
@@ -90,7 +95,22 @@ for(const btn of $('mealChoices').children){
  btn.click();
  for(const level of $('quickLevels').hidden?[]:$('quickLevels').children){
   level.click();check('practice');
-  if(btn.dataset.choice==='1')assert.match($('quickText').textContent,/bleibt offen/);
+  assert.doesNotMatch($('quickText').textContent+$('quickVisual').textContent,/\d|€|Preis|offen|fehlt/);
+  assert.doesNotMatch($('quickBasket').textContent,/€|Preis|Kosten/);
+  assert.deepEqual(bars('b'),[0,50,100]);
+  const [before,half,full]=bars('climate');
+  assert.equal(before,100);assert(half>full&&full>0&&Math.abs(half-(before+full)/2)<.001);
+  const selected=$('quickVisual').querySelector('.swapHeader .chosen').textContent;
+  assert.equal(selected,level===$('quickLevels').lastElementChild?'Ganz':'Hälfte');
+  if(btn.dataset.choice==='1'){
+   assert.match($('quickMetrics').textContent,selected==='Ganz'?/0,16 kg CO₂e weniger/:/0,08 kg CO₂e weniger/);
+   assert.match($('quickMetrics').textContent,/Gouda 6,37.*Hummus 1,11/);
+   assert.equal($('quickMetrics').querySelectorAll('a[href*="agribalyse.ademe.fr/app/aliments/"]').length,2);
+   assert(Math.abs(full-100*1.11/6.37)<.001);
+   assert(Math.abs(bars('water')[0]-100*.861/1.27)<.001);
+   assert(bars('ca')[2]<bars('ca')[0]);
+  }else assert.deepEqual(bars('water'),[]);
+  if(btn.dataset.choice==='3')assert(bars('ca')[2]>bars('ca')[0]&&bars('p')[2]<bars('p')[0]);
  }
 }
 d.querySelector('#mealChoices [data-choice="3"]').click();await Promise.resolve();
@@ -139,10 +159,20 @@ for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
  input('fxRecipe',i);input('fxBlend',j);check('fxMix');check('swapBasket');
  if(j===0)assert.match($('fxMix').textContent,/Unverändert/);
  if(i===1&&j>0){
-  assert.match($('fxMix').textContent,/Für Hummus fehlt ein Klimawert/);
-  assert.doesNotMatch($('fxMix').textContent,/kg CO₂e|0,00 € mehr/);
+  assert.match($('fxMix').textContent,/kg CO₂e weniger .*AGRIBALYSE/);
+  assert.doesNotMatch($('fxMix').textContent,/fehlt ein Klimawert|0,00 € mehr/);
+  assert.doesNotMatch($('swapBasket').textContent,/€|Preis/);
  }
 }
+input('fxRecipe',1);input('fxBlend',50);input('fxOften',2);
+assert.match($('fxMix').textContent,/0,24 kg CO₂e weniger/);
+go(paths.tausch,'tausch');
+for(const [j,id] of [38277,43318].entries())$('swapSel'+j).value=id;
+$('swapM0').value=$('swapM1').value=30;
+input('freq',1);
+assert.match($('swapResult').textContent,/8,2 kg CO₂e weniger.*AGRIBALYSE/);
+$('turnSwap').click();
+assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/);
 go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}

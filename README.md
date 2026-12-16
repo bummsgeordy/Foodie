@@ -2,7 +2,7 @@
 
 **[Website im Browser öffnen](https://foodie.engert.me/)**
 
-Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Die Startseite erklärt, warum eine pflanzenbetonte Auswahl sinnvoll sein kann. Unter [Im Alltag ausprobieren](https://foodie.engert.me/#ausprobieren) kannst du Zutaten ganz oder teilweise tauschen und die Mengen für eine bis sechs Portionen auf einer Einkaufsliste abhaken. [Grundlagen verstehen](https://foodie.engert.me/#wissen) führt über sechs Fragen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
+Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Die Startseite erklärt, warum eine pflanzenbetonte Auswahl sinnvoll sein kann. Unter [Im Alltag ausprobieren](https://foodie.engert.me/#ausprobieren) kannst du Zutaten ganz oder teilweise tauschen und die Mengen für eine bis sechs Portionen auf einer Einkaufsliste abhaken. Bei Bolognese, Curry und Brotzeit zeigen Balken die Nährstoffe und Umweltwirkungen der getauschten Zutaten im direkten Vergleich. [Grundlagen verstehen](https://foodie.engert.me/#wissen) führt über sechs Fragen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
 
 | Hauptthema | Erste Anlaufstellen |
 | --- | --- |
@@ -33,7 +33,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 - [Portionsvergleich](https://foodie.engert.me/vergleichen-portionen.html) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://foodie.engert.me/vergleichen-portionen.html#huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.
 - [Proteinvergleich](https://foodie.engert.me/vergleichen-protein.html) · Wähle drei Zutaten und ein Proteinziel. Die y-Achsen umfassen die eingeblendeten Linien bis zum rechten Rand. Verschiebe die Markierung in einer Grafik oder verwende den Regler. Ein Klick auf das Symbol neben einer Zutat blendet ihre Linie aus. Der Automatikmodus richtet die x-Achse am Ziel aus. Feste Bereiche bis 30, 60 und 140 g halten den Maßstab stabil.
 
-**Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Der Gesamtwert für die Umwelt im Portionsvergleich stammt aus ADEME, AGRIBALYSE® 3.2 (2024). Die Einzelwirkungen lassen sich getrennt ansehen. Die übrigen Klimavergleiche verwenden wie bisher deutsche ifeu-Daten. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
+**Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Der Gesamtwert für die Umwelt im Portionsvergleich stammt aus ADEME, AGRIBALYSE® 3.2 (2024). Die Einzelwirkungen lassen sich getrennt ansehen. Auch der Vergleich von Gouda und Hummus verwendet für beide Beläge AGRIBALYSE. Die Klimawerte des deutschen Modells stammen weiterhin von ifeu. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
 
 ## Preise vergleichen
 
