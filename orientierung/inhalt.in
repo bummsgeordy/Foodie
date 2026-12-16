@@ -1,14 +1,14 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a id="context" href="#start"></a><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
 <nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a></div></nav>
 <div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="#alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
 <button id="fold" type="button">Menü schließen ↑</button>
-<div id="back" class="guideBack" hidden></div></header>
+<nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div></nav></header>
 <main id="main" tabindex="-1">
-<div id="listBack" hidden></div>
+
 <article data-view="start">
 <div class="welcome"><div><h1>Warum es Foodie gibt</h1>
 <p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>
@@ -21,6 +21,7 @@
 <a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden="true">→</span></a>
 </div>
+<p class="projectLinks"><a data-live="autor">Über Foodie</a><a href="#quellen">Quellen</a><a data-live="quellen">Daten und Rechenwege</a></p>
 </article>
 <article data-view="ernaehrung" hidden>
 <h1>Grundlagen der Ernährung</h1>
@@ -62,7 +63,6 @@
 <a class="next" href="#alltag/bolognese/halb"><small>Umsetzung im Alltag</small>Bolognese in drei Varianten kochen und vergleichen →</a>
 </article>
 <article data-view="protein" hidden>
-<div class="path"><a href="#start">Startseite</a> › <a href="#ernaehrung">Grundlagen der Ernährung</a> › <span>Eiweißquellen</span></div>
 <h1>Kann ich Fleisch durch pflanzliches Eiweiß ersetzen?</h1>
 <p>Ja. Entscheidend ist, was stattdessen auf dem Teller landet. In einer Bolognese bleibt die Eiweißmenge mit Sojagranulat fast gleich. Beim Wechsel von Gouda zu Hummus fällt sie bei gleichem Gewicht deutlich niedriger aus. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
 <figure class="photo"><img width="2172" height="724" src="eiweissquellen.webp" alt="Vier pflanzliche Eiweißquellen nebeneinander"><figcaption>Von links nach rechts siehst du rote Linsen, Tofu, Tempeh und Seitan.</figcaption></figure>
@@ -157,9 +157,10 @@
 </article>
 <article data-view="themen" id="explore" hidden></article>
 <article data-view="quellen" hidden>
-<h1>Quellen und Rechenwege</h1>
+<h1>Quellen</h1>
 <p>Hier findest du die Belege zu den vier Kapiteln. Die Rezeptideen sind Vorschläge. Studien, Empfehlungen und die Berechnungen von Foodie beantworten jeweils andere Fragen.</p>
-<p class="small">Stand · 16.12.2026 · <a data-live="quellen">Zum vollständigen Quellenverzeichnis von Foodie</a></p>
+<div class="projectLinks"><a data-live="quellen">Daten und Rechenwege</a><a data-live="atlas">Lebensmitteldaten</a><a data-live="autor">Über Foodie</a></div>
+<p class="small">Stand der Einführungen · 16.12.2026</p>
 <div id="backref" class="jump"></div>
 <h2>Grundlagen</h2><p class="small">Fachprüfung am 16.12.2026 · <a data-live="bedarf">Eiweißrechner mit Quellen</a> · <a data-live="mix">Aminosäuren im Vergleich</a> · <a data-live="ernaehrung">Nährstofftabelle</a></p>
 <section class="ref" id="energie"><h3>[1] Makronährstoffe und Vollkorn</h3>

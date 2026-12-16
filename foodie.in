@@ -1175,18 +1175,15 @@ body:has(#siteSheet[open]){overflow:hidden}
 <main id="contentStart" tabindex="-1">
 <nav id="pageLinks" aria-label="Unterseiten" hidden></nav>
 <section id="einstieg">
+  <h1 id="everydayTitle">Fragen aus dem Alltag</h1>
   <div class="homeGuide">
    <div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
- <h1 id="everydayTitle">Fragen aus dem Alltag</h1>
- <div class="ways" role="group" aria-label="Wie möchtest du einsteigen?">
-  <button type="button" aria-controls="practice" aria-pressed="true">Schneller Vergleich</button>
-  <button type="button" aria-controls="learn" aria-pressed="false">Fragen aus dem Alltag</button>
- </div>
+
  <div id="practice">
   <div id="mealChoices" class="mealChoices" role="group" aria-label="Gericht oder Situation wählen"></div>
   <div class="quickLayout">
    <div class="quickIntro">
-    <h3 id="quickTitle"></h3>
+    <h2 id="quickTitle"></h2>
     <div class="mealChoices" id="quickLevels" role="group" aria-label="Wie viel möchtest du ersetzen?">
      <button type="button" aria-pressed="true">Zur Hälfte tauschen</button><button type="button" aria-pressed="false">Ganz tauschen</button>
     </div>
@@ -1222,9 +1219,14 @@ body:has(#siteSheet[open]){overflow:hidden}
 <button class="toDish" data-quick-meal="3">Mengen fürs Curry auswählen →</button></details>
 <small>Die Beispiele orientieren sich an den <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">DGE-Empfehlungen für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost</a>. Die praktischen Versuche sind Vorschläge von Foodie. Stand 16.12.2026.</small>
 </div>
+ <nav class="ways" aria-label="Passend zum Thema">
+  <a href="#einstieg/ausprobieren" aria-controls="practice" hidden>Schneller Vergleich →</a>
+  <a href="#einstieg/wissen" aria-controls="learn">Fragen aus dem Alltag →</a>
+ </nav>
 </div>
-   <div id="fxEntry"></div>
-<div id="homeWhy" class="whyFood" tabindex="-1">
+   <section id="fxEntry" tabindex="-1"></section>
+<section id="homeWhy" tabindex="-1">
+<div class="whyFood">
     <h2>Warum pflanzenbetont essen?</h2>
     <p>Weil du damit deine Gesundheit unterstützen und die Umwelt entlasten kannst – besonders, wenn du bisher viel Fleisch isst.</p>
    </div>
@@ -1243,7 +1245,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p><b>Wie entsteht die Umweltbilanz?</b> Futter, Anbau, Verarbeitung und Transport spielen eine Rolle. Klima und Flächenbedarf sind zwei Aspekte. Auch Wasserknappheit, Lebensmittelabfälle und Arbeitsbedingungen gehören zur Frage, wie nachhaltig Essen ist.</p>
 <p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt über Tierhaltung und Flächen</a> · <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE über pflanzenbetonte Ernährung</a></p>
 <small>Quellen dieser Einführung geprüft am 16.12.2026. Die Zahlen bei den Gerichten sind Modellrechnungen von Foodie.</small></details>
-
+</section>
    <section id="homeBasics" tabindex="-1">
     <h2>Was empfiehlt die DGE für den Alltag?</h2>
     <p>Pflanzliche Lebensmittel bilden die Grundlage deiner Mahlzeiten. Fleisch, Fisch, Eier oder Milchprodukte können sie ergänzen.</p>
@@ -1295,7 +1297,7 @@ body:has(#siteSheet[open]){overflow:hidden}
   </div>
 </section>
 <section id="start" hidden>
-<div class="hero"><div><h1>Was passt auf deinen Teller?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Welche Zutat am besten passt, hängt von deiner Portion und deinen Zielen für Nährwerte, Klima und Preis ab.</p><div class="entrylinks"><a href="#portionen">Portionen vergleichen</a><a href="#atlas">Alle Lebensmittel</a></div></div><div id="art" aria-hidden="true"></div></div>
+<div class="hero"><div><h1>Was passt auf deinen Teller?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Welche Zutat am besten passt, hängt von deiner Portion und deinen Zielen für Nährwerte, Klima und Preis ab.</p><div class="entrylinks"><a href="#portionen">Portionen vergleichen</a><a href="#atlas">Lebensmitteldaten</a></div></div><div id="art" aria-hidden="true"></div></div>
 <div class="guide">
 <div class="settings panel">
 <label>Wofür suchst du etwas?<select id="role"></select></label><div id="roleMass" class="fine"></div>
@@ -1549,7 +1551,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded"><h2>Die Zubereitungen im Vergleich</h2><div id="cutCompare"></div></div>
 <div class="panel padded" id="cutCare"></div>
 </section>
-<section id="atlas" hidden><h1>Alle Lebensmittel</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Hier findest du alle 119 Lebensmittel mit Nährwerten, Preisen und Quellen sowie Umweltwerten, soweit sie vorliegen.</p><div class="toolbar"><div class="switch" id="views"><button data-view="table" aria-pressed="true"><i data-icon="table"></i>Tabelle</button><button data-view="bars"><i data-icon="bars"></i>Rangliste</button><button data-view="plot"><i data-icon="plot"></i>Diagramm</button></div><button id="csv" class="plain"><i data-icon="download"></i>CSV<span> exportieren</span></button></div>
+<section id="atlas" hidden><h1>Lebensmitteldaten</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Hier findest du alle 119 Lebensmittel mit Nährwerten, Preisen und Quellen sowie Umweltwerten, soweit sie vorliegen.</p><div class="toolbar"><div class="switch" id="views"><button data-view="table" aria-pressed="true"><i data-icon="table"></i>Tabelle</button><button data-view="bars"><i data-icon="bars"></i>Rangliste</button><button data-view="plot"><i data-icon="plot"></i>Diagramm</button></div><button id="csv" class="plain"><i data-icon="download"></i>CSV<span> exportieren</span></button></div>
 <div class="panel database">
 <div class="filters"><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Lebensmittel suchen …" aria-label="Lebensmittel suchen"></label>
 <select id="group" aria-label="Lebensmittelgruppe"><option value="">Alle Gruppen</option><option value="plant">Vegan</option><option value="veg">Vegetarisch</option><option value="cuts">Fleisch, Wurst &amp; Fisch</option><option value="animal">Alle tierischen</option></select>
@@ -2323,9 +2325,9 @@ const sitePages=[
   ]
  ]
 ];
-const referencePages=[["atlas", "Alle Daten", "119 Lebensmittel", "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"], ["quellen", "Quellen", "Belege und Methoden", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"], ["autor", "Über Foodie", "Autor und Arbeitsweise", "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6"]];
+const referencePages=[["atlas", "Lebensmitteldaten", "119 Lebensmittel", "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"], ["quellen", "Daten und Rechenwege", "Belege und Methoden", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"], ["autor", "Über Foodie", "Autor und Arbeitsweise", "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6"]];
 const sectionsByPage={
- einstieg:[['ausprobieren','Schneller Vergleich','homePaths'],['wissen','Fragen aus dem Alltag','homePaths'],['warum','Warum pflanzenbetont essen?','homeWhy'],['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
+ einstieg:[['ausprobieren','Schneller Vergleich','homePaths'],['wissen','Fragen aus dem Alltag','homePaths'],['warum','Warum pflanzenbetont essen?','homeWhy'],['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact'],['ideen','Ideen für den Alltag','fxEntry']],
  teller:[['tagesziel','Tagesziel','dayTarget']],
  umwelt:[['kalender','Saisonkalender','calendar']]
 };
@@ -2709,8 +2711,9 @@ $('einkauf').innerHTML=`<div class="article"><h1>Bewusst einkaufen</h1><p class=
 <h3>Verpackung und Handel</h3><p>Das ovale ${ref('bvl','Identitätskennzeichen')} auf Milchprodukten benennt den zugelassenen Betrieb. Ein „DE“ belegt keine deutsche Rohmilch. Neben dem ${ref('bio','EU-Bio-Logo')} findest du Kontrollstelle und landwirtschaftliche Herkunft, teils nur als EU- oder Nicht-EU-Angabe. Für die Bezahlung der Erzeuger sind andere Informationen nötig. ${ref('fair','Fairtrade')} legt für viele Erzeugnisse Mindestpreise und Prämien fest. Daraus lässt sich kein individueller Lohn ablesen.</p>
 <h3>Preis, Heimweg und Küche</h3><p>Vergleiche <a href="#preise">Schätzpreise und Quellen</a> oder nutze den ${ref('preis','Grundpreis')} und vergleiche die Kosten pro verzehrter Portion. Eine günstige Großpackung lohnt sich nur, wenn du sie aufbrauchst. Plane für angebrochene Packungen eine zweite Mahlzeit. Bündle Einkaufsfahrten, koche mehrere Portionen zusammen und berücksichtige Kühlung sowie Reste. Bei knapper Zeit können Konserven gut passen. Trockene und abgetropfte Ware brauchen unterschiedliche Portionsgewichte.</p>
 <p class="tip"><b>Eine Frage an den Hersteller</b><br>Aus welchen Regionen stammen die Hauptzutaten meiner Charge, wo werden sie verarbeitet und wie überprüfen Sie Bezahlung, Arbeitsschutz und Beschwerdemöglichkeiten bei Ihren Lieferanten?</p></div></div>`;
-$('quellen').innerHTML=`<div class="article"><h1>Quellen &amp; Rechenwege</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Die Quellen zeigen dir, welche Werte gemessen, geschätzt oder aus ähnlichen Lebensmitteln übernommen wurden.</p><p class="fine">Stand 13. Dezember 2026. Die Nährwerte und die Umweltbilanzen stammen aus unterschiedlichen Erhebungen. Eine einzelne Zahl kann weder eine gesunde Ernährung noch faire Arbeit abbilden.</p>
-<div class="panel padded"><h2>Belege nachschlagen</h2><p>Auf GitHub findest du zu jedem Lebensmittel die Nährwertquelle und, soweit vorhanden, die genaue Tabellenzeile der Umweltstudie. Dort kannst du auch die Rechnung für eine ganze Mahlzeit nachvollziehen.</p><p><a href="https://github.com/bummsgeordy/Foodie/blob/main/LEBENSMITTEL.md" target="_blank" rel="noopener noreferrer">Alle 119 Lebensmittel</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md" target="_blank" rel="noopener noreferrer">Rechenbeispiele und Annahmen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md" target="_blank" rel="noopener noreferrer">Quellen zu Gesundheit und Lieferketten</a></p></div>
+$('quellen').innerHTML=`<h1>Daten und Rechenwege</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Die Quellen zeigen dir, welche Werte gemessen, geschätzt oder aus ähnlichen Lebensmitteln übernommen wurden.</p><p class="fine">Datenstand 13. Dezember 2026. Die Nährwerte und die Umweltbilanzen stammen aus unterschiedlichen Erhebungen. Eine einzelne Zahl kann weder eine gesunde Ernährung noch faire Arbeit abbilden.</p>
+<div class="article">
+<div class="panel padded"><h2>Belege nachschlagen</h2><p><a href="#atlas">Lebensmitteldaten</a> · <a href="#einstieg/kapitel/quellen">Quellen zu den vier Kapiteln</a></p><p>Auf GitHub findest du zu jedem Lebensmittel die Nährwertquelle und, soweit vorhanden, die genaue Tabellenzeile der Umweltstudie. Dort kannst du auch die Rechnung für eine ganze Mahlzeit nachvollziehen.</p><p><a href="https://github.com/bummsgeordy/Foodie/blob/main/LEBENSMITTEL.md" target="_blank" rel="noopener noreferrer">Alle 119 Lebensmittel</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md" target="_blank" rel="noopener noreferrer">Rechenbeispiele und Annahmen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md" target="_blank" rel="noopener noreferrer">Quellen zu Gesundheit und Lieferketten</a></p></div>
 <div class="panel padded"><h2>Was wurde geprüft?</h2><p>Die Ausgangsversion enthielt 58 Einträge. Nur fünf verwiesen direkt auf konkrete Produktnährwerte. Alle sechs Grundformeln wurden nachgerechnet. Die aktuelle Auswahl enthält 97 Datensätze aus dem Bundeslebensmittelschlüssel sowie Tempeh und 21 konkrete Produkte. Öffne eine Tabellenzeile für den Einzelnachweis.</p>
 <p>Beispielsweise wurde für Naturtofu der gerundete Ansatz von 15 g Protein und 145 kcal durch 15,51 g und 115 kcal je 100 g aus dem ${link(src(find(37935)),'BLS')} ersetzt. Bei Cheddar gilt eine definierte Fettstufe. Aus pauschalen Schätzungen für Pulver, Snacks und Aufstriche wurden Produktbeispiele. Statt eines unbestimmten Sojaquarks ist eine Sojaalternative nach Skyr-Art ohne Klimawert enthalten. Die Beispiele sind keine Markenempfehlung.</p>
 <div class="summary"><div><b>25</b><small>passende Klimakategorien</small></div><div><b>37</b><small>Klima-Ersatzwerte *</small></div><div><b>57</b><small>ohne ifeu-Klimawert</small></div></div>
@@ -3310,7 +3313,7 @@ const topics=[
 ];
 markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung':route}" ${hSets[route]?`data-heat="${route}"`:''}>${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei bekanntem G6PD-Mangel Ackerbohnen und Fava-Snacks meiden. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
 choose('[data-heat]',e=>{$('hSet').value=e.currentTarget.dataset.heat;$('hGroup').value='start';$('hBase').value='m';heat()},'click');
-$('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Quellen zu den neuen Vergleichen</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
+$('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Daten für die Vergleiche</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
 <p><b>Orientierung pro Tag</b> · ${cite('fiberGoal')} · ${cite('saltGoal')} · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE · Gesättigte Fettsäuren</a>. 10 % der Tagesenergie geteilt durch 9 kcal je Gramm ergeben bei 2.000 kcal rund 22,2 g. Für die Prozentwerte zählt der ungerundete Wert.</p>
 <p><a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/">Fisch und langkettige Omega-3-Fettsäuren</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/alkohol/">Alkohol</a></p>
 <p><a href="#mix">Aminosäuren</a> · ${use('fao','FAO-Muster')} · ${use('diaas','DIAAS-Review')} · ${use('study','Mischungen')} · ${use('calc','DIAAS-Rechner')}</p>
@@ -4431,7 +4434,7 @@ const weightPage=(()=>{
 
 })();
 
-$('quellen').insertAdjacentHTML('beforeend','<div class="panel padded article"><h2>Neu im Dezember 2026</h2><p>Die <a href="#visualisierungen">Visualisierungen</a> nutzen die Portions-, Rezept- und Umweltdaten dieser Website. Die <a href="#abnehmen">Seite zur Gewichtsabnahme</a> führt die Leitlinie und Übersichtsarbeiten am Seitenende auf.</p></div>');
+$('quellen').insertAdjacentHTML('beforeend','<div class="panel padded article"><h2>Weitere Rechenbeispiele</h2><p>Die <a href="#visualisierungen">Visualisierungen</a> nutzen die Portions-, Rezept- und Umweltdaten dieser Website. Auf der <a href="#abnehmen">Seite zur Gewichtsabnahme</a> findest du die Leitlinie und Übersichtsarbeiten.</p></div>');
 
 
 // Der Einstieg nutzt dieselben Portionen und aktuellen Preise wie die Rezeptansicht.

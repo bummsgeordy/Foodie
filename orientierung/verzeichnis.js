@@ -141,6 +141,11 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  }
 }
 const extra=[
+ ...menus.map(m=>['rezepte','gerichte/'+m.slug,m.title,'Rezept in drei Varianten · '+m.time,'']),
+ ['planen','einstieg/ideen','Was möchtest du heute verändern?','Einstiege zu häufigen Fragen rund ums Essen.',''],
+ ['mikro','ersatz/drinks','Haferdrink und Sojadrink','Nährstoffe beider Drinks bei gleichem Gewicht vergleichen.',''],
+ ['gewicht','beratung/kraft','Muskelerhalt besprechen','Eine Frage zum Krafttraining für den nächsten Termin.',''],
+ ['einkaufen','atlas/preise','Lebensmitteldaten nach Preis','Produkte nach dem Preis für die gleiche Eiweißmenge ordnen.',''],
  ['formen','einstieg/grundlagen','Was empfiehlt die DGE für den Alltag?','Lebensmittelauswahl bei Mischkost.',''],
  ['formen','einstieg/warum','Warum pflanzenbetont essen?','Gesundheit und Umwelt im Vergleich.',''],
  ['protein','einstieg/zutaten','Welche Alternativen zu Fleisch gibt es?','Linsen, Tofu, Tempeh und Seitan.',''],
@@ -149,7 +154,7 @@ const extra=[
  ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
- ['planen','teller/dayTarget','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
+ ['planen','teller/tagesziel','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
  ['makro','ernaehrung/heat','Welche Nährstoffe stecken wo?','Je kräftiger die Farbe, desto höher der Wert in derselben Spalte.','g','heat'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
  ['protein','bedarf/prCalories','Was bedeuten Energieanteile in Gramm?','Ändere die Tagesenergie und lies die Eiweißmenge für den Beispielanteil ab.','r','prCalories'],
@@ -166,6 +171,12 @@ const extra=[
 for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
 }
+// Auch die Hintergrundseiten sind reguläre Such- und Navigationsziele.
+const project=[
+ ['autor','Über Foodie','Idee, Redaktion, Unabhängigkeit und Datenschutz'],
+ ['quellen','Daten und Rechenwege','Messwerte, Schätzungen, Formeln und Methoden']
+];
+for(const [dest,title,desc] of project)entries.set(dest,{dest,title,desc,topics:[],project:true});
 const rows=[...entries.values()];
 entries.get('einstieg/ausprobieren').img=icon('gerichte');
 entries.get('einstieg/gerichte').img=icon('kochen');
@@ -266,14 +277,16 @@ function collection(view,filter){
  main.classList.toggle('compactList',compactList&&graphic);
  main.innerHTML='<div class="intro">'+(graphic?'<button id="mode" type="button">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
  (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
- '<div id="directory"></div>'+(topic?'<div class="endlinks">'+A('autor','Über Foodie')+A('quellen','Daten und Rechenwege')+'</div>':'');
+ '<div id="directory"></div>';
  function show(){
   const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
   function match(r,g){
-   const text=normalize([titles[groups[g].k],groups[g].label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
+   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
    return words.every(w=>text.includes(w));
   }
-  $('directory').innerHTML=Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
+  const projectLinks=topic&&!filter?rows.filter(r=>r.project&&match(r,'')).map(r=>'<a data-entry href="'+site(r.dest)+'">'+r.title+'</a>').join(''):'';
+  const section=projectLinks?'<section class="projectIndex"><h2>'+A(chapter('quellen'),'Quellen und Projekt →')+'</h2><div class="subject">'+projectLinks+'</div></section>':'';
+  $('directory').innerHTML=section+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
    const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
     (filter?within(k):list.filter(r=>r.k===k)).map(item).join('');
    return html?'<section><h2>'+A(chapter(k),chapters[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
@@ -365,7 +378,7 @@ function weightView(part){
  if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(chapter('gesundheit')+'/wohlbefinden','Zur Sättigung'));
  const lines=refs.split(' ').map(key=>link(external[key][1],external[key][0])).join(' ');
  sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Geprüft am 16.12.2026</p>'+lines+
-   A(chapter('quellen')+'/'+(part==='portion'?'diabetesbeleg':'gewichtbeleg'),'Einordnung und weitere Belege')+A('quellen','Daten und Methoden');
+   A(chapter('quellen')+'/'+(part==='portion'?'diabetesbeleg':'gewichtbeleg'),'Einordnung und weitere Belege')+A('quellen','Daten und Rechenwege');
 }
 
 
@@ -392,7 +405,7 @@ window.foodChart=slug=>{
  const pos=charts.indexOf(r);
  const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
  pager.innerHTML=A(adjacent(-1).dest,'← '+adjacent(-1).title)+A(adjacent(1).dest,adjacent(1).title+' →')+
- '<div id="related">'+(slug==='salz'?A('wirkung/blutdruck','Salz und Blutdruck →')+A('visualisierungen/belag','Salz im Belag →'):slug==='belag'?A('wirkung','Studie zur KHK →')+A('visualisierungen/salz','Salz im Gericht →'):'')+A(group(r.k,r.g),'Zum Thema '+groups[r.g].label+' →')+A(chapter('grafiken')+'/'+r.k,'Grafiken zu '+chapters[r.k]+' →')+A('quellen','Quellen und Methoden →')+'</div>';
+ '<div id="related">'+(slug==='salz'?A('wirkung/blutdruck','Salz und Blutdruck →')+A('visualisierungen/belag','Salz im Belag →'):slug==='belag'?A('wirkung','Studie zur KHK →')+A('visualisierungen/salz','Salz im Gericht →'):'')+A(group(r.k,r.g),'Zum Thema '+groups[r.g].label+' →')+A(chapter('grafiken')+'/'+r.k,'Grafiken zu '+chapters[r.k]+' →')+A('quellen','Daten und Rechenwege →')+'</div>';
 };
 function jump(r){
  if(!r?.target)return false;
@@ -403,5 +416,10 @@ function jump(r){
  reveal(box);
  return true;
 }
-return {views,entries,groups,collection,badge,jump,weightView};
+// Der direkte Weg durchs Kapitel enthält auch die vertiefenden Werkzeuge des Verzeichnisses.
+function toolsFor(g,items){
+ const additions=extra.filter(([topic,key])=>topic===g&&!key.startsWith(chapter(''))).map(([,key,title,desc])=>[key,title,desc]);
+ return items.concat(additions);
+}
+return {views,entries,groups,collection,badge,jump,weightView,toolsFor};
 })();

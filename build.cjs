@@ -15,8 +15,9 @@ const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
+ .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
- .replace("history.replaceState(null,'','#preise')","history.replaceState(null,'',urlOf('#preise'))")
+ .replace("history.replaceState(null,'','#preise')","history.replaceState(history.state,'',urlOf('#preise'))")
  .replace("if(link.hash===hash)","if(hashOf(link)===hash)")
  .replace("function route(){","function route(){\n updateAddress();")
  .replace("src='portionen-'","src=homeURL.href+'portionen-'")

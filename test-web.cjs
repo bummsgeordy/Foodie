@@ -104,7 +104,7 @@ assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Warum es
 assert.equal(guide.querySelectorAll('.door').length,4);
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
-assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,7);
+assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,10);
 for(const a of guide.querySelectorAll('[data-tools] a')){
  assert.equal(a.origin,w.location.origin);
  assert.equal(a.target,'',a.href);
@@ -144,15 +144,52 @@ guide.querySelector('#explore a[href$="proteinmix"]').click();
 assert.equal(current(),'visualisierungen');
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal($('vxFilters').querySelector('.vxPrimary [data-v]').dataset.v,'x');
-assert.equal(guide.querySelector('#back a').textContent,'← Grafiken');
+assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
 assert.equal(entries().length,27);
 assert.equal(new Set(itemKeys()).size,27);
 const calculators=itemKeys();
 menu()[3].click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,81);
+assert.equal(topics.size,92);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
+// Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
+const routeKey=a=>a.pathname+a.hash;
+for(const [id,path] of Object.entries(paths)){
+ if(id==='einstieg'||id==='visualisierungen')continue; // Startseite und die Grafikübersicht sind Hauptmenüpunkte.
+ assert(topics.has(routeKey(new URL(path,root))),id);
+}
+for(const a of guide.querySelectorAll('footer [data-live],[data-tools] a')){
+ assert(topics.has(routeKey(a)),a.href);
+}
+for(const id of ['autor','quellen','atlas']){
+ const link=guide.querySelector('[data-view="quellen"] [data-live="'+id+'"]');
+ assert(link&&topics.has(routeKey(link)),id);
+}
+for(const id of ['autor','quellen']){
+ const search=guide.querySelector('#search');
+ search.value=$(id).querySelector('h1').textContent;
+ search.dispatchEvent(new w.Event('input'));
+ const a=entries().find(el=>el.pathname===new URL(paths[id],root).pathname);
+ assert(a,id);
+ const origin=w.location.href;
+ a.click();
+ assert.equal(current(),id);
+ assert.equal(guide.querySelector('#back .previous').href,origin);
+ assert.equal(guide.querySelector('#trail a').hash,'#kapitel/quellen');
+ assert.equal(guide.querySelector('#trail span').textContent,search.value);
+ go('#kapitel/themen','einstieg');
+}
+for(const key of ['ausprobieren','wissen','ideen','warum','grundlagen','zutaten','gerichte','folgen']){
+ const target=entries().find(a=>a.hash==='#'+(key==='gerichte'?'abschnitt-':'')+key);
+ assert(target,key);
+ const label=target.firstChild.textContent;
+ target.click();
+ assert.equal($('everydayTitle').textContent,label,key);
+ assert.equal(d.querySelectorAll('.homeGuide>:not([hidden])').length,1,key);
+ assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),new URL(target.href).searchParams.get('von').split('/')[1]);
+ go('#kapitel/themen','einstieg');
+}
 guide.querySelector('#search').value='Getränkerechner';
 guide.querySelector('#search').dispatchEvent(new w.Event('input'));
 assert.equal(entries().length,1);

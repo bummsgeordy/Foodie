@@ -1515,7 +1515,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #ernaehrung .heatPanel .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:10px;background:#f5f7f9}
 #ernaehrung .heatPanel select{width:100%;max-width:100%;text-overflow:ellipsis}
 #einstieg .homeGuide{max-width:980px;margin:auto}
-#einstieg .ways button{font-size:clamp(14px,3.8vw,16px);min-height:44px}
+#einstieg .ways a{font-size:clamp(14px,3.8vw,16px);min-height:44px}
 #einstieg #learn{background:white;border:0;padding:0}
 #einstieg #learn details{background:white;border:0;border-bottom:1px solid #dfe4e7;border-radius:0;padding-inline:0}
 #einstieg #learn summary{color:#1c303c}
@@ -1656,3 +1656,92 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
  #abnehmen [data-example=portion] #wdIndex button{padding-block:10px}
  #abnehmen #wdMath .wdDose{font-size:14px}
 }
+
+/* Gemeinsame Werte werden über #orientation auch an die Kapitel vererbt. */
+:root{
+ --food-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --food-ink:#1c2731;--food-body:#28333c;--food-muted:#53606b;--food-link:#10594d;
+ --food-line:#dfe4e7;--food-pale:#f5f7f9;
+ --food-title:clamp(1.65rem,3.8vw,2.24rem);
+ --food-heading:clamp(1.25rem,2.45vw,1.41rem);
+ --food-text:clamp(1rem,2vw,1.0625rem);
+ --food-gutter:24px;--food-top:27px;
+}
+@media(max-width:740px){:root{--food-gutter:17px;--food-top:18px}}
+@media(max-width:360px){:root{--food-gutter:14px}}
+body.hasGuide,body:has(.staticNav){
+ --ink:var(--food-ink);--green:var(--food-link);--accent:var(--food-link);
+ --line:var(--food-line);--soft:var(--food-pale);--muted:var(--food-muted);
+ background:white;color:var(--food-body);font:var(--food-text)/1.53 var(--food-font)
+}
+#contentStart,#contentStart *,body.hasGuide dialog,body.hasGuide dialog *{font-family:var(--food-font)!important}
+body.hasGuide #pageFrame,body:has(.staticNav) #contentStart{
+ margin:0 auto;width:100%;max-width:948px;padding-inline:var(--food-gutter)
+}
+body.hasGuide #contentStart>section{padding-top:var(--food-top)}
+#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden])))){max-width:740px;margin-inline:auto}
+body #contentStart>section h1,body #contentStart #everydayTitle,body #contentStart #dIntro h1{
+ font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
+ color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px
+}
+body #contentStart>section :is(h2,h3){letter-spacing:-.02em;line-height:1.24;font-weight:660}
+body #contentStart>section :is(h2,h3):not(.wdSum *,.vxtop *){color:var(--food-ink)}
+body #contentStart>section h2{font-size:var(--food-heading)}
+body #contentStart>section h3{font-size:1.1rem}
+body.hasGuide #contentStart>section .oneLine,body #contentStart #dIntro p{
+ font-size:var(--food-text);line-height:1.53;color:var(--food-body);padding:0;margin:0 0 16px;
+ font-weight:400;background:none;border:0;max-width:71ch
+}
+#contentStart .oneLine>b:first-child,#contentStart .hero .eyebrow{display:none}
+body #contentStart #start .hero{background:none;border:none;padding:0;min-height:0;margin:0;color:var(--food-body)}
+body #contentStart .hero img{border-radius:10px}
+#contentStart :is(.panel,.fxCard,.wdBox,.fxChoice,.quickLayout>section,.fxHighlight,details){
+ border-color:var(--food-line);border-radius:10px;box-shadow:none
+}
+body #contentStart :is(.pageTry,.fxNotice,.note,.tip,.homeVegan,.fxHighlight){
+ background:var(--food-pale);color:var(--food-body);border:0;border-radius:10px;padding:14px;line-height:1.5
+}
+body #contentStart .pageTry h2{margin:0;font-size:1.1rem}
+body #contentStart :is(select,input:not([type=range]),textarea){border-color:#c3cfd5;color:var(--food-ink);accent-color:var(--food-link)}
+body #contentStart :is(select,button,input:not([type=range])){border-radius:8px}
+body #contentStart :is(.article,.fxCard,.fxSources,p,.homeGuide) a:not([class]),body #contentStart summary{color:var(--food-link);text-underline-offset:.2em}
+body #contentStart>section>.fxSources{margin:30px 0 0;border-top:1px solid var(--food-line);padding:18px 0 0;color:var(--food-muted);background:white;line-height:1.5;font-size:.92rem}
+body #contentStart>section>.fxSources h2{font-size:1.13rem;margin:0 0 8px}
+body #contentStart>section>.fxSources a{color:var(--food-link);text-underline-offset:.2em}
+body #contentStart :is(#autor .fxSplit,#autor .fxCard,#quellen .article,#quellen .article>.panel){
+ display:block;border:0;padding:0;margin:0;background:white;box-shadow:none
+}
+body #contentStart :is(#autor,#quellen) :is(.fxCard,.article,.panel,p:not(.fine)){font-size:var(--food-text);color:var(--food-body);line-height:1.53}
+body #contentStart :is(#autor,#quellen) p{max-width:71ch;margin:0 0 11px;text-wrap:pretty}
+body #contentStart :is(#autor,#quellen) h2{margin:27px 0 10px}
+body #contentStart :is(#autor,#quellen) :is(.fine,small){color:var(--food-muted);font-size:.91rem}
+body #contentStart .projectLinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block:22px}
+#einstieg .homeGuide>section{margin:0;padding:0;border:0}
+#einstieg .homeGuide>section>h2:first-child,#homeWhy>.whyFood>h2,#einstieg .ways [hidden]{display:none}
+#einstieg .homeGuide>[hidden],#einstieg #homePaths>[hidden]{display:none!important}
+#einstieg .ways{display:flex;margin:22px 0 0;gap:12px;border:0}
+#einstieg .ways button{padding:5px 0;background:none;color:var(--food-link);border:0;text-decoration:underline;text-underline-offset:.2em;font-size:1rem}
+#einstieg .mealChoices button{color:var(--food-ink);border-color:#c3cfd5;background:white}
+#einstieg .mealChoices button[aria-pressed=true]{color:white;background:var(--food-link);border-color:var(--food-link)}
+#einstieg #quickTitle{margin-block:18px 12px}
+#einstieg .knowledge details{border:0;border-bottom:1px solid var(--food-line);background:white;padding:13px 0;border-radius:0}
+#einstieg .knowledge summary{font-weight:600;line-height:1.4}
+
+/* Die Illustration belegt eine eigene Spalte, auch bei vergrößerter Schrift. */
+body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:16px;align-items:center;margin-bottom:16px}
+#contentStart #start .hero>div:first-child{max-width:none}
+#contentStart #start .hero h1{min-height:0;display:block}
+#contentStart #start .hero #art{position:static;transform:none;width:100%;max-width:none}
+@media(max-width:720px){
+ #contentStart #start .hero>div:first-child{display:contents}
+ #contentStart #start .hero #art{grid-column:2;grid-row:1}
+ #contentStart #start .hero :is(.oneLine,.entrylinks){grid-column:1/-1}
+ #contentStart #start .hero :is(h1,.oneLine){margin:0}
+}
+#contentStart h1[tabindex="-1"]:focus{outline:none}
+#contentStart #einstieg .knowledge details{margin:0}
+#contentStart #einstieg .knowledge details summary{background:white;color:var(--food-ink);padding-inline:0}
+#contentStart #einstieg .knowledge details summary::after,#contentStart .priceMath,#contentStart .toolbar .switch,#contentStart .database th{background:var(--food-pale);color:var(--food-body)}
+#contentStart .database :is(th,td){border-color:var(--food-line)}
+#contentStart :is(#dishTabs a,.entrylinks a,.toDish){border-radius:8px}
+#contentStart :is(#dishTabs a[aria-current],.entrylinks a:first-child){background:var(--food-link);border-color:var(--food-link);color:white}

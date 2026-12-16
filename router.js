@@ -22,14 +22,24 @@ function shareURL(){
  const view=urlOf(foodLocation.hash);
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }
-function visit(hash,replace=false){
- const url=urlOf(hash);
- if(location.href!==url.href)history[replace?'replaceState':'pushState'](null,'',url);
+// Herkunft und Lesestelle gehören zum einzelnen Verlaufseintrag, nicht zur Zielseite.
+function visitURL(url,extra={},replace=false){
+ if(location.href!==url.href){
+  if(replace)history.replaceState({...history.state,...extra},'',url);
+  else{
+   const previous=location.href;
+   history.replaceState({...history.state,readingY:scrollY,...window.foodReading?.()},'',previous);
+   history.pushState({previous,previousTitle:document.title,...extra},'',url);
+  }
+ }
  route();
+}
+function visit(hash,replace=false){
+ visitURL(urlOf(hash),{},replace);
 }
 function updateAddress(){
  const hash=foodLocation.hash;
- if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))history.replaceState(null,'',urlOf(hash));
+ if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))history.replaceState(history.state,'',urlOf(hash));
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href=new URL(paths[hash.slice(1).split('/')[0]],publicURL);
 }
@@ -48,9 +58,13 @@ document.addEventListener('click',e=>{
  const url=new URL(a.href);
  if(url.origin!==location.origin||(!byPath.has(url.pathname)&&location.protocol!=='file:'))return;
  const hash=hashOf(url);
- if(hash){e.preventDefault();visit(hash)}
+ if(hash){e.preventDefault();visitURL(url)}
 });
-window.addEventListener('popstate',()=>route());
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('popstate',()=>{
+ route();
+ if(history.state?.readingY!=null)window.restoreReading?.(history.state);
+});
 new MutationObserver(records=>{
  for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
 }).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});

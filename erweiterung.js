@@ -204,7 +204,7 @@ function selectPath(learn){
 function showPath(learn){
  $('learn').hidden=!learn;
  $('practice').hidden=learn;
- for(const btn of document.querySelectorAll('.ways button'))btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-controls')===(learn?'learn':'practice')));
+ for(const a of document.querySelectorAll('.ways a'))a.hidden=a.getAttribute('aria-controls')===(learn?'learn':'practice');
 }
 function cookTip(i,t){
  const original=t<1,plant=t>0;
@@ -281,14 +281,9 @@ function chooseQuick(i){
 }
 $('mealChoices').onclick=e=>{if(e.target.dataset.choice!=null)chooseQuick(+e.target.dataset.choice)};
 Array.from($('quickLevels').children).forEach((btn,j)=>btn.onclick=()=>{quickRatio=(j+1)/2;quickDraw()});
-for(const btn of document.querySelectorAll('.ways button'))btn.onclick=()=>{
- selectPath(btn.getAttribute('aria-controls')==='learn');
- btn.focus({preventScroll:true});
-};
 for(const btn of document.querySelectorAll('.toDish'))btn.onclick=()=>{
  selectPath(false);quickRatio=.5;chooseQuick(+btn.dataset.quickMeal);
  $('mealChoices').querySelector('[aria-pressed=true]').focus({preventScroll:true});
- $('homePaths').scrollIntoView({block:'start'});
 };
 renderers.einstieg=quickDraw;
 const swapNext=[
@@ -566,15 +561,19 @@ $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQui
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
 const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
+ if(id==='autor'){
+  $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';
+  continue;
+ }
  const keys=(sourceList[id]||oldSources[id]||'mri ifeu').split(' ');
  const el=$(id);
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${['bedarf','mix','ernaehrung','vergleich','ersatz'].includes(id)?'<p>Grundlagen und Rechenwege geprüft am 16.12.2026 · <a href="#einstieg/kapitel/quellen">Belege im Kapitel Ernährung</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 16.12.2026 · <a href="#einstieg/kapitel/gesundheit">Gesundheit im Überblick</a></p>':''}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
-for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
+for(const id of ['abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
  const source=$(id).querySelector('.fxSources'),urls=new Set([...source.querySelectorAll('a')].map(a=>a.href));
  for(const a of $(id).querySelectorAll('p a[href^="https://"]')){
   if(a.closest('details,.fxSources,table,.pageTry')||!a.textContent.trim())continue;
