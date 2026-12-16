@@ -3,7 +3,7 @@
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/foodie.in','utf8');
-assert.match(html,/<h1>Warum <span>Foodie[?]<[/]span><[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
+assert.match(html,/<h1>Ernährung verstehen[.] <br>Bewusst entscheiden[.] <br><span>Genussvoll essen[.]<[/]span><[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
 for(const id of ['diet','group']){
  const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
  assert.ok(options.includes('<option value="plant">Vegan</option>'));
@@ -81,7 +81,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  mapButton.onclick();assert.equal(mapPanel.hidden,false);
  mapButton.onclick();assert.equal(mapPanel.hidden,true);
  assert.equal(sitePages.length,6);
- assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','alltag','start','ernaehrung','abnehmen','umwelt']);
+ assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','alltag','start','ernaehrung','gesundheit','umwelt']);
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
  assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(routeNames.sort()));
  assert.equal(pageIndex.size,34);
@@ -90,7 +90,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.equal(pageIndex.get('vergleich').group[0],'start');
  assert.equal(pageIndex.get('teller').group[0],'start');
  assert.equal(pageIndex.get('preise').group[0],'alltag');
- assert.equal(document.title,'Foodie · Pflanzenbetont essen');
+ assert.equal(document.title,'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.');
 
  assert.match($('homeResult').innerHTML,/Spaghetti Bolognese/);
  for(const d of menus){

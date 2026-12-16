@@ -61,6 +61,11 @@ async function run(){
  const el=document.querySelector('main>section:not([hidden])');
  if(el?.id!==id||!el.querySelector('h1'))throw Error('Abschnitt fehlt: '+id+' / '+el?.id);
  const copy=el.cloneNode(true);
+ // Die statische Startseite enthält auch die Wissensfragen, jedoch keine inaktiven Schalter.
+ if(id==='einstieg'){
+  copy.querySelector('#learn').hidden=false;
+  copy.querySelectorAll('.ways,#mealChoices,#quickLevels,#quickJump,.toDish').forEach(n=>n.remove());
+ }
  const controls=el.querySelectorAll('select');
  copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
  copy.querySelectorAll('[hidden],.rememberBox,dialog,script').forEach(n=>n.remove());

@@ -1,16 +1,16 @@
-# Foodie · Pflanzenbetont essen
+# Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.
 
 **[Website im Browser öffnen](https://foodie.engert.me/)**
 
-Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Acht Einstiegsfragen führen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
+Foodie verbindet gesunde Ernährung, Alltag, Umwelt und gesellschaftliche Fragen. Die Startseite erklärt, warum eine pflanzenbetonte Auswahl sinnvoll sein kann. Unter [Im Alltag ausprobieren](https://foodie.engert.me/#ausprobieren) kannst du Zutaten ganz oder teilweise tauschen und die Mengen für eine bis sechs Portionen auf einer Einkaufsliste abhaken. [Grundlagen verstehen](https://foodie.engert.me/#wissen) führt über sechs Fragen zu den passenden Beispielen. Das Verzeichnis „Alle Themen“ lässt sich nach Stichworten durchsuchen.
 
 | Hauptthema | Erste Anlaufstellen |
 | --- | --- |
-| [Start](https://foodie.engert.me/) | Acht Fragen, Grundlagen, Rezeptvergleich |
+| [Start](https://foodie.engert.me/) | Einstieg, Einkaufsliste, Grundlagen, acht weitere Fragen und Rezeptvergleich |
 | [Alltag](https://foodie.engert.me/alltag.html) | Situationen, kleine Veränderungen, Rezeptideen, Zubereitung, Wochenbudget und Preise |
 | [Vergleichen](https://foodie.engert.me/vergleichen.html) | Zutaten, Tausch, Mahlzeit, Tagespaare, 19 interaktive Visualisierungen und Portionsvergleiche |
-| [Grundlagen](https://foodie.engert.me/grundlagen.html) | Nährstoffe, Eiweißbedarf, Gesundheit, Evidenz, Beratung und Lebenssituationen |
-| [Abnehmen](https://foodie.engert.me/abnehmen.html) | Sättigung, Energiebilanz, dynamische Orientierung, Muskelerhalt, Gewicht halten |
+| [Grundlagen](https://foodie.engert.me/grundlagen.html) | Nährstoffe, Eiweißbedarf, Evidenz und Lebenssituationen |
+| [Ernährung & Gesundheit](https://foodie.engert.me/grundlagen-gesundheit.html) | Alltag, Beratung, Abnehmen, Sättigung, Muskelerhalt und Gewicht halten |
 | [Umwelt & Gesellschaft](https://foodie.engert.me/umwelt.html) | Umweltbilanz, Saison, Tierwohl, Lieferketten und One Health |
 
 Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.

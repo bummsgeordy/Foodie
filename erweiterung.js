@@ -62,10 +62,10 @@ const pageFx=(id,title,answer,content,src,next,draw)=>{
  $('contentStart').append(el);
  intro[id]=answer;sourceList[id]=src;
  el.innerHTML=`<div class="eyebrow">${pageIndex.get(id).group[1]}</div><h1>${title}</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>${answer}</p>${content}<div class="pageTry"><h2>Zum Ausprobieren</h2>${fxLink(...next)}</div>`;
- if(draw){renderers[id]=draw;el.addEventListener('input',()=>draw())}
+ if(draw){renderers[id]=draw;el.addEventListener('input',e=>{if(!e.target.closest('#swapBasket'))draw()})}
 };
 const outFx=id=>`<div id="${id}" class="fxOut" aria-live="polite"></div>`;
-const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['klein','Wie esse ich gesünder?','An einer vertrauten Mahlzeit anfangen'],['ersatz/hack','Wie esse ich weniger Fleisch?','Was beim Tauschen mitwechselt'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
+const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['einstieg/wissen','Wie esse ich gesünder?','Grundlagen für den Alltag'],['klein/bolognese','Wie esse ich weniger Fleisch?','Mit der halben Menge anfangen'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
 $('fxEntry').innerHTML=`<h2>Was möchtest du heute verändern?</h2><div class="fxChoices">${directions.map(([id,label,desc],i)=>`<a href="#${id}" class="fxChoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${[sitePages[1][3],'M3 19h6v-6h6V7h6M16 3h5v5','M4 8h16l-4-4M20 16H4l4 4',sitePages[4][3],'M4 20V9m8 11V4m8 16v-7','M21 7H3v13h18ZM3 7l14-4v4M21 12h-6v4h6',sitePages[5][3],sitePages[2][3]][i]}"/></svg><strong>${label}</strong><small>${desc} →</small></a>`).join('')}</div><div class="fxQuick">${fxLink('start','Zutaten finden')}${fxLink('gerichte','Rezeptideen')}${fxLink('visualisierungen','Visualisierungen')}</div><p class="fine">Im Zutatenfinder startet „Balance“ mit mehreren Kriterien. Ein Schwerpunkt verändert die Reihenfolge. Was dir bei Gesundheit, Umwelt, Genuss und Preis wichtig ist, entscheidest du.</p>`;
 const scenes=['Arbeit ohne Kühlschrank','Tankstelle','Bahnhof & Bäckerei','Supermarkt ohne Küche','Büro mit Kühlschrank','Kantine','Lieferdienst','Keine Lust zu kochen','Nur fünf Minuten'];
 const plate=[
@@ -82,13 +82,39 @@ const plate=[
  ['Schnelle Gemüsepfanne',[[37935,150],[38557,150],[38211,80],[38746,10],[38110,80]],'Tofu anbraten. TK-Erbsen und Möhren nach Packungshinweis durchgaren. Brot dazu essen.',[7],false,false,15],
  ['Soja, Brot und Obst',[[38581,200],[38110,100],[38147,150],[38563,20]],'Eine ungekühlt haltbare Einzelpackung Sojadrink erst zum Essen öffnen. Brot, Apfel und Mandeln dazu.',[0,1,2,3,4,7,8],true,true,2]
 ];
-pageFx('alltag','Was kann ich jetzt essen?','Wähle deinen Ort und schau, welche Mahlzeit mit den Dingen vor Ort klappt.',`<div class="fxSplit"><div class="fxCard"><h2>Deine Pause</h2>${optsFx('fxScene','Wo bist du?',scenes)}${optsFx('fxDiet','Ernährungsweise',['Alle','Vegetarisch','Vegan'])}<div class="fxCheck">${['Ohne Kühlung','Ohne Besteck','Bis 5 Minuten'].map((t,i)=>`<label><input id="fxCheck${i}" type="checkbox"> ${t}</label>`).join('')}</div><button id="fxClear" type="button">Filter zurücksetzen</button></div><figure><img src="brotzeit.webp" width="1050" height="700" alt="Brot mit Erdnussmus, Apfel, Möhre und Wasser am Schreibtisch"><figcaption>Brotzeit für die Arbeit · KI-Illustration</figcaption></figure></div>${outFx('fxPlates')}<p class="fine">Beispiele für Erwachsene. Prüfe Allergene, Zutaten und Kühlung auf der Packung. Brot und Brötchen können tierische Zutaten enthalten. Restaurantportionen sind Modellrezepte. Wasser passt zu allen Vorschlägen.</p>`,'dge hygiene mri',['klein','Ein vertrautes Gericht verändern'],()=>{
- const s=ix('fxScene'), chosen=plate.filter(([t,l,how,at,c,b,m])=>at.includes(s)&&(!ix('fxDiet')||l.every(([id])=>!find(id).animal||ix('fxDiet')===1&&[38683,38285].includes(id)))&&[c,b,m<=5].every((v,i)=>!$('fxCheck'+i).checked||v)).slice(0,3);
- $('fxPlates').innerHTML=chosen.length?`<h2>${scenes[s]}</h2><p>Die Kosten gelten für die verbrauchten Zutaten zu geschätzten Supermarktpreisen. Verkaufspreise vor Ort können deutlich abweichen.</p>`+grid(chosen.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<br><strong class="fxResult">${stats(l)}</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`])):'<p class="fxNotice">Für diese Kombination fehlt ein passender Vorschlag. Für eine mitgebrachte Mahlzeit wähle „Arbeit ohne Kühlschrank“ oder entferne einen Filter.</p>';
+const conditions=['Ohne Kühlung','Ohne Besteck','Bis 5 Minuten'];
+pageFx('alltag','Was kann ich jetzt essen?','Wähle deine Situation für passende Ideen.',`
+<div class="scenePicker">${optsFx('fxScene','Was passt gerade?',scenes)}
+<details id="sceneSettings"><summary id="sceneSummary">Ernährungsweise und Filter</summary>
+${optsFx('fxDiet','Ernährungsweise',['Alle','Vegetarisch','Vegan'])}
+<div class="fxCheck">${conditions.map((t,i)=>`<label><input id="fxCheck${i}" type="checkbox"> ${t}</label>`).join('')}</div>
+<button id="fxClear" type="button">Filter zurücksetzen</button></details></div>
+${outFx('fxPlates')}
+<p class="fine">Schätzpreise für verbrauchte Zutaten im Supermarkt. Vor Ort können Preise abweichen. Beispiele für Erwachsene. Prüfe Allergene, Zutaten und Kühlung auf der Packung. Brot und Brötchen können tierische Zutaten enthalten. Restaurantportionen sind Modellrezepte.</p>
+<figure id="sceneArt"><img src="brotzeit.webp" loading="lazy" width="1050" height="700" alt="Brot mit Erdnussmus, Apfel, Möhre und Wasser am Schreibtisch"><figcaption>Brotzeit für die Arbeit · KI-Illustration</figcaption></figure>`,'dge hygiene mri',['klein','Ein vertrautes Gericht verändern'],()=>{
+ const s=ix('fxScene'),diet=ix('fxDiet'),checked=conditions.map((_,i)=>$('fxCheck'+i).checked);
+ const available=plate.filter(([,l,,at])=>at.includes(s)&&(!diet||l.every(([id])=>!find(id).animal||diet===1&&[38683,38285].includes(id))));
+ const supports=([,,,,cold,tools,min])=>[cold,tools,min<=5];
+ const compatible=row=>supports(row).every((v,i)=>!checked[i]||v);
+ const chosen=available.filter(item=>compatible(item));
+ const labels=conditions.filter((_,i)=>checked[i]);
+ if(diet)labels.unshift($('fxDiet').selectedOptions[0].textContent);
+ $('sceneSummary').textContent=labels.length?'Filter · '+labels.join(' · '):'Ernährungsweise und Filter';
+ $('sceneArt').hidden=!chosen.includes(plate[0]);
+ const cards=items=>grid(items.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<strong class="fxResult">${stats(l)} · Schätzpreis</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`]));
+ if(chosen.length){
+  $('fxPlates').innerHTML=cards(chosen.slice(0,3))+(chosen.length>3?`<details><summary>Weitere Ideen (${chosen.length-3})</summary>${cards(chosen.slice(3))}</details>`:'');
+ }else{
+  const blocked=conditions.map((name,i)=>({name,i})).filter(({i})=>checked[i]&&available.every(row=>!supports(row)[i]));
+  $('fxPlates').innerHTML=`<div class="fxNotice"><p>Für „${scenes[s]}“ fehlt eine Idee mit ${blocked.map(o=>'„'+o.name+'“').join(' und ')}. Ändere einen Filter oder wähle eine andere Situation.</p><div class="fxControls">${blocked.map(({name,i})=>`<button data-remove-filter="${i}">„${name}“ entfernen</button>`).join('')}</div></div>`;
+ }
 });
+$('fxPlates').onclick=e=>{
+ const i=e.target.dataset.removeFilter;
+ if(i==null)return;
+ $('fxCheck'+i).checked=false;renderers.alltag();$('sceneSummary').focus();
+};
 $('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
-
-
 const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
 function fxCompare(a,b,keys){
  return `<div class="fxRows"><div><b>Je Portion</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
@@ -98,19 +124,143 @@ function fxCompare(a,b,keys){
  return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Grün markiert mehr Nährstoff bzw. weniger Salz, gesättigte Fette, Kosten oder Emissionen. Dein Bedarf hängt vom ganzen Tag ab.</small>`
 }
 const little=[
- ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45],'Sojagranulat nach Packung einweichen, abgießen und kräftig anrösten. Hack ganz durchgaren. Die Wassermenge bestimmt die Konsistenz.'],
- ['Brotbelag wechseln',[[38110,100],[38203,70]],[38277,30],[43318,30],'Hummus auf das Brot streichen, mit Gurke und Pfeffer ergänzen. Calcium im Tagesverlauf mitdenken.'],
- ['Reis und Linsen',[[37929,150],[38201,40],[38746,8]],[37919,80],[38575,80],'Reis und Linsen trocken wiegen und je nach Garzeit getrennt kochen. Mit gebratener Paprika mischen.'],
- ['Tofu im Curry',menus.find(x=>x.slug==='curry').base,[38867,120],[37935,120],'Tofu trocken tupfen, grob zupfen und kross braten. Geflügel sorgfältig getrennt vorbereiten und durchgaren.']
+ ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45]],
+ ['Brotbelag wechseln',[[38110,100],[38203,70]],[38277,30],[43318,30]],
+ ['Reis und Linsen',[[37929,150],[38201,40],[38746,8]],[37919,80],[38575,80]],
+ ['Tofu im Curry',menus.find(x=>x.slug==='curry').base,[38867,120],[37935,120]]
 ];
-pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<p class="fine">Kochideen mit variablen Garerträgen. Emissionen bis zum Supermarkt, teilweise mit Ersatzkategorien. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
- const [n,base,a,b,how]=little[ix('fxRecipe')],t=ix('fxBlend')/100,w=ix('fxOften')+1;
- const prev=base.concat([a]),now=base.concat([[a[0],a[1]*(1-t)],[b[0],b[1]*t]].filter(x=>x[1]>0));
- const parts=l=>Object.fromEntries(['p','e','b','f','s','cost','c'].map(k=>[k,k==='c'?l.reduce((s,[id,m])=>s+(find(id).c??0)*m/1000,0):totalFx(l,k)]));
- const x=parts(prev),y=parts(now),missing=[...new Set([...prev,...now].filter(([id])=>find(id).c==null).map(([id])=>find(id).n))];
+// Startseite und Tauschregler verwenden dieselbe Mischung und dieselben Preise.
+const swapSlugs=['bolognese','brot','reis','curry'];
+const gram=m=>m.toLocaleString('de-DE',{maximumFractionDigits:2})+' g';
+const product=id=>({22:'Currypulver',37922:'Vollkornspaghetti, trocken',38277:'Gouda',38867:'Hähnchenbrust, roh',46102:'Dosentomaten'})[id]||find(id).n;
+const swapNames={38236:'trockenes Sojagranulat',41981:'Rinderhack',38867:'Hähnchenbrust',37935:'Naturtofu',38575:'trockene Linsen',37919:'trockener Reis'};
+const amounts=rows=>rows.map(([id,m])=>gram(m)+' '+(swapNames[id]||product(id))).join(' und ');
+const changeText=(delta,unit)=>{
+ const size=Math.abs(delta);
+ if(size<1e-9)return 'unverändert';
+ if(size<.005)return unit==='€'?'Preisunterschied unter 1 Cent':'Unterschied unter 0,01 '+unit;
+ return F(size,2)+' '+unit+' '+(delta<0?(unit==='€'?'gespart':'weniger'):'mehr');
+};
+function mixture(i,t){
+ const [,base,a,b]=little[i];
+ const changed=[[a[0],+(a[1]*(1-t)).toFixed(2)],[b[0],+(b[1]*t).toFixed(2)]].filter(([,m])=>m>0);
+ const prev=[a,...base],now=[...changed,...base];
+ const missing=[a,b].filter(([id])=>t>0&&find(id).c==null).map(([id])=>product(id));
+ // Für die Differenz fallen identische Mengen weg, auch bei unbekanntem Faktor.
+ const climate=!t?0:missing.length?null:t*(b[1]*find(b[0]).c-a[1]*find(a[0]).c)/1000;
+ const parts=rows=>Object.fromEntries(['p','e','b','f','s','cost'].map(k=>[k,totalFx(rows,k)]));
+ return {prev,now,changed,missing,climate,x:parts(prev),y:parts(now)};
+}
+function climateNote(m,w=1){
+ if(m.climate==null)return 'Für '+m.missing.join(' und ')+' fehlt ein Klimawert. Ob der Tausch Emissionen spart, bleibt offen.';
+ return 'Klimamodell für den Tausch · '+changeText(m.climate*w,'kg CO₂e');
+}
+function setupBasket(root,id){
+ root.innerHTML=`<div class="basketHead"><h3>Einkaufsliste</h3><select id="${id}" aria-label="Anzahl der Portionen">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} ${n===1?'Portion':'Portionen'}</option>`).join('')}</select></div><div class="basketRows"></div><strong role="status"></strong><small>Für die verwendeten Mengen, mit Schätzpreisen oder deinen <a href="#preise">eigenen Preisen</a>. Ganze Packungen können mehr kosten.</small>`;
+ const select=$(id),list=root.querySelector('.basketRows');
+ let rows,lastCount;
+ function update(){
+  const n=Number(select.value);
+  lastCount=n;
+  list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off"><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
+  root.querySelector('strong').textContent='Zutaten gesamt · '+money(totalFx(rows,'cost')*n);
+ }
+ select.onchange=update;
+ return data=>{
+  const same=JSON.stringify(data)===JSON.stringify(rows);
+  rows=data;
+  if(!same||lastCount!==Number(select.value))update();
+  else root.querySelector('strong').textContent='Zutaten gesamt · '+money(totalFx(rows,'cost')*Number(select.value));
+ };
+}
+const quickList=setupBasket($('quickBasket'),'quickCount');
+const choices=[[0,'Bolognese','30–40 Min.'],[3,'Curry','25–35 Min.'],[1,'Brotzeit','Ohne Kochen'],[4,'Unterwegs','5 Min.']];
+let quickIndex=0,quickRatio=.5;
+$('mealChoices').innerHTML=choices.map(([i,label])=>`<button type="button" data-choice="${i}">${label}</button>`).join('');
+function selectPath(learn){
+ const part=learn?'wissen':'ausprobieren';
+ if(location.hash==='#einstieg/'+part)showPath(learn);
+ else location.hash='einstieg/'+part;
+}
+function showPath(learn){
+ $('learn').hidden=!learn;
+ $('practice').hidden=learn;
+ for(const btn of document.querySelectorAll('.ways button'))btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-controls')===(learn?'learn':'practice')));
+}
+function cookTip(i,t){
+ const original=t<1,plant=t>0;
+ return [
+  [plant?'Sojagranulat nach Packungsangabe einweichen, abgießen und anrösten.':'',original?'Hack vollständig durchbraten.':'','Zwiebel, Möhre und Pilze klein würfeln und mitbraten. Mit Tomaten einkochen, salzen und mit Spaghetti und Basilikum servieren.'],
+  [plant?'Hummus auf das Brot streichen.':'',original?'Mit Gouda belegen.':'','Gurkenscheiben darauflegen und nach Geschmack pfeffern.'],
+  [plant&&original?'Reis und Linsen je nach Garzeit getrennt kochen.':plant?'Linsen nach Packungsangabe garen.':'Reis kochen.','Mit gebratener Paprika mischen.'],
+  ['Reis kochen.',plant?'Tofu trocken tupfen, grob zupfen und knusprig braten.':'',original?'Hähnchen separat vorbereiten und vollständig durchgaren.':'','Zwiebel, Ingwer und Curry in Öl anschwitzen. Tomaten, Erdnussmus und Spinat zugeben und garen.',original?'Hähnchen unterheben.':'',plant?'Tofu zum Schluss dazugeben.':'']
+ ][i].filter(Boolean).join(' ');
+}
+function quickDraw(){
+ const i=quickIndex,travel=i===4;
+ for(const b of $('mealChoices').children)b.setAttribute('aria-pressed',String(+b.dataset.choice===i));
+ $('quickLevels').hidden=travel;
+ Array.from($('quickLevels').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(quickRatio===(j+1)/2)));
+ $('quickTime').textContent=choices.find(([id])=>id===i)[2]+' · pro Portion';
+ $('quickTitle').textContent=travel?'Brotzeit zum Mitnehmen':['Spaghetti Bolognese','Gurkenbrot mit Hummus','','Tomaten-Spinat-Curry'][i];
+ if(travel){
+  const [,rows,tip]=plate[0];
+  $('quickText').innerHTML='<p>Vollkornbrot mit Erdnussmus, Apfel und Möhren. Dafür brauchst du unterwegs keinen Kühlschrank.</p><p class="fxNotice">In fünf Minuten eingepackt. Bei einer Erdnussallergie ist dieses Beispiel ungeeignet.</p>';
+  $('quickCook').textContent='Brot bestreichen und zusammenklappen. '+tip;
+  const climate=rows.every(([id])=>find(id).c!=null)?F(rows.reduce((v,[id,m])=>v+find(id).c*m/1000,0),2)+' kg CO₂e':'offen';
+  $('quickMetrics').innerHTML=stats(rows)+'<p>Klima bis zur Kasse · '+climate+' (Modell mit Ersatzwerten).</p>';
+  $('quickNext').innerHTML=fxLink('alltag','Weitere Ideen für unterwegs');
+  quickList(rows);
+  return;
+ }
+ const m=mixture(i,quickRatio),{prev,changed,x,y}=m;
+ const change=(key,label)=>F(Math.abs(y[key]-x[key]),1)+' g '+(y[key]>x[key]?'mehr ':'weniger ')+label;
+ const note=i===0?change('b','Ballaststoffe')+' bei ähnlich viel Eiweiß.':i===1?change('b','Ballaststoffe')+' und '+change('p','Eiweiß')+'.':change('p','Eiweiß')+'.';
+ $('quickText').innerHTML=`<p>Statt ${amounts(prev.slice(0,1))} nimmst du <strong>${amounts(changed)}</strong>.</p><div class="fxNotice">${note}<br>${climateNote(m)}<br>Zutatenpreis · ${changeText(y.cost-x.cost,'€')}</div>`;
+ $('quickCook').textContent=cookTip(i,quickRatio);
+ $('quickMetrics').innerHTML=fxCompare(x,y,['cost','p','b','s','f','e'])+`<p>${climateNote(m)}</p><small>Modell bis zur Supermarktkasse, teils mit Ersatzwerten. Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
+ $('quickNext').innerHTML=fxLink('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),'Anteil genauer einstellen')+fxLink('preise','Preise anpassen');
+ quickList(m.now);
+}
+function chooseQuick(i){
+ quickIndex=i;
+ $('quickDetails').open=false;
+ quickDraw();
+}
+$('mealChoices').onclick=e=>{if(e.target.dataset.choice!=null)chooseQuick(+e.target.dataset.choice)};
+Array.from($('quickLevels').children).forEach((btn,j)=>btn.onclick=()=>{quickRatio=(j+1)/2;quickDraw()});
+$('quickJump').onclick=()=>{$('quickBasket').focus();$('quickBasket').scrollIntoView({block:'start'})};
+for(const btn of document.querySelectorAll('.ways button'))btn.onclick=()=>{
+ selectPath(btn.getAttribute('aria-controls')==='learn');
+ btn.focus({preventScroll:true});
+};
+for(const btn of document.querySelectorAll('.toDish'))btn.onclick=()=>{
+ selectPath(false);quickRatio=.5;chooseQuick(+btn.dataset.quickMeal);
+ $('mealChoices').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ $('homePaths').scrollIntoView({block:'start'});
+};
+renderers.einstieg=quickDraw;
+const swapNext=[
+ ['gerichte/spaghetti','Drei ganze Bolognese-Rezepte vergleichen'],
+ ['ersatz/hummus','Gouda und Hummus im Nährstoffvergleich'],
+ ['kochen','Tipps zum Garen von Linsen'],
+ ['gerichte/curry','Drei Curryrezepte mit eigenen Portionsgrößen ansehen']
+];
+pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und etwas Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Emissionen bis zum Supermarkt, teilweise mit Ersatzkategorien. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
+ const i=ix('fxRecipe'),[,base,a]=little[i],t=ix('fxBlend')/100,w=ix('fxOften')+1;
+ const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
- $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+ (ix('fxRecipe')===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Balken zeigen, was sich mit deiner Auswahl pro Portion verändert.');
- $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',foodLine(now.slice(base.length))]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${how}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${money(Math.abs(x.cost-y.cost)*w)} ${x.cost>=y.cost?'gespart':'mehr'} · ${F(Math.abs(x.c-y.c)*w,2)} kg CO₂e ${x.c>=y.c?'weniger':'mehr'} in der Teilbilanz</div>`+fxCompare(x,y,['p','b','f','s','e','cost','c'])+`<p class="fine">${missing.length?'Klimasumme ohne '+missing.join(', ')+'.':''} Bei offenen Nährwerten entfällt die Differenz.</p>`;
+ $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+(i===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Balken zeigen, was sich mit deiner Auswahl pro Portion verändert.');
+ const diff=t?'Zutatenpreis · '+changeText((m.y.cost-m.x.cost)*w,'€')+'<br>'+climateNote(m,w):'Unverändert. Du hast noch nichts getauscht.';
+ $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p><div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet.</p>`;
+ swapList(m.now);
+ $('klein').querySelector('.pageTry').innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
+});
+const swapList=setupBasket($('swapBasket'),'swapCount');
+$('quickNext').addEventListener('click',e=>{
+ if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.target.closest('a')===$('quickNext').querySelector('a')&&quickIndex!==4){
+  $('swapCount').value=$('quickCount').value;
+ }
 });
 const replacements=[
  ['Milch → angereicherter Sojadrink',38263,38969,200,'ca iod b2 b12','Die Anreicherung kann die Calciumzufuhr erhalten. Vergleiche Calcium, Jod, B₂ und B₁₂ einzeln auf der Packung.'],
@@ -329,6 +479,7 @@ $('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Reg
 $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 $('abnehmen').querySelector('.wdArticle').insertAdjacentHTML('beforeend',`<p class="fxNotice">Wähle die Anzahl der Tage pro Woche für alle aktiven Maßnahmen. Der eigene Kalorienwert gilt direkt als Tagesmittel. Wähle jede Änderung nur einmal. Falls Brot und Ballaststofftausch dieselbe Portion betreffen, nutze eine der beiden Zeilen oder trage die gesamte Differenz als eigenen Wert ein.</p>`);
+intro.einstieg='Ernährung verstehen. Bewusst entscheiden. Genussvoll essen. Entdecke pflanzenbetonte Gerichte und vergleiche Nährwerte, Kosten und Umweltwirkungen.';
 const oldSources={einstieg:'dge ifeu',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'health project',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'mri hygiene'};
 for(const [id] of pageIndex){
  const keys=(sourceList[id]||oldSources[id]||'mri ifeu').split(' ');
@@ -336,7 +487,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>Redaktionsstand · 13. Dezember 2026</p>${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2><p>${id==='einstieg'?'Einführung vom 16. Dezember 2026 · Datenstand':'Datenstand'} · 13. Dezember 2026</p>${sources}${id!=='quellen'?fxLink('quellen','Methoden und weitere Quellen'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft','umwelt','fleisch','einkauf']){
@@ -354,15 +505,44 @@ for(const id of ['einstieg','abnehmen','gesundheit','ernaehrung','gesellschaft',
  }
 }
 const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
+const sceneSlugs=['arbeit','tankstelle','bahnhof','supermarkt','buero','kantine','lieferdienst','ohne-kochen','5-minuten'];
+const shortcuts=[
+ ['klein/bolognese','Spaghetti Bolognese','Weniger Fleisch · halb so viel Hack','Sojagranulat'],
+ ['klein/brot','Brotbelag wechseln','Gouda und Hummus auf Vollkornbrot','Pausenbrot Käse'],
+ ['klein/reis','Reis und Linsen','Eine Beilage schrittweise tauschen'],
+ ...menus.map(d=>['gerichte/'+d.slug,d.title,'Rezeptideen · drei Varianten',d.name+' '+d.variants.map(v=>v[0]).join(' ')+' vegan vegetarisch ohne Fleisch']),
+ ['klein/curry','Tofu im Curry','Hähnchen schrittweise tauschen'],
+ ['budget','Wochenbudget','Günstig einkaufen und Reste einplanen','günstiger preiswert günstig essen'],
+ ['ersatz/hafer','Milch und Haferdrink','Calcium und Jod vergleichen','Hafermilch'],
+ ...scenes.map((scene,i)=>['alltag/'+sceneSlugs[i],scene,'Alltag · passende Mahlzeiten',['Erdnussmus Pausenbrot','','Baeckerei','Kichererbsen ohne Küche','Buero','','','ohne Kochen Gemüsepfanne','5 Minuten schnell'][i]]),
+ ['einstieg/wissen','Grundlagen verstehen','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
+ ['einstieg/ausprobieren','Im Alltag ausprobieren','Bolognese, Curry und Brotzeit']
+];
+const searchItems=[
+ ...shortcuts.map(([id,name,hint,extra=''])=>({page:[id,name,hint],words:norm([name,hint,extra].join(' '))})),
+ ...Array.from(pageIndex,([id,{page}])=>({page,words:norm([...page.slice(1,3),terms[id],intro[id]].join(' '))}))
+];
 $('fxQuery').oninput=()=>{
  const q=norm($('fxQuery').value.trim());$('siteLinks').hidden=!!q;
- const list=[...pageIndex].filter(([id,{page}])=>q.split(/\s+/).every(w=>norm(page.slice(1,3).join(' ')+' '+(terms[id]||'')+' '+intro[id]).includes(w)));
- $('fxMatches').innerHTML=!q?'':list.map(([,x])=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
+ const words=q.split(/\s+/),seen=new Set();
+ const hits=searchItems.filter(item=>{
+  const id=item.page[0];
+  if(seen.has(id)||!words.every(w=>item.words.includes(w)))return false;
+  seen.add(id);return true;
+ });
+ $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
- if(id==='ersatz'&&part==='drinks'){$('fxReplace').value=8;$('fxEqual').value=100}
- if(id==='ersatz'&&part==='hack'){$('fxReplace').value=4;$('fxEqual').value=100}
- if(id==='alltag'&&part==='tankstelle')$('fxScene').value=1;
+ if(id==='einstieg')showPath(part==='wissen');
+ if(id==='ersatz'){
+  const pair={drinks:8,hack:4,hafer:2,hummus:5};
+  if(Object.hasOwn(pair,part)){$('fxReplace').value=pair[part];$('fxEqual').value=100}
+ }
+ if(id==='alltag'&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
+ if(id==='klein'&&part){
+  const i=swapSlugs.indexOf(part.replace(/-ganz$/,''));
+  if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:50}
+ }
  renderers[id]?.();
  $('fxQuery').value='';$('fxQuery').oninput();
  document.querySelector('meta[name=description]').content=intro[id].slice(0,170);

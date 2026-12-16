@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Pflanzenbetont essen</title><meta name="description" content="Vergleiche vegane, vegetarische und omnivore Gerichte, stelle Mahlzeiten zusammen und prüfe Herkunft, Klimawirkung und Nährwerte für deinen Einkauf in Deutschland.">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.</title><meta name="description" content="Vergleiche vegane, vegetarische und omnivore Gerichte, stelle Mahlzeiten zusammen und prüfe Herkunft, Klimawirkung und Nährwerte für deinen Einkauf in Deutschland.">
 <style>*{box-sizing:border-box}html{font-size:100%;--ink:#172e29;--green:#145b43;--line:#dde5de;--gray:#566861;--light:#eff5ef;--rust:#a54922;color:var(--ink);background:#f8faf8;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body,h1,h2,h3,p{margin:0}body{line-height:1.55}button,input,select{font:inherit;color:inherit}button,a,select,input[type=range],summary{cursor:pointer}a{color:var(--green);text-underline-offset:3px}button,a{touch-action:manipulation}button,select,input{background:white;border:1px solid #d5dfd9;padding:0 14px;min-height:44px;border-radius:10px;font-size:.94rem;min-width:0}button,.brand,nav a,.eyebrow,.flex,.top,.toolbar,.meta,.switch,.filters,footer div,.row,.food,.pair{display:flex;align-items:center;gap:9px}button{justify-content:center;line-height:1.3;font-weight:550;transition:.15s}button:hover,select:hover{border-color:#86a592;background:#f1f7f0}button svg{flex-shrink:0}button:disabled{opacity:.42;cursor:default}input,select{width:100%;font-size:1rem}select{appearance:none;padding-right:37px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%2331473d' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat;text-overflow:ellipsis}select:hover{background-color:#f8faf7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%2331473d' fill='none' stroke-width='1.6'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat}input[type=range]{padding:0;accent-color:var(--green)}:focus-visible{outline:3px solid #248568;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1200px,93%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.top,.toolbar,footer div,.row{justify-content:space-between}.top{min-height:76px}.brand,nav a{text-decoration:none}.brand{font-size:1.38rem;letter-spacing:-.055em;font-weight:740;color:#153e32;white-space:nowrap}nav{display:flex;align-self:stretch;gap:clamp(16px,2.4vw,36px)}nav a{font-size:.96rem;font-weight:530;color:#485d54;border-bottom:3px solid transparent;padding-top:3px}nav a:hover,nav a.active{color:var(--green);border-color:#237957}.outline{min-height:40px;color:var(--green)}main{min-height:80vh;padding:32px 0 54px}.hero{background:#e8f2de;position:relative;overflow:hidden;padding:38px 4%;border-radius:24px;display:flex;align-items:center;min-height:235px;isolation:isolate}.hero>div:first-child{max-width:65%;z-index:1}.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#386648;margin-bottom:12px}.hero p,.lead{font-size:1.1rem;line-height:1.55;max-width:555px;color:#42594d;margin-top:12px}.lead{max-width:780px;margin-bottom:26px}#art{position:absolute;right:1%;width:40%;top:50%;transform:translateY(-50%);pointer-events:none}#art svg{width:100%;display:block}h1,h2{font-family:Georgia,'Times New Roman',serif;color:#133f32;font-weight:500;line-height:1.1;letter-spacing:-.045em}h1{font-size:clamp(2.2rem,4.35vw,3.8rem)}h2{font-size:2rem;margin-bottom:16px}h3{font-size:1.13rem;line-height:1.33;margin:14px 0 8px}section:not(#atlas){padding-top:10px}.toolbar{margin:25px 0 16px}.switch{padding:4px;background:#e8eee8;border-radius:12px;gap:3px}.switch button,.plain,.link,th button,.food,.barrow{border:0;background:transparent;color:var(--gray);min-height:38px}.switch button[aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 5px #172e291c}.plain,.link{color:var(--green)}.plain:hover,.link:hover,.switch button:hover{background:#e0eae1}.link{text-decoration:underline;text-underline-offset:3px;padding:0 4px;min-height:30px;font-size:.9rem}.panel{background:white;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 14px #1f493605;overflow:hidden}.filters{padding:22px 24px 12px;display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr;gap:13px}.search{position:relative}.search input{padding-left:43px}.search svg{position:absolute;left:15px;top:13px;color:var(--gray)}.meta{padding:2px 25px 14px;min-height:40px;color:var(--gray);font-size:.88rem;flex-wrap:wrap}#key{margin-left:auto}.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}th,td{border-top:1px solid #e6ece7;padding:12px 14px}th{background:#f2f6f2;color:#43594f;line-height:1.25}th button{padding:0;justify-content:flex-start;gap:7px;color:inherit;font-weight:640;text-align:left;font-size:.9rem}th button svg{width:15px;opacity:.65}th[aria-sort]:not([aria-sort=none]) button{color:#08724c}th small,.food small,.summary small,.stat small,small{display:block;color:var(--gray);font-size:.82rem;font-weight:400;line-height:1.4;margin-top:3px}td{font-size:1rem;vertical-align:middle}th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:22px}tbody tr{cursor:pointer}tbody tr:hover{background:#f6faf5}.food{font-size:1rem;color:var(--ink);font-weight:620;padding:0;text-align:left;gap:13px;white-space:normal;max-width:300px;min-width:210px;justify-content:flex-start}.food:hover{color:var(--green);text-decoration:underline}.thumb{width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#f4f4e9;padding:3px}.pair{gap:12px}.meter{width:clamp(40px,5vw,76px);height:7px;border-radius:6px;overflow:hidden;background:#e8eee9;display:inline-block}.meter i{height:100%;border-radius:6px;display:block;background:#39946b}.co .meter{background:#f6eae1}.co .meter i{background:#db8850}.pro{color:var(--green)}.co{color:#97441f}.pro,.co{font-weight:600}.pro .val{min-width:38px}.co .val{min-width:47px}#pages{display:flex;justify-content:center;align-items:center;gap:16px;padding:16px;border-top:1px solid var(--line);font-size:.9rem}#pages button,.square{min-height:36px;width:36px;padding:0;flex-shrink:0}.fine,.muted,#plot p{font-size:.92rem;color:var(--gray);line-height:1.6}.fine{margin:16px 0 0}.padded,#plot,#bars{padding:clamp(18px,3vw,34px)}.padded+.padded{margin-top:22px}.padded p+button,.padded p+.flex,.padded p+p{margin-top:14px}.flex{gap:14px;flex-wrap:wrap;align-items:end}.grow{flex:1}.flex label{max-width:100%}label{font-size:.9rem;font-weight:600;min-width:0;display:block}label:not(.search) :is(select,input){display:block;font-weight:400;margin-top:5px}.triple,.double,.summary{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.double{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0 0}.triple .stat,.summary,.tip,#readout{border-radius:14px;background:#f1f6ef;padding:18px}.stat b,.summary b{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.025em}.summary{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:22px 0 10px}.triple .stat{border-top:4px solid var(--accent);line-height:1.7}.triple .stat .link{margin:0;padding:0;text-align:left}.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#104331}.double svg,#scatter svg{display:block;width:100%;max-width:900px;margin:auto}.double h3{text-align:center}.barrow{width:100%;display:grid;grid-template-columns:minmax(150px,30%) 1fr 68px;padding:12px 6px;text-align:left;color:var(--ink);font-weight:500}.barrow:hover{background:#f6faf5}.barrow .meter{width:100%;height:13px}.barrow b{text-align:right}#ranking,#scatter,#compareResult,#daily,.tip{margin-top:22px}#scatter circle{cursor:pointer}#scatter circle:hover{stroke:#172e29;stroke-width:3}#readout{margin:12px 0}.presets{align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.presets button{min-height:36px}.presets .link{margin-left:auto}.item{display:grid;grid-template-columns:minmax(200px,1fr) 120px 130px 40px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}#addMeal{margin-top:22px}.item .food{max-width:none}.item input{min-height:39px}.warn{color:#923d1a}.tip p{margin:6px 0}.article{max-width:960px;margin:auto}.article h2{margin-top:12px}.article p{max-width:78ch}.article a,.article button{overflow-wrap:anywhere}.article ul{padding-left:22px}.article li{margin:10px 0}.article h3{margin-top:24px}.article summary{font-weight:650;font-size:1.1rem;padding:16px 0}.article details{border-top:1px solid var(--line);padding:4px 0}.article details[open]{padding-bottom:14px}.article .double{margin:0 0 18px}.article .double>div{background:#f3f6f1;padding:20px;border-radius:12px}.article .double h3{margin:0 0 10px;text-align:left}.article .double button{margin-top:16px}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--gray);font-size:.92rem}footer div{flex-wrap:wrap}dialog{border:none;padding:26px;border-radius:19px;width:min(560px,96%);color:inherit;max-height:90dvh}dialog::backdrop{background:#102e286b}dialog h2{font-size:1.9rem;margin:10px 0}.row{margin-bottom:14px}.kv{display:flex;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid var(--line)}.kv b{text-align:right}dialog .flex{margin-top:18px}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:13px 22px;z-index:20;border-radius:10px}
 @media(max-width:1000px){.top{flex-wrap:wrap;padding-top:14px}.top nav{order:3;flex:0 0 100%;height:45px;gap:26px;overflow:auto}nav a{white-space:nowrap}.filters{grid-template-columns:1fr 1fr}.hero{min-height:205px;padding:26px}.hero p{max-width:88%}main{padding-top:20px}.meter{width:38px}.food{min-width:175px}.item .food{min-width:0}.triple{gap:10px}th,td{padding:12px 9px}}
 @media(max-width:720px){.wrap{width:94%}.brand{font-size:1.3rem}.top nav{gap:20px}.top nav a{font-size:.91rem}.hero{padding:23px 18px;min-height:0;border-radius:17px}.hero>div:first-child{max-width:100%}.hero h1{font-size:clamp(1.9rem,7.3vw,2.6rem);max-width:65%;line-height:1.03}.hero p{max-width:100%;font-size:1rem}.eyebrow{font-size:.69rem;letter-spacing:.07em;margin-bottom:14px}#art{top:54px;width:42%;right:-2%;transform:none}.filters{gap:9px;padding:14px 12px}.filters select{padding-left:9px;font-size:.9rem;padding-right:25px;background-position:right 8px center}.filters .search{grid-column:span 2}.filters #scope{grid-column:span 2}.switch button{padding:0 9px;font-size:.86rem;gap:5px}.toolbar{margin:16px 0 12px}.toolbar .plain{padding:0 6px;font-size:.85rem;gap:4px}.plain span{display:none}.meta{padding:0 12px 12px;font-size:.82rem;gap:4px}#key{width:100%;margin:0}.thumb{width:31px;height:31px}.food{font-size:.92rem;gap:6px;width:145px;min-width:0}.food small{font-size:.76rem}th button{font-size:.82rem}th,td{font-size:.92rem;padding:11px 9px}td:first-child,th:first-child{padding-left:10px;position:sticky;left:0;background:white;box-shadow:1px 0 #e7ece7;z-index:1}th:first-child{background:#f2f6f2}.pair .meter{display:none}.triple,.double{grid-template-columns:1fr}.triple .stat{padding:12px}.item{grid-template-columns:1fr 1fr 38px;gap:8px}.item .food{width:100%;grid-column:1/3}.item .square{grid-area:1/3}.flex{gap:10px}.flex label{width:100%}.flex .grow{flex-basis:100%}.barrow{grid-template-columns:43% 1fr 50px;font-size:.86rem}.padded{padding:16px}#bars,#plot{padding:16px 12px}.presets b{width:100%}.presets button{padding:6px 8px;font-size:.88rem}#notice{width:max-content;max-width:94%}.article .double>div{padding:14px}}
@@ -900,15 +900,8 @@ footer strong{color:var(--ink)}
 #einstieg a:hover,#einstieg button[data-info]:hover{text-decoration-thickness:2px;color:#073929}
 .homeIntro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding:clamp(22px,2.8vw,38px) 2% clamp(22px,2.8vw,38px) 4%;background:#e8f2de}
 .homeIntro h1 span{color:var(--green)}
-.homeIntro p strong{display:block;margin-top:.5em;text-wrap:pretty}
-.homeFind{display:inline-block;margin:7px 0 7px 16px;font-weight:600}
 .homeIntro p{font-size:clamp(1.06rem,1.3vw,1.23rem);margin:16px 0 20px;line-height:1.45}
-.homeAction{display:inline-block;background:var(--green);font-weight:630;padding:11px 18px;text-decoration:none;color:white;border-radius:6px}
-#einstieg a.homeAction:hover{color:white;background:#093f2e}
 #homeArt svg{width:100%;display:block}
-.homeStory{display:grid;grid-template-columns:1fr 3.2fr;align-items:baseline;gap:20px;padding:25px 0}
-#einstieg .homeStory h2{font-size:1.31rem;margin:0}
-.homeStory p{color:#40584f}
 .homeGuide>section{border-top:1px solid #cad7cc;padding:32px 0 35px}
 .homeGuide>section{scroll-margin-top:81px}
 .homeGuide>section:focus{outline:none}
@@ -941,12 +934,8 @@ footer strong{color:var(--ink)}
 .homeTable td span{display:block;background:#e1e9e3;margin-top:5px}
 .homeTable td i{display:block;height:8px;background:#247254}
 @media(max-width:740px){
- .homeIntro{grid-template-columns:1fr 36%;padding:22px 15px}
  #einstieg h1{font-size:clamp(1.75rem,4.52vw,2.5rem)}
- .homeStory{display:block;padding:18px 0}
- #einstieg .homeStory h2{font-size:1.15rem;margin-bottom:5px}
  .homeGuide>section{padding:24px 0}
- .homeIntro p{font-size:1rem}
  .homeFoods{grid-template-columns:1fr 1fr;row-gap:12px}
  .homeFoods article p{padding-right:10px}
  .homeList{grid-template-columns:1fr}
@@ -956,15 +945,7 @@ footer strong{color:var(--ink)}
  .homeTable td{font-size:1.08rem}
 }
 @media(max-width:570px){
- .homeIntro{padding:21px 17px}
- .homeIntro>div:first-child{display:contents}
- .homeIntro{display:grid;grid-template-columns:1fr 35%;align-items:center}
- .homeIntro h1,.homeIntro p{grid-column:1/-1}
- .homeFind{grid-column:1;margin:7px 0 0;padding:4px 0 0;font-size:.95rem}
- #homeArt{grid-column:2;grid-row:3/5}
  #einstieg h1{font-size:clamp(1.48rem,7.15vw,2.3rem)}
- .homeIntro p{margin:10px 0 12px}
- .homeAction{justify-self:start;padding:11px 12px;font-size:.94rem}
  #homeTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
  #homeTabs button{grid-column:span 2;font-size:.9rem;padding:0 5px}
  #homeTabs button:nth-child(n+4){grid-column:span 3}
@@ -973,7 +954,6 @@ footer strong{color:var(--ink)}
  .homeTable td{font-size:1.05rem}
  .homeGuide>section{scroll-margin-top:72px}
 }
-@media(max-width:370px){.homeIntro{grid-template-columns:1fr 31%;padding:17px 12px}.homeAction{font-size:.88rem}}
 
 </style><style>
 /* Gemeinsame Navigation und Inhaltsbreite */
@@ -1198,15 +1178,69 @@ body:has(#siteSheet[open]){overflow:hidden}
   <div class="homeGuide">
    <div class="homeIntro">
     <div>
-     <h1>Warum <span>Foodie?</span></h1>
-     <p>Foodie hilft dir, gesund und umweltbewusst zu essen. Neben Ernährungstipps und Rezeptideen findest du hier einen Vergleich, der mir selbst gefehlt hat. <strong>Welche Lebensmittel liefern viel hochwertiges Eiweiß und schonen die Umwelt?</strong></p>
-     <a class="homeAction" href="#einstieg/gerichte">Gerichte vergleichen</a><a href="#start" class="homeFind">Zutat finden</a>
+     <h1>Ernährung verstehen. <br>Bewusst entscheiden. <br><span>Genussvoll essen.</span></h1>
+     <p>Entdecke, wie dein Essen deine Gesundheit und unsere Umwelt beeinflusst – und welche Möglichkeiten zu deinem Alltag passen.</p>
     </div>
     <div id="homeArt" aria-hidden="true"></div>
    </div>
-   <div id="fxEntry"></div><div class="homeStory"><h2>Warum pflanzenbetont essen?</h2>
-    <p>Wer öfter Gemüse und Hülsenfrüchte statt Fleisch isst, <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">schont meist Klima und Böden</a>. Auch das Herz kann profitieren. Menschen, die häufiger Linsen oder Bohnen statt Wurst aßen, hatten <a href="https://pubmed.ncbi.nlm.nih.gov/37968628/">in Studien</a> ein geringeres Risiko für Herz-Kreislauf-Erkrankungen.</p>
+   <div class="whyFood">
+    <h2>Warum pflanzenbetont essen?</h2>
+    <p>Gemüse, Obst, Vollkorn, Hülsenfrüchte und Nüsse bilden die Basis. Auch Fisch, Eier, Fleisch oder Milchprodukte können dazugehören.</p>
    </div>
+<div class="reasons">
+<div><h2>Was bringt das für die Ernährung?</h2><p>Linsen und Bohnen liefern Eiweiß und Ballaststoffe zugleich. Auch Vollkornbrot ist reich an Ballaststoffen und kann länger satt halten als Weißbrot.</p></div>
+<div><h2>Was bedeutet das für die Umwelt?</h2><p>Linsen statt Rindfleisch sparen meist Fläche und Treibhausgase. Denn Tierfutter braucht Anbaufläche und Rinder geben bei der Verdauung Methan ab.</p></div>
+</div>
+<details class="explain"><summary>Was sagen Studien und Empfehlungen?</summary>
+<p><b>Eine Orientierung.</b> Die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Deutsche Gesellschaft für Ernährung</a> empfiehlt eine überwiegend pflanzliche Auswahl. Die Empfehlungen hier richten sich an gesunde Erwachsene von 18 bis 65 Jahren in Deutschland, die auch tierische Lebensmittel essen.</p>
+<p><b>Was wurde beobachtet?</b> In acht Langzeitstudien war der rechnerische Austausch von verarbeitetem Fleisch wie Wurst durch Hülsenfrüchte mit einem geringeren Risiko für Herz-Kreislauf-Erkrankungen verbunden. Andere Lebensgewohnheiten können das Ergebnis mit erklären. Daraus lässt sich keine Wirkung einer einzelnen Mahlzeit ableiten.</p>
+<p><a href="https://link.springer.com/article/10.1186/s12916-023-03093-1">Neuenschwander und Team, 2023</a> berichten über finanzielle Unterstützung durch die Alpro Foundation. Die Geldgeber hatten laut Autorenteam keinen Einfluss auf die Auswertung.</p>
+<p><b>Wie entsteht die Umweltbilanz?</b> Futter, Anbau, Verarbeitung und Transport spielen eine Rolle. Klima und Flächenbedarf sind zwei Aspekte. Auch Wasserknappheit, Lebensmittelabfälle und Arbeitsbedingungen gehören zur Frage, wie nachhaltig Essen ist.</p>
+<p><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt über Tierhaltung und Flächen</a> · <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3">DGE über pflanzenbetonte Ernährung</a></p>
+<small>Quellen dieser Einführung geprüft am 16.12.2026. Die Zahlen bei den Gerichten sind Modellrechnungen von Foodie.</small></details>
+<div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
+ <div class="ways" role="group" aria-label="Wie möchtest du einsteigen?">
+  <button type="button" aria-controls="practice" aria-pressed="true">Im Alltag ausprobieren</button>
+  <button type="button" aria-controls="learn" aria-pressed="false">Grundlagen verstehen</button>
+ </div>
+ <div id="practice">
+  <div id="mealChoices" class="mealChoices" role="group" aria-label="Gericht oder Situation wählen"></div>
+  <div class="quickLayout">
+   <article class="fxCard">
+    <div class="eyebrow" id="quickTime"></div><h2 id="quickTitle"></h2>
+    <div class="mealChoices" id="quickLevels" role="group" aria-label="Wie viel möchtest du ersetzen?">
+     <button type="button" aria-pressed="true">Zur Hälfte tauschen</button><button type="button" aria-pressed="false">Ganz tauschen</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true" id="quickText"></div>
+    <button class="link" id="quickJump" type="button">Zur Einkaufsliste ↓</button>
+    <h3>So geht’s</h3><p id="quickCook"></p>
+    <details id="quickDetails"><summary>Preis, Eiweiß und Klima im Detail</summary><div id="quickMetrics"></div></details>
+    <div class="homeLinks" id="quickNext"></div>
+   </article>
+   <aside class="fxCard" id="quickBasket" tabindex="-1" aria-label="Einkaufsliste"></aside>
+  </div>
+ </div>
+<div class="knowledge" id="learn" hidden>
+<h2>Fragen aus dem Alltag</h2>
+<p>Eine Mahlzeit lässt sich auf viele Arten zusammenstellen. Was möchtest du genauer wissen?</p>
+<details open><summary>Was hält mich beim Frühstück länger satt?</summary>
+<p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
+<p><b>Ein Versuch für morgen</b> · Lass deinen Lieblingsbelag gleich und probier dazu Vollkornbrot. Wann bekommst du wieder Hunger?</p>
+<button class="toDish" data-quick-meal="1">Eine Brotzeit ansehen →</button></details>
+<details><summary>Woher bekomme ich Eiweiß?</summary><p>Linsen, Bohnen, Soja, Milchprodukte und Fisch sind mögliche Quellen. Wie viel Eiweiß eine Mahlzeit liefert, hängt auch von der Menge ab.</p>
+<p><b>Zum Vergleichen</b> · Beim halben Tausch in der Bolognese bleibt die Eiweißmenge fast gleich. Beim Curry sinkt sie. Schau dir beide Portionen an.</p>
+<button class="toDish" data-quick-meal="0">Zur Bolognese →</button> <button class="toDish" data-quick-meal="3">Zum Curry →</button></details>
+<details><summary>Welches Fett passt in meine Küche?</summary><p>Die Fettsäuren unterscheiden sich je nach Öl. Rapsöl liefert lebensnotwendige Fettsäuren und lässt sich vielseitig einsetzen. Für Salat kannst du zum Beispiel Rapsöl mit Senf und Essig verrühren.</p>
+<button class="toDish" data-quick-meal="3">Ein Curry mit Rapsöl ansehen →</button></details>
+<details><summary>Wie viel trinke ich an einem normalen Tag?</summary><p>Für gesunde Erwachsene nennt die DGE als Orientierung rund 1,5 Liter Getränke am Tag. Wasser und ungesüßter Tee sind einfache Möglichkeiten.</p><p><b>Eine Idee</b> · Fülle morgens eine Flasche mit 750 ml Wasser und mittags noch einmal. Das macht die Menge anschaulich.</p><a href="#abnehmen">Getränke und Energiebilanz ansehen →</a></details>
+<details><summary>Kann ein Haferdrink Milch ersetzen?</summary><p>Im Müsli kann dir beides schmecken. Milch liefert unter anderem Calcium und Jod. Bei Pflanzendrinks hängt der Gehalt auch davon ab, ob der Hersteller diese Nährstoffe zusetzt.</p>
+<p><b>Beim Einkauf</b> · Vergleiche Calcium und Jod je 100 ml und sieh in der Zutatenliste nach. Bei regelmäßigem Ersatz sind auch die Vitamine B₂ und B₁₂ wichtig. Eine fehlende Angabe lässt den Gehalt offen.</p><a href="#ersatz/hafer">Milch und Haferdrink vergleichen →</a></details>
+<details><summary>Wie kann ich weniger Essen wegwerfen?</summary><p>Schau vor dem Einkauf nach, was bald aufgebraucht werden sollte. Eine halbe Paprika lässt sich zum Beispiel im Curry verwenden. Foodies Einkaufsliste zeigt, wie viel du für deine Portionen brauchst. Weitere Zutaten verändern die berechneten Werte.</p>
+<button class="toDish" data-quick-meal="3">Mengen fürs Curry auswählen →</button></details>
+<small>Die Beispiele orientieren sich an den <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">DGE-Empfehlungen für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost</a>. Die praktischen Versuche sind Vorschläge von Foodie. Stand 16.12.2026.</small>
+</div>
+</div>
+   <div id="fxEntry"></div>
    <section id="homeBasics" tabindex="-1">
     <h2>Wie sieht das im Alltag aus?</h2>
     <p>Pflanzliche Lebensmittel bilden die Grundlage deiner Mahlzeiten. Fleisch, Fisch, Eier oder Milchprodukte können sie ergänzen.</p>
@@ -1623,7 +1657,7 @@ body:has(#siteSheet[open]){overflow:hidden}
    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
   </button>
  </div>
- <label class="fxSearch">Thema suchen<input id="fxQuery" type="search" placeholder="z. B. Tankstelle, Eiweiß"></label><div id="fxMatches" aria-live="polite"></div><div id="siteLinks"></div>
+ <label class="fxSearch">Thema suchen<input id="fxQuery" type="search" placeholder="z. B. Curry, 5 Minuten, Eiweiß"></label><div id="fxMatches" aria-live="polite"></div><div id="siteLinks"></div>
 </aside>
 </div>
 <dialog id="siteSheet" aria-label="Seitenübersicht"></dialog>
@@ -2201,11 +2235,6 @@ const sitePages=[
   "M4 20 15 9M6 18C0 5 13 6 21 3c-1 10-1 20-15 15ZM10 14v-4m3 1h4",
   [
    [
-    "gesundheit",
-    "Gesundheit",
-    "Tipps für den Alltag"
-   ],
-   [
     "wirkung",
     "Was zählt wirklich?",
     "Effekt und Evidenz"
@@ -2234,20 +2263,20 @@ const sitePages=[
     "leben",
     "Lebenssituationen",
     "Alter, Sport, Schwangerschaft und mehr"
-   ],
-   [
-    "beratung",
-    "Beratung",
-    "Druckbare Kurzinfos"
    ]
   ]
  ],
  [
-  "abnehmen",
-  "Abnehmen",
-  "Sättigung und Energiebilanz",
-  "M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M7 8q5-4 10 0l-2 4H9ZM12 12l1-4",
+  "gesundheit",
+  "Ernährung & Gesundheit",
+  "Gesund essen im Alltag",
+  "M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12ZM4 12h5l2-4 3 8 2-4h4",
   [
+   [
+    "abnehmen",
+    "Abnehmen",
+    "Sättigung und Energiebilanz"
+   ],
    [
     "muskeln",
     "Muskelerhalt",
@@ -2257,6 +2286,11 @@ const sitePages=[
     "halten",
     "Gewicht halten",
     "Hunger und Gewohnheiten"
+   ],
+   [
+    "beratung",
+    "Beratung",
+    "Druckbare Kurzinfos"
    ]
   ]
  ],
@@ -2281,11 +2315,11 @@ const sitePages=[
 ];
 const referencePages=[["atlas", "Alle Daten", "119 Lebensmittel", "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"], ["quellen", "Quellen", "Belege und Methoden", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"], ["autor", "Über Foodie", "Autor und Arbeitsweise", "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6"]];
 const sectionsByPage={
- einstieg:[['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
+ einstieg:[['ausprobieren','Ausprobieren','homePaths'],['wissen','Ernährung verstehen','homePaths'],['grundlagen','Gesund essen','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact']],
  teller:[['tagesziel','Tagesziel','dayTarget']],
  umwelt:[['kalender','Saisonkalender','calendar']]
 };
-const sectionLabels={alltag:'Unterwegs',ernaehrung:'Nährstoffe',start:'Zutaten finden',umwelt:'Umweltbilanz',abnehmen:'Sättigung & Bilanz'};
+const sectionLabels={alltag:'Unterwegs',ernaehrung:'Nährstoffe',start:'Zutaten finden',umwelt:'Umweltbilanz',gesundheit:'Überblick'};
 const pageIndex=new Map();
 for(const group of [...sitePages,...referencePages]){
  pageIndex.set(group[0],{page:group,group});
@@ -2368,7 +2402,7 @@ function route(){
  if(window.pageReady)window.pageReady(id);
  if(window.foodVisit)window.foodVisit(id,part);
  const title=id==='gerichte'&&window.pageReady?page[1]+' · '+$('dishTitle').textContent:page[1];
- document.title=id==='einstieg'?'Foodie · Pflanzenbetont essen':title+' · Foodie';
+ document.title=id==='einstieg'?'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title+' · Foodie';
  if(target){
   if(target.id==='calendar')target.open=true;
   target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});

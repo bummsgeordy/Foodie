@@ -95,7 +95,6 @@
 #wdChecks label.fxOftenWd select{padding:3px 8px;min-height:32px}
 #fxDynamic small{font-size:.77rem}
 .fxPage figure img{max-height:430px}
-#fxEntry+.homeStory{margin-top:0}
 @media(max-width:680px){.fxPage figure img{max-height:190px}}
 
 /* Eiweiß im Alltag · identische Skala für Referenzwerte und Planungsziele */
@@ -114,3 +113,88 @@
  .prSwap{grid-template-columns:1fr auto}
  .prSwap span:nth-child(3n+1){grid-column:1/-1}
 }
+
+/* Ernährung verstehen und im Alltag ausprobieren */
+#einstieg .homeIntro{grid-template-columns:1.55fr 1fr;border-radius:20px;padding:24px 3%;gap:16px}
+#einstieg .homeIntro h1{line-height:1.08;max-width:none;font-size:clamp(2rem,4cqi,2.85rem);letter-spacing:-.045em}
+#einstieg .homeIntro p{max-width:53ch;margin:12px 0 0;font-size:clamp(1rem,1.65cqi,1.16rem)}
+.whyFood{margin:24px 0 16px}
+#einstieg .whyFood h2{margin-bottom:6px;font-size:clamp(1.35rem,2.5cqi,1.75rem)}
+.whyFood p{max-width:none}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+#einstieg .reasons h2{font-size:1.18rem;letter-spacing:-.025em;margin:0 0 6px;color:#0c5940}
+#einstieg .reasons p,.whyFood p{line-height:1.45}
+.explain{margin:12px 0 16px}
+.explain p,.knowledge p{margin:10px 0}
+#einstieg .explain>summary{padding-block:8px;font-size:.95rem;background:transparent}
+#homePaths,#quickBasket{scroll-margin:12px}
+#homePaths{margin-bottom:32px}
+.ways,.mealChoices,.basketHead{display:flex;gap:10px}
+.ways{gap:20px;border-bottom:1px solid #c0d0c2}
+.ways button{font-weight:650;font-size:1.2rem;background:none;color:#466357;letter-spacing:-.025em;border-radius:0;border:0;border-bottom:4px solid transparent;padding:8px 4px 12px}
+.ways button[aria-pressed=true],.ways button:hover{border-color:var(--green);color:var(--green)}
+.mealChoices{margin:16px 0}
+.mealChoices button{flex:1;padding:8px;font-size:1rem;font-weight:600;letter-spacing:-.015em}
+.mealChoices button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#quickLevels button{font-size:.94rem}
+#quickLevels button[aria-pressed=true]{background:#e8f2de;color:#0b533c;border-color:var(--green)}
+#quickLevels[hidden],#sceneArt[hidden]{display:none}
+.quickLayout{display:grid;grid-template-columns:1.42fr 1fr;align-items:start;gap:16px}
+#einstieg #quickTitle{font-size:1.65rem;margin:6px 0 16px}
+#quickTime{margin:0;color:#8f4126}
+#quickText>p{font-size:1.16rem;line-height:1.38}
+#quickText .fxNotice{margin:14px 0;padding:12px 16px}
+#quickDetails{margin-top:16px}
+#quickMetrics{margin-top:12px}
+#quickMetrics small,.basketRows~small,.knowledge small,.explain small{display:block;color:#4a6458;line-height:1.45;font-size:.89rem;margin-top:8px}
+#quickJump{display:none}
+#quickNext{margin-bottom:0}
+#quickNext a{font-size:.95rem}
+.basketHead{justify-content:space-between;align-items:center;flex-wrap:wrap}
+#einstieg .basketHead h3,#klein .basketHead h3{margin:0;font-size:1.28rem}
+.basketHead select,.fxPage .basketHead select{width:auto;font-size:1rem;margin:0}
+.basketRows{margin:12px 0}
+.basketRows label,.fxPage .basketRows label{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 0;border-bottom:1px solid var(--line);margin:0;font-size:1rem;font-weight:450;line-height:1.34;cursor:pointer}
+.basketRows input,.fxPage .basketRows input{width:19px;height:19px;min-height:0;margin:0;accent-color:var(--green);flex:none}
+.basketRows span{overflow-wrap:anywhere}
+.basketRows input:checked+span{text-decoration:line-through;color:var(--gray)}
+.basketRows b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.knowledge{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.knowledge details{margin:11px 0}
+.knowledge .toDish{display:inline-flex;color:var(--green);margin:3px 6px 3px 0}
+.scenePicker{display:grid;grid-template-columns:1fr 1fr;align-items:baseline;gap:20px}
+.scenePicker details{align-self:center}
+#sceneArt{max-width:480px;margin:18px auto}
+#alltag #fxPlates .fxGrid{margin:12px 0}
+#alltag #fxPlates .fxCard{padding:18px}
+#alltag #fxPlates p{margin-bottom:0}
+#alltag #fxPlates .fxResult{font-size:.93rem}
+#swapBasket{margin:18px 0}
+#homePaths :focus-visible,.scenePicker :focus-visible,.basketRows :focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+@container(max-width:800px){
+ .quickLayout,.scenePicker{grid-template-columns:minmax(0,1fr);gap:8px}
+ #quickJump{display:inline-flex;min-height:40px;padding:0}
+ #einstieg .homeIntro{grid-template-columns:1.7fr 1fr}
+ .scenePicker{gap:0}
+}
+@container(max-width:640px){
+ #einstieg .homeIntro{padding:16px;grid-template-columns:minmax(0,1fr) 27%;gap:6px;border-radius:15px}
+ #einstieg .homeIntro>div:first-child{display:contents}
+ #einstieg .homeIntro h1{grid-column:1;grid-row:1;font-size:clamp(1.05rem,5.75cqi,1.8rem);max-width:none;text-wrap:initial}
+ #einstieg .homeIntro p{grid-column:1/-1;margin:4px 0 0;font-size:.95rem;line-height:1.35}
+ #homeArt{grid-column:2;grid-row:1}
+ .reasons{display:block}
+ #einstieg .reasons h2{font-size:1.05rem;margin:12px 0 3px}
+ .whyFood{margin:15px 0 6px}
+ .whyFood p,#einstieg .reasons p{font-size:.95rem;line-height:1.36}
+ #einstieg .whyFood h2{font-size:1.18rem}
+ .explain{margin:6px 0}
+ .ways{gap:6px}.ways button{font-size:1rem;flex:1;padding:8px 1px}
+ #mealChoices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+ .mealChoices{gap:6px}.mealChoices button{padding:6px}
+ #quickLevels button{font-size:.9rem}
+ #einstieg #quickTitle{font-size:1.45rem}
+ #quickText>p{font-size:1.06rem}
+ #quickText .fxNotice,.knowledge{padding:12px}
+}
+#homePaths:focus{outline:none}

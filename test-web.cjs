@@ -71,11 +71,79 @@ w.navigator.share=async({url})=>{shared=url};
 go(paths.visualisierungen+'?utm_source=old#salz','visualisierungen');
 await $('share').onclick();
 assert.equal(shared,root+paths.visualisierungen+'#salz');
-go('','einstieg');d.querySelector('#fxEntry a').click();assert.equal(current(),'alltag');
-for(let i=0;i<9;i++)for(let j=0;j<3;j++){input('fxScene',i);input('fxDiet',j);assert($('fxPlates').querySelector('.fxCard'),i+' / '+j);check('fxPlates')}
-go(paths.klein,'klein');assert($('fxMix').textContent.includes('0,39 €'));
-for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){input('fxRecipe',i);input('fxBlend',j);check('fxMix')}
+go('','einstieg');
+assert.match($('einstieg').querySelector('h1').textContent,/Ernährung verstehen. Bewusst entscheiden. Genussvoll essen./);
+assert.equal($('learn').querySelectorAll('details').length,6);
+assert.equal($('quickTitle').textContent,'Spaghetti Bolognese');
+assert.match($('quickText').textContent,/4,1 g mehr Ballaststoffe/);
+assert.match($('quickText').textContent,/0,48 kg CO₂e weniger/);
+const count=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
+count('quickCount',2);
+assert.match($('quickBasket').textContent,/110\s*g/);assert.match($('quickBasket').textContent,/45\s*g/);
+$('quickLevels').lastElementChild.click();
+assert.match($('quickBasket').textContent,/90\s*g/);assert.doesNotMatch($('quickBasket').textContent,/Rinderhack/);
+for(const button of d.querySelectorAll('.toDish')){
+ d.querySelector('[aria-controls="learn"]').click();assert(!$('learn').hidden);
+ button.click();assert(!$('practice').hidden);check('practice');assert.equal(current(),'einstieg');
+}
+for(const btn of $('mealChoices').children){
+ btn.click();
+ for(const level of $('quickLevels').hidden?[]:$('quickLevels').children){
+  level.click();check('practice');
+  if(btn.dataset.choice==='1')assert.match($('quickText').textContent,/bleibt offen/);
+ }
+}
+d.querySelector('#mealChoices [data-choice="3"]').click();await Promise.resolve();
+$('quickNext').querySelector('a').click();
+assert.equal(current(),'klein');assert.equal($('fxRecipe').value,'3');assert.equal($('fxBlend').value,'100');
+assert.equal($('swapCount').value,'2');assert.match($('swapBasket').textContent,/240\s*g/);
+input('fxBlend',50);assert.equal(($('swapBasket').textContent.match(/120\s*g/g)||[]).length,2);
+assert($('klein').querySelector('.pageTry a').href.endsWith('#gerichte/curry')||$('klein').querySelector('.pageTry a').href.endsWith('#curry'));
+go('','einstieg');
 go(paths.ersatz,'ersatz');assert.match($('fxNutrients').textContent,/836,4/);
+go('','einstieg');
+for(const [query,target] of [['Curry','gerichte/curry'],['Burger','gerichte/burger'],['Spaghetti','klein/bolognese'],['weniger Fleisch','klein/bolognese'],['Brot','klein/brot'],['Hummus','klein/brot'],['5 Minuten','alltag/5-minuten'],['ohne Kochen','alltag/ohne-kochen'],['günstig','budget'],['Hafermilch','ersatz/hafer'],['Kantine','alltag/kantine']]){
+ input('fxQuery',query);await Promise.resolve();
+ const [id,part]=target.split('/');
+ const link=$('fxMatches').querySelector('a');
+ assert.equal(link?.href,root+paths[id]+(part?'#'+part:''),query);
+ link.click();assert.equal(current(),id);
+ if(id==='klein')assert.equal($('fxRecipe').value,part==='brot'?'1':'0');
+ if(query==='5 Minuten')assert.equal($('fxScene').value,'8');
+ if(query==='Curry')assert.match($('dishTitle').textContent,/Curry/);
+ go('','einstieg');
+}
+go('#wissen','einstieg');assert(!$('learn').hidden);
+go('#ausprobieren','einstieg');assert(!$('practice').hidden);
+d.querySelector('#fxEntry a').click();assert.equal(current(),'alltag');
+const ideas=new Set();let gaps=0;
+for(let i=0;i<9;i++)for(let j=0;j<3;j++)for(let mask=0;mask<8;mask++){
+ $('fxScene').value=i;$('fxDiet').value=j;
+ for(let bit=0;bit<3;bit++)$('fxCheck'+bit).checked=!!(mask&(1<<bit));
+ input('fxScene');check('fxPlates');
+ const cards=Array.from($('fxPlates').querySelectorAll('.fxCard h3'));
+ for(const title of cards)ideas.add(title.textContent);
+ if(i===6&&(mask&3)){
+  gaps++;assert.equal(cards.length,0);
+  $('fxPlates').querySelector('[data-remove-filter]').click();assert.equal($('fxDiet').value,String(j));
+  assert.equal($('fxCheck2').checked,!!(mask&4));
+ }else assert(cards.length>0);
+}
+assert.equal(gaps,18);assert.equal(ideas.size,12);assert(ideas.has('Schnelle Gemüsepfanne'));
+$('fxClear').click();
+go(paths.klein+'#bolognese','klein');assert.match($('fxMix').textContent,/0,39 € gespart/);
+assert.match($('fxMix').textContent,/0,48 kg CO₂e weniger/);
+input('fxRecipe',1);
+assert.match($('fxMix').textContent,/Preisunterschied unter 1 Cent/);
+for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
+ input('fxRecipe',i);input('fxBlend',j);check('fxMix');check('swapBasket');
+ if(j===0)assert.match($('fxMix').textContent,/Unverändert/);
+ if(i===1&&j>0){
+  assert.match($('fxMix').textContent,/Für Hummus fehlt ein Klimawert/);
+  assert.doesNotMatch($('fxMix').textContent,/kg CO₂e|0,00 € mehr/);
+ }
+}
+go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
@@ -113,6 +181,6 @@ $('wdFactor').value='0';$('wdFactor').onchange();assert($('fxDynamic').hidden&&$
 input('fxQuery','Tankstelle');assert.match($('fxMatches').textContent,/Alltag/);
 if(errors.length)throw errors[0];
 w.close();
-console.log('OK · 34 Seiten, interne Links, alte Adressen, 27 Alltagssituationen mit Ernährungsfilter, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
+console.log('OK · 34 Seiten, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});
