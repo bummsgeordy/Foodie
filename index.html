@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=a946ffebde"><script defer src="foodie.js?v=a946ffebde"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=ee29a416ae"><script defer src="foodie.js?v=ee29a416ae"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -373,9 +373,37 @@ body :is(button,input,select){font-family:var(--food-font)}
 
 #main :is(.switch a,.pill){border-radius:8px}
 #main .ref.focused{background:var(--pale);box-shadow:0 0 0 8px var(--pale)}
+
+.chapterRow>.previous{display:none}
+.sourceChapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:16px}
+.sourceChapters a{display:flex;align-items:center;text-decoration:none;background:#f3f5f7;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;line-height:1.28}
+#portions{min-width:64px;min-height:44px;font-size:16px}
+#explore .tabs{position:sticky;top:var(--bar);background:white;z-index:3;padding-block:6px}
+#explore .tabs a{min-height:44px}
+#explore :is(input,#directory a){scroll-margin-top:65px}
+@media(max-width:760px),(max-height:520px) and (max-width:1024px){
+ #full:not(.flat) #back{display:none}
+ #full:not(.flat) .chapterRow{display:flex;align-items:stretch}
+ .chapterRow .chapters{flex:1;min-width:0}
+ #full:not(.flat) .chapterRow>.previous{display:grid;place-items:center;min-width:42px;border:1px solid var(--line);border-width:1px 1px 0 0;text-decoration:none;font-size:0}
+ .chapterRow>.previous::before{content:'←';font-size:21px}
+ .chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(4,auto);padding-inline:6px;min-height:40px}
+ .chapterRow:has(.previous:not([hidden])) .chapters a{min-height:40px}
+ #full.toolPage #trail:has(a+a+a) span{display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+ #full.toolPage #trail:has(a+a+a) a:last-of-type::after{display:inline}
+ #full.toolPage #trail [data-short]{font-size:0;line-height:1.3}
+ #full.toolPage #trail [data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
+ #full.toolPage #trail [data-short]::before{content:attr(data-short)}
+ #full.toolPage #trail a::after{margin-inline:4px}
+ #back .previous{display:flex;align-items:center;min-height:42px}
+ .sourceChapters a{font-size:14px}
+}
+@media(max-width:360px){
+ #full.toolPage #back:has(.previous:not([hidden])) #trail:has(a+a+a) a:nth-child(2){display:none}
+}
 body{display:block}</style></head><body><header id="full">
 <nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div></nav>
-<div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./#kapitel/alltag" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div>
+<div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./#kapitel/alltag" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div></div>
 
 
 </header><main><article data-view="start">

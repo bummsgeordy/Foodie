@@ -182,7 +182,7 @@ const rows=[...entries.values()];
 entries.get('einstieg/ausprobieren').img=icon('gerichte');
 entries.get('einstieg/gerichte').img=icon('kochen');
 for(const [slug,name] of [['spaghetti','bolognese'],['curry','curry']])entries.get('gerichte/'+slug).img='<img alt="" src="bilder/'+name+'.webp">';
-entries.get('wirkung/blutdruck').target='blutdruck';
+entries.get('wirkung/blutdruck').target='saltStudyPanel';
 entries.get('umwelt/kalender').graph=true;
 entries.get('umwelt/kalender').target='calendar';
 entries.get('portionen').target='pfMatrix';
@@ -236,9 +236,9 @@ const terms={
  "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
  "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
- "kochen": "Zutaten zubereiten Linsen Hülsenfrüchte",
+ "kochen": "Schnell kochen Zutaten zubereiten Linsen Hülsenfrüchte",
  "einkauf": "Beim Einkauf entscheiden Siegel Packung Etikett",
- "budget": "Ein Wochenbudget planen Preise günstig",
+ "budget": "Ein Wochenbudget planen Preise günstig Geld sparen",
  "preise": "Eigene Preise eintragen Kosten Lebensmittel",
  "klein": "Eine Zutat schrittweise tauschen Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat",
  "ersatz": "Welche Nährstoffe ändern sich beim Tausch? Milch ersetzen Vitamin B12 Jod Calcium Eisen",
@@ -253,6 +253,15 @@ const terms={
  "atlas": "Lebensmitteldaten nachschlagen Daten BLS Bohnen",
  "autor": "Über Foodie Autor"
 };
+// Begriffe aus dem Alltag führen auch direkt zu den Einführungen.
+const introductions=[
+ ['ernaehrung','Grundlagen der Ernährung','gesunde Ernährung gesund essen ausgewogen'],
+ ['ernaehrung/formen','Ernährungsformen','vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost'],
+ ['protein','Eiweißquellen','pflanzliches Eiweiß pflanzlich tierisch'],
+ ['umwelt','Umwelt und Gesellschaft','nachhaltig essen nachhaltige Ernährung Ressourcen'],
+ ['alltag/rezepte','Rezepte im Alltag','schnell kochen pflanzlich günstig'],
+ ['alltag/einkaufen','Einkauf planen','Geld sparen preiswert einkaufen']
+];
 const views=['themen','grafiken','rechner'];
 const active=yes=>yes?'aria-current="page"':'';
 let compactList=false;
@@ -287,16 +296,21 @@ function collection(view,filter){
  function show(){
   const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
   function match(r,g){
-   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
+   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('gerichte/')?'vegan vegetarisch pflanzlich Rezepte kochen':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
    return words.every(w=>text.includes(w));
   }
+  const matches=topic&&words.length?introductions.filter(([key,title,terms])=>{
+   const k=key==='protein'?'ernaehrung':key.split('/')[0];
+   return (!filter||k===filter)&&words.every(w=>normalize(title+' '+terms).includes(w));
+  }):[];
+  const start=matches.length?'<section class="projectIndex"><h2>Zum Einstieg</h2><div class="subject">'+matches.map(([key,title])=>A(chapter(key),title+' →')).join('')+'</div></section>':'';
   const projectLinks=topic&&!filter?rows.filter(r=>r.project&&match(r,'')).map(r=>'<a data-entry href="'+site(r.dest)+'">'+r.title+'</a>').join(''):'';
   const section=projectLinks?'<section class="projectIndex"><h2>'+A(chapter('quellen'),'Quellen und Projekt →')+'</h2><div class="subject">'+projectLinks+'</div></section>':'';
-  $('directory').innerHTML=section+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
+  $('directory').innerHTML=start+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
    const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
     (filter?within(k):list.filter(r=>r.k===k)).map(item).join('');
    return html?'<section><h2>'+A(chapter(k),chapters[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
-  }).join('')||'<p role="status">Kein Eintrag gefunden. Versuche ein kürzeres Stichwort oder wähle „Alle“.</p>';
+  }).join('')+section||'<p role="status">Kein Treffer. '+(filter?'Wähle „Alle“, um in allen Kapiteln zu suchen.':'Versuche ein Stichwort wie „Eiweiß“, „vegan“ oder „Kosten“.')+'</p>';
  }
  if(topic){
   $('search').value=history.state?.query||'';
@@ -485,7 +499,12 @@ window.foodChart=slug=>{
 };
 function jump(r){
  if(!r?.target)return false;
- const dest=el(r.target);
+ if(r.dest==='ernaehrung/heat'){
+  reveal(el('ernaehrung').querySelector('h1'));
+  return true;
+ }
+ const controls={plotAxis:'scatterAxis',pfFrom:'portionFirst',prCalories:'proteinEnergyRange'};
+ const dest=el(controls[r.target]||r.target);
  if(!dest)return false;
  if(dest.tagName==='DETAILS')dest.open=true;
  const box=['calendar','priceQuery'].includes(dest.id)?dest:dest.hidden?el('wdFactor'):dest.closest('.panel,.fxCard,figure')||dest.closest('label')||dest;

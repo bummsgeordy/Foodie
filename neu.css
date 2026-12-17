@@ -60,10 +60,10 @@
 .fxSources h2{font-size:1.1rem;margin:0}
 .fxSources a{display:inline-block;margin:6px 18px 4px 0;font-weight:510}
 #fxDynamic{border-left:3px solid #559177;background:#e8f4e7;padding:8px;margin:10px 0;font-size:.9rem}
-#fxCurve{margin-top:22px}
+#weightEstimate{margin-top:22px}
 .fxBar{margin:18px 0}.fxBar span{display:block;background:#e2ece4;border-radius:6px}.fxBar i{height:13px}
 .fxBar b{float:right}
-#siteLinks[hidden],#fxCurve[hidden],#fxDynamic[hidden]{display:none}
+#siteLinks[hidden],#weightEstimate[hidden],#fxDynamic[hidden]{display:none}
 @container(max-width:850px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -107,7 +107,7 @@
 .prBoard a{display:inline-block;margin-top:1rem}
 .prSwap{display:grid;grid-template-columns:1fr auto auto;gap:.7rem;align-items:center;font-size:.95rem;background:#f1f7f0;border-radius:12px;padding:1rem;font-variant-numeric:tabular-nums}
 .prSwap b{color:#08573e}
-#prCalories{width:100%;accent-color:#116449}
+#proteinEnergyRange{width:100%;accent-color:#116449}
 @media(max-width:420px),(min-width:761px) and (max-width:980px){
  .prSwap{grid-template-columns:1fr auto}
  .prSwap span:nth-child(3n+1){grid-column:1/-1}

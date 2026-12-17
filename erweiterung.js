@@ -179,12 +179,55 @@ function climateSource(m){
  if(!m.fr)return 'ifeu · Klimawerte bis zur Supermarktkasse, teils mit Ersatzwerten.';
  return 'ADEME · AGRIBALYSE 3.2, Frankreich. '+m.env.map(a=>`<a href="https://agribalyse.ademe.fr/app/aliments/${a.code}">${a.name}</a> ${F(a.c,2)} kg CO₂e/kg`).join(' · ')+'. Der Wasserwert gewichtet den Verbrauch nach der örtlichen Wasserknappheit. Er lässt sich nicht als Literzahl ablesen.';
 }
+// Nur die Küchenmengen ins Linkziel übernehmen, auch beim Öffnen in einem neuen Tab.
+function kitchenURL(key,people,t){
+ const url=urlOf('#'+key);
+ url.searchParams.set('portionen',people);
+ if(t!=null)url.searchParams.set('tausch',Math.round(t*100));
+ return url.href;
+}
+const kitchenCount=()=>{
+ const count=new URL(location.href).searchParams.get('portionen');
+ return /^[1-6]$/.test(count)?Number(count):null;
+};
+// Der Vergleich behält seine 15 Standardrezepte.
+window.foodRecipe=d=>{
+ const entry=history.state?.recipe||{people:kitchenCount()};
+ const value=new URL(location.href).searchParams.get('tausch');
+ if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return history.state?.recipe;
+ const t=Number(value)/100;
+ const i=d.slug==='curry'?3:0;
+ if(!i&&(t===0||t===1))return {...entry,variant:entry.variant??(t?1:2)};
+ const rows=mixture(i,t).changed;
+ const step=[t<1?d.variants[2][2]:'',t>0?d.variants[1][2]:''].filter(Boolean).join(' ');
+ const label=rows.map(([id,m])=>F(m,2).replace(/,00$/,'')+' g '+({38867:'Hähnchen',37935:'Tofu',41981:'Hack',38236:'Sojagranulat'})[id]).join(' + ');
+ const extra=['Deine Wahl · '+label,rows,step];
+ extra.standard=t>=.5?1:2;
+ return {...entry,variant:entry.variant??3,extra};
+};
+const spreads=new Map();
+let previousSpread;
+window.foodBread=(cfg,reset)=>{
+ const from=new URL(location.href).searchParams.get('von');
+ const preset=from==='umwelt/wasser'||from==='alltag/rezepte';
+ if(cfg[33])spreads.set(previousSpread,cfg[33]);
+ previousSpread=preset;
+ const saved=history.state?.bread||spreads.get(preset);
+ if(!reset&&saved)cfg[33]={...saved};
+ else if(preset)cfg[33]={a:'38277',b:'43318',m:'30',unit:'mass'};
+ else delete cfg[33];
+};
 function setupBasket(root,id){
  root.innerHTML=`<div class="basketHead"><h3>Einkaufsliste</h3><select id="${id}" aria-label="Anzahl der Portionen">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} ${n===1?'Portion':'Portionen'}</option>`).join('')}</select></div><div class="basketRows"></div>`;
  const select=$(id),list=root.querySelector('.basketRows');
  let rows,lastCount;
  function update(){
   const n=Number(select.value);
+  const next=$(id==='swapCount'?'klein':'quickNext').querySelector(id==='swapCount'?'.pageTry a':'a');
+  if(next?.hasAttribute('href')){
+   const url=new URL(next.href);
+   if(url.searchParams.has('portionen')){url.searchParams.set('portionen',n);next.href=url.href}
+  }
   lastCount=n;
   const checked=new Set([...list.querySelectorAll('input:checked')].map(e=>+e.dataset.food));
   list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off" data-food="${food}" ${checked.has(food)?'checked':''}><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
@@ -274,7 +317,8 @@ function quickDraw(){
  $('quickVisual').innerHTML=swapChart(i,m,quickRatio);
  $('quickCook').textContent=cookTip(i,quickRatio);
  $('quickMetrics').innerHTML=`<p>Pro Portion verwendest du statt ${amounts(prev.slice(0,1))} <strong>${amounts(changed)}</strong>. Die Tabelle zeigt das ganze Gericht.</p>`+fxCompare(x,y,['p','b','s','f','ca','e'])+`<p>${climateNote(m)}</p><small>${climateSource(m)} Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. Die Menge bleibt gleich, deshalb lässt sich der Unterschied trotzdem zeigen. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
- $('quickNext').innerHTML=fxLink('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),'Anteil genauer einstellen');
+ $('quickNext').innerHTML='<a>Anteil genauer einstellen →</a>';
+ $('quickNext').firstChild.href=kitchenURL('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),$('quickCount').value);
  quickList(m.now);
 }
 function chooseQuick(i){
@@ -291,10 +335,10 @@ for(const btn of document.querySelectorAll('.toDish'))btn.onclick=()=>{
 };
 renderers.einstieg=quickDraw;
 const swapNext=[
- ['gerichte/spaghetti','Drei ganze Bolognese-Rezepte vergleichen'],
+ ['gerichte/spaghetti','Bolognese mit meinen Mengen kochen'],
  ['ersatz/hummus','Gouda und Hummus im Nährstoffvergleich'],
  ['kochen','Tipps zum Garen von Linsen'],
- ['gerichte/curry','Drei Curryrezepte mit 150 g Hähnchen, 160 g Tofu oder Ei ansehen']
+ ['gerichte/curry','Curry mit meinen Mengen kochen']
 ];
 pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und 22,5 g trockenem Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label>Anteil ersetzen · <output id="fxPct"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div>${optsFx('fxOften','Portionen pro Woche',['1','2','3','4','5','6','7'])}</div>${outFx('fxMix')}<div class="fxCard" id="swapBasket"></div><p class="fine">Kochideen mit variablen Garerträgen. Änderungen pro Woche setzen voraus, dass sonst alles gleich bleibt.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
  const i=ix('fxRecipe'),[,base,a]=little[i],t=ix('fxBlend')/100,w=ix('fxOften')+1;
@@ -304,14 +348,11 @@ pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und 
  const diff=t?'Zutatenpreis · '+changeText((m.y.cost-m.x.cost)*w,'€')+'<br>'+climateNote(m,w):'Unverändert. Du hast noch nichts getauscht.';
  $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p>${i===3?'<p class="fine">Im Regler bleibt die Einlage bei 120 g. Im Rezeptvergleich ändern sich auch die Portionsmengen.</p>':''}<div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
  swapList(m.now);
- $('klein').querySelector('.pageTry').innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
+ const next=$('klein').querySelector('.pageTry');
+ next.innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
+ if(i===0||i===3)next.querySelector('a').href=kitchenURL(swapNext[i][0],$('swapCount').value,t);
 });
 const swapList=setupBasket($('swapBasket'),'swapCount');
-$('quickNext').addEventListener('click',e=>{
- if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.target.closest('a')===$('quickNext').querySelector('a')&&quickIndex!==4){
-  $('swapCount').value=$('quickCount').value;
- }
-});
 const replacements=[
  ['Milch → angereicherter Sojadrink',38263,38969,200,'ca iod b2 b12','Die Anreicherung kann die Calciumzufuhr erhalten. Vergleiche Calcium, Jod, B₂ und B₁₂ einzeln auf der Packung.'],
  ['Milch → Sojadrink ohne Anreicherung',38263,38581,200,'ca iod b2 b12','Für Calcium helfen z. B. angereicherte Drinks oder calciumreiches Mineralwasser. Für Jod auf weitere Quellen achten.'],
@@ -367,7 +408,7 @@ function moreProtein(){
  const oat=find(38136),soy=find(38969);
  return `<h2>Wie sieht das im Alltag aus?</h2>`+grid([
  ['Ein Tag nach nordischem Vorbild',`Die nordischen Empfehlungen nutzen für die Essensplanung bei Erwachsenen häufig 15 % der Energie aus Eiweiß. Ein Gramm Eiweiß liefert rund 4 kcal.</p>
- <label>Beispiel für einen Tag · <output id="prEnergy" for="prCalories"></output><input id="prCalories" type="range" min="2000" max="3400" step="100" value="2000"></label>
+ <label>Beispiel für einen Tag · <output id="prEnergy" for="proteinEnergyRange"></output><input id="proteinEnergyRange" type="range" min="2000" max="3400" step="100" value="2000"></label>
  <p id="prExample" aria-live="polite"></p><small>Rechenbeispiel für gesunde Erwachsene. Bei geringer Energiezufuhr oder im höheren Alter kann ein größerer Anteil sinnvoll sein.</small><p>${fxLink('tage','Ganze Tagesmenüs vergleichen')}`],
  ['Beim Frühstück tauschen',`Ein Beispiel fürs Müsli mit jeweils 200 g ungesüßtem Pflanzendrink.</p>
  <div class="prSwap"><span>Haferdrink</span><b>${F(oat.p*2,1)} g Eiweiß</b><span>${F(oat.e*2,0)} kcal</span>
@@ -383,7 +424,7 @@ function moreProtein(){
  ]);
 }
 pageFx('bedarf','Wie viel Eiweiß brauche ich?','Für gesunde Erwachsene mit Normalgewicht nennt die DGE von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g/kg.',`<div class="fxSplit proteinCalc"><div class="fxCard"><h2>Deine Angaben</h2><p>Ändere die Beispielwerte. Deine Angaben bleiben hier im Browser und werden nicht gespeichert.</p><div class="fxFields">${inputFx('fxAge','Alter in Jahren',40,19,110)}${inputFx('fxHeight','Größe in cm',175,120,230)}${inputFx('fxMass','Gewicht in kg',70,30,300,0.1)}</div>${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Abnehmen mit Adipositasmedikation'])}${optsFx('fxTraining','Sport pro Woche',['Bis einschließlich 5 Stunden','Über 5 Stunden strukturiertes Training'])}<label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label></div>${outFx('fxProtein')}</div><p class="fine">Die Ergebnisse sind Orientierungswerte. Die DGE berücksichtigt individuelle Unterschiede bereits in ihrer Empfehlung. Sie ist weder Mindestmenge noch Obergrenze. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
- const kcal=ix('prCalories'),grams=kcal*.15/4;
+ const kcal=ix('proteinEnergyRange'),grams=kcal*.15/4;
  $('prEnergy').textContent=F(kcal,0)+' kcal';
  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem Beispielgewicht von 70 kg entspricht das rund ${F(grams/70,2)} g/kg.`;
  const a=ix('fxAge'),h=ix('fxHeight')/100,w=ix('fxMass'),goal=ix('fxGoal'),sport=ix('fxTraining'),bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h),target=$('fxProtein');
@@ -427,7 +468,7 @@ pageFx('halten','Wie halte ich mein Gewicht?','Wähle Gewohnheiten, die du auch 
 // Die Wochenbilanz und das dynamische Beispiel bleiben getrennt. Nur auf Wunsch wird ein Wert übertragen.
 let weekAverage=null;
 const drawModel=()=>{
- const panel=$('fxCurve'),control=$('modelInput'),daily=control.valueAsNumber;
+ const panel=$('weightEstimate'),control=$('modelInput'),daily=control.valueAsNumber;
  if(!Number.isFinite(daily)||daily<0||daily>500){
   panel.innerHTML='<p>Bitte wähle für dieses Beispiel einen Wert zwischen 0 und 500 kcal pro Tag. Größere Änderungen bildet Foodie hier nicht ab.</p>';return;
  }
@@ -442,7 +483,7 @@ $('modelInput').oninput=drawModel;
 $('useWeek').onclick=()=>{
  $('modelInput').value=weekAverage==null?'':String(Math.round(weekAverage*100)/100);
  drawModel();
- if(weekAverage==null||weekAverage<0)$('fxCurve').textContent='Prüfe die Wochenbilanz. Das Beispiel braucht eine gleichbleibende oder geringere Energiezufuhr.';
+ if(weekAverage==null||weekAverage<0)$('weightEstimate').textContent='Prüfe die Wochenbilanz. Das Beispiel braucht eine gleichbleibende oder geringere Energiezufuhr.';
 };
 drawModel();
 window.foodBalance=daily=>{
@@ -507,7 +548,7 @@ pageFx('wirkung','Was bringt eine mediterrane Ernährung bei KHK?','In einer Stu
 <p>Die <a href="${external.cordio[1]}">CORDIOPREV-Studie</a> stammt aus einem Zentrum in Spanien. Rund 83 % waren Männer. Sie verglich ganze Ernährungsweisen bei bestehender KHK. Der Vorteil lässt sich weder einer Zutat zuordnen noch als persönliches Risiko vorhersagen. Zu den Geldgebern gehörten öffentliche Stellen und Stiftungen aus dem Olivenölbereich.</p></details>
 <p>Eine Idee für die Küche ist ein Bohnensalat mit Gemüse und Olivenöl. Die Ernährung ergänzt die ärztliche Behandlung.</p>
 <p>${fxLink('wirkung/blutdruck','Wie wirkt weniger Salz auf den Blutdruck?')}</p>
-<section id="blutdruck"><h2>Was bringt weniger Salz für den Blutdruck?</h2>
+<section id="saltStudyPanel"><h2>Was bringt weniger Salz für den Blutdruck?</h2>
 <p>In 34 randomisierten Studien mit 3.230 Teilnehmenden sank der obere Blutdruckwert im Mittel. Aus den Natriumwerten im Urin ergab sich ein Unterschied von etwa 4,4 g Salz pro Tag. Das ist ein Unterschied zwischen Gruppen und kein Tagesziel.</p>
 <figure class="pressure"><h3>Unterschied beim oberen Blutdruckwert</h3>
 <strong>−4,2 mmHg im Mittel</strong>
@@ -648,7 +689,12 @@ window.foodVisit=(id,part)=>{
   if(Object.hasOwn(pair,part)){$('fxReplace').value=pair[part];$('fxEqual').value=100}
  }
  if(id==='alltag'&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
- if(id==='klein'&&part){
+ if(id==='klein'&&history.state?.swap){
+  const {i,t,people,often}=history.state.swap;
+  if(often!=null)$('fxOften').value=often;
+  $('fxRecipe').value=i;$('fxBlend').value=Math.round(t*100);$('swapCount').value=people;
+ }else if(id==='klein'&&part){
+  if(kitchenCount())$('swapCount').value=kitchenCount();
   const i=swapSlugs.indexOf(part.replace(/-(ganz|bisher)$/,''));
   if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50}
  }

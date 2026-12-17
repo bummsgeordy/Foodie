@@ -20,6 +20,14 @@ const foodLocation={
 // Geteilte Links führen direkt zur veröffentlichten Seite, auch aus einer Vorschau.
 function shareURL(){
  const view=urlOf(foodLocation.hash);
+ if(foodLocation.hash==='#visualisierungen/belag'){
+  const from=new URL(location.href).searchParams.get('von');
+  if(['umwelt/wasser','alltag/rezepte'].includes(from))view.searchParams.set('von',from);
+ }
+ if(foodLocation.hash.startsWith('#gerichte/')||foodLocation.hash.startsWith('#klein/')){
+  const params=new URL(location.href).searchParams;
+  for(const key of ['portionen','tausch'])if(params.has(key)&&/^\d{1,3}$/.test(params.get(key)))view.searchParams.set(key,params.get(key));
+ }
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }
 // Herkunft und Lesestelle gehören zum einzelnen Verlaufseintrag, nicht zur Zielseite.

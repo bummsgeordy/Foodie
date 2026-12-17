@@ -188,6 +188,10 @@ let selected,ratio;
 function shopping(){
  const count=Number($('portions').value);
  const rows=amounts(dishes[selected],levels[ratio]);
+ const t=levels[ratio],links=$('moreMeals').children;
+ links[0].href=kitchenURL('klein/'+selected+(t===1?'-ganz':!t?'-bisher':''),count);
+ links[1].href=selected==='brot'?site('visualisierungen/belag','alltag/rezepte'):
+  kitchenURL('gerichte/'+(selected==='curry'?'curry':'spaghetti'),count,t);
  const checked=new Set([...$('ingredients').querySelectorAll('input:checked')].map(e=>+e.dataset.food));
  $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off" data-food="'+id+'" '+(checked.has(id)?'checked':'')+'><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
  updateCost();
@@ -204,7 +208,7 @@ $('portions').onchange=shopping;
 function cook(id,level){
  if(!Object.hasOwn(dishes,id))id='bolognese';
  if(!Object.hasOwn(levels,level))level='halb';
- if(selected===id&&ratio===level){updateCost();return}
+ if(selected===id&&ratio===level){shopping();return}
  selected=id;ratio=level;
  const d=dishes[id],t=levels[level];
  const opt=(key,label,state)=>'<a href="#alltag/'+key+'"'+(state?' aria-current="true"':'')+'>'+label+'</a>';
@@ -216,9 +220,7 @@ function cook(id,level){
  $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Der Klimawert für Hähnchen ist ein Durchschnitt. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. '+'<a class="cite" href="#quellen/rezeptdaten">[11]</a>';
  $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
  $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
- const route=key=>site(key);
- const target=id==='brot'?'visualisierungen/belag':'gerichte/'+(id==='curry'?'curry':'spaghetti');
- $('moreMeals').innerHTML='<a href="'+route('klein/'+id+(t===1?'-ganz':!t?'-bisher':''))+'">Anteil selbst einstellen</a><a href="'+route(target)+'">'+(id==='brot'?'Weitere Beläge vergleichen':'Drei Rezeptvarianten')+'</a>';
+ $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Mit meinen Mengen weiterkochen')+'</a>';
  $('steps').innerHTML=d.cook(t).filter(Boolean).map(step=>'<li>'+step+'</li>').join('');
  $('flavour').innerHTML='<strong>Für den Geschmack</strong> · '+d.tip;
  $('why').innerHTML=d.links.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('');
@@ -283,7 +285,7 @@ window.addEventListener('scroll',trackSection,{passive:true});
 
 const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
 const articles=[...shadow.querySelectorAll('article[data-view]')];
-for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live);
+for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live,a.closest('#wasserbeleg')&&a.dataset.live==='visualisierungen/belag'?'umwelt/wasser':null);
 // Die Quellenliste verweist auch beim direkten Einstieg auf die zugehörigen Kapitel.
 for(const ref of shadow.querySelectorAll('.ref[id]')){
  const links=new Set([...shadow.querySelectorAll('.cite[href="#quellen/'+ref.id+'"]')].map(a=>a.closest('article').dataset.view));
@@ -304,6 +306,32 @@ function markPrimary(view){
  }
 }
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
+// Kurztitel für die schmale Leseleiste. Die vollständige Frage bleibt als Seitentitel erhalten.
+const toolNames={
+ ernaehrung:'Nährstoffe',bedarf:'Eiweißbedarf',mix:'Eiweißmix',vergleich:'Eiweißvergleich',fleisch:'Roh und gegart',
+ leben:'Lebensphasen',fragen:'Ernährungsmythen',ersatz:'Alternativen','ersatz/hafer':'Haferdrink','ersatz/drinks':'Pflanzendrinks',
+ 'ernaehrung/heat':'Nährstofftabelle','bedarf/prCalories':'Energieanteile',
+ gesundheit:'Gesund essen',wirkung:'KHK','wirkung/blutdruck':'Blutdruck',beratung:'Gesprächshilfen','beratung/kraft':'Krafttraining',
+ abnehmen:'Sättigung',halten:'Gewicht halten',muskeln:'Muskelerhalt','abnehmen/fxCurve':'Gewichtsmodell',
+ 'abnehmen/volumen':'Portionsvolumen','abnehmen/faser':'Ballaststoffe','abnehmen/portion':'Glykämische Last',
+ 'abnehmen/beispiele':'Vier Beispiele','abnehmen/brotzeit':'Brotzeit','abnehmen/getraenk':'Getränkerechner',
+ umwelt:'Umweltbilanz','umwelt/ecoInputs':'Umweltvergleich','umwelt/envAxis':'Klima und Wasser','umwelt/kalender':'Saisonkalender',
+ 'umwelt/chain':'Lieferkette','umwelt/tabelle':'Umwelttabelle',gesellschaft:'Herstellung','gesellschaft/budgetInputs':'Portionspreis',onehealth:'One Health',
+ 'gerichte/curry':'Curry','gerichte/spaghetti':'Bolognese','gerichte/grill':'Grillteller','gerichte/burger':'Burger','gerichte/bowl':'Reis-Bowl',
+ gerichte:'Rezeptvergleich',alltag:'Unterwegs',kochen:'Kochtipps',klein:'Tauschregler',budget:'Wochenbudget',einkauf:'Einkaufstipps',
+ preise:'Zutatenpreise',portionen:'Portionen','portionen/pfFrom':'Zutatentausch',start:'Zutatenauswahl','start/plotAxis':'Zutatenvergleich',
+ tage:'Tagesvergleich','teller/tagesziel':'Tagesziel',tausch:'Zutatentausch',atlas:'Lebensmitteldaten','atlas/preise':'Preisliste',
+ 'einstieg/ausprobieren':'Schnellvergleich','einstieg/wissen':'Alltagsfragen','einstieg/warum':'Pflanzenbetont essen',
+ 'einstieg/grundlagen':'DGE-Empfehlungen','einstieg/zutaten':'Fleischalternativen','einstieg/gerichte':'Rezeptvarianten',
+ 'einstieg/ideen':'Alltagsideen','einstieg/folgen':'Folgen der Auswahl',
+ ...Object.fromEntries(Object.entries({
+  belag:'Brotvergleich',brot:'Beläge',handvoll:'Nüsse und Kerne',ballaststoffe:'Ballaststoffe',calcium:'Calcium',
+  proteinmix:'Bulgur und Linsen',aminosaeuren:'Aminosäuren',proteinrang:'Eiweißgehalt',mahlzeiten:'15 Rezepte',
+  salz:'Salz je Zutat',rezeptwechsel:'Rezeptvergleich',tausch:'Zutatentausch',prioritaeten:'Fünf Ziele',
+  'preis-protein':'Eiweiß je Euro',proteinpreis:'Eiweißkosten',umweltwert:'Umweltwerte',phasen:'Produktionsphasen',
+  flaechen:'Umweltwirkungen',datenqualitaet:'Datenqualität'
+ }).map(([key,title])=>['visualisierungen/'+key,title]))
+};
 function paintPath(links,title,section){
  const trail=$('trail');
  trail.dataset.section=section||'';
@@ -312,12 +340,19 @@ function paintPath(links,title,section){
   const a=document.createElement('a');
   a.href=guideURL(key);
   a.textContent=text;
+  const short=shortNames[key.split('/').pop()]||({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag'})[key];
+  if(short){a.dataset.short=short;a.setAttribute('aria-label',text)}
   trail.append(a);
  }
  if(title){
   const leaf=document.createElement('span');
   leaf.setAttribute('aria-current','page');
   leaf.textContent=title;
+  if(header.classList.contains('toolPage')){
+   const key=foodLocation.hash.slice(1);
+   const short=toolNames[key]||(key.startsWith('klein/')?'Tauschregler':null);
+   if(short){leaf.dataset.short=short;leaf.setAttribute('aria-label',title)}
+  }
   trail.append(leaf);
  }
  const {previousTitle}=history.state||{};
@@ -329,6 +364,7 @@ function paintPath(links,title,section){
   if(previous){
    a.href=previous;
    a.textContent='← Zurück';
+   a.setAttribute('aria-label','Zurück zu '+previousTitle);
    a.title='Zurück zu '+previousTitle;
   }else a.removeAttribute('href');
  }
@@ -347,6 +383,7 @@ function chapterPage(key){
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id);
  const list=history.state?.list;
  markPrimary(list||(browse||id==='start'||id==='quellen'?id:'themen'));
+ header.classList.remove('toolPage');
  header.classList.toggle('flat',browse||id==='quellen');
  const chapter=id==='protein'?'ernaehrung':id;
  for(const link of shadow.querySelectorAll('.chapters a')){
@@ -363,11 +400,14 @@ function chapterPage(key){
  }else if(id==='quellen'&&part)parents.push(['quellen',titles.quellen]);
  else if(browse&&part)parents.push([id,titles[id]]);
  const label=groups.find(g=>g[0]===active)?.[1];
- const ref=id==='quellen'&&part&&$(part)?.querySelector('h3')?.textContent;
+ const ref=id==='quellen'&&part&&($(part)?.matches('h2')?$(part).textContent:$(part)?.querySelector('h3')?.textContent);
  paintPath(parents,ref||(browse&&part?katalog.badge(part):label||titles[id]),active);
  sizeHeader();
  reading=groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
- if(id==='alltag')cook(dish?part:selected,dish?arg:ratio);
+ if(id==='alltag'){
+  if(history.state?.people)$('portions').value=history.state.people;
+  cook(dish?part:selected,dish?arg:ratio);
+ }
  if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
  document.title='Foodie · '+titles[id]+(topic&&id!=='protein'?' · '+topic[1]:'');
@@ -416,7 +456,7 @@ function detailPage(id,part){
  if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;
  const view=r?.project?'quellen':list||(id==='visualisierungen'?'grafiken':r?.calc?'rechner':r?.graph?'grafiken':'themen');
- header.classList.add('flat');
+ header.classList.add('flat','toolPage');
  markPrimary(view);
  for(const a of shadow.querySelectorAll('.chapters a')){
   if(a.dataset.route===chapter)a.setAttribute('aria-current','true');
@@ -467,9 +507,21 @@ shadow.addEventListener('click',e=>{
  const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
  const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
  const list=a.closest('#directory')?$('explore').dataset.list:null;
- visitURL(new URL(a.href),{from,list});
+ const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
+ visitURL(new URL(a.href),{from,list,query});
 });
-window.foodReading=()=>({focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)});
+// Nur die aktuelle Küchenwahl weiterreichen. Ein erneuter Einstieg über den Katalog bleibt unabhängig.
+const field=id=>document.getElementById(id).value;
+const swapState=()=>({i:+field('fxRecipe'),t:+field('fxBlend')/100,people:+field('swapCount'),often:field('fxOften')});
+window.foodReading=()=>{
+ const state={focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
+ const [id,part]=foodLocation.hash.slice(1).split('/');
+ if(id==='gerichte')state.recipe={...history.state?.recipe,slug:menus[dishIndex].slug,variant:+field('dishPick'),people:+field('dishPeople'),basis:field('dishBasis')};
+ if(id==='klein')state.swap=swapState();
+ if(id==='visualisierungen'&&part==='belag')state.bread={...explorer.cfg[33]};
+ if(guideKey().split('/')[0]==='alltag')state.people=+$('portions').value;
+ return state;
+};
 window.restoreReading=state=>{
  shadow.querySelectorAll('main a')[state.focus]?.focus({preventScroll:true});
  window.scrollTo(0,state.readingY);

@@ -190,6 +190,20 @@ for(const key of ['ausprobieren','wissen','ideen','warum','grundlagen','zutaten'
  assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),new URL(target.href).searchParams.get('von').split('/')[1]);
  go('#kapitel/themen','einstieg');
 }
+// Die Suche findet Einstiege und behält die Eingabe beim Kapitelwechsel.
+for(const word of ['vegan','vegetarisch','pflanzlich','gesunde Ernährung','nachhaltig','schnell kochen','Geld sparen']){
+ const search=guide.querySelector('#search');
+ search.value=word;search.dispatchEvent(new w.Event('input'));
+ assert(guide.querySelector('#directory a'),word);
+ if(word==='vegan'){
+  assert(guide.querySelector('#directory a[href$="/formen"]'));
+  assert(guide.querySelector('#directory a[href$="#curry"]'));
+  for(const tab of ['last','first']){
+   guide.querySelector('#explore .tabs a:'+tab+'-child').click();
+   assert.equal(guide.querySelector('#search').value,word);
+  }
+ }
+}
 guide.querySelector('#search').value='Getränkerechner';
 guide.querySelector('#search').dispatchEvent(new w.Event('input'));
 assert.equal(entries().length,1);
@@ -198,6 +212,12 @@ assert.equal(w.location.hash,'#getraenk');
 assert(d.body.classList.contains('drinkExample'));
 menu()[4].click();
 assert.equal(w.location.hash,'#kapitel/quellen');
+const linksToSources=guide.querySelectorAll('.sourceChapters a');
+assert.equal(linksToSources.length,4);
+for(const a of linksToSources){
+ a.click();
+ assert.equal(guide.activeElement,guide.getElementById(a.hash.split('/').pop()));
+}
 for(const ref of guide.querySelectorAll('.ref[id]'))assert(ref.querySelector('.small a[data-route]'),ref.id);
 guide.querySelector('#full .brand').click();
 assert.equal(w.location.href,root);
@@ -226,13 +246,13 @@ assert.match($('wdTotals').textContent,/724/);
 go(paths.abnehmen+'#fxCurve','abnehmen');
 $('useWeek').click();
 assert(Math.abs(+$('modelInput').value-241.2*3/7)<.005);
-assert.match($('fxCurve').textContent,/2,2 kg/);
-for(const value of [-1,501,'']){input('modelInput',value);assert.equal($('fxCurve').querySelectorAll('.fxBar').length,0);}
-input('modelInput',0);assert.match($('fxCurve').textContent,/keine zusätzliche/);
+assert.match($('weightEstimate').textContent,/2,2 kg/);
+for(const value of [-1,501,'']){input('modelInput',value);assert.equal($('weightEstimate').querySelectorAll('.fxBar').length,0);}
+input('modelInput',0);assert.match($('weightEstimate').textContent,/keine zusätzliche/);
 input('modelInput',200);
 go(paths.wirkung+'#blutdruck','wirkung');
 assert($('wirkung').classList.contains('saltStudy'));
-assert.match($('blutdruck').textContent,/−4,2 mmHg/);
+assert.match($('saltStudyPanel').textContent,/−4,2 mmHg/);
 go(paths.wirkung,'wirkung');
 assert(!$('wirkung').classList.contains('saltStudy'));
 assert.match($('heartStudy').textContent,/87 von 502 · 17,3 %/);
@@ -374,6 +394,14 @@ go('#kapitel/umwelt/wasser','einstieg');
 guide.querySelector('[data-tools="wasser"] a[href$="#belag"]').click();
 assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/umwelt/wasser');
 assert($('related').querySelector('a[href$="#kapitel/umwelt/wasser"]'));
+const breadChoices=()=>['a','b','m','unit'].map(k=>$('vxFilters').querySelector('[data-v="'+k+'"]').value);
+assert.deepEqual(breadChoices(),['38277','43318','30','mass']);
+assert.equal(guide.querySelector('#trail span').dataset.short,'Brotvergleich');
+$('vxReset').click();
+assert.deepEqual(breadChoices(),['38277','43318','30','mass']);
+go(paths.visualisierungen+'#belag','visualisierungen');
+assert.deepEqual(breadChoices(),['38618','1','30','mass']);
+for(const fragment of ['fxCurve','blutdruck','prCalories','heat','plotAxis','pfFrom'])assert.equal($(fragment),null,'Sprung ins Ergebnis bei #'+fragment);
 // Jedes Umweltwerkzeug startet mit eigener Überschrift und direktem Quellenweg.
 for(const [part,control] of [['ecoInputs','ecoM0'],['envAxis','ecoAxis'],['chain','chainPick'],['kalender','month'],['tabelle','envTable']]){
  go(paths.umwelt+'#'+part,'umwelt');
@@ -402,6 +430,37 @@ for(const slug of ['belag','phasen','belag']){
  }
 }
 go(paths.budget,'budget');for(let i=0;i<3;i++){input('fxBasket',i);check('fxBill');assert($('fxBill').querySelectorAll('tbody tr').length>5)}
+// Mengen und Mischung überstehen auch das Öffnen des Links ohne Verlauf.
+for(const [dish,level,grams,foods] of [
+ ['curry','ganz',[600],[37935]],['curry','halb',[300,300],[38867,37935]],
+ ['curry','bisher',[600],[38867]],['bolognese','halb',[275,112.5],[41981,38236]],
+ ['bolognese','ganz',[225],[38236]],['bolognese','bisher',[550],[41981]]
+]){
+ go('#kapitel/alltag/'+dish+'/'+level,'einstieg');
+ const people=guide.getElementById('portions');
+ people.value='5';people.dispatchEvent(new w.Event('change'));
+ const recipe=guide.querySelector('#moreMeals a:last-child');
+ go(recipe.href.slice(root.length),'gerichte');
+ assert.equal($('dishPeople').value,'5');
+ for(const [i,id] of foods.entries()){
+  const row=$('dishList').querySelector('[data-pantry="'+id+'"]').parentElement;
+  assert(row.textContent.includes(String(grams[i]).replace('.',',')+' g'),row.textContent);
+ }
+ check('dishCash');check('dishPriceLine');check('dishCook');
+ assert.equal($('dishDifferences').querySelectorAll('[data-variant]').length,3);
+}
+go('#kapitel/alltag/curry/ganz','einstieg');
+guide.querySelector('#moreMeals a:first-child').click();
+assert.equal($('swapCount').value,'5');
+input('fxBlend',25);count('swapCount',4);
+$('klein').querySelector('.pageTry a').click();
+assert.equal($('dishPeople').value,'4');
+assert.match($('dishList').textContent,/360 g/);
+assert.match($('dishList').textContent,/120 g/);
+assert.match($('dishSafety').textContent,/70 °C/);
+for(const btn of $('dishJumps').querySelectorAll('button')){
+ btn.click();assert.equal(d.activeElement.id,btn.dataset.jump);
+}
 // Rezept, Vorräte und Grafiken benutzen dieselbe Auswahl.
 go(paths.gerichte+'#curry','gerichte');
 count('dishPick',0);count('dishPeople',5);
@@ -454,7 +513,7 @@ go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
 assert.equal($('bedarf').querySelectorAll('.fxSources h3').length,5);
-assert.match($('prExample').textContent,/75 g/);input('prCalories',2400);assert.match($('prExample').textContent,/90 g/);
+assert.match($('prExample').textContent,/75 g/);input('proteinEnergyRange',2400);assert.match($('prExample').textContent,/90 g/);
 assert.match($('bedarf').querySelector('.prSwap').textContent,/6,4 g/);
 go(paths.ersatz+'#drinks','ersatz');assert.equal($('fxReplace').value,'8');assert.match($('fxNutrients').textContent,/Hafer/);
 go(paths.bedarf,'bedarf');
@@ -468,7 +527,7 @@ $('fxRisk').checked=false;input('fxRisk');
 input('fxAge',65);assert.match($('fxProtein').textContent,/70 g/);
 input('fxAge',40);input('fxHeight',170);input('fxMass',110);input('fxGoal',3);assert.match($('fxProtein').textContent,/82–123 g/);
 $('fxRisk').checked=true;input('fxRisk');assert.doesNotMatch($('fxProtein').textContent,/123 g/);
-go(paths.abnehmen,'abnehmen');$('wdManual').click();input('wdOwn',200);assert.match($('fxCurve').textContent,/4,2 kg/);assert.match($('fxCurve').textContent,/7,9 kg/);assert.match($('wdTotals').textContent,/9,5/);
+go(paths.abnehmen,'abnehmen');$('wdManual').click();input('wdOwn',200);assert.match($('weightEstimate').textContent,/4,2 kg/);assert.match($('weightEstimate').textContent,/7,9 kg/);assert.match($('wdTotals').textContent,/9,5/);
 $('wdUseBread').checked=true;$('wdAuto').click();$('fxWeek').value='1';$('fxWeek').onchange();assert.match($('wdDaily').textContent,/34 kcal/);
 $('wdFactor').value='0';$('wdFactor').onchange();assert.doesNotMatch($('wdTotals').textContent,/ kg/);
 input('fxQuery','Tankstelle');assert.match($('fxMatches').textContent,/Alltag/);

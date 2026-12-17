@@ -1115,14 +1115,14 @@ body:has(#siteSheet[open]){overflow:hidden}
 .dailyPart{white-space:nowrap}
 .dailyPart.enough{color:#176247}
 .dailyPart.limit{color:#99431d}
-#heat td .dailyPart{color:inherit;font-weight:500}
+#nutrientTable td .dailyPart{color:inherit;font-weight:500}
 .fishTag,.flow th small.fishTag,.wtitle small.fishTag{color:#255976;white-space:normal;text-transform:none;font-size:.77rem;max-width:28ch}
 #heatKey .keyline{gap:7px 17px}
 #heatKey .keyline span{display:inline-flex;align-items:center;gap:6px}
 #heatKey .keyline i{width:44px}
-#heat th:not(:first-child){white-space:normal;min-width:80px}
-#heat th:first-child{min-width:130px}
-#heat td,#heat th{padding:9px}
+#nutrientTable th:not(:first-child){white-space:normal;min-width:80px}
+#nutrientTable th:first-child{min-width:130px}
+#nutrientTable td,#nutrientTable th{padding:9px}
 .tradeWater{border-left:3px solid #49839a;background:#edf6f8;padding:12px 15px;margin:12px 0;line-height:1.46;color:#183e4c}
 .tradeWater small{margin:5px 0 0;color:#365862}
 #start .snaps{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1153,8 +1153,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 }
 #gerichte .dtable thead small{hyphens:auto}
 #gerichte .dtable td small.dailyPart{font-size:.8rem}
-#heat th:not(:first-child){hyphens:auto}
-#heat th[data-nutrient="f"]{min-width:122px;hyphens:none}
+#nutrientTable th:not(:first-child){hyphens:auto}
+#nutrientTable th[data-nutrient="f"]{min-width:122px;hyphens:none}
 .dailyKey a{white-space:nowrap}
 
 .homeTable td[headers^="homeMetrics "] i,.homeTable td[headers^="homeMetricf "] i{background:#a74923}
@@ -1322,7 +1322,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <details open class="fold"><summary>Wie entsteht die Reihenfolge?</summary><p>Ein guter Kompromiss lässt sich in einem Punkt nur verbessern, wenn du dafür bei einem anderen etwas aufgibst. Es zählen nur deine aktiven Ziele. Die Kurzliste zeigt bis zu drei passende Portionen.</p><p>Der Name einer Zutat öffnet die Quelle. „Tausch“ setzt sie als neue Zutat ein und vergleicht sie mit der bestplatzierten anderen Portion.</p><p>„Am wenigsten Salz“ und ähnliche Hinweise beziehen sich auf alle gewerteten Portionen. Gleichstände sind möglich. Die Regler gewichten die Unterschiede zwischen der niedrigsten und der höchsten Ausprägung im Vergleich. Null schaltet das Ziel aus. Ein kleiner Unterschied kann deshalb großes Gewicht bekommen. Prüfe immer die Mengen. Die Rangfolge ist eine persönliche Abwägung und keine Gesundheitsnote.</p><p>Nur Werte für aktive Ziele sind Pflicht. Bei fehlenden Zahlen oder ausgeschlossenen Ersatzwerten bleibt die Portion außerhalb der Wertung. Arbeitsbedingungen und Tierwohl lassen sich hier nur fallweise prüfen. <a href="#gesellschaft">Zum Einkaufscheck</a></p></details>
 </div></div>
 <div class="panel padded">
-<div class="row stretch"><div><h2>Wo liegt der Unterschied?</h2><p class="muted" id="plotHint"></p></div><label>Waagerechte Achse<select id="plotAxis"><option value="c">Klima · g CO₂e</option><option value="e">Energie · kcal</option><option value="s">Salz · g</option><option value="b">Ballaststoffe · g</option><option value="cost">Preis · €</option></select></label></div>
+<div class="row stretch"><div><h2>Wo liegt der Unterschied?</h2><p class="muted" id="plotHint"></p></div><label>Waagerechte Achse<select id="scatterAxis"><option value="c">Klima · g CO₂e</option><option value="e">Energie · kcal</option><option value="s">Salz · g</option><option value="b">Ballaststoffe · g</option><option value="cost">Preis · €</option></select></label></div>
 <div id="bubble"></div>
 </div>
 <div class="gate">
@@ -1452,7 +1452,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <label for="modelInput">Dauerhaft weniger kcal pro Tag im Beispiel</label>
 <input id="modelInput" type="number" step="any" min="0" max="500" inputmode="decimal" value="200">
 <button type="button" id="useWeek">Wert aus der Wochenbilanz übernehmen</button>
-<div id="fxCurve" aria-live="polite"></div>
+<div id="weightEstimate" aria-live="polite"></div>
 <details class="vxdet"><summary>Wie wird das Modell berechnet?</summary>
 <p>Hall und sein Team schätzen für Erwachsene mit Übergewicht bei zuvor stabilem Gewicht langfristig etwa 1 kg Änderung je 100 kJ dauerhaft veränderter täglicher Energiezufuhr. Eine Kilokalorie entspricht 4,184 kJ. Nach einem Jahr sind im Modell etwa 50 %, nach drei Jahren etwa 95 % der langfristigen Änderung erreicht.</p>
 <p>Foodie begrenzt das Beispiel auf 0 bis 500 kcal pro Tag. Das ist eine Anzeigegrenze und kein Zielwert. Das Modell bildet weder Medikamente noch Schwangerschaft, Stillzeit oder Wachstum ab. Für ein detaillierteres Modell gibt es den <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/">NIH Body Weight Planner</a>.</p></details></div>
@@ -1495,7 +1495,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="fields"><label>Auswahl<select id="hGroup"></select></label><label>Nährstoffe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
 <p id="hBasis" class="fine"></p>
 <div id="heatKey"></div>
-<div class="flow" id="heat" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Die Skala jeder Spalte reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
+<div class="flow" id="nutrientTable" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Die Skala jeder Spalte reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
 <div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
 <section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Getreide und Hülsenfrüchte liefern die Bausteine von Eiweiß in unterschiedlichen Anteilen. Ändere die Mengen und beobachte den kürzesten Balken.</p>
@@ -1525,6 +1525,12 @@ body:has(#siteSheet[open]){overflow:hidden}
 <h1>Was möchtest du kochen?</h1>
 <p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle ein Gericht und eine Variante. Die Einkaufsliste passt sich der Portionszahl an.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
+<nav id="dishJumps" aria-label="Im Rezept">
+<button type="button" data-jump="dishKitchen">Zutaten</button>
+<button type="button" data-jump="dishMethod">Zubereitung</button>
+<button type="button" data-jump="dishCompareHeading">Vergleich</button>
+<button type="button" data-jump="dishBackground">Herkunft</button>
+</nav>
 <div class="panel padded" id="dishKitchen">
 <div class="dishTop"><div><h2 id="dishTitle"></h2><p id="dishTaste"></p></div><b id="dishTime"></b></div>
 <div class="dishSelectors">
@@ -1539,7 +1545,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="dishCash" role="status"></div>
 <details class="fold"><summary>Packungen, Preise und Reste</summary><div id="dishPacks"></div></details>
 </div>
-<div><h3>So geht’s</h3><ol id="dishCook"></ol><p id="dishSafety" class="fine"></p><div id="dishAdjust"></div></div>
+<div><h3 id="dishMethod">So geht’s</h3><ol id="dishCook"></ol><p id="dishSafety" class="fine"></p><div id="dishAdjust"></div></div>
 </div>
 <details class="fold"><summary>Grundpreise anpassen und Belege ansehen</summary><p class="fine">Alle Werte in €/kg für den verwendeten Anteil. Bei Eiern ohne Schale, bei Mais und Kichererbsen abgetropft. Änderungen gelten auf der ganzen Website.</p><div id="dishPrices"></div><button id="dishReset">Alle Schätzpreise wiederherstellen</button><p class="fine" id="dishEvidence"></p></details>
 <details class="fold"><summary>Hinweise zu Zutaten und Hygiene</summary><p id="dishHygiene"></p></details>
@@ -1553,7 +1559,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <details open class="fold"><summary>Weitere Nährwerte und Umweltwirkungen</summary><div id="dishMore"></div></details>
 <details open class="fold"><summary>Was steckt in den Zahlen?</summary><div id="dishScope"></div></details>
 </div>
-<div class="panel padded"><h2>Woher kommen die Zutaten?</h2><div id="dishSociety"></div></div>
+<div class="panel padded"><h2 id="dishBackground">Woher kommen die Zutaten?</h2><div id="dishSociety"></div></div>
 <div class="panel padded">
 <div class="dishTop"><div><h2>Alle fünf im Vergleich</h2><p id="dishMode"></p></div><label>Kennzahl<select id="dishMetric"><option value="c">Klima · kg CO₂e*</option><option value="cost">Kosten · €</option><option value="p">Protein · g</option><option value="e">Energie · kcal</option><option value="b">Ballaststoffe · g</option><option value="f">Gesättigte Fette · g</option><option value="s">Salz · g</option><option value="animal">Tierische Zutaten · g</option></select></label></div>
 <div id="dishBoard" tabindex="-1"></div></div>
@@ -1624,7 +1630,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded pfSwap">
  <div class="vTitle"><h2>Was ändert ein Tausch?</h2><b id="pfBase"></b></div>
  <div class="pfPair">
- <label>Bisher<select id="pfFrom"></select></label>
+ <label>Bisher<select id="portionFirst"></select></label>
  <button id="pfReverse" aria-label="Auswahl umkehren" title="Auswahl umkehren">⇄</button>
  <label>Stattdessen<select id="pfTo"></select></label>
  </div>
@@ -2895,7 +2901,7 @@ $('role').onchange=()=>{portionInputs();rankP()};
 $('resetM').onclick=()=>{custom={};prices={};persist();portionInputs();rankP()};
 choose('#profiles button',e=>setW(e.currentTarget.textContent),'click');
 choose('#weights input,#costWeight input',rankP,'input');choose('#direct,#viewP',rankP);$('diet').onchange=()=>{portionInputs();rankP()};
-$('plotAxis').onchange=drawHome;
+$('scatterAxis').onchange=drawHome;
 $('winners').onclick=e=>{
  const b=e.target.closest('[data-target]');if(!b)return;
  const fi=board.valid.map(x=>x.f),to=fi.find(f=>f.id===+b.dataset.target),from=fi.find(x=>x.id!==to.id);
@@ -2945,7 +2951,7 @@ function bubbles(id,source,xk,yk,zk,selected,change,front){
  focusPoint(selected);
 }
 function drawHome(){
- const x=$('plotAxis').value;
+ const x=$('scatterAxis').value;
  markup('plotHint',(x==='b'?'Oben rechts':'Oben links')+' liegen günstige Kombinationen dieser beiden Größen. Für die grünen Punkte zählen alle aktiven Ziele.');
  bubbles('bubble',board.valid.map(x=>x.f),x,'p',x==='e'?'b':'e',selectedP,v=>selectedP=v,new Set(board.front.map(x=>x.f.id)))
 }
@@ -2981,14 +2987,14 @@ function heat(){
  const group=$('hGroup').value,set=$('hSet').value,normal=$('hBase').value==='m';
  $('hPortion').textContent=group==='mine'?'Eigene Portion':'Beispielportion';
  const list=group==='mine'?selectedPortions():group==='cuts'?foods.filter(f=>f.cut!=null):group==='start'?[37935,6,40199,38141,41981,39213,38867,38440].map(find):group.startsWith('all')?foods.filter(f=>group==='all'||f.code).sort(alpha):portions[group][1].map(id=>({...find(id),m:defaults(group,find(id))}));
- markup('heat',grid(list,hSets[set][1],normal));
+ markup('nutrientTable',grid(list,hSets[set][1],normal));
  markup('heatKey',heatKey(hSets[set][1]));
  const column=hSets[set][1].indexOf('s');
- $('heat').scrollLeft=0;
+ $('nutrientTable').scrollLeft=0;
  if(column>0){
   $('heatKey').insertAdjacentHTML('beforeend','<div class="heatJump"><button type="button" class="link" data-column="0">← Zum Anfang</button><button type="button" class="link" data-column="1">Salz &amp; gesättigte Fette →</button></div>');
   choose('#heatKey [data-column]',e=>{
-   const box=$('heat'),head=box.querySelector('thead tr').cells;
+   const box=$('nutrientTable'),head=box.querySelector('thead tr').cells;
    box.scrollLeft=e.target.dataset.column==='0'?0:head[column+1].offsetLeft-head[1].offsetLeft;
    box.focus({preventScroll:true})
   },'click')
@@ -3350,9 +3356,11 @@ function packageLine(id,m){
  return {packs,size,cash:packs*price,rest:Math.max(0,packs*size-m),used:m*price/size};
 }
 const pantry=new Set();
+let carriedDish=null;
+const dishVariant=(d,i)=>i===3&&carriedDish?carriedDish:d.variants[i];
 function kitchenBill(){
  const count=+$('dishPeople').value||1;
- const d=menus[dishIndex],v=d.variants[+$('dishPick').value||0];
+ const d=menus[dishIndex],v=dishVariant(d,+$('dishPick').value||0);
  const items=plan(d,v,dishScale()).fs.filter(f=>!pantry.has(f.id));
  let total=0;
  const lines=items.map(f=>{
@@ -3365,7 +3373,7 @@ function kitchenBill(){
 }
 function kitchenView(d,plans){
  const count=+$('dishPeople').value||1,idx=+$('dishPick').value||0;
- const {v,fs,parts}=plans[idx];
+ const {v,fs,parts}=idx===3?plan(d,carriedDish,dishScale()):plans[idx];
  const mass=m=>F(m,Number.isInteger(m)?0:m<2?2:1)+' g';
  const plural=count===1?'1 Portion':count+' Portionen';
  const scaled=dishScale();
@@ -3388,15 +3396,15 @@ function kitchenView(d,plans){
  const order=[d.cook,step,finish[d.slug]];
  markup('dishCook',order.map(x=>'<li>'+x+'</li>').join(''));
  const advice=[];
- if(idx===2)advice.push('Rohes Fleisch oder Fisch mit getrennten Utensilien vorbereiten. Beim Garen überall mindestens 70 °C für zwei Minuten erreichen.');
+ if(idx===2||idx===3&&fs.some(f=>[38867,41981].includes(f.id)))advice.push('Rohes Fleisch oder Fisch mit getrennten Utensilien vorbereiten. Beim Garen überall mindestens 70 °C für zwei Minuten erreichen.');
  if(['bowl','curry'].includes(d.slug))advice.push('Reisreste möglichst innerhalb einer Stunde abkühlen, im Kühlschrank aufbewahren und innerhalb von 24 Stunden essen.');
  if(fs.some(f=>f.id===38559))advice.push('Enthält Erdnüsse.');
  if(fs.some(f=>[38277,38648].includes(f.id)))advice.push('Für die vegetarische Variante Käse mit mikrobiellem Lab wählen.');
  markup('dishSafety',advice.join(' ')+' <a href="#einstieg/kapitel/quellen/kueche">Sicher zubereiten und aufbewahren</a>');
  markup('dishAdjust',`<button class="adopt" data-take="${idx}">Eine Portion anpassen</button><p class="fine">Ersetzt die bisherige Auswahl in <a href="#teller">Deine Mahlzeit</a> durch eine Portion samt Grundpreisen.</p>`);
- markup('dishCompareInfo',d.name+' · '+(scaled?'je 600 kcal':'je eine Rezeptportion')+'. Alle Varianten enthalten die Beilagen. Die Balken kannst du innerhalb einer Zeile vergleichen.');
+ markup('dishCompareInfo',(idx===3?'Deine Mengen stehen oben. Hier siehst du die drei Standardrezepte. ':'')+d.name+' · '+(scaled?'je 600 kcal':'je eine Rezeptportion')+'. Alle Varianten enthalten die Beilagen. Die Balken kannst du innerhalb einer Zeile vergleichen.');
  markup('dishDifferences','<h3>Was ändert sich bei den Zutaten?</h3><div class="dishChoices">'+plans.map(({v,fs,parts},i)=>`<button data-variant="${i}" aria-pressed="${i===idx}"><b>${v[0]}</b><span>${fs.slice(d.base.length).map(f=>mass(f.m)+' '+(names[f.id]||f.n)+' · '+F(f.m*dishRate(f.id)/1000,2)+' €').join('<br>')}</span><strong>Mit Beilagen ${F(parts.cost,2)} €</strong></button>`).join('')+'</div><p class="fine">Wähle eine Variante, um ihre Einkaufsliste und Zubereitung zu sehen.</p>');
- markup('dishFigures',`<a href="#visualisierungen/mahlzeiten">Alle 15 Varianten als Grafik</a><a href="#visualisierungen/rezeptwechsel">Zwei Varianten vergleichen</a><a href="#visualisierungen/salz">Salz je Zutat</a>`);
+ markup('dishFigures',(idx===3?'<p class="fine">Die Grafiken zeigen die Standardrezepte. Als Ausgangspunkt ist „'+d.variants[carriedDish.standard][0]+'“ ausgewählt.</p>':'')+`<a href="#visualisierungen/mahlzeiten">Alle 15 Varianten als Grafik</a><a href="#visualisierungen/rezeptwechsel">Zwei Varianten vergleichen</a><a href="#visualisierungen/salz">Salz je Zutat</a>`);
  kitchenBill();
 }
 const dishRate=id=>rateOf(id);
@@ -3513,13 +3521,21 @@ function ongoingDish(){
  markup('dishTabs',menus.map((v,i)=>`<a href="#gerichte/${v.slug}" ${i===dishIndex?'aria-current="page"':''}>${v.name}</a>`).join(''));
  $('dishTitle').textContent=d.title;
  $('dishTaste').textContent=d.taste;
- const variant=+$('dishPick').value||0;
- markup('dishPick',opt(Object.fromEntries(d.variants.map(([name],i)=>[i,name+' · '+stylesOfDiet[i]])),variant));
+ const entry=window.foodRecipe?.(d);
+ carriedDish=entry?.extra||null;
+ const variant=entry?.variant??Math.min(2,+$('dishPick').value||0);
+ if(entry){
+  $('dishPeople').value=String(entry.people);
+  $('dishBasis').value=entry.basis||'portion';
+ }
+ const choices=d.variants.map(([name],i)=>[i,name+' · '+stylesOfDiet[i]]);
+ if(carriedDish)choices.push([3,carriedDish[0]]);
+ markup('dishPick',opt(Object.fromEntries(choices),variant));
  $('dishPick').value=String(variant);
  dishEditor();dishResults();
 }
 function adoptDish(index){
- const d=menus[dishIndex],v=d.variants[index];
+ const d=menus[dishIndex],v=dishVariant(d,index);
  if(!v)return;
  meal=plan(d,v,dishScale()).fs.map(f=>({id:f.id,m:+f.m.toFixed(2),price:dishRate(f.id)}));
  mealTouched=true;renderMeal();location.hash='teller';
@@ -3529,6 +3545,14 @@ $('dishList').onchange=e=>{
  if(!id)return;
  if(e.target.checked)pantry.add(id);else pantry.delete(id);
  kitchenBill();
+};
+$('dishJumps').onclick=e=>{
+ const id=e.target.closest('[data-jump]')?.dataset.jump;
+ if(!id)return;
+ const target=$(id);
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start'});
 };
 $('dishCompare').onclick=()=>{$('dishCompareHeading').focus({preventScroll:true});$('dishCompareHeading').scrollIntoView({block:'start'})};
 $('dishDifferences').onclick=e=>{
@@ -3542,7 +3566,8 @@ $('dishFigures').addEventListener('click',e=>{
  const target=e.target.closest('a')?.hash.slice(1).split('/').pop();
  const n={salz:11,rezeptwechsel:12,mahlzeiten:7}[target];
  if(!n||e.ctrlKey||e.metaKey||e.shiftKey)return;
- const variant=+$('dishPick').value;
+ const selected=+$('dishPick').value;
+ const variant=selected===3?carriedDish.standard:selected;
  explorer.cfg[n]={basis:$('dishBasis').value,dish:String(dishIndex),variant:String(variant),a:String(variant),b:variant===1?'2':'1'};
 });
 $('dishPick').onchange=dishResults;
@@ -3780,7 +3805,7 @@ window.pfNote=(f,m)=>{
  <small>Die nachfolgenden Klimawerte in der Nährwerttabelle gelten für Deutschland (ifeu).</small></div>`
 };
 function renderPfPair(){
- const m=pfWeight(),a=pfData(+$('pfFrom').value,m),b=pfData(+$('pfTo').value,m);
+ const m=pfWeight(),a=pfData(+$('portionFirst').value,m),b=pfData(+$('pfTo').value,m);
  if(a.id===b.id){markup('pfDelta','Zum Vergleichen bitte zwei verschiedene Zutaten wählen.');return}
  const specs=pfEco?[['ef','Umwelt gesamt','µPt'],['carbon','Klima','g CO₂e'],['water','Wasser','l-Äq.'],['mj','Energie','MJ'],['eut','Süßwasser','mg P-Äq.']]:
   [['protein','Protein','g'],['quality','AAS','%-Punkte'],['cost','Preis','€'],['ef','Umwelt gesamt','µPt']];
@@ -3802,8 +3827,8 @@ function openProfile(){
   markup('pfMass',g.sizes.map(m=>`<option value="${m}">${m} g${m===g.m?' · übliche Menge':''}</option>`).join(''));
   $('pfMass').value=g.m;
   const items=g.ids.map(i=>`<option value="${i}">${footprintFR[i].name}</option>`).join('');
-  markup('pfFrom',items);markup('pfTo',items);
-  $('pfFrom').value=g.pair[0];$('pfTo').value=g.pair[1]
+  markup('portionFirst',items);markup('pfTo',items);
+  $('portionFirst').value=g.pair[0];$('pfTo').value=g.pair[1]
  }
  renderProfile()
 }
@@ -3814,9 +3839,9 @@ $('pfGroup').onchange=()=>{
  openProfile()
 };
 $('pfMass').onchange=renderProfile;
-$('pfFrom').onchange=$('pfTo').onchange=renderPfPair;
+$('portionFirst').onchange=$('pfTo').onchange=renderPfPair;
 $('pfReverse').onclick=()=>{
- const a=$('pfFrom').value;$('pfFrom').value=$('pfTo').value;$('pfTo').value=a;renderPfPair()
+ const a=$('portionFirst').value;$('portionFirst').value=$('pfTo').value;$('pfTo').value=a;renderPfPair()
 };
 function changePfView(env){
  pfEco=env;
@@ -4249,6 +4274,7 @@ function open(){
  $('vxBrowse').hidden=!!n;
  if(!n){gallery();return}
  active=n;
+ if(n===33)window.foodBread?.(cfg);
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
  const visible=[5,6,7,11,12,33,42].includes(n);
  $('vxToggle').hidden=visible;
@@ -4258,7 +4284,7 @@ function open(){
 
 markup('vxPick',cells(topics,([t,arr])=>`<optgroup label="${t}">${cells(arr,n=>`<option value="${n}">${titles[n]}</option>`)}</optgroup>`));
 $('vxPick').onchange=e=>location.hash=url(+e.target.value);
-$('vxReset').onclick=()=>{delete cfg[active];display()};
+$('vxReset').onclick=()=>{delete cfg[active];if(active===33)window.foodBread?.(cfg,true);display()};
 $('vxFilters').onchange=e=>{
  const el=e.target;if(el.type==='range')return;
  choose(el.dataset.v,el.value);display();$('vxFilters').querySelector('[data-v="'+el.dataset.v+'"]')?.focus({preventScroll:true})

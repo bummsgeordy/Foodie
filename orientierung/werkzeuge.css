@@ -141,7 +141,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #abnehmen[data-current]:not([data-current="index"]) .wdArticle>:not([data-example]),
 .hasGuide #abnehmen [data-example][hidden],#abnehmen [data-example]>.eyebrow,
 .hasGuide #abnehmen [data-example]>h2,#abnehmen[data-current=bilanz] .wdArticle,
-#wirkung:not(.saltStudy) #blutdruck,#wirkung.saltStudy>:not(h1,#blutdruck,.pageTry,.fxSources),#blutdruck>h2{display:none!important}
+#wirkung:not(.saltStudy) #saltStudyPanel,#wirkung.saltStudy>:not(h1,#saltStudyPanel,.pageTry,.fxSources),#saltStudyPanel>h2{display:none!important}
 .hasGuide #abnehmen .wdLayout{display:block}
 .hasGuide #abnehmen .wdBox,.hasGuide #abnehmen .wdBudget{position:static;overflow:visible;max-height:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0}
 .hasGuide #abnehmen #wdBudgetBody{display:flex;flex-direction:column;position:static;max-height:none;overflow:visible;box-shadow:none;border:none}
@@ -176,11 +176,11 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .modelPane input{width:7em;margin:7px 12px 8px 0}
 .modelPane button{font-size:15px}
 .modelPane button:disabled{opacity:.7}
-#fxCurve{margin:18px 0;padding:16px;background:#f5f7f9;border-radius:12px}
-#fxCurve h2{font-size:1.15rem}
-#fxCurve .fxBar{margin:16px 0}
-#fxCurve .fxBar span{height:12px}
-#fxCurve p:last-child{margin-bottom:0}
+#weightEstimate{margin:18px 0;padding:16px;background:#f5f7f9;border-radius:12px}
+#weightEstimate h2{font-size:1.15rem}
+#weightEstimate .fxBar{margin:16px 0}
+#weightEstimate .fxBar span{height:12px}
+#weightEstimate p:last-child{margin-bottom:0}
 #dayNeed{font-size:14px;color:#46576a;margin:15px 0}
 .hasGuide #abnehmen .dayCard{display:flex;flex-direction:column}
 #dayNeed{order:1}
@@ -227,9 +227,9 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #wdFactor{width:100%}
 .hasGuide #abnehmen .healthLinks button{min-height:44px;background:#185e50;border:0;color:white}
 .hasGuide #abnehmen .wdBox>label{margin-top:14px}
-#blutdruck p:first-of-type{margin-top:0}
+#saltStudyPanel p:first-of-type{margin-top:0}
 .hasGuide #contentStart #wirkung>:is(.oneLine,section){margin-block:6px 12px}
-#contentStart #wirkung.saltStudy>#blutdruck{padding:0}
+#contentStart #wirkung.saltStudy>#saltStudyPanel{padding:0}
 @media(max-width:700px){
  #abnehmen #wdLoad .giPicker{display:block!important;margin-bottom:12px}
  #abnehmen #wdLoad{grid-row:1}
@@ -446,4 +446,10 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 }
 #contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold>summary{padding-right:42px}
 #contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold:not([open])>summary{background:var(--food-pale)}
-#contentStart #gerichte #dishCompareHeading{scroll-margin-top:12px}
+
+
+#dishJumps{position:sticky;top:var(--bar);display:flex;flex-wrap:wrap;background:white;border-bottom:1px solid #dce1e4;z-index:4;margin-block:8px 16px}
+#dishJumps button{flex:auto;min-width:0;background:none;border:0;border-radius:0;color:#195778;font-family:inherit;font-weight:600;font-size:clamp(12px,3.2vw,16px);line-height:1.2;padding:6px 2px;min-height:44px}
+#dishJumps button:hover,#dishJumps button:focus-visible{background:#f3f5f7;text-decoration:underline}
+#contentStart #gerichte :is(#dishKitchen,#dishMethod,#dishCompareHeading,#dishBackground,#dishBoard,button,select,input){scroll-margin-top:48px}
+@media print{#dishJumps{display:none}}

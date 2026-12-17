@@ -1116,14 +1116,14 @@ body:has(#siteSheet[open]){overflow:hidden}
 .dailyPart{white-space:nowrap}
 .dailyPart.enough{color:#176247}
 .dailyPart.limit{color:#99431d}
-#heat td .dailyPart{color:inherit;font-weight:500}
+#nutrientTable td .dailyPart{color:inherit;font-weight:500}
 .fishTag,.flow th small.fishTag,.wtitle small.fishTag{color:#255976;white-space:normal;text-transform:none;font-size:.77rem;max-width:28ch}
 #heatKey .keyline{gap:7px 17px}
 #heatKey .keyline span{display:inline-flex;align-items:center;gap:6px}
 #heatKey .keyline i{width:44px}
-#heat th:not(:first-child){white-space:normal;min-width:80px}
-#heat th:first-child{min-width:130px}
-#heat td,#heat th{padding:9px}
+#nutrientTable th:not(:first-child){white-space:normal;min-width:80px}
+#nutrientTable th:first-child{min-width:130px}
+#nutrientTable td,#nutrientTable th{padding:9px}
 .tradeWater{border-left:3px solid #49839a;background:#edf6f8;padding:12px 15px;margin:12px 0;line-height:1.46;color:#183e4c}
 .tradeWater small{margin:5px 0 0;color:#365862}
 #start .snaps{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1154,8 +1154,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 }
 #gerichte .dtable thead small{hyphens:auto}
 #gerichte .dtable td small.dailyPart{font-size:.8rem}
-#heat th:not(:first-child){hyphens:auto}
-#heat th[data-nutrient="f"]{min-width:122px;hyphens:none}
+#nutrientTable th:not(:first-child){hyphens:auto}
+#nutrientTable th[data-nutrient="f"]{min-width:122px;hyphens:none}
 .dailyKey a{white-space:nowrap}
 
 .homeTable td[headers^="homeMetrics "] i,.homeTable td[headers^="homeMetricf "] i{background:#a74923}
@@ -1224,10 +1224,10 @@ body:has(#siteSheet[open]){overflow:hidden}
 .fxSources h2{font-size:1.1rem;margin:0}
 .fxSources a{display:inline-block;margin:6px 18px 4px 0;font-weight:510}
 #fxDynamic{border-left:3px solid #559177;background:#e8f4e7;padding:8px;margin:10px 0;font-size:.9rem}
-#fxCurve{margin-top:22px}
+#weightEstimate{margin-top:22px}
 .fxBar{margin:18px 0}.fxBar span{display:block;background:#e2ece4;border-radius:6px}.fxBar i{height:13px}
 .fxBar b{float:right}
-#siteLinks[hidden],#fxCurve[hidden],#fxDynamic[hidden]{display:none}
+#siteLinks[hidden],#weightEstimate[hidden],#fxDynamic[hidden]{display:none}
 @container(max-width:850px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.fxChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -1271,7 +1271,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 .prBoard a{display:inline-block;margin-top:1rem}
 .prSwap{display:grid;grid-template-columns:1fr auto auto;gap:.7rem;align-items:center;font-size:.95rem;background:#f1f7f0;border-radius:12px;padding:1rem;font-variant-numeric:tabular-nums}
 .prSwap b{color:#08573e}
-#prCalories{width:100%;accent-color:#116449}
+#proteinEnergyRange{width:100%;accent-color:#116449}
 @media(max-width:420px),(min-width:761px) and (max-width:980px){
  .prSwap{grid-template-columns:1fr auto}
  .prSwap span:nth-child(3n+1){grid-column:1/-1}
@@ -1557,7 +1557,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #abnehmen[data-current]:not([data-current="index"]) .wdArticle>:not([data-example]),
 .hasGuide #abnehmen [data-example][hidden],#abnehmen [data-example]>.eyebrow,
 .hasGuide #abnehmen [data-example]>h2,#abnehmen[data-current=bilanz] .wdArticle,
-#wirkung:not(.saltStudy) #blutdruck,#wirkung.saltStudy>:not(h1,#blutdruck,.pageTry,.fxSources),#blutdruck>h2{display:none!important}
+#wirkung:not(.saltStudy) #saltStudyPanel,#wirkung.saltStudy>:not(h1,#saltStudyPanel,.pageTry,.fxSources),#saltStudyPanel>h2{display:none!important}
 .hasGuide #abnehmen .wdLayout{display:block}
 .hasGuide #abnehmen .wdBox,.hasGuide #abnehmen .wdBudget{position:static;overflow:visible;max-height:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0}
 .hasGuide #abnehmen #wdBudgetBody{display:flex;flex-direction:column;position:static;max-height:none;overflow:visible;box-shadow:none;border:none}
@@ -1592,11 +1592,11 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .modelPane input{width:7em;margin:7px 12px 8px 0}
 .modelPane button{font-size:15px}
 .modelPane button:disabled{opacity:.7}
-#fxCurve{margin:18px 0;padding:16px;background:#f5f7f9;border-radius:12px}
-#fxCurve h2{font-size:1.15rem}
-#fxCurve .fxBar{margin:16px 0}
-#fxCurve .fxBar span{height:12px}
-#fxCurve p:last-child{margin-bottom:0}
+#weightEstimate{margin:18px 0;padding:16px;background:#f5f7f9;border-radius:12px}
+#weightEstimate h2{font-size:1.15rem}
+#weightEstimate .fxBar{margin:16px 0}
+#weightEstimate .fxBar span{height:12px}
+#weightEstimate p:last-child{margin-bottom:0}
 #dayNeed{font-size:14px;color:#46576a;margin:15px 0}
 .hasGuide #abnehmen .dayCard{display:flex;flex-direction:column}
 #dayNeed{order:1}
@@ -1643,9 +1643,9 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #wdFactor{width:100%}
 .hasGuide #abnehmen .healthLinks button{min-height:44px;background:#185e50;border:0;color:white}
 .hasGuide #abnehmen .wdBox>label{margin-top:14px}
-#blutdruck p:first-of-type{margin-top:0}
+#saltStudyPanel p:first-of-type{margin-top:0}
 .hasGuide #contentStart #wirkung>:is(.oneLine,section){margin-block:6px 12px}
-#contentStart #wirkung.saltStudy>#blutdruck{padding:0}
+#contentStart #wirkung.saltStudy>#saltStudyPanel{padding:0}
 @media(max-width:700px){
  #abnehmen #wdLoad .giPicker{display:block!important;margin-bottom:12px}
  #abnehmen #wdLoad{grid-row:1}
@@ -1862,4 +1862,10 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 }
 #contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold>summary{padding-right:42px}
 #contentStart :is(#gerichte,#preise,#portionen,#alltag,#teller,#einkauf,#tausch) details.fold:not([open])>summary{background:var(--food-pale)}
-#contentStart #gerichte #dishCompareHeading{scroll-margin-top:12px}
+
+
+#dishJumps{position:sticky;top:var(--bar);display:flex;flex-wrap:wrap;background:white;border-bottom:1px solid #dce1e4;z-index:4;margin-block:8px 16px}
+#dishJumps button{flex:auto;min-width:0;background:none;border:0;border-radius:0;color:#195778;font-family:inherit;font-weight:600;font-size:clamp(12px,3.2vw,16px);line-height:1.2;padding:6px 2px;min-height:44px}
+#dishJumps button:hover,#dishJumps button:focus-visible{background:#f3f5f7;text-decoration:underline}
+#contentStart #gerichte :is(#dishKitchen,#dishMethod,#dishCompareHeading,#dishBackground,#dishBoard,button,select,input){scroll-margin-top:48px}
+@media print{#dishJumps{display:none}}
