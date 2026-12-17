@@ -1,142 +1,86 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Was steckt in einer Portion? · Foodie</title><meta name="description" content="Bei gleicher Portionsgröße kannst du Eiweißmenge, Eiweißqualität, Preis und Umweltbelastung direkt vergleichen."><link rel="canonical" href="https://foodie.engert.me/vergleichen-portionen.html"><link rel="stylesheet" href="foodie.css?v=ee29a416ae"><script defer src="foodie.js?v=ee29a416ae"></script></head><body><div class="staticNav"><nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start">Startseite</a><a href="#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="#kapitel/rechner" data-route="rechner" aria-current="page">Rechner</a><a href="#kapitel/themen" data-route="themen">Themen</a><a href="#kapitel/quellen" data-route="quellen">Quellen</a></div></nav></div><main id="contentStart"><noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript><section id="portionen">
-<div class="vTitle"><div><div class="eyebrow">9 Lebensmittelgruppen</div><h1>Was steckt in einer Portion?</h1></div><a href="vergleichen-protein.html">Bei gleichem Protein vergleichen →</a></div>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Bei gleicher Portionsgröße kannst du Eiweißmenge, Eiweißqualität, Preis und Umweltbelastung direkt vergleichen.</p>
-<p class="fine"><a href="vergleichen-portionen.html#pfFrom">Zwei Zutaten direkt vergleichen</a> · <a href="vergleichen-austausch.html">Unterschiedliche Mengen wählen</a></p><div class="panel profilePanel">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Was ändert sich bei gleicher Portion? · Foodie</title><meta name="description" content="Wähle zwei Zutaten und vergleiche sie bei gleichem Gewicht."><link rel="canonical" href="https://foodie.engert.me/vergleichen-portionen.html"><link rel="stylesheet" href="foodie.css?v=3b863a9c7a"><script defer src="foodie.js?v=3b863a9c7a"></script></head><body><div class="staticNav"><nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start">Startseite</a><a href="#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="#kapitel/rechner" data-route="rechner" aria-current="page">Rechner</a><a href="#kapitel/themen" data-route="themen">Themen</a><a href="#kapitel/quellen" data-route="quellen">Quellen</a></div></nav></div><main id="contentStart"><noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript><section id="portionen">
+<h1>Was ändert sich bei gleicher Portion?</h1>
+<p class="oneLine">Wähle zwei Zutaten und vergleiche sie bei gleichem Gewicht.</p>
+<div class="panel padded pfSwap">
  <div class="pfConfig">
   <label>LebensmittelgruppeHauptzutaten</label>
   <div><label for="pfMass">Menge pro Lebensmittel</label>120 g · übliche Menge</div>
   <div class="pfSwitch" role="group" aria-label="Messgrößen des Portionsvergleichs">
-   ÜberblickUmwelt im Detail
+   Eiweiß und PreisUmwelt
   </div>
  </div>
- <div id="pfHint"><b>Je 120 g</b><span>Jeweils vor dem Braten wiegen, bei Fleisch und Fisch roh, bei Tofu, Tempeh und Seitan wie gekauft. Beim Ei zählt der Anteil ohne Schale.</span></div>
- <div class="pfReading"><span id="pfHelp">Längerer Balken = höherer Wert. Jede Spalte ist separat sortierbar.</span><span id="pfStatus" role="status">Umwelt gesamt ↑ · 10 Lebensmittel</span></div>
- <div id="pfMatrix"><table class="pfTable " aria-label="Hauptzutaten, jeweils 120 g, Protein, Preise und Umwelt">
- <thead><tr><th scope="col" aria-sort="none">LebensmittelZutat ↕Protein / Portion</th><th scope="col" aria-sort="none">AminosäurenAAS ↕AAS in %</th><th scope="col" aria-sort="none">ProteinProtein ↕g / 100 g</th><th scope="col" aria-sort="none">ProteinProtein ↕g / 100 kcal</th><th scope="col" aria-sort="none">PreisPreis ↕€ / Portion</th><th scope="col" aria-sort="ascending">Umwelt gesamtUmwelt ↑µPt / Portion</th></tr></thead>
- <tbody><tr><th scope="row">Tofu natur<small>18,6 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Met + Cys">
- <span class="pfNumber">118<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:76.815%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">15,5<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:54.613%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">13,5<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:58.761%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">0,90<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:16.145%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,04">
- <span class="pfNumber">13,2<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:3.284%"></i></span></td></tr><tr><th scope="row">Tempeh<small>24,3 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Met + Cys">
- <span class="pfNumber">79<sup>*</sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:51.448%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">20,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:71.444%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">10,6<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:46.042%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">2,39<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:43.061%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,78">
- <span class="pfNumber">24,0<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:5.970%"></i></span></td></tr><tr><th scope="row">Seitan<small>34,1 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Lysin">
- <span class="pfNumber">35<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:22.877%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">28,4<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">14,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:62.178%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">2,39<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:43.061%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,17">
- <span class="pfNumber">24,6<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:6.119%"></i></span></td></tr><tr><th scope="row">Ei ohne Schale<small>15,8 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Lysin">
- <span class="pfNumber">134<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:87.383%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">13,2<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:46.391%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">9,8<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:42.520%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">0,81<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:14.483%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,44">
- <span class="pfNumber">31,2<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:7.761%"></i></span></td></tr><tr><th scope="row">Lachs<small>23,9 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Leucin">
- <span class="pfNumber">127<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:82.770%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">19,9<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:70.070%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">11,1<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:48.167%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">3,12<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:56.033%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,52">
- <span class="pfNumber">89,4<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:22.239%"></i></span></td></tr><tr><th scope="row">Schweinefilet<small>27,2 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Valin">
- <span class="pfNumber">132<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:86.224%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">22,7<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:79.930%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">22,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:96.961%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">2,52<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:45.305%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,85">
- <span class="pfNumber">98,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:24.448%"></i></span></td></tr><tr><th scope="row">Hähnchenbrust<small>27,9 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Valin">
- <span class="pfNumber">125<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:81.648%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">23,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:81.866%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">21,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:92.933%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">1,36<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:24.433%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,09">
- <span class="pfNumber">113<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:28.090%"></i></span></td></tr><tr><th scope="row">Putenbrust<small>28,9 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Phe + Tyr">
- <span class="pfNumber">125<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:81.876%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">24,1<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:84.859%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">23,0<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">1,16<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:20.915%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,13">
- <span class="pfNumber">113<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:28.090%"></i></span></td></tr><tr><th scope="row">Rindersteak<small>26,9 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Leucin">
- <span class="pfNumber">153<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">22,5<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:79.049%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">17,3<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:75.239%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">5,56<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,85">
- <span class="pfNumber">324<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:80.597%"></i></span></td></tr><tr><th scope="row">Rinderhack<small>22,9 g Protein</small></th>
- <td style="--inkBar:#70549c" title="Niedrigste Gruppe · Leucin">
- <span class="pfNumber">144<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:93.730%"></i><em style="left:65.24297284421152%"></em></span></td><td style="--inkBar:#15604a" title="g / 100 g">
- <span class="pfNumber">19,1<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:67.261%"></i></span></td><td style="--inkBar:#087975" title="g / 100 kcal">
- <span class="pfNumber">8,5<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:37.154%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
- <span class="pfNumber">1,51<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:27.153%"></i></span></td><td style="--inkBar:#295d91" title="AGRIBALYSE, DQR 2,89">
- <span class="pfNumber">402<sup></sup></span>
- <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td></tr></tbody></table></div>
- <div class="pfLegend" id="pfLegend"><p><span class="pfKey" aria-hidden="true"></span> Die Marke bei <b>100 % AAS</b> zeigt das FAO-Muster. Der Score berücksichtigt keine Verdaulichkeit. <a href="alltag-preise.html">Preise</a> sind Schätzungen oder eigene Eingaben.</p>
- <p><b>Umwelt · Frankreich</b> · EF-Gesamtwert in Mikropunkten (µPt) aus 16 Wirkungen, kleiner ist günstiger. ADEME · AGRIBALYSE® 3.2 (2024). Auch der Tausch von Gouda gegen Hummus nutzt AGRIBALYSE. Die übrigen Klimavergleiche nutzen ifeu für Deutschland. * Tempeh nach allgemeinem USDA-Profil.</p>
- <p>Jede Spalte beginnt bei null und hat eine eigene Skala. Balken nur innerhalb derselben Spalte und Gruppe vergleichen.</p></div>
-</div>
-<div class="panel padded pfSwap">
- <div class="vTitle"><h2>Was ändert ein Tausch?</h2><b id="pfBase">Je 120 g</b></div>
+ <div class="vTitle"><h2>Dein Vergleich</h2><b id="pfBase">Je 120 g</b></div>
  <div class="pfPair">
  <label>BisherRinderhack</label>
  ⇄
  <label>StattdessenTofu natur</label>
  </div>
- <div id="pfDelta" role="status"><div class="pfChanges"><div><small>Protein</small><b>−4,3 g</b></div><div><small>AAS</small><b>−26 %-Punkte</b></div><div><small>Preis</small><b>−0,61 €</b></div><div><small>Umwelt gesamt</small><b>−389 µPt</b></div></div><p>Der EF-Gesamtwert liegt mit Tofu natur rund <b>97 % niedriger</b> als mit Rinderhack.</p></div><p class="fine"><a href="vergleichen-portionen.html">Lebensmittelgruppe und Portionsgröße ändern</a></p>
+ <div id="pfDelta" role="status"><p><b>Tofu natur</b> statt Rinderhack · je 120 g</p><div class="pfChanges"><div><small>Eiweiß</small><b>4,3 g weniger</b></div><div><small>Zutatenpreis</small><b>0,61 € weniger</b></div></div>
+ <p class="fine">Zutatenpreise je Portion, geschätzt oder selbst eingetragen.</p>
+ <details class="fold"><summary>Eiweißqualität und Umweltwert</summary>
+ <div class="pfChanges"><div><small>AAS</small><b>−26 %-Punkte</b></div><div><small>Umwelt gesamt</small><b>−389 µPt</b></div></div><p>Der EF-Gesamtwert liegt mit Tofu natur rund <b>97 % niedriger</b> als mit Rinderhack.</p>
+ <p class="fine">Änderung gegenüber „Bisher“. AAS vergleicht das Aminosäuremuster mit einem Referenzmuster. Der EF-Gesamtwert fasst 16 Umweltwirkungen zusammen. Die Rechenwege stehen unter „Wie die Werte entstehen“.</p></details></div>
+ <div id="pfHint"><b>Je 120 g</b><span>Jeweils vor dem Braten wiegen, bei Fleisch und Fisch roh, bei Tofu, Tempeh und Seitan wie gekauft. Beim Ei zählt der Anteil ohne Schale.</span></div>
+ <p class="fine"><a href="vergleichen-austausch.html">Unterschiedliche Mengen wählen</a> · <a href="vergleichen-protein.html">Gleich viel Eiweiß vergleichen</a></p>
+</div>
+<div class="panel profilePanel">
+ <div class="readBar"><h2>Alle Zutaten der Gruppe</h2>Alle Werte</div>
+ <div class="pfReading"><span id="pfHelp">Je 120 g · Spaltentitel zum Sortieren antippen.</span><span id="pfStatus" role="status">Eiweiß ↓ · 10 Lebensmittel</span></div>
+ <div id="pfMatrix"><table class="pfTable isBrief " aria-label="Hauptzutaten, jeweils 120 g, Protein, Preise und Umwelt">
+ <thead><tr><th scope="col" aria-sort="none">LebensmittelZutat ↕Protein / Portion</th><th scope="col" aria-sort="descending">EiweißEiweiß ↓g / Portion</th><th scope="col" aria-sort="none">PreisPreis ↕€ / Portion</th></tr></thead>
+ <tbody><tr><th scope="row">Seitan</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">34,1<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">2,39<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:43.061%"></i></span></td></tr><tr><th scope="row">Putenbrust</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">28,9<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:84.859%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">1,16<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:20.915%"></i></span></td></tr><tr><th scope="row">Hähnchenbrust</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">27,9<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:81.866%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">1,36<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:24.433%"></i></span></td></tr><tr><th scope="row">Schweinefilet</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">27,2<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:79.930%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">2,52<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:45.305%"></i></span></td></tr><tr><th scope="row">Rindersteak</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">26,9<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:79.049%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">5,56<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:100.000%"></i></span></td></tr><tr><th scope="row">Tempeh</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">24,3<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:71.444%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">2,39<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:43.061%"></i></span></td></tr><tr><th scope="row">Lachs</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">23,9<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:70.070%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">3,12<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:56.033%"></i></span></td></tr><tr><th scope="row">Rinderhack</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">22,9<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:67.261%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">1,51<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:27.153%"></i></span></td></tr><tr><th scope="row">Tofu natur</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">18,6<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:54.613%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">0,90<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:16.145%"></i></span></td></tr><tr><th scope="row">Ei ohne Schale</th>
+ <td style="--inkBar:#15604a" title="g / Portion">
+ <span class="pfNumber">15,8<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:46.391%"></i></span></td><td style="--inkBar:#9b521e" title="Schätzpreis">
+ <span class="pfNumber">0,81<sup></sup></span>
+ <span class="pfTrack" aria-hidden="true"><i style="width:14.483%"></i></span></td></tr></tbody></table></div>
+ <div class="pfLegend" id="pfLegend"><p>Preise je Portion, geschätzt oder selbst eingetragen. Jede Spalte hat eine eigene Skala. Unter „Alle Werte“ findest du auch die Eiweißqualität und den Umweltwert.</p></div>
 </div>
 <div class="panel padded pfSources">
  <h2>Wie die Werte entstehen</h2>
@@ -151,37 +95,37 @@
  <p>Die französischen Lebenszyklusmodelle bilden Lebensmittelkategorien mit eigenen Annahmen zu Herkunft, Verarbeitung und Zubereitung ab. Sie können auch Zubereitung enthalten, wenn im Nährwertvergleich die Einkaufsmenge gilt. Die <a href="umwelt.html">deutschen ifeu-Werte</a> auf den anderen Seiten reichen bis zur Kasse. Werte beider Modelle bleiben getrennt.</p>
  <p>Rundungen und Unterschiede in den Modellannahmen begrenzen die Aussagekraft enger Rangfolgen. Die Gewichte des EF sind fest. Zusätzliche Aspekte wie Tierwohl oder Arbeitsbedingungen findest du unter <a href="umwelt-gesellschaft.html">Gesellschaft</a>.</p></details>
  <details class="fold"><summary>Einzelbelege und Datenqualität der aktuellen Gruppe</summary><div id="pfEvidence"><p>Stand 12. Dezember 2026. Die Zuordnungen betreffen vergleichbare Lebensmittelkategorien. Die Art der Zubereitung beschreibt das Umweltmodell. DQR bezeichnet die Datenqualität bei AGRIBALYSE. Kleinere Werte sind verlässlicher, ab 3 gilt erhöhte Unsicherheit.</p>
- <div class="pfRef"><div><b>Tofu natur</b> · <a href="https://blsdb.de/food?foodId=37935" rel="noreferrer noopener" target="_blank">BLS H861000</a> · <a href="alltag-preise.html#37935">Preis</a>
- <small>AAS 118 % · niedrigste Gruppe Met + Cys · Analyse</small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/20904" rel="noreferrer noopener" target="_blank">Tofu, nature</a> · Mikrowelle<small>EF 0,11 mPt/kg · DQR 2,04 · AGRIBALYSE 20904</small>
- </div></div><div class="pfRef"><div><b>Tempeh</b> · <a href="https://fdc.nal.usda.gov/food-details/174272/nutrients" rel="noreferrer noopener" target="_blank">USDA 174272</a> · <a href="alltag-preise.html#6">Preis</a>
- <small>AAS 79 % · niedrigste Gruppe Met + Cys · <a href="https://fdc.nal.usda.gov/food-details/174272/nutrients" rel="noreferrer noopener" target="_blank">USDA 174272</a></small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/20917" rel="noreferrer noopener" target="_blank">Tempeh</a> · ohne weitere Zubereitung<small>EF 0,2 mPt/kg · DQR 2,78 · AGRIBALYSE 20917</small>
- <small>Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell</small></div></div><div class="pfRef"><div><b>Seitan</b> · <a href="https://blsdb.de/food?foodId=40199" rel="noreferrer noopener" target="_blank">BLS C558000</a> · <a href="alltag-preise.html#40199">Preis</a>
+ <div class="pfRef"><div><b>Seitan</b> · <a href="https://blsdb.de/food?foodId=40199" rel="noreferrer noopener" target="_blank">BLS C558000</a> · <a href="alltag-preise.html#40199">Preis</a>
  <small>AAS 35 % · niedrigste Gruppe Lysin · Nährstoffdatenbank, Rezeptberechnung</small></div>
  <div><a href="https://agribalyse.ademe.fr/app/aliments/25598" rel="noreferrer noopener" target="_blank">Seitan, préemballé</a> · Pfanne<small>EF 0,205 mPt/kg · DQR 2,17 · AGRIBALYSE 25598</small>
- </div></div><div class="pfRef"><div><b>Ei ohne Schale</b> · <a href="https://blsdb.de/food?foodId=38141" rel="noreferrer noopener" target="_blank">BLS E111100</a> · <a href="alltag-preise.html#38141">Preis</a>
- <small>AAS 134 % · niedrigste Gruppe Lysin · Aggregation</small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/22000" rel="noreferrer noopener" target="_blank">Oeuf, cru</a> · ohne weitere Zubereitung<small>EF 0,26 mPt/kg · DQR 2,44 · AGRIBALYSE 22000</small>
- </div></div><div class="pfRef"><div><b>Lachs</b> · <a href="https://blsdb.de/food?foodId=38440" rel="noreferrer noopener" target="_blank">BLS T410100</a> · <a href="alltag-preise.html#38440">Preis</a>
- <small>AAS 127 % · niedrigste Gruppe Leucin · Analyse</small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/26036" rel="noreferrer noopener" target="_blank">Saumon, cru, élevage</a> · ohne weitere Zubereitung<small>EF 0,745 mPt/kg · DQR 2,52 · AGRIBALYSE 26036</small>
- <small>Zuchtlachs</small></div></div><div class="pfRef"><div><b>Schweinefilet</b> · <a href="https://blsdb.de/food?foodId=38825" rel="noreferrer noopener" target="_blank">BLS U511100</a> · <a href="alltag-preise.html#38825">Preis</a>
- <small>AAS 132 % · niedrigste Gruppe Valin · Musterberechnung</small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/28204" rel="noreferrer noopener" target="_blank">Porc, filet mignon, cru</a> · ohne weitere Zubereitung<small>EF 0,819 mPt/kg · DQR 2,85 · AGRIBALYSE 28204</small>
- </div></div><div class="pfRef"><div><b>Hähnchenbrust</b> · <a href="https://blsdb.de/food?foodId=38867" rel="noreferrer noopener" target="_blank">BLS V416100</a> · <a href="alltag-preise.html#38867">Preis</a>
- <small>AAS 125 % · niedrigste Gruppe Valin · Analyse</small></div>
- <div><a href="https://agribalyse.ademe.fr/app/aliments/36017" rel="noreferrer noopener" target="_blank">Poulet, filet, sans peau, cru</a> · ohne weitere Zubereitung<small>EF 0,941 mPt/kg · DQR 2,09 · AGRIBALYSE 36017</small>
  </div></div><div class="pfRef"><div><b>Putenbrust</b> · <a href="https://blsdb.de/food?foodId=39114" rel="noreferrer noopener" target="_blank">BLS V486100</a> · <a href="alltag-preise.html#39114">Preis</a>
  <small>AAS 125 % · niedrigste Gruppe Phe + Tyr · Nährstoffdatenbank</small></div>
  <div><a href="https://agribalyse.ademe.fr/app/aliments/36304" rel="noreferrer noopener" target="_blank">Dinde, escalope, crue</a> · ohne weitere Zubereitung<small>EF 0,941 mPt/kg · DQR 2,13 · AGRIBALYSE 36304</small>
- <small>Putenschnitzel</small></div></div><div class="pfRef"><div><b>Rindersteak</b> · <a href="https://blsdb.de/food?foodId=39213" rel="noreferrer noopener" target="_blank">BLS U131100</a> · <a href="alltag-preise.html#39213">Preis</a>
+ <small>Putenschnitzel</small></div></div><div class="pfRef"><div><b>Hähnchenbrust</b> · <a href="https://blsdb.de/food?foodId=38867" rel="noreferrer noopener" target="_blank">BLS V416100</a> · <a href="alltag-preise.html#38867">Preis</a>
+ <small>AAS 125 % · niedrigste Gruppe Valin · Analyse</small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/36017" rel="noreferrer noopener" target="_blank">Poulet, filet, sans peau, cru</a> · ohne weitere Zubereitung<small>EF 0,941 mPt/kg · DQR 2,09 · AGRIBALYSE 36017</small>
+ </div></div><div class="pfRef"><div><b>Schweinefilet</b> · <a href="https://blsdb.de/food?foodId=38825" rel="noreferrer noopener" target="_blank">BLS U511100</a> · <a href="alltag-preise.html#38825">Preis</a>
+ <small>AAS 132 % · niedrigste Gruppe Valin · Musterberechnung</small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/28204" rel="noreferrer noopener" target="_blank">Porc, filet mignon, cru</a> · ohne weitere Zubereitung<small>EF 0,819 mPt/kg · DQR 2,85 · AGRIBALYSE 28204</small>
+ </div></div><div class="pfRef"><div><b>Rindersteak</b> · <a href="https://blsdb.de/food?foodId=39213" rel="noreferrer noopener" target="_blank">BLS U131100</a> · <a href="alltag-preise.html#39213">Preis</a>
  <small>AAS 153 % · niedrigste Gruppe Leucin · Musterberechnung</small></div>
  <div><a href="https://agribalyse.ademe.fr/app/aliments/6111" rel="noreferrer noopener" target="_blank">Boeuf, faux-filet, cru</a> · ohne weitere Zubereitung<small>EF 2,7 mPt/kg · DQR 2,85 · AGRIBALYSE 6111</small>
- <small>Rücken, im Modell Roastbeef</small></div></div><div class="pfRef"><div><b>Rinderhack</b> · <a href="https://blsdb.de/food?foodId=41981" rel="noreferrer noopener" target="_blank">BLS U010100</a> · <a href="alltag-preise.html#41981">Preis</a>
+ <small>Rücken, im Modell Roastbeef</small></div></div><div class="pfRef"><div><b>Tempeh</b> · <a href="https://fdc.nal.usda.gov/food-details/174272/nutrients" rel="noreferrer noopener" target="_blank">USDA 174272</a> · <a href="alltag-preise.html#6">Preis</a>
+ <small>AAS 79 % · niedrigste Gruppe Met + Cys · <a href="https://fdc.nal.usda.gov/food-details/174272/nutrients" rel="noreferrer noopener" target="_blank">USDA 174272</a></small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/20917" rel="noreferrer noopener" target="_blank">Tempeh</a> · ohne weitere Zubereitung<small>EF 0,2 mPt/kg · DQR 2,78 · AGRIBALYSE 20917</small>
+ <small>Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell</small></div></div><div class="pfRef"><div><b>Lachs</b> · <a href="https://blsdb.de/food?foodId=38440" rel="noreferrer noopener" target="_blank">BLS T410100</a> · <a href="alltag-preise.html#38440">Preis</a>
+ <small>AAS 127 % · niedrigste Gruppe Leucin · Analyse</small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/26036" rel="noreferrer noopener" target="_blank">Saumon, cru, élevage</a> · ohne weitere Zubereitung<small>EF 0,745 mPt/kg · DQR 2,52 · AGRIBALYSE 26036</small>
+ <small>Zuchtlachs</small></div></div><div class="pfRef"><div><b>Rinderhack</b> · <a href="https://blsdb.de/food?foodId=41981" rel="noreferrer noopener" target="_blank">BLS U010100</a> · <a href="alltag-preise.html#41981">Preis</a>
  <small>AAS 144 % · niedrigste Gruppe Leucin · Rezeptberechnung</small></div>
  <div><a href="https://agribalyse.ademe.fr/app/aliments/6254" rel="noreferrer noopener" target="_blank">Bœuf, steak haché 15% MG, cru</a> · ohne weitere Zubereitung<small>EF 3,35 mPt/kg · DQR 2,89 · AGRIBALYSE 6254</small>
- <small>Modell mit 15 % Fett</small></div></div></div></details>
+ <small>Modell mit 15 % Fett</small></div></div><div class="pfRef"><div><b>Tofu natur</b> · <a href="https://blsdb.de/food?foodId=37935" rel="noreferrer noopener" target="_blank">BLS H861000</a> · <a href="alltag-preise.html#37935">Preis</a>
+ <small>AAS 118 % · niedrigste Gruppe Met + Cys · Analyse</small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/20904" rel="noreferrer noopener" target="_blank">Tofu, nature</a> · Mikrowelle<small>EF 0,11 mPt/kg · DQR 2,04 · AGRIBALYSE 20904</small>
+ </div></div><div class="pfRef"><div><b>Ei ohne Schale</b> · <a href="https://blsdb.de/food?foodId=38141" rel="noreferrer noopener" target="_blank">BLS E111100</a> · <a href="alltag-preise.html#38141">Preis</a>
+ <small>AAS 134 % · niedrigste Gruppe Lysin · Aggregation</small></div>
+ <div><a href="https://agribalyse.ademe.fr/app/aliments/22000" rel="noreferrer noopener" target="_blank">Oeuf, cru</a> · ohne weitere Zubereitung<small>EF 0,26 mPt/kg · DQR 2,44 · AGRIBALYSE 22000</small>
+ </div></div></div></details>
  <p class="fine"><a href="alltag-preise.html">Preise · Recherche 12.–13.12.2026</a> · <a href="quellen.html">Weitere Quellen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md#portionsvergleich" target="_blank" rel="noopener noreferrer">Rechenwege und Zuordnung</a></p>
 </div><div class="pageTry"><div><h2>Zum Ausprobieren</h2><p>Vergleiche die Hauptzutaten erst pro Portion und dann bei gleicher Eiweißmenge.</p></div><a href="vergleichen-protein.html">Gleich viel Eiweiß vergleichen →</a></div><div class="fxSources"><h2>Quellen und Datenstand</h2><p>Datenstand · 13. Dezember 2026</p><p>Geprüft am 16.12.2026</p><a href="#kapitel/alltag/tauschen">Zurück zum Alltagsthema <span aria-hidden="true">→</span></a> <a href="#kapitel/quellen/rezeptdaten">Nährwerte und Bezugsgrößen <span aria-hidden="true">→</span></a> <a href="#kapitel/quellen/preisbeleg">Preise und Mengen <span aria-hidden="true">→</span></a><a href="https://agribalyse.ademe.fr/" rel="noreferrer noopener" target="_blank">ADEME · AGRIBALYSE, Frankreich</a> <a href="https://blsdb.de/download" rel="noreferrer noopener" target="_blank">MRI · BLS 4.0, Lebensmittelwerte (2025, CC BY 4.0)</a><a href="quellen.html">Daten und Rechenwege <span aria-hidden="true">→</span></a></div></section></main><div class="staticFooter"><footer>
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start">Startseite</a><a href="#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="#kapitel/rechner" data-route="rechner" aria-current="page">Rechner</a><a href="#kapitel/themen" data-route="themen">Themen</a><a href="#kapitel/quellen" data-route="quellen">Quellen</a></div>

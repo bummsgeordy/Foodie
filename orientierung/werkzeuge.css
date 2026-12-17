@@ -453,3 +453,80 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #dishJumps button:hover,#dishJumps button:focus-visible{background:#f3f5f7;text-decoration:underline}
 #contentStart #gerichte :is(#dishKitchen,#dishMethod,#dishCompareHeading,#dishBackground,#dishBoard,button,select,input){scroll-margin-top:48px}
 @media print{#dishJumps{display:none}}
+
+/* Kurzvergleich und vollständige Messreihen */
+#contentStart .readBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 6px}
+#contentStart .readBar :is(h2,strong){margin:0;font-size:1.04rem;line-height:1.22}
+#contentStart .readBar button.moreValues{flex:none;width:auto;min-height:44px;margin:0;padding:7px 12px;font-size:.92rem;font-weight:600;background:white;color:var(--food-link);border:1px solid #aac2bc;border-radius:8px}
+#contentStart .moreValues[aria-expanded="false"]::after{content:" ＋"}
+#contentStart .moreValues[aria-expanded="true"]::after{content:" −"}
+#contentStart .readAnswer{padding:10px 14px;background:var(--food-pale);border-left:3px solid var(--food-link);border-radius:0 8px 8px 0;margin:12px 0;line-height:1.42;font-size:.95rem;overflow-wrap:anywhere}
+.readAnswer>span{display:block}
+#contentStart .limitValues .fxRows{margin-top:0}
+#contentStart .readBar+.fxRows>div{padding-block:6px}
+#table .readBar{padding-inline:14px}
+#contentStart #portionen .pfConfig{padding:0 0 10px}
+#contentStart #portionen .pfSwap .vTitle h2{margin:0;font-size:1.04rem}
+#contentStart #portionen .pfSwap .vTitle{margin-block:5px}
+#contentStart #pfHint{margin:8px 0;font-size:.9rem}
+#contentStart #pfHint b{display:none}
+#contentStart #portionen .pfSwitch button{min-height:44px;font-size:.94rem}
+#contentStart #portionen .pfChanges{margin:7px 0;padding:12px 14px;background:var(--food-pale);font-variant-numeric:tabular-nums}
+#contentStart #pfDelta>p{margin:9px 0}
+#contentStart #pfDelta .pfChanges>*{min-width:0;flex:1 1 105px;overflow-wrap:anywhere}
+#contentStart #pfDelta .pfChanges b{color:var(--food-ink);font-size:1rem}
+#contentStart .profilePanel .readBar{padding-inline:14px}
+#contentStart .isBrief th:first-child{width:42%}
+#contentStart .isBrief thead th{background:var(--food-pale)}
+#contentStart .isBrief thead th button{color:var(--food-ink)}
+#contentStart .pfTable.isBrief tbody th button{font-size:.94rem}
+@media screen{
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) :is(.detailColumn,.detailRow,.heatJump,#heatKey .keyline,.matrix tr>:nth-child(n+4),#atlasValues tr>:last-child:not(:only-child)){display:none!important}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) :is(.matrix,#atlasValues table){width:100%;min-width:0;table-layout:fixed}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) :is(.matrix,#atlasValues) :is(td,th,button,small,.val){min-width:0;max-width:none;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) :is(.matrix,#atlasValues) :is(td,th){width:auto;padding:9px 6px;font-size:.94rem}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) :is(.matrix,#atlasValues) tr>:first-child{width:42%}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues .food{width:100%;padding:3px 0;line-height:1.28}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues th button{padding-inline:0;gap:2px}
+}
+@media(max-width:740px){
+ #contentStart .pfTable.isBrief tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:8px 14px}
+ #contentStart .pfTable.isBrief thead button,#contentStart .pfTable.isBrief thead small{font-size:.87rem}
+ #contentStart .pfTable.isBrief tbody th{width:100%}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues .food>:first-child:not(:only-child){display:none}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues tr>:first-child{width:39%}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues :is(td,th){padding-inline:3px}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues :is(button,small){font-size:.82rem}
+ #contentStart .limitValues:has(.moreValues[aria-expanded=false]) #atlasValues th button svg{flex-shrink:0;width:11px}
+ #contentStart #portionen .pfSwap .pfPair{gap:7px}
+}
+@media print{.readBar button.moreValues{display:none!important}}
+
+#atlas:has(#table .moreValues[aria-expanded=false]) #key::after{content:none}
+#contentStart #visualisierungen :is(#graphTop,#toGraph){width:fit-content;min-height:44px;align-self:start;margin:0;padding:4px 0}
+#contentStart #visualisierungen #vxLead{margin:8px 0 0}
+#contentStart #visualisierungen #vxReading{order:-2;margin:0;font-size:.95rem;line-height:1.4;color:var(--food-muted)}
+#contentStart #visualisierungen #vxResult{scroll-margin-top:6px}
+#contentStart #visualisierungen #vxWhy{margin:0}
+#contentStart #visualisierungen #vxLead span+span{margin-top:5px}
+
+#atlasValues .briefMass{font-weight:620;white-space:nowrap}
+#table:has(.moreValues[aria-expanded=true]) .briefMass{display:none}
+#contentStart #targetSummary small{display:block;color:var(--food-muted);margin-top:5px}
+#contentStart #mealBrief{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#contentStart #mealBrief span{display:block}
+#contentStart #mealBrief button{min-height:44px}
+#contentStart #swapBrief{margin-block:12px}
+#contentStart #vxLead b{white-space:nowrap}
+#contentStart #vxResult:focus,#contentStart #sum:focus{outline:none}
+@media(max-width:740px){
+ #contentStart .readBar{gap:7px}
+ #contentStart .readBar button.moreValues{padding:5px 9px}
+ #contentStart #atlasValues .food>span{min-width:0;width:100%}
+ #contentStart .pfTable.isBrief thead th:first-child:not(:focus-within){overflow:clip}
+}
+
+#contentStart .heatPanel:has(.moreValues[aria-expanded=false]) #heatKey>.dailyKey,
+#contentStart .heatPanel:has(.moreValues[aria-expanded=true]) #heatKey>.briefKey{display:none}
+#contentStart .readBar strong,#contentStart .readBar h2{overflow-wrap:anywhere}
+#contentStart #pfMatrix .pfTable.isBrief tbody td{font-variant-numeric:tabular-nums}

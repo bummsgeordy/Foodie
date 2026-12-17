@@ -132,12 +132,32 @@ $('fxPlates').onclick=e=>{
 };
 $('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
 const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
-function fxCompare(a,b,keys,basis="Je Portion"){
- return `<div class="fxRows"><div><b>${basis}</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
+// Der kurze Blick und die vollständige Tabelle greifen auf dieselben Zellen zu.
+const expandedComparisons=new Set();
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-values]');
+ if(!button)return;
+ const box=button.closest('.limitValues');
+ const expanded=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(expanded));
+ button.textContent=expanded?'Kurzvergleich':'Alle Werte';
+ const key=button.dataset.values;
+ if(key)expanded?expandedComparisons.add(key):expandedComparisons.delete(key);
+ const scroller=box.querySelector('.flow,.scroll');
+ if(scroller)scroller.scrollLeft=0;
+ if(box.id==='table'&&!expanded&&box.querySelector('th.detailColumn[aria-sort]:not([aria-sort="none"])')){
+  sort='';page=1;refresh();
+ }
+});
+function fxCompare(a,b,keys,id,basis="Je Portion",focus=['p','b','cost']){
+ const expanded=expandedComparisons.has(id);
+ const visible=keys.filter(k=>focus.includes(k));
+ const quick=visible.length>=2?visible:keys.slice(0,3);
+ return `<div class="limitValues"><div class="readBar"><strong>${basis}</strong><button type="button" class="moreValues" data-values="${id}" aria-controls="${id}" aria-expanded="${expanded}">${expanded?'Kurzvergleich':'Alle Werte'}</button></div><div class="fxRows" id="${id}"><div><b>Wert</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
  const [title,u,d]=unitFx[k], x=a[k],y=b[k], valid=x!=null&&y!=null,delta=valid?+(y-x).toFixed(d):0;
  const tone=delta?'fxDifference':'';
  const cell=n=>n==null?'offen':n>0&&n<.5*10**-d?'&lt; '+F(10**-d,d):F(n,d);
- return `<div><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Plus heißt mehr, Minus heißt weniger. Foodie berechnet die Differenz vor dem Runden. Ob eine Menge zu dir passt, hängt von deinem Bedarf ab.</small>`
+ return `<div class="${quick.includes(k)?'':'detailRow'}"><span>${title}<small>${u}</small></span>${[x,y].map(n=>`<span>${cell(n)}<i style="width:${valid&&Math.max(x,y)>0?100*n/Math.max(x,y):0}%"></i></span>`).join('')}<b class="${tone}">${valid?(delta>0?'+':'')+F(delta,d):'–'}</b></div>`}).join('')}</div><small>Balken gelten je Zeile. Plus heißt mehr, Minus heißt weniger. Foodie berechnet die Differenz vor dem Runden. Ob eine Menge zu dir passt, hängt von deinem Bedarf ab.</small></div>`
 }
 const little=[
  ['Spaghetti Bolognese',menus.find(x=>x.slug==='spaghetti').base,[41981,110],[38236,45]],
@@ -316,7 +336,7 @@ function quickDraw(){
  $('quickText').innerHTML=`<p>Ersetze <strong>${quickRatio===1?whole+' komplett':'die Hälfte '+part}</strong> durch <strong>${substitute}</strong>.</p><p>${nutrients} ${effect}</p>`;
  $('quickVisual').innerHTML=swapChart(i,m,quickRatio);
  $('quickCook').textContent=cookTip(i,quickRatio);
- $('quickMetrics').innerHTML=`<p>Pro Portion verwendest du statt ${amounts(prev.slice(0,1))} <strong>${amounts(changed)}</strong>. Die Tabelle zeigt das ganze Gericht.</p>`+fxCompare(x,y,['p','b','s','f','ca','e'])+`<p>${climateNote(m)}</p><small>${climateSource(m)} Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. Die Menge bleibt gleich, deshalb lässt sich der Unterschied trotzdem zeigen. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
+ $('quickMetrics').innerHTML=`<p>Pro Portion verwendest du statt ${amounts(prev.slice(0,1))} <strong>${amounts(changed)}</strong>. Die Tabelle zeigt das ganze Gericht.</p>`+fxCompare(x,y,['p','b','s','f','ca','e'],'quickValues')+`<p>${climateNote(m)}</p><small>${climateSource(m)} Nur veränderte Zutaten zählen für die Differenz. ${y.b==null?'Für Currypulver fehlen Ballaststoffangaben. Die Menge bleibt gleich, deshalb lässt sich der Unterschied trotzdem zeigen. ':''}Differenzen aus ungerundeten Werten. ${fxLink('quellen','Quellen und Rechenwege')}</small>`;
  $('quickNext').innerHTML='<a>Anteil genauer einstellen →</a>';
  $('quickNext').firstChild.href=kitchenURL('klein/'+swapSlugs[i]+(quickRatio===1?'-ganz':''),$('quickCount').value);
  quickList(m.now);
@@ -346,7 +366,7 @@ pageFx('klein','Wie viel bringt ein kleiner Tausch?','Mit halb so viel Hack und 
  $('fxPct').textContent=F(t*100,0)+' %';
  $('klein').querySelector('.oneLine').innerHTML='<b>Das Wichtigste in einem Satz</b>'+(i===0&&t===.5?intro.klein:'Die übrigen Zutaten bleiben gleich. Die Tabelle zeigt eine Portion, der Wochenwert berücksichtigt die Häufigkeit.');
  const diff=t?'Zutatenpreis · '+changeText((m.y.cost-m.x.cost)*w,'€')+'<br>'+climateNote(m,w):'Unverändert. Du hast noch nichts getauscht.';
- $('fxMix').innerHTML=grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p>${i===3?'<p class="fine">Im Regler bleibt die Einlage bei 120 g. Im Rezeptvergleich ändern sich auch die Portionsmengen.</p>':''}<div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'])+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
+ $('fxMix').innerHTML=`<div class="fxNotice"><b>Pro Woche bei ${w} ${w===1?'Portion':'Portionen'}</b><br>${diff}</div>`+grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p>${i===3?'<p class="fine">Im Regler bleibt die Einlage bei 120 g. Im Rezeptvergleich ändern sich auch die Portionsmengen.</p>':''}`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'],'mixValues')+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
  swapList(m.now);
  const next=$('klein').querySelector('.pageTry');
  next.innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
@@ -368,7 +388,7 @@ pageFx('ersatz','Was ändert sich beim Austausch?','Für beide Lebensmittel gilt
  const [,a,b,m,ks,hint]=replacements[ix('fxReplace')],g=m*ix('fxEqual')/100;
  $('fxAmount').textContent=fmt(g)+' g';
  const keys=('p b f s '+ks).split(' '), vals=id=>Object.fromEntries(keys.map(k=>[k,totalFx([[id,g]],k)]));
- $('fxNutrients').innerHTML=grid([['Bisher',nameFx([a,g])],['Variante',nameFx([b,g])]])+`<p class="fxNotice">${hint}</p>`+fxCompare(vals(a),vals(b),keys)+`<p class="fine">Jeweils gewogen, auch Getränke. 200 g entsprechen ungefähr einem kleinen Glas. Nährwerte aus dem BLS, je nach Marke unterschiedlich.</p>`;
+ $('fxNutrients').innerHTML=grid([['Bisher',nameFx([a,g])],['Variante',nameFx([b,g])]])+`<p class="fxNotice">${hint}</p>`+fxCompare(vals(a),vals(b),keys,'exchangeValues','Je '+fmt(g)+' g',['p',...ks.split(' ').slice(0,2)])+`<p class="fine">Jeweils gewogen, auch Getränke. 200 g entsprechen ungefähr einem kleinen Glas. Nährwerte aus dem BLS, je nach Marke unterschiedlich.</p>`;
 });
 $('fxResetPair').onclick=()=>{$('fxEqual').value=100;renderers.ersatz()};
 $('fxReplace').oninput=()=>{$('fxEqual').value=100};
@@ -512,7 +532,7 @@ const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${
 pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche, wie sich mehrere kleine Entscheidungen am Tag addieren. Die Beispiele enthalten unterschiedlich viel Energie.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Tage sind Rechenbeispiele ohne individuelles Energieziel. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
- $('fxDays').innerHTML=fxCompare(...sums,keys,"Je Tag")+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
+ $('fxDays').innerHTML=fxCompare(...sums,keys,'dayValues','Je Tag',['e','p','cost'])+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
  days.map(d=>{const missing=d.slice(1).flat().filter(([id])=>keys.some(k=>k!=='cost'&&find(id)[k]==null));return missing.length?`<p class="fine">${d[0]} · Lücken bei ${[...new Set(missing.map(([id])=>find(id).n))].join(', ')}. Nur vollständige Nährstoffsummen werden gezeigt.</p>`:''}).join('');
 });
 const weekSets=[
@@ -598,7 +618,7 @@ pageFx('beratung','Was möchte ich beim nächsten Termin fragen?','Wähle dein T
 });
 $('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()};
 window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
-pageFx('autor','Über Foodie','Foodie hilft dir, Ernährung, Umweltwirkungen und Kosten einer Mahlzeit zusammen zu betrachten.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich gesund und umweltbewusst essen kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Eiweiß war der Ausgangspunkt. Für eine gute Ernährung zählen auch Vielfalt, Genuss und das, was im Alltag machbar ist.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Ich entwickle Foodie als <strong>privates Hobbyprojekt</strong> für mich und teile es öffentlich mit allen, die sich für Ernährung interessieren. Foodie ist weder ein kommerzielles Produkt noch ein journalistisches Angebot.</p><p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Ich unterscheide zwischen Referenzwerten, gemessenen Effekten und Rechenbeispielen. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Der Eiweißrechner speichert deine persönlichen Angaben nicht.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
+pageFx('autor','Über Foodie','Foodie hilft dir, Ernährung, Umweltwirkungen und Kosten einer Mahlzeit zusammen zu betrachten.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich gesund und umweltbewusst essen kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p><p>Mit kurzen Erklärungen, Grafiken und Rechnern möchte ich diese Zusammenhänge verständlich machen. An einer <a href="#einstieg/kapitel/alltag/bolognese/halb">Bolognese</a> kannst du selbst ausprobieren, wie sich Nährwerte, Kosten und Klimabilanz ändern, wenn du einen Teil des Hacks durch Soja ersetzt.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Ich entwickle Foodie als <strong>privates Hobbyprojekt</strong> für mich und teile es öffentlich mit allen, die sich für Ernährung interessieren. Foodie ist weder ein kommerzielles Produkt noch ein journalistisches Angebot.</p><p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Ich unterscheide zwischen Referenzwerten, gemessenen Effekten und Rechenbeispielen. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Der Eiweißrechner speichert deine persönlichen Angaben nicht.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
 $('einkauf').insertAdjacentHTML('beforeend',`<div class="fxCard"><h2>Vor dem Regal</h2><p>Vergleiche zuerst den Grundpreis je Kilo oder Liter und die Nährwerte je 100 g bzw. 100 ml. Rechne danach auf deine Portion um. „Davon Zucker“ umfasst auch natürlich enthaltenen Zucker. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen.</p><p>Beispiel aus dem BLS · 200 g ungesüßter Sojadrink liefern mit Anreicherung rund 240 mg Calcium, ohne Anreicherung rund 29 mg. Prüfe auf deiner Packung zusätzlich Jod, B₂ und B₁₂.</p>${fxLink('ersatz/drinks','Drinks vergleichen')}</div>`);
 $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('h1').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Was fehlt beim Tausch?')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);

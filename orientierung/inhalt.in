@@ -10,17 +10,17 @@
 <main id="main" tabindex="-1">
 
 <article data-view="start">
-<div class="welcome"><div><h1>Warum es Foodie gibt</h1>
-<p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>
-<p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p></div>
-<div><img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
-<p>Mit kurzen Erklärungen und Grafiken möchte ich zeigen, wie Ernährung, Gesundheit und Umwelt zusammenhängen. Was ändert sich zum Beispiel, wenn du in deiner Bolognese die Hälfte des Hacks durch Soja ersetzt? <a href="#alltag/bolognese/halb">Vergleiche selbst Nährwerte, Kosten und Klimabilanz.</a></p></div></div>
-<div class="doors">
-<a class="door" href="#ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Welche Nährstoffe brauchst du? Wie unterscheiden sich Ernährungsformen?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Wohlbefinden, Abnehmen, Typ‑2‑Diabetes und koronare Herzkrankheit</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden="true">→</span></a>
+<div class="welcome"><div><h1>Wie esse ich gesund und schone dabei die Umwelt?</h1>
+<p>Diese Frage beschäftigt mich beim Kochen. In meinem unabhängigen Projekt Foodie teile ich, was ich über Ernährung, Genuss und die Folgen unseres Essens lerne.</p></div>
+<img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
 </div>
+<div class="doors">
+<a class="door" href="#ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was gehört zu einer ausgewogenen Mahlzeit?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was hält mich beim Frühstück länger satt?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie wirkt sich mein Einkauf auf Menschen, Tiere und Klima aus?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was koche ich heute und was kostet es?</small></span><span aria-hidden="true">→</span></a>
+</div>
+<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a>
 <p class="projectLinks"><a data-live="autor">Über Foodie</a><a href="#quellen">Quellen</a><a data-live="quellen">Daten und Rechenwege</a></p>
 </article>
 <article data-view="ernaehrung" hidden>
@@ -159,7 +159,8 @@
 <article data-view="quellen" hidden>
 <h1>Quellen</h1>
 <p>Hier findest du die Belege zu den vier Kapiteln. Die Rezeptideen sind Vorschläge. Studien, Empfehlungen und die Berechnungen von Foodie beantworten jeweils andere Fragen.</p>
-<div class="projectLinks"><a data-live="quellen">Daten und Rechenwege</a><a data-live="atlas">Lebensmitteldaten</a><a data-live="autor">Über Foodie</a></div>
+<div class="projectLinks"><a data-live="autor">Über Foodie</a></div>
+<div class="dataRoutes"><a data-live="quellen"><strong>Daten und Rechenwege →</strong>Wie berechnet Foodie die Werte und wo liegen die Grenzen?</a><a data-live="atlas"><strong>Lebensmitteldaten →</strong>Welche Werte und Quellen gibt es für eine bestimmte Zutat?</a></div>
 <p class="small">Stand der Einführungen · 16.12.2026</p>
 <div id="backref" class="jump"></div>
 <nav class="tabs sourceChapters" aria-label="Quellen nach Kapitel"><a href="#quellen/belege-ernaehrung">Grundlagen der Ernährung</a><a href="#quellen/belege-gesundheit">Gesundheit</a><a href="#quellen/belege-umwelt">Umwelt und Gesellschaft</a><a href="#quellen/belege-alltag">Umsetzung im Alltag</a></nav>

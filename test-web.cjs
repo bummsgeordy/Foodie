@@ -100,8 +100,11 @@ for(const row of guide.querySelectorAll('#energyRows .legend')){
 }
 go('','einstieg');
 assert(d.body.classList.contains('onGuide'));
-assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Warum es Foodie gibt/);
+assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Wie esse ich gesund und schone dabei die Umwelt/);
 assert.equal(guide.querySelectorAll('.door').length,4);
+for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
+assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
+assert.match($('autor').textContent,/Böden, Wasser und Klima/);
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
 assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,10);
@@ -149,6 +152,10 @@ menu()[2].click();
 assert.equal(entries().length,28);
 assert.equal(new Set(itemKeys()).size,28);
 const calculators=itemKeys();
+guide.querySelector('#mode').click();
+assert(guide.querySelector('#explore.compactList'));
+assert.deepEqual(itemKeys(),calculators);
+guide.querySelector('#mode').click();
 menu()[3].click();
 const topics=new Set(itemKeys());
 assert.equal(topics.size,93);
@@ -530,6 +537,48 @@ $('fxRisk').checked=true;input('fxRisk');assert.doesNotMatch($('fxProtein').text
 go(paths.abnehmen,'abnehmen');$('wdManual').click();input('wdOwn',200);assert.match($('weightEstimate').textContent,/4,2 kg/);assert.match($('weightEstimate').textContent,/7,9 kg/);assert.match($('wdTotals').textContent,/9,5/);
 $('wdUseBread').checked=true;$('wdAuto').click();$('fxWeek').value='1';$('fxWeek').onchange();assert.match($('wdDaily').textContent,/34 kcal/);
 $('wdFactor').value='0';$('wdFactor').onchange();assert.doesNotMatch($('wdTotals').textContent,/ kg/);
+// Jeweils dieselbe Auswahl in der kurzen und der vollständigen Darstellung.
+for(const a of standalone){
+ const url=new URL(a.getAttribute('href'),root);
+ go(paths.visualisierungen+url.hash,'visualisierungen');
+ assert($('vxLead').textContent.trim(),url.hash);
+ check('vxLead');
+}
+go(paths.visualisierungen+'?von=umwelt%2Fwasser#belag','visualisierungen');
+assert.match($('vxLead').textContent,/Gouda/);
+assert.match($('vxLead').textContent,/Hummus.*weniger.*Wasserknappheit.*höher/);
+const beforeLead=$('vxLead').textContent;
+const mass=$('vxFilters').querySelector('[data-v="m"]');
+mass.value='50';mass.dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.notEqual($('vxLead').textContent,beforeLead);
+$('toGraph').click();assert.equal(d.activeElement.id,'vxResult');
+go(paths.portionen,'portionen');
+count('pfMass',120);
+for(const tab of ['pfAll','pfEnvironment']){
+ $(tab).click();
+ const columns=()=>$('pfMatrix').querySelectorAll('tr:first-child th[scope="col"]').length;
+ assert.equal(columns(),3);
+ const old=$('pfDelta').textContent;
+ $('pfMore').click();assert.equal(columns(),6);
+ assert.equal($('pfDelta').textContent,old);
+ $('pfMore').click();assert.equal(columns(),3);
+}
+go(paths.ernaehrung+'#heat','ernaehrung');
+const rowCount=$('nutrientTable').querySelectorAll('tbody tr').length;
+const heatButton=d.querySelector('.heatPanel .moreValues');
+heatButton.click();assert.equal(heatButton.getAttribute('aria-expanded'),'true');
+assert.equal($('nutrientTable').querySelectorAll('tbody tr').length,rowCount);
+count('hSet','vit');assert.match($('heatExample').textContent,/Vitamin/);
+heatButton.click();
+go(paths.klein+'#curry','klein');
+$('fxMix').querySelector('[data-values]').click();
+input('fxBlend',25);
+assert.equal($('fxMix').querySelector('[data-values]').getAttribute('aria-expanded'),'true');
+assert.equal($('mixValues').children.length,7);
+go(paths.teller,'teller');
+d.querySelector('[data-meal="brot"]').click();
+assert.match($('mealTotal').textContent,/g Eiweiß/);
+$('toMeal').click();assert.equal(d.activeElement.id,'sum');
 input('fxQuery','Tankstelle');assert.match($('fxMatches').textContent,/Alltag/);
 if(errors.length)throw errors[0];
 w.close();

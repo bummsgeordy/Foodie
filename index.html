@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=ee29a416ae"><script defer src="foodie.js?v=ee29a416ae"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=3b863a9c7a"><script defer src="foodie.js?v=3b863a9c7a"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -401,23 +401,55 @@ body :is(button,input,select){font-family:var(--food-font)}
 @media(max-width:360px){
  #full.toolPage #back:has(.previous:not([hidden])) #trail:has(a+a+a) a:nth-child(2){display:none}
 }
+
+/* Einstieg und weiterführende Wege */
+#main .welcome{margin:0 0 20px;gap:26px}
+#main .welcome h1{font-size:clamp(1.62rem,3.8vw,2.15rem);text-wrap:balance;line-height:1.13}
+.welcome p,.welcome .landscape{margin:0}
+.doors,.dataRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.doors .door{padding:16px 0;gap:12px;grid-template-columns:42px minmax(0,1fr) 18px}
+.door .symbol{width:42px;height:42px}
+.door strong{font-size:1.06rem}
+.door small{font-size:.96rem;line-height:1.36}
+.kitchenStart,.dataRoutes a{display:flex;background:var(--pale);border-radius:12px;padding:14px 18px;text-decoration:none}
+.kitchenStart{align-items:center;gap:20px;margin-top:22px;line-height:1.35}
+.kitchenStart img{width:128px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.kitchenStart strong,.dataRoutes strong{display:block;color:var(--ink);font-weight:650;margin-bottom:5px}
+.kitchenStart span span{font-size:.93rem;font-weight:580}
+.kitchenStart:hover strong,.dataRoutes a:hover strong{text-decoration:underline}
+.dataRoutes{gap:10px}
+.dataRoutes a{display:block;color:var(--muted);font-size:.95rem}
+.dataRoutes strong{color:var(--green)}
+@media(max-width:740px){
+ .doors,.dataRoutes{grid-template-columns:minmax(0,1fr)}
+ #main .welcome{display:block;margin-bottom:10px}
+ #main .welcome h1{font-size:clamp(1.4rem,6.6vw,1.75rem);margin-bottom:9px}
+ .welcome p{font-size:.97rem;line-height:1.4}
+ #main .welcome .landscape{margin:10px auto 0;width:auto;max-width:100%;height:auto;max-height:clamp(72px,10vh,106px)}
+ .doors .door{grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;padding:11px 0}
+ .door .symbol{width:34px;height:34px}
+ .door strong{font-size:1rem}
+ .door small{font-size:.91rem;line-height:1.3}
+ .kitchenStart{padding:12px;gap:12px;margin-top:16px;font-size:.95rem}
+ .kitchenStart img{width:22%;aspect-ratio:1}
+}
 body{display:block}</style></head><body><header id="full">
 <nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div></nav>
 <div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./#kapitel/alltag" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div></div>
 
 
 </header><main><article data-view="start">
-<div class="welcome"><div><h1>Warum es Foodie gibt</h1>
-<p>Ich wollte für mich herausfinden, wie ich mich gesund ernähren und dabei die Umwelt schonen kann. Was ich darüber lerne, teile ich hier. Foodie ist mein unabhängiges, privates Projekt.</p>
-<p>Gutes Essen ist für mich ein Stück Lebensqualität. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p></div>
-<div><img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
-<p>Mit kurzen Erklärungen und Grafiken möchte ich zeigen, wie Ernährung, Gesundheit und Umwelt zusammenhängen. Was ändert sich zum Beispiel, wenn du in deiner Bolognese die Hälfte des Hacks durch Soja ersetzt? <a href="./#kapitel/alltag/bolognese/halb" data-route="alltag/bolognese/halb">Vergleiche selbst Nährwerte, Kosten und Klimabilanz.</a></p></div></div>
-<div class="doors">
-<a class="door" href="./#kapitel/ernaehrung" data-route="ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Welche Nährstoffe brauchst du? Wie unterscheiden sich Ernährungsformen?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="./#kapitel/gesundheit" data-route="gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg></span><span><strong>Gesundheit</strong><small>Wohlbefinden, Abnehmen, Typ‑2‑Diabetes und koronare Herzkrankheit</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="./#kapitel/umwelt" data-route="umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was hat unser Essen mit Klima, Wasser, Tierwohl und fairer Arbeit zu tun?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="./#kapitel/alltag" data-route="alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"></path></svg></span><span><strong>Umsetzung im Alltag</strong><small>Neue Rezepte entdecken, Zutaten tauschen und die Kosten vergleichen</small></span><span aria-hidden="true">→</span></a>
+<div class="welcome"><div><h1>Wie esse ich gesund und schone dabei die Umwelt?</h1>
+<p>Diese Frage beschäftigt mich beim Kochen. In meinem unabhängigen Projekt Foodie teile ich, was ich über Ernährung, Genuss und die Folgen unseres Essens lerne.</p></div>
+<img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
 </div>
+<div class="doors">
+<a class="door" href="./#kapitel/ernaehrung" data-route="ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was gehört zu einer ausgewogenen Mahlzeit?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/gesundheit" data-route="gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg></span><span><strong>Gesundheit</strong><small>Was hält mich beim Frühstück länger satt?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/umwelt" data-route="umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie wirkt sich mein Einkauf auf Menschen, Tiere und Klima aus?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/alltag" data-route="alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"></path></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was koche ich heute und was kostet es?</small></span><span aria-hidden="true">→</span></a>
+</div>
+<a class="kitchenStart" href="./#kapitel/alltag/bolognese/halb" data-route="alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a>
 <p class="projectLinks"><a data-live="autor" href="./ueber.html">Über Foodie</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a data-live="quellen" href="./quellen.html">Daten und Rechenwege</a></p>
 </article></main><footer>
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div>

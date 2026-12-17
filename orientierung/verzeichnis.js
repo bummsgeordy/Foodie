@@ -262,18 +262,54 @@ const introductions=[
  ['alltag/rezepte','Rezepte im Alltag','schnell kochen pflanzlich günstig'],
  ['alltag/einkaufen','Einkauf planen','Geld sparen preiswert einkaufen']
 ];
+// Die Beispiele beschreiben die Aufgabe. Die Werte berechnet erst das geöffnete Werkzeug.
+const examples={
+ vergleich:'Wie viel Tofu oder Hähnchen liefert dieselbe Menge Eiweiß?',
+ mix:'Bulgur und Linsen mischen und die Eiweißbausteine vergleichen.',
+ bedarf:'Was ändert sich am Rechenbeispiel, wenn du Alter oder Gewicht änderst?',
+ ersatz:'Milch und Sojadrink bei gleicher Menge auf Calcium und Jod prüfen.',
+ fleisch:'Hähnchenbrust vor und nach dem Braten vergleichen.',
+ 'ernaehrung/heat':'Zum Beispiel Eiweiß und Ballaststoffe in Tofu und Tempeh.',
+ 'bedarf/prCalories':'Wie viele Gramm Eiweiß entsprechen 15 % der Tagesenergie?',
+ 'abnehmen/portion':'Die Portionsgröße ändern und die berechnete glykämische Last ablesen.',
+ 'abnehmen/bilanz':'Getränk, Brotzeit und Beilage für eine Woche kombinieren.',
+ 'abnehmen/beispiele':'Wasser statt Limo oder mehr Gemüse auf dem Brot?',
+ 'umwelt/ecoInputs':'Zwei Portionen bei Klima, Wasserknappheit und drei weiteren Umweltwerten vergleichen.',
+ 'umwelt/envAxis':'Wo liegen Tofu und Rindfleisch bei Klima und Wasserknappheit?',
+ 'umwelt/chain':'Vom Anbau über die Verarbeitung bis zur Küche.',
+ 'umwelt/kalender':'Wann gibt es Tomaten aus heimischem Anbau?',
+ 'gesellschaft/budgetInputs':'Was kosten zwei Zutaten pro Portion und für gleich viel Eiweiß?',
+ gerichte:'Von der Bolognese bis zum Curry mit Einkaufsliste für ein bis sechs Portionen.',
+ 'einstieg/ausprobieren':'Hack durch Soja oder Käse durch Hummus ersetzen.',
+ klein:'Wie verändern sich Kosten und Klima bei halb so viel Hack in der Bolognese?',
+ tausch:'Eigene Mengen einsetzen und den Unterschied je Tausch und pro Woche sehen.',
+ portionen:'Zum Beispiel je 120 g Hack und Tofu nach Eiweiß, Preis und Umweltwerten vergleichen.',
+ 'portionen/pfFrom':'Was ändert sich, wenn Tofu das Hack ersetzt?',
+ 'visualisierungen/proteinmix':'Was ändert sich bei mehr Linsen und weniger Bulgur?',
+ 'visualisierungen/rezeptwechsel':'Rinderhack oder Sojagranulat in der Bolognese vergleichen.',
+ 'visualisierungen/belag':'Zwei Beläge bei gleichem Gewicht oder bei gleicher Eiweißmenge vergleichen.',
+ 'visualisierungen/umweltwert':'Wie unterscheiden sich Tofu und Seitan bei Klima und Wasserknappheit?',
+ 'visualisierungen/datenqualitaet':'Für welche Zutaten sind die Umweltangaben unsicher?',
+ 'visualisierungen/prioritaeten':'Sortiere dieselben Lebensmittel nach Preis, Eiweiß oder Umweltwirkung.',
+ 'visualisierungen/mahlzeiten':'Burger, Pasta, Curry, Grillteller und Reis-Bowl in je drei Varianten.',
+ 'visualisierungen/flaechen':'Wie groß sind die Umweltwirkungen von Tofu und Hack bei gleicher Menge?',
+ 'einstieg/kapitel/alltag/bolognese/halb':'Wie verändert Sojagranulat die Sauce und die Einkaufsliste?',
+ 'einstieg/kapitel/alltag/curry/halb':'Hähnchen und Tofu kombinieren und für mehrere Personen planen.',
+ 'einstieg/kapitel/alltag/brot/halb':'Gouda und Hummus auf einem Gurkenbrot ausprobieren.'
+};
 const views=['themen','grafiken','rechner'];
 const active=yes=>yes?'aria-current="page"':'';
-let compactList=false;
+const compactViews=new Set();
 function collection(view,filter){
  main.dataset.list=view;
+ const compactList=compactViews.has(view);
  const topic=view==='themen', graphic=view==='grafiken';
  const list=rows.filter(r=>topic||r[graphic?'graph':'calc']);
  const within=k=>list.filter(r=>r.topics.some(g=>groups[g].k===k));
  const filters=['alle',...Object.keys(chapters)].map(k=>A(chapter(view)+(k==='alle'?'':'/'+k),
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
  const intro=topic?'Vier Kapitel mit allen Unterthemen. Einige Werkzeuge passen zu mehreren Themen.':graphic?
- 'Die Vorschauen zeigen Beispiele. Öffne eine Grafik, um selbst zu vergleichen.':
+ 'Wähle ein Kapitel oder öffne eine Grafik, um selbst zu vergleichen.':
  'Wähle eine Frage und probiere eigene Mengen, Preise oder Zutaten aus.';
  function entry(r,g,content,attr=''){
   return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
@@ -281,7 +317,7 @@ function collection(view,filter){
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
   const type=view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':r.graph&&r.calc?'Vergleich':'Im Beitrag';
-  return entry(r,g,'<span class="sample" aria-hidden="true">'+(r.img||(r.calc?slider:bars))+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+r.desc+'</span></span><i aria-hidden="true">›</i>','class="result"');
+  return entry(r,g,'<span class="sample" aria-hidden="true">'+(r.img||(r.calc?slider:bars))+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
  }
  function block(g,match){
   const found=list.filter(r=>r.topics.includes(g)&&match(r,g));
@@ -289,14 +325,14 @@ function collection(view,filter){
   return '<div class="subject"><h3>'+A(group(groups[g].k,g),groups[g].label+' →')+'</h3>'+
    found.map(r=>entry(r,g,r.title+'<small>'+[r.graph&&'Grafik',r.calc&&'Rechner'].filter(Boolean).join(' + ')+'</small>')).join('')+'</div>';
  }
- main.classList.toggle('compactList',compactList&&graphic);
- main.innerHTML='<div class="intro">'+(graphic?'<button id="mode" type="button">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
+ main.classList.toggle('compactList',compactList&&!topic);
+ main.innerHTML='<div class="intro">'+(!topic?'<button id="mode" type="button" aria-controls="directory">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
  (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
  '<div id="directory"></div>';
  function show(){
   const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
   function match(r,g){
-   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('gerichte/')?'vegan vegetarisch pflanzlich Rezepte kochen':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
+   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,examples[r.dest],r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('gerichte/')?'vegan vegetarisch pflanzlich Rezepte kochen':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
    return words.every(w=>text.includes(w));
   }
   const matches=topic&&words.length?introductions.filter(([key,title,terms])=>{
@@ -319,10 +355,10 @@ function collection(view,filter){
    show();
   };
  }
- if(graphic)$('mode').onclick=()=>{
-  compactList=!compactList;
-  main.classList.toggle('compactList',compactList);
-  $('mode').textContent=compactList?'Mit Erklärung':'Kompakt';
+ if(!topic)$('mode').onclick=()=>{
+  const compact=main.classList.toggle('compactList');
+  compact?compactViews.add(view):compactViews.delete(view);
+  $('mode').textContent=compact?'Mit Erklärung':'Kompakt';
  };
  show();
 }
@@ -485,9 +521,9 @@ window.foodChart=slug=>{
  if(primary)primary.classList.add('vxPrimary');
  const changed=[...el('vxFilters').querySelectorAll('select')].some(s=>s.selectedOptions.length&&!s.selectedOptions[0].defaultSelected);
  const heading=slug==='proteinpreis'||(changed&&!graphNotes[slug])?el('vxTitle').textContent:title;
- intro.innerHTML='<h1></h1><p></p>';
+ intro.innerHTML='<h1></h1>';
  intro.firstChild.textContent=heading;
- intro.lastChild.textContent=hint;
+ el('vxReading').textContent=hint;
  document.title=heading+' · Foodie';
  const pos=charts.indexOf(r);
  const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
@@ -499,11 +535,14 @@ window.foodChart=slug=>{
 };
 function jump(r){
  if(!r?.target)return false;
- if(r.dest==='ernaehrung/heat'){
-  reveal(el('ernaehrung').querySelector('h1'));
+ if(r.dest==='ernaehrung/heat'||r.dest==='portionen/pfFrom'){
+  const heading=el(r.dest.split('/')[0]).querySelector('h1');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  window.scrollTo(0,0);
   return true;
  }
- const controls={plotAxis:'scatterAxis',pfFrom:'portionFirst',prCalories:'proteinEnergyRange'};
+ const controls={plotAxis:'scatterAxis',prCalories:'proteinEnergyRange'};
  const dest=el(controls[r.target]||r.target);
  if(!dest)return false;
  if(dest.tagName==='DETAILS')dest.open=true;
