@@ -143,6 +143,7 @@
 <h2 style="margin-top:0">Einkaufsliste</h2>
 <label for="portions">Wie viele Portionen? </label>
 <select id="portions" aria-label="Anzahl der Portionen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<p class="stockInfo"><strong>Schon zu Hause?</strong> Hake ab, wovon du genug hast. Die Häkchen gelten für alle Rezeptlisten bis zum Neuladen.</p>
 <div id="ingredients" class="ingredients"></div><p class="small">Reis, Nudeln und Sojagranulat trocken wiegen. <a data-live="preise">Eigene Preise eintragen</a></p>
 </div>
 <div>

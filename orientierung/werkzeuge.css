@@ -402,11 +402,12 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #gerichte :is(#dishPacks ul,#dishCook){padding-left:1.35rem;margin:10px 0}
 #gerichte li{margin-bottom:10px}
 #dishCook li::marker{font-weight:650;color:var(--food-link)}
-#gerichte .dishItem{display:grid;align-items:center;grid-template-columns:25px minmax(0,1fr) max-content;gap:8px;min-height:44px;border-bottom:1px solid var(--food-line)}
+#gerichte .dishItem{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) max-content;gap:6px;min-height:44px;border-bottom:1px solid var(--food-line)}
+#gerichte .dishItem label{display:grid;place-items:center;cursor:pointer;margin:0;min-height:var(--food-hit)}
 #gerichte .dishItem input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--food-link)}
 #gerichte .dishItem button{font-size:.94rem;text-align:left;overflow-wrap:anywhere;white-space:normal;padding:5px 0}
 #gerichte .dishItem b{font-size:.93rem;font-weight:600}
-#gerichte .dishItem input:checked+button{text-decoration:line-through;color:var(--food-muted)}
+#gerichte .dishItem label:has(input:checked)+button{text-decoration:line-through;color:var(--food-muted)}
 #gerichte #dishCompareHeading{scroll-margin-top:125px}
 #gerichte .dishWork .adopt{padding:10px 15px;margin-top:12px;white-space:normal;border-radius:8px}
 #gerichte #dishTime{display:block;margin-bottom:8px}
@@ -546,7 +547,15 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  background:var(--food-link);border-color:var(--food-link);color:white
 }
 #contentStart :is(.dishActions a,.dishActions button,.presets button,button.link,button.vxlink){min-height:var(--food-hit)}
-#contentStart button.nameBtn{min-height:32px}
+#contentStart button.nameBtn,#contentStart button.food,#contentStart #gerichte .dishActions button,
+#contentStart #gerichte .dishItem button,#contentStart #atlasValues #head button[data-sort],
+#contentStart :is(input[type=number],select){
+ min-height:var(--food-hit)
+}
+#contentStart :is(button.nameBtn,button.vxlink){min-width:min(44px,100%)}
+#contentStart #pages button[data-step]{min-width:var(--food-hit);min-height:var(--food-hit)}
+#contentStart :is(.basketRows label,.rememberBox label){min-height:var(--food-hit)}
+
 #contentStart :is(button.vxlink,button.nameBtn,button.link){color:var(--food-link);text-underline-offset:.18em}
 #contentStart :is(input,select,textarea){accent-color:var(--food-link)}
 #contentStart :is(input[type=range],input[type=number],input[type=search],input[type=text],select){
@@ -579,4 +588,52 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #dishTabs .dishFull{display:none}
  #dishTabs .dishShort{display:block}
  #dishTabs img{aspect-ratio:1.15}
+}
+
+/* Eingaben und Auswertung der Zutatenpaare */
+#contentStart .pairExamples{margin:0 0 12px;border:0;padding:0;background:white;min-width:0}
+#contentStart .pairExamples>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+ min-height:var(--food-hit);padding:8px 40px 8px 12px;border-radius:8px;
+ font-size:.94rem;line-height:1.3;background:var(--food-pale);color:var(--food-link)
+}
+#contentStart .pairExamples>summary span{color:var(--food-ink);font-weight:500;overflow-wrap:anywhere}
+#contentStart .pairExamples .pills{margin:10px 0}
+#contentStart :is(#aaInputs,#ecoFields,#swapInputs) .portionBlock{background:var(--food-pale);border-radius:8px}
+#contentStart :is(#aaInputs,#ecoFields,#swapInputs) select{width:100%;text-overflow:ellipsis}
+#contentStart #turnSwap{margin:8px 0 0;min-height:var(--food-hit);color:var(--food-link)}
+#contentStart #swapAnnual{border-top:1px solid var(--food-line);margin-top:20px}
+#contentStart #swapAnnual h2{margin:16px 0 10px;font-size:1.1rem}
+#contentStart .readAnswer>small{display:block;color:var(--food-muted);margin-top:7px;line-height:1.38;font-size:.88rem}
+#contentStart .changes{display:grid;grid-template-columns:auto minmax(0,1fr);margin:10px 0 0;gap:5px 12px;align-items:baseline}
+#contentStart .changes dd{margin:0;font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+#contentStart .changes :is(dt,dd){overflow-wrap:anywhere;line-height:1.3}
+#contentStart #klein .mixWeek{max-width:100%;margin-top:18px}
+#contentStart #klein .mixWeek select{display:block;width:100%;max-width:17rem;margin-top:5px}
+#contentStart .wdInner .wdSum{margin-block:14px}
+#contentStart #items .square{width:var(--food-hit);min-height:var(--food-hit)}
+#contentStart #items .item{grid-template-columns:minmax(0,1fr) 120px 130px var(--food-hit)}
+@media(max-width:720px){
+ #contentStart #items .item{grid-template-columns:repeat(2,minmax(0,1fr)) var(--food-hit)}
+}
+#contentStart :is(#weightToggle,button[data-view],button[data-vpin],#csv,.toSwap){min-height:var(--food-hit)}
+#contentStart #visualisierungen .vxdet>summary,#contentStart #einstieg .knowledge details summary,
+#contentStart #abnehmen .vxdet>summary{padding-right:40px}
+
+#contentStart #teller .presets button[aria-pressed=true]{color:white;background:var(--food-link);border-color:var(--food-link)}
+#contentStart #teller .presets button{min-height:var(--food-hit);font-weight:600}
+#contentStart #visualisierungen .modelBasis{margin:8px 0 12px;line-height:1.38}
+#contentStart #visualisierungen .modelBasis :is(small,span){display:block;font-size:.94rem;margin-top:5px}
+#contentStart #visualisierungen .modelBasis small{color:var(--food-muted)}
+#contentStart #bedarf #prExample{border-left:3px solid var(--food-link);padding:12px;background:var(--food-pale)}
+#contentStart #bedarf #prExample b{display:block;margin-bottom:4px}
+#contentStart :is(#tausch,#teller) .rememberBox{margin:16px 0}
+@media(max-width:540px){
+ #contentStart .pairExamples>summary{font-size:.89rem}
+ #contentStart :is(#tausch,#mix)>.panel.padded{padding:0;border:0}
+ #contentStart #swapInputs{gap:7px}
+ #contentStart #swapTable .swapT,#contentStart #swapMore .swapT{width:100%;table-layout:fixed}
+ #contentStart #tausch .swapT tr>:first-child{width:30%;min-width:0;hyphens:auto}
+ #contentStart #tausch .swapT :is(td,th){white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:.87rem}
+ #contentStart #tausch .swapT tr>:last-child{width:27%}
 }

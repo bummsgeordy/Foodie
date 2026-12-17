@@ -137,7 +137,16 @@ header .links a{min-height:44px;display:grid;align-content:center}
 .chapterRow>.previous{display:none}
 .sourceChapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:16px}
 .sourceChapters a{display:flex;align-items:center;text-decoration:none;background:#f3f5f7;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;line-height:1.28}
-#portions{min-width:64px;min-height:44px;font-size:16px}
+#main #portions{
+ appearance:none;min-width:74px;height:var(--food-hit);padding:0 31px 0 14px;
+ font-size:16px;color:var(--ink);border:1px solid var(--food-control);border-radius:8px;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2310594d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center
+}
+.ingredients label{min-height:var(--food-hit);cursor:pointer}
+.ingredients input{width:20px;height:20px;margin:0}
+#main .ingredients input[type=checkbox]{min-height:0}
+#main .shop .stockInfo{margin:12px 0 4px;font-size:.93rem;color:var(--muted)}
+
 #explore .tabs{position:sticky;top:var(--bar);background:white;z-index:3;padding-block:6px}
 #explore .tabs a{min-height:44px}
 #explore :is(input,#directory a){scroll-margin-top:65px}
@@ -192,6 +201,9 @@ header .links a{min-height:44px;display:grid;align-content:center}
  .door small{font-size:.91rem;line-height:1.3}
  .kitchenStart{padding:12px;gap:12px;margin-top:16px;font-size:.95rem}
  .kitchenStart img{width:22%;aspect-ratio:1}
+}
+@media(max-width:360px){
+ .doors .door{grid-template-columns:minmax(0,1fr) 16px}
 }
 
 #main :is(.switch a,.pill,.energyModes button),#explore :is(.tabs a,#mode){

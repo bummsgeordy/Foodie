@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=e3bc2c5fd2"><script defer src="foodie.js?v=e3bc2c5fd2"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=8724213bb3"><script defer src="foodie.js?v=8724213bb3"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -100,7 +100,7 @@ body{--head:55px}body{font-size:1rem;line-height:1.44}nav,main,footer{padding-in
 h1{font-size:1.66rem}h2{font-size:1.26rem;margin-top:24px}.toc{gap:6px 14px}.switch{gap:5px}.switch a,.recipe .switch a{flex:auto;font-size:.9rem;padding-inline:9px}
 figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.9rem)}tr>*{padding:8px 4px}
 }
-@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.door{grid-template-columns:1fr 16px}.symbol{display:none}main,footer{padding-inline:14px}}
+@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.symbol{display:none}main,footer{padding-inline:14px}}
 
 .chapters{background:#fff;border-top:1px solid #e8ebee}
 .chapters nav{min-height:0;gap:0;justify-content:space-between}
@@ -381,7 +381,16 @@ body :is(button,input,select){font-family:var(--food-font)}
 .chapterRow>.previous{display:none}
 .sourceChapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:16px}
 .sourceChapters a{display:flex;align-items:center;text-decoration:none;background:#f3f5f7;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;line-height:1.28}
-#portions{min-width:64px;min-height:44px;font-size:16px}
+#main #portions{
+ appearance:none;min-width:74px;height:var(--food-hit);padding:0 31px 0 14px;
+ font-size:16px;color:var(--ink);border:1px solid var(--food-control);border-radius:8px;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2310594d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center
+}
+.ingredients label{min-height:var(--food-hit);cursor:pointer}
+.ingredients input{width:20px;height:20px;margin:0}
+#main .ingredients input[type=checkbox]{min-height:0}
+#main .shop .stockInfo{margin:12px 0 4px;font-size:.93rem;color:var(--muted)}
+
 #explore .tabs{position:sticky;top:var(--bar);background:white;z-index:3;padding-block:6px}
 #explore .tabs a{min-height:44px}
 #explore :is(input,#directory a){scroll-margin-top:65px}
@@ -436,6 +445,9 @@ body :is(button,input,select){font-family:var(--food-font)}
  .door small{font-size:.91rem;line-height:1.3}
  .kitchenStart{padding:12px;gap:12px;margin-top:16px;font-size:.95rem}
  .kitchenStart img{width:22%;aspect-ratio:1}
+}
+@media(max-width:360px){
+ .doors .door{grid-template-columns:minmax(0,1fr) 16px}
 }
 
 #main :is(.switch a,.pill,.energyModes button),#explore :is(.tabs a,#mode){

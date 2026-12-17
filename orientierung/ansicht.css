@@ -99,7 +99,7 @@ input[type=search]{width:100%;max-width:480px;margin:6px 0}
 h1{font-size:1.66rem}h2{font-size:1.26rem;margin-top:24px}.toc{gap:6px 14px}.switch{gap:5px}.switch a,.recipe .switch a{flex:auto;font-size:.9rem;padding-inline:9px}
 figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.9rem)}tr>*{padding:8px 4px}
 }
-@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.door{grid-template-columns:1fr 16px}.symbol{display:none}main,footer{padding-inline:14px}}
+@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.symbol{display:none}main,footer{padding-inline:14px}}
 
 .chapters{background:#fff;border-top:1px solid #e8ebee}
 .chapters nav{min-height:0;gap:0;justify-content:space-between}

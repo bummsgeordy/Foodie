@@ -392,15 +392,15 @@ for(let i=0;i<9;i++)for(let j=0;j<3;j++)for(let mask=0;mask<8;mask++){
 }
 assert.equal(gaps,18);assert.equal(ideas.size,12);assert(ideas.has('Schnelle Gemüsepfanne'));
 $('fxClear').click();
-go(paths.klein+'#bolognese','klein');assert.match($('fxMix').textContent,/0,39 € gespart/);
+go(paths.klein+'#bolognese','klein');assert.match($('mixPortion').textContent,/0,39 € weniger/);
 assert.match($('fxMix').textContent,/0,48 kg CO₂e weniger/);
 input('fxRecipe',1);
-assert.match($('fxMix').textContent,/Preisunterschied unter 1 Cent/);
+assert.match($('mixPortion').textContent,/unter 1 Cent/);
 for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
  input('fxRecipe',i);input('fxBlend',j);check('fxMix');check('swapBasket');
  if(j===0)assert.match($('fxMix').textContent,/Unverändert/);
  if(i===1&&j>0){
-  assert.match($('fxMix').textContent,/kg CO₂e weniger .*AGRIBALYSE/);
+  assert.match($('mixPortion').textContent,/kg CO₂e weniger.*AGRIBALYSE/s);
   assert.doesNotMatch($('fxMix').textContent,/fehlt ein Klimawert|0,00 € mehr/);
   assert.doesNotMatch($('swapBasket').textContent,/€|Preis/);
  }
@@ -408,12 +408,29 @@ for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
 input('fxRecipe',1);input('fxBlend',50);input('fxOften',2);
 assert.match($('fxMix').textContent,/0,24 kg CO₂e weniger/);
 go(paths.tausch,'tausch');
+// Die Zutaten sind auch bei geschlossener Beispielauswahl sofort bedienbar.
+for(const key of ['aa','swap','eco']){
+ const choices=$(key+'Choices');
+ assert(!choices.open);
+ assert(!choices.contains($(key+'Sel0')));
+ assert($(key+'Choice').textContent);
+}
+assert($('swapInputs').compareDocumentPosition($('swapBrief')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+assert($('swapBrief').compareDocumentPosition($('freq')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+assert.match($('swapBrief').textContent,/unter 1 Cent/);
 for(const [j,id] of [38277,43318].entries())$('swapSel'+j).value=id;
 $('swapM0').value=$('swapM1').value=30;
 input('freq',1);
-assert.match($('swapResult').textContent,/8,2 kg CO₂e weniger.*AGRIBALYSE/);
+assert.match($('swapResult').textContent,/8,2 kg CO₂e weniger.*AGRIBALYSE/s);
+const perSwap=$('swapBrief').textContent;
+assert.match(perSwap,/157,8 g CO₂e weniger/);
+assert.equal($('swapBrief').querySelectorAll('dd').length,3);
+input('freq',3);assert.match($('swapResult').textContent,/156 Wechsel/);
+input('freq','');assert.match($('swapResult').textContent,/1 bis 21/);
+assert.equal($('swapBrief').textContent,perSwap);
+input('freq',1);
 $('turnSwap').click();
-assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/);
+assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/s);
 go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
@@ -478,13 +495,31 @@ for(const [dish,level,grams,foods] of [
  go(recipe.href.slice(root.length),'gerichte');
  assert.equal($('dishPeople').value,'5');
  for(const [i,id] of foods.entries()){
-  const row=$('dishList').querySelector('[data-pantry="'+id+'"]').parentElement;
+  const row=$('dishList').querySelector('[data-pantry="'+id+'"]').closest('.dishItem');
   assert(row.textContent.includes(String(grams[i]).replace('.',',')+' g'),row.textContent);
  }
  check('dishCash');check('dishPriceLine');check('dishCook');
  assert.equal($('dishDifferences').querySelectorAll('[data-variant]').length,3);
 }
+// Der Vorrat gehört zur Zutat und gilt in der Einführung, am Regler und im Vollrezept.
+go('#kapitel/alltag/curry/halb','einstieg');
+const stockBox=()=>guide.querySelector('#ingredients input[data-food="37919"]');
+stockBox().click();
+const continueRecipe=()=>guide.querySelector('#moreMeals a:last-child').click();
+continueRecipe();
+const pantryRice=()=>$('dishList').querySelector('[data-pantry="37919"]');
+assert(pantryRice().checked);
+const usedPrice=$('dishPriceLine').textContent,withoutRice=$('dishCash').textContent;
+pantryRice().click();
+assert.notEqual($('dishCash').textContent,withoutRice);
+assert.equal($('dishPriceLine').textContent,usedPrice);
+assert(!stockBox().checked);
+go(paths.klein+'#curry','klein');
+$('swapBasket').querySelector('[data-food="37919"]').click();
 go('#kapitel/alltag/curry/ganz','einstieg');
+assert(stockBox().checked);
+stockBox().click();
+assert(!pantryRice().checked);
 guide.querySelector('#moreMeals a:first-child').click();
 assert.equal($('swapCount').value,'5');
 input('fxBlend',25);count('swapCount',4);
@@ -552,6 +587,12 @@ go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
 assert.equal($('bedarf').querySelectorAll('.fxSources h3').length,5);
+const independent=$('prExample').textContent;
+assert.match($('prExample').closest('article').textContent,/Deine Angaben oben fließen nicht ein/);
+input('fxMass',75);
+assert.match($('fxProtein').textContent,/60 g/);
+assert.equal($('prExample').textContent,independent);
+input('fxMass',70);
 assert.match($('prExample').textContent,/75 g/);input('proteinEnergyRange',2400);assert.match($('prExample').textContent,/90 g/);
 assert.match($('bedarf').querySelector('.prSwap').textContent,/6,4 g/);
 go(paths.ersatz+'#drinks','ersatz');assert.equal($('fxReplace').value,'8');assert.match($('fxNutrients').textContent,/Hafer/);
@@ -579,6 +620,15 @@ for(const a of standalone){
 go(paths.visualisierungen+'?von=umwelt%2Fwasser#belag','visualisierungen');
 assert.match($('vxLead').textContent,/Gouda/);
 assert.match($('vxLead').textContent,/Hummus.*weniger.*Wasserknappheit.*höher/);
+const modelHeader=()=>$('vxResult').querySelector('.modelBasis').textContent;
+assert.match(modelHeader(),/Je 30 g Belag.*AGRIBALYSE/s);
+assert.match($('vxResult').querySelector('summary').textContent,/Deutschland.*ohne Wert für Hummus/);
+assert.match($('vxResult').textContent,/Zuordnung im deutschen Modell fehlt/);
+const basisSelect=$('vxFilters').querySelector('[data-v="unit"]');
+basisSelect.value='protein';basisSelect.dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.match(modelHeader(),/Je 6,7 g Eiweiß.*114,3 g Hummus/s);
+const equalWeight=$('vxFilters').querySelector('[data-v="unit"]');
+equalWeight.value='mass';equalWeight.dispatchEvent(new w.Event('change',{bubbles:true}));
 const beforeLead=$('vxLead').textContent;
 const mass=$('vxFilters').querySelector('[data-v="m"]');
 mass.value='50';mass.dispatchEvent(new w.Event('change',{bubbles:true}));

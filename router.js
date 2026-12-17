@@ -70,7 +70,11 @@ document.addEventListener('click',e=>{
  const url=new URL(a.href);
  if(url.origin!==location.origin||(!byPath.has(url.pathname)&&location.protocol!=='file:'))return;
  const hash=hashOf(url);
- if(hash){e.preventDefault();visitURL(url)}
+ if(hash){
+  e.preventDefault();
+  // Die Gerichte sind Varianten desselben Werkzeugs. Den Einstieg im Verlauf behalten.
+  visitURL(url,a.closest('#dishTabs')?{list:history.state?.list||'rechner'}:{});
+ }
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{

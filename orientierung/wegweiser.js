@@ -193,8 +193,7 @@ function shopping(){
  links[0].href=kitchenURL('klein/'+selected+(t===1?'-ganz':!t?'-bisher':''),count);
  links[1].href=selected==='brot'?site('visualisierungen/belag','alltag/rezepte'):
   kitchenURL('gerichte/'+(selected==='curry'?'curry':'spaghetti'),count,t);
- const checked=new Set([...$('ingredients').querySelectorAll('input:checked')].map(e=>+e.dataset.food));
- $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off" data-food="'+id+'" '+(checked.has(id)?'checked':'')+'><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
+ $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off" data-food="'+id+'" '+(pantry.has(id)?'checked':'')+'><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
  updateCost();
 }
 function updateCost(){
@@ -205,6 +204,7 @@ function updateCost(){
  $('basis').textContent=own?'Mit deinen eingegebenen Preisen und sonst mit Schätzpreisen.':'Schätzpreise für die verwendeten Zutaten vom Dezember 2026.';
  $('cost').textContent=eur(cost)+' pro Portion'+(count>1?' · '+eur(cost*count)+' für '+count+' Portionen':'');
 }
+connectBasket($('ingredients'));
 $('portions').onchange=shopping;
 function cook(id,level){
  if(!Object.hasOwn(dishes,id))id='bolognese';
@@ -456,7 +456,7 @@ function detailPage(id,part){
  const chapter=katalog.groups[g]?.k;
  if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;
- const view=r?.project?'quellen':list||(id==='visualisierungen'?'grafiken':r?.calc?'rechner':r?.graph?'grafiken':'themen');
+ const view=r?.project?'quellen':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.add('flat','toolPage');
  markPrimary(view);
  for(const a of shadow.querySelectorAll('.chapters a')){
@@ -507,7 +507,8 @@ shadow.addEventListener('click',e=>{
  if(a.classList.contains('return')&&history.state?.from){history.back();return}
  const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
  const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
- const list=a.closest('#directory')?$('explore').dataset.list:null;
+ const list=a.closest('#directory')?$('explore').dataset.list:
+  id==='alltag'&&a.pathname===new URL(site('gerichte')).pathname?(history.state?.list||'themen'):null;
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
  visitURL(new URL(a.href),{from,list,query});
 });

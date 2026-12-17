@@ -258,7 +258,7 @@ const motifs={
  tage:'<img alt="" src="portionen-tag.webp">',
  gerichte:'<img alt="" src="bilder/burger.webp">'
 };
-for(const [id,target] of Object.entries({mix:'aaPresets',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
+for(const [id,target] of Object.entries({mix:'aaChoices',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
 for(const r of rows){
  r.img=samples[r.target]||motifs[r.dest]||r.img||icon('lesen');
  if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
