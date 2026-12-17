@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=3b863a9c7a"><script defer src="foodie.js?v=3b863a9c7a"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=e3bc2c5fd2"><script defer src="foodie.js?v=e3bc2c5fd2"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -280,13 +280,16 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #explore p{font-size:clamp(15px,2vw,17px);margin:0;color:#495a69;font-weight:400;line-height:1.45}
 #explore .tabs{gap:4px;flex-wrap:wrap;margin:18px 0 0;padding-bottom:14px;border-bottom:1px solid #dce1e4}
 #explore .tabs a{font-size:15px;gap:6px;border-radius:8px;min-height:39px;padding:5px 13px;background:#f3f5f7;font-weight:560}
-#explore .tabs a[aria-current]{background:#203b49;color:white}
+#explore .tabs a[aria-current]{background:var(--green);color:white}
 #explore .tabs small{font-size:.84em;font-weight:400}
 #explore h2{color:#152f3c;font-size:clamp(19px,2vw,24px);letter-spacing:-.025em;margin:28px 0 0}
 #explore h2 span,.result i{color:#176156;font-style:normal}
 #explore .results,#explore .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
 #explore .result{gap:16px;padding:18px 0;border-bottom:1px solid #e4e9ec}
-.sample{width:22%;flex:none}
+.sample{width:clamp(68px,23%,110px);flex:none}
+.sample svg,.tools a>svg{padding:4px;background:var(--pale)}
+.sample img,.tools a>img{aspect-ratio:1.5;object-fit:cover}
+.tools a{grid-template-columns:clamp(68px,22%,92px) minmax(0,1fr) 14px}
 .sample svg,.sample img{display:block;width:100%;height:auto;border-radius:7px}
 .copy{display:grid;gap:4px;flex:1}
 .copy small{color:#166154;font-size:13px;font-weight:570}
@@ -318,6 +321,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #explore.compactList .result{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px 0}
 #explore.compactList .sample{display:flex;align-items:center;width:100%;height:78px;background:#f6f8fa;border-radius:9px}
 #explore.compactList .sample :is(img,svg){margin:auto;max-height:68px;object-fit:contain}
+#explore.compactList .sample img{height:100%;max-height:none;object-fit:cover}
 #explore.compactList .copy b{font-size:15px}
 #explore.compactList .copy span,#explore.compactList .result i{display:none}
 #explore.compactList .copy small{font-size:12px}
@@ -432,6 +436,22 @@ body :is(button,input,select){font-family:var(--food-font)}
  .door small{font-size:.91rem;line-height:1.3}
  .kitchenStart{padding:12px;gap:12px;margin-top:16px;font-size:.95rem}
  .kitchenStart img{width:22%;aspect-ratio:1}
+}
+
+#main :is(.switch a,.pill,.energyModes button),#explore :is(.tabs a,#mode){
+ min-height:var(--food-hit);border-radius:8px;font-weight:600
+}
+#main :is(.switch a,.pill),#explore #mode{
+ border:1px solid var(--food-control);background:white;color:var(--green)
+}
+#main :is(.switch a[aria-current],.pill[aria-pressed=true],.energyModes [aria-pressed=true]),
+#explore .tabs a[aria-current]{background:var(--green);border-color:var(--green);color:white}
+#main :is(input,select){min-height:var(--food-hit);accent-color:var(--green);font-size:1rem}
+#main :focus-visible{outline-color:var(--food-focus)}
+@media(hover:hover){
+ #main :is(.switch a,.pill,.energyModes button):hover,#explore :is(.tabs a,#mode):hover{
+  text-decoration:underline;text-underline-offset:.18em
+ }
 }
 body{display:block}</style></head><body><header id="full">
 <nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div></nav>

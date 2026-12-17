@@ -123,8 +123,35 @@ go('#kapitel/themen/grafiken','einstieg');
 const menu=()=>[...guide.querySelectorAll('#full .links a')];
 assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Grafiken','Rechner','Themen','Quellen']);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
+for(const key of ['aa','swap','eco']){
+ const presets=$(key+'Presets');
+ const selected=()=>presets.querySelectorAll('[aria-pressed=true]');
+ const first=presets.firstElementChild,next=first.nextElementSibling;
+ next.click();
+ assert.equal(selected().length,1);
+ assert.equal(selected()[0],next);
+ const grams=$(key+'M0').value;
+ input(key+'M0',+grams+1);
+ assert.equal(selected().length,0);
+ input(key+'M0',grams);
+ assert.equal(selected()[0],next);
+ first.click();
+ assert.equal(selected()[0],first);
+}
 const itemKeys=()=>entries().map(a=>a.pathname+a.hash);
+function checkPreviews(){
+ const samples=entries().map(a=>{
+  const sample=a.querySelector('.sample');
+  assert.equal(sample.querySelectorAll('svg,img').length,1,a.href);
+  assert.doesNotMatch(sample.innerHTML,/NaN|Infinity|undefined/);
+  const img=sample.querySelector('img');
+  if(img)assert(fs.existsSync(img.getAttribute('src')),img.src);
+  return sample.innerHTML;
+ });
+ assert.equal(new Set(samples).size,samples.length,'Eigene Vorschau je Eintrag im Verzeichnis');
+}
 assert.equal(entries().length,43);
+checkPreviews();
 assert.equal(new Set(itemKeys()).size,43);
 const graphics=itemKeys();
 go(paths.visualisierungen,'visualisierungen');
@@ -150,6 +177,7 @@ assert.equal($('vxFilters').querySelector('.vxPrimary [data-v]').dataset.v,'x');
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
 assert.equal(entries().length,28);
+checkPreviews();
 assert.equal(new Set(itemKeys()).size,28);
 const calculators=itemKeys();
 guide.querySelector('#mode').click();
@@ -493,6 +521,10 @@ assert.equal($('vxFilters').querySelector('[data-v=variant]').value,'1');
 assert($('vxToggle').hidden);
 for(const slug of ['burger','spaghetti','curry','grill','bowl']){
  go(paths.gerichte+'#'+slug,'gerichte');
+ const pictures=[...$('dishTabs').querySelectorAll('a img')];
+ assert.equal(new Set(pictures.map(img=>img.src)).size,5);
+ for(const img of pictures)assert(fs.existsSync(img.getAttribute('src')),img.src);
+ assert($('dishTabs').querySelector('[aria-current=page] img').src.endsWith('/'+(slug==='spaghetti'?'bolognese':slug)+'.webp'));
  for(const basis of ['600','portion'])for(let i=0;i<3;i++){
   count('dishBasis',basis);count('dishPick',i);
   for(const id of ['dishPriceLine','dishList','dishCash','dishPacks','dishCook','dishDifferences'])check(id);

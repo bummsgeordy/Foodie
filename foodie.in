@@ -1286,6 +1286,7 @@ body:has(#siteSheet[open]){overflow:hidden}
     <h2>Ein Gericht, drei Varianten</h2>
     <p>Mit Fleisch oder Fisch, vegetarisch oder vegan? Alle Angaben gelten pro Portion mit Beilagen.</p>
     <div id="homeTabs" role="group" aria-label="Gericht auswählen"></div>
+<small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
     <div id="homeResult" aria-live="polite"></div>
     <div class="homeLinks"><a id="homeRecipe" href="#gerichte/spaghetti">Zum Rezept</a><a href="#visualisierungen/mahlzeiten">Alle 15 Varianten vergleichen</a></div>
    </section>
@@ -1525,6 +1526,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <h1>Was möchtest du kochen?</h1>
 <p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle ein Gericht und eine Variante. Die Einkaufsliste passt sich der Portionszahl an.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
+<small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
 <nav id="dishJumps" aria-label="Im Rezept">
 <button type="button" data-jump="dishKitchen">Zutaten</button>
 <button type="button" data-jump="dishMethod">Zubereitung</button>
@@ -2998,10 +3000,11 @@ function grid(arr,keys,port=true,heat=true){
  return `<td ${heat?`style="background:${bg};color:${step>=4&&tone!=='neutral'?'white':'#142723'}"`:''}>${value(f,k,m,false)}${dailyPart(k,v)}</td>`
  }).join('')}</tr>`}).join('')}</tbody></table>`;
 }
+const heatExampleIds=[37935,6,40199,38141,41981,39213,38867,38440];
 function heat(){
  const group=$('hGroup').value,set=$('hSet').value,normal=$('hBase').value==='m';
  $('hPortion').textContent=group==='mine'?'Eigene Portion':'Beispielportion';
- const list=group==='mine'?selectedPortions():group==='cuts'?foods.filter(f=>f.cut!=null):group==='start'?[37935,6,40199,38141,41981,39213,38867,38440].map(find):group.startsWith('all')?foods.filter(f=>group==='all'||f.code).sort(alpha):portions[group][1].map(id=>({...find(id),m:defaults(group,find(id))}));
+ const list=group==='mine'?selectedPortions():group==='cuts'?foods.filter(f=>f.cut!=null):group==='start'?heatExampleIds.map(find):group.startsWith('all')?foods.filter(f=>group==='all'||f.code).sort(alpha):portions[group][1].map(id=>({...find(id),m:defaults(group,find(id))}));
  markup('nutrientTable',grid(list,hSets[set][1],normal));
  const first=hSets[set][1][0];
  const pair=list.slice(0,2);
@@ -3043,10 +3046,13 @@ const aaRows=foods.filter(f=>f.p>0&&hasAminoData(f));
 const clean=(input)=>input.validity.valid&&input.value!==''?+input.value:null;
 function savePair(key){
  const values=[0,1].flatMap(i=>[+$(key+'Sel'+i).value,clean($(key+'M'+i))]);
+ for(const button of document.querySelectorAll('#'+key+'Presets button')){
+  button.setAttribute('aria-pressed',String(values.join(',')===button.dataset.pair));
+ }
  if(values[1]!=null&&values[3]!=null){storedPairs[key]=values;persist()}
 }
 function makePair(key,rows,labels,presets,cb){
- markup(key+'Presets',Object.keys(presets).map(n=>`<button>${n}</button>`).join(''));
+ markup(key+'Presets',Object.entries(presets).map(([name,values])=>`<button data-pair="${values.join(',')}">${name}</button>`).join(''));
  markup(key+(key==='eco'?'Fields':'Inputs'),labels.map((n,i)=>`<div class="portionBlock"><label>${n}<select id="${key}Sel${i}">${options(rows)}</select></label><label><span id="${key}U${i}">Gramm</span><input id="${key}M${i}" type="number" step="1" inputmode="numeric" min="${key==='aa'?0:1}" max="1000" required></label></div>`).join(''));
  choose('#'+key+'Presets button',e=>loadPair(key,...presets[e.currentTarget.textContent]),'click');
  for(let i=0;i<2;i++){
@@ -3240,6 +3246,9 @@ markup('society',`<div class="panel padded" data-impact="overview"><h2>Was die Z
 <div class="two" id="budgetFields"></div><div id="budgetResult" class="note" role="status"></div>
 <p class="fine">Bei Trockenware kommen Zeit und Energie fürs Kochen hinzu. Bei Mais und Hülsenfrüchten aus der Dose zählt das Abtropfgewicht, bei Dosentomaten auch der Saft. <a href="#preise">Grundpreise prüfen</a> · <a href="#start">Zutaten finden</a> · <a href="#teller">Eine Mahlzeit kalkulieren</a> · ${use('preis','Grundpreise verstehen')}</p></div>`);
 // Je ein essbarer Anteil vor dem Garen. Keine Schalen oder nicht verzehrten Garflüssigkeiten.
+function dishImage(slug){
+ return 'bilder/'+(slug==='spaghetti'?'bolognese':slug)+'.webp';
+}
 const menus=[
 {
  slug:'burger',name:'Burger',title:'Burger mit Kartoffelspalten',time:'35–40 Min.',
@@ -3371,7 +3380,8 @@ $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"
 <p>${link(L.docs+'METHODIK.md','Alle Annahmen und Formeln')} · ${link(L.docs+'QUELLEN.md','Belege und Grenzen')} · ${link(L.docs+'daten.csv','Vollständige Daten')}</p></div>`);
 makePair('swap',foods,['Bisher','Stattdessen'],{'Brotbelag':[38618,30,1,30],'Weniger Salz':[1,50,7,50],'Im Müsli':[38263,250,38969,250],'Beilage':[37919,75,38917,75],'Pfanne':[40199,120,37935,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Schinken & Gouda':[38903,30,38277,30]},swap);
 makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70],'Brot + Hummus':[38110,100,43318,50],'Seitan + Tofu':[40199,60,37935,100],'Hähnchen + Reis':[38867,150,37919,70],'Tempeh + Reis (trocken)':[6,120,37919,75],'Hack + Pasta':[41981,110,37922,85]},mix);
-makePair('eco',envRows,['A · bisher','B · Alternative'],{'Seitan & Tofu':[40199,120,37935,120],'Milch & Soja':[38263,250,38969,250],'Reis & Kartoffeln':[37919,75,38587,250],'Gouda & Tofu':[38277,30,37935,30],'Steak & Seitan':[39213,120,40199,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Lachs & Ei':[38440,120,38141,120]},eco);
+const defaultEcoPair=[40199,120,37935,120];
+makePair('eco',envRows,['A · bisher','B · Alternative'],{'Seitan & Tofu':defaultEcoPair,'Milch & Soja':[38263,250,38969,250],'Reis & Kartoffeln':[37919,75,38587,250],'Gouda & Tofu':[38277,30,37935,30],'Steak & Seitan':[39213,120,40199,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Lachs & Ei':[38440,120,38141,120]},eco);
 function redraw(id){if(id==='vergleich')compare();if(id==='umwelt')drawEco();if(id==='start')drawHome()}
 let dishIndex=0;
 // Packungen beziehen sich auf die nutzbare Menge (z. B. das Abtropfgewicht).
@@ -3544,7 +3554,11 @@ function ongoingDish(){
  const name=location.hash.split('/')[1];
  dishIndex=Math.max(0,menus.findIndex(d=>d.slug===name));
  const d=menus[dishIndex];
- markup('dishTabs',menus.map((v,i)=>`<a href="#gerichte/${v.slug}" ${i===dishIndex?'aria-current="page"':''}>${v.name}</a>`).join(''));
+ markup('dishTabs',menus.map((v,i)=>{
+  const short=({spaghetti:'Pasta',grill:'Grill',bowl:'Bowl'})[v.slug];
+  const label=short?`<span class="dishFull">${v.name}</span><span class="dishShort">${short}</span>`:v.name;
+  return `<a href="#gerichte/${v.slug}" aria-label="${short==='Pasta'?'Pasta · ':''}${v.title}" ${i===dishIndex?'aria-current="page"':''}><img alt="" src="${dishImage(v.slug)}">${label}</a>`;
+ }).join(''));
  $('dishTitle').textContent=d.title;
  $('dishTaste').textContent=d.taste;
  const entry=window.foodRecipe?.(d);

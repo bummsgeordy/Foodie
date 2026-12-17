@@ -125,7 +125,7 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>g==='protein'?chapter(g):chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calc=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const calculators=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
 const graph=new Set('einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
@@ -134,7 +134,7 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
   items.forEach(([key,title,desc])=>{
     const dest=FoodieKapitel.ziel(key), card=cards[key.slice(1)];
     const r=entries.get(dest)||{dest,k,g,title:card?.[0]||title,desc:card?.[1]||desc,
-      img:icon(key),card,calc:calc.has(dest),graph:!!card||graph.has(dest),topics:[]};
+      img:icon(key),card,calc:calculators.has(dest),graph:!!card||graph.has(dest),topics:[]};
     r.topics.push(g);
     entries.set(dest,r);
   });
@@ -181,29 +181,86 @@ for(const [dest,title,desc] of project)entries.set(dest,{dest,title,desc,topics:
 const rows=[...entries.values()];
 entries.get('einstieg/ausprobieren').img=icon('gerichte');
 entries.get('einstieg/gerichte').img=icon('kochen');
-for(const [slug,name] of [['spaghetti','bolognese'],['curry','curry']])entries.get('gerichte/'+slug).img='<img alt="" src="bilder/'+name+'.webp">';
+for(const {slug} of menus)entries.get('gerichte/'+slug).img='<img alt="" src="'+dishImage(slug)+'">';
 entries.get('wirkung/blutdruck').target='saltStudyPanel';
 entries.get('umwelt/kalender').graph=true;
 entries.get('umwelt/kalender').target='calendar';
 entries.get('portionen').target='pfMatrix';
-const bars='<svg viewBox="0 0 116 74" aria-hidden="true"><path d="M12 16H76M12 58H53" stroke="#286858" stroke-width="10"/><path d="M12 37H103" stroke="#d88c47" stroke-width="10"/></svg>';
-const slider=entries.get('bedarf').img;
+// Die Vorschauen verwenden dieselbe Grundauswahl wie die Beispiele.
+// Eingaben auf den Detailseiten ändern das Motiv im Verzeichnis nicht.
 const glyph=content=>'<svg aria-hidden="true" viewBox="0 0 116 74">'+content+'</svg>';
-const cells=glyph(Array.from({length:32},(_,i)=>'<rect x="'+(4+i%8*14)+'" y="'+(7+Math.floor(i/8)*16)+'" width="12" height="14" rx="2" fill="#146758" opacity="'+[.18,.52,.9,.35,.73][i%5]+'"/>').join(''));
+const ink='#10594d',warm='#b45c2f',pale='#dbe7e5';
+const rect=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}"/>`;
+const words=(x,y,str,size=20,color=ink)=>`<text x="${x}" y="${y}" fill="${color}" text-anchor="middle" font-size="${size}" font-weight="650">${str}</text>`;
+const plate='<circle cx="35" cy="37" r="30" fill="white" stroke="#90b5ad" stroke-width="3"/><circle cx="35" cy="37" r="21" fill="#d5e7db"/><path d="M35 16a21 21 0 0 1 0 42" fill="#ebb459"/>';
+function paired(values){
+ const pitch=64/values.length,h=pitch*.32;
+ return glyph(values.map((pair,i)=>pair.map((v,j)=>{
+  const y=5+pitch*j*.4+pitch*i;
+  return rect(7,y,102,h,pale)+rect(7,y,102*v/Math.max(...pair),h,j?warm:ink);
+ }).join('')).join(''));
+}
+function energyPreview(){
+ return glyph(energyMasses().map((row,i)=>{
+  const kcal=row.map((m,j)=>m*energyParts[j][2]),sum=kcal.reduce((a,b)=>a+b);
+  let x=4;
+  return kcal.map((v,j)=>{
+   const w=108*v/sum;
+   const band=rect(x,13+i*29,w,19,energyParts[j][3]);
+   x+=w;
+   return band;
+  }).join('');
+ }).join(''));
+}
+function heatPreview(){
+ const foods=heatExampleIds.map(find);
+ return glyph(hSets.base[1].slice(0,5).map((k,j)=>{
+  const column=foods.map(f=>calc(f,k)),max=Math.max(...column);
+  return column.map((v,i)=>rect(5+j*22,2+i*9,19,7,heatColors[heatTone(k)][max?Math.round(v/max*5):0])).join('');
+ }).join(''));
+}
+function scatterPreview(source,xKey,yKey){
+ const dots=source.map(f=>[calc(f,xKey),calc(f,yKey)]).filter(pair=>pair.every(Number.isFinite));
+ const maxX=Math.max(...dots.map(pair=>pair[0])),maxY=Math.max(...dots.map(pair=>pair[1]));
+ return glyph('<path fill="none" stroke="#92aca9" stroke-width="3" d="M7 5v61h105"/>'+dots.map(([x,y])=>
+  `<circle cx="${14+88*x/maxX}" cy="${59-48*y/maxY}" r="5" fill="${ink}" opacity=".72"/>`
+ ).join(''));
+}
+const tag='<path d="M5 24 31 5h60l19 32-19 32H31L5 50Z" fill="#fbe3c2"/><circle cx="24" cy="37" r="5" fill="#fff"/>';
+const basket='<path d="M28 34 48 9m40 25L68 9" stroke="#bc743f" stroke-width="7" stroke-linecap="round"/><path d="M6 28h104L99 67H17Z" fill="#d1e8df" stroke="#226552" stroke-width="4"/>';
+const bread=dishes.brot;
 const samples={
- heat:cells,calendar:cells,pfMatrix:cells,
+ heat:heatPreview(),calendar:icon('tage'),makrobild:energyPreview(),
+ belagbild:paired(['c','water'].map(k=>[foods[bread.a][k]*bread.m,foods[bread.b][k]*bread.n])),
  chain:glyph('<path stroke="#aac3be" stroke-width="4" d="M15 37h89"/><g fill="#146758"><circle cx="15" cy="37" r="10"/><circle cx="57" cy="37" r="15"/><circle cx="101" cy="37" r="10"/></g>'),
- envAxis:glyph('<g fill="#116552" opacity=".8"><circle cx="22" cy="49" r="13"/><circle cx="56" cy="42" r="9"/><circle cx="92" cy="22" r="19" fill="#b45931"/><circle cx="43" cy="19" r="6"/></g>'),
- fxCurve:bars,ecoInputs:bars,
- makrobild:glyph('<path d="M4 23h108M4 49h108" stroke="#5262a0" stroke-width="15"/><path d="M4 23h76M4 49h87" stroke="#a45232" stroke-width="15"/><path d="M4 23h47M4 49h60" stroke="#14674e" stroke-width="15"/>'),
- belagbild:entries.get('visualisierungen/ballaststoffe').img
+ envAxis:scatterPreview(envRows,'c','water'),
+ ecoInputs:paired(ecoKeys.map(k=>[0,2].map(i=>calc(find(defaultEcoPair[i]),k,defaultEcoPair[i+1])))),
+ plotAxis:scatterPreview(portionGroups.haupt.ids.map(find),'c','p'),
+ aaPresets:glyph('<path stroke="#c48641" stroke-linecap="round" stroke-width="8" d="M12 28l7-7m8 15 7-7M10 48l6-6m20 11 5-5"/>'+words(58,45,'+',26)+'<g fill="#b65c31"><circle cx="87" cy="21" r="7"/><circle cx="80" cy="39" r="7"/><circle cx="100" cy="36" r="7"/><circle cx="93" cy="54" r="7"/></g>'),
+ pickPreset:glyph('<path d="M10 62L102 13M10 62L102 45" stroke="#146758" stroke-width="4"/><path d="M10 62L102 29" stroke="#a45232" stroke-width="4"/>'),
+ prCalories:glyph(words(30,44,'kcal',21)+words(67,45,'→',24,warm)+words(96,44,'g',27)),
+ dayTarget:glyph(plate+words(89,46,'%',29)),
+ budgetInputs:glyph(plate+words(89,46,'€',32)),
+ pfFrom:glyph(words(58,29,'100 g',24)+'<path d="M11 45h90l-9-8m13 21H15l9 8" stroke="#ad5d31" stroke-width="4" fill="none"/>'),
+ priceQuery:glyph(tag+words(62,45,'€/kg',23))
 };
-samples.plotAxis=samples.envAxis;
-samples.aaPresets=entries.get('visualisierungen/proteinmix').img;
-samples.pickPreset=glyph('<path d="M10 62L102 13M10 62L102 45" stroke="#146758" stroke-width="4"/><path d="M10 62L102 29" stroke="#a45232" stroke-width="4"/>');
+const motifs={
+ bedarf:glyph('<rect x="9" y="6" width="70" height="62" rx="10" fill="#cfe5df"/><path d="M22 23q22-16 44 0L55 37H33Z" fill="white"/><path stroke="#b65c31" stroke-width="4" d="M44 36l8-16"/>'+words(44,59,'kg')+words(98,44,'g',25)),
+ fleisch:glyph('<path d="M6 20h70a35 35 0 0 1-70 0" fill="#526b74"/><path d="M74 24l34-13" stroke="#354d53" stroke-width="9" stroke-linecap="round"/><path d="M21 17q-7-6 0-13m17 13q-7-6 0-13m17 13q-7-6 0-13" stroke="#b25e34" stroke-width="4" fill="none"/>'+words(85,59,'g',24)),
+ ersatz:glyph('<path d="M6 22 17 7h23l10 15v43H6Z" fill="#c6d6ee"/><path d="M66 22 77 7h23l10 15v43H66Z" fill="#c6e4d7"/><path d="M6 22h44m16 0h44" stroke="#536873" stroke-width="3"/>'+words(28,52,'Ca',22)+words(88,52,'Jod',21)),
+ klein:glyph([0,.5,1].map((t,i)=>rect(4+i*38,17,31,40,'#e5ad5b')+rect(4+i*38,17,31*t,40,ink)).join('')),
+ portionen:glyph('<g transform="translate(0 11) scale(.7)">'+plate+'</g><g transform="translate(66 11) scale(.7)">'+plate+'</g>'+words(58,45,'=',22)),
+ 'abnehmen/portion':icon('teller'),
+ 'abnehmen/beispiele':glyph(words(58,28,'kcal',24)+[0,1,2,3].map(i=>rect(5+i*28,41,23,23,pale)+words(17+i*28,59,i+1,17)).join('')),
+ budget:glyph(basket+words(58,58,'€',29)),
+ tausch:glyph('<path d="M11 23h90l-14-14m18 42H15l14 14" stroke="#10594d" stroke-width="7" stroke-linejoin="round" fill="none"/>'),
+ teller:'<img alt="" src="portionen-mittag.webp">',
+ tage:'<img alt="" src="portionen-tag.webp">',
+ gerichte:'<img alt="" src="bilder/burger.webp">'
+};
 for(const [id,target] of Object.entries({mix:'aaPresets',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
 for(const r of rows){
- if(samples[r.target])r.img=samples[r.target];
+ r.img=samples[r.target]||motifs[r.dest]||r.img||icon('lesen');
  if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
 }
 
@@ -317,7 +374,7 @@ function collection(view,filter){
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
   const type=view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':r.graph&&r.calc?'Vergleich':'Im Beitrag';
-  return entry(r,g,'<span class="sample" aria-hidden="true">'+(r.img||(r.calc?slider:bars))+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
+  return entry(r,g,'<span class="sample" aria-hidden="true">'+r.img+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
  }
  function block(g,match){
   const found=list.filter(r=>r.topics.includes(g)&&match(r,g));

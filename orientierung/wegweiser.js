@@ -162,12 +162,13 @@ function bars(d,active,keys=d.keys,short=false){
   }).join('')+'</tr>'
  }).join('')+'</tbody></table>';
 }
+const energyParts=[['k','Kohlenhydrate',4,'#14674e'],['p','Eiweiß',4,'#a45232'],['fat','Fett',9,'#516fa3']];
+const energyMasses=()=>[0,1].map(t=>energyParts.map(([k])=>total(amounts(dishes.bolognese,t),k)));
 function basics(){
- const d=dishes.bolognese;
- const parts=[['k','Kohlenhydrate',4,'#14674e'],['p','Eiweiß',4,'#a45232'],['fat','Fett',9,'#516fa3']];
+ const parts=energyParts;
  function renderEnergy(basis){
   const grams=basis==='mass';
-  const recipes=[0,1].map(t=>parts.map(([k])=>total(amounts(d,t),k)));
+  const recipes=energyMasses();
   const max=Math.max(...recipes.map(values=>values.reduce((sum,n)=>sum+n,0)));
   const rows=recipes.map((mass,i)=>{
    const values=mass.map((n,j)=>n*parts[j][2]),sum=values.reduce((a,b)=>a+b);
@@ -249,7 +250,7 @@ function icon(key){
 }
 /* Verzeichnis */
 function tools(k,g,items){
- return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+icon(key)+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
+ return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
 }
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
