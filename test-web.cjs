@@ -52,12 +52,16 @@ for(const [id,p] of Object.entries(paths)){
  }
  w.close()
 }
-const dom=new JSDOM(read('index.html'),{url:root+'#einstieg/gerichte',runScripts:'outside-only',pretendToBeVisual:true});
-const {window:w}=dom,d=w.document,$=id=>d.getElementById(id);
-w.addEventListener('error',e=>errors.push(e.error));
-w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
-w.matchMedia=()=>({matches:true,addEventListener(){}});
-w.eval(read('foodie.js').replace('document.currentScript.src',JSON.stringify(root+'foodie.js')));
+function openSite(url){
+ const dom=new JSDOM(read('index.html'),{url,runScripts:'outside-only',pretendToBeVisual:true});
+ const w=dom.window;
+ w.addEventListener('error',e=>errors.push(e.error));
+ w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
+ w.matchMedia=()=>({matches:true,addEventListener(){}});
+ w.eval(read('foodie.js').replace('document.currentScript.src',JSON.stringify(root+'foodie.js')));
+ return w;
+}
+const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);
 const current=()=>d.querySelector('main>section:not([hidden])').id;
 const go=(path,id)=>{w.history.pushState(null,'',root+path);w.dispatchEvent(new w.PopStateEvent('popstate'));assert.equal(current(),id,path);assert.equal(d.querySelector('link[rel=canonical]').href,root+paths[id])};
 const input=(id,v)=>{if(v!==undefined)$(id).value=v;$(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
@@ -117,6 +121,36 @@ const textOf=key=>guide.querySelector('[data-view="'+key+'"]').textContent;
 assert.match(textOf('ernaehrung'),/Energie.*Makronährstoffe.*Mikronährstoffe.*Reispfanne.*Spaghetti Bolognese.*4 g mehr Ballaststoffe/s);
 assert.match(textOf('gesundheit'),/Energiebilanz.*Kohlenhydrate.*Eiweiß.*Fette.*Vitamine und Mineralstoffe.*länger satt/s);
 assert.match(textOf('umwelt'),/Getreide.*Boden, Wasser und Energie.*Tieren.*Bolognese.*Gouda und Hummus/s);
+// Derselbe Name in Menü, Leseleiste, Überschrift und Pfad, auch bei alten Lesezeichen.
+for(const [chapter,names] of Object.entries({
+ ernaehrung:['Makronährstoffe','Eiweiß','Mikronährstoffe','Ernährungsformen'],
+ gesundheit:['Grundlagen','Wohlbefinden','Abnehmen','Typ-2-Diabetes','Herz & Gefäße'],
+ umwelt:['Klima & Fläche','Wasser','Arbeit & Tierwohl','Kosten'],
+ alltag:['Rezepte','Zutaten tauschen','Mahlzeiten planen','Einkauf']
+})){
+ go('#kapitel/'+chapter,'einstieg');
+ const article=guide.querySelector('article:not([hidden])');
+ const title=guide.querySelector('.door[data-route="'+chapter+'"] strong').textContent;
+ assert.equal(article.querySelector('h1').textContent,title);
+ assert.deepEqual([...article.querySelectorAll('h2')].map(h=>h.textContent),names);
+ const options=[...guide.querySelectorAll('.subnav [data-topic]')];
+ assert.deepEqual(options.map(a=>a.querySelector('b').textContent),names);
+ for(const [i,link] of options.entries()){
+  const id=link.dataset.topic;
+  const quick=guide.querySelector('#shortcuts [data-topic="'+id+'"]');
+  assert.equal(quick.textContent,names[i]);
+  assert.equal(quick.href,link.href);
+  (i%2?quick:link).click();
+  assert.equal(w.location.hash,'#kapitel/'+chapter+'/'+id);
+  assert.equal(guide.getElementById(id).textContent,names[i]);
+  assert.equal(guide.querySelector('#trail a:last-of-type').textContent,title);
+  assert.equal(guide.querySelector('#trail span').textContent,names[i]);
+  for(const a of [link,quick])assert.equal(a.getAttribute('aria-current'),'location');
+ }
+}
+go('#kapitel/protein','einstieg');
+assert.equal(guide.querySelector('article:not([hidden])').dataset.view,'ernaehrung');
+assert.equal(guide.querySelector('#trail span').textContent,'Eiweiß');
 go('#kapitel/gesundheit/grundlagen','einstieg');
 assert.deepEqual([...guide.querySelectorAll('.subnav a')].map(a=>a.dataset.topic),['grundlagen','wohlbefinden','gewicht','diabetes','khk']);
 assert.equal(guide.querySelector('#shortcuts [aria-current]').dataset.topic,'grundlagen');
@@ -146,6 +180,9 @@ for(const a of guide.querySelectorAll('[data-tools] a')){
 guide.querySelector('[data-tools="gewicht"] a').click();
 assert.equal(current(),'abnehmen');
 assert.equal(w.location.hash,'#getraenk');
+assert.equal($('abnehmen').querySelector('h1').textContent,'Getränkerechner');
+assert.equal(guide.querySelector('#trail span').textContent,'Getränkerechner');
+assert.match($('abnehmen').querySelector('h1 + .toolQuestion').textContent,/Wasser/);
 assert.match($('wdDaily').textContent,/139/);
 assert.equal(guide.querySelector('#shortcuts [aria-current]').dataset.topic,'gewicht');
 guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
@@ -287,6 +324,8 @@ menu()[4].click();
 assert.equal(w.location.hash,'#kapitel/quellen');
 const sourceIndex=guide.querySelectorAll('.refIndex a');
 assert.equal(sourceIndex.length,14);
+assert(guide.querySelector('#eiweissquellen a[href$="#kapitel/ernaehrung/protein"]'));
+assert(guide.querySelector('#eiweissquellen a[href$="#kapitel/ernaehrung/makro"]'));
 for(const a of sourceIndex)assert.equal(guide.getElementById(a.hash.split('/').pop()).querySelector('h3').textContent,a.textContent);
 assert.equal(guide.querySelectorAll('.comparePaths [data-live]').length,3);
 for(const a of guide.querySelectorAll('.guide a'))assert(a.hash.includes('kapitel/'));
@@ -504,7 +543,7 @@ assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/umwelt/
 assert($('related').querySelector('a[href$="#kapitel/umwelt/wasser"]'));
 const breadChoices=()=>['a','b','m','unit'].map(k=>$('vxFilters').querySelector('[data-v="'+k+'"]').value);
 assert.deepEqual(breadChoices(),['38277','43318','30','mass']);
-assert.equal(guide.querySelector('#trail span').dataset.short,'Brotvergleich');
+assert.equal(guide.querySelector('#trail span').textContent,'Was ändert sich auf dem Brot?');
 $('vxReset').click();
 assert.deepEqual(breadChoices(),['38277','43318','30','mass']);
 go(paths.visualisierungen+'#belag','visualisierungen');
@@ -758,8 +797,27 @@ d.querySelector('[data-meal="brot"]').click();
 assert.match($('mealTotal').textContent,/g Eiweiß/);
 $('toMeal').click();assert.equal(d.activeElement.id,'sum');
 input('fxQuery','Tankstelle');assert.match($('fxMatches').textContent,/Alltag/);
-if(errors.length)throw errors[0];
 w.close();
-console.log('OK · 34 Seiten, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
+// Ein frischer Einstieg vermeidet, dass frühere Eingaben die Beispielfragen ändern.
+const firstVisit=openSite(root+'#kapitel/themen');
+const doc=firstVisit.document,nav=doc.getElementById('orientation').shadowRoot;
+const targets=[...nav.querySelectorAll('#directory [data-entry]')];
+assert.deepEqual(new Set(targets.map(routeKey)),topics); // Auch Mehrfachzuordnungen prüfen.
+for(const a of targets){
+ const label=a.firstChild.textContent.trim();
+ const topic=a.closest('.subject')?.querySelector('h3 a')?.hash;
+ firstVisit.history.replaceState(null,'',a.href);
+ firstVisit.dispatchEvent(new firstVisit.PopStateEvent('popstate'));
+ const onGuide=doc.body.classList.contains('onGuide');
+ const page=onGuide?nav.querySelector('article:not([hidden])'):doc.querySelector('main>section:not([hidden])');
+ const headings=[...page.querySelectorAll('h1,h2,h3')].filter(el=>!el.closest('[hidden]'));
+ assert(headings.some(el=>el.textContent.trim()===label),label+' · '+a.href);
+ if(onGuide)continue;
+ assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
+ if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
+}
+firstVisit.close();
+if(errors.length)throw errors[0];
+console.log('OK · 34 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

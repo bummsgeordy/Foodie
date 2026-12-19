@@ -1326,7 +1326,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <details open class="fold"><summary>Wie entsteht die Reihenfolge?</summary><p>Ein guter Kompromiss lässt sich in einem Punkt nur verbessern, wenn du dafür bei einem anderen etwas aufgibst. Es zählen nur deine aktiven Ziele. Die Kurzliste zeigt bis zu drei passende Portionen.</p><p>Der Name einer Zutat öffnet die Quelle. „Tausch“ setzt sie als neue Zutat ein und vergleicht sie mit der bestplatzierten anderen Portion.</p><p>„Am wenigsten Salz“ und ähnliche Hinweise beziehen sich auf alle gewerteten Portionen. Gleichstände sind möglich. Die Regler gewichten die Unterschiede zwischen der niedrigsten und der höchsten Ausprägung im Vergleich. Null schaltet das Ziel aus. Ein kleiner Unterschied kann deshalb großes Gewicht bekommen. Prüfe immer die Mengen. Die Rangfolge ist eine persönliche Abwägung und keine Gesundheitsnote.</p><p>Nur Werte für aktive Ziele sind Pflicht. Bei fehlenden Zahlen oder ausgeschlossenen Ersatzwerten bleibt die Portion außerhalb der Wertung. Arbeitsbedingungen und Tierwohl lassen sich hier nur fallweise prüfen. <a href="#gesellschaft">Zum Einkaufscheck</a></p></details>
 </div></div>
 <div class="panel padded">
-<div class="row stretch"><div><h2>Wo liegt der Unterschied?</h2><p class="muted" id="plotHint"></p></div><label>Waagerechte Achse<select id="scatterAxis"><option value="c">Klima · g CO₂e</option><option value="e">Energie · kcal</option><option value="s">Salz · g</option><option value="b">Ballaststoffe · g</option><option value="cost">Preis · €</option></select></label></div>
+<div class="row stretch"><div><h2>Wo liegen die Zutaten im Vergleich?</h2><p class="muted" id="plotHint"></p></div><label>Waagerechte Achse<select id="scatterAxis"><option value="c">Klima · g CO₂e</option><option value="e">Energie · kcal</option><option value="s">Salz · g</option><option value="b">Ballaststoffe · g</option><option value="cost">Preis · €</option></select></label></div>
 <div id="bubble"></div>
 </div>
 <div class="gate">
@@ -1684,7 +1684,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="fine">Der Strich im Balken entspricht 100 % des FAO-Referenzmusters pro Gramm Protein. Die Werte berücksichtigen die Verdaulichkeit nicht und geben keinen Tagesbedarf an. <a href="#mix">Rechenweg und Unterschied zum DIAAS</a></p></details>
 </div>
 <p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Gewürze und Öl zählen mit, wenn du sie in der Zutatenliste siehst. Kochwasser, Abfälle, Energie im Haushalt und Einkaufsfahrt bleiben außen vor. Nutze bei Mais und Hülsenfrüchten aus der Dose den Preis nach Abtropfgewicht, bei Dosentomaten den Preis mit Saft.</p></div>
-<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Tagesziel einordnen</h2><p>Der Prozentwert vergleicht den Beitrag deiner Mahlzeit mit einem Ziel für den ganzen Tag. Du kannst die Werte anpassen. Die Vorgaben sind Rechenbeispiele und keine persönlichen Empfehlungen.</p><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
+<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Wie viel vom Tagesziel ist erreicht?</h2><p>Der Prozentwert vergleicht den Beitrag deiner Mahlzeit mit einem Ziel für den ganzen Tag. Du kannst die Werte anpassen. Die Vorgaben sind Rechenbeispiele und keine persönlichen Empfehlungen.</p><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
 <section id="preise" hidden>
 <div class="eyebrow">Preisbeispiele · Recherche vom <time datetime="2026-12-12">12. Dezember 2026</time> · Tempeh vom 13. Dezember 2026</div>
 <h1>Was kosten deine Zutaten?</h1>
@@ -4390,7 +4390,7 @@ function display(onlyChart=false){
   $('vxBack').href=url(order[(i+order.length-1)%order.length]);$('vxNext').href=url(order[(i+1)%order.length]);
   markup('vxFilters',view.controls);
  }
- if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Protein?';
+ if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Eiweiß?';
  markup('vxLead',view.answer);
  markup('vxHint',principles[n]+'<span class="vxBasis">'+view.hint+'</span>');markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
  window.foodChart?.(previews[n][0]);

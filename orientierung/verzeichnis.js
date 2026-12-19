@@ -89,7 +89,7 @@ const cards={
   "m"
  ],
  "proteinpreis": [
-  "Was kostet die gleiche Menge Eiweiß?",
+  "Was kosten 10 g Eiweiß?",
   "Für 10 g Eiweiß braucht man hier mehr Tofu als Putenbrust. Die Preise gelten für diese unterschiedlichen Mengen.",
   "Der Balken zeigt den Preis für dein Eiweißziel. Darunter steht, wie viel du dafür von der jeweiligen Zutat bräuchtest.",
   "grams"
@@ -122,7 +122,7 @@ const cards={
 
 const chapters={ernaehrung:'Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Alltag'};
 const chapter=k=>'einstieg/kapitel/'+k;
-const group=(k,g)=>g==='protein'?chapter(g):chapter(k)+'/'+g;
+const group=(k,g)=>chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
 const calculators=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
@@ -157,7 +157,7 @@ const extra=[
  ['planen','teller/tagesziel','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
  ['makro','ernaehrung/heat','Welche Nährstoffe stecken wo?','Je kräftiger die Farbe, desto höher der Wert in derselben Spalte.','g','heat'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
- ['protein','bedarf/prCalories','Was bedeuten Energieanteile in Gramm?','Ändere die Tagesenergie und lies die Eiweißmenge für den Beispielanteil ab.','r','prCalories'],
+ ['protein','bedarf/prCalories','Wie viel Eiweiß entspricht 15 % der Tagesenergie?','Ändere die Tagesenergie und lies die Eiweißmenge für den Beispielanteil ab.','r','prCalories'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],
  ['wasser','umwelt/envAxis','Klima und Wasser im Vergleich','Wähle die zweite Achse und vergleiche die Beispielportionen.','g','envAxis'],
@@ -165,9 +165,9 @@ const extra=[
  ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
  ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
- ['rezepte',chapter('alltag')+'/bolognese/halb','Bolognese','Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
- ['rezepte',chapter('alltag')+'/curry/halb','Curry','Verändere die Zutaten und vergleiche die Varianten.','gr'],
- ['rezepte',chapter('alltag')+'/brot/halb','Brotzeit','Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
+ ['rezepte',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
+ ['rezepte',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
+ ['rezepte',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
 ];
 for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
@@ -310,14 +310,20 @@ const terms={
  "autor": "Über Foodie Autor"
 };
 // Begriffe aus dem Alltag führen auch direkt zu den Einführungen.
+const introTerms={
+ 'ernaehrung/formen':'vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost',
+ 'ernaehrung/protein':'Eiweißquellen pflanzliches Eiweiß pflanzlich tierisch',
+ 'gesundheit/grundlagen':'gesunde Ernährung Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln',
+ 'alltag/rezepte':'schnell kochen pflanzlich günstig',
+ 'alltag/einkaufen':'Geld sparen preiswert einkaufen Einkauf planen'
+};
 const introductions=[
- ['ernaehrung','Grundlagen der Ernährung','gesunde Ernährung gesund essen ausgewogen'],
- ['ernaehrung/formen','Ernährungsformen','vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost'],
- ['protein','Eiweißquellen','pflanzliches Eiweiß pflanzlich tierisch'],
- ['gesundheit/grundlagen','Grundlagen einer gesunden Ernährung','Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln'],
- ['umwelt','Umwelt und Gesellschaft','nachhaltig essen nachhaltige Ernährung Ressourcen'],
- ['alltag/rezepte','Rezepte im Alltag','schnell kochen pflanzlich günstig'],
- ['alltag/einkaufen','Einkauf planen','Geld sparen preiswert einkaufen']
+ ['ernaehrung',titles.ernaehrung,'gesunde Ernährung gesund essen ausgewogen'],
+ ['umwelt',titles.umwelt,'nachhaltig essen nachhaltige Ernährung Ressourcen'],
+ ...Object.entries(gruppen).flatMap(([k,topics])=>topics.map(([id,label,hint])=>{
+  const key=k+'/'+id;
+  return [key,label,[hint,introTerms[key]].join(' ')];
+ }))
 ];
 // Die Beispiele beschreiben die Aufgabe. Die Werte berechnet erst das geöffnete Werkzeug.
 const examples={
@@ -383,7 +389,7 @@ function collection(view,filter){
    found.map(r=>entry(r,g,r.title+'<small>'+[r.graph&&'Grafik',r.calc&&'Rechner'].filter(Boolean).join(' + ')+'</small>')).join('')+'</div>';
  }
  main.classList.toggle('compactList',compactList&&!topic);
- main.innerHTML='<div class="intro">'+(!topic?'<button id="mode" type="button" aria-controls="directory">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>Alle '+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
+ main.innerHTML='<div class="intro">'+(!topic?'<button id="mode" type="button" aria-controls="directory">'+(compactList?'Mit Erklärung':'Kompakt')+'</button>':'')+'<h1>'+titles[view]+'</h1><p>'+intro+'</p></div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+
  (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
  '<div id="directory"></div>';
  function show(){
@@ -393,7 +399,7 @@ function collection(view,filter){
    return words.every(w=>text.includes(w));
   }
   const matches=topic&&words.length?introductions.filter(([key,title,terms])=>{
-   const k=key==='protein'?'ernaehrung':key.split('/')[0];
+   const k=key.split('/')[0];
    return (!filter||k===filter)&&words.every(w=>normalize(title+' '+terms).includes(w));
   }):[];
   const start=matches.length?'<section class="projectIndex"><h2>Zum Einstieg</h2><div class="subject">'+matches.map(([key,title])=>A(chapter(key),title+' →')).join('')+'</div></section>':'';
@@ -402,7 +408,7 @@ function collection(view,filter){
   $('directory').innerHTML=start+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
    const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
     (filter?within(k):list.filter(r=>r.k===k)).map(item).join('');
-   return html?'<section><h2>'+A(chapter(k),chapters[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
+   return html?'<section><h2>'+A(chapter(k),titles[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
   }).join('')+section||'<p role="status">Kein Treffer. '+(filter?'Wähle „Alle“, um in allen Kapiteln zu suchen.':'Versuche ein Stichwort wie „Eiweiß“, „vegan“ oder „Kosten“.')+'</p>';
  }
  if(topic){
@@ -428,8 +434,13 @@ const articleMenu=document.createElement('nav');
 articleMenu.id='weightIndex';
 articleMenu.setAttribute('aria-label','Direkt zu den Beispielen');
 articleMenu.innerHTML='<h2>Was möchtest du vergleichen?</h2>'+
- [['getraenk','Getränke','Wasser statt Limo'],['brotzeit','Brotzeit','Brot teilweise durch Gemüse ersetzen'],['volumen','Tagesmenüs','Gleiche Kalorien im Bild'],['faser','Ballaststoffe','Gleich schwere Portionen'],['portion','Glykämische Last','Portionsgröße verändern'],['bilanz','Wochenbilanz','Änderungen kombinieren'],['beispiele','Vier Beispiele','Kalorien pro Tag und Jahr'],['fxCurve','Gewichtsmodell','Abnahme im Zeitverlauf']].map(([key,title,hint])=>
- A('abnehmen/'+key,'<b>'+title+' ↘</b><span>'+hint+'</span>')).join('');
+ [
+  ['getraenk','Wasser statt Limo'],['brotzeit','Brot teilweise durch Gemüse ersetzen'],
+  ['volumen','Zwei Tagesmenüs im Bild'],['faser','Gleich schwere Portionen'],
+  ['portion','Portionsgröße verändern'],['bilanz','Änderungen kombinieren'],
+  ['beispiele','Kalorien pro Tag und Jahr'],['fxCurve','Abnahme im Zeitverlauf']
+ ].map(([key,hint])=>
+ A('abnehmen/'+key,'<b>'+entries.get('abnehmen/'+key).title+' ↘</b><span>'+hint+'</span>')).join('');
 el('abnehmen').querySelector('.wdGoal').after(articleMenu);
 const weight=el('abnehmen'), heading=weight.querySelector('h1'),overviewTitle=heading.textContent;
 const actions=document.createElement('nav');
@@ -449,7 +460,7 @@ const weightTopics={
 const weekIntro=document.createElement('div');
 weekIntro.className='weekIntro';
 weekIntro.innerHTML='<p>Für den Tagesdurchschnitt zählt auch, wie oft du etwas tauschst. Wähle die Änderungen und die Anzahl der Tage pro Woche oder gib einen eigenen Tageswert ein.</p>'+
- '<div>'+A('abnehmen/getraenk','Getränk ändern')+A('abnehmen/brotzeit','Brotzeit ändern')+A('abnehmen/faser','Beilage ändern')+'</div>';
+ '<div>'+['getraenk','brotzeit','faser'].map(key=>A('abnehmen/'+key,entries.get('abnehmen/'+key).title)).join('')+'</div>';
 weight.querySelector('.wdBudget').prepend(weekIntro);
 weight.querySelector('.wdBudget').dataset.example='bilanz';
 const sources=weight.querySelector('.fxSources');
@@ -488,7 +499,7 @@ function weightView(part){
  }
  if(part==='faser')actions.insertAdjacentHTML('beforeend',A('abnehmen/portion','Zur glykämischen Last'));
  if(part==='portion')actions.insertAdjacentHTML('afterbegin',A('abnehmen/faser','Ballaststoffe vergleichen'));
- if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(chapter('gesundheit')+'/wohlbefinden','Zur Sättigung'));
+ if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(chapter('gesundheit')+'/wohlbefinden','Zum Thema Wohlbefinden'));
  const lines=refs.split(' ').map(key=>link(external[key][1],external[key][0])).join(' ');
  sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Quellenabgleich am 19.12.2026</p>'+lines+
    A(chapter('quellen')+'/'+(part==='portion'?'diabetesbeleg':'gewichtbeleg'),'Einordnung und weitere Belege')+A('quellen','Daten und Rechenwege');
@@ -598,7 +609,6 @@ window.foodChart=slug=>{
   const current=$('trail').querySelector('span[aria-current="page"]');
   if(current&&foodLocation.hash==='#visualisierungen/'+slug){
    current.textContent=heading;
-   current.setAttribute('aria-label',heading);
   }
  }
  el('vxReading').textContent=hint;

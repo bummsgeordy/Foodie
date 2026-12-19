@@ -15,7 +15,7 @@ nav{justify-content:space-between;gap:12px;min-height:var(--head)}
 .links a[aria-current]{color:var(--green);border-color:var(--green)}
 main{padding-top:27px;padding-bottom:38px;min-height:70vh}
 article{margin:auto}
-article:is([data-view="ernaehrung"],[data-view="protein"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
 article[data-view="quellen"]{max-width:82ch}
 h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.19;color:var(--ink);letter-spacing:-.032em;text-wrap:balance}
 h1{font-size:clamp(1.75rem,4vw,2.24rem);margin-bottom:13px}
@@ -62,7 +62,7 @@ footer p{margin-top:5px;font-size:.84rem}
 .switch a,.pill{min-height:43px;padding:10px 18px;line-height:1.2;font-family:inherit;font-weight:610;font-size:.96rem;text-align:center;border-radius:24px;border:1px solid #a7bdac;color:var(--green);background:#fff;text-decoration:none;cursor:pointer}
 .switch a[aria-current],.pill[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 .recipe{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:start}
-.recipe h2{margin-top:0}.recipe .switch{margin:12px 0}
+.recipe h3{margin-top:0}.recipe .switch{margin:12px 0}
 .recipe .switch a{padding-inline:13px}
 figure{background:var(--pale);border-radius:14px;padding:17px 18px}
 figcaption{margin-top:9px;font-size:.85rem}
@@ -91,7 +91,7 @@ input[type=search]{width:100%;max-width:480px;margin:6px 0}
 .mini{display:flex;align-items:center;gap:3px;min-height:20px;border-radius:5px;overflow:hidden;margin:12px 0 5px}
 .mini span{height:20px}.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:.87rem}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-@media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h2{margin-top:14px}}
+@media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h3{margin-top:14px}}
 @media(max-width:570px){
 :host{--head:55px}:host{font-size:1rem;line-height:1.44}nav,main,footer{padding-inline:17px}main{padding-top:18px}
 .brand{font-size:1.15rem;gap:4px}.brand svg{width:28px;height:28px}.links{gap:14px}.links a{font-size:.88rem}
@@ -215,6 +215,15 @@ button{font:inherit;color:var(--green);cursor:pointer}
  :host([data-open]) header{position:fixed;inset:0 0 auto}
  :host([data-open]) #space{height:var(--expanded)}
 }
+@media(max-width:540px){
+ #compact #shortcuts:is([data-chapter=ernaehrung],[data-chapter=umwelt],[data-chapter=alltag],[data-chapter=gesundheit]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ #compact #shortcuts[data-chapter=gesundheit]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #shortcuts[data-chapter=gesundheit] a{grid-column:span 2}
+ #shortcuts[data-chapter=gesundheit] a:nth-last-child(-n+2){grid-column:span 3}
+ #compact #shortcuts a{min-height:36px;text-align:center;hyphens:auto}
+}
 @media print{header,#compact,.guideBack{display:none!important}}
 
 footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
@@ -242,6 +251,7 @@ footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:
 .energyModes [aria-pressed=true]{color:white;background:#203b49}
 .energyDemo .mini{gap:0;background:#e4e9ec;margin:7px 0}
 .energyDemo h3{margin:16px 0 0;font-size:1rem}
+#main #makrobild>h3:first-child,#main #belagbild>h3:first-child{margin:0 0 10px;font-size:1.04rem}
 .energyDemo .legend{display:flex;justify-content:space-between;gap:3px 8px;font-size:clamp(12px,3.4vw,15px)}
 .energyDemo .legend b{display:block;margin-left:15px}
 .energyDemo .legend i{width:9px;height:9px;margin-right:6px}

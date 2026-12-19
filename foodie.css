@@ -1575,7 +1575,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #abnehmen[data-current]:not([data-current="index"]) .wdArticle>:not([data-example]),
 .hasGuide #abnehmen [data-example][hidden],#abnehmen [data-example]>.eyebrow,
 .hasGuide #abnehmen [data-example]>h2,#abnehmen[data-current=bilanz] .wdArticle,
-#wirkung:not(.saltStudy) #saltStudyPanel,#wirkung.saltStudy>:not(h1,#saltStudyPanel,.pageTry,.fxSources),#saltStudyPanel>h2{display:none!important}
+#wirkung:not(.saltStudy) #saltStudyPanel,#wirkung.saltStudy>:not(h1,.toolQuestion,#saltStudyPanel,.pageTry,.fxSources),#saltStudyPanel>h2{display:none!important}
 .hasGuide #abnehmen .wdLayout{display:block}
 .hasGuide #abnehmen .wdBox,.hasGuide #abnehmen .wdBudget{position:static;overflow:visible;max-height:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0}
 .hasGuide #abnehmen #wdBudgetBody{display:flex;flex-direction:column;position:static;max-height:none;overflow:visible;box-shadow:none;border:none}
@@ -1709,6 +1709,8 @@ body #contentStart>section h1,body #contentStart #everydayTitle,body #contentSta
  font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
  color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px
 }
+#contentStart .toolQuestion{margin:-5px 0 13px;font-size:var(--food-text);font-weight:575;line-height:1.35;color:var(--food-muted)}
+#contentStart #start .hero .toolQuestion{grid-column:1/-1;margin:0}
 body #contentStart>section :is(h2,h3){letter-spacing:-.02em;line-height:1.24;font-weight:660}
 body #contentStart>section :is(h2,h3):not(.wdSum *,.vxtop *){color:var(--food-ink)}
 body #contentStart>section h2{font-size:var(--food-heading)}

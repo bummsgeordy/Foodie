@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=9246a8539f"><script defer src="foodie.js?v=9246a8539f"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=f85795f42d"><script defer src="foodie.js?v=f85795f42d"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -16,7 +16,7 @@ nav{justify-content:space-between;gap:12px;min-height:var(--head)}
 .links a[aria-current]{color:var(--green);border-color:var(--green)}
 main{padding-top:27px;padding-bottom:38px;min-height:70vh}
 article{margin:auto}
-article:is([data-view="ernaehrung"],[data-view="protein"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
 article[data-view="quellen"]{max-width:82ch}
 h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.19;color:var(--ink);letter-spacing:-.032em;text-wrap:balance}
 h1{font-size:clamp(1.75rem,4vw,2.24rem);margin-bottom:13px}
@@ -63,7 +63,7 @@ footer p{margin-top:5px;font-size:.84rem}
 .switch a,.pill{min-height:43px;padding:10px 18px;line-height:1.2;font-family:inherit;font-weight:610;font-size:.96rem;text-align:center;border-radius:24px;border:1px solid #a7bdac;color:var(--green);background:#fff;text-decoration:none;cursor:pointer}
 .switch a[aria-current],.pill[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 .recipe{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:start}
-.recipe h2{margin-top:0}.recipe .switch{margin:12px 0}
+.recipe h3{margin-top:0}.recipe .switch{margin:12px 0}
 .recipe .switch a{padding-inline:13px}
 figure{background:var(--pale);border-radius:14px;padding:17px 18px}
 figcaption{margin-top:9px;font-size:.85rem}
@@ -92,7 +92,7 @@ input[type=search]{width:100%;max-width:480px;margin:6px 0}
 .mini{display:flex;align-items:center;gap:3px;min-height:20px;border-radius:5px;overflow:hidden;margin:12px 0 5px}
 .mini span{height:20px}.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:.87rem}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-@media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h2{margin-top:14px}}
+@media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h3{margin-top:14px}}
 @media(max-width:570px){
 body{--head:55px}body{font-size:1rem;line-height:1.44}nav,main,footer{padding-inline:17px}main{padding-top:18px}
 .brand{font-size:1.15rem;gap:4px}.brand svg{width:28px;height:28px}.links{gap:14px}.links a{font-size:.88rem}
@@ -216,6 +216,15 @@ button{font:inherit;color:var(--green);cursor:pointer}
  body([data-open]) header{position:fixed;inset:0 0 auto}
  body([data-open]) #space{height:var(--expanded)}
 }
+@media(max-width:540px){
+ #compact #shortcuts:is([data-chapter=ernaehrung],[data-chapter=umwelt],[data-chapter=alltag],[data-chapter=gesundheit]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ #compact #shortcuts[data-chapter=gesundheit]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #shortcuts[data-chapter=gesundheit] a{grid-column:span 2}
+ #shortcuts[data-chapter=gesundheit] a:nth-last-child(-n+2){grid-column:span 3}
+ #compact #shortcuts a{min-height:36px;text-align:center;hyphens:auto}
+}
 @media print{header,#compact,.guideBack{display:none!important}}
 
 footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
@@ -243,6 +252,7 @@ footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:
 .energyModes [aria-pressed=true]{color:white;background:#203b49}
 .energyDemo .mini{gap:0;background:#e4e9ec;margin:7px 0}
 .energyDemo h3{margin:16px 0 0;font-size:1rem}
+#main #makrobild>h3:first-child,#main #belagbild>h3:first-child{margin:0 0 10px;font-size:1.04rem}
 .energyDemo .legend{display:flex;justify-content:space-between;gap:3px 8px;font-size:clamp(12px,3.4vw,15px)}
 .energyDemo .legend b{display:block;margin-left:15px}
 .energyDemo .legend i{width:9px;height:9px;margin-right:6px}
@@ -358,6 +368,8 @@ body :is(button,input,select){font-family:var(--food-font)}
 #main{padding-top:var(--food-top);padding-inline:var(--food-gutter)}
 #main article h1{font-size:var(--food-title);color:var(--ink);font-weight:680;line-height:1.19;letter-spacing:-.032em;text-wrap:pretty;margin:0 0 13px}
 #main article h2{font-size:var(--food-heading);font-weight:660;letter-spacing:-.02em;line-height:1.24}
+#main .introQuestion{margin-top:22px;font-size:1.08rem;color:var(--ink)}
+#main .topicQuestion{margin:-4px 0 10px;font-weight:575;line-height:1.35;color:var(--muted)}
 #main .projectLinks,#explore .projectIndex .subject{display:flex;flex-wrap:wrap;gap:4px 20px}
 #main .projectLinks{margin-block:20px}
 #main .projectLinks a{padding:4px 0}
@@ -370,13 +382,12 @@ body :is(button,input,select){font-family:var(--food-font)}
 #trail{display:flex;flex:1;align-items:center;min-width:0;flex-wrap:wrap}
 #trail a{color:var(--green);font-weight:550;min-height:36px;display:inline-flex;align-items:center}
 #trail a::after{content:"›";margin:0 9px;color:#7a8791}
-#trail span{color:var(--ink);font-weight:625;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#trail span{color:var(--ink);font-weight:625;min-width:0;overflow-wrap:anywhere;flex:1}
 #compact .line:has(.previous:not([hidden])) a:first-child{display:none}
 #context{min-width:0;line-height:1.12}
 #compact .line .previous{font-size:.85rem}
 #compact .line button{flex-shrink:0}
 @media(max-width:760px){
- #trail:has(a+a+a) span,#trail:has(a+a+a) a:last-of-type::after{display:none}
  #trail:has(a+a) a:first-child{display:none}
  #trail a::after{margin:0 6px}
  #trail a:last-of-type{font-weight:650}
@@ -412,18 +423,19 @@ body :is(button,input,select){font-family:var(--food-font)}
  .chapterRow>.previous::before{content:'←';font-size:21px}
  .chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(4,auto);padding-inline:6px;min-height:40px}
  .chapterRow:has(.previous:not([hidden])) .chapters a{min-height:40px}
- #full.toolPage #trail:has(a+a+a) span{display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
- #full.toolPage #trail:has(a+a+a) a:last-of-type::after{display:inline}
- #full.toolPage #trail [data-short]{font-size:0;line-height:1.3}
- #full.toolPage #trail [data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
- #full.toolPage #trail [data-short]::before{content:attr(data-short);hyphens:auto}
- #full.toolPage #trail span[data-short="Ballaststoffe"]::before{content:"Ballast\00ad stoffe"}
+ #full.toolPage #trail a[data-short]{font-size:0;line-height:1.3}
+ #full.toolPage #trail a[data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
+ #full.toolPage #trail a[data-short]::before{content:attr(data-short)}
  #full.toolPage #trail a::after{margin-inline:4px}
  #back .previous{display:flex;align-items:center;min-height:42px}
  .sourceChapters a{font-size:14px}
 }
-@media(max-width:360px){
- #full.toolPage #back:has(.previous:not([hidden])) #trail:has(a+a+a) a:nth-child(2){display:none}
+/* Die zweite Zeile zeigt die Überschrift auch bei langen Werkzeugnamen vollständig. */
+@media(max-width:760px){
+ #full.toolPage #trail:has(a+a+a){padding-block:1px 5px}
+ #full.toolPage #trail:has(a+a+a) a{min-height:26px}
+ #full.toolPage #trail:has(a+a+a) a:last-of-type::after{display:none}
+ #full.toolPage #trail:has(a+a+a) span{flex-basis:100%;text-wrap:pretty}
 }
 
 /* Einstieg und weiterführende Wege */
@@ -533,6 +545,8 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 }
 @media print{#main #showAmounts,#evidenceJump{display:none}#swapFigure .reading{display:block}}
 
+.ref .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));align-items:stretch}
+.ref .related a{display:flex;align-items:center;min-height:40px}
 .refIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:0 12px;width:100%;margin:0 0 12px;padding:0}
 .refIndex a{display:flex;align-items:center;min-height:44px;font-size:.94rem;line-height:1.32;padding:6px 0}
 #main .dataRoutes+.small{margin-top:12px}
@@ -558,7 +572,7 @@ body{display:block}</style></head><body><header id="full">
 <div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
 <a data-live="portionen" href="./vergleichen-portionen.html"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
 <a data-live="vergleich" href="./vergleichen-protein.html"><strong>Gleich viel Eiweiß</strong><span>Wie viel brauche ich jeweils für 20 g Eiweiß?</span></a>
-<a data-live="atlas" href="./daten.html"><strong>Eigene Auswahl</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
+<a data-live="atlas" href="./daten.html"><strong>Lebensmitteldaten</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
 <p class="projectLinks"><a data-live="autor" href="./ueber.html">Über Foodie</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a data-live="quellen" href="./quellen.html">Daten und Rechenwege</a></p>
 </article></main><footer>
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div>

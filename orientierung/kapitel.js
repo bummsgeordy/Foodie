@@ -178,7 +178,7 @@ const gruppen={
     ],
     [
      "abnehmen/volumen",
-     "Sättigung und Volumen",
+     "Gleiche Kalorien, andere Menge",
      "Zwei Tagesmenüs mit gleicher Energie auf Bildern vergleichen."
     ],
     [
@@ -403,7 +403,7 @@ const gruppen={
     ],
     [
      "portionen",
-     "Gleiche Portionen",
+     "Gleiche Portion",
      "Lebensmittel nach Nährwerten und Umweltwirkung gegenüberstellen."
     ],
     [
@@ -464,7 +464,7 @@ const alltagsfragen=['einstieg/wissen','Fragen aus dem Alltag','Frühstück, Eiw
 gruppen.ernaehrung[0][3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='planen')[3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='tauschen')[3].unshift(['einstieg/ausprobieren','Schneller Vergleich','Ein Gericht wählen und die Hälfte oder die ganze Zutat tauschen.']);
-const adresse=(kapitel,thema)=>thema==='protein'?'#protein':'#'+kapitel+'/'+thema;
+const adresse=(kapitel,thema)=>'#'+kapitel+'/'+thema;
 const ziel=key=>key.startsWith('@')?'visualisierungen/'+key.slice(1):key;
 const detail=(kapitel,thema,key)=>toolURL(ziel(key),kapitel+'/'+thema);
 function zeile(root,kapitel,auswahl,pfad=''){

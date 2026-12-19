@@ -28,8 +28,8 @@ function linkGuide(root){
 const site=toolURL;
 /* Kapitel */
 const $=id=>shadow.getElementById(id);
-const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',protein:'Eiweißquellen',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen'};
-const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start');
+const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen'};
+const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start').replace(/^protein$/,'ernaehrung/protein');
 const foods=Object.fromEntries([0,1,3].flatMap(i=>{
  const [,base,a,b]=little[i];
  const {env}=mixture(i,1);
@@ -46,12 +46,6 @@ function ingredients(i){
 // Das große Menü bleibt im Layout, auch wenn nur die Leseleiste zu sehen ist.
 const header=$('full'), compact=$('compact');
 const phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)');
-const shortNames={
- makro:'Makros',protein:'Eiweiß',mikro:'Mikros',formen:'Kostformen',
- grundlagen:'Basis',wohlbefinden:'Sättigung',gewicht:'Gewicht',diabetes:'Diabetes',khk:'Herz',
- klima:'Klima',wasser:'Wasser',arbeit:'Arbeit & Tier',kosten:'Kosten',
- rezepte:'Rezepte',tauschen:'Tauschen',planen:'Planen',einkaufen:'Einkauf'
-};
 let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
 function menuState(){
  const small=!header.classList.contains('flat')&&phone.matches&&scrollY>Math.max(1,expanded-compactSize);
@@ -113,7 +107,7 @@ function showTabs(chapter,active){
   const groups=gruppen[chapter];
   $('context').textContent=titles[chapter]||'Foodie';
   $('context').href=guideURL(chapter||'start');
-  const links=groups?groups.map(([id,label])=>[id,label,shortNames[id],adresse(chapter,id)]):
+  const links=groups?groups.map(([id,label])=>[id,label,label,adresse(chapter,id)]):
    Object.keys(gruppen).map((id,i)=>[id,titles[id],['Ernährung','Gesundheit','Umwelt','Alltag'][i],'#'+id]);
   strip.innerHTML=links.map(([id,label,word,url])=>'<a data-topic="'+id+'" aria-label="'+label+'" href="'+url+'">'+word+'</a>').join('');
   linkGuide(header);
@@ -138,11 +132,11 @@ const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const dishes={
  bolognese:{name:'Bolognese',title:'Spaghetti Bolognese',lead:'Was wird aus deiner Sauce, wenn du Rinderhack durch Sojagranulat ersetzt?',...ingredients(0),keys:['b','p','f','c'],effect:'Mit Soja bekommst du mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. Im Modell sinken die Emissionen.',tip:'Lass die fein gehackten Champignons erst bräunen, bevor du die Tomaten dazugibst. So wird die Sauce herzhafter.',
  cook:t=>['Zwiebel, Pilze und Möhre klein würfeln. Die Spaghetti nach Packungsangabe kochen.',t?'Sojagranulat nach Packungsangabe einweichen, abgießen und in etwas Öl kräftig anrösten. Beiseitestellen.':'',t<1?'Rinderhack in der Pfanne krümelig braten und vollständig durchgaren.':'','Das Gemüse in Rapsöl anbraten. Tomaten und '+(t===1?'Sojagranulat':t?'beide Einlagen':'Hack')+' dazugeben. Etwa eine Viertelstunde einkochen lassen. Mit Salz abschmecken und mit Basilikum und Nudeln servieren.'],
- links:[['protein','Eiweißquellen'],['gesundheit/diabetes','Kohlenhydrate bei Diabetes'],['umwelt/klima','Fleisch und Klima']]},
+ links:[['ernaehrung/protein','Eiweißquellen'],['gesundheit/diabetes','Kohlenhydrate bei Diabetes'],['umwelt/klima','Fleisch und Klima']]},
  curry:{name:'Curry',title:'Tomaten-Spinat-Curry',lead:'Wie verändert sich das Curry mit knusprigem Tofu statt Hähnchenbrust?',...ingredients(3),keys:['b','p','ca','f','c'],effect:'Der Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß. Die Menge an gesättigten Fetten steigt leicht. Im Modell sinken die Emissionen.',tip:'Röste den Ingwer und das Currypulver kurz mit den Zwiebeln an. Das Erdnussmus macht die Tomatensauce cremig.',
  cook:t=>['Reis nach Packungsangabe garen. Zwiebel und Ingwer fein würfeln.',t?'Tofu trocken tupfen, grob zupfen, in einem Teil des Öls knusprig braten und beiseitestellen.':'',t<1?'Hähnchen mit separatem Brett und Messer vorbereiten. In etwas Öl rundum anbraten und vollständig durchgaren. Hände und Geräte gründlich reinigen.':'','Zwiebel, Ingwer und Currypulver in Öl anschwitzen. Tomaten, Erdnussmus und etwas Wasser einrühren. Spinat darin garen. Mit Salz abschmecken.'+(t<1?' Hähnchen unterheben.':'')+(t?' Tofu kurz vor dem Servieren darübergeben.':'')+' Dazu den Reis reichen.'],
- links:[['ernaehrung/mikro','Calcium und Eisen'],['protein','Eiweiß und Soja'],['umwelt/arbeit','Arbeit und Tierwohl']]},
- brot:{name:'Brotzeit',title:'Gurkenbrot',lead:'Wie schmeckt dir Hummus als Alternative zu Gouda?',...ingredients(1),keys:['b','p','ca','f','c','water'],effect:'Mit Hummus enthält dein Brot mehr Ballaststoffe und weniger gesättigte Fette, aber auch weniger Eiweiß und Calcium. Der Belag verursacht im Modell weniger Treibhausgase, belastet knappe Wasservorräte jedoch stärker.',tip:'Gurke in dünne Scheiben hobeln und erst kurz vor dem Essen auflegen. Wenn du magst, gib etwas Pfeffer oder frische Kresse dazu.',
+ links:[['ernaehrung/mikro','Calcium und Eisen'],['ernaehrung/protein','Eiweiß und Soja'],['umwelt/arbeit','Arbeit und Tierwohl']]},
+ brot:{name:'Brotzeit',title:'Brotzeit mit Gurkenbrot',lead:'Wie schmeckt dir Hummus als Alternative zu Gouda?',...ingredients(1),keys:['b','p','ca','f','c','water'],effect:'Mit Hummus enthält dein Brot mehr Ballaststoffe und weniger gesättigte Fette, aber auch weniger Eiweiß und Calcium. Der Belag verursacht im Modell weniger Treibhausgase, belastet knappe Wasservorräte jedoch stärker.',tip:'Gurke in dünne Scheiben hobeln und erst kurz vor dem Essen auflegen. Wenn du magst, gib etwas Pfeffer oder frische Kresse dazu.',
  cook:t=>['Gurke waschen und in Scheiben schneiden.',(t?'Hummus auf das Brot streichen. ':'')+(t<1?'Mit Gouda belegen. ':'')+'Die Gurkenscheiben darauf verteilen.'],
  links:[['ernaehrung/mikro','Calcium'],['gesundheit/wohlbefinden','Sättigung'],['umwelt/wasser','Wasserknappheit']]}
 };
@@ -188,7 +182,7 @@ function basics(){
  }
  for(const button of $('makrobild').querySelectorAll('button'))button.onclick=()=>renderEnergy(button.dataset.basis);
  renderEnergy('energy');
- $('belagbild').innerHTML=bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
+ $('belagbild').innerHTML='<h3>Wie unterscheiden sich zwei Brotbeläge?</h3>'+bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
 }
 let selected,ratio;
 $('showAmounts').onclick=()=>{
@@ -269,7 +263,16 @@ for(const [chapter,groups] of Object.entries(gruppen)){
  overview.className='guide';
  overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+katalog.count(view,chapter)+' '+titles[view]+'</a>').join('')+'<a href="#quellen/belege-'+chapter+'">Belege</a>';
  (article.querySelector('.lead')||article.querySelector('p')).after(overview);
- for(const [id,,,items] of groups){
+ for(const [id,label,,items] of groups){
+  // Menü, Leseposition und Abschnitt teilen sich einen Namen. Die Leitfrage bleibt darunter.
+  const heading=$(id);
+  if(heading.textContent.trim()){
+   const question=document.createElement('p');
+   question.className='topicQuestion';
+   question.textContent=heading.textContent;
+   heading.after(question);
+  }
+  heading.textContent=label;
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
   mount.innerHTML=tools(chapter,id,katalog.toolsFor(id,items));
  }
@@ -288,7 +291,7 @@ function trackSection(){
  // Den markierten Abschnitt und den Pfad beim Weiterlesen gemeinsam aktualisieren.
  if($('trail').dataset.section!==(active||'')){
   const parents=[['themen',titles.themen]];
-  if(active)parents.push([chapter,katalog.badge(chapter)]);
+  if(active)parents.push([chapter,titles[chapter]]);
   const label=gruppen[chapter].find(([key])=>key===active)?.[1];
   paintPath(parents,label||titles[chapter],active);
  }
@@ -297,7 +300,15 @@ window.addEventListener('scroll',trackSection,{passive:true});
 
 const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
 const articles=[...shadow.querySelectorAll('article[data-view]')];
-for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live,a.dataset.from||(a.closest('#wasserbeleg')&&a.dataset.live==='visualisierungen/belag'?'umwelt/wasser':null));
+for(const a of shadow.querySelectorAll('[data-live]')){
+ const key=a.dataset.live;
+ const from=a.dataset.from||(a.closest('#wasserbeleg')&&key==='visualisierungen/belag'?'umwelt/wasser':null);
+ a.href=site(key,from);
+ // Freie Formulierungen im Fließtext bewahren, eigenständige Links wie im Verzeichnis benennen.
+ if(a.matches('[data-view="quellen"] .related a, [data-view="quellen"] h2 + .small a')){
+  a.textContent=katalog.entries.get(key).title;
+ }
+}
 // Die Überschriften der Belege dienen zugleich als Inhaltsverzeichnis pro Kapitel.
 for(const section of shadow.querySelectorAll('h2[id^="belege-"]')){
  const index=document.createElement('nav');
@@ -315,17 +326,30 @@ for(const section of shadow.querySelectorAll('h2[id^="belege-"]')){
  }
  section.after(index);
 }
-// Die Quellenliste verweist auch beim direkten Einstieg auf die zugehörigen Kapitel.
+// Von einem Beleg direkt zum zitierten Abschnitt, auch wenn ihn mehrere Kapitel nutzen.
 for(const ref of shadow.querySelectorAll('.ref[id]')){
  const heading=ref.querySelector('h3').textContent;
- for(const a of shadow.querySelectorAll('a[href="#quellen/'+ref.id+'"]')){
-  if(a.classList.contains('cite')){a.title=heading;a.setAttribute('aria-label','Beleg '+heading)}
+ const links=new Map();
+ for(const a of shadow.querySelectorAll('.cite[href="#quellen/'+ref.id+'"]')){
+  a.title=heading;
+  a.setAttribute('aria-label','Beleg '+heading);
+  const article=a.closest('article');
+  const chapter=article.dataset.view;
+  const section=[...article.querySelectorAll('h2[id]')].filter(el=>el.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+  if(section)links.set(adresse(chapter,section.id),section.textContent);
+  else links.set('#'+chapter,titles[chapter]);
  }
- const links=new Set([...shadow.querySelectorAll('.cite[href="#quellen/'+ref.id+'"]')].map(a=>a.closest('article').dataset.view));
  if(!links.size)continue;
  const usage=document.createElement('p');
  usage.className='small';
- usage.innerHTML='Verwendet in '+[...links].map(id=>'<a href="#'+id+'">'+titles[id]+'</a>').join(' · ');
+ usage.append('Verwendet in ');
+ for(const [href,title] of links){
+  const a=document.createElement('a');
+  a.href=href;
+  a.textContent=title;
+  if(usage.childElementCount)usage.append(' · ');
+  usage.append(a);
+ }
  ref.append(usage);
 }
 // Interne HTTPS-Ziele bleiben im selben Tab, damit Verlauf und Eingaben erhalten bleiben.
@@ -339,32 +363,6 @@ function markPrimary(view){
  }
 }
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
-// Kurztitel für die schmale Leseleiste. Die vollständige Frage bleibt als Seitentitel erhalten.
-const toolNames={
- ernaehrung:'Nährstoffe',bedarf:'Eiweißbedarf',mix:'Eiweißmix',vergleich:'Eiweißvergleich',fleisch:'Roh und gegart',
- leben:'Lebensphasen',fragen:'Ernährungsmythen',ersatz:'Alternativen','ersatz/hafer':'Haferdrink','ersatz/drinks':'Pflanzendrinks',
- 'ernaehrung/heat':'Nährstofftabelle','bedarf/prCalories':'Energieanteile',
- gesundheit:'Ernährung im Alltag',wirkung:'KHK','wirkung/blutdruck':'Blutdruck',beratung:'Gesprächshilfen','beratung/kraft':'Krafttraining',
- abnehmen:'Sättigung',halten:'Gewicht halten',muskeln:'Muskelerhalt','abnehmen/fxCurve':'Gewichtsmodell',
- 'abnehmen/volumen':'Portionsvolumen','abnehmen/faser':'Ballaststoffe','abnehmen/portion':'Glykämische Last',
- 'abnehmen/beispiele':'Vier Beispiele','abnehmen/brotzeit':'Brotzeit','abnehmen/getraenk':'Getränkerechner',
- umwelt:'Umweltbilanz','umwelt/ecoInputs':'Umweltvergleich','umwelt/envAxis':'Klima und Wasser','umwelt/kalender':'Saisonkalender',
- 'umwelt/chain':'Lieferkette','umwelt/tabelle':'Umwelttabelle',gesellschaft:'Herstellung','gesellschaft/budgetInputs':'Portionspreis',onehealth:'One Health',
- 'gerichte/curry':'Curry','gerichte/spaghetti':'Bolognese','gerichte/grill':'Grillteller','gerichte/burger':'Burger','gerichte/bowl':'Reis-Bowl',
- gerichte:'Rezeptvergleich',alltag:'Unterwegs',kochen:'Kochtipps',klein:'Tauschregler',budget:'Wochenbudget',einkauf:'Einkaufstipps',
- preise:'Zutatenpreise',portionen:'Portionen','portionen/pfFrom':'Zutatentausch',start:'Zutatenauswahl','start/plotAxis':'Zutatenvergleich',
- tage:'Tagesvergleich','teller/tagesziel':'Tagesziel',tausch:'Zutatentausch',atlas:'Lebensmitteldaten','atlas/preise':'Preisliste',
- 'einstieg/ausprobieren':'Schnellvergleich','einstieg/wissen':'Alltagsfragen','einstieg/warum':'Pflanzenbetont',
- 'einstieg/grundlagen':'DGE-Tipps','einstieg/zutaten':'Fleischalternativen','einstieg/gerichte':'Rezeptvarianten',
- 'einstieg/ideen':'Alltagsideen','einstieg/folgen':'Folgen der Auswahl',
- ...Object.fromEntries(Object.entries({
-  belag:'Brotvergleich',brot:'Beläge',handvoll:'Nüsse und Kerne',ballaststoffe:'Nährstoffe',calcium:'Milch und Drinks',
-  proteinmix:'Eiweißmix',aminosaeuren:'Aminosäuren',proteinrang:'Eiweißgehalt',mahlzeiten:'15 Rezepte',
-  salz:'Salz je Zutat',rezeptwechsel:'Rezeptvergleich',tausch:'Zutatentausch',prioritaeten:'Fünf Ziele',
-  'preis-protein':'Eiweiß je Euro',proteinpreis:'Eiweißkosten',umweltwert:'Umweltwerte',phasen:'Produktionsphasen',
-  flaechen:'Umweltwirkungen',datenqualitaet:'Datenqualität'
- }).map(([key,title])=>['visualisierungen/'+key,title]))
-};
 function paintPath(links,title,section){
  const trail=$('trail');
  trail.dataset.section=section||'';
@@ -373,7 +371,7 @@ function paintPath(links,title,section){
   const a=document.createElement('a');
   a.href=guideURL(key);
   a.textContent=text;
-  const short=shortNames[key.split('/').pop()]||({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag'})[key];
+  const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag'})[key];
   if(short){a.dataset.short=short;a.setAttribute('aria-label',text)}
   trail.append(a);
  }
@@ -381,11 +379,6 @@ function paintPath(links,title,section){
   const leaf=document.createElement('span');
   leaf.setAttribute('aria-current','page');
   leaf.textContent=title;
-  if(header.classList.contains('toolPage')){
-   const key=foodLocation.hash.slice(1);
-   const short=toolNames[key]||(key.startsWith('klein/')?'Tauschregler':null);
-   if(short){leaf.dataset.short=short;leaf.setAttribute('aria-label',title)}
-  }
   trail.append(leaf);
  }
  const {previousTitle}=history.state||{};
@@ -451,23 +444,23 @@ function chapterPage(key){
  markPrimary(list||(browse||id==='start'||id==='quellen'?id:'themen'));
  header.classList.remove('toolPage');
  header.classList.toggle('flat',browse||id==='quellen');
- const chapter=id==='protein'?'ernaehrung':id;
+ const chapter=id;
  for(const link of shadow.querySelectorAll('.chapters a')){
-  if(link.dataset.route===chapter)link.setAttribute('aria-current',chapter===id?'page':'true');
+  if(link.dataset.route===chapter)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  }
  const groups=gruppen[chapter]||[];
- const active=id==='protein'?'protein':dish||id==='alltag'&&!part?'rezepte':part;
+ const active=dish||id==='alltag'&&!part?'rezepte':part;
  showTabs(chapter,active);
  const parents=[];
  if(groups.length){
   parents.push(['themen',titles.themen]);
-  if(id==='protein'||part||active)parents.push([chapter,katalog.badge(chapter)]);
+  if(active)parents.push([chapter,titles[chapter]]);
  }else if(id==='quellen'&&part)parents.push(['quellen',titles.quellen]);
  else if(browse&&part)parents.push([id,titles[id]]);
  const label=groups.find(g=>g[0]===active)?.[1];
  const ref=id==='quellen'&&part&&($(part)?.matches('h2')?$(part).textContent:$(part)?.querySelector('h3')?.textContent);
- paintPath(parents,ref||(browse&&part?katalog.badge(part):label||titles[id]),active);
+ paintPath(parents,ref||(browse&&part?titles[part]:label||titles[id]),active);
  sizeHeader();
  reading=groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
  if(id==='alltag'){
@@ -476,8 +469,8 @@ function chapterPage(key){
  }
  if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
- document.querySelector('meta[name=description]').content=summaries[id];
- document.title='Foodie · '+titles[id]+(topic&&id!=='protein'?' · '+topic[1]:'');
+ document.querySelector('meta[name=description]').content=summaries[active]||summaries[id];
+ document.title='Foodie · '+titles[id]+(topic?' · '+topic[1]:'');
  let target=!browse&&!dish&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
  shadow.querySelectorAll('.focused').forEach(el=>el.classList.remove('focused'));
  shadow.querySelectorAll('.return').forEach(el=>el.remove());
@@ -505,6 +498,33 @@ function chapterPage(key){
 }
 
 
+// Bei einem Werkzeug bleibt der Name aus der Übersicht die Überschrift.
+// Die Leitfrage erklärt direkt darunter, was sich ausprobieren lässt.
+const originalTitles=new WeakMap();
+function toolTitle(heading,title,question){
+ if(!originalTitles.has(heading))originalTitles.set(heading,heading.textContent);
+ const lead=question||originalTitles.get(heading);
+ if(heading.nextElementSibling?.matches('.toolQuestion'))heading.nextElementSibling.remove();
+ heading.textContent=title;
+ if(lead!==title&&lead.endsWith('?')&&!title.endsWith('?')){
+  const text=document.createElement('p');
+  text.className='toolQuestion';
+  text.textContent=lead;
+  heading.after(text);
+ }
+}
+// Ein Wechsel der Auswahl darf nicht die alte Voreinstellung als Titel stehen lassen.
+for(const [field,id] of [['fxReplace','ersatz'],['fxTalk','beratung']]){
+ document.getElementById(field).addEventListener('change',()=>{
+  if(!foodLocation.hash.startsWith('#'+id+'/'))return;
+  const title=katalog.entries.get(id).title;
+  toolTitle(document.querySelector('#'+id+' h1'),title);
+  const leaf=$('trail').querySelector('span');
+  leaf.textContent=title;
+  document.title=title+' · Foodie';
+ });
+}
+
 // Dieselben Diagramme können aus mehreren Unterthemen geöffnet werden.
 function detailPage(id,part){
  reading=[];
@@ -522,7 +542,6 @@ function detailPage(id,part){
  }
  const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
  const chapter=katalog.groups[g]?.k;
- if(r?.card)document.title=document.getElementById('dIntro').firstChild.textContent+' · Foodie';
  const list=history.state?.list;
  const view=r?.project?'quellen':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.add('flat','toolPage');
@@ -533,35 +552,29 @@ function detailPage(id,part){
  }
  showTabs(chapter||view,g);
  const parents=[[view,titles[view]]];
- if(chapter)parents.push([chapter,katalog.badge(chapter)],[adresse(chapter,g).slice(1),katalog.groups[g].label]);
- const pageTitle=document.getElementById(id).querySelector('h1')?.textContent;
- const label=r?.card?document.getElementById('dIntro').firstChild.textContent:part||id==='abnehmen'?r?.title:pageTitle;
- paintPath(parents,label||pageTitle);
+ if(chapter)parents.push([chapter,titles[chapter]],[adresse(chapter,g).slice(1),katalog.groups[g].label]);
+ const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
+ if(id==='abnehmen')katalog.weightView(part);
+ if(id==='wirkung'){
+  const salt=part==='blutdruck';
+  document.getElementById(id).classList.toggle('saltStudy',salt);
+  heading.textContent=salt?'Was bringt weniger Salz für den Blutdruck?':'Was bringt eine mediterrane Ernährung bei KHK?';
+ }
+ // Bei Sprüngen innerhalb einer Seite steht der Linktext über dem erreichten
+ // Abschnitt. Der übergeordnete Seitentitel bleibt auch beim Zurückgehen stabil.
+ const nested=['start/plotAxis','bedarf/prCalories','teller/tagesziel'].includes(key)||id==='gerichte'&&part;
+ if(!impact&&id!=='einstieg'&&!r?.card&&r){
+  const title=nested?katalog.entries.get(id).title:r.title;
+  const question=['abnehmen','wirkung'].includes(id)?heading.textContent:null;
+  toolTitle(heading,title,question);
+ }
+ const label=nested&&r?r.title:heading?.textContent;
+ paintPath(parents,label);
  if(label)document.title=label+' · Foodie';
  sizeHeader();
- if(impact||id==='einstieg'){
-  const title=document.getElementById(id).querySelector('h1');
-  title.tabIndex=-1;
-  title.focus({preventScroll:true});
-  window.scrollTo(0,0);
-  return true;
- }
- if(id==='abnehmen'){
-  katalog.weightView(part);
-  const heading=document.querySelector('#abnehmen h1');
+ if(impact||['einstieg','abnehmen','wirkung'].includes(id)){
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
-  window.scrollTo(0,0);
-  return true;
- }
- if(id==='wirkung'){
-  const study=document.getElementById('wirkung');
-  const salt=part==='blutdruck';
-  study.classList.toggle('saltStudy',salt);
-  study.querySelector('h1').textContent=salt?'Was bringt weniger Salz für den Blutdruck?':'Was bringt eine mediterrane Ernährung bei KHK?';
-  document.title=study.querySelector('h1').textContent+' · Foodie';
-  study.querySelector('h1').tabIndex=-1;
-  study.querySelector('h1').focus({preventScroll:true});
   window.scrollTo(0,0);
   return true;
  }
