@@ -142,12 +142,12 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
 }
 const extra=[
  ...menus.map(m=>['rezepte','gerichte/'+m.slug,m.title,m.time+' · '+m.variants.map(v=>v[0]).join(' / '),'']),
- ['planen','einstieg/ideen','Was möchtest du heute verändern?','Einstiege zu häufigen Fragen rund ums Essen.',''],
+ ['planen','einstieg/ideen','Was möchtest du heute verändern?','Häufige Fragen zur Ernährung im Alltag.',''],
  ['mikro','ersatz/drinks','Haferdrink und Sojadrink','Nährstoffe beider Drinks bei gleichem Gewicht vergleichen.',''],
  ['gewicht','beratung/kraft','Muskelerhalt besprechen','Eine Frage zum Krafttraining für den nächsten Termin.',''],
  ['einkaufen','atlas/preise','Lebensmitteldaten nach Preis','Produkte nach dem Preis für die gleiche Eiweißmenge ordnen.',''],
  ['formen','einstieg/grundlagen','Was empfiehlt die DGE für den Alltag?','Lebensmittelauswahl bei Mischkost.',''],
- ['formen','einstieg/warum','Warum pflanzenbetont essen?','Gesundheit und Umwelt im Vergleich.',''],
+ ['formen','einstieg/warum','Was spricht für eine pflanzenbetonte Ernährung?','Gesundheit und Umwelt im Vergleich.',''],
  ['protein','einstieg/zutaten','Welche Alternativen zu Fleisch gibt es?','Linsen, Tofu, Tempeh und Seitan.',''],
  ['rezepte','einstieg/gerichte','Ein Gericht, drei Varianten','Rezeptvarianten pro Portion gegenüberstellen.','g'],
  ['arbeit','einstieg/folgen','Was bedeutet die Wahl für Mensch, Tier und Umwelt?','Vom Anbau bis zum Einkauf.',''],
@@ -277,7 +277,7 @@ const terms={
  "wirkung": "Herz Herzinfarkt mediterran KHK CORDIOPREV Olivenöl",
  "wirkung/blutdruck":"Hypertonie Salz Blutdruck mmHg",
  "abnehmen/bilanz":"Kalorienbilanz Energiebilanz Tagesbilanz Woche Kaloriendefizit",
- "abnehmen/portion":"Blutzucker GI GL Diabetes Kohlenhydrate",
+ "abnehmen/portion":"Blutzucker GI GL Diabetes Kohlenhydrate HbA1c Langzeitblutzucker",
  "abnehmen/fxCurve":"Gewichtsmodell Gewichtsverlauf Hall Kilogramm kg",
  "muskeln":"Krafttraining Muskelmasse GLP-1",
  "gesundheit":"Ernährung Nieren Knochen Schilddrüse Darm Diabetes Osteoporose Kalzium Jod Herz Kreislauf Vollkorn",
@@ -315,6 +315,7 @@ const introductions=[
  ['ernaehrung','Grundlagen der Ernährung','gesunde Ernährung gesund essen ausgewogen'],
  ['ernaehrung/formen','Ernährungsformen','vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost'],
  ['protein','Eiweißquellen','pflanzliches Eiweiß pflanzlich tierisch'],
+ ['gesundheit/grundlagen','Grundlagen einer gesunden Ernährung','Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln'],
  ['umwelt','Umwelt und Gesellschaft','nachhaltig essen nachhaltige Ernährung Ressourcen'],
  ['alltag/rezepte','Rezepte im Alltag','schnell kochen pflanzlich günstig'],
  ['alltag/einkaufen','Einkauf planen','Geld sparen preiswert einkaufen']
@@ -339,7 +340,7 @@ const examples={
  gerichte:'Von der Bolognese bis zum Curry mit Einkaufsliste für ein bis sechs Portionen.',
  'einstieg/ausprobieren':'Hack durch Soja oder Käse durch Hummus ersetzen.',
  klein:'Wie verändern sich Kosten und Klima bei halb so viel Hack in der Bolognese?',
- tausch:'Eigene Mengen einsetzen und den Unterschied je Tausch und pro Woche sehen.',
+ tausch:'Eigene Mengen einsetzen und den Unterschied je Tausch und pro Jahr sehen.',
  portionen:'Zum Beispiel je 120 g Hack und Tofu nach Eiweiß, Preis und Umweltwerten vergleichen.',
  'portionen/pfFrom':'Was ändert sich, wenn Tofu das Hack ersetzt?',
  'visualisierungen/proteinmix':'Was ändert sich bei mehr Linsen und weniger Bulgur?',
@@ -373,7 +374,7 @@ function collection(view,filter){
  }
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
-  const type=view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':r.graph&&r.calc?'Vergleich':'Im Beitrag';
+  const type=r.graph&&r.calc?'Grafik + Rechner':view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':'Im Beitrag';
   return entry(r,g,'<span class="sample" aria-hidden="true">'+r.img+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
  }
  function block(g,match){
@@ -490,7 +491,7 @@ function weightView(part){
  if(part==='portion')actions.insertAdjacentHTML('afterbegin',A('abnehmen/faser','Ballaststoffe vergleichen'));
  if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(chapter('gesundheit')+'/wohlbefinden','Zur Sättigung'));
  const lines=refs.split(' ').map(key=>link(external[key][1],external[key][0])).join(' ');
- sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Geprüft am 16.12.2026</p>'+lines+
+ sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Quellenabgleich am 19.12.2026</p>'+lines+
    A(chapter('quellen')+'/'+(part==='portion'?'diabetesbeleg':'gewichtbeleg'),'Einordnung und weitere Belege')+A('quellen','Daten und Rechenwege');
 }
 
@@ -549,7 +550,7 @@ function impactView(id,part){
   return A(dest,'<b>'+r.title+' →</b><small>'+r.desc+'</small>');
  }).join('');
  const sources=page.querySelector('.fxSources');
- sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Geprüft am 16.12.2026</p>'+
+ sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Quellenabgleich am 19.12.2026</p>'+
   A(chapter('quellen')+'/'+ref,'Quellen zu '+(ref==='preisbeleg'?'den Preisen':ref==='sozialbeleg'?'Arbeit und Tierwohl':'Klima und Anbau'))+
   A('quellen','Daten und Rechenwege');
  if(id==='umwelt'&&['ecoInputs','envAxis','tabelle'].includes(part)){
@@ -612,5 +613,8 @@ function toolsFor(g,items){
  const additions=extra.filter(([topic,key])=>topic===g&&!key.startsWith(chapter(''))).map(([,key,title,desc])=>[key,title,desc]);
  return items.concat(additions);
 }
-return {views,entries,groups,collection,badge,jump,weightView,toolsFor,impactView};
+function count(view,k){
+ return rows.filter(r=>!r.project&&(!k||r.topics.some(g=>groups[g].k===k))&&(view==='themen'||r[view==='grafiken'?'graph':'calc'])).length;
+}
+return {views,entries,groups,collection,badge,jump,weightView,toolsFor,impactView,count};
 })();

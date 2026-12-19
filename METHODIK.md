@@ -2,7 +2,7 @@
 
 [Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Datenstand 13. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
+Dokumentationsstand 19. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
 
 ## Vier verschiedene Fragen
 
@@ -23,7 +23,7 @@ In der Ansicht [Mahlzeit](https://foodie.engert.me/vergleichen-mahlzeit.html) un
 
 | Zutat | Menge | Protein je 100 g | kcal je 100 g | Salz je 100 g | kg CO₂e je kg | Zuordnung im ifeu-Bericht |
 |---|---:|---:|---:|---:|---:|---|
-| [Dinkelvollkornbrot](https://www.mestemacher.de/products/mestemacher-bio-dinkel-brot/) | 112 g | 7,8 g | 191 | 0,83 g | 0,6 | [Tab. 4, Nr. 1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · Mischbrot als Ersatz |
+| [Dinkelvollkornbrot](https://www.mestemacher-gmbh.com/product/bio-dinkel-brot/) | 112 g | 7,8 g | 191 | 0,83 g | 0,6 | [Tab. 4, Nr. 1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · Mischbrot als Ersatz |
 | [Tomate roh](https://blsdb.de/food?foodId=38205) | 100 g | 0,95 g | 22 | 0,01 g | 0,8 | [Tab. 1, Nr. 71](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · Durchschnitt |
 | [Cheddar, BLS M303700](https://blsdb.de/food?foodId=38618) | 30 g | 22,984 g | 387 | 1,45025 g | 6,0 | [Tab. 2, Nr. 13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · Hartkäse wie Emmentaler als Ersatz |
 | [Räuchertofu Klassik](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) | 50 g | 19 g | 163 | 1,7 g | 1,0 | [Tab. 3, Nr. 25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · Tofu als Ersatz |
@@ -95,7 +95,7 @@ Die Studie ordnet einem Produkt durchschnittliche Lasten zu. Eine einzelne Kaufe
 | Kennzahl | Was sie beschreibt | Was offen bleibt |
 |---|---|---|
 | CO₂e | Klimawirkung mehrerer Treibhausgase, unter anderem CO₂, Methan und Lachgas | Wasserknappheit, faire Entlohnung, Tierwohl und lokale Folgen |
-| Liter Wasser-Äquivalente je kg | Verbrauch, gewichtet nach lokaler Knappheit | Tatsächlich entnommene Liter an einem konkreten Betrieb |
+| Liter Wasser-Äquivalente je kg | Verbrauch, bei ifeu gewichtet nach der Knappheit im jeweiligen Land | Tatsächlich entnommene Liter an einem konkreten Betrieb |
 | m²·Jahre Naturflächenbelegung je kg | Flächennutzung nach Dauer und Veränderung gegenüber einem natürlichen Zustand, auf eine versiegelte Referenzfläche bezogen | Tatsächliche Feldgröße und lokale Artenvielfalt |
 
 Wasser, Fläche, Primärenergie und Phosphatgestein sind nur für eine Teilmenge in [Tabelle 7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) verfügbar. Die Werte stehen im Atlas je kg und im Umweltvergleich je Portion. Es gibt keine statistischen Konfidenzintervalle für die Verknüpfungen. Ein universeller Gesamtscore würde Annahmen darüber erfordern, wie Gesundheit, Klima, Wasser, Fläche und soziale Ziele gegeneinander zu gewichten sind.
@@ -139,7 +139,7 @@ Die Grundmengen stehen in [daten.csv](daten.csv). Für die Hauptzutaten gelten j
 
 ## Aminosäuren und Proteinqualität
 
-Der BLS 4.0 liefert je 100 g essbarem Anteil die Masse der Aminosäuren. Von 97 BLS-Lebensmitteln haben 90 sowohl positives Protein als auch alle erforderlichen Zahlen. Bei Vollmilch, Brokkoli, Zwiebel, Gurke und Pfeffer fehlt mindestens eine quantitative Angabe. Rapsöl und Jodsalz liefern kein Protein. Tempeh ergänzt die 90 Profile um ein vollständiges USDA-Aminosäuremuster. Die 21 konkreten Produkte werden nicht durch generische Profile ergänzt.
+Der BLS 4.0 liefert je 100 g essbarem Anteil die Masse der Aminosäuren. Von 97 BLS-Lebensmitteln haben 90 sowohl positives Protein als auch alle erforderlichen Zahlen. Bei Vollmilch, Brokkoli, Zwiebel, Gurke und Pfeffer fehlt mindestens eine quantitative Angabe. Rapsöl und Jodsalz liefern kein Protein. Tempeh ergänzt die 90 Profile um ein vollständiges USDA-Aminosäuremuster. Das 92. vollständige Profil stammt aus der Herstellerdeklaration von [Naduria](https://naduria.de/products/bio-whey-protein-neutral-300g) je 100 g Pulver. Keinem der 21 Produkte wird das Profil eines ähnlichen Lebensmittels zugewiesen.
 
 | FAO 2013, Tab. 5, ältere Kinder bis Erwachsene | His | Ile | Leu | Lys | Met + Cys | Phe + Tyr | Thr | Trp | Val |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -153,7 +153,7 @@ Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ile
 
 ## Umweltmodelle im Vergleich
 
-**Produkte bis zur deutschen Kasse.** Die zusätzlichen ifeu-Faktoren aus Tabelle 7 werden mit Portionsgramm / 1.000 multipliziert. Beispiel 150 g Tofu ergeben 150 g CO₂e, 1.050 l Wasser-Äq., 0,075 m²·a Flächen-Äq., 0,45 g Phosphatgestein-Äq. und 0,45 kWh Primärenergie-Äq. Phosphatgestein beschreibt Ressourceninanspruchnahme. Die folgenden Eutrophierungsindikatoren sind davon getrennt.
+**Produkte bis zur deutschen Kasse.** Die zusätzlichen ifeu-Faktoren aus Tabelle 7 werden mit Portionsgramm / 1.000 multipliziert. Die Primärenergie umfasst laut [ifeu, S. 7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=7) ausschließlich nicht erneuerbare Quellen. Beispiel 150 g Tofu ergeben 150 g CO₂e, 1.050 l Wasser-Äq., 0,075 m²·a Flächen-Äq., 0,45 g Phosphatgestein-Äq. und 0,45 kWh Primärenergie-Äq. Phosphatgestein beschreibt Ressourceninanspruchnahme. Die folgenden Eutrophierungsindikatoren sind davon getrennt.
 
 **Gesamte Ernährung in Deutschland.** Modellierter Status quo, einschließlich Getränke und Konsum, ohne Verpackungen. Die Tabelle gibt die veröffentlichten Phasenwerte aus UBA Texte 164/2026, Tabelle 22, S. 112 wieder. Die fünf Phasen gelten für die gesamte Ernährung. Die Basis bildet ein gemischter nationaler Warenkorb mit tierischen und pflanzlichen Produkten.
 
@@ -169,7 +169,7 @@ Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ile
 
 Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen können wegen Rundung vom veröffentlichten Gesamtwert abweichen. Für nicht erfasste Phasen steht ein Strich. **Quellenkonflikt beim Klima** · Die 2.867 kg CO₂e ergeben 32,6 / 29,6 / 5,1 / 4,6 / 28,0 %. Im Begleittext auf S. 114 stehen 31 / 28 / 5 / 5 / 28 %, zusammen 97 %. Die Anwendung rechnet konsequent mit den absoluten Tabellenwerten. Bei der Konsumphase sind die rund 25 % Einkaufsfahrten ein Anteil an den 804 kg CO₂e dieser Phase, nicht am Gesamtwert.
 
-**Französische Beispiele.** AGRIBALYSE 3.2 weist für Tomaten und gekochte grüne Linsen Phasenanteile am gewichteten Umweltindikator PEF aus. In der [Phasentabelle der ADEME](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-etape/raw) stehen die sechs Beiträge des EF-Gesamtwerts für Anbau, Verarbeitung, Verpackung, Transport, Vertrieb und Konsum. Foodie dividiert jeden Beitrag durch die Summe der sechs Werte. Für den Transport ergibt das bei Tomaten (20047_1) 0,0246 / 0,08545 ≈ 28,8 % und bei gekochten grünen Linsen (20587) 0,0101 / 0,088708 ≈ 11,4 %. Die Anzeige rundet erst am Schluss. Weder diese Anteile noch die deutschen Warenkorbanteile werden auf die ifeu-Produktfaktoren aufgeschlagen. Für die Lieferketten einzelner Marken fehlen insbesondere Transportmittel, Zwischenlager, Lieferbetriebe, Löhne und Kontrolldaten.
+**Französische Beispiele.** AGRIBALYSE 3.2 weist für Tomaten und gekochte grüne Linsen Phasenbeiträge zum gewichteten EF-Gesamtwert und zur Klimawirkung aus. In der [Phasentabelle der ADEME](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-etape/raw) stehen die sechs Beiträge des EF-Gesamtwerts für Anbau, Verarbeitung, Verpackung, Transport, Vertrieb und Konsum. Foodie dividiert jeden Beitrag durch die Summe der sechs Werte. Für den Transport ergibt das bei Tomaten (20047_1) 0,0246 / 0,08545 ≈ 28,8 % und bei gekochten grünen Linsen (20587) 0,0101 / 0,088708 ≈ 11,4 %. Beim Klima liefert dieselbe Rechnung 0,319 / 0,7496 ≈ 42,6 % für Tomaten und 0,11 / 0,465986 ≈ 23,6 % für Linsen. Die Anzeige rundet erst am Schluss. Weder diese Anteile noch die deutschen Warenkorbanteile werden auf die ifeu-Produktfaktoren aufgeschlagen. Für die Lieferketten einzelner Marken fehlen insbesondere Transportmittel, Zwischenlager, Lieferbetriebe, Löhne und Kontrolldaten.
 
 **Saison.** Die Monatsauswahl übernimmt Gruppenintervalle und Monatsausnahmen des NDR für 34 Gemüse und Salate einschließlich Lagerware. Die Grafik des BZfE ergänzt die Angebotsstärken. Die Uhr des Browsers bestimmt die Startauswahl. „Heimisch verfügbar“ kann Lagerung und Gewächshäuser einschließen. Der Kalender verändert die Klimafaktoren nicht automatisch.
 
@@ -191,7 +191,7 @@ Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erst
 | `c`, `page`, `proxy` | kg CO₂e/kg, ifeu-Seite und Grund für die Ersatzzuordnung |
 | `land`, `water` | Gewichtete Fläche und gewichtetes Wasser je kg |
 | `rock`, `prim` | g Phosphatgestein-Äq. und kWh Primärenergie-Äq. je kg |
-| `fat` bis `vln`, `aaSource` | Die 31 zusätzlichen Nährstofffelder und ihre Einheiten stehen in `EXTRA` in [pruefen.py](pruefen.py). Die letzte Spalte zu Aminosäuren nennt die verwendeten BLS-Methoden. |
+| `fat` bis `vln`, `aaSource` | Die 31 zusätzlichen Nährstofffelder und ihre Einheiten stehen in `EXTRA` in [pruefen.py](pruefen.py). Die Spalte zur Herkunft der Aminosäuren nennt BLS-Methoden, USDA oder die Herstellerangabe. |
 | `null` | Fehlende oder für die Berechnung ungeeignete Angabe. In der CSV bleibt die Zelle leer. |
 
 ### Änderung prüfen
@@ -280,7 +280,7 @@ Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunke
 
 ### Umwelt
 
-Die Werte im Portionsvergleich stammen ausschließlich aus der französischen Datenbank AGRIBALYSE® 3.2. Ihr EF-Gesamtwert integriert 16 normalisierte und gewichtete Wirkungskategorien. Er liegt bereits im Ausgangsdatensatz vor. Die angezeigten Einzelwerte sind darin enthalten und werden nicht erneut addiert. Bewertungen von Tierwohl, Arbeitsbedingungen oder menschlicher Ernährung gehen nicht in diesen Umweltvergleich ein. Für Skyr und körnigen Frischkäse bleibt die Umweltspalte offen.
+Die Werte im Portionsvergleich stammen ausschließlich aus der französischen Datenbank AGRIBALYSE® 3.2. Ihr EF-Gesamtwert integriert 16 normalisierte und gewichtete Wirkungskategorien. Er liegt bereits im Ausgangsdatensatz vor. Die angezeigten Einzelwerte sind darin enthalten und werden nicht erneut addiert. Bewertungen von Tierwohl, Arbeitsbedingungen oder menschlicher Ernährung gehen nicht in diesen Umweltvergleich ein. Für Skyr und körnigen Frischkäse bleibt die Umweltspalte offen. Auch im Rechner „Was ändert ein Tausch?“ stammen beim Vergleich Gouda mit Hummus die Klima- und Wasserwerte beider Lebensmittel aus AGRIBALYSE. Die übrigen Umweltindikatoren dort sind getrennt ausgewiesene ifeu-Werte. Bei fehlendem Vergleichswert bleibt die jeweilige Differenz offen.
 
 Mit Masse M in g gelten die folgenden Umrechnungen aus dem jeweiligen Wert je kg. Alle Umrechnungen verwenden die ausgewählten Lebensmittelmodelle einschließlich ihrer Zubereitungsannahmen. Das französische Modell kann vom Rohzustand für die Nährwerte abweichen. Beispielsweise enthält die Modellkette für Tofu bereits Erwärmen in der Mikrowelle und für Seitan eine Pfannenzubereitung. Keine Addition mit ifeu, keine Aussage über eine konkrete Marke oder Küche.
 
@@ -339,7 +339,7 @@ Für die KI-generierten Bilder dienten die Zutatenmengen und typische Geschirrgr
 
 ## Zusätzliche Daten und Vergleiche · 13. Dezember 2026
 
-97 Lebensmittel sind über ihren eindeutigen Code mit dem [BLS 4.0](https://blsdb.de/download) verknüpft. Die Zuordnung wurde gegen die deutsche XLSX-Datei abgeglichen. Der Import unter [bls.py](bls.py) benötigt openpyxl und den Pfad zur entpackten BLS-Datendatei als Argument. EPA und DHA werden aus F20:5CN3 bzw. F22:6CN3 mit dem Faktor 1.000 von g auf mg pro 100 g umgerechnet. 80 bzw. 78 Angaben sind numerisch. Die beiden Methodenspalten in der CSV geben die jeweilige BLS-Herkunft an. Hinzu kommen Vitamin C sowie einfach und mehrfach ungesättigte Fettsäuren. Für generisches Tempeh nutzt Foodie für diese drei Werte [USDA SR Legacy 174272](https://whatyoueat.io/foods/174272-tempeh).
+97 Lebensmittel sind über ihren eindeutigen Code mit dem [BLS 4.0](https://blsdb.de/download) verknüpft. Die Zuordnung wurde gegen die deutsche XLSX-Datei abgeglichen. Der Import unter [bls.py](bls.py) benötigt openpyxl und den Pfad zur entpackten BLS-Datendatei als Argument. Mit `python3 bls.py PFAD_ZUR_DATEI.xlsx --pruefen` lassen sich alle 38 Felder je Lebensmittel sowie die Messgrenzen und Omega-3-Methoden ohne Schreibzugriff auf die Vorlage abgleichen. EPA und DHA werden aus F20:5CN3 bzw. F22:6CN3 mit dem Faktor 1.000 von g auf mg pro 100 g umgerechnet. 80 bzw. 78 Angaben sind numerisch. Die beiden Methodenspalten in der CSV geben die jeweilige BLS-Herkunft an. Hinzu kommen Vitamin C sowie einfach und mehrfach ungesättigte Fettsäuren. Für generisches Tempeh nutzt Foodie für diese drei Werte [USDA SR Legacy 174272](https://fdc.nal.usda.gov/download-datasets/).
 
 **Messgrenzen.** TR steht für Spuren, LOD für die Nachweisgrenze, LOQ für die Bestimmungsgrenze. Bei diesen Zeichen oder fehlenden Angaben bleibt der Zahlenwert offen. Dies betrifft auch Jod und B₁₂. Selen und Cholin sind in dieser BLS-Fassung nicht als eigene Komponenten ausgewiesen. Werte für andere Lebensmittel oder Marken werden nicht stillschweigend übertragen. Bei 21 Handelsprodukten bleibt es bei der jeweiligen Deklaration. Fehlende Angaben wie Salz unter 0,01 g bei der Linsenpasta können als Hinweis angegeben sein. Der Angebots- und Preisbeleg kann von der Nährwertquelle abweichen.
 

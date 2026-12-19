@@ -118,6 +118,23 @@ const gruppen={
  ],
  "gesundheit": [
   [
+   "grundlagen",
+   "Grundlagen",
+   "Energie & Nährstoffe",
+   [
+    [
+     "ernaehrung",
+     "Nährstoffe vergleichen",
+     "Die Beispiele im Vergleich je 100 g. Wähle auch Vitamine oder Mineralstoffe."
+    ],
+    [
+     "gesundheit",
+     "Gesunde Ernährung im Alltag",
+     "Empfehlungen für Herz, Knochen und Verdauung mit den zugehörigen Studien."
+    ]
+   ]
+  ],
+  [
    "wohlbefinden",
    "Wohlbefinden",
    "Sättigung & Portionen",
@@ -131,11 +148,6 @@ const gruppen={
      "abnehmen/faser",
      "Ballaststoffe pro Portion",
      "Zum Beispiel Reis und Vollkornnudeln bei gleicher Menge vergleichen."
-    ],
-    [
-     "gesundheit",
-     "Gesund essen im Alltag",
-     "Empfehlungen und ihre wissenschaftlichen Grundlagen nachlesen."
     ],
     [
      "beratung",

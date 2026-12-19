@@ -33,7 +33,18 @@
 .fxSearch{padding:0 14px}
 #fxMatches a{display:block;padding:10px 15px}
 #fxMatches small{display:block}
-.fxPage select,.fxPage input:not([type=checkbox]),.fxSearch input{display:block;max-width:100%;width:100%;margin-top:5px;font:inherit;font-weight:450;font-size:1rem;height:44px;background:white;border-radius:9px;border:1px solid #8da597;padding:6px 10px;color:var(--ink)}
+.fxPage select,.fxPage input:not([type=checkbox]),.fxSearch input{display:block;max-width:100%;width:100%;margin-top:5px;font:inherit;font-weight:450;font-size:1rem;height:44px;background-color:white;border-radius:9px;border:1px solid #8da597;padding:6px 10px;color:var(--ink)}
+.fxPage select{padding-right:33px;text-overflow:ellipsis}
+#tage .fxFields>label{flex-basis:204px;margin-block:0}
+/* Auch lange Paare vollständig anzeigen. Das native Auswahlfeld bleibt bedienbar. */
+.exchangeSelect>span{display:none}
+@media(max-width:420px) and (forced-colors:none){
+ .exchangeSelect{display:grid;grid-template-columns:minmax(0,1fr);margin:9px 0}
+ .exchangeSelect label{display:contents}
+ .exchangeSelect #fxReplace,.exchangeSelect>span{grid-area:2/1;margin-top:5px}
+ .exchangeSelect #fxReplace{height:auto;align-self:stretch}
+ .exchangeSelect>span{display:flex;align-items:center;min-height:44px;padding:7px 34px 7px 11px;font-size:1rem;font-weight:450;line-height:1.35;pointer-events:none;z-index:1}
+}
 .fxPage input[type=range]{accent-color:#216b4b;padding-inline:0}
 .fxPage input[type=checkbox]{accent-color:#146146;width:18px;height:18px;vertical-align:middle}
 .fxPage button{padding:9px 16px;border:1px solid #18583d;color:white;background:#18583d;border-radius:9px}
@@ -72,6 +83,8 @@
 .fxChoice small{font-size:.815rem}
 .fxRows>div{gap:3px;font-size:.88rem;grid-template-columns:1.3fr 1fr 1fr 1.05fr}
 .fxRows>div>*{padding:4px 2px}
+.fxRows>div:first-child{font-size:.81rem}
+.fxRows>div:first-child>b{padding-inline:0}
 .fxRows small{font-size:.8rem}
 .fxPage figure img{max-height:190px}
 .fxBar b{float:none;display:block}

@@ -40,6 +40,7 @@ for(const [id,p] of Object.entries(paths)){
  assert(!raw.includes('bummsgeordy.github.io/'),id);
  assert.equal(d.querySelector('link[rel=canonical]').href,root+p);
  assert(d.querySelector('meta[name=description]').content.length>15,id);
+ assert.match(d.querySelector('meta[name=description]').content,/[.!?…]$/,id+' · vollständige Beschreibung');
  assert(!seen.has(d.title),id);seen.add(d.title);
  assert(d.querySelector('.fxSources'),id);
  assert(!/undefined|NaN|localhost|\[object Object\]/.test(raw),id);
@@ -100,11 +101,34 @@ for(const row of guide.querySelectorAll('#energyRows .legend')){
 }
 go('','einstieg');
 assert(d.body.classList.contains('onGuide'));
-assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Wie esse ich gesund und schone dabei die Umwelt/);
+assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Wie kann ich mich gesund ernähren und die Umwelt schonen/);
 assert.equal(guide.querySelectorAll('.door').length,4);
 for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
 assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
 assert.match($('autor').textContent,/Böden, Wasser und Klima/);
+const textOf=key=>guide.querySelector('[data-view="'+key+'"]').textContent;
+assert.match(textOf('ernaehrung'),/Energie.*Makronährstoffe.*Mikronährstoffe.*Reispfanne.*Spaghetti Bolognese.*4 g mehr Ballaststoffe/s);
+assert.match(textOf('gesundheit'),/Energiebilanz.*Kohlenhydrate.*Eiweiß.*Fette.*Vitamine und Mineralstoffe.*länger satt/s);
+assert.match(textOf('umwelt'),/Getreide.*Boden, Wasser und Energie.*Tieren.*Bolognese.*Gouda und Hummus/s);
+go('#kapitel/gesundheit/grundlagen','einstieg');
+assert.deepEqual([...guide.querySelectorAll('.subnav a')].map(a=>a.dataset.topic),['grundlagen','wohlbefinden','gewicht','diabetes','khk']);
+assert.equal(guide.querySelector('#shortcuts [aria-current]').dataset.topic,'grundlagen');
+guide.querySelector('[data-tools="grundlagen"] a').click();
+assert.equal(current(),'ernaehrung');
+assert.equal($('hGroup').value,'health');
+assert.equal($('hBase').value,'100');
+assert.equal($('nutrientTable').querySelectorAll('tbody tr').length,12);
+assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/gesundheit/grundlagen');
+$('hSet').value='vit';$('hSet').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.match($('nutrientTable').textContent,/Vitamin C/);
+assert.match($('nutrientTable').textContent,/Paprika/);
+assert.match($('heatExample').textContent,/Vitamin C.*Paprika.*159,8.*Linsen.*0,4/s);
+$('hSet').value='minerals';$('hSet').dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.match($('heatExample').textContent,/Calcium.*120 mg.*15 mg/s);
+go('#kapitel/gesundheit/grundlagen','einstieg');
+guide.querySelector('[data-tools="grundlagen"] a:last-child').click();
+assert.equal(current(),'gesundheit');
+assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/gesundheit/grundlagen');
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
 assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,10);
@@ -247,6 +271,11 @@ assert.equal(w.location.hash,'#getraenk');
 assert(d.body.classList.contains('drinkExample'));
 menu()[4].click();
 assert.equal(w.location.hash,'#kapitel/quellen');
+const sourceIndex=guide.querySelectorAll('.refIndex a');
+assert.equal(sourceIndex.length,14);
+for(const a of sourceIndex)assert.equal(guide.getElementById(a.hash.split('/').pop()).querySelector('h3').textContent,a.textContent);
+assert.equal(guide.querySelectorAll('.comparePaths [data-live]').length,3);
+for(const a of guide.querySelectorAll('.guide a'))assert(a.hash.includes('kapitel/'));
 const linksToSources=guide.querySelectorAll('.sourceChapters a');
 assert.equal(linksToSources.length,4);
 for(const a of linksToSources){
@@ -269,7 +298,11 @@ assert.equal($('giSelect').value,'6');
 $('giSelect').value='0';$('giSelect').onchange();
 assert.equal($('wdIndex0').getAttribute('aria-pressed'),'true');
 assert.match($('wdItem').textContent,/150 g.*Apfel/);
+const glWidth=()=>parseFloat($('wdMath').querySelector('.wdTrack i').style.width);
+const apple=glWidth();
 $('wdIndex6').click();
+assert(glWidth()>apple);
+assert(Math.abs(glWidth()-42.2)<.1);
 assert.equal($('giSelect').value,'6');
 assert.match($('wdMath').textContent,/GL ≈ 42,2/);
 go(paths.abnehmen+'#getraenk','abnehmen');
@@ -284,6 +317,11 @@ assert(Math.abs(+$('modelInput').value-241.2*3/7)<.005);
 assert.match($('weightEstimate').textContent,/2,2 kg/);
 for(const value of [-1,501,'']){input('modelInput',value);assert.equal($('weightEstimate').querySelectorAll('.fxBar').length,0);}
 input('modelInput',0);assert.match($('weightEstimate').textContent,/keine zusätzliche/);
+input('modelInput',200);
+const widthKg=()=>parseFloat($('weightEstimate').querySelector('.fxBar i').style.width);
+const scale200=widthKg();
+input('modelInput',100);
+assert(Math.abs(widthKg()*2-scale200)<.001);
 input('modelInput',200);
 go(paths.wirkung+'#blutdruck','wirkung');
 assert($('wirkung').classList.contains('saltStudy'));
@@ -424,6 +462,7 @@ input('freq',1);
 assert.match($('swapResult').textContent,/8,2 kg CO₂e weniger.*AGRIBALYSE/s);
 const perSwap=$('swapBrief').textContent;
 assert.match(perSwap,/157,8 g CO₂e weniger/);
+assert.match($('swapMore').textContent,/Wasserknappheit.*25,8.*38,1.*12,3/s);
 assert.equal($('swapBrief').querySelectorAll('dd').length,3);
 input('freq',3);assert.match($('swapResult').textContent,/156 Wechsel/);
 input('freq','');assert.match($('swapResult').textContent,/1 bis 21/);
@@ -432,7 +471,7 @@ input('freq',1);
 $('turnSwap').click();
 assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/s);
 go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
-for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients')}
+for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients');assert.equal($('exchangeLabel').textContent,$('fxReplace').selectedOptions[0].textContent)}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
 go('#folgen','einstieg');
 for(const slug of ['burger','spaghetti','grill','curry','bowl']){
@@ -454,6 +493,18 @@ assert.deepEqual(breadChoices(),['38277','43318','30','mass']);
 go(paths.visualisierungen+'#belag','visualisierungen');
 assert.deepEqual(breadChoices(),['38618','1','30','mass']);
 for(const fragment of ['fxCurve','blutdruck','prCalories','heat','plotAxis','pfFrom'])assert.equal($(fragment),null,'Sprung ins Ergebnis bei #'+fragment);
+go(paths.umwelt+'#chain','umwelt');
+assert.match($('frChart').textContent,/28,8 % des Umweltgesamtwerts.*42,6 %/s);
+const checkPhases=()=>{
+ const parts=[...$('frChart').querySelectorAll('.stack i')].map(e=>parseFloat(e.style.width));
+ assert(Math.abs(parts.reduce((s,n)=>s+n,0)-100)<.001, "Rundung der CSS-Breiten auf sechs signifikante Stellen");
+ return parts;
+};
+assert(Math.abs(checkPhases()[1]-28.8)<.06);
+$('frImpact').value='climate';$('frImpact').onchange();checkPhases();
+assert.match($('frChart').textContent,/42,6 % der Treibhausgase.*28,8 %/s);
+$('frCase').value='1';$('frCase').onchange();checkPhases();
+assert.match($('frChart').textContent,/23,6 % der Treibhausgase.*11,4 %/s);
 // Jedes Umweltwerkzeug startet mit eigener Überschrift und direktem Quellenweg.
 for(const [part,control] of [['ecoInputs','ecoM0'],['envAxis','ecoAxis'],['chain','chainPick'],['kalender','month'],['tabelle','envTable']]){
  go(paths.umwelt+'#'+part,'umwelt');
@@ -501,6 +552,21 @@ for(const [dish,level,grams,foods] of [
  check('dishCash');check('dishPriceLine');check('dishCook');
  assert.equal($('dishDifferences').querySelectorAll('[data-variant]').length,3);
 }
+go('#kapitel/alltag/brot/halb','einstieg');
+const readings=()=>[...guide.querySelectorAll('#chart .eco td .reading')].map(e=>e.textContent);
+const show=guide.getElementById('showAmounts');
+assert.equal(show.getAttribute('aria-pressed'),'false');
+show.click();
+assert.deepEqual(readings(),['191,1','112,2','33,3','25,8','32','38,1']);
+assert(guide.getElementById('swapFigure').classList.contains('withNumbers'));
+show.click();
+go(paths.bedarf,'bedarf');
+const jump=guide.getElementById('evidenceJump');
+assert(!jump.hidden);
+jump.click();
+assert.equal(d.activeElement,$('bedarf').querySelector('.fxSources'));
+jump.click();
+assert.equal(guide.activeElement,jump);
 // Der Vorrat gehört zur Zutat und gilt in der Einführung, am Regler und im Vollrezept.
 go('#kapitel/alltag/curry/halb','einstieg');
 const stockBox=()=>guide.querySelector('#ingredients input[data-food="37919"]');

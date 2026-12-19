@@ -2,16 +2,18 @@
 
 **[Website im Browser öffnen](https://foodie.engert.me/)**
 
-Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Genuss, Umwelt und Gesellschaft. Auf der [Startseite](https://foodie.engert.me/) führen vier Kapitel zu den Unterthemen. Beim Scrollen auf dem Handy bleiben das Kapitel und die vier Unterthemen sichtbar. „Menü“ öffnet die vollständige Übersicht an derselben Lesestelle.
+Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Genuss, Umwelt und Gesellschaft. Auf der [Startseite](https://foodie.engert.me/) führen vier Kapitel zu den Unterthemen. Beim Scrollen auf dem Handy bleiben das Kapitel und seine Unterthemen sichtbar. „Menü“ öffnet die vollständige Übersicht an derselben Lesestelle.
 
 | Kapitel | Beispiele |
 | --- | --- |
 | [Grundlagen der Ernährung](https://foodie.engert.me/#kapitel/ernaehrung) | Nährstoffe, Eiweißbedarf, Ernährungsformen |
-| [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit) | Sättigung, Kalorienbilanz, Diabetes, Herz und Gefäße |
+| [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit) | Energiebilanz, Nährstoffquellen, Sättigung, Gewicht, Diabetes, Herz und Gefäße |
 | [Umwelt & Gesellschaft](https://foodie.engert.me/#kapitel/umwelt) | Klima, Wasserknappheit, Arbeit und Tierwohl, Kosten |
 | [Umsetzung im Alltag](https://foodie.engert.me/#kapitel/alltag) | Rezepte, Zutatentausch, Tagesplanung und Einkauf |
 
-[Alle Themen](https://foodie.engert.me/#kapitel/themen) enthält die Suche und den Zugang zu [allen Grafiken](https://foodie.engert.me/#kapitel/grafiken) und [Rechnern](https://foodie.engert.me/#kapitel/rechner). Die [Quellen](https://foodie.engert.me/#kapitel/quellen) erklären, worauf die Einführungen beruhen. [Fragen aus dem Alltag](https://foodie.engert.me/#wissen) und der [schnelle Vergleich](https://foodie.engert.me/#ausprobieren) sind weiterhin verfügbar.
+[Alle Themen](https://foodie.engert.me/#kapitel/themen) enthält die Suche und den Zugang zu [allen Grafiken](https://foodie.engert.me/#kapitel/grafiken) und [Rechnern](https://foodie.engert.me/#kapitel/rechner). Die [Quellen](https://foodie.engert.me/#kapitel/quellen) verknüpfen die Belege mit den Kapiteln. „Belege ↓“ führt aus einem Rechner an die passende Stelle. „Zum Text ↑“ bringt dich zur vorigen Lesestelle. Bei den Tauschbeispielen im Alltag kannst du Zahlen in der Grafik einblenden. [Fragen aus dem Alltag](https://foodie.engert.me/#wissen) und der [schnelle Vergleich](https://foodie.engert.me/#ausprobieren) sind weiterhin verfügbar.
+
+Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen) führt „Grundlagen“ zur Energiebilanz und zu Beispielen für gute Nährstoffquellen. Die zugehörige Tabelle öffnet mit zwölf Lebensmitteln je 100 g. Unter „Vitamine“ stehen Paprika und Linsen an erster Stelle, unter „Mineralstoffe“ zwei Sojadrinks mit und ohne Anreicherung.
 
 Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
@@ -102,7 +104,7 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 ## So belastbar sind die Daten
 
-**Stand 13. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0, für Tempeh aus USDA und Schweizer Nährwertdaten und für 21 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
+**Nährwertabgleich 19. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0, für Tempeh aus USDA und Schweizer Nährwertdaten und für 21 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
 
 | Klimadaten | Anzahl | Interpretation |
 |---|---:|---|
@@ -114,7 +116,7 @@ Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes 
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 97 BLS-Lebensmittel sind 26 zusätzliche Felder hinterlegt, darunter 11 Aminosäuren. 2.446 der 2.522 Felder enthalten Zahlen. Bei 90 BLS-Einträgen und zusätzlich für [Tempeh](https://fdc.nal.usda.gov/food-details/174272/nutrients) lässt sich das vollständige Aminosäuremuster auf Protein beziehen. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 BLS-Lebensmittel werden 38 Nährwertfelder je Zeile geprüft, darunter elf Aminosäuren. Mit 90 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 92 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 

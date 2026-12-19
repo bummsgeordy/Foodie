@@ -8,7 +8,7 @@
 
 **Preise.** Die [Preisseite](https://foodie.engert.me/alltag-preise.html) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 31 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+**Neue Messgrößen.** Die zusätzlichen Nährstoffe und Aminosäuren in der CSV stammen je nach Eintrag aus BLS, USDA oder der verlinkten Produktdeklaration. Für Tempeh im USDA-Download „SR Legacy“ nach FDC-ID 174272 suchen. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
@@ -89,7 +89,7 @@
 | Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Bulgur, trocken | [C119100](https://blsdb.de/food?foodId=38917) | 12,4 / 353 | [4-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | – | Passend |
-| Dinkelvollkornbrot · Mestemacher | [Produkt](https://www.mestemacher.de/products/mestemacher-bio-dinkel-brot/) | 7,8 / 191 | [4-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | [7-2](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Mischbrot |
+| Dinkelvollkornbrot · Mestemacher | [Produkt](https://www.mestemacher-gmbh.com/product/bio-dinkel-brot/) | 7,8 / 191 | [4-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | [7-2](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Mischbrot |
 | Dinkelvollkornbrötchen | [B491000](https://blsdb.de/food?foodId=39608) | 10,8 / 285 | – | – | Offen |
 | Haferflocken | [C133000](https://blsdb.de/food?foodId=37914) | 13,2 / 348 | [4-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | – | Passend |
 | Linsenpasta · dmBio, trocken | [Produkt](https://www.dm.de/p/d/1517830/dmbio-nudeln-fusilli-aus-roten-linsen) | 26,0 / 334 | – | – | Offen. Salz unter 0,01 g, daher kein exakter Wert |
@@ -199,7 +199,7 @@
 | Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Erbsenproteinisolat · nu3 | [Handel](https://www.shop-apotheke.com/fitness/8101157/nu3-premium-vegan-protein-erbse.htm) | 79,2 / 410 | – | – | Offen |
-| Molkenprotein · Naduria, neutral | [Handel](https://www.dm.de/p/d/1562887/naduria-whey-proteinpulver-geschmacksneutral-ungesuesst) | 77,0 / 387 | – | – | Offen |
+| Molkenprotein · Naduria, neutral | [Produkt](https://naduria.de/products/bio-whey-protein-neutral-300g) | 76,0 / 382 | – | – | Offen. Pulver, unzubereitet. Aminosäuren laut Hersteller Naduria. |
 | Sojaproteinisolat · Bulk, aromatisiert | [Produkt](https://www.bulk.com/de/products/soja-protein-isolat-90-de/bpb-spi9-0000?o=MTc5LTI1LDE3OC02OTI%3D) | 84,0 / 357 | – | – | Offen. Angabe für eine aromatisierte Variante |
 
 <a name="gruppe-12"></a>
@@ -223,9 +223,9 @@
 | Seidentofu | [H861100](https://blsdb.de/food?foodId=37936) | 4,6 / 46 | – | – | Offen |
 | Seitan | [C558000](https://blsdb.de/food?foodId=40199) | 28,4 / 199 | [3-22](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 2,5 | [7-28](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 | Sojagranulat, trocken | [H765000](https://blsdb.de/food?foodId=38236) | 50,2 / 351 | [3-23](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-29](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
-| Taifun Räuchertofu Klassik | [Produkt](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) | 19,0 / 163 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein |
-| Taifun Tofu natur | [Produkt](https://www.taifun-tofu.de/de/produkte/tofu-natur) | 15,0 / 131 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein |
-| Tempeh | [USDA](https://fdc.nal.usda.gov/food-details/174272/nutrients) | 20,3 / 192 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Passend. Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein |
+| Taifun Räuchertofu Klassik | [Produkt](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) | 19,0 / 163 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein. Zucker unter 0,5 g |
+| Taifun Tofu natur | [Produkt](https://www.taifun-tofu.de/de/produkte/tofu-natur) | 15,0 / 131 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein. Kohlenhydrate und Zucker jeweils unter 0,5 g |
+| Tempeh | [USDA](https://fdc.nal.usda.gov/download-datasets/) | 20,3 / 192 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Passend. Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein |
 | Tofu natur | [H861000](https://blsdb.de/food?foodId=37935) | 15,5 / 115 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-32](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 
 <a name="gruppe-14"></a>
@@ -246,7 +246,7 @@
 | Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
 | Basilikum, frisch | [G061000](https://blsdb.de/food?foodId=38178) | 3,1 / 23 | – | – | Offen |
-| BIO Curry mild, Gewürzmischung | [Produkt](https://www.datanature.de/produktdetails/bio-curry-mild-in-einer-kompostierbaren-tute-cceb73a06e67) | 14,0 / 332 | – | – | Offen. DATA NatuRe, GTIN 4260404393283. Ballaststoffe fehlen. |
+| BIO Curry mild, Gewürzmischung | [Produkt](https://foodieandfriends.de/products/currymild) | 14,9 / 332.6 | – | – | Offen. Foodie & Friends, GTIN 4260404393283. Ballaststoffe fehlen. |
 | Ingwer | [R211200](https://blsdb.de/food?foodId=38957) | 1,9 / 48 | – | – | Offen |
 | Jodsalz | [R114000](https://blsdb.de/food?foodId=38763) | 0,0 / 0 | – | – | Offen. Salz aus Natrium gemäß BLS. Keine Energie, daher keine Angabe je kcal. |
 | Pfeffer, schwarz | [R258100](https://blsdb.de/food?foodId=38324) | 10,9 / 304 | – | – | Offen |

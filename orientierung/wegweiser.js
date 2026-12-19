@@ -48,7 +48,7 @@ const header=$('full'), compact=$('compact');
 const phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)');
 const shortNames={
  makro:'Makros',protein:'Eiweiß',mikro:'Mikros',formen:'Kostformen',
- wohlbefinden:'Wohlbefinden',gewicht:'Abnehmen',diabetes:'Diabetes',khk:'Herz',
+ grundlagen:'Basis',wohlbefinden:'Sättigung',gewicht:'Gewicht',diabetes:'Diabetes',khk:'Herz',
  klima:'Klima',wasser:'Wasser',arbeit:'Arbeit & Tier',kosten:'Kosten',
  rezepte:'Rezepte',tauschen:'Tauschen',planen:'Planen',einkaufen:'Einkauf'
 };
@@ -136,7 +136,7 @@ function reveal(target,extra=0){
 const num=(n,d=2)=>n.toLocaleString('de-DE',{maximumFractionDigits:d});
 const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const dishes={
- bolognese:{name:'Bolognese',title:'Spaghetti Bolognese',lead:'Was wird aus deiner Sauce, wenn du Rinderhack durch Sojagranulat ersetzt?',...ingredients(0),keys:['b','p','f','c'],effect:'Mit Soja bekommst du mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. Die Emissionen sinken.',tip:'Lass die fein gehackten Champignons erst bräunen, bevor du die Tomaten dazugibst. So wird die Sauce herzhafter.',
+ bolognese:{name:'Bolognese',title:'Spaghetti Bolognese',lead:'Was wird aus deiner Sauce, wenn du Rinderhack durch Sojagranulat ersetzt?',...ingredients(0),keys:['b','p','f','c'],effect:'Mit Soja bekommst du mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. Im Modell sinken die Emissionen.',tip:'Lass die fein gehackten Champignons erst bräunen, bevor du die Tomaten dazugibst. So wird die Sauce herzhafter.',
  cook:t=>['Zwiebel, Pilze und Möhre klein würfeln. Die Spaghetti nach Packungsangabe kochen.',t?'Sojagranulat nach Packungsangabe einweichen, abgießen und in etwas Öl kräftig anrösten. Beiseitestellen.':'',t<1?'Rinderhack in der Pfanne krümelig braten und vollständig durchgaren.':'','Das Gemüse in Rapsöl anbraten. Tomaten und '+(t===1?'Sojagranulat':t?'beide Einlagen':'Hack')+' dazugeben. Etwa eine Viertelstunde einkochen lassen. Mit Salz abschmecken und mit Basilikum und Nudeln servieren.'],
  links:[['protein','Eiweißquellen'],['gesundheit/diabetes','Kohlenhydrate bei Diabetes'],['umwelt/klima','Fleisch und Klima']]},
  curry:{name:'Curry',title:'Tomaten-Spinat-Curry',lead:'Wie verändert sich das Curry mit knusprigem Tofu statt Hähnchenbrust?',...ingredients(3),keys:['b','p','ca','f','c'],effect:'Der Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß. Die Menge an gesättigten Fetten steigt leicht. Im Modell sinken die Emissionen.',tip:'Röste den Ingwer und das Currypulver kurz mit den Zwiebeln an. Das Erdnussmus macht die Tomatensauce cremig.',
@@ -152,13 +152,18 @@ const total=(rows,key)=>rows.reduce((s,[id,m])=>s+foods[id][key]*m/100,0);
 const lab={b:'Ballaststoffe',p:'Eiweiß',f:'Gesättigte Fette',ca:'Calcium',c:'Treibhausgase',water:'Wasserknappheit'};
 function bars(d,active,keys=d.keys,short=false){
  const steps=short?[0,1]:[0,.5,1],words=short?['Gouda','Hummus']:['Bisher','Hälfte','Ganz'];
+ const unit={ca:'mg',water:'l-Äq.',c:'g CO₂e'};
  const attr=j=>steps[j]===active?' class="active"':'';
  return '<table aria-label="Vergleich der ausgetauschten Zutaten"><thead><tr><th scope="col">'+(short?'Brotbelag':'Tausch')+'</th>'+words.map((w,j)=>'<th scope="col"'+attr(j)+'>'+w+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>{
   if([foods[d.a][k],foods[d.b][k]].some(n=>!Number.isFinite(n)))return '<tr><th scope="row">'+lab[k]+'</th><td colspan="'+steps.length+'">Keine vollständigen Vergleichsdaten</td></tr>';
   const x=d.m*foods[d.a][k],y=d.n*foods[d.b][k],max=Math.max(x,y);
-  return '<tr class="'+(k==='c'?'eco boundary':k==='water'?'eco':'')+'"><th scope="row">'+lab[k]+'</th>'+steps.map((t,j)=>{
+  return '<tr class="'+(k==='c'?'eco boundary':k==='water'?'eco':'')+'"><th scope="row">'+lab[k]+'<span class="reading" aria-hidden="true">'+(unit[k]||'g')+'</span></th>'+steps.map((t,j)=>{
    const z=x*(1-t)+y*t;
-   return '<td'+attr(j)+'><i role="img" aria-label="'+(!j?'Ausgangswert':z>x?'mehr als bisher':z<x?'weniger als bisher':'gleich viel')+'"><b style="width:'+(max?100*z/max:0)+'%"></b></i></td>'
+   // kg CO₂e/kg und m³-Äq./kg ergeben bei Gramm direkt g CO₂e und Liter-Äq.
+   const value=num(k==='water'||k==='c'?z:z/100, k==='ca'?0:1);
+   const detail=value+' '+(unit[k]||'g');
+   const direction=!j?'Ausgangswert':z>x?'mehr als bisher':z<x?'weniger als bisher':'gleich viel';
+   return '<td'+attr(j)+'><i role="img" aria-label="'+detail+' · '+direction+'"><b style="width:'+(max?100*z/max:0)+'%"></b></i><span class="reading" aria-hidden="true">'+value+'</span></td>'
   }).join('')+'</tr>'
  }).join('')+'</tbody></table>';
 }
@@ -186,6 +191,11 @@ function basics(){
  $('belagbild').innerHTML=bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
 }
 let selected,ratio;
+$('showAmounts').onclick=()=>{
+ const enabled=$('swapFigure').classList.toggle('withNumbers');
+ $('showAmounts').setAttribute('aria-pressed',String(enabled));
+ $('showAmounts').textContent=enabled?'Werte ausblenden':'Werte anzeigen';
+};
 function shopping(){
  const count=Number($('portions').value);
  const rows=amounts(dishes[selected],levels[ratio]);
@@ -218,7 +228,7 @@ function cook(id,level){
  $('recipeName').textContent=d.title;
  $('recipeLead').textContent=d.lead;
  $('chart').innerHTML=bars(d,t);
- $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Der Klimawert für Hähnchen ist ein Durchschnitt. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. '+'<a class="cite" href="#quellen/rezeptdaten">[11]</a>';
+ $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Der Klimawert für Hähnchen ist ein Durchschnitt. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
  $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
  $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
  $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Mit meinen Mengen weiterkochen')+'</a>';
@@ -254,9 +264,10 @@ function tools(k,g,items){
 }
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
- const overview=document.createElement('p');
+ const overview=document.createElement('nav');
+ overview.setAttribute('aria-label','In diesem Kapitel');
  overview.className='guide';
- overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+titles[view]+'</a>').join(' · ');
+ overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+katalog.count(view,chapter)+' '+titles[view]+'</a>').join('')+'<a href="#quellen/belege-'+chapter+'">Belege</a>';
  (article.querySelector('.lead')||article.querySelector('p')).after(overview);
  for(const [id,,,items] of groups){
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
@@ -286,9 +297,30 @@ window.addEventListener('scroll',trackSection,{passive:true});
 
 const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
 const articles=[...shadow.querySelectorAll('article[data-view]')];
-for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live,a.closest('#wasserbeleg')&&a.dataset.live==='visualisierungen/belag'?'umwelt/wasser':null);
+for(const a of shadow.querySelectorAll('[data-live]'))a.href=site(a.dataset.live,a.dataset.from||(a.closest('#wasserbeleg')&&a.dataset.live==='visualisierungen/belag'?'umwelt/wasser':null));
+// Die Überschriften der Belege dienen zugleich als Inhaltsverzeichnis pro Kapitel.
+for(const section of shadow.querySelectorAll('h2[id^="belege-"]')){
+ const index=document.createElement('nav');
+ index.className='refIndex';
+ index.setAttribute('aria-label','Belege zu '+section.textContent);
+ let cursor=section.nextElementSibling;
+ while(cursor&&cursor.tagName!=='H2'){
+  if(cursor.matches('.ref[id]')){
+   const a=document.createElement('a');
+   a.href='#quellen/'+cursor.id;
+   a.textContent=cursor.querySelector('h3').textContent;
+   index.append(a);
+  }
+  cursor=cursor.nextElementSibling;
+ }
+ section.after(index);
+}
 // Die Quellenliste verweist auch beim direkten Einstieg auf die zugehörigen Kapitel.
 for(const ref of shadow.querySelectorAll('.ref[id]')){
+ const heading=ref.querySelector('h3').textContent;
+ for(const a of shadow.querySelectorAll('a[href="#quellen/'+ref.id+'"]')){
+  if(a.classList.contains('cite')){a.title=heading;a.setAttribute('aria-label','Beleg '+heading)}
+ }
  const links=new Set([...shadow.querySelectorAll('.cite[href="#quellen/'+ref.id+'"]')].map(a=>a.closest('article').dataset.view));
  if(!links.size)continue;
  const usage=document.createElement('p');
@@ -312,7 +344,7 @@ const toolNames={
  ernaehrung:'Nährstoffe',bedarf:'Eiweißbedarf',mix:'Eiweißmix',vergleich:'Eiweißvergleich',fleisch:'Roh und gegart',
  leben:'Lebensphasen',fragen:'Ernährungsmythen',ersatz:'Alternativen','ersatz/hafer':'Haferdrink','ersatz/drinks':'Pflanzendrinks',
  'ernaehrung/heat':'Nährstofftabelle','bedarf/prCalories':'Energieanteile',
- gesundheit:'Gesund essen',wirkung:'KHK','wirkung/blutdruck':'Blutdruck',beratung:'Gesprächshilfen','beratung/kraft':'Krafttraining',
+ gesundheit:'Ernährung im Alltag',wirkung:'KHK','wirkung/blutdruck':'Blutdruck',beratung:'Gesprächshilfen','beratung/kraft':'Krafttraining',
  abnehmen:'Sättigung',halten:'Gewicht halten',muskeln:'Muskelerhalt','abnehmen/fxCurve':'Gewichtsmodell',
  'abnehmen/volumen':'Portionsvolumen','abnehmen/faser':'Ballaststoffe','abnehmen/portion':'Glykämische Last',
  'abnehmen/beispiele':'Vier Beispiele','abnehmen/brotzeit':'Brotzeit','abnehmen/getraenk':'Getränkerechner',
@@ -322,8 +354,8 @@ const toolNames={
  gerichte:'Rezeptvergleich',alltag:'Unterwegs',kochen:'Kochtipps',klein:'Tauschregler',budget:'Wochenbudget',einkauf:'Einkaufstipps',
  preise:'Zutatenpreise',portionen:'Portionen','portionen/pfFrom':'Zutatentausch',start:'Zutatenauswahl','start/plotAxis':'Zutatenvergleich',
  tage:'Tagesvergleich','teller/tagesziel':'Tagesziel',tausch:'Zutatentausch',atlas:'Lebensmitteldaten','atlas/preise':'Preisliste',
- 'einstieg/ausprobieren':'Schnellvergleich','einstieg/wissen':'Alltagsfragen','einstieg/warum':'Pflanzenbetont essen',
- 'einstieg/grundlagen':'DGE-Empfehlungen','einstieg/zutaten':'Fleischalternativen','einstieg/gerichte':'Rezeptvarianten',
+ 'einstieg/ausprobieren':'Schnellvergleich','einstieg/wissen':'Alltagsfragen','einstieg/warum':'Pflanzenbetont',
+ 'einstieg/grundlagen':'DGE-Tipps','einstieg/zutaten':'Fleischalternativen','einstieg/gerichte':'Rezeptvarianten',
  'einstieg/ideen':'Alltagsideen','einstieg/folgen':'Folgen der Auswahl',
  ...Object.fromEntries(Object.entries({
   belag:'Brotvergleich',brot:'Beläge',handvoll:'Nüsse und Kerne',ballaststoffe:'Ballaststoffe',calcium:'Calcium',
@@ -371,6 +403,39 @@ function paintPath(links,title,section){
  }
  $('back').hidden=!previous&&!links.length;
 }
+// Der Sprung zu den Belegen bewahrt die Eingaben und die Lesestelle.
+const evidence=$('evidenceJump');
+let returnTo=null,proof;
+function resetProof(){
+ returnTo=null;
+ evidence.textContent='Belege ↓';
+ evidence.setAttribute('aria-label','Zu den Belegen dieser Seite');
+}
+evidence.onclick=()=>{
+ if(!proof)return;
+ if(returnTo){
+  const pos=returnTo;resetProof();
+  evidence.focus({preventScroll:true});
+  window.scrollTo(0,pos.y);
+ }else{
+  returnTo={y:scrollY};
+  evidence.textContent='Zum Text ↑';
+  evidence.setAttribute('aria-label','Zur vorherigen Lesestelle');
+  reveal(proof);
+ }
+};
+const summaries={
+ start:'Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen.',
+ ernaehrung:'Wofür braucht dein Körper Energie, Eiweiß, Fette, Kohlenhydrate, Vitamine und Mineralstoffe? Entdecke die Grundlagen am Beispiel einer Bolognese.',
+ protein:'Wie unterscheiden sich Eiweißquellen und wie kann man sie kombinieren? Vergleiche Lebensmittel und Mengen.',
+ gesundheit:'Was macht eine gesunde Ernährung aus? Von der Energiebilanz und der Nährstoffqualität zu Sättigung, Gewicht, Typ-2-Diabetes und Herzgesundheit.',
+ umwelt:'Wie entstehen unsere Lebensmittel? Erfahre, was Anbau und Tierhaltung für Menschen, Klima, Wasser und Tiere bedeuten.',
+ alltag:'Vergleiche Zutaten und Rezepte, passe die Portionen an und plane deinen Einkauf.',
+ grafiken:'Entdecke alle Grafiken zu Ernährung, Gesundheit, Umwelt und Alltag. Wähle eine Vorschau für die ausführliche Darstellung.',
+ rechner:'Vergleiche Nährstoffe, Kosten und Umweltwirkungen oder berechne Portionen und Einkaufsmengen.',
+ themen:'Alle Kapitel, Unterthemen, Grafiken und Rechner von Foodie im Überblick.',
+ quellen:'Die Empfehlungen, Studien und Daten hinter Foodie mit Erklärungen zu den Rechenwegen.'
+};
 function chapterPage(key){
  let [raw,part,arg]=key.split('/');
  if(raw==='themen'&&part==='grafiken'){raw='grafiken';part=''}
@@ -411,6 +476,7 @@ function chapterPage(key){
  }
  if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
+ document.querySelector('meta[name=description]').content=summaries[id];
  document.title='Foodie · '+titles[id]+(topic&&id!=='protein'?' · '+topic[1]:'');
  let target=!browse&&!dish&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
  shadow.querySelectorAll('.focused').forEach(el=>el.classList.remove('focused'));
@@ -419,8 +485,8 @@ function chapterPage(key){
   target.classList.add('focused');
   const from=history.state?.from;
   if(from){
-   if(Object.hasOwn(titles,from.id)){
-    const el=document.createElement('a');el.className='return';el.href=history.state.previous||guideURL(from.id);el.textContent='← Zurück zu „'+titles[from.id]+'“';target.append(el);
+   if(from.id!=='quellen'&&Object.hasOwn(titles,from.id)){
+    const el=document.createElement('a');el.className='return';el.href=history.state.previous||guideURL(from.id);el.textContent='← Zurück zu „'+titles[from.id]+'“';target.prepend(el);
    }
   }
  }
@@ -506,7 +572,7 @@ shadow.addEventListener('click',e=>{
  if(a.classList.contains('previous')&&history.state?.previous){history.back();return}
  if(a.classList.contains('return')&&history.state?.from){history.back();return}
  const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
- const from=a.dataset.route?.startsWith('quellen/')&&id?{id}:null;
+ const from=a.dataset.route?.startsWith('quellen/')&&id&&id!=='quellen'?{id}:null;
  const list=a.closest('#directory')?$('explore').dataset.list:
   id==='alltag'&&a.pathname===new URL(site('gerichte')).pathname?(history.state?.list||'themen'):null;
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
@@ -520,6 +586,7 @@ window.foodReading=()=>{
  const [id,part]=foodLocation.hash.slice(1).split('/');
  if(id==='gerichte')state.recipe={...history.state?.recipe,slug:menus[dishIndex].slug,variant:+field('dishPick'),people:+field('dishPeople'),basis:field('dishBasis')};
  if(id==='klein')state.swap=swapState();
+ if(id==='ernaehrung')state.heat=['hGroup','hSet','hBase'].map(field);
  if(id==='visualisierungen'&&part==='belag')state.bread={...explorer.cfg[33]};
  if(guideKey().split('/')[0]==='alltag')state.people=+$('portions').value;
  return state;
@@ -537,6 +604,8 @@ linkGuide(shadow);
 document.body.classList.add('hasGuide');
 window.showFoodie=(id,part)=>{
  fold();
+ resetProof();
+ evidence.hidden=true;
  const gallery=id==='visualisierungen'&&document.getElementById('vxDetail').hidden;
  const guide=gallery||id==='einstieg'&&(!part||part==='kapitel');
  document.body.classList.toggle('drinkExample',id==='abnehmen'&&part==='getraenk');
@@ -547,9 +616,10 @@ window.showFoodie=(id,part)=>{
  $('back').hidden=guide;
  if(guide){
   chapterPage(gallery?'grafiken':guideKey());
-  document.querySelector('meta[name=description]').content='Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt.';
   return true;
  }
+ proof=id==='visualisierungen'?document.getElementById('vxMore'):document.getElementById(id)?.querySelector('.fxSources');
+ evidence.hidden=!proof||['quellen','autor','fragen','leben'].includes(id);
  return detailPage(id,part);
 };
 })();

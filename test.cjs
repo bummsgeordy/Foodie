@@ -2,7 +2,7 @@
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const html=fs.readFileSync(__dirname+'/foodie.in','utf8');
-assert.match(html,/<h1 id="everydayTitle">Fragen aus dem Alltag<[/]h1>[^]*?<h2>Warum pflanzenbetont essen[?]<[/]h2>/);
+assert.match(html,/<h1 id="everydayTitle">Fragen aus dem Alltag<[/]h1>[^]*?<h2>Was spricht für eine pflanzenbetonte Ernährung[?]<[/]h2>/);
 for(const id of ['diet','group']){
  const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
  assert.ok(options.includes('<option value="plant">Vegan</option>'));
@@ -309,7 +309,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  $('wdAuto').onclick();assert.match($('wdDaily').innerHTML,/168 kcal weniger/);
  $('wdMl').value='';$('wdMl').oninput();assert.match($('wdDaily').innerHTML,/prüfen/);
  $('wdDrink').value='cola';$('wdDrink').onchange();
- for(let i=0;i<weightPage.fiberPairs.length;i++){$('wdPair').value=i;$('wdPair').onchange();assert.doesNotMatch($('wdQuality').innerHTML,/undefined|NaN/)}
+ for(let i=0;i<weightPage.fiberPairs.length;i++){$('wdPair').value=i;$('wdPair').onchange();assert.equal($('wdPairInfo').textContent, weightPage.fiberPairs[i][3]+' · je '+weightPage.fiberPairs[i][0]+' g.');assert.doesNotMatch($('wdQuality').innerHTML,/undefined|NaN/)}
  assert.equal(find(6).n,'Tempeh');assert.ok(aaRows.includes(find(6)));assert.equal(find(6).b,6.2);assert.equal(find(6).s,.0225);
  location.hash='#start';route();
 }
@@ -325,7 +325,14 @@ for(const m of [4,5])assert.ok(availableIn(m).includes('Zwiebeln'));
 for(const [name,months] of [['Rosenkohl',[1,2,9,10,11,12]],['Tomaten',[5,6,7,8,9,10]],['Feldsalat',[1,2,3,12]],['Grünkohl',[1,2,3,10,11,12]]]){
  for(let m=1;m<=12;m++)assert.equal(availableIn(m).includes(name),months.includes(m));
 }
-assert.equal(aaRows.length,91);assert.equal(envRows.length,27);
+assert.equal(aaRows.length,92);
+assert.equal(find(18).lys,7.1);
+assert.equal(find(18).s,.33);
+assert.equal(find(22).p,14.9);
+assert.equal(find(13).ca,120);
+assert.equal(find(15).b12,2.5);
+assert.ok(find(7).kh==null);
+assert.equal(envRows.length,27);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,String(x)+' ≠ '+y);
 const ch=find(38618),rf=find(1);
 near(calc(ch,'c',30),180);near(calc(rf,'c',50),50);

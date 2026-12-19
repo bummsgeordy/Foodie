@@ -430,8 +430,9 @@ main{padding-top:22px}
  .pfTable thead{position:sticky;top:0;z-index:4;background:#eef4f0;box-shadow:0 1px #dbe4df}
  .pfTable thead tr{padding-block:3px 5px}
  .pfTable thead tr th{position:static}
- .pfTable thead tr th:first-child{position:absolute;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%)}
- .pfTable thead tr th:first-child:focus-within{position:relative;width:auto!important;height:auto;grid-column:1/-1;clip-path:none}
+ .pfTable thead tr th:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+ .pfTable thead tr th:first-child button{display:flex;align-items:center;justify-content:space-between}
+ .pfTable thead tr th:first-child .pfShort::before{content:"Sortieren nach "}
  .pfTable tbody th{grid-column:1/-1;display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:5px}
  .pfTable tbody th small{font-size:.79rem;min-width:max-content;margin:0}
  .pfTable tbody .nameBtn{min-height:28px;display:inline-block}
@@ -1197,7 +1198,18 @@ body:has(#siteSheet[open]){overflow:hidden}
 .fxSearch{padding:0 14px}
 #fxMatches a{display:block;padding:10px 15px}
 #fxMatches small{display:block}
-.fxPage select,.fxPage input:not([type=checkbox]),.fxSearch input{display:block;max-width:100%;width:100%;margin-top:5px;font:inherit;font-weight:450;font-size:1rem;height:44px;background:white;border-radius:9px;border:1px solid #8da597;padding:6px 10px;color:var(--ink)}
+.fxPage select,.fxPage input:not([type=checkbox]),.fxSearch input{display:block;max-width:100%;width:100%;margin-top:5px;font:inherit;font-weight:450;font-size:1rem;height:44px;background-color:white;border-radius:9px;border:1px solid #8da597;padding:6px 10px;color:var(--ink)}
+.fxPage select{padding-right:33px;text-overflow:ellipsis}
+#tage .fxFields>label{flex-basis:204px;margin-block:0}
+/* Auch lange Paare vollständig anzeigen. Das native Auswahlfeld bleibt bedienbar. */
+.exchangeSelect>span{display:none}
+@media(max-width:420px) and (forced-colors:none){
+ .exchangeSelect{display:grid;grid-template-columns:minmax(0,1fr);margin:9px 0}
+ .exchangeSelect label{display:contents}
+ .exchangeSelect #fxReplace,.exchangeSelect>span{grid-area:2/1;margin-top:5px}
+ .exchangeSelect #fxReplace{height:auto;align-self:stretch}
+ .exchangeSelect>span{display:flex;align-items:center;min-height:44px;padding:7px 34px 7px 11px;font-size:1rem;font-weight:450;line-height:1.35;pointer-events:none;z-index:1}
+}
 .fxPage input[type=range]{accent-color:#216b4b;padding-inline:0}
 .fxPage input[type=checkbox]{accent-color:#146146;width:18px;height:18px;vertical-align:middle}
 .fxPage button{padding:9px 16px;border:1px solid #18583d;color:white;background:#18583d;border-radius:9px}
@@ -1236,6 +1248,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 .fxChoice small{font-size:.815rem}
 .fxRows>div{gap:3px;font-size:.88rem;grid-template-columns:1.3fr 1fr 1fr 1.05fr}
 .fxRows>div>*{padding:4px 2px}
+.fxRows>div:first-child{font-size:.81rem}
+.fxRows>div:first-child>b{padding-inline:0}
 .fxRows small{font-size:.8rem}
 .fxPage figure img{max-height:190px}
 .fxBar b{float:none;display:block}
@@ -1524,7 +1538,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
  #ernaehrung .heatPanel .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px}
  #ernaehrung .heatPanel label:first-child{grid-column:1/-1}
  #ernaehrung .heatPanel label{font-size:14px;min-width:0}
- #ernaehrung .heatPanel select{padding-inline:7px;font-size:15px}
+ #ernaehrung .heatPanel select{padding-inline:7px 25px;background-position:right 6px center;font-size:16px}
  #bedarf .proteinCalc{grid-template-columns:minmax(0,1fr)}
  #bedarf .proteinCalc>.fxCard{padding:12px}
  #bedarf .proteinCalc .fxFields{margin-block:7px}
@@ -1549,6 +1563,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #einstieg .homeGuide #homeWhy{margin-top:24px}
 #einstieg .homeGuide #learn p a{font-weight:550}
 #einstieg .homeGuide #learn .fine{line-height:1.55}
+@media(max-width:365px){#ernaehrung .heatPanel .fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:365px){#bedarf .proteinCalc .fxFields{gap:4px}#bedarf .proteinCalc .fxFields label{font-size:12px}}
 
 /* Ein Thema je Adresse. Der Wechsel zwischen den Beispielen erhält die Eingaben. */
@@ -1705,6 +1720,10 @@ body #contentStart :is(.pageTry,.fxNotice,.note,.tip,.homeVegan,.fxHighlight){
 body #contentStart .pageTry h2{margin:0;font-size:1.1rem}
 body #contentStart :is(select,input:not([type=range]),textarea){border-color:#c3cfd5;color:var(--food-ink);accent-color:var(--food-link)}
 body #contentStart :is(select,button,input:not([type=range])){border-radius:8px}
+@media(max-width:420px) and (forced-colors:none){
+ #contentStart #ersatz #fxReplace{color:transparent}
+ #contentStart #ersatz #fxReplace option{color:var(--food-ink)}
+}
 body #contentStart :is(.article,.fxCard,.fxSources,p,.homeGuide) a:not([class]),body #contentStart summary{color:var(--food-link);text-underline-offset:.2em}
 body #contentStart>section>.fxSources{margin:30px 0 0;border-top:1px solid var(--food-line);padding:18px 0 0;color:var(--food-muted);background:white;line-height:1.5;font-size:.92rem}
 body #contentStart>section>.fxSources h2{font-size:1.13rem;margin:0 0 8px}
@@ -1773,7 +1792,13 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart #umwelt #ecoPresets{margin-bottom:13px;gap:6px;flex-wrap:wrap}
 #contentStart #umwelt .phase{font-variant-numeric:tabular-nums}
 #contentStart #umwelt .phase span{min-width:0;overflow-wrap:anywhere}
-#contentStart #umwelt .stack{max-width:100%}
+#contentStart #umwelt .stack{max-width:100%;width:100%}
+#contentStart #umwelt .stack i{flex:none;min-width:0;white-space:nowrap;overflow:hidden}
+@media(max-width:420px){
+ #contentStart #umwelt .stack i{font-size:.76rem}
+ #contentStart #atlas .toolbar{flex-wrap:wrap;gap:6px}
+ #contentStart #atlas .toolbar .switch button{padding-inline:7px}
+}
 #contentStart #umwelt .seas td.now{outline:1px solid var(--food-link);outline-offset:-1px}
 #contentStart #gesellschaft .facts strong{font-size:1.65rem;letter-spacing:-.02em;color:var(--food-link);font-weight:680}
 #contentStart #gesellschaft #budgetResult>div+div{margin-top:10px}
@@ -1941,7 +1966,7 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #contentStart .readBar{gap:7px}
  #contentStart .readBar button.moreValues{padding:5px 9px}
  #contentStart #atlasValues .food>span{min-width:0;width:100%}
- #contentStart .pfTable.isBrief thead th:first-child:not(:focus-within){overflow:clip}
+ #contentStart .pfTable thead th:first-child button small{display:none}
 }
 
 #contentStart .heatPanel:has(.moreValues[aria-expanded=false]) #heatKey>.dailyKey,
@@ -2048,6 +2073,11 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #contentStart .pairExamples>summary{font-size:.89rem}
  #contentStart :is(#tausch,#mix)>.panel.padded{padding:0;border:0}
  #contentStart #swapInputs{gap:7px}
+ #contentStart #swapInputs .portionBlock{display:flex;align-items:end;flex-wrap:wrap;gap:6px}
+ #contentStart #swapInputs .portionBlock label:first-child{min-width:0;flex:1 1 248px}
+ #contentStart #swapInputs .portionBlock label:last-child{display:flex;flex-direction:row-reverse;align-items:center;gap:5px}
+ #contentStart #swapInputs .portionBlock input{width:68px;margin-top:0}
+ #contentStart #swapInputs .portionBlock select{padding-left:8px;padding-right:27px;background-position:right 7px center}
  #contentStart #swapTable .swapT,#contentStart #swapMore .swapT{width:100%;table-layout:fixed}
  #contentStart #tausch .swapT tr>:first-child{width:30%;min-width:0;hyphens:auto}
  #contentStart #tausch .swapT :is(td,th){white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:.87rem}

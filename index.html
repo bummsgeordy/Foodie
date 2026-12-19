@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Foodie erklärt die Grundlagen gesunder Ernährung, ihre Folgen für Umwelt und Gesellschaft und zeigt an Rezepten, was sich in der Küche verändern lässt."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=8724213bb3"><script defer src="foodie.js?v=8724213bb3"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=a4f6b5c667"><script defer src="foodie.js?v=a4f6b5c667"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -113,6 +113,11 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 .welcome a{font-weight:600}
 .lead{display:grid;grid-template-columns:1fr 31%;align-items:center;gap:20px}
 .lead img{width:100%;height:auto;border-radius:12px}
+.lead>div{min-width:0}
+.lead.production{grid-template-columns:1fr}
+.lead.production img{width:100%;aspect-ratio:3;object-fit:cover}
+#main article #grundlagen{border:0;padding:0;margin:0 0 10px;font-size:1.13rem;line-height:1.35}
+[data-tools="grundlagen"] .tools{margin:8px 0 15px;border-bottom:1px solid var(--line)}
 .photo{padding:0;background:none;margin:17px 0}
 .photo img{width:100%;height:auto;display:block;border-radius:10px}
 .photo figcaption{margin-top:5px}
@@ -143,6 +148,7 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 @media(max-width:380px){.chapters a{font-size:.8rem}#dishes a{font-size:.8rem}}
 
 .subnav{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:4px}
+.subnav[data-kapitel="gesundheit"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 .subnav a{text-align:center;text-decoration:none;padding:7px 2px;line-height:1.26;border-radius:7px;display:grid;align-content:center;align-self:stretch}
 .subnav b{font-size:.94rem;color:#253744;font-weight:625}
 .subnav span{font-size:.81rem;color:#52606b;margin-top:3px}
@@ -150,7 +156,9 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 .subnav a[aria-current] b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 .subnav a:focus-visible{outline-offset:-2px}
 @media(max-width:760px){
- .subnav{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}
+ .subnav,.subnav[data-kapitel="gesundheit"]{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}
+ .subnav [data-topic="grundlagen"]{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
+ .subnav [data-topic="grundlagen"] span{margin-top:0}
  .subnav a{padding:4px 1px}
  .subnav b{font-size:.84rem}
  .subnav span{font-size:.755rem;margin-top:1px}
@@ -406,7 +414,8 @@ body :is(button,input,select){font-family:var(--food-font)}
  #full.toolPage #trail:has(a+a+a) a:last-of-type::after{display:inline}
  #full.toolPage #trail [data-short]{font-size:0;line-height:1.3}
  #full.toolPage #trail [data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
- #full.toolPage #trail [data-short]::before{content:attr(data-short)}
+ #full.toolPage #trail [data-short]::before{content:attr(data-short);hyphens:auto}
+ #full.toolPage #trail span[data-short="Ballaststoffe"]::before{content:"Ballast\00ad stoffe"}
  #full.toolPage #trail a::after{margin-inline:4px}
  #back .previous{display:flex;align-items:center;min-height:42px}
  .sourceChapters a{font-size:14px}
@@ -465,23 +474,70 @@ body :is(button,input,select){font-family:var(--food-font)}
   text-decoration:underline;text-underline-offset:.18em
  }
 }
+
+/* Dieselben Wege vom Beispiel zu den Werkzeugen und zum Beleg. */
+.comparePaths h2{font-size:1.2rem;margin:26px 0 8px}
+.comparePaths a{display:grid;grid-template-columns: minmax(155px,26%) 1fr 16px;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}
+.comparePaths a::after{content:"→";grid-area:1/3/2/4}
+.comparePaths a:hover strong{text-decoration:underline}
+.comparePaths span{font-size:.95rem;color:var(--muted)}
+#main .guide{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;padding:0;width:100%;margin:12px 0;border-block:1px solid var(--line)}
+#main .guide a,.ref .return{min-height:44px;display:inline-flex;align-items:center;font-weight:590;text-decoration:none}
+#main .guide a:hover,.ref .return:hover{text-decoration:underline}
+.sourceKey{font-size:.95rem;margin-bottom:16px}
+.ref b,.sourceKey strong{color:var(--ink)}
+.ref p+p{margin-top:12px}
+#main .ref p>a:not(.return){display:inline;overflow-wrap:anywhere}
+#main .cite{display:inline-block;min-width:24px;text-align:center;line-height:24px;margin:0}
+#back #evidenceJump{border:0;border-left:1px solid var(--line);background:transparent;font:inherit;font-weight:600;color:var(--green);padding:0 0 0 9px;min-height:44px;white-space:nowrap;cursor:pointer}
+#main .figureTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#main .figureTitle button{padding:7px 12px;font-size:.88rem}
+figure .reading{display:none}
+figure.withNumbers .reading{display:block;font-size:.84rem;margin-top:4px;line-height:1.2;font-variant-numeric:tabular-nums}
+figure.withNumbers td .reading{text-align:center}
+figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
+@media(max-width:600px){
+ .comparePaths a{grid-template-columns:1fr 16px;gap:3px 10px}
+ .comparePaths a::after{grid-area:1/2/3/3}
+ .comparePaths span{grid-column:1}
+ #main .guide{justify-content:space-between;font-size:clamp(.81rem,3.8vw,.94rem);column-gap:5px}
+ #full.toolPage #back:has(#evidenceJump:not([hidden])) .previous{font-size:0;min-width:28px;padding:0}
+ #full.toolPage #back:has(#evidenceJump:not([hidden])) .previous::before{content:'←';font-size:20px}
+ #back #evidenceJump{padding-left:6px}
+}
+@media(max-width:370px){
+ #main .guide{display:grid;grid-template-columns:1fr 1fr}
+ #main .guide a{justify-content:center}
+ figure.withNumbers td .reading{font-size:.75rem}
+}
+@media print{#main #showAmounts,#evidenceJump{display:none}#swapFigure .reading{display:block}}
+
+.refIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:0 12px;width:100%;margin:0 0 12px;padding:0}
+.refIndex a{display:flex;align-items:center;min-height:44px;font-size:.94rem;line-height:1.32;padding:6px 0}
+#main .dataRoutes+.small{margin-top:12px}
+#main .refIndex+.small{margin:8px 0 16px}
+#main .ref.focused{padding-inline:6px}
 body{display:block}</style></head><body><header id="full">
 <nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div></nav>
 <div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./#kapitel/alltag" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div></div>
 
 
 </header><main><article data-view="start">
-<div class="welcome"><div><h1>Wie esse ich gesund und schone dabei die Umwelt?</h1>
-<p>Diese Frage beschäftigt mich beim Kochen. In meinem unabhängigen Projekt Foodie teile ich, was ich über Ernährung, Genuss und die Folgen unseres Essens lerne.</p></div>
+<div class="welcome"><div><h1>Wie kann ich mich gesund ernähren und die Umwelt schonen?</h1>
+<p>Aus dieser Frage ist Foodie entstanden, mein unabhängiges Projekt zur Ernährung. Hier kannst du nachlesen, was dein Körper braucht, Lebensmittel vergleichen und Rezepte anpassen.</p></div>
 <img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
 </div>
 <div class="doors">
-<a class="door" href="./#kapitel/ernaehrung" data-route="ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was gehört zu einer ausgewogenen Mahlzeit?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="./#kapitel/gesundheit" data-route="gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg></span><span><strong>Gesundheit</strong><small>Was hält mich beim Frühstück länger satt?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="./#kapitel/umwelt" data-route="umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie wirkt sich mein Einkauf auf Menschen, Tiere und Klima aus?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/ernaehrung" data-route="ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper und wo steckt es drin?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/gesundheit" data-route="gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg></span><span><strong>Gesundheit</strong><small>Was macht eine gesunde Ernährung aus?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="./#kapitel/umwelt" data-route="umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was bedeutet unsere Ernährung für Menschen, Tiere und Umwelt?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="./#kapitel/alltag" data-route="alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"></path></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was koche ich heute und was kostet es?</small></span><span aria-hidden="true">→</span></a>
 </div>
 <a class="kitchenStart" href="./#kapitel/alltag/bolognese/halb" data-route="alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a>
+<div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
+<a data-live="portionen" href="./vergleichen-portionen.html"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
+<a data-live="vergleich" href="./vergleichen-protein.html"><strong>Gleich viel Eiweiß</strong><span>Wie viel brauche ich jeweils für 20 g Eiweiß?</span></a>
+<a data-live="atlas" href="./daten.html"><strong>Eigene Auswahl</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
 <p class="projectLinks"><a data-live="autor" href="./ueber.html">Über Foodie</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a data-live="quellen" href="./quellen.html">Daten und Rechenwege</a></p>
 </article></main><footer>
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a></div>

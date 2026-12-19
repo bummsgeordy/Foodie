@@ -112,6 +112,11 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 .welcome a{font-weight:600}
 .lead{display:grid;grid-template-columns:1fr 31%;align-items:center;gap:20px}
 .lead img{width:100%;height:auto;border-radius:12px}
+.lead>div{min-width:0}
+.lead.production{grid-template-columns:1fr}
+.lead.production img{width:100%;aspect-ratio:3;object-fit:cover}
+#main article #grundlagen{border:0;padding:0;margin:0 0 10px;font-size:1.13rem;line-height:1.35}
+[data-tools="grundlagen"] .tools{margin:8px 0 15px;border-bottom:1px solid var(--line)}
 .photo{padding:0;background:none;margin:17px 0}
 .photo img{width:100%;height:auto;display:block;border-radius:10px}
 .photo figcaption{margin-top:5px}
@@ -142,6 +147,7 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 @media(max-width:380px){.chapters a{font-size:.8rem}#dishes a{font-size:.8rem}}
 
 .subnav{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:4px}
+.subnav[data-kapitel="gesundheit"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 .subnav a{text-align:center;text-decoration:none;padding:7px 2px;line-height:1.26;border-radius:7px;display:grid;align-content:center;align-self:stretch}
 .subnav b{font-size:.94rem;color:#253744;font-weight:625}
 .subnav span{font-size:.81rem;color:#52606b;margin-top:3px}
@@ -149,7 +155,9 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 .subnav a[aria-current] b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
 .subnav a:focus-visible{outline-offset:-2px}
 @media(max-width:760px){
- .subnav{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}
+ .subnav,.subnav[data-kapitel="gesundheit"]{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}
+ .subnav [data-topic="grundlagen"]{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
+ .subnav [data-topic="grundlagen"] span{margin-top:0}
  .subnav a{padding:4px 1px}
  .subnav b{font-size:.84rem}
  .subnav span{font-size:.755rem;margin-top:1px}

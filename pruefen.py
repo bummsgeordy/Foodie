@@ -168,15 +168,18 @@ HINWEISE = {
     38763: 'Salz aus Natrium gemäß BLS. Keine Energie, daher keine Angabe je kcal.',
     46102: 'Mit Saft gewogen.',
     38207: 'Nährwerte abgetropft.',
-    22: 'DATA NatuRe, GTIN 4260404393283. Ballaststoffe fehlen.',
+    22: 'Foodie & Friends, GTIN 4260404393283. Ballaststoffe fehlen.',
 
     4: "Mix mit 33 % Ackerbohnen, auch Mandeln und Kichererbsen",
     5: "Gewürzter Snack mit Ackerbohnen",
     8: "Salz unter 0,01 g, daher kein exakter Wert",
+    1: "Zucker unter 0,5 g",
+    7: "Kohlenhydrate und Zucker jeweils unter 0,5 g",
     9: "Ballaststoffe laut Grünem Boten",
     12: "Aufstrich mit 23 % weißen Bohnen",
     13: "Je 100 ml, nicht auf Gewicht umgerechnet",
     17: "Angabe für eine aromatisierte Variante",
+    18: "Pulver, unzubereitet. Aminosäuren laut Hersteller Naduria.",
     21: "Abtropfgewicht",
     38002: "Ballaststoffe unter Nachweisgrenze",
     38570: "Ackerbohne, auch Favabohne genannt",
@@ -189,7 +192,7 @@ HINWEISE = {
     38192: "Rohgewicht",
     41008: "Gekochte rote Linsen, kein Faktor aus Trockenware übernommen",
 }
-HAENDLER = {4, 12, 16, 18}
+HAENDLER = {4, 12, 16}
 FELDER = ["p", "e", "s", "f", "b", "ca", "fe"]
 
 # BLS 4.0 pro 100 g, in der CSV steht ug für Mikrogramm.
@@ -326,7 +329,14 @@ def lesen():
             pruefe(all(k in x and (x[k] is None or isinstance(x[k],(float,int)) and x[k]>=0) for k in EXTRA), f"{i} BLS-Ergänzung")
             pruefe(bool(x.get('aaSource')), f"{i} Herkunft Aminosäuren")
         else:
-            pruefe(not any(k in x for k in EXTRA), f"{i} BLS-Übertragung auf Produkt")
+            # Nur die in der jeweiligen Deklaration nachgewiesenen Zusatzwerte zulassen.
+            erlaubt = {"fat", "kh", "sugar"} - ({1:{"sugar"},7:{"kh","sugar"}}.get(i,set()))
+            if i==18:
+                erlaubt.update("his ile leu lys met cys phe tyr thr trp vln".split())
+                pruefe("Naduria" in x.get("aaSource",""), "Herstellerprofil Whey")
+            erlaubt.update({13:{"mono","poly","vd","b12"},15:{"b12"}}.get(i,set()))
+            pruefe(set(x).intersection(EXTRA) == erlaubt and all(isinstance(x[k],(float,int)) and x[k]>=0 for k in erlaubt), f"{i} Produktdeklaration prüfen")
+            pruefe(x.get("sugar",0)<=x.get("kh",0) and x.get("fat",100)>=x["f"],f"{i} Teilmengen prüfen")
         fn = FUNDSTELLEN.get(i, (None, None))[1]
         pruefe([x["rock"],x["prim"]] == UMWELT.get(fn,[None,None]), f"{i} Phosphat/Energie")
         if x.get("url"):
@@ -419,7 +429,7 @@ def erzeugen(foods):
 
 **Preise.** Die [Preisseite]({basis}{wege['preise']}) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Neue Messgrößen.** Die BLS- und USDA-Links belegen auch die 31 zusätzlichen Nährstoff- und Aminosäurefelder in der CSV. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
+**Neue Messgrößen.** Die zusätzlichen Nährstoffe und Aminosäuren in der CSV stammen je nach Eintrag aus BLS, USDA oder der verlinkten Produktdeklaration. Für Tempeh im USDA-Download „SR Legacy“ nach FDC-ID 174272 suchen. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
 
