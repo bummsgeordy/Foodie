@@ -67,7 +67,7 @@ function initPlanung(){
   const key=adjusted?Symbol(id):id;
   if(plan.has(key)){change(plan.get(key),1);return true}
   const recipe=adjusted?{...adjusted}:base;
-  const name=base.title+(adjusted?' (angepasst)':'');
+  const name=(adjusted?.title||base.title)+(adjusted?' (angepasst)':'');
   const row=document.createElement('li');
   row.innerHTML=`<a class="planRowTitle"></a><p class="small"></p>
    <div class="planControls"><div class="planSteps">

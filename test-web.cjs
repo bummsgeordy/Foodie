@@ -81,19 +81,37 @@ assert.match($('kb-result').textContent,/1,09 g/);
 assert.match($('kb-node-sauce').textContent,/20\s*ml/);
 $('kb-plus').click();assert.match($('kb-node-sauce').textContent,/30\s*ml/);
 assert.match($('kb-result').textContent,/1,09 g/);
-go(paths.kochbuch,'kochbuch');
+go('','einstieg');
+const guideBook=$('orientation').shadowRoot;
+const recipeLink=guideBook.querySelector('#full .links [data-live="kochbuch"]');
+assert.equal(recipeLink.href,root+paths.kochbuch);
+for(const a of ['.bookStart','.dailyPaths [data-live="kochbuch"]','.footerNav [data-live="kochbuch"]']){
+ assert.equal(guideBook.querySelector(a).href,recipeLink.href,a);
+}
+recipeLink.click();
+assert.equal(current(),'kochbuch');
+assert.equal(recipeLink.getAttribute('aria-current'),'page');
+assert.equal(guideBook.querySelector('#trail a').href,root);
+assert.equal(guideBook.querySelector('#trail span').textContent,'Rezepte');
+const airFilter=$('kb-device').querySelector('[data-device="Airfryer"]');
+airFilter.click();
+assert.equal($('kb-list').querySelectorAll('a.kbCard').length,4);
+for(const card of $('kb-list').querySelectorAll('a.kbCard'))assert.equal(card.querySelector('.kbDevices').textContent,'Airfryer');
+airFilter.click();
 await Promise.resolve();
 const dishes=[...$('kb-list').querySelectorAll('a.kbCard')];
-assert.equal(new Set(dishes.map(a=>a.href)).size,31);
-assert.equal($('kb-listHeading').textContent,'Alle 31 Rezepte');
-const guideBook=$('orientation').shadowRoot;
+assert.equal(new Set(dishes.map(a=>a.href)).size,34);
+assert.equal($('kb-listHeading').textContent,'Alle 34 Rezepte');
 let originals=0,foodCount=0;
 for(const a of dishes){
  go(a.href.slice(root.length),'kochbuch');
  assert.equal($('kb-graph').querySelectorAll('button').length,6);
- assert.equal(guideBook.querySelector('#full .links [aria-current]').dataset.route,'alltag');
- assert.deepEqual([...guideBook.querySelectorAll('#trail a')].map(e=>e.textContent),['Umsetzung im Alltag','Rezepte mit Kochmodus']);
+ assert.equal(guideBook.querySelector('#full .links [aria-current]'),recipeLink);
+ assert.equal(guideBook.querySelector('.footerNav [aria-current]').href,recipeLink.href);
+ assert.deepEqual([...guideBook.querySelectorAll('#trail a')].map(e=>[e.textContent,e.href]),[['Rezepte',recipeLink.href]]);
  assert.equal(guideBook.querySelector('#trail span').textContent,$('kochbuch').querySelector('h1').textContent);
+ assert(a.querySelector('.kbDevice svg'),a.href);
+ assert.equal($('kb-meta').querySelector('.kbDevices').textContent,a.querySelector('.kbDevices').textContent);
  assert.match($('kb-origin').textContent,/Rezeptquelle/);
  if($('kb-origin').querySelector('a[lang="en"]'))originals++;
  assert(!$('kb-ingredients').closest('details,[hidden]'));
@@ -104,9 +122,22 @@ for(const a of dishes){
  assert.match($('kb-allFacts').querySelector('[data-k="price"]').textContent,/€/);
  assert(!/NaN|undefined|Infinity/.test($('kb-page').textContent));
 }
-assert.equal(originals,6);
-assert.equal(foodCount,275);
+assert.equal(originals,9);
+assert.equal(foodCount,302);
 go(paths.kochbuch+'#sesam','kochbuch');
+const nutrients=[...$('kb-metric').querySelectorAll('button[data-metric]')];
+assert.deepEqual(nutrients.map(b=>b.textContent),['Salz','Eiweiß','Energie','Kohlenhydrate','Fett','Gesättigte Fette','Zucker','Ballaststoffe']);
+for(const nutrient of nutrients){
+ nutrient.click();
+ assert.equal($('kb-metric').querySelector('[aria-pressed=true]'),nutrient);
+ assert.equal($('kb-allFacts').querySelector('[aria-pressed=true]').dataset.k,nutrient.dataset.metric);
+}
+$('kb-modes').querySelector('[data-mode="price"]').click();
+assert($('kb-metric').hidden);
+$('kb-modes').querySelector('[data-mode="nutrition"]').click();
+assert(!$('kb-metric').hidden);
+assert.equal($('kb-metric').querySelector('[aria-pressed=true]'),nutrients.at(-1));
+nutrients[0].click();
 const starchBox=()=>$('kb-ingredients').querySelector('[data-food="starch"]');
 assert.match(starchBox().value,/^13\s*g$/);
 starchBox().click();
@@ -118,7 +149,7 @@ $('kb-minus').click();
 $('kb-addDay').click();
 const planEl=id=>guideBook.getElementById(id);
 assert.equal(w.location.hash,'#kapitel/alltag/rezeptbilanz');
-assert.equal(planEl('planRecipe').options.length,31);
+assert.equal(planEl('planRecipe').options.length,dishes.length);
 assert.equal(planEl('planSalt').textContent,'1,86 g');
 assert.equal(planEl('planKcal').textContent,'571 kcal');
 assert.equal(planEl('planProtein').textContent,'31,6 g');
@@ -265,7 +296,7 @@ guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
 assert.equal(w.location.hash,'#kapitel/gesundheit/gewicht');
 go('#kapitel/themen/grafiken','einstieg');
 const menu=()=>[...guide.querySelectorAll('#full .links a')];
-assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Grafiken','Rechner','Umsetzung im Alltag','Themen','Quellen','Sitemap']);
+assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Grafiken','Rechner','Umsetzung im Alltag','Rezepte','Themen','Quellen','Sitemap']);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
 for(const key of ['aa','swap','eco']){
  const presets=$(key+'Presets');
@@ -350,11 +381,11 @@ assert.equal(guide.querySelector('article:not([hidden]) h1').textContent,'Sitema
 assert.equal(guide.querySelector('#full .links [aria-current]').dataset.route,'sitemap');
 guide.querySelector('#mapMore a[href$="#sesam"]').click();
 assert.equal(current(),'kochbuch');
-assert.equal(guide.querySelector('#trail a').hash,'#kapitel/alltag');
+assert.equal(guide.querySelector('#trail a').href,recipeLink.href);
 assert.equal(guide.querySelector('#back .previous').hash,'#kapitel/sitemap');
 guide.querySelector('#trail a:last-of-type').click();
 assert(!$('kb-index').hidden);
-assert.equal(guide.querySelector('#trail span').textContent,'Rezepte mit Kochmodus');
+assert.equal(guide.querySelector('#trail span').textContent,'Rezepte');
 menu().find(a=>a.dataset.route==='themen').click();
 for(const [id,path] of Object.entries(paths)){
  if(id==='einstieg'||id==='visualisierungen')continue; // Startseite und die Grafikübersicht sind Hauptmenüpunkte.
@@ -905,7 +936,7 @@ for(const a of targets){
  assert(headings.some(el=>el.textContent.trim()===label),label+' · '+a.href);
  if(onGuide)continue;
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
- if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').hash,'#kapitel/alltag',a.href);
+ if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
  else if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
 }
 firstVisit.close();

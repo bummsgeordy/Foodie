@@ -53,7 +53,7 @@ function drawSiteMap(){
  }
  const more=$('mapMore');
  const recipeLinks=branch(more,'Alle Rezepte',recipes.length,'Rezepte');
- addLink(recipeLinks,site('kochbuch'),'Rezepte mit Kochmodus');
+ addLink(recipeLinks,site('kochbuch'),'Zur Rezeptübersicht');
  for(const r of recipes)addLink(recipeLinks,site('kochbuch/'+r.id),r.title);
  const sources=branch(more,'Quellen und Projekt',Object.keys(gruppen).length+entries.filter(r=>r.project).length);
  addLink(sources,guideURL('quellen'),'Alle Quellen');

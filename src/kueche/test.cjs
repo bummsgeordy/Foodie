@@ -17,7 +17,7 @@ const root=process.env.FOODIE_TEST_URL||'http://127.0.0.1:8481/';
 
 await go('alltag-kochbuch.html');
 const views=await p.locator('.kbCard').evaluateAll(all=>all.map(a=>a.href));
-assert.equal(views.length,31);
+assert.equal(views.length,34);
 const cycle=async w=>await p.evaluate(({views,w})=>{
  let bad=[],clipped=[],incomplete=0;
  const sel=s=>document.querySelector(s),el=id=>document.getElementById('kb-'+id);
@@ -31,7 +31,7 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
  for(const url of views){
   act(url);
   const title=sel('#kochbuch h1').textContent;
-  if(!title||title==='Rezepte mit Kochmodus'||el('edges').querySelectorAll('circle').length!==2)bad.push([url,title]);
+  if(!title||title==='Rezepte'||el('edges').querySelectorAll('circle').length!==2)bad.push([url,title]);
   if(/NaN|undefined|\[object Object\]/.test(el('page').innerText))bad.push([url,'NaN']);
   if(sel('[data-k="price"]').textContent.includes('Teil'))bad.push([url,'Preis']);
   if(el('allFacts').querySelector('[data-k="co2"]').textContent.includes('Teil'))incomplete++;
@@ -85,7 +85,7 @@ for(const w of [320,390,1024]){
  await tap('#kb-try');await width('#kb-sheet');await check('#kb-contents',/1,86 g/);await tap('#kb-save');
  await check('#kb-result',/1,86 g/);
  await tap('#kb-node-tofu');await width('#kb-sheet');await p.fill('[data-q="tofu-0"]','480');await tap('#kb-save');
- await p.selectOption('#kb-metric','protein');await check('#kb-result',/37,8 g/);
+ await tap('#kb-metric [data-metric="protein"]');await check('#kb-result',/37,8 g/);
  await tap('#kb-edit');await p.selectOption('#kb-period','day');await p.fill('#kb-limit','80');await p.fill('#kb-other','42');await tap('#kb-save');
  await check('#kb-result',/79,8 g/);
  await tap('[data-mode="price"]');
@@ -118,9 +118,75 @@ for(const w of [320,390,1024]){
  await go('alltag-kochbuch.html#burger-rind');await tap('#kb-plus');await tap('#kb-shop');assert.equal(await p.inputValue('#dishPick'),'2');assert.equal(await p.inputValue('#dishPeople'),'3');
  await tap('#dishFlow a');await check('#kb-serves',/3/);await check('#kochbuch h1',/Rind/);
  await tap('#kb-page .kbTools a');await p.fill('#kb-query','Hoisin');assert.equal(await p.locator('.kbCard').count(),1);
- await tap('#kb-clear');await check('#kb-results',/31 von 31/);
+ await tap('#kb-clear');await check('#kb-results',/34 von 34/);
  console.log('Bedienung',w,'OK')
 }
+// Jede angebotene Variante ist erreichbar und die Vorschau verändert noch keine Mengen.
+await size(320,800);await go('alltag-kochbuch.html');
+const options=await p.evaluate(views=>{
+ const errors=[];
+ let tested=0;
+ const el=id=>document.getElementById('kb-'+id);
+ const bad=(ok,id)=>{if(!ok)errors.push([location.hash,id])};
+ const money=()=>el('allFacts').querySelector('[data-k="price"]').textContent;
+ for(const url of views){
+  history.replaceState(null,'',url);window.dispatchEvent(new PopStateEvent('popstate'));
+  const opts=()=>[...el('choices').querySelectorAll('button:not(:disabled)')];
+  bad(opts().length>0,'keine Variante');
+  const facts=el('allFacts').textContent,items=el('ingredients').textContent;
+  const selector=k=>'[data-choice="'+k+'"]';
+  for(const id of opts().map(b=>b.dataset.choice)){
+   const current=el('choices').querySelector(selector(id));
+   const previous=current.parentNode.querySelector('[disabled]').dataset.choice;
+   current.click();tested++;
+   bad(el('sheet').open&&document.querySelectorAll('dialog[open]').length===1,id+' Vorschau');
+   bad(el('sheet').scrollWidth<=el('sheet').clientWidth+1,id+' Dialogbreite');
+   bad(el('contents').querySelectorAll('tbody tr').length===10,id+' Vergleich');
+   bad(items===el('ingredients').textContent,id+' Vorschau vor Übernahme');
+   if(id.includes('-')){el('cancel').click();continue}
+   el('save').click();
+   bad(el('choices').querySelector(selector(id)).disabled,id+' Übernahme');
+   bad(items!==el('ingredients').textContent&&!money().includes('Teil'),id+' Zutaten und Kosten');
+   bad(document.documentElement.scrollWidth<=innerWidth+1,id+' Breite');
+   bad(!/NaN|undefined|\[object Object\]/.test(el('page').innerText),id+' Daten');
+   el('cook').click();
+   bad(el('stoveName').textContent===document.querySelector('#kochbuch h1').textContent,id+' Kochmodus');
+   bad(el('stove').scrollWidth<=el('stove').clientWidth+1,id+' Kochmodusbreite');
+   el('exit').click();
+   el('choices').querySelector(selector(previous)).click();el('save').click();
+   bad(facts===el('allFacts').textContent&&items===el('ingredients').textContent,id+' zurück');
+  }
+ }
+ return {tested,errors};
+},views);
+console.log('Varianten',options.tested);assert.deepEqual(options.errors,[]);
+await go('alltag-kochbuch.html');
+await tap('#kb-filterToggle');await tap('[data-device="Airfryer"]');
+assert.equal(await p.locator('.kbCard').count(),4);assert.equal(await p.locator('.kbCard .kbDevice').count(),4);
+await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),34);
+await go('alltag-kochbuch.html#sesam');
+const swap=async id=>{await tap('[data-choice="'+id+'"]');await tap('#kb-save')};
+await tap('#kb-metric [data-metric="protein"]');await tap('[data-choice="38867"]');
+await check('#kb-contents',/40,8 g/);await tap('#kb-save');
+assert.match(await p.locator('#trail span').textContent(),/Hähnchen/);await check('#kb-node-tofu',/Hähnchen/);await check('#kb-result',/40,8 g/);
+await tap('[data-mode="co2"]');await check('[data-choice="mix"]',/Vergleich offen/);
+await swap('mix');await check('#kb-ingredients',/Quinoa/);await check('#kb-result',/Teil|offen|fehlen/);
+await swap('brownrice');await check('#kb-ingredients',/Vollkornreis/);await check('#kb-meta',/50 Min/);
+await tap('#kb-cook');assert.equal(await p.inputValue('#kb-duration'),'40');await tap('#kb-start');
+await tap('#kb-timeline [data-index="1"]');await check('#kb-detail',/70 °C/);await tap('#kb-exit');
+await tap('[data-choice="37935"]');await check('#kb-save',/zurücksetzen/);await tap('#kb-cancel');
+await tap('#kb-cook');assert.equal(await p.locator('.kbTimer').count(),1);await tap('#kb-exit');
+await swap('37935');await tap('#kb-cook');assert.equal(await p.locator('.kbTimer').count(),0);await tap('#kb-exit');
+await go('alltag-kochbuch.html#linsenreis');await swap('brownrice');await tap('#kb-cook');
+await check('#kb-detail',/Vollkornreis garen/);assert.equal(await p.inputValue('#kb-duration'),'40');await tap('#kb-exit');
+// Beim Wiederöffnen im selben Tab bleibt der zuvor gewählte Vollkornreis erhalten.
+await go('alltag-kochbuch.html#sesam');await check('#kb-ingredients',/Vollkornreis/);await swap('38867');
+await check('#kb-allFacts [data-k="protein"]',/41,1 g/);await tap('#kb-addDay');
+await check('.planRowTitle',/Sesam-Ingwer-Hähnchen/);await check('#planProtein',/41,1 g/);
+await go('alltag-kochbuch.html#burger-rind');
+await tap('#kb-plus');await tap('[data-mode="price"]');await swap('burger-soja');
+await check('#kb-serves',/3/);await check('#kb-scope',/Kosten/);await check('#kochbuch h1',/Soja/);
+await p.goBack();await pause();await check('#kochbuch h1',/Rind/);
 // Eigene Reiszeit und ein versetzter Start. Auch abgelaufene Timer ersetzen keinen Garcheck.
 await go('alltag-kochbuch.html#sesam');
 const now=Date.now();

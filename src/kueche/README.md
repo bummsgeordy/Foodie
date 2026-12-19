@@ -1,6 +1,13 @@
 # Kochbuch
 
-Die Seite „Rezepte mit Kochmodus“ wird mit der Foodie-Website gebaut. Die 31 Rezepte setzen sich aus sieben eigenständigen Varianten der geteilten Vorlagen, fünf weiteren Entwürfen aus der ersten Rezeptvorschau, vier Alltagsgerichten und 15 Varianten der bisherigen Hauptgerichte zusammen. Der glasierte Tempeh zählt nur einmal.
+Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+
+## Varianten und Vergleich
+
+- In `varianten.js` stehen die Alternativen pro Rezept und die Änderungen an Anleitung, Garzeit und Allergenen. Gruppen beziehen sich auf die ursprünglichen Zutaten im selben Schritt. Separat hinzugefügte Lebensmittel bleiben unverändert. Ein einzelner Tausch behält das aktuelle Gewicht pro Portion bei. Der Reis-Quinoa-Mix teilt die Trockenmenge beim Wechsel je zur Hälfte auf.
+- Beim Wechsel des ganzen Rezepts gelten die dortigen Zutaten und Zubereitungsschritte. Die Vorschau stellt die Portionen beider Rezepte gegenüber. Nur bei identischen Lücken ist eine Differenz der Teilsummen möglich. Für den gewählten Wert steht sie direkt an der Variante. Ein * kennzeichnet Näherungen.
+- `korn.json` ergänzt die Rohwerte für Vollkornreis und weiße Quinoa aus dem [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/) mit Preisbeispielen. Für Vollkornreis gilt der allgemeine ifeu-Faktor für Reis als Näherung. Für Quinoa fehlt ein vergleichbarer Wert. Garzeiten nach Packungsangabe, [Reis mit Quinoa](https://www.chwctorr.org/uploads/1/4/4/8/144811580/quinoa_and_white_rice.pdf) als Anregung. Geflügelhinweise nach [BfR](https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/).
+- `airfryer.json` enthält die Foodie-Fassungen nach [Christina Kynigos](https://www.independent.co.uk/life-style/food-and-drink/recipes/air-fryer-recipe-peanut-tofu-fingers-zingy-slaw-b2658494.html), [Jamie Oliver](https://www.jamieoliver.com/recipes/potato/air-fryer-jacket-potato/) und [Health and Wellbeing Queensland](https://hw.qld.gov.au/healthy-recipes/air-fryer-stuffed-capsicums/). Die Zeitansätze gelten für eine Lage im Korb. Mengen, Beilagen und Abläufe wurden angepasst. Die Schätzungen ersetzen keinen Küchentest.
 
 ## Pflege
 
@@ -16,4 +23,4 @@ Die Seite „Rezepte mit Kochmodus“ wird mit der Foodie-Website gebaut. Die 31
 
 ## Prüfung
 
-Nach `npm run build` und `npm test` optional mit lokal installiertem Playwright und laufendem Testserver `node src/kueche/test.cjs webkit` und `node src/kueche/test.cjs chromium` aufrufen. Standard ist http://127.0.0.1:8481/. Der Server ist über `FOODIE_TEST_URL` und ein eigener Chromium-Pfad über `CHROMIUM_PATH` wählbar. Geprüft werden sieben Breiten, die Rezeptabläufe, die Übernahme aus den Etiketten, die Einkaufsliste, Bedienelemente, zwei parallele Timer und Rückkehr im selben Tab.
+Nach `npm run build` und `npm test` optional mit lokal installiertem Playwright und laufendem Testserver `node src/kueche/test.cjs webkit` und `node src/kueche/test.cjs chromium` aufrufen. Standard ist http://127.0.0.1:8481/. Der Server ist über `FOODIE_TEST_URL` und ein eigener Chromium-Pfad über `CHROMIUM_PATH` wählbar. Geprüft werden sieben Breiten, die Rezeptabläufe, alle Varianten in der Vorschau, der Rückwechsel einzelner Zutaten, die Übernahme aus den Etiketten, Gerätefilter, Einkaufsliste, zwei parallele Timer, die Übergabe an die Tagesplanung und die Rückkehr im selben Tab.

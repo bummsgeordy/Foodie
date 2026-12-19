@@ -1536,7 +1536,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="gesundheit" hidden><h1>Gesunde Ernährung im Alltag</h1><p class="oneLine">Für deine Gesundheit zählt, wie du dich über längere Zeit ernährst. Je nach Frage lohnt sich ein anderer Blick auf die Zutaten, etwa auf die Fettqualität für das Herz oder die Ballaststoffe für die Verdauung.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
 <section id="kochbuch" hidden>
-<h1>Rezepte mit Kochmodus</h1>
+<h1>Rezepte</h1>
 <!-- Kochbuch -->
 </section>
 <section id="etikett" hidden>
@@ -2231,7 +2231,7 @@ const sitePages=[
     "Kleine Veränderungen",
     "Schrittweise tauschen"
    ],
-   ["kochbuch","Rezepte mit Kochmodus","Zutaten, Nährwerte, Kosten und Klima im Ablauf"],
+   ["kochbuch","Rezepte","Zutaten, Nährwerte, Kosten und Klima im Ablauf"],
    ["etikett","Nährwerte und Zutaten verstehen","Lebensmittel im Regal vergleichen"],
    [
     "gerichte",

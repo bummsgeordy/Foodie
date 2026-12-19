@@ -2,7 +2,7 @@
 <div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#alltag">Umsetzung im Alltag</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
+<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#alltag" aria-label="Umsetzung im Alltag">Umsetzung im Alltag</a><a data-live="kochbuch">Rezepte</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
 <div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a></nav></div></div>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
 <button id="fold" type="button">Menü schließen ↑</button>
@@ -21,7 +21,7 @@
 <a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Welche Rezepte gibt es und wie plane ich meine Mahlzeiten?</small></span><span aria-hidden="true">→</span></a>
 </div>
 <div class="startKitchen">
-<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt=""><span><strong>Rezepte mit Kochmodus</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
+<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt=""><span><strong>Rezepte</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
 <a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a></div>
 <div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
 <a data-live="portionen"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
@@ -164,7 +164,7 @@
 <h1>Umsetzung im Alltag</h1>
 <p>Was möchtest du heute kochen? Wähle ein Rezept oder tausche eine einzelne Zutat aus. Du siehst, wie sich Nährwerte, Preis und Klimabilanz verändern. Für den ganzen Tag kannst du mehrere Mahlzeiten zusammenstellen und deinen Einkauf planen.</p>
 <div class="dailyPaths" aria-label="Direkt zum Angebot" role="navigation">
-<a data-live="kochbuch"><strong>Rezepte mit Kochmodus</strong><small>Alle <span data-book-count></span> Rezepte, Zutaten und Kochschritte</small></a>
+<a data-live="kochbuch"><strong>Rezepte</strong><small>Alle <span data-book-count></span> Rezepte mit Zutaten und Kochmodus</small></a>
 <a href="#alltag/tauschen"><strong>Zutaten tauschen</strong><small>Bolognese, Curry und Brotzeit im Vergleich</small></a>
 <a href="#alltag/rezeptbilanz"><strong>Rezeptbilanz</strong><small>Eiweiß, Kalorien und Salz für einen Tag addieren</small></a>
 <a href="#alltag/einkaufen"><strong>Einkauf</strong><small>Etiketten lesen und das Wochenbudget planen</small></a>
@@ -275,7 +275,6 @@
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"></div>
 <div class="footerInfo"><div>
 <strong>Direkt zum Beispiel</strong>
-<a data-live="kochbuch">Rezepte mit Kochmodus</a>
 <a href="#alltag/planen">Mahlzeiten planen</a>
 <a data-live="einstieg/wissen">Fragen aus dem Alltag</a>
 <a data-live="einstieg/ausprobieren">Schneller Vergleich</a>

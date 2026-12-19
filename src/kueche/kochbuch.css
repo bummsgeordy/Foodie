@@ -16,7 +16,7 @@
 #kitchen h3{margin:19px 0 7px;font-size:1.05rem}
 #kitchen small{font-size:.87rem;font-weight:450;color:var(--muted)}
 
-#kitchen .titlebar,#kitchen .counter,#kitchen .graphHead,#kitchen .goalRow,#kitchen #kb-edit,#kitchen .nodeFoot,#kitchen #kb-try,#kitchen #kb-allFacts button,#kitchen .actions,#kitchen .sheetbar,#kitchen .sheetfoot,#kitchen .calculation p,#kitchen .from,#kitchen #kb-breakdown p{display:flex;align-items:center;justify-content:space-between}
+#kitchen .titlebar,#kitchen .counter,#kitchen .graphHead,#kitchen #kb-edit,#kitchen .nodeFoot,#kitchen #kb-try,#kitchen #kb-allFacts button,#kitchen .actions,#kitchen .sheetbar,#kitchen .sheetfoot,#kitchen .calculation p,#kitchen .from,#kitchen #kb-breakdown p{display:flex;align-items:center;justify-content:space-between}
 
 #kitchen .titlebar{padding:24px 0 18px;gap:16px}
 #kitchen .meta{margin-top:5px;color:var(--muted);font-size:1rem}
@@ -31,10 +31,10 @@
 #kitchen .graphHead strong{font-size:1.1rem;letter-spacing:-.02em}
 #kitchen .graphHead strong span{color:#879394;margin-inline:5px}
 #kitchen .graphHead button,#kitchen #kb-edit{gap:7px;font-size:.94rem;white-space:nowrap}
+#kitchen #kb-showIngredients{flex:none}
+#kitchen #kb-scope{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 #kitchen select,#kitchen input:not([type=checkbox]){background:white;border:1px solid #b9c9cc;border-radius:9px;min-height:44px;height:44px;appearance:none;-webkit-appearance:none;padding:7px 10px;font-size:16px;width:100%;color:var(--ink)}
 #kitchen select{padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2310594d' stroke-width='1.8'/%3E%3C/svg%3E") right 8px center/15px no-repeat}
-#kitchen #kb-metric{width:58%;font-weight:680;min-width:0}
-#kitchen .goalRow{gap:8px}
 #kitchen .big{margin:17px 0 3px;color:var(--muted);font-size:.95rem}
 #kitchen .big strong{font-size:2rem;color:var(--green);padding-right:4px}
 #kitchen .ref{color:#475953;font-size:.92rem}
@@ -129,10 +129,9 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 
 #kitchen .workspace{display:flex;flex-direction:column;align-items:stretch}
 #kitchen .titlebar{padding:16px 0}
-#kitchen #kb-goal{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:8px 20px;padding:12px 17px}
-#kitchen .goalRow{gap:5px;flex-wrap:wrap}
-#kitchen .goalRow #kb-metric{width:100%}
-#kitchen .goalRow #kb-edit{font-size:.9rem;min-height:36px}
+#kitchen #kb-goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:12px 17px}
+#kitchen #kb-edit{font-size:.9rem;align-self:start}
+#kitchen #kb-result:has(+[hidden]){grid-column:1/-1}
 #kitchen #kb-result .big{margin:0}
 #kitchen #kb-try{margin:0;grid-column:1/-1;padding-top:5px}
 #kitchen .meter{margin:8px 0 6px}
@@ -152,11 +151,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .counter span{font-size:.95rem}
 #kitchen .counter button{width:39px;min-height:42px}
 #kitchen .counter .people{display:none}
-#kitchen #kb-goal{gap:5px 12px;padding:10px 12px 4px;border-radius:12px;grid-template-columns:minmax(130px,38%) minmax(0,1fr)}
-#kitchen .goalRow{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
-#kitchen #kb-edit{justify-content:center;min-height:38px;gap:5px}
-#kitchen .goalRow #kb-edit{min-height:40px}
-#kitchen #kb-metric{height:44px;font-size:16px;padding-inline:10px 23px;background-position:right 5px center}
+#kitchen #kb-goal{gap:5px 12px;padding:10px 12px 4px;border-radius:12px}
 #kitchen .big{font-size:.85rem;line-height:1.3}#kitchen .big strong{font-size:1.18rem;line-height:1.15}
 #kitchen .ref,#kitchen .status,#kitchen .daily{font-size:.81rem;line-height:1.28;margin-top:3px}
 #kitchen #kb-try{font-size:.86rem;gap:4px;line-height:1.22;margin-top:0;min-height:43px;padding-top:2px}
@@ -193,7 +188,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 
 #kitchen .meta{font-size:.79rem}
 #kitchen .counter button{width:36px}
-#kitchen #kb-goal{padding-inline:10px;column-gap:10px;grid-template-columns:126px minmax(0,1fr)}
+#kitchen #kb-goal{padding-inline:10px;column-gap:10px}
 #kitchen .node{padding-inline:8px;column-gap:6px}
 #kitchen .nodeArt,#kitchen .pan .nodeArt{width:35px}
 #kitchen .nodeMain strong,#kitchen .pan .nodeMain strong{font-size:.94rem}
@@ -206,7 +201,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .node{padding-inline:6px;column-gap:4px}
 #kitchen .rice .nodeArt,#kitchen .bowl .nodeArt{width:39px}
 #kitchen .graphHead strong,#kitchen .graphHead button{font-size:.82rem}
-#kitchen #kb-goal{grid-template-columns:114px minmax(0,1fr)}
 #kitchen #kb-edit{font-size:.82rem}
 #kitchen #kb-try{font-size:.8rem}
 #kitchen .two{grid-template-columns:1fr;gap:0}
@@ -232,7 +226,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-delta{display:flex;justify-content:space-between;align-items:center;gap:3px 8px;flex-wrap:wrap;font-size:.88rem;color:var(--green);grid-column:1/-1}
 #kitchen #kb-sheet:focus{outline:none}
 #kitchen #kb-sheet{scroll-padding:58px 0 135px}
-#kitchen #kb-metric{background-position:right 5px center;padding-right:24px}
 @media(min-width:981px) and (max-width:1110px){
 #kitchen #kb-goal{padding-inline:13px}
 }
@@ -249,7 +242,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .nodeFoot{flex-wrap:wrap}
 #kitchen .sauce .nodeText,#kitchen .tofu .nodeText{line-height:1.24}
 #kitchen #kb-delta{font-size:.82rem}
-#kitchen #kb-metric:has(option:is([value="carbs"],[value="sat"]):checked){font-size:.86rem;padding-inline:5px 19px;background-position:right 2px center}
 }
 @media(max-width:374px){
 #kitchen .counter .people{font-size:0}
@@ -257,8 +249,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .counter button{width:32px}
 #kitchen .nodeFoot{gap:4px}
 #kitchen .titlebar .meta{max-width:none}
-#kitchen #kb-goal:has(option[value="carbs"]:checked){grid-template-columns:125px minmax(0,1fr)}
-#kitchen #kb-metric:has(option:is([value="carbs"],[value="sat"]):checked){font-size:.82rem}
 #kitchen .graphHead strong span{margin-inline:0}
 }
 @media(max-height:500px){
@@ -287,8 +277,16 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbTools{justify-content:space-between;gap:6px}
 #kitchen .titlebar{padding:0 0 14px}
 #kitchen #kb-transfer{background:var(--soft);border-radius:8px;margin:0 0 10px;padding:8px 12px}
-#kitchen .kbFilter{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:10px;padding:12px 0 17px}
-#kitchen .kbFilter label{min-width:0;margin:0;font-size:.9rem;font-weight:580}
+#kitchen .kbFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0 17px}
+#kitchen .kbFilter label:not(.quantity),#kitchen .kbDeviceFilter{min-width:0;margin:0;font-size:.9rem;font-weight:580}
+#kitchen .kbDeviceFilter{grid-column:1/-1}
+#kitchen .kbDevices,#kitchen #kb-device{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+#kitchen .kbCard .kbDevices{margin:6px 0}
+#kitchen .kbDevice,#kitchen #kb-device button{display:inline-flex;align-items:center;gap:5px;background:var(--pale);color:var(--copy);border-radius:7px;line-height:1.25}
+#kitchen .kbDevice{font-size:.8rem;font-weight:550;padding:4px 7px}
+#kitchen .kbDevice svg,#kitchen #kb-device svg{width:1.22em;height:1.22em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#kitchen #kb-device button{padding:6px 10px;border:1px solid var(--line);font-size:.87rem}
+#kitchen #kb-device [aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 #kitchen #kb-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 #kitchen .kbCard{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:16px;padding:18px 0;text-decoration:none;border-top:1px solid var(--line);font-size:.95rem;line-height:1.35;color:var(--copy)}
 #kitchen .kbCard:hover strong{text-decoration:underline;color:var(--green)}
@@ -338,16 +336,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-alert{display:block;padding-inline:15px;font-weight:700;color:var(--rust)}
 #kitchen .sheetfoot{display:grid}
 #kitchen #kb-quantities select{margin-top:12px}
-#kitchen #kb-metric{height:44px}
-#kitchen #kb-metric:has(option[value="sat"]:checked){font-size:.82rem;padding-left:4px;padding-right:20px}
 @media(max-width:980px){
- #kitchen .kbFilter{grid-template-columns:repeat(4,minmax(0,1fr))}
- #kitchen .kbFilter label:first-child{grid-column:1/-1}
  #kitchen .kbCard{grid-template-columns:54px 1fr auto;gap:10px}
  #kitchen #kb-result{min-width:0}
 }
 @media(max-width:720px){
- #kitchen .kbFilter{grid-template-columns:1fr 1fr;padding-block:6px 12px}
+ #kitchen .kbFilter{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding-block:6px 12px}
+ #kitchen .kbFilter label:last-of-type{grid-column:1/-1}
  #kitchen #kb-list{grid-template-columns:minmax(0,1fr)}
  #kitchen .kbCard{gap:10px;padding-block:14px;font-size:.9rem;grid-template-columns:52px 1fr auto}
  #kitchen .kbCard strong{font-size:1.01rem}
@@ -365,7 +360,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .nodeMain strong{hyphens:auto;overflow-wrap:anywhere}
  #kitchen .side .nodeMain strong,#kitchen .tofu .nodeMain strong{font-size:.9rem}
  #kitchen dialog table{font-size:.84rem}
- #kitchen #kb-goal:has(option:is([value="carbs"],[value="sat"]):checked){grid-template-columns:minmax(132px,40%) minmax(0,1fr)}
 }
 @media(max-width:360px){
  #kitchen .kbFilter select{padding-inline:5px 22px;background-position:right 3px center}
@@ -387,18 +381,25 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-modes{display:flex;grid-column:1/-1;border-bottom:1px solid #cadfd6;margin:0 0 7px;gap:14px}
 #kitchen #kb-modes button{flex:1;min-height:42px;font-size:.93rem;border-radius:0;color:var(--copy);border-bottom:3px solid transparent}
 #kitchen #kb-modes [aria-pressed=true]{color:var(--green);border-bottom-color:currentColor}
-#kitchen #kb-goal{padding-top:2px}
-#kitchen #kb-goal.financial .goalRow{justify-content:flex-end}
+#kitchen #kb-goal{padding-top:2px;container-type:inline-size}
+#kitchen #kb-metric{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;padding-bottom:7px;border-bottom:1px solid #cadfd6;margin-bottom:5px}
+#kitchen #kb-metric button{min-height:40px;border-radius:6px;padding:3px;font-size:.85rem;line-height:1.2;color:var(--copy);overflow-wrap:anywhere;hyphens:auto}
+#kitchen #kb-metric [aria-pressed=true]{color:var(--green);background:white;box-shadow:inset 0 -3px currentColor}
+@container(min-width:31rem){
+ #kitchen #kb-metric{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container(min-width:45rem){
+ #kitchen #kb-metric{display:flex}
+ #kitchen #kb-metric button{flex:1 0 auto}
+}
 #kitchen #kb-reason{font-size:.86rem;line-height:1.35;grid-column:1/-1;margin-block:7px}
 #kitchen .meter{width:100%;overflow:visible}
 #kitchen .meter i,#kitchen .meter b{min-width:0}
 #kitchen #kb-step label.kbCheck{display:flex;align-items:center;margin:10px 0}
-#kitchen #kb-meta{margin:0;padding:0;text-align:left;background:none}
+#kitchen #kb-meta{display:block;margin:0;padding:0;text-align:left;background:none}
 #kitchen #kb-contents td,#kitchen #kb-contents th{white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 #kitchen .kbSearch{display:flex;gap:10px}
 #kitchen #kb-filterToggle{display:none}
-#kitchen .kbFilter{grid-template-columns:repeat(4,minmax(0,1fr))}
-#kitchen .kbFilter label:first-child{grid-column:auto}
 #kitchen #kb-try,#kitchen #kb-allFacts button{border-radius:0}
 #kitchen #kb-try{padding-bottom:6px}
 #kitchen #kb-try b{font-size:.9em}
@@ -408,7 +409,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbTimer button{min-width:28px}
 #kitchen #kb-parts{margin-top:5px}
 #kitchen #kb-sources p{overflow-wrap:anywhere}
-#kitchen #kb-page #kb-goal.financial{grid-template-columns:minmax(0,1fr) auto}
 @media(min-width:981px){
  #kitchen .kbSearch input{max-width:500px}
  #kitchen .kbTools,#kitchen .titlebar{display:inline-flex!important;width:49%;vertical-align:middle;gap:8px;margin:9px 0 15px;padding:0}
@@ -416,10 +416,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .titlebar{width:50%}
 }
 @media(max-width:980px){
- #kitchen #kb-goal.financial #kb-result{grid-area:2/1}
- #kitchen #kb-goal.financial .goalRow{grid-area:2/2}
- #kitchen #kb-goal.financial .goalRow:has([hidden]+[hidden]){display:none}
- #kitchen .kbFilter{grid-template-columns:1fr 1fr}
  #kitchen #kb-filterToggle{display:block;flex-shrink:0;padding-inline:15px;border:1px solid #bccfca;border-radius:8px}
  #kitchen .kbFilter:not(.expanded){display:none}
  #kitchen .kbSearch{margin:10px 0}

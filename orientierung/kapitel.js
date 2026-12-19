@@ -344,7 +344,7 @@ const gruppen={
    "Rezepte",
    "Kochmodus & Zutaten",
    [
-    ["kochbuch","Rezepte mit Kochmodus","Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."],
+    ["kochbuch","Rezepte","Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."],
     [
      "@mahlzeiten",
      "15 Rezeptvarianten",

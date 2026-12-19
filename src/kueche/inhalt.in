@@ -8,8 +8,8 @@
 <div class="kbFilter" id="kb-filters">
 <label>Mahlzeit<select id="kb-type"></select></label>
 <label>Gesamtzeit<select id="kb-time"><option value="">Beliebig</option><option value="10">Bis 10 Min.</option><option value="20">Bis 20 Min.</option><option value="30">Bis 30 Min.</option><option value="45">Bis 45 Min.</option><option value="60">Bis 60 Min.</option></select></label>
-<label>Küchengerät<select id="kb-device"></select></label>
 <label>Schwerpunkt<select id="kb-focus"></select></label>
+<div class="kbDeviceFilter"><span id="kb-deviceLabel">Rezepte mit diesem Küchengerät</span><div id="kb-device" role="group" aria-labelledby="kb-deviceLabel"></div></div>
 </div>
 <div class="graphHead" id="kb-match" hidden><strong id="kb-results" role="status"></strong><button id="kb-clear">Filter löschen</button></div>
 <div id="kb-list" role="region" aria-labelledby="kb-listHeading"></div>
@@ -23,12 +23,14 @@
 <div class="workspace">
 <section id="kb-goal" aria-label="Wert und Ziel">
  <div id="kb-modes" role="group" aria-label="Was möchtest du im Ablauf sehen?"><button data-mode="nutrition">Nährwerte</button><button data-mode="price">Kosten</button><button data-mode="co2">Klima</button></div>
- <div class="goalRow"><select id="kb-metric" aria-label="Wert im Ablaufdiagramm"></select><button id="kb-edit" aria-haspopup="dialog">Ziel ändern ✎</button></div>
+ <div id="kb-metric" role="group" aria-label="Nährwert im Ablaufdiagramm"></div>
  <div id="kb-result" aria-live="polite" aria-atomic="true"></div>
+ <button id="kb-edit" aria-haspopup="dialog">Ziel ändern ✎</button>
  <p id="kb-reason" class="hint" hidden></p>
  <button id="kb-try" aria-haspopup="dialog"></button>
 </section>
 <div class="canvas">
+ <section id="kb-choices" aria-label="Varianten vergleichen"></section>
  <section aria-label="Ablaufdiagramm">
  <div class="graphHead"><strong id="kb-scope"></strong><button id="kb-showIngredients">Zutatenliste ↓</button></div>
  <div id="kb-graph"><svg id="kb-edges" aria-hidden="true"></svg></div>
@@ -54,6 +56,7 @@
  <div class="kbLinks" id="kb-links"></div>
  <details id="kb-proof"><summary>Quellen und Berechnung</summary>
  <p id="kb-template" hidden></p>
+ <p id="kb-variantSources" hidden></p>
  <p>Wir rechnen je Zutat mit dem Wert für 100 g oder 100 ml, multipliziert mit der verwendeten Menge und geteilt durch 100 und die Portionszahl. Erst die Anzeige wird gerundet. Salz aus Natrium gemäß <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">LMIV, Anhang I</a>. „Zucker“ umfasst auch natürlich enthaltenen Zucker.</p>
  <p>Bei jedem Pfeil fließen die bisherigen Werte einmal in die Summe ein. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
  <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>

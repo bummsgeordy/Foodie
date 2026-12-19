@@ -370,9 +370,17 @@ for(const a of shadow.querySelectorAll('a[href^="https://"]')){
  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener'}
 }
 
+window.cookHeading=name=>{
+ if(!foodLocation.hash.startsWith('#kochbuch/'))return;
+ document.querySelector('#kochbuch h1').textContent=name;
+ const leaf=$('trail').querySelector('span');
+ if(leaf)leaf.textContent=name;
+ document.title=name+' · Foodie';
+ sizeHeader();
+};
 function markPrimary(view){
  for(const a of shadow.querySelectorAll('.links a,.footerNav a')){
-  if(a.dataset.route===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if((a.dataset.live||a.dataset.route)===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
 }
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
@@ -384,7 +392,7 @@ function paintPath(links,title,section){
   const a=document.createElement('a');
   a.href=tool?site(key):guideURL(key);
   a.textContent=text;
-  const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag',kochbuch:'Alle Rezepte'})[key];
+  const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag',kochbuch:'Rezepte'})[key];
   if(short){a.dataset.short=short;a.setAttribute('aria-label',text)}
   trail.append(a);
  }
@@ -407,7 +415,7 @@ function paintPath(links,title,section){
    a.title='Zurück zu '+previousTitle;
   }else a.removeAttribute('href');
  }
- $('back').hidden=!previous&&!links.length;
+ $('back').hidden=!previous&&!links.length&&!header.classList.contains('toolPage');
 }
 // Der Sprung zu den Belegen bewahrt die Eingaben und die Lesestelle.
 const evidence=$('evidenceJump');
@@ -578,7 +586,7 @@ function detailPage(id,part){
  const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
  const chapter=katalog.groups[g]?.k;
  const list=history.state?.list;
- const view=r?.project?'quellen':chapter==='alltag'?'alltag':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
+ const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':chapter==='alltag'?'alltag':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
  markPrimary(view);
@@ -587,8 +595,8 @@ function detailPage(id,part){
   else a.removeAttribute('aria-current');
  }
  showTabs(chapter||view,g);
- const parents=[[view,titles[view]]];
- if(chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
+ const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
+ if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
  if(chapter&&id!=='kochbuch')parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
  if(id==='abnehmen')katalog.weightView(part);

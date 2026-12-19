@@ -1,0 +1,39 @@
+{
+  "brownrice": {
+    "name": "Vollkornreis, trocken",
+    "unit": "g",
+    "kcal": 360,
+    "protein": 8.384,
+    "fat": 2.7,
+    "carbs": 73.43,
+    "salt": 0.009765,
+    "sat": 0.4751,
+    "sugar": 0.73,
+    "fiber": 4,
+    "source": "BLS 4.0 · C351000 · Reis unpoliert, roh · Max Rubner-Institut 2025 · CC BY 4.0",
+    "url": "https://blsdb.de/food?foodId=37985",
+    "price": 2.35,
+    "priceNote": "dm · dmBio Langkornreis Vollkorn, 1 kg für 2,35 € · geprüft am 19.12.2026",
+    "priceUrl": "https://www.dm.de/p/d/1454785/dmbio-langkornreis-vollkorn",
+    "co2": 3.1,
+    "proxy": "Reis allgemein (ifeu 2020, Tabelle 4, Nr. 22)"
+  },
+  "quinoa": {
+    "name": "Quinoa, trocken",
+    "unit": "g",
+    "kcal": 361,
+    "protein": 12.56,
+    "fat": 6.29,
+    "carbs": 59.65,
+    "salt": 0.0088,
+    "sat": 0.643,
+    "sugar": 1.75005,
+    "fiber": 7.6,
+    "source": "BLS 4.0 · C118000 · Quinoa weiß, roh · Max Rubner-Institut 2025 · CC BY 4.0",
+    "url": "https://blsdb.de/food?foodId=38115",
+    "price": 5.7,
+    "priceNote": "dm · dmBio Quinoa weiß, 500 g für 2,85 € · geprüft am 19.12.2026",
+    "priceUrl": "https://www.dm.de/p/d/1570746/dmbio-quinoa",
+    "co2": null
+  }
+}
