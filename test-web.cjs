@@ -817,7 +817,105 @@ for(const a of targets){
  if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
 }
 firstVisit.close();
+// Echte Verlaufseinträge statt direkter Hashwechsel. Auch zwei Besuche
+// in derselben Ansicht müssen unabhängig voneinander erhalten bleiben.
+{
+ const visit=openSite(root+paths.ersatz+'#drinks'),doc=visit.document;
+ const by=id=>doc.getElementById(id),one=selector=>doc.querySelector(selector);
+ const jump=by('orientation').shadowRoot.getElementById('evidenceJump');
+ const enter=path=>{
+  const a=doc.createElement('a');
+  a.href=root+path;doc.body.append(a);a.click();a.remove();
+ };
+ const change=(selector,value,type='change')=>{
+  const el=one(selector);
+  el.value=value;
+  el.dispatchEvent(new visit.Event(type,{bubbles:true}));
+ };
+ const fields=(...ids)=>ids.map(id=>by(id).value);
+ const travel=direction=>new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(new Error('Kein popstate für '+direction)),2000);
+  visit.addEventListener('popstate',()=>{clearTimeout(timer);resolve()},{once:true});
+  visit.history[direction]();
+ });
+ change('#fxReplace',1,'input');change('#fxEqual',150,'input');
+ one('#fxNutrients [data-values]').click();jump.click();
+ one('#ersatz .fxSources a[href*="quellen.html"]').click();
+ assert(!by('quellen').hidden);
+ await travel('back');
+ assert.deepEqual(fields('fxReplace','fxEqual'),['1','150']);
+ assert.equal(by('fxAmount').textContent,'300 g');
+ assert.equal(one('#fxNutrients [data-values]').getAttribute('aria-expanded'),'true');
+ assert.match(jump.textContent,/Zum Text/);
+ assert(!('form' in visit.history.state));
+ enter(paths.portionen);
+ change('#pfMass',180);change('#portionFirst',38867);change('#pfTo',37935);
+ by('pfEnvironment').click();by('pfMore').click();one('#pfMatrix [data-pfsort=water]').click();
+ const sortBefore=by('pfStatus').textContent;
+ change('#pfGroup','brot');change('#pfMass',50);change('#portionFirst',38277);change('#pfTo',43318);
+ by('pfAll').click();
+ const portions=()=>fields('pfGroup','pfMass','portionFirst','pfTo');
+ await travel('back');
+ assert.deepEqual(portions(),['haupt','180','38867','37935']);
+ assert.equal(by('pfStatus').textContent,sortBefore);
+ assert.equal(by('pfEnvironment').getAttribute('aria-pressed'),'true');
+ await travel('forward');
+ assert.deepEqual(portions(),['brot','50','38277','43318']);
+ one('#portionen .otherBasis a').click();
+ assert.deepEqual(fields('pick0','pick1','target'),['38277','43318','20']);
+ assert.equal(by('compareResult').children.length,2);
+ by('lineToggle2').click();
+ assert.equal(by('compareResult').children.length,3);
+ by('lineToggle2').click();
+ assert.equal(by('compareResult').children.length,2);
+ await travel('back');
+ by('pfAmounts').click();
+ assert.deepEqual(fields('swapSel0','swapM0','swapSel1','swapM1'),['38277','50','43318','50']);
+ enter(paths.visualisierungen+'#proteinmix');
+ by('vxToggle').click();
+ change('#vxFilters [data-v=first]',37919);change('#vxFilters [data-v=x]',70,'input');
+ assert.equal(by('vxContinue').href,one('#vxMore a[href*="proteinqualitaet"]').href);
+ by('vxContinue').click();
+ const mix=()=>fields('aaSel0','aaM0','aaSel1','aaM1');
+ assert.deepEqual(mix(),['37919','70','38575','30']);
+ change('#aaM0',83,'input');
+ const summary=one('#mix .selectedResult');
+ assert(!summary.hidden);assert.match(summary.textContent,/83 g.*trocken.*30 g.*trocken/);
+ summary.click();assert.equal(doc.activeElement.id,'aaResult');
+ await travel('back');
+ assert.equal(by('vxToggle').getAttribute('aria-expanded'),'true');
+ assert.equal(one('#vxFilters [data-v=x]').value,'70');
+ await travel('forward');
+ assert.deepEqual(mix(),['37919','83','38575','30']);
+ await travel('back');
+ by('vxContinue').click();
+ assert.deepEqual(mix(),['37919','70','38575','30']);
+ enter(paths.visualisierungen+'#umweltwert');
+ by('vxToggle').click();
+ change('#vxFilters [data-v=m]',100);
+ by('detail').showModal??=function(){this.open=true};
+ by('detail').close??=function(){this.open=false};
+ one('#vxResult [data-vfood="40199"]').click();
+ assert.match(one('#detail .detailClimate').textContent,/100 g.*AGRIBALYSE.*182,0 g CO₂e.*ifeu.*250,0 g CO₂e/s);
+ one('#content [data-close]').click();
+ assert.equal(one('#vxFilters [data-v=m]').value,'100');
+ by('vxContinue').click();
+ assert.deepEqual(portions(),['haupt','100','37935','40199']);
+ assert.equal(by('pfEnvironment').getAttribute('aria-pressed'),'true');
+ enter(paths.vergleich+'?paar=37935,40199');
+ one('#compareResult [data-info="40199"]').click();
+ assert.match(one('#detail .detailClimate').textContent,/ifeu.*Deutschland.*AGRIBALYSE.*Frankreich/s);
+ one('#content [data-close]').click();
+ enter(paths.mix+'?mischung=37919,100,38575,0');
+ assert.deepEqual(mix(),['37919','100','38575','0']);
+ visit.close();
+ const invalid=openSite(root+paths.mix+'?mischung=99999,70,38575,30');
+ assert(invalid.document.querySelector('#mix .selectedResult').hidden);
+ assert.deepEqual(['aaM0','aaM1'].map(id=>invalid.document.getElementById(id).value),['55','70']);
+ invalid.close();
+}
+
 if(errors.length)throw errors[0];
-console.log('OK · 34 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten und Rechner.');
+console.log('OK · 34 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

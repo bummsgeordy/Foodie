@@ -263,3 +263,15 @@ body.hasGuide{background:#fff;color:#27323b}
 .staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
 .staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
 .staticFooter .footerInfo a{display:block;padding-block:5px}
+
+/* Im Datenfenster passen Modell, Land und Klimawert auch in schmale Zeilen. */
+#detail .detailClimate{margin:12px 0;padding:12px 14px;background:var(--food-pale);border-radius:12px;line-height:1.35}
+#detail .detailClimate>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--food-line);font-size:.92rem;overflow-wrap:anywhere}
+#detail .detailClimate a{display:flex;flex-direction:column;justify-content:center;min-height:44px;text-underline-offset:3px}
+#detail .detailClimate span span{display:block}
+#detail .detailClimate b{text-align:right;font-variant-numeric:tabular-nums}
+#detail .detailClimate small{display:block;margin-top:6px;color:var(--food-muted);line-height:1.42}
+@media(max-width:390px){
+ #detail{padding:16px}
+ #detail .detailClimate{padding:10px}
+}

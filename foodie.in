@@ -324,8 +324,9 @@ main{padding-top:22px}
 #vergleich i{font-style:normal;font-size:1.1rem;line-height:1;color:var(--series)}
 .curveSwitch[aria-pressed=true]{background:var(--series)}
 #vergleich .curveSwitch[aria-pressed=true] i{color:#fff}
-#vergleich .curveSwitch[aria-pressed=false] i{opacity:.55}
-.curveSwitch[aria-pressed=false]{border-style:dashed}
+#vergleich .curveSwitch[aria-pressed=false] i{font-size:.82rem}
+#vergleich .curveSwitch[aria-pressed=false]{border-style:dashed;display:flex;flex-direction:column;align-items:center;gap:2px}
+#vergleich .curveSwitch[aria-pressed=false]::after{content:"Aus";font-size:.77rem;line-height:1;color:var(--ink)}
 .targetControls{display:grid;grid-template-columns:auto minmax(100px,1fr) auto;align-items:center;gap:20px;margin-block:18px;background:#edf5ee;border-radius:14px;padding:13px 18px}
 .targetControls label{margin:0;line-height:1.25}
 .aimLabel{font-size:.97rem}
@@ -1345,7 +1346,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="vxtop"><a class="vxHome" href="#visualisierungen">← Alle Grafiken</a><div class="vxnav"><a id="vxBack" aria-label="Vorige Grafik">←</a><select id="vxPick" aria-label="Grafik auswählen"></select><a id="vxNext" aria-label="Nächste Grafik">→</a></div></div>
 <div class="vxbox">
  <div class="vxintro"><div class="eyebrow" id="vxTopic"></div><h2 id="vxTitle"></h2><p id="vxHint"></p><div id="vxLead" class="readAnswer" role="status"></div><button type="button" class="link" id="toGraph">Zur Grafik ↓</button></div>
- <aside class="vxcontrols"><button id="vxToggle" aria-expanded="false" aria-controls="vxFilters">Auswahl und Einstellungen ＋</button><div id="vxFilters"></div><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
+ <aside class="vxcontrols"><button id="vxToggle" aria-expanded="false" aria-controls="vxFilters">Auswahl und Einstellungen ＋</button><div id="vxFilters"></div><a id="vxContinue" hidden></a><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
  <div class="vxmain"><div class="vxanswer" id="vxWhy"></div><div id="vxResult" tabindex="-1"></div><p id="vxReading"></p><p class="fine" id="vxMore"></p><button id="graphTop" type="button" class="link">Auswahl ändern ↑</button></div>
 </div>
 </div></section>
@@ -1610,7 +1611,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="otherBasis"><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></p>
 <div class="panel padded curvesBox">
 <div class="pickTop"><label>Beispiele aus einer Gruppe<select id="pickPreset" aria-label="Beispielgruppe"></select></label>
-<div class="pickGuide">Linien einzeln ein- oder ausblenden, um kleine Unterschiede zu sehen.</div></div>
+<div class="pickGuide">Tippe auf ein Symbol, um die Zutat im Diagramm und im Ergebnis ein- oder auszublenden.</div></div>
 <div id="triplet"></div>
 <div class="targetControls">
  <label for="target" class="aimLabel">Proteinziel <strong id="targetValue"></strong></label>
@@ -1648,7 +1649,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  </div>
  <div id="pfDelta" role="status"></div>
  <div id="pfHint"></div>
- <p class="fine"><a href="#tausch">Unterschiedliche Mengen wählen</a></p>
+ <p class="fine"><a id="pfAmounts" href="#tausch">Unterschiedliche Mengen wählen</a></p>
 </div>
 <div class="panel profilePanel">
  <div class="readBar"><h2>Alle Zutaten der Gruppe</h2><button type="button" class="moreValues" id="pfMore" aria-controls="pfMatrix" aria-expanded="false">Alle Werte</button></div>
@@ -1894,6 +1895,7 @@ const portionGroups = {
 function isSpreadPair(id1,id2){
  return (id1===38277&&id2===43318)||(id1===43318&&id2===38277);
 }
+const frenchURL=code=>'https://agribalyse.ademe.fr/app/aliments/'+code;
 const footprintFR = {
   "1":{"name":"Räuchertofu","code":"20912","label":"Tofu fumé, préemballé","prep":"Poêle","dqr":2.01,"ef":0.206,"c":2.13,"water":1.11,"eut":0.000517,"mj":30.8,"note":"Räuchertofu allgemein, kein Markenprofil"},
   "6":{"name":"Tempeh","code":"20917","label":"Tempeh","prep":"Pas de préparation","dqr":2.78,"ef":0.2,"c":2.37,"water":1.18,"eut":0.000387,"mj":35.6,"note":"Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell"},
@@ -2598,16 +2600,19 @@ function compare(){
  const arr=[0,1,2].map(i=>find($('pick'+i).value));
  for(const k of ['energy','carbon'])drawCurve(arr,k,t,max);
  const shown=arr.filter((f,i)=>curveOn[i]),notices=[];
+ window.foodResultLink?.('vergleich',shown.map(f=>f.n).join(' und ')+' · je '+t+' g Eiweiß');
  $('targetSummary').innerHTML='<strong>Für '+t+' g Eiweiß</strong>'+shown.map(f=>'<span>'+f.n+' · <b>'+amount(100*t/f.p,0)+' '+f.unit+'</b> · '+amount(t*f.e/f.p,0)+' kcal</span>').join('')+'<small>Rechenmengen, teils deutlich größer als übliche Portionen.</small>';
  if(shown.some(f=>f.c==null))notices.push('Ohne deutschen ifeu-Wert in der Kurve · '+shown.filter(f=>f.c==null).map(f=>f.n).join(', ')+'.');
+ if(shown.some(f=>f.id===43318)&&shown.some(f=>f.c!=null))notices.push('Für Hummus stammt der Klimawert aus AGRIBALYSE. Vergleiche ihn nur mit Werten aus demselben Modell.');
  if(['energy','carbon'].some(k=>{const v=shown.map(f=>curveSlope(f,k)).filter(x=>x!=null);return v.length!==new Set(v).size}))notices.push('Identische Werte liegen übereinander. Die Symbole unter der Grafik zeigen die Einzelwerte.');
  $('curveMessage').textContent=notices.join(' ');$('curveMessage').hidden=!notices.length;
  $('compareResult').innerHTML=arr.map((f,i)=>{
+  if(!curveOn[i])return '';
   const m=100*t/f.p;
   return `<div class="curveCard" style="--series:${colors[i]}">
    <button class="nameBtn" data-info="${f.id}" ${m<=20000?'data-portion="'+m.toFixed(5)+'"':''}><i>${curveSigns[i]}</i>${f.n}</button>
    <div><strong>${F(m,0)} ${f.unit}</strong> · ${F(t*f.e/f.p,0)} kcal</div>
-   <div>${f.id===43318?F(m*footprintFR[f.id].c,0)+' g CO₂e (AGRIBALYSE, FR)':f.c==null?'Klimawert fehlt':F(100*t*f.c/f.p,0)+' g CO₂e'+mark(f)} · ca. ${amount(rateOf(f.id)*m/1000,2)} €</div>
+   <div>${f.id===43318?F(m*footprintFR[f.id].c,0)+' g CO₂e (AGRIBALYSE, FR)':f.c==null?'Klimawert fehlt':F(100*t*f.c/f.p,0)+' g CO₂e'+mark(f)+' (ifeu, DE)'} · ca. ${amount(rateOf(f.id)*m/1000,2)} €</div>
    <small>Salz ${f.s==null?'–':F(t*f.s/f.p,2)+' g'} · gesättigte Fettsäuren ${f.f==null?'–':F(t*f.f/f.p,1)+' g'}</small>
    ${m>20000?'<small>Rechenmenge über 20 kg. Die Detailansicht zeigt die Beispielportion.</small>':''}</div>`
  }).join('');
@@ -2710,7 +2715,7 @@ function fishTag(f){
  return f.g==='Fisch'?`<small class="fishTag">EPA und DHA · ${F(f.epa+f.dha,0)} mg / 100 g</small>`:''
 }
 function totals(){const valid=meal.length&&[...$('items').querySelectorAll('input')].every(x=>x.validity.valid);let el=$('sum');if(!valid)el.innerHTML='<p class="fine">'+(meal.length?'Prüfe Mengen (0,1 bis 20.000) und Preise (0 bis 9.999).':'Füge eine Zutat hinzu.')+'</p>';else{
-const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klimabilanz','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':amount(sum(k),d)+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission im deutschen Modell berechenbar. Ohne ifeu-Wert · '+missing.join(', ')+'. '+(meal.some(x=>x.id===43318)?'Hummus separat nach AGRIBALYSE (Frankreich) · '+F(meal.filter(x=>x.id===43318).reduce((v,x)=>v+x.m*footprintFR[x.id].c,0),1)+' g CO₂e. ':'')+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
+const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klima · ifeu','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':amount(sum(k),d)+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission im deutschen Modell berechenbar. Ohne ifeu-Wert · '+missing.join(', ')+'. '+(meal.some(x=>x.id===43318)?'Hummus separat nach AGRIBALYSE (Frankreich) · '+F(meal.filter(x=>x.id===43318).reduce((v,x)=>v+x.m*footprintFR[x.id].c,0),1)+' g CO₂e. ':'')+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
 $('toMeal').hidden=!valid;
 for(const b of document.querySelectorAll('#teller [data-meal]')){
  const example=examples[b.dataset.meal];
@@ -2727,21 +2732,48 @@ $('toMeal').onclick=()=>{
 $('dailyP').oninput=$('dailyK').oninput=totals;
 const tempehHint='Tempeh ist keine verlässliche B₁₂-Quelle.';
 const tofuHint='Bei Tofu variiert der Calciumgehalt je nach Gerinnungsmittel.';
-const foodHint=id=>id===6?tempehHint+' Bei veganer Ernährung ist ein B₁₂-Präparat nötig.':[1,7,37935].includes(id)?tofuHint+(id===37935?' Mit Calciumsulfat kann er höher sein.':' Für dieses Produkt fehlt die Angabe.'):[39114,42372].includes(id)?'Der Klimawert für Pute ist besonders unsicher. Er stammt von Hähnchen.':'';
-function detail(f,portion){
+const foodHint=id=>id===6?tempehHint+' Bei veganer Ernährung ist ein B₁₂-Präparat nötig.':[1,7,37935].includes(id)?tofuHint+(id===37935?' Mit Calciumsulfat kann er höher sein.':' Für dieses Produkt fehlt die Angabe.'):[39114,42372].includes(id)?'Der deutsche ifeu-Klimawert für Pute ist besonders unsicher. Er stammt von Hähnchen.':'';
+// Das Modell der Ausgangsansicht steht zuerst. Beide Werte gelten für
+// dieselbe Menge. Eine fehlende Zuordnung bleibt im jeweiligen Modell offen.
+function climateDetail(f,m,origin,example){
+ const profile=location.hash.split('/')[0]==='#portionen';
+ const fr=footprintFR[f.id];
+ const frenchFirst=profile||origin||f.id===43318;
+ if(!fr||(!frenchFirst&&!fr.code))return null;
+ const frenchName='AGRIBALYSE 3.2 <span>Frankreich</span>',germanName='ifeu <span>Deutschland</span>';
+ const grams=F(m,Number.isInteger(m)?0:origin==='grafik'?1:2)+' '+f.unit;
+ const carbon=fr.code&&fr.c!=null?fr.c*m:null;
+ const digits=profile||origin==='tausch'?0:origin==='flaechen'?2:1;
+ const frenchValue=carbon==null?'Keine Zuordnung':amount(carbon,digits)+' g CO₂e';
+ const germanValue=f.c==null?'Keine Zuordnung':amount(f.c*m,digits)+' g CO₂e'+mark(f);
+ const explanation=carbon!=null&&f.c!=null?'Die Modelle rechnen mit unterschiedlichen Annahmen. Vergleiche Lebensmittel jeweils im selben Modell.':'';
+ const french=`<div><span>${fr.code?link(frenchURL(fr.code),frenchName):frenchName}</span><b>${frenchValue}</b></div>`;
+ const german=`<div><span>${f.c!=null?link(pdf(f.page),germanName):germanName}</span><b>${germanValue}</b></div>`;
+ const html=`<div class="detailClimate">
+  <strong>Klima für ${example?'die Beispielportion · ':''}${grams}</strong>
+  ${frenchFirst?french+german:german+french}
+  ${explanation?'<small>'+explanation+'</small>':''}
+  ${fr.dqr>=3?'<small>AGRIBALYSE · Erhöhte Modellunsicherheit (DQR '+F(fr.dqr,2)+').</small>':''}
+  ${f.proxy&&f.c!=null?'<small>* ifeu · Ersatzwert für „'+f.proxy+'“.</small>':''}
+ </div>`;
+ return {html,summary:frenchFirst?frenchValue+' · AGRIBALYSE, Frankreich':germanValue+' · ifeu, Deutschland'};
+}
+function detail(f,portion,origin){
  const given=Number.isFinite(+portion)&&+portion>=.1&&+portion<=20000;
  const selected=given?+portion:f.m;
  const picked={...f,m:selected,pm:selected*f.p/100,em:selected*f.e/100,cm:f.c==null?null:selected*f.c};
  const spread=f.id===43318?footprintFR[f.id]:null;
- let per='100 '+f.unit,cl=spread?link('https://agribalyse.ademe.fr/app/aliments/'+spread.code,'AGRIBALYSE 3.2 · Frankreich')+' · '+F(spread.c,2)+' kg CO₂e/kg. Separat vom deutschen ifeu-Modell ausgewiesen.':f.c==null?'Keine passende ifeu-Kategorie.':(f.proxy?'Ersatzwert für „'+f.proxy+'“. ':'Passende Lebensmittelgruppe. ')+link(pdf(f.page),'ifeu S. '+f.page);let note=({4:'Mischung mit 33 % Ackerbohnen, Mandeln und Kichererbsen.',8:'Salz unter 0,01 g pro 100 g.',11:'KoRo nennt China als Herkunft und die Niederlande als Verarbeitungsland.',10:'KoRo nennt die USA als Herkunft und Spanien als Verarbeitungsland.',38002:'Ballaststoffgehalt unter der Nachweisgrenze.',12:'Der Aufstrich enthält 23 % weiße Bohnen.',38969:'Calcium und Vitamine zugesetzt. Prüfe die Anreicherung auf der Packung.'})[f.id]||'';
-$('content').innerHTML=`<div class="row"><strong>${f.g}</strong><button class="square" aria-label="Schließen" data-close>${icon('close')}</button></div><h2>${f.n}</h2><p class="muted">${f.orig||'Produktbeispiel'} · je ${per}${f.n.includes('Dose')?', abgetropft':''}</p>
+ const climate=climateDetail(f,selected,origin,!given);
+ const climateSummary=climate?.summary||(f.c==null?'Kein Klimawert bei ifeu':val(picked,'cm')+' g CO₂e · ifeu, Deutschland');
+ let per='100 '+f.unit,cl=spread?link(frenchURL(spread.code),'AGRIBALYSE 3.2 · Frankreich')+' · '+F(spread.c,2)+' kg CO₂e/kg. Separat vom deutschen ifeu-Modell ausgewiesen.':f.c==null?'Keine passende ifeu-Kategorie.':(f.proxy?'Ersatzwert für „'+f.proxy+'“. ':'Passende Lebensmittelgruppe. ')+link(pdf(f.page),'ifeu S. '+f.page);let note=({4:'Mischung mit 33 % Ackerbohnen, Mandeln und Kichererbsen.',8:'Salz unter 0,01 g pro 100 g.',11:'KoRo nennt China als Herkunft und die Niederlande als Verarbeitungsland.',10:'KoRo nennt die USA als Herkunft und Spanien als Verarbeitungsland.',38002:'Ballaststoffgehalt unter der Nachweisgrenze.',12:'Der Aufstrich enthält 23 % weiße Bohnen.',38969:'Calcium und Vitamine zugesetzt. Prüfe die Anreicherung auf der Packung.'})[f.id]||'';
+$('content').innerHTML=`<div class="row"><strong>${f.g}</strong><button class="square" aria-label="Schließen" data-close>${icon('close')}</button></div><h2>${f.n}</h2>${climate?.html||''}<p class="muted">${f.orig||'Produktbeispiel'} · Nährwerte je ${per}${f.n.includes('Dose')?', abgetropft':''}</p>
 ${fishTag(f)}${foodHint(f.id)?'<p class="fine">'+foodHint(f.id)+'</p>':''}${window.pfNote?.(f,selected)||''}${priceDetails(f,selected)}
-${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]} <small>${metrics[k][1].replace(' / 100 g Protein',' / 100 g Protein').replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
+${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]}${isC(k)?' · ifeu':''} <small>${metrics[k][1].replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
 ${dayKey(undefined,true)}${f.cut!=null?`<a href="#fleisch/${f.id}" onclick="$('detail').close()">Portionsgrößen und Zubereitungen ansehen →</a><p class="fine">${cuts[f.cut].sizes} ${cuts[f.cut].ids[0]!==f.id?'Umweltwerte beziehen sich auf das Einkaufsgewicht.':''}</p>`:''}${extrasDetail(f)}<p class="fine">${note} ${[4,5,38570].includes(f.id)?'<b>Bei G6PD-Mangel Ackerbohnen meiden.</b>':''}</p><p class="fine">${link(src(f),f.id===6?'USDA · SR Legacy, ID 174272':f.code?'BLS 4.0 · '+f.code:'Produktangaben')} · ${cl} ${f.land?link(pdf(f.id===37935||f.id===40199||f.id===38236||f.id===37919||f.id===38232||f.id===38205||[38746,41981,39213,43597].includes(f.id)?20:19),'Weitere Umweltwerte'):''}</p>
-<div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal${spread?' · '+F(spread.c*selected,1)+' g CO₂e (Frankreich)':f.c==null?' · Klimawert fehlt':' · '+val(picked,'cm')+' g CO₂e'}</div>
-<div class="flex"><button class="primary" data-add="${f.id}" data-portion="${selected}">${location.hash.split('/')[0]==='#teller'&&meal.some(x=>x.id===f.id)?'Menge erneut hinzufügen':'Zur Mahlzeit'}</button>${f.p?'<button data-compare="'+f.id+'">Vergleichen</button>':''}</div>`;$('detail').showModal()}
+<div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal<br>${climateSummary}</div>
+<div class="flex"><button class="primary" data-add="${f.id}" data-portion="${selected}">${location.hash.split('/')[0]==='#teller'&&meal.some(x=>x.id===f.id)?'Menge erneut hinzufügen':'Zur Mahlzeit'}</button>${f.p?'<button data-compare="'+f.id+'">Vergleichen</button>':''}</div>`;$('detail').showModal();$('detail').scrollTop=0}
 document.addEventListener('click',e=>{let b=e.target.closest('button,[data-row]');if(!b)return;let d=b.dataset;
-if(d.info||d.row)detail(find(d.info||d.row),d.item==null?d.portion:meal[+d.item]?.m);if('close' in d)$('detail').close();
+if(d.info||d.row)detail(find(d.info||d.row),d.item==null?d.portion:meal[+d.item]?.m,d.model);if('close' in d)$('detail').close();
 if(d.compare){$('detail').close();compareSingle(+d.compare);location.hash='vergleich'}
 if(d.add){
  const f=find(d.add),m=+d.portion;
@@ -2818,7 +2850,7 @@ const value=(f,k,m=f.m,unit=true)=>calc(f,k,m)==null?'–':num(calc(f,k,m),k)+(u
 const qty=f=>f.m+' '+f.unit;
 const names={38618:'Cheddar',38277:'Gouda',1:'Taifun Räuchertofu',7:'Taifun Naturtofu',38581:'Sojadrink natur',38969:'Sojadrink angereichert',38236:'Sojagranulat, trocken',38587:'Kartoffeln',38136:'Haferdrink',6:'Tempeh',38605:'Joghurt mit Milchpulver',19:'Dinkelvollkornbrot',38240:'Sojajoghurt',37922:'Vollkornnudeln, trocken'};
 const short=f=>names[f.id]||f.n;
-const chip=(f,title=short(f),m=f.m)=>`<button class="nameBtn" data-info="${f.id}" data-portion="${m}">${title}</button>`;
+const chip=(f,title=short(f),m=f.m,fr=false)=>`<button class="nameBtn" data-info="${f.id}" data-portion="${m}"${fr?' data-model="tausch"':''}>${title}</button>`;
 // Gleiche Vergleichsmengen je Verwendung. Freie Eingaben ändern nur die gewählte Verwendung.
 const extraPortions={
  haupt:[1,7,38648,43896,39116,43119],brot:[7,38141,38681,2,9,12,15,20,43597],
@@ -3075,7 +3107,7 @@ const nutrientAA=[['Histidin',['his'],16],['Isoleucin',['ile'],30],['Leucin',['l
 const hasAminoData=f=>Object.keys(aminos).every(k=>Number.isFinite(f[k]));
 const aaRows=foods.filter(f=>f.p>0&&hasAminoData(f));
 const clean=(input)=>input.validity.valid&&input.value!==''?+input.value:null;
-function savePair(key){
+function savePair(key,remember=true){
  const values=[0,1].flatMap(i=>[+$(key+'Sel'+i).value,clean($(key+'M'+i))]);
  let active;
  for(const button of document.querySelectorAll('#'+key+'Presets button')){
@@ -3084,7 +3116,7 @@ function savePair(key){
   if(match)active=button;
  }
  $(key+'Choice').textContent=active?.textContent||'Eigene Auswahl';
- if(values[1]!=null&&values[3]!=null){storedPairs[key]=values;persist()}
+ if(remember&&values[1]!=null&&values[3]!=null){storedPairs[key]=values;persist()}
 }
 function makePair(key,rows,labels,presets,cb){
  markup(key+'Presets',Object.entries(presets).map(([name,values])=>`<button data-pair="${values.join(',')}">${name}</button>`).join(''));
@@ -3103,9 +3135,9 @@ function makePair(key,rows,labels,presets,cb){
  const ok=Array.isArray(saved)&&saved.length===4&&[0,2].every(i=>rows.some(f=>f.id===saved[i])&&Number.isInteger(saved[i+1])&&inRange(saved[i+1],key==='aa'?0:1,1000));
  loadPair(key,...(ok?saved:Object.values(presets)[0]));
 }
-function loadPair(key,a,x,b,y){
+function loadPair(key,a,x,b,y,remember=true){
  [a,b].forEach((id,i)=>{$(key+'Sel'+i).value=id;$(key+'M'+i).value=[x,y][i];$(key+'U'+i).textContent=find(id).unit});
- ({aa:mix,swap:swap,eco:eco})[key]();savePair(key);
+ ({aa:mix,swap:swap,eco:eco})[key]();savePair(key,remember);
 }
 const pair=key=>[0,1].map(i=>({...find($(key+'Sel'+i).value),m:clean($(key+'M'+i))}));
 const bad='Bitte gültige ganze Mengen bis 1.000 eingeben.';
@@ -3150,16 +3182,17 @@ window.reportMeal=valid=>{
 window.reportMeal(meal.length>0);
 function mix(){
  const fs=pair('aa'),{score,lim,protein,ratios}=amino(fs)||{};
+ window.foodResultLink?.('mix',pairLabel(fs));
  const showCalculation=$('aaResult').querySelector?.('details[open]');
  if(fs.some(f=>f.m==null)||!ratios){markup('aaResult',bad+' Mindestens eine Menge muss positiv sein.');return}
  const co=totalOf(fs,'c');
  const single=fs.map(f=>amino([f]));
  markup('aaResult',`<div class="note"><b>${lim} · ${aaPercent(score)} % des FAO-Musters für ältere Kinder bis Erwachsene</b> je Gramm Protein. ${score<100?'Diese Gruppe liegt am weitesten unter der Referenz.':'Alle neun Gruppen erreichen rechnerisch die Referenz.'} Der Score beschreibt die Zusammensetzung. Die Verdaulichkeit bleibt offen.</div>
  <p class="fine">Die Linie zeigt das FAO-Vergleichsmuster je Gramm Eiweiß. 100 % beziehen sich hier auf das Muster. Den Tagesbedarf kannst du im <a href="#bedarf">Eiweißrechner</a> einordnen.</p>
- <div class="readStats">${[['Protein',F(protein)+' g'],['Leucin',F(totalOf(fs,'leu'),2)+' g'],['Klima',co==null?'–':F(co,0)+' g CO₂e'+(fs.some(f=>f.m&&f.proxy)?'*':'')]].map(([n,v])=>`<div>${n}<strong>${v}</strong></div>`).join('')}</div>
+ <div class="readStats">${[['Protein',F(protein)+' g'],['Leucin',F(totalOf(fs,'leu'),2)+' g'],['Klima · ifeu',co==null?'–':F(co,0)+' g CO₂e'+(fs.some(f=>f.m&&f.proxy)?'*':'')]].map(([n,v])=>`<div>${n}<strong>${v}</strong></div>`).join('')}</div>
  <p class="muted">Niedrigster Wert der Einzelzutaten · ${fs.map((f,i)=>`${f.m?chip(f):short(f)} ${single[i]?aaPercent(single[i].score)+' % ('+single[i].lim+')':'–'}`).join(' · ')}</p>
  ${aaChart(ratios,score)}
- <p class="fine">Strich im Balken = 100 % des FAO-Musters je Gramm Protein. Dieser Wert beschreibt weder den Anteil am Tagesbedarf noch die Aufnahme im Darm. * Klima-Ersatzwert bis zur Kasse. Bei 0 g entfällt die Zutat.</p>
+ <p class="fine">Strich im Balken = 100 % des FAO-Musters je Gramm Protein. Dieser Wert beschreibt weder den Anteil am Tagesbedarf noch die Aufnahme im Darm. Klima für beide Mengen zusammen · ifeu, Deutschland, bis zur Kasse. * Ersatzwert. Bei 0 g entfällt die Zutat.</p>
  ${fs.some(f=>f.id===38570&&f.m)?'<p>Bei G6PD-Mangel Ackerbohnen meiden. '+use('fav','Hinweise des King’s College Hospital')+'</p>':''}
  <details class="fold" ${showCalculation?'open':''}><summary>Mengen und Rechenweg für diese Mischung</summary>
  <p>So wird aus Milligramm ein Prozentwert am Beispiel der knappsten Gruppe <b>${lim}</b>.</p>
@@ -3188,8 +3221,12 @@ function tradeChange(d,unit,digits=1){
  const text=n<.5*10**-digits?'unter '+F(10**-digits,digits):F(n,digits);
  return text+' '+unit+' '+(d<0?'weniger':'mehr');
 }
+function pairLabel(rows,joiner=' + '){
+ return rows.every(f=>f.m!=null)?rows.map(f=>F(f.m,Number.isInteger(f.m)?0:2)+' '+f.unit+' '+f.n).join(joiner):'Mengen prüfen';
+}
 function swap(){
  const [a,b]=pair('swap'),freq=clean($('freq'));
+ window.foodResultLink?.('tausch',pairLabel([a,b],' → '));
  markup('swapMore','');
  $('swapAnnual').hidden=!a.m||!b.m;
  if(!a.m||!b.m){
@@ -3219,7 +3256,7 @@ function swap(){
  <small>${note}</small></div>`:'Bitte wähle eine ganze Zahl von 1 bis 21.');
  const table=ks=>`<div class="flow"><table class="swapT"><thead><tr><th>Pro Tausch</th><th>Bisher</th><th>Neu</th><th>Differenz</th></tr></thead><tbody>${ks.map(k=>`<tr><th scope="row">${specs[k][0]}<small>${specs[k][1]}</small></th><td>${value(fr&&(k==='c'||k==='water')?{...a,proxy:''}:a,k,a.m,false)}${dailyPart(k,calc(a,k))}</td><td>${value(fr&&(k==='c'||k==='water')?{...b,proxy:''}:b,k,b.m,false)}${dailyPart(k,calc(b,k))}</td><td><b>${sign(diff(a,b,k),k)}</b></td></tr>`).join('')}</tbody></table></div>`;
  markup('swapTable',`<h2>Werte pro Tausch</h2>
- <p class="fine">${chip(a,short(a)+' · '+qty(a))} → ${chip(b,short(b)+' · '+qty(b))} · Neu minus bisher${[a,b].some(f=>[4,5,38570].includes(f.id))?' · Bei G6PD-Mangel Ackerbohnen meiden.':''}</p>
+ <p class="fine">${chip(a,short(a)+' · '+qty(a),a.m,fr)} → ${chip(b,short(b)+' · '+qty(b),b.m,fr)} · Neu minus bisher${[a,b].some(f=>[4,5,38570].includes(f.id))?' · Bei G6PD-Mangel Ackerbohnen meiden.':''}</p>
  ${dayKey()}${table(['p','e','c','cost','s','f','b','ca'])}<p class="fine"><a href="#preise">Schätzpreise und eigene Eingaben</a></p>`);
  const basis=fr?'Klima und Wasserknappheit aus AGRIBALYSE, Frankreich. Für Fläche, Phosphatgestein und Primärenergie zeigt Foodie die verfügbaren deutschen ifeu-Werte separat.':'Umweltwerte aus ifeu, Deutschland, bis zur Kasse.';
  markup('swapMore',`<p class="fine">${basis} Wasser ist nach Knappheit gewichtet. Die Primärenergie umfasst nicht erneuerbare Quellen.</p>`+table(['fe','b12','b2','iod','kal','ph','kh','leu','ala','fat','mg','zn','water','land','rock','prim']));
@@ -3756,6 +3793,12 @@ $('cutPrep').onchange=()=>{$('cutGrams').value=find($('cutPrep').value).m;cutDra
 $('cutGrams').oninput=cutDraw;
 $('cutSizes').onclick=e=>{if(e.target.dataset.size){$('cutGrams').value=+e.target.dataset.size;cutDraw()}};
 function openCut(){
+ const form=window.foodReturn?.form;
+ if(form){
+  cutSelect(pickedCut().ids.indexOf(+form.cutPrep),form.cutGrams);
+  if(!form.cutGrams){$('cutGrams').value='';cutDraw()}
+  return;
+ }
  const id=+location.hash.split('/')[1],f=find(id);
  if(f?.cut!=null){
   $('cutFood').value=f.cut;cutSelect(pickedCut().ids.indexOf(id));
@@ -3826,8 +3869,8 @@ function applyPriceFilter(){
 }
 function openPrices(){
  priceSingle=find(location.hash.split('/')[1])?.id;
- if(priceSingle){$('priceQuery').value='';$('priceKind').value=''}
- priceLimit=6;showPriceExample(priceSingle);showPrices()
+ if(priceSingle&&!window.foodReturn){$('priceQuery').value='';$('priceKind').value=''}
+ priceLimit=window.foodReturn?.limit||6;showPriceExample(priceSingle);showPrices()
 }
 $('priceKind').onchange=$('priceQuery').oninput=applyPriceFilter;
 $('priceClear').onclick=()=>{$('priceQuery').value='';$('priceKind').value='';applyPriceFilter()};
@@ -3863,7 +3906,6 @@ const pfFields={
  eut:['Nährstoffeintrag','Süßw.','mg P-Äq.','mg P-Äq.',1,'#785886',-1]
 };
 const pfOverview=['quality','p','d','cost','ef'],pfImpacts=['ef','carbon','water','mj','eut'];
-const frenchURL=code=>'https://agribalyse.ademe.fr/app/aliments/'+code;
 const pfPrep={'Pas de préparation':'ohne weitere Zubereitung','Micro-onde':'Mikrowelle','Poêle':'Pfanne','Réfrigéré chez le consommateur':'zu Hause gekühlt'};
 function pfData(id,m){
  const f=find(id),a=footprintFR[id],aa=amino([{...f,m:100}]);
@@ -3913,7 +3955,7 @@ function renderProfile(){
  markup('pfHint',`<b>Je ${m} g</b><span>${g.hint}${g.ids.includes(38570)?' Bei G6PD-Mangel Ackerbohnen meiden.':''}</span>`);
  const what=pfSort==='name'?'Name':pfFields[pfSort][0]+(pfSort==='p'?' / 100 g':pfSort==='d'?' / 100 kcal':'');
  $('pfStatus').textContent=what+(pfDirection===1?' ↑':' ↓')+' · '+g.ids.length+' Lebensmittel';
- $('pfHelp').textContent='Je '+m+' g · Spaltentitel zum Sortieren antippen.';
+ $('pfHelp').textContent='Je '+m+' g'+(pfEco||pfFull?' · Umweltwerte aus AGRIBALYSE 3.2, Frankreich':'')+' · Spaltentitel zum Sortieren antippen.';
  $('pfMore').textContent=pfFull?'Kurzvergleich':'Alle Werte';
  $('pfMore').setAttribute('aria-expanded',String(pfFull));
  markup('pfMatrix',`<table class="pfTable ${pfFull?'isFull':'isBrief'} ${pfEco?'isEnv':''}" aria-label="${g.label}, jeweils ${m} g, ${pfEco?'Umweltwirkungen':'Protein, Preise und Umwelt'}">
@@ -3940,11 +3982,15 @@ window.pfNote=(f,m)=>{
  const r=pfData(f.id,m);
  return `<div class="priceBrief"><b>Portionsvergleich · ${m} g</b><br>
  ${r.quality!=null?'Aminosäurenscore '+aaPercent(r.quality,0)+' % · niedrigste Gruppe '+r.lim+(r.id===6?' (USDA, Tempeh allgemein)':''):'Aminosäuremuster fehlt'}<br>
- ${r.a.code?link(frenchURL(r.a.code),'Frankreich · AGRIBALYSE 3.2')+' · '+pfFormat(r.ef,'ef')+' µPt'+pfCaution(r)+'<br>'+pfFormat(r.carbon,'carbon')+' g CO₂e · '+pfFormat(r.water,'water')+' l Wasser-Äq. · '+pfFormat(r.mj,'mj')+' MJ fossil · '+pfFormat(r.eut,'eut')+' mg P-Äq.':'Umweltmodell für Frankreich fehlt.'}
- <small>Die nachfolgenden Klimawerte in der Nährwerttabelle gelten für Deutschland (ifeu).</small></div>`
+ ${r.a.code?link(frenchURL(r.a.code),'Frankreich · AGRIBALYSE 3.2')+' · '+pfFormat(r.ef,'ef')+' µPt'+pfCaution(r)+'<br>'+pfFormat(r.water,'water')+' l Wasser-Äq. · '+pfFormat(r.mj,'mj')+' MJ fossil · '+pfFormat(r.eut,'eut')+' mg P-Äq.':'Umweltmodell für Frankreich fehlt.'}
+ </div>`
 };
 function renderPfPair(){
  const m=pfWeight(),a=pfData(+$('portionFirst').value,m),b=pfData(+$('pfTo').value,m);
+ window.foodResultLink?.('portionen',a.name+' und '+b.name+' · je '+m+' g');
+ for(const link of document.querySelectorAll('#portionen .otherBasis a,#portionen .pageTry a'))
+  link.href=transferURL('vergleich','paar',a.id===b.id?null:[a.id,b.id]);
+ $('pfAmounts').href=transferURL('tausch','paar',a.id===b.id?null:[a.id,b.id,m]);
  if(a.id===b.id){markup('pfDelta','Zum Vergleichen bitte zwei verschiedene Zutaten wählen.');return}
  const specs=pfEco?[['ef','Umwelt gesamt','µPt'],['carbon','Klima','g CO₂e'],['water','Wasser','l-Äq.'],['mj','Energie','MJ'],['eut','Süßwasser','mg P-Äq.']]:
   [['protein','Protein','g'],['quality','AAS','%-Punkte'],['cost','Preis','€'],['ef','Umwelt gesamt','µPt']];
@@ -3964,17 +4010,18 @@ function renderPfPair(){
   return '<div><small>'+label+'</small><b>'+result+'</b></div>';
  }).join('');
  const more=specs.map(([k])=>k).filter(k=>!first.includes(k));
- const basis=pfEco?'Wasser nach regionaler Knappheit gewichtet · AGRIBALYSE, Frankreich.':'Zutatenpreise je Portion, geschätzt oder selbst eingetragen.';
+ const basis=pfEco?'AGRIBALYSE 3.2, Frankreich · Wasser nach regionaler Knappheit gewichtet.':'Zutatenpreise je Portion, geschätzt oder selbst eingetragen.';
  markup('pfDelta',`<p><b>${b.name}</b> statt ${a.name} · je ${m} g</p><div class="pfChanges">${changes}</div>
  <p class="fine">${basis}${pfEco&&caution?' Die Umweltdaten sind hier besonders unsicher.':''}</p>
  <details class="fold"><summary>${pfEco?'Weitere Umweltwerte':'Eiweißqualität und Umweltwert'}</summary>
  <div class="pfChanges">${deltas(more)}</div><p>${message}${caution?' † Die Umweltdaten sind hier besonders unsicher.':''}</p>
- <p class="fine">Änderung gegenüber „Bisher“. ${pfEco?'':'AAS vergleicht das Aminosäuremuster mit einem Referenzmuster. '}Der EF-Gesamtwert fasst 16 Umweltwirkungen zusammen. Die Rechenwege stehen unter „Wie die Werte entstehen“.</p></details>`)
+ <p class="fine">Änderung gegenüber „Bisher“. ${pfEco?'':'AAS vergleicht das Aminosäuremuster mit einem Referenzmuster. '}Der EF-Gesamtwert aus AGRIBALYSE 3.2, Frankreich, fasst 16 Umweltwirkungen zusammen. Die Rechenwege stehen unter „Wie die Werte entstehen“.</p></details>`)
 }
 function openProfile(){
+ const saved=window.foodReturn?.profile;
  const key=location.hash.split('/')[1];
  const next=Object.hasOwn(portionGroups,key)?key:'haupt';
- if($('pfGroup').value!==next||!$('pfMass').value){
+ if(saved||$('pfGroup').value!==next||!$('pfMass').value){
   $('pfGroup').value=next;
   const g=pfGroup();
   markup('pfMass',g.sizes.map(m=>`<option value="${m}">${m} g${m===g.m?' · übliche Menge':''}</option>`).join(''));
@@ -3983,13 +4030,19 @@ function openProfile(){
   markup('portionFirst',items);markup('pfTo',items);
   $('portionFirst').value=g.pair[0];$('pfTo').value=g.pair[1]
  }
+ if(saved){
+  ({pfEco,pfFull,pfSort,pfDirection}=saved);
+  for(const field of ['pfMass','portionFirst','pfTo'])$(field).value=window.foodReturn.form[field];
+ }
  renderProfile()
 }
 markup('pfGroup',Object.entries(portionGroups).map(([k,g])=>`<option value="${k}">${g.label}</option>`).join(''));
 $('pfGroup').onchange=()=>{
- const id=$('pfGroup').value;$('pfMass').value='';
- location.hash='portionen/'+id;
- openProfile()
+ const id=$('pfGroup').value;
+ // Bis zum Seitenwechsel gehören Menge und Zutaten noch zur bisherigen Gruppe.
+ const old=location.hash.split('/')[1];
+ $('pfGroup').value=Object.hasOwn(portionGroups,old)?old:'haupt';
+ location.hash='portionen/'+id
 };
 $('pfMass').onchange=renderProfile;
 $('portionFirst').onchange=$('pfTo').onchange=renderPfPair;
@@ -4015,6 +4068,62 @@ $('pfMatrix').onclick=e=>{
 };
 
 
+
+// Übergaben enthalten nur Lebensmittel und die Bezugsgröße der konkreten Auswahl.
+function transferURL(path,key,values){
+ if(typeof urlOf!=='function')return '#'+path;
+ const url=urlOf('#'+path);
+ if(values)url.searchParams.set(key,values.join(','));
+ return url.href;
+}
+window.foodTransfer=()=>{
+ if(!location.search)return;
+ const [id,group,extra]=location.hash.slice(1).split('/');
+ const key={mix:'mischung',portionen:'vergleich',vergleich:'paar',tausch:'paar'}[id];
+ if(!key||extra||group&&id!=='portionen')return;
+ const params=new URLSearchParams(location.search).getAll(key);
+ if(params.length!==1)return;
+ const parts=params[0].split(',');
+ const read=items=>items.every(v=>/^\d{1,5}$/.test(v));
+ if(id==='mix'){
+  if(parts.length!==4||!read(parts))return;
+  const [a,x,b,y]=parts.map(Number);
+  if(x+y!==100||!portionGroups.beil.ids.includes(a)||!portionGroups.trocken.ids.includes(b))return;
+  if([a,b].every(i=>aaRows.some(f=>f.id===i)))return {key,values:[a,x,b,y]};
+  return;
+ }
+ const mode=id==='portionen'?parts.pop():null;
+ if(!read(parts))return;
+ const [a,b,m]=parts.map(Number);
+ const g=id==='portionen'?portionGroups[group]:Object.values(portionGroups).find(t=>t.ids.includes(a));
+ if(!g?.ids?.includes(a)||!g.ids.includes(b)||a===b)return;
+ if(id==='vergleich'){
+  if(parts.length!==2&&!(parts.length===3&&m>=5&&m<=40&&m%5===0))return;
+  return {key,values:parts.map(Number)};
+ }
+ if(parts.length!==3||!g.sizes.includes(m))return;
+ if(id==='tausch')return {key,values:[a,b,m]};
+ if(mode==='werte'||mode==='umwelt')return {key,values:[a,b,m,mode]};
+};
+function applyTransfer(id){
+ const transfer=window.foodTransfer();
+ if(!transfer)return;
+ const [a,b,m,mode]=transfer.values;
+ if(id==='mix')loadPair('aa',...transfer.values,false);
+ else if(id==='tausch')loadPair('swap',a,m,b,m,false);
+ else if(id==='portionen'){
+  $('portionFirst').value=a;$('pfTo').value=b;$('pfMass').value=m;
+  pfFull=false;pfEco=mode==='umwelt';pfSort=pfEco?'carbon':'protein';pfDirection=pfEco?1:-1;
+  renderProfile();
+ }else if(id==='vergleich'){
+  const group=Object.values(portionGroups).find(g=>g.ids.includes(a));
+  const third=group.ids.find(i=>i!==a&&i!==b);
+  $('domain').value='auto';$('target').max=140;$('target').value=m??20;
+  $('pickPreset').value='custom';
+  [a,b,third].forEach((value,i)=>{$('pick'+i).value=value;curveOn[i]=i<2});
+  compare();
+ }
+}
 
 // Visualisierungen und Gewichtsabnahme nutzen dieselben Eingabedaten wie die Fachseiten.
 const explorer=(()=>{
@@ -4059,6 +4168,7 @@ const cells=(a,fn)=>a.map(fn).join('');
 const stat=(a,b,c='')=>`<div class="vxstat"><small>${a}</small><strong>${b}</strong>${c}</div>`;
 const grid=(a,n=3)=>`<div class="vxstats" style="--cols:${n}">${a}</div>`;
 const tbl=(h,rows)=>`<div class="vxscroll"><table class="vxt"><thead><tr>${cells(h,n=>'<th scope="col">'+n+'</th>')}</tr></thead><tbody>${cells(rows,r=>'<tr>'+cells(r,(v,i)=>i?'<td>'+v+'</td>':'<th scope="row">'+v+'</th>')+'</tr>')}</tbody></table></div>`;
+const hasFrenchModel=(n,q)=>[6,19,23,33,42,48].includes(n)||n===40&&q.key==='ef';
 const point=(r,m=r.m)=>`<button class="vxlink" data-vfood="${r.id}" data-vmass="${m}">${r.name}</button>`;
 const linkTo=(id,t)=>`<a href="#${id}">${t} →</a>`;
 const detailBox=(title,body,opened=true)=>`<details class="vxdet"${opened?' open':''}><summary>${title}</summary>${body}</details>`;
@@ -4098,7 +4208,11 @@ function draw(n){
   const difference=value(Math.abs(climate),'carbon');
   return 'Für '+lower.name+' ergibt das Modell <b>'+difference+' weniger</b> als für '+other.name+'. Die Belastung durch Wasserknappheit ist bei '+lower.name+' <b>'+(Math.sign(water)===Math.sign(climate)?'ebenfalls niedriger':'höher')+'</b>.';
  };
- const q=cfg[n]??={};let controls='',out='',why='',more='',src='',hint='';
+ const q=cfg[n]??={};let controls='',out='',why='',more='',src='',hint='',next=null;
+ function continueWith(path,key,values,label){
+  next={url:transferURL(path,key,values),label};
+  src=`<a href="${next.url}">${label} →</a>`;
+ }
  const select=(k,label,options,def)=>{
   if(!Object.hasOwn(options,q[k]))q[k]=String(def??Object.keys(options)[0]);
   controls+=`<label>${label}<select data-v="${k}">${cells(entries(options),([v,t])=>`<option value="${v}"${q[k]==v?' selected':''}>${t}</option>`)}</select></label>`;
@@ -4116,7 +4230,13 @@ function draw(n){
 
  const selectId=(k,label,i)=>select(k,label,names(g.ids),g.ids[i]);
  function pair(i,j){let a=selectId('a',n===33?'Belag links':'Ausgangsprodukt',i),b=selectId('b',n===33?'Belag rechts':'Vergleichsprodukt',j);return [a,b].map(id=>rows.find(r=>r.id==id))}
- if(!single){hint=[1,15,27,48].includes(n)?g.label:g.label+' · je '+m+' g';src=linkTo('portionen/'+gkey,'Portionen & Daten');more=g.hint}
+ if(!single){hint=[1,15,27,48].includes(n)?g.label:g.label+' · je '+m+' g';more=g.hint}
+ const portions=(a,b,env=false,label='Mit diesen Portionen weiterrechnen',inline=true)=>{
+  if(a&&b&&a.id!==b.id){
+   continueWith('portionen/'+gkey,'vergleich',[a.id,b.id,m,env?'umwelt':'werte'],label);
+   if(!inline)next=null;
+  }
+ };
  const price='Kosten für die verwendete Menge mit Schätzpreisen oder deinen eigenen Preisen. '+linkTo('preise','Preise anpassen');
  const env='AGRIBALYSE 3.2 · französische Modellwerte. Der EF-Gesamtwert gewichtet 16 Wirkungen. Fehlende Zuordnungen bleiben offen.';
  const twoCols=(a,b,ks,mirror=false)=>tbl([a.name,'Kennzahl',b.name],ks.map(k=>{
@@ -4125,6 +4245,7 @@ function draw(n){
  }));
  if(n===1){
   const [a,b]=pair(gkey==='haupt'?2:0,gkey==='haupt'?3:1);
+  portions(a,b,false,'Portionen vergleichen · je '+m+' g');
   const k=select('key','Zweite Einheit',{d:'Protein / 100 kcal',protein:'Protein / '+m+' g'},'d');
   const list=[a,b];hint=g.label+' · je 100 g und je '+(k==='d'?'100 kcal':m+' g');
   answer=versus(a,b,k);
@@ -4139,6 +4260,7 @@ function draw(n){
   why=eq.some(Boolean)?'Bei Gleichstand die Zahlen beachten. Die Linien sind zur Lesbarkeit versetzt.':(y(0,0)!==y(1,0)?'Die Reihenfolge dreht sich um. ':'Die Reihenfolge bleibt gleich. ')+ 'Oben steht jeweils der höhere Wert. Die Höhe zeigt nur den Rang.';
  }else if(n===3){
   let id=selectId('focus','Punkt hervorheben',gkey==='haupt'?3:0),r=rows.find(x=>x.id==id),front=frontier(rows),better=rows.filter(t=>dominates(t,r));
+  portions(r,rows.find(x=>x!==r),false,'Mit einer zweiten Zutat vergleichen',false);
   answer=r.name+' liefert <b>'+value(r.protein,'protein')+'</b> Eiweiß für <b>'+value(r.cost,'cost')+'</b>.';
   let mx=scale(Math.max(...rows.map(t=>t.cost))*1.06),my=scale(Math.max(...rows.map(t=>t.protein))*1.06),X=t=>58+462*t.cost/mx,Y=t=>278-232*t.protein/my;
   let chart=txt(10,22,'Protein in g ↑','start')+txt(525,330,'Preis in € →','end');
@@ -4153,6 +4275,7 @@ function draw(n){
  }else if(n===5){
   const ks=['protein','e','cost'],k=select('key','Sortieren nach', {protein:'Viel Eiweiß zuerst',e:'Wenig kcal zuerst',cost:'Günstigste zuerst'},'protein');
   const list=rows.slice().sort((a,b)=>k==='protein'?b[k]-a[k]:a[k]-b[k]);
+  portions(list[0],list[1],false,'Die ersten beiden Beläge vergleichen',false);
   answer=versus(list[0],list[1],k);
   const maxima=ks.map(key=>Math.max(...list.map(r=>r[key])));
   out=cells(list,r=>{
@@ -4164,6 +4287,7 @@ function draw(n){
   more+=' Jede Kennzahl hat für alle Beläge dieselbe Skala ab null. Tippe auf einen Belag für die Nährwerte. '+price;
  }else if(n===6){
   const [a,b]=pair(gkey==='haupt'?4:0,gkey==='haupt'?0:1);
+  portions(a,b);
   const ks=['protein','e','cost','b','s','quality','ef'];
   answer=versus(a,b,'protein')+versus(a,b,'cost');
   const change=k=>{
@@ -4201,7 +4325,7 @@ function draw(n){
     const xs=set.map(r=>100*dishVal(r,k)/maxima[k]),lo=Math.min(...xs),hi=Math.max(...xs);
     const marks=cells(xs,(x,j)=>`<i style="left:${x}%;color:${dyes[j]};top:${j*11}px">${symbols[j]}</i>`);
     const labels=cells(set,(r,j)=>`<b style="color:${dyes[j]}"><span aria-hidden="true">${symbols[j]}</span> ${k==='co'?fmt(dishVal(r,k),2):value(dishVal(r,k),k)}${gap(r,k)}</b>`);
-    return `<div class="vxDishLine"><span>${k==='co'?'Klima<br>kg CO₂e':dims[k][0]}</span>
+    return `<div class="vxDishLine"><span>${k==='co'?'Klima · ifeu<br>kg CO₂e':dims[k][0]}</span>
       <div class="vxRail" aria-hidden="true"><em style="left:${lo}%;width:${hi-lo}%"></em>${marks}</div>
       <div class="vxAmounts">${labels}</div></div>`
    };
@@ -4249,7 +4373,8 @@ function draw(n){
   answer='<b>'+F(result.protein,1)+' g Eiweiß</b> aus '+x+' g '+a.n+' und '+(100-x)+' g '+b.n+'.';
   out=grid(stat(a.n,x+' g')+stat(b.n,(100-x)+' g')+stat('Protein',F(result.protein)+' g'))+aaChart(result.ratios,result.score);
   why='Im Verhältnis zum Referenzmuster ist '+result.lim+' am knappsten. Das ergibt einen Aminosäurenscore (AAS) von '+aaPercent(result.score,1)+' %.';
-  more='Der Proteinbeitrag jeder Zutat bestimmt ihr Gewicht in der Rechnung. Met + Cys steht für Methionin und Cystein, Phe + Tyr für Phenylalanin und Tyrosin. '+aaNote;src=linkTo('mix','Eigene Mengen mischen');
+  more='Der Proteinbeitrag jeder Zutat bestimmt ihr Gewicht in der Rechnung. Met + Cys steht für Methionin und Cystein, Phe + Tyr für Phenylalanin und Tyrosin. '+aaNote;
+  continueWith('mix','mischung',[first,x,second,100-x],'Mit dieser Mischung weiterrechnen');
  }else if(n===15){
   const sorted=rows.slice().sort((a,b)=>(b.quality??-1)-(a.quality??-1)),max=Math.max(110,...sorted.map(r=>r.quality));
   const style=select('sort','Reihenfolge',{best:'Höchster AAS zuerst',low:'Niedrigster AAS zuerst'},'best');
@@ -4266,13 +4391,16 @@ function draw(n){
   more=aaNote+' Ein eingetragener Nullwert kann auch an der Analytik liegen. Ein fehlendes Profil erhält keinen Rang.';src=linkTo('mix','Aminosäuren & Quellen');
  }else if(n===16){
   const k=select('key','Füllhöhe',metrics('ca protein'),'ca'),max=Math.max(...rows.map(r=>r[k]));
-  answer=versus(rows[0],rows.find(r=>r.id===38969)||rows[1],k);
+  const second=rows.find(r=>r.id===38969)||rows[1];
+  answer=versus(rows[0],second,k);
+  portions(rows[0],second,false,'Portionen und Preise vergleichen',false);
   out='<div class="vxglasses">'+cells(rows,r=>`<div><b>${value(r[k],k)}</b><div class="vxglass"><i style="height:${100*r[k]/max}%"></i></div>${point(r)}</div>`)+'</div>';
   why='Für jedes Getränk rechnen wir mit '+m+' g. Die volle Farbfläche entspricht '+value(max,k)+' '+dims[k][0]+'.';
   more='Schau auf dem Etikett nach dem Calciumgehalt. Die Namen öffnen die Datensätze. Gramm sind hier keine exakte Milliliterangabe.';
   src+=' · '+link('https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/','DGE · Pflanzendrinks');
  }else if(n===18){
   const opts=metrics('protein b fat kh s f'),a=select('first','Erster Balken',opts,'protein'),b=select('second','Zweiter Balken',opts,'b');
+  portions(rows[0],rows[1],false,'Portionen und Preise vergleichen',false);
   answer=example(rows[0],a)+(a===b?'':' und <b>'+value(rows[0][b],b)+'</b> '+dims[b][0])+'.';
   const max=Math.max(...rows.flatMap(r=>[r[a],r[b]]));
   out=tag(dims[a][0])+' '+tag(dims[b][0],colors[1])+cells(rows,r=>`<div class="vxdish">${point(r)}<div>${cells([a,b],(k,i)=>`<div class="vxline">${bar(r[k],max,colors[i])}<b>${value(r[k],k,2)}${dailyPart(k,r[k])}</b></div>`)}</div></div>`)+dayKey([a,b]);
@@ -4280,6 +4408,7 @@ function draw(n){
   more+=' Die Datensätze können verschiedene Zubereitungen abbilden. „k. A.“ steht für fehlende Werte.';
  }else if(n===19){
   const [a,b]=pair(0,gkey==='haupt'?2:1);
+  portions(a,b,true);
   answer=climateAndWater(a,b);
   out=grid(stat(point(a),value(a.ef,'ef'))+stat(point(b),value(b.ef,'ef')),2)+twoCols(a,b,['carbon','water','mj','eut'],true);
   why=[a,b].some(r=>r.ef==null)?'Kein vollständiger Vergleich. Für '+[a,b].filter(r=>r.ef==null).map(r=>r.name).join(' und ')+' fehlt ein passendes Modell. Wähle eine andere Zutat.':'Je Zeile steht der längere Balken für die höhere Belastung. Jede Zeile hat eine eigene Einheit.';
@@ -4302,6 +4431,7 @@ function draw(n){
   const list=rows.filter(r=>r[k]!=null).sort((a,b)=>a[k]-b[k]),max=list.at(-1)?.[k];
   const count=select('count','Auswahl',{four:'Vier Beispiele',all:'Alle mit Daten'},'four');
   let show=count==='all'||list.length<=4?list:[list[0],list[Math.round((list.length-1)/3)],list[Math.round((list.length-1)*2/3)],list.at(-1)];
+  portions(show[0],show.at(-1),true,'Kleinsten und größten Wert vergleichen');
   answer=versus(show[0],show.at(-1),k);
   out='<div class="vxsquares">'+cells(show,r=>`<div><div><i style="width:${100*Math.sqrt(r[k]/max)}%"></i></div>${point(r)}<b>${value(r[k],k,2)}</b></div>`)+'</div>'+detailBox('Alle als Balken vergleichen',cells(list,r=>`<p>${r.name} · ${value(r[k],k,2)}</p>${bar(r[k],max)}`));
   why='Die Fläche zeigt '+dims[k][0]+'. '+(list[0][k]>0?'Der größte Wert ist '+F(max/list[0][k])+'-mal so groß wie der kleinste.':'Die kleinste Fläche hat den Wert null.');
@@ -4309,6 +4439,7 @@ function draw(n){
  }else if(n===27){
   const grams=range('grams','Proteinziel',5,40,5,10,' g');
   const list=rows.filter(r=>r.p>0).map(r=>data(r.id,grams*100/r.p)).sort((a,b)=>a.cost-b.cost);
+  if(list.length>1)continueWith('vergleich','paar',[list[0].id,list[1].id,grams],'Die zwei günstigsten für '+grams+' g Eiweiß vergleichen');
   answer='Für '+grams+' g Eiweiß · '+list.slice(0,2).map(r=>r.name+' <b>'+value(r.cost,'cost')+'</b>').join(', ')+'.';
   hint=g.label+' · gleiches Proteinziel';
   out=cells(list,r=>`<div class="vxprice">${point(r)}<b>${value(r.cost,'cost')}</b>${bar(r.cost,list.at(-1).cost)}<small>${F(r.m,0)} g · ${value(r.e,'e')}${r.m>g.sizes.at(-1)?' · über der größten Auswahlmenge':''}</small></div>`);
@@ -4321,6 +4452,7 @@ function draw(n){
   const waterExample=[a.id,b.id].includes(38277)&&[a.id,b.id].includes(43318);
   answer=waterExample?climateAndWater(a,b):versus(a,b,'protein')+versus(a,b,'carbon');
   const sameMass=same==='mass';
+  portions(a,b,true,sameMass?'Umweltwerte der Beläge vergleichen':'Zu gleichem Gewicht wechseln · je '+m+' g');
   const basis=sameMass?'Je '+fmt(a.m,0)+' g Belag':'Je '+F(a.protein)+' g Eiweiß';
   const missing=[a,b].filter(r=>r.c==null);
   const scope=missing.length===2?' · beide Werte fehlen':missing.length?' · ohne Wert für '+missing[0].name:'';
@@ -4341,6 +4473,7 @@ function draw(n){
   const k=select('key','Je Handvoll',metrics('protein b cost e s ef'),'protein');
   const a=rows.slice().sort((a,b)=>['cost','e','s','ef'].includes(k)?a[k]-b[k]:b[k]-a[k]);
   q.pins??=[];a.sort((a,b)=>Number(q.pins.includes(b.id))-Number(q.pins.includes(a.id)));
+  portions(a[0],a[1],k==='ef','Die ersten beiden Portionen vergleichen',q.pins.length>=2);
   answer=versus(a[0],a[1],k);
   out=grid(cells(a,r=>stat(point(r),value(r[k],k),`<button data-vpin="${r.id}" aria-pressed="${q.pins.includes(r.id)}">${q.pins.includes(r.id)?'✓ Lösen':'+ Fixieren'}</button>`)));
   why='Die nicht fixierten Sorten sind nach '+dims[k][0]+(['cost','e','s','ef'].includes(k)?' aufsteigend':' absteigend')+' sortiert.';
@@ -4353,6 +4486,7 @@ function draw(n){
   const basis=key=>key==='d'?'je 100 kcal':'je '+m+' g';
    const list=sorted(k),max=Math.max(0,...list.map(r=>r[k]));
   const firstRank=list[0];
+  portions(list[0],list[1],k==='ef','Die ersten beiden Portionen vergleichen',false);
   answer=firstRank?goals[k]+' · '+firstRank.name+' <b>'+value(firstRank[k],k)+'</b> '+basis(k)+'.':'Keine vergleichbaren Angaben.';
   hint=g.label+' · je '+m+' g und je 100 kcal';
   out='<div class="vxGoals">'+cells(entries(goals),([key,goal])=>{
@@ -4366,6 +4500,7 @@ function draw(n){
   why='Die ersten vier Karten vergleichen je '+m+' g. Die letzte Karte vergleicht den Eiweißgehalt bei gleicher Energie (100 kcal).';
   more=g.hint+' '+env+' Je weniger Umweltpunkte (µPt), desto geringer die modellierte Belastung. '+price;
  }else if(n===48){
+  portions(...g.pair.map(id=>rows.find(r=>r.id===id)),true,'Umweltwerte der ganzen Gruppe ansehen',false);
   const mode=select('scope','Datensätze',{all:'Alle',high:'Nur DQR unter 3',warn:'DQR ab 3 oder fehlend'},'all');
   const list=rows.filter(r=>mode==='all'||(mode==='high'?r.a.dqr!=null&&r.a.dqr<3:r.a.dqr==null||r.a.dqr>=3)).sort((a,b)=>(a.a.dqr??6)-(b.a.dqr??6));
   const assessed=list.filter(r=>r.a.dqr!=null);
@@ -4379,8 +4514,11 @@ function draw(n){
  if(n===13)src+=' · '+link('https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/','DGE · Eiweißquellen kombinieren');
  if([19,23,33,48].includes(n))src+=' · '+link('https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv','AGRIBALYSE · Methodik');
  if([19,23,48].includes(n))out='<div class="modelBasis"><strong>'+hint+'</strong><small>Umweltmodell · AGRIBALYSE 3.2, Frankreich</small></div>'+out;
+ // Die Kurzantwort steht mobil oft eine Bildschirmhöhe vor der Grafik.
+ if(hasFrenchModel(n,q))hint+=' · Umweltwerte aus AGRIBALYSE 3.2, Frankreich';
+ if(n===7&&q.metric==='co')hint+=' · Klima nach ifeu, Deutschland';
  if(gkey==='trocken'||(n===13&&+q.second===38570))more+=' Bei G6PD-Mangel Ackerbohnen meiden.';
- return {controls,out,why,more,src,hint,answer}
+ return {controls,out,why,more,src,hint,answer,next}
 }
 function display(onlyChart=false){
  const n=active,view=draw(n),i=order.indexOf(n);
@@ -4391,6 +4529,12 @@ function display(onlyChart=false){
   markup('vxFilters',view.controls);
  }
  if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Eiweiß?';
+ const next=$('vxContinue');
+ next.hidden=!view.next;
+ if(view.next){
+  next.href=view.next.url;
+  next.textContent=view.next.label+' →';
+ }
  markup('vxLead',view.answer);
  markup('vxHint',principles[n]+'<span class="vxBasis">'+view.hint+'</span>');markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
  window.foodChart?.(previews[n][0]);
@@ -4509,10 +4653,12 @@ function open(){
  if(!n){gallery();return}
  active=n;
  if(n===33)window.foodBread?.(cfg);
+ const saved=window.foodReturn?.chart;
+ if(saved?.n===n)cfg[n]=JSON.parse(JSON.stringify(saved.values));
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
  const visible=[5,6,7,11,12,33,42].includes(n);
  $('vxToggle').hidden=visible;
- toggle(visible);
+ toggle(visible||!!saved?.expanded);
  display()
 }
 
@@ -4539,7 +4685,7 @@ $('vxFilters').oninput=e=>{
 $('vxResult').onclick=e=>{
  const el=e.target.closest('button,[data-vdot]');if(!el)return;
  const d=el.dataset,q=cfg[active];
- if(d.vfood)return detail(find(d.vfood),+d.vmass);
+ if(d.vfood)return detail(find(d.vfood),+d.vmass,hasFrenchModel(active,q)?(active===23?'flaechen':'grafik'):null);
  if(d.vdot)q.focus=d.vdot;
  if(d.vgoal)q.key=d.vgoal;
  if(d.vphase){q.impact=d.vphase;q.cell=+d.cell}
@@ -4559,7 +4705,11 @@ function thumbs(){
  const mini=thumbnails();
  return Object.fromEntries(order.map(n=>[previews[n][0],'<svg aria-hidden="true" viewBox="0 0 116 74">'+mini[n]+'</svg>']));
 }
-return {open,draw,cfg,order,frontier,data,choose,recipe,thumbs};
+function snapshot(){
+ // Auswahl inklusive veränderlicher Listen (z. B. Markierungen) pro Besuch kopieren.
+ return {n:active,values:JSON.parse(JSON.stringify(cfg[active]||{})),expanded:$('vxToggle').getAttribute('aria-expanded')==='true'};
+}
+return {open,draw,cfg,order,frontier,data,choose,recipe,thumbs,snapshot};
 })();
 
 const weightPage=(()=>{
@@ -4804,7 +4954,21 @@ const weightPage=(()=>{
  markup('dayTabs',['Ganzer Tag',...dayNames].map((name,i)=>`<button type="button" id="dayView${i}">${name}</button>`).join(''));
  for(let i=0;i<=4;i++)$('dayView'+i).onclick=()=>dayView(i);
  dayView(0);
- return {open(){compare();drink();quality();load();examples()},plate,drinks,fiberPairs,days,dayTotals,dailyNeed}
+ function snapshot(){
+  return {manual,expanded,day:[0,1,2,3,4].find(i=>$('dayView'+i).getAttribute('aria-pressed')==='true')};
+ }
+ function open(){
+  const saved=window.foodReturn?.weight;
+  if(saved){
+   chooseGI(+$('giSelect').value);
+   portion.value=window.foodReturn.form.wdPortion;
+   mode(saved.manual);
+   if(saved.expanded!==expanded)$('wdFold').click();
+   dayView(saved.day??0);
+  }
+  compare();drink();quality();load();examples();
+ }
+ return {open,snapshot,plate,drinks,fiberPairs,days,dayTotals,dailyNeed}
 
 })();
 
@@ -4913,15 +5077,29 @@ window.pageReady=id=>{
  if(id==='start'){portionInputs();rankP()}
  if(id==='atlas'){
    updatePriceMetrics();
-   if(location.hash==='#atlas/preise'){$('scope').value='price';sort='priceProtein';desc=false;page=1;switchTab('table')}
+   if(window.foodReturn?.atlas){
+    ({sort,desc,page,spot}=window.foodReturn.atlas);
+    switchTab(window.foodReturn.atlas.tab)
+   }else if(location.hash==='#atlas/preise'){$('scope').value='price';sort='priceProtein';desc=false;page=1;switchTab('table')}
    else refresh()
  }
  if(id==='portionen')openProfile();
  if(id==='tausch')swap();
+ if(window.foodReturn){
+  const key=({mix:'aa',tausch:'swap',umwelt:'eco'})[id];
+  if(key){
+   for(let i=0;i<2;i++)$(key+'U'+i).textContent=find($(key+'Sel'+i).value).unit;
+   savePair(key,false);
+  }
+  if(id==='mix')mix();
+  if(id==='umwelt'){eco();chain();french();season()}
+  if(id==='gesellschaft')journey();
+ }
+ if(!window.foodReturn&&['mix','tausch','portionen','vergleich'].includes(id))applyTransfer(id);
  if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
  if(id==='ernaehrung'){
   const preset=location.search&&new URLSearchParams(location.search).get('von')==='gesundheit/grundlagen';
-  const values=window.history?.state?.heat||(preset?['health','base','100']:null);
+  const values=preset&&!window.foodReturn?['health','base','100']:null;
   if(values)['hGroup','hSet','hBase'].forEach((key,i)=>$(key).value=values[i]);
   heat();
  }

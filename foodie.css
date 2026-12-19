@@ -322,8 +322,9 @@ main{padding-top:22px}
 #vergleich i{font-style:normal;font-size:1.1rem;line-height:1;color:var(--series)}
 .curveSwitch[aria-pressed=true]{background:var(--series)}
 #vergleich .curveSwitch[aria-pressed=true] i{color:#fff}
-#vergleich .curveSwitch[aria-pressed=false] i{opacity:.55}
-.curveSwitch[aria-pressed=false]{border-style:dashed}
+#vergleich .curveSwitch[aria-pressed=false] i{font-size:.82rem}
+#vergleich .curveSwitch[aria-pressed=false]{border-style:dashed;display:flex;flex-direction:column;align-items:center;gap:2px}
+#vergleich .curveSwitch[aria-pressed=false]::after{content:"Aus";font-size:.77rem;line-height:1;color:var(--ink)}
 .targetControls{display:grid;grid-template-columns:auto minmax(100px,1fr) auto;align-items:center;gap:20px;margin-block:18px;background:#edf5ee;border-radius:14px;padding:13px 18px}
 .targetControls label{margin:0;line-height:1.25}
 .aimLabel{font-size:.97rem}
@@ -1428,6 +1429,18 @@ body.hasGuide{background:#fff;color:#27323b}
 .staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
 .staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
 .staticFooter .footerInfo a{display:block;padding-block:5px}
+
+/* Im Datenfenster passen Modell, Land und Klimawert auch in schmale Zeilen. */
+#detail .detailClimate{margin:12px 0;padding:12px 14px;background:var(--food-pale);border-radius:12px;line-height:1.35}
+#detail .detailClimate>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--food-line);font-size:.92rem;overflow-wrap:anywhere}
+#detail .detailClimate a{display:flex;flex-direction:column;justify-content:center;min-height:44px;text-underline-offset:3px}
+#detail .detailClimate span span{display:block}
+#detail .detailClimate b{text-align:right;font-variant-numeric:tabular-nums}
+#detail .detailClimate small{display:block;margin-top:6px;color:var(--food-muted);line-height:1.42}
+@media(max-width:390px){
+ #detail{padding:16px}
+ #detail .detailClimate{padding:10px}
+}
 /* Diagramme, Rechenbeispiele und Rückwege */
 #vxTopic,#vxTitle{display:none}
 #visualisierungen .vxbox{border:none;margin-top:0;padding:0;gap:16px 30px}
@@ -1441,6 +1454,14 @@ body.hasGuide{background:#fff;color:#27323b}
 #visualisierungen .vxcontrols:has([aria-expanded=false]) :is(#vxReset,.fine){display:none}
 #visualisierungen #vxHint{margin:7px 0 0;max-width:71ch;font-size:var(--food-text);line-height:1.5;font-weight:400;color:var(--food-body)}
 #visualisierungen .vxBasis{display:block;margin-top:8px;font-size:.92rem;font-weight:560;color:var(--food-muted)}
+#contentStart .selectedResult:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+ text-align:left;width:100%;margin:0 0 16px;padding:10px 12px;min-height:var(--food-hit);
+ background:var(--food-pale);border:0;border-left:3px solid var(--food-link);
+ color:var(--food-ink);font-size:.94rem;line-height:1.4
+}
+#contentStart .selectedResult span{min-width:0;overflow-wrap:anywhere;flex:1 1 17em}
+#contentStart .selectedResult strong{color:var(--food-link);text-decoration:underline;text-underline-offset:3px}
 #contentStart .otherBasis{margin:-6px 0 15px;font-size:.95rem;font-weight:560}
 #contentStart .otherBasis a{display:inline-flex;align-items:center;min-height:40px}
 @media(max-width:740px){
@@ -1823,6 +1844,12 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart #visualisierungen .vxmatrix button{min-width:0;padding-inline:1px}
 #contentStart #visualisierungen :is(.vxanswer,.vxstat){background:var(--food-pale);color:var(--food-ink);border-radius:9px}
 #contentStart #visualisierungen .vxcontrols select{font-size:1rem}
+#contentStart #vxContinue:not([hidden]){
+ display:flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 12px;border-radius:8px;background:var(--food-link);color:white;
+ font-size:.95rem;font-weight:600;line-height:1.28;text-align:center;text-wrap:balance;text-decoration:none
+}
+#contentStart #vxContinue:hover{text-decoration:underline}
 #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxReset{margin-top:2px}
 @media(max-width:700px){
  #contentStart .impactLinks{grid-template-columns:minmax(0,1fr)}

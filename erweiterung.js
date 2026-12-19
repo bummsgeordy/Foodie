@@ -218,9 +218,9 @@ const kitchenCount=()=>{
 };
 // Der Vergleich behält seine 15 Standardrezepte.
 window.foodRecipe=d=>{
- const entry=history.state?.recipe||{people:kitchenCount()};
+ const entry=window.foodReturn?.recipe||{people:kitchenCount()};
  const value=new URL(location.href).searchParams.get('tausch');
- if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return history.state?.recipe;
+ if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return window.foodReturn?.recipe;
  const t=Number(value)/100;
  const i=d.slug==='curry'?3:0;
  if(!i&&(t===0||t===1))return {...entry,variant:entry.variant??(t?1:2)};
@@ -238,7 +238,7 @@ window.foodBread=(cfg,reset)=>{
  const preset=from==='umwelt/wasser'||from==='alltag/rezepte';
  if(cfg[33])spreads.set(previousSpread,cfg[33]);
  previousSpread=preset;
- const saved=history.state?.bread||spreads.get(preset);
+ const saved=spreads.get(preset);
  if(!reset&&saved)cfg[33]={...saved};
  else if(preset)cfg[33]={a:'38277',b:'43318',m:'30',unit:'mass'};
  else delete cfg[33];
@@ -721,7 +721,7 @@ $('fxQuery').oninput=()=>{
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
- if(id==='beratung'){
+ if(id==='beratung'&&!window.foodReturn){
   const topic=new URL(location.href).searchParams.get('von');
   if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
   else if(part==='kraft')$('fxTalk').value=5;
@@ -730,16 +730,13 @@ window.foodVisit=(id,part)=>{
   showPath(part==='wissen');
   if(part==='folgen')$('impactDish').value=homeChoice;
  }
- if(id==='ersatz'){
+ if(id==='ersatz'&&!window.foodReturn){
   const pair={drinks:8,hack:4,hafer:2,hummus:5,lachs:3};
   if(Object.hasOwn(pair,part)){$('fxReplace').value=pair[part];$('fxEqual').value=100}
  }
- if(id==='alltag'&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
- if(id==='klein'&&history.state?.swap){
-  const {i,t,people,often}=history.state.swap;
-  if(often!=null)$('fxOften').value=often;
-  $('fxRecipe').value=i;$('fxBlend').value=Math.round(t*100);$('swapCount').value=people;
- }else if(id==='klein'&&part){
+ if(id==='alltag'&&!window.foodReturn&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
+ if(id==='abnehmen'&&window.foodReturn)drawModel();
+ if(id==='klein'&&part&&!window.foodReturn){
   if(kitchenCount())$('swapCount').value=kitchenCount();
   const i=swapSlugs.indexOf(part.replace(/-(ganz|bisher)$/,''));
   if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50}

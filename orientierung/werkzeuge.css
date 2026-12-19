@@ -11,6 +11,14 @@
 #visualisierungen .vxcontrols:has([aria-expanded=false]) :is(#vxReset,.fine){display:none}
 #visualisierungen #vxHint{margin:7px 0 0;max-width:71ch;font-size:var(--food-text);line-height:1.5;font-weight:400;color:var(--food-body)}
 #visualisierungen .vxBasis{display:block;margin-top:8px;font-size:.92rem;font-weight:560;color:var(--food-muted)}
+#contentStart .selectedResult:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+ text-align:left;width:100%;margin:0 0 16px;padding:10px 12px;min-height:var(--food-hit);
+ background:var(--food-pale);border:0;border-left:3px solid var(--food-link);
+ color:var(--food-ink);font-size:.94rem;line-height:1.4
+}
+#contentStart .selectedResult span{min-width:0;overflow-wrap:anywhere;flex:1 1 17em}
+#contentStart .selectedResult strong{color:var(--food-link);text-decoration:underline;text-underline-offset:3px}
 #contentStart .otherBasis{margin:-6px 0 15px;font-size:.95rem;font-weight:560}
 #contentStart .otherBasis a{display:inline-flex;align-items:center;min-height:40px}
 @media(max-width:740px){
@@ -393,6 +401,12 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart #visualisierungen .vxmatrix button{min-width:0;padding-inline:1px}
 #contentStart #visualisierungen :is(.vxanswer,.vxstat){background:var(--food-pale);color:var(--food-ink);border-radius:9px}
 #contentStart #visualisierungen .vxcontrols select{font-size:1rem}
+#contentStart #vxContinue:not([hidden]){
+ display:flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 12px;border-radius:8px;background:var(--food-link);color:white;
+ font-size:.95rem;font-weight:600;line-height:1.28;text-align:center;text-wrap:balance;text-decoration:none
+}
+#contentStart #vxContinue:hover{text-decoration:underline}
 #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxReset{margin-top:2px}
 @media(max-width:700px){
  #contentStart .impactLinks{grid-template-columns:minmax(0,1fr)}

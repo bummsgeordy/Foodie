@@ -404,6 +404,11 @@ function resetProof(){
  evidence.textContent='Belege ↓';
  evidence.setAttribute('aria-label','Zu den Belegen dieser Seite');
 }
+function markReturn(y){
+ returnTo={y};
+ evidence.textContent='Zum Text ↑';
+ evidence.setAttribute('aria-label','Zur vorherigen Lesestelle');
+}
 evidence.onclick=()=>{
  if(!proof)return;
  if(returnTo){
@@ -411,9 +416,7 @@ evidence.onclick=()=>{
   evidence.focus({preventScroll:true});
   window.scrollTo(0,pos.y);
  }else{
-  returnTo={y:scrollY};
-  evidence.textContent='Zum Text ↑';
-  evidence.setAttribute('aria-label','Zur vorherigen Lesestelle');
+  markReturn(scrollY);
   reveal(proof);
  }
 };
@@ -464,8 +467,10 @@ function chapterPage(key){
  sizeHeader();
  reading=groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
  if(id==='alltag'){
-  if(history.state?.people)$('portions').value=history.state.people;
-  cook(dish?part:selected,dish?arg:ratio);
+  const saved=window.foodReturn?.kitchen;
+  if(saved)$('portions').value=saved.people;
+  cook(saved?.selected||(dish?part:selected),saved?.ratio||(dish?arg:ratio));
+  if(saved&&saved.numbers!==$('swapFigure').classList.contains('withNumbers'))$('showAmounts').click();
  }
  if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
@@ -526,7 +531,22 @@ for(const [field,id] of [['fxReplace','ersatz'],['fxTalk','beratung']]){
 }
 
 // Dieselben Diagramme können aus mehreren Unterthemen geöffnet werden.
+const resultLinks=new Map();
+for(const [id,target] of Object.entries({portionen:'pfDelta',mix:'aaResult',tausch:'swapBrief',vergleich:'targetSummary'})){
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='selectedResult';
+ button.hidden=true;
+ button.innerHTML='<span></span><strong>Zum Ergebnis ↓</strong>';
+ button.onclick=()=>reveal(document.getElementById(target));
+ document.querySelector('#'+id+' > .oneLine').after(button);
+ resultLinks.set(id,button);
+}
+window.foodResultLink=(id,label)=>{
+ resultLinks.get(id).firstElementChild.textContent=label;
+};
 function detailPage(id,part){
+ if(resultLinks.has(id))resultLinks.get(id).hidden=!window.foodTransfer();
  reading=[];
  const key=foodLocation.hash.slice(1);
  const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
@@ -564,7 +584,8 @@ function detailPage(id,part){
  // Abschnitt. Der übergeordnete Seitentitel bleibt auch beim Zurückgehen stabil.
  const nested=['start/plotAxis','bedarf/prCalories','teller/tagesziel'].includes(key)||id==='gerichte'&&part;
  if(!impact&&id!=='einstieg'&&!r?.card&&r){
-  const title=nested?katalog.entries.get(id).title:r.title;
+  const edited=window.foodReturn?.genericTitle;
+  const title=nested||edited?katalog.entries.get(id).title:r.title;
   const question=['abnehmen','wirkung'].includes(id)?heading.textContent:null;
   toolTitle(heading,title,question);
  }
@@ -593,20 +614,72 @@ shadow.addEventListener('click',e=>{
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
  visitURL(new URL(a.href),{from,list,query});
 });
-// Nur die aktuelle Küchenwahl weiterreichen. Ein erneuter Einstieg über den Katalog bleibt unabhängig.
+// Werte pro Besuch. Preise, Vorrat und die eigene Mahlzeit gehören dagegen
+// zur gesamten Sitzung und sollen auch nach einem Seitenwechsel aktuell bleiben.
 const field=id=>document.getElementById(id).value;
-const swapState=()=>({i:+field('fxRecipe'),t:+field('fxBlend')/100,people:+field('swapCount'),often:field('fxOften')});
-window.foodReading=()=>{
- const state={focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
- const [id,part]=foodLocation.hash.slice(1).split('/');
- if(id==='gerichte')state.recipe={...history.state?.recipe,slug:menus[dishIndex].slug,variant:+field('dishPick'),people:+field('dishPeople'),basis:field('dishBasis')};
- if(id==='klein')state.swap=swapState();
- if(id==='ernaehrung')state.heat=['hGroup','hSet','hBase'].map(field);
- if(id==='visualisierungen'&&part==='belag')state.bread={...explorer.cfg[33]};
- if(guideKey().split('/')[0]==='alltag')state.people=+$('portions').value;
+const controls='select[id],input[id]:not([type="file"],[data-remember],[data-rate],[data-quote])';
+const scrollBoxes='.flow,.scroll,#pfMatrix,#nutrientTable';
+function readingRoot(id){
+ return document.body.classList.contains('onGuide')?shadow.querySelector('article:not([hidden])'):document.getElementById(id);
+}
+window.foodReading=hash=>{
+ const [id,part,chapter]=hash.slice(1).split('/');
+ const root=readingRoot(id);
+ const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
+ if(!root)return state;
+ state.details=[...root.querySelectorAll('details')].map(e=>e.open);
+ state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
+ state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);
+ if(returnTo)state.returnY=returnTo.y;
+ if(id==='einstieg'&&chapter==='alltag')state.kitchen={selected,ratio,people:$('portions').value,numbers:$('swapFigure').classList.contains('withNumbers')};
+ if(id==='einstieg'&&chapter==='ernaehrung')state.basis=$('makrobild').querySelector('[aria-pressed=true]')?.dataset.basis;
+ if(id==='visualisierungen'&&part)state.chart=explorer.snapshot();
+ if(id==='gerichte')state.recipe={variant:+field('dishPick'),people:+field('dishPeople'),basis:field('dishBasis')};
+ if(id==='portionen')state.profile={pfEco,pfFull,pfSort,pfDirection};
+ if(id==='vergleich')state.lines=curveOn.slice();
+ if(id==='atlas')state.atlas={tab,sort,desc,page,spot};
+ if(id==='preise')state.limit=priceLimit;
+ if(id==='abnehmen')state.weight=weightPage.snapshot();
+ if(id==='umwelt')state.point=selectedE;
+ if(id==='einstieg'&&part==='ausprobieren')state.quick={quickIndex,quickRatio};
+ if(id==='ersatz'||id==='beratung')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
+ if(root.id===id&&id!=='visualisierungen'){
+  state.form=Object.fromEntries([...root.querySelectorAll(controls)].filter(e=>!['eur0','eur1'].includes(e.id))
+   .map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+ }
  return state;
 };
+// Felder direkt setzen. Synthetische Eingabe-Ereignisse würden Standardmengen
+// laden, Benutzervorgaben speichern oder einen neuen Verlaufseintrag anlegen.
+window.prepareReading=state=>{
+ for(const [id,value] of Object.entries(state.form||{})){
+  const input=document.getElementById(id);
+  if(!input)continue;
+  if(input.type==='checkbox')input.checked=value;
+  else input.value=value;
+ }
+ for(const [key,expanded] of state.tables||[]){
+  if(key)expanded?expandedComparisons.add(key):expandedComparisons.delete(key);
+ }
+ if(state.lines)curveOn.splice(0,curveOn.length,...state.lines);
+ if(state.quick){quickIndex=state.quick.quickIndex;quickRatio=state.quick.quickRatio;quickDraw()}
+ if(state.point!=null)selectedE=state.point;
+};
 window.restoreReading=state=>{
+ const root=readingRoot(state.id);
+ if(state.basis)$('makrobild').querySelector('[data-basis="'+state.basis+'"]')?.click();
+ root.querySelectorAll('details').forEach((el,i)=>{
+  if(state.details?.[i]!=null)el.open=state.details[i];
+ });
+ root.querySelectorAll('[data-values]').forEach((el,i)=>{
+  const pair=state.tables?.[i];
+  if(!pair||pair[0]!==el.dataset.values)return;
+  el.setAttribute('aria-expanded',String(pair[1]));
+  el.textContent=pair[1]?'Kurzvergleich':'Alle Werte';
+ });
+ root.querySelectorAll(scrollBoxes).forEach((el,i)=>el.scrollLeft=state.offsets?.[i]||0);
+ if(state.returnY!=null&&proof)markReturn(state.returnY);
+ sizeHeader();
  shadow.querySelectorAll('main a')[state.focus]?.focus({preventScroll:true});
  window.scrollTo(0,state.readingY);
  menuState();trackSection();

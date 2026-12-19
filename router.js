@@ -20,6 +20,8 @@ const foodLocation={
 // Geteilte Links führen direkt zur veröffentlichten Seite, auch aus einer Vorschau.
 function shareURL(){
  const view=urlOf(foodLocation.hash);
+ const transfer=window.foodTransfer?.();
+ if(transfer)view.searchParams.set(transfer.key,transfer.values.join(','));
  if(foodLocation.hash==='#visualisierungen/belag'){
   const from=new URL(location.href).searchParams.get('von');
   if(['umwelt/wasser','alltag/rezepte'].includes(from))view.searchParams.set('von',from);
@@ -30,15 +32,32 @@ function shareURL(){
  }
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }
-// Herkunft und Lesestelle gehören zum einzelnen Verlaufseintrag, nicht zur Zielseite.
+// Im Verlauf selbst steht nur ein Schlüssel. Eingaben bleiben bis zum Neuladen
+// im Arbeitsspeicher des Tabs, auch wenn dieselbe Adresse mehrmals vorkommt.
+const readings=new Map();
+let sequence=0;
+const nextReading=()=>performance.timeOrigin+'-'+(++sequence);
+let currentEntry=history.state?.entry||nextReading();
+if(!history.state?.entry)history.replaceState({...history.state,entry:currentEntry},'',location.href);
+let currentRoute=foodLocation.hash;
+function rememberReading(){
+ if(!currentEntry||!window.foodReading)return;
+ readings.set(currentEntry,{readingY:scrollY,...window.foodReading(currentRoute)});
+}
 function visitURL(url,extra={},replace=false){
  if(location.href!==url.href){
   if(replace)history.replaceState({...history.state,...extra},'',url);
   else{
    const previous=location.href;
-   history.replaceState({...history.state,readingY:scrollY,...window.foodReading?.()},'',previous);
-   history.pushState({previous,previousTitle:document.title,...extra},'',url);
+   if(!currentEntry){
+    currentEntry=nextReading();
+    history.replaceState({...history.state,entry:currentEntry},'',previous);
+   }
+   rememberReading();
+   currentEntry=nextReading();
+   history.pushState({entry:currentEntry,previous,previousTitle:document.title,...extra},'',url);
   }
+  currentRoute=foodLocation.hash;
  }
  route();
 }
@@ -78,8 +97,18 @@ document.addEventListener('click',e=>{
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
- route();
- if(history.state?.readingY!=null)window.restoreReading?.(history.state);
+ // Beim Browser-Zurück gehört die URL schon zum Ziel, die sichtbaren Felder
+ // dagegen noch zur verlassenen Seite. So funktioniert auch Vorwärts.
+ rememberReading();
+ currentEntry=history.state?.entry;
+ currentRoute=foodLocation.hash;
+ const saved=readings.get(currentEntry);
+ window.foodReturn=saved;
+ try{
+  if(saved)window.prepareReading(saved);
+  route();
+  if(saved)window.restoreReading(saved);
+ }finally{window.foodReturn=null}
 });
 new MutationObserver(records=>{
  for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
