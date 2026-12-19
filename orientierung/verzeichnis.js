@@ -125,8 +125,8 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calculators=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
-const graph=new Set('einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
+const calculators=new Set('einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser kochbuch etikett gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const graph=new Set('kochbuch einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
   groups[g]={k,label};
@@ -245,6 +245,8 @@ const samples={
  priceQuery:glyph(tag+words(62,45,'€/kg',23))
 };
 const motifs={
+ kochbuch:glyph('<path d="M22 18v18h36m36-18v18H58v22" stroke="#296858" stroke-width="4" fill="none"/>'+rect(4,3,36,19,warm)+rect(76,3,36,19,ink)+rect(36,49,44,21,ink)),
+ etikett:glyph(tag+words(67,44,'100 g',19)),
  bedarf:glyph('<rect x="9" y="6" width="70" height="62" rx="10" fill="#cfe5df"/><path d="M22 23q22-16 44 0L55 37H33Z" fill="white"/><path stroke="#b65c31" stroke-width="4" d="M44 36l8-16"/>'+words(44,59,'kg')+words(98,44,'g',25)),
  fleisch:glyph('<path d="M6 20h70a35 35 0 0 1-70 0" fill="#526b74"/><path d="M74 24l34-13" stroke="#354d53" stroke-width="9" stroke-linecap="round"/><path d="M21 17q-7-6 0-13m17 13q-7-6 0-13m17 13q-7-6 0-13" stroke="#b25e34" stroke-width="4" fill="none"/>'+words(85,59,'g',24)),
  ersatz:glyph('<path d="M6 22 17 7h23l10 15v43H6Z" fill="#c6d6ee"/><path d="M66 22 77 7h23l10 15v43H66Z" fill="#c6e4d7"/><path d="M6 22h44m16 0h44" stroke="#536873" stroke-width="3"/>'+words(28,52,'Ca',22)+words(88,52,'Jod',21)),
@@ -291,6 +293,8 @@ const terms={
  "visualisierungen/belag":"Brotvergleich Cheddar Käse Gouda Hummus Tofu Brotbelag Salz",
  "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
  "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
+ "kochbuch":"Rezept Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
+ "etikett":"Etikett Zutatenliste Packung Salz Natrium Produktvergleich Lebensmittelinformation Zucker",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
  "kochen": "Schnell kochen Zutaten zubereiten Linsen Hülsenfrüchte",
  "einkauf": "Beim Einkauf entscheiden Siegel Packung Etikett",

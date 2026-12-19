@@ -1,0 +1,96 @@
+#etikettenTool{--et-border:var(--food-line);--et-highlight:#edf6f1;min-width:0;margin:0 0 24px;line-height:1.5;color:var(--food-body);overflow-wrap:anywhere;hyphens:manual}
+#etikettenTool [hidden]{display:none!important}
+#etikettenTool :is(h2,h3,p,figure){margin:0 0 .65rem}
+#etikettenTool :is(h2,h3,strong){color:var(--food-ink)}
+#etikettenTool :is(p,ol,ul){max-width:76ch}
+#etikettenTool .et-lead{max-width:78ch;margin-bottom:6px}
+#etikettenTool a{color:var(--food-link);font-weight:560;text-decoration:underline;text-underline-offset:.18em}
+#etikettenTool .et-jumps{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin:0 0 12px}
+#etikettenTool .et-jumps a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem}
+#etikettenTool .et-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(22px,4vw,70px)}
+#etikettenTool .et-guide{padding-top:17px}
+#etikettenTool ol{margin:18px 0 8px;list-style-type:none;counter-reset:guide;padding:0}
+#etikettenTool ol li{position:relative;counter-increment:guide;padding-left:44px;margin:17px 0}
+#etikettenTool ol li:before{content:counter(guide);background:var(--et-highlight);color:var(--food-link);font-weight:690;border-radius:50%;width:32px;height:32px;position:absolute;left:0;top:-2px;display:grid;place-items:center}
+#etikettenTool li p{margin:4px 0}
+#etikettenTool details{border:0;border-top:1px solid var(--et-border);border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none}
+#etikettenTool summary{cursor:pointer;line-height:1.42;min-height:46px;font-weight:600;color:var(--food-link);font-size:1rem;text-align:left;padding-block:11px}
+#etikettenTool .et-mixbar{display:flex;text-align:center;margin:6px 0;font-size:.94rem;font-weight:650;font-variant-numeric:tabular-nums}
+#etikettenTool .et-mixbar span{padding-block:5px;background:#d3e6dc;color:#124c41}
+#etikettenTool .et-mixbar span:nth-child(2){background:#f7e7c8;color:#704d17}
+#etikettenTool .et-mixbar span:nth-child(3){background:#ebdce7;color:#632952}
+#etikettenTool :is(figcaption,.et-quiet){font-size:.875rem;line-height:1.48;color:var(--food-muted)}
+#etikettenTool .et-panel{min-width:0;padding:clamp(14px,2.1vw,27px);border:1px solid var(--et-border);border-radius:12px}
+#etikettenTool .et-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:5px;margin:13px 0}
+#etikettenTool button{border:1px solid var(--food-control);padding:7px 6px;min-height:44px;height:auto;min-width:0;border-radius:8px;color:var(--food-link);background:white;line-height:1.3;font-size:.93rem;letter-spacing:-.01em;box-shadow:none;font-weight:600;cursor:pointer}
+#etikettenTool .et-tabs button{font-size:.89rem}
+#etikettenTool button[aria-pressed=true]:not(#etBasis){background:var(--food-link);border-color:var(--food-link);color:white}
+#etikettenTool button:hover{border-color:var(--food-link)}
+#etikettenTool :is(.et-controls,.et-values,#etEntries){display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+#etikettenTool :is(.et-controls,#etTransfer){margin-top:12px;min-width:0}
+#etikettenTool label{display:block;font-size:.93rem;line-height:1.4;margin:0;color:var(--food-ink);font-weight:590;min-width:0}
+#etikettenTool :is(input,select){display:block;font-size:1rem;width:100%;max-width:none;min-width:0;height:44px;padding:8px 10px;margin:5px 0 0;font-weight:450;line-height:1.35;color:var(--food-ink);border:1px solid var(--food-control);border-radius:8px;background-color:white}
+#etikettenTool input[aria-invalid=true]{border:2px solid #96451d}
+#etikettenTool select{padding-right:26px;text-overflow:ellipsis}
+#etikettenTool #etBasis{padding:0 0 0 6px;margin:0 0 0 auto;display:block;text-decoration:underline;text-underline-offset:3px;background:none;border:0}
+#etikettenTool #etResult{border-radius:10px;background:var(--et-highlight);padding:14px 16px;font-variant-numeric:tabular-nums;font-size:.97rem}
+#etikettenTool .et-values{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 9px}
+#etikettenTool .et-values>div+div{padding-left:12px;border-left:1px solid #b5d3c4}
+#etikettenTool .et-values span{font-size:.91rem;hyphens:none}
+#etikettenTool .et-values strong{display:block;font-size:clamp(1.13rem,2.2vw,1.56rem);font-weight:680;line-height:1.2;color:var(--food-link);letter-spacing:-.02em}
+#etikettenTool #etFollow{font-size:.91rem;margin:10px 0 13px;color:var(--food-muted)}
+#etikettenTool #etFollow p{margin:4px 0}
+#etikettenTool #etTransfer{margin:0;border-top:1px solid var(--et-border);padding-top:14px}
+#etikettenTool .et-action{display:block;min-height:44px;padding:11px 6px 0 0;font-weight:620;font-size:.96rem;line-height:1.4}
+#etikettenTool .et-basis{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:8px 0}
+#etikettenTool #etClear{border:0;text-decoration:underline;text-underline-offset:3px}
+#etikettenTool #etEntries{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+#etikettenTool #etEntries>div{display:grid;align-content:space-between}
+#etikettenTool .et-entry{display:flex;margin-top:4px}
+#etikettenTool .et-entry button{border-radius:8px 0 0 8px;flex-shrink:0;width:44px;font-size:1.06rem}
+#etikettenTool .et-entry input{margin:0;border-radius:0 8px 8px 0;border-left:0}
+#etikettenTool table{hyphens:auto;font-variant-numeric:tabular-nums;table-layout:fixed;width:100%;max-width:100%;min-width:0;border-collapse:collapse;line-height:1.4;font-size:.92rem;margin:0 0 10px;background:white}
+#etikettenTool :is(th,td){position:static;background:transparent;text-align:left;padding:9px 5px;border:0;border-bottom:1px solid var(--et-border);white-space:normal;overflow-wrap:anywhere;font-size:inherit;color:inherit;line-height:inherit;width:auto}
+#etikettenTool th{font-weight:610}
+#etikettenTool #etTable :is(th,td):not(:first-child){text-align:right}
+#etikettenTool #etTable th:first-child{width:37%}
+#etikettenTool .et-chosen{font-weight:650;color:var(--food-link);background:var(--et-highlight)}
+#etikettenTool .et-block{border-top:1px solid var(--et-border);padding-top:22px;margin-top:26px}
+#etikettenTool .et-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:18px 0}
+#etikettenTool .et-cols>div{font-size:.97rem}
+#etikettenTool .et-cols h3{margin-bottom:5px}
+#etikettenTool .et-cols a{font-size:.92rem}
+#etikettenTool .et-info{max-width:94ch;padding:14px 17px;border-radius:10px;background:var(--food-pale)}
+#etikettenTool #etikettRecht details>*:not(summary){max-width:78ch;margin-bottom:1.1rem}
+#etikettenTool #etikettRecht ul{padding-left:20px}
+#etikettenTool #etikettRecht li+li{margin-top:9px}
+#etikettenTool #etikettRecht .et-quiet{margin:16px 0 4px}
+@media(min-width:861px) and (max-width:1115px){
+ #etikettenTool .et-tabs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+ #etikettenTool .et-split{grid-template-columns:1fr;gap:8px}
+ #etikettenTool .et-guide{padding-top:0}
+ #etikettenTool ol li{margin:12px 0;padding-left:36px}
+ #etikettenTool ol li:before{width:26px;height:26px;font-size:.89rem;top:0}
+ #etikettenTool .et-cols{grid-template-columns:1fr 1fr;gap:20px}
+ #etikettenTool .et-block{margin-top:20px;padding-top:16px}
+}
+@media(max-width:560px){
+ #etikettenTool .et-panel{border:0;padding:8px 0 0;border-radius:0}
+ #etikettenTool .et-tabs{grid-template-columns:1fr 1fr}
+ #etikettenTool .et-cols{grid-template-columns:1fr;gap:18px}
+ #etikettenTool .et-jumps{gap:0 11px}
+ #etikettenTool .et-jumps a{font-size:clamp(.8rem,3.8vw,.94rem)}
+ #etikettenTool .et-values>div+div{padding-left:9px}
+ #etikettenTool #etResult{padding:10px 12px}
+ #etikettenTool table{font-size:.86rem}
+ #etikettenTool :is(th,td){padding:8px 4px}
+ #etikettenTool .et-controls{grid-template-columns:minmax(0,1fr) 112px}
+ #etikettenTool #etikettTabelle thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #etikettenTool #etikettTabelle :is(tr,td,tbody){display:block}
+ #etikettenTool #etikettTabelle tr{margin-bottom:10px}
+ #etikettenTool #etikettTabelle td{border:0;padding:3px 4px}
+ #etikettenTool #etikettTabelle td:first-child{font-weight:640}
+ #etikettenTool #etikettTabelle td:last-child:before{content:"Offen bleibt · ";font-weight:570}
+}

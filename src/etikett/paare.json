@@ -1,0 +1,121 @@
+[
+  {
+    "title": "Sojasauce",
+    "portion": 15,
+    "unit": "ml",
+    "focus": "salt",
+    "checked": "2026-12-19",
+    "products": [
+      {
+        "name": "Kikkoman Sojasauce",
+        "url": "https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-sojasauce",
+        "kj": 325,
+        "kcal": 77,
+        "fat": 0,
+        "sat": 0,
+        "carbs": 3.2,
+        "sugar": 0.6,
+        "protein": 10,
+        "salt": 16.9,
+        "fiber": null,
+        "ingredients": "Nach Wasser, Sojabohnen und Weizen steht Salz an letzter Stelle.",
+        "notes": "Wie viel Salz du damit ans Gericht gibst, zeigt erst die Tabelle zusammen mit deiner Menge."
+      },
+      {
+        "name": "Kikkoman Sojasauce salzreduziert",
+        "url": "https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-salzreduzierte-sojasauce",
+        "kj": 377,
+        "kcal": 89,
+        "fat": 0,
+        "sat": 0,
+        "carbs": 6.4,
+        "sugar": 3.8,
+        "protein": 9.7,
+        "salt": 9.2,
+        "fiber": null,
+        "ingredients": "Salz steht auch hier an vierter Stelle. Danach folgen Branntweinessig und Zucker.",
+        "notes": "Bei gleicher Menge liefert diese Sauce weniger Salz und etwas mehr Zucker. Miss sie vor dem Würzen ab."
+      }
+    ]
+  },
+  {
+    "title": "Sojadrink",
+    "portion": 200,
+    "unit": "ml",
+    "focus": "sugar",
+    "checked": "2026-12-19",
+    "products": [
+      {
+        "name": "Alpro Sojadrink Original",
+        "url": "https://www.alpro.com/de-de/products/drinks/soya-original-1l",
+        "kj": 163,
+        "kcal": 39,
+        "fat": 1.8,
+        "sat": 0.3,
+        "carbs": 2.5,
+        "sugar": 2.5,
+        "protein": 3,
+        "salt": 0.09,
+        "fiber": 0.5,
+        "ingredients": "Auf die Sojabasis (96,8 % aus Wasser und Sojabohnen) folgt Zucker. Der Hersteller nennt 8 % Sojabohnen.",
+        "notes": "Wie viel vom Gesamtzucker zugesetzt wurde, bleibt offen. Der Drink enthält 120 mg Calcium je 100 ml.",
+        "calcium": 120
+      },
+      {
+        "name": "Alpro Sojadrink Ohne Zucker",
+        "url": "https://www.alpro.com/de-de/products/drinks/soya-unsweetened-1l",
+        "kj": 138,
+        "kcal": 33,
+        "fat": 1.9,
+        "sat": 0.3,
+        "carbs": 0,
+        "sugar": 0,
+        "protein": 3.3,
+        "salt": 0.09,
+        "fiber": 0.6,
+        "ingredients": "Die Sojabasis macht 98,8 % aus. Der Hersteller nennt 8,7 % Sojabohnen. Zucker taucht als Zutat nicht auf.",
+        "notes": "Auch hier sind 120 mg Calcium je 100 ml angegeben. In beiden Zutatenlisten findest du Calciumcarbonat sowie die Vitamine B₂, B₁₂ und D₂.",
+        "calcium": 120
+      }
+    ]
+  },
+  {
+    "title": "Skyr natur",
+    "portion": 200,
+    "unit": "g",
+    "focus": "sat",
+    "checked": "2026-12-19",
+    "products": [
+      {
+        "name": "Arla Skyr Natur Cremig",
+        "url": "https://www.arlafoods.de/produkte/arla-skyr/natur-1-kg/",
+        "kj": 255,
+        "kcal": 60,
+        "fat": 0.2,
+        "sat": 0.1,
+        "carbs": 4,
+        "sugar": 4,
+        "protein": 10,
+        "salt": 0.14,
+        "fiber": null,
+        "ingredients": "Beim 1-kg-Becher nennt der Hersteller als einzige Zutat Skyr.",
+        "notes": "In der Tabelle stehen dennoch 4 g Zucker je 100 g. Dazu zählt auch der natürlich enthaltene Milchzucker."
+      },
+      {
+        "name": "Arla Skyr Natur Extra Cremig",
+        "url": "https://www.arlafoods.de/produkte/arla-skyr/natur-der-cremige-400-g/",
+        "kj": 413,
+        "kcal": 99,
+        "fat": 5,
+        "sat": 3.2,
+        "carbs": 3.9,
+        "sugar": 3.9,
+        "protein": 9,
+        "salt": 0.13,
+        "fiber": null,
+        "ingredients": "Beim 400-g-Becher steht nach Skyr noch Sahne. Ihr Anteil beträgt 12 %.",
+        "notes": "Beide Sorten liefern ähnlich viel Eiweiß. Die Sorte mit Sahne enthält deutlich mehr gesättigte Fettsäuren."
+      }
+    ]
+  }
+]

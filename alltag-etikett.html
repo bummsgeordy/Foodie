@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nährwerte und Zutaten verstehen · Foodie</title><meta name="description" content="Vergleiche Zutaten und Nährwerte je 100 g oder 100 ml und rechne die Angaben für deine eigene Portion um."><link rel="canonical" href="https://foodie.engert.me/alltag-etikett.html"><link rel="stylesheet" href="foodie.css?v=316936e168"><script defer src="foodie.js?v=316936e168"></script></head><body><div class="staticNav"><nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start">Startseite</a><a href="#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="#kapitel/rechner" data-route="rechner" aria-current="page">Rechner</a><a href="#kapitel/themen" data-route="themen">Themen</a><a href="#kapitel/quellen" data-route="quellen">Quellen</a></div></nav></div><main id="contentStart"><noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript><section id="etikett">
+<h1>Nährwerte und Zutaten verstehen</h1>
+<div id="etikettenTool">
+ <p class="et-lead">Wie viel Salz landet auf meinem Teller? Die Angabe für 100&nbsp;ml hilft im Laden. Zu Hause brauche ich vielleicht nur einen Löffel Sauce. Deshalb kannst du hier die Werte von der Packung auf deine Portion umrechnen.</p>
+ <div class="et-jumps">
+  <a href="alltag-etikett.html#etikettVergleich">Vergleichen</a>
+  <a href="alltag-etikett.html#etikettTag">Tageswerte</a>
+  <a href="alltag-etikett.html#etikettRecht">Regeln &amp; Quellen</a>
+ </div>
+ <div class="et-split">
+  <div class="et-guide">
+   <h2>So lese ich die Packung</h2>
+   <ol>
+    <li><strong>Zutaten der Reihe nach lesen</strong>
+    <p>Die größte Menge steht in der Regel zuerst. Es zählt das Gewicht bei der Herstellung. Wie viel genau enthalten ist, steht nur bei bestimmten Zutaten dabei.</p></li>
+    <li><strong>Gleiche Mengen vergleichen</strong>
+    <p>Lies bei ähnlichen Produkten die Werte je 100&nbsp;g oder je 100&nbsp;ml. Achte auf „trocken“ oder „zubereitet“. Wasser verändert die Werte je 100&nbsp;g.</p></li>
+    <li><strong>Auf die eigene Portion umrechnen</strong>
+    <p>Gebt ihr 30&nbsp;ml Sauce in die Pfanne und teilt das Gericht zu zweit, rechne mit 15&nbsp;ml pro Person.</p></li>
+   </ol>
+   <details class="et-mix" open=""><summary>Gleiche Zutatenliste, anderes Müsli?</summary>
+    <p>In beiden Müslis stehen Haferflocken, Sonnenblumenkerne und Rosinen in derselben Reihenfolge. Die Haferflocken könnten dabei 70 oder nur 40&nbsp;% ausmachen.</p>
+    <figure>
+     <div class="et-mixbar"><span style="flex:70">70</span><span style="flex:20">20</span><span style="flex:10">10</span></div>
+     <div class="et-mixbar"><span style="flex:40">40</span><span style="flex:35">35</span><span style="flex:25">25</span></div>
+     <figcaption>Je 100&nbsp;g von links nach rechts Haferflocken, Kerne und Rosinen in Gramm. Zwei erfundene Mischungen.</figcaption>
+    </figure>
+    <p>Bei einer hervorgehobenen Zutat wie Erdbeeren im Erdbeerjoghurt ist ihr Anteil in der Regel Pflicht. Zutaten unter 2&nbsp;% des Endprodukts dürfen am Ende untereinander anders sortiert sein. <a href="alltag-etikett.html#etikettZutaten">Regeln und Ausnahmen</a></p>
+   </details>
+  </div>
+  <div id="etikettVergleich" class="et-panel">
+   <h2>Produkte vergleichen</h2>
+   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
+    Sojasauce
+    Sojadrink
+    Skyr natur
+    Eigene Werte
+   </div>
+   <p id="etHint">Bei beiden Kikkoman-Saucen steht Salz an vierter Stelle. Erst die Zahlen zeigen den Unterschied.</p>
+   <div class="et-controls">
+    <label>NährwertSalz</label>
+    <label><span id="etUnit">Portion in ml</span>15</label>
+   </div>
+
+   Je 100 ml vergleichen
+   <div id="etResult" role="status" aria-atomic="true"><b>Salz je 15 ml</b><div class="et-values"><div><span>Original</span><strong>2,54 g</strong></div><div><span>Salzreduziert</span><strong>1,38 g</strong></div></div><b>Salzreduziert liefert 1,16 g weniger Salz.</b></div>
+   <div id="etFollow"><p>Natrium je 15 ml · 1.014 mg bzw. 552 mg</p><p>42,3 % und 23 % der <a href="alltag-etikett.html#etikettReferenz">EU-Referenz</a> von 6 g. <a href="alltag-etikett.html#etikettTag">Was gilt im Alltag?</a></p><p>Darin steckt auch natürlich vorkommendes Natrium. Nur einmal zählen.</p></div>
+   <details id="etFull"><summary>Nährwerttabelle und Rechenweg</summary><div id="etTable"><table><thead><tr><th scope="col">Je 15 ml</th><th scope="col">Original</th><th scope="col">Salzreduziert</th></tr></thead><tbody><tr><th scope="row">Energie</th><td>48,8 kJ</td><td>56,6 kJ</td></tr><tr><th scope="row">Energie</th><td>11,6 kcal</td><td>13,4 kcal</td></tr><tr><th scope="row">Fett</th><td>0 g</td><td>0 g</td></tr><tr><th scope="row">davon gesättigt</th><td>0 g</td><td>0 g</td></tr><tr><th scope="row">Kohlenhydrate</th><td>0,48 g</td><td>0,96 g</td></tr><tr><th scope="row">davon Zucker</th><td>0,09 g</td><td>0,57 g</td></tr><tr><th scope="row">Ballaststoffe</th><td>offen</td><td>offen</td></tr><tr><th scope="row">Eiweiß</th><td>1,5 g</td><td>1,46 g</td></tr><tr class="et-chosen"><th scope="row">Salz</th><td>2,54 g</td><td>1,38 g</td></tr><tr><th scope="row">Natrium</th><td>1.014 mg</td><td>552 mg</td></tr><tr><th scope="row">Calcium</th><td>offen</td><td>offen</td></tr></tbody></table>
+  <p>Wert je 100&nbsp;ml × 15 ÷ 100. Erst am Ende gerundet. „Offen“ bedeutet, dass hier keine Angabe vorliegt.</p>
+  <p>1&nbsp;g Salz entspricht 400&nbsp;mg Natrium. Natrium in mg geteilt durch 400 ergibt Salz in g. <a href="alltag-etikett.html#etikettTabelle">Was die Tabelle zeigt</a></p></div></details>
+   <details id="etProof"><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"><p><a href="https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-sojasauce">Kikkoman Sojasauce ↗</a><br>Nach Wasser, Sojabohnen und Weizen steht Salz an letzter Stelle. Wie viel Salz du damit ans Gericht gibst, zeigt erst die Tabelle zusammen mit deiner Menge.</p><p><a href="https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-salzreduzierte-sojasauce">Kikkoman Sojasauce salzreduziert ↗</a><br>Salz steht auch hier an vierter Stelle. Danach folgen Branntweinessig und Zucker. Bei gleicher Menge liefert diese Sauce weniger Salz und etwas mehr Zucker. Miss sie vor dem Würzen ab.</p><p class="et-quiet">Herstellerangaben vom 19.12.2026. Vergleiche die Packung vor Ort. </p></div></details>
+   <div id="etTransfer">
+    <label><span id="etDish">Im Rezept ausprobieren · Sesam-Ingwer-Tofu</span>Salzreduziert</label>
+    <a id="etCook" class="et-action" href="alltag-kochbuch.html#sesam/light/15">15 ml je Portion im Rezept verwenden →</a>
+   </div>
+  </div>
+ </div>
+ <div class="et-block">
+  <h2>Was die Tabelle offenlässt</h2>
+  <div class="et-cols">
+   <div><h3>„Davon“ ist schon enthalten</h3><p>12&nbsp;g Kohlenhydrate, davon 5&nbsp;g Zucker, ergeben zusammen 12&nbsp;g. Der Zucker kann zum Beispiel aus Milch, Früchten oder zugesetztem Zucker stammen. Die Aufteilung steht meist nicht dabei.</p><a href="alltag-etikett.html#etikettTabelle">Alle Tabellenzeilen erklärt</a></div>
+   <div><h3>Eine leere Zeile bedeutet nicht null</h3><p>Ballaststoffe, Vitamine und Mineralstoffe können fehlen, obwohl sie im Produkt stecken. Auch die Qualität von Fett und Eiweiß lässt sich nur teilweise ablesen.</p><a href="grundlagen-proteinqualitaet.html">Eiweißqualität verstehen</a> · <a href="daten.html">Lebensmitteldaten</a></div>
+   <div><h3>Bei Allergien zählt die Packung</h3><p>Vorgeschriebene Allergene unter den Zutaten sind hervorgehoben. Ein fehlender Spurenhinweis schließt unbeabsichtigte Einträge nicht aus. Bei Unsicherheit hilft eine Nachfrage beim Hersteller.</p><a href="alltag-etikett.html#etikettAllergene">Allergene und Spuren</a></div>
+  </div>
+ </div>
+ <div id="etikettTag" class="et-block">
+  <h2>Was ist über den Tag sinnvoll?</h2>
+  <p>Diese Orientierung gilt für gesunde Erwachsene. Individueller Bedarf, Schwangerschaft, Stillzeit, intensiver Sport oder Erkrankungen können andere Werte erfordern. Schau auf <a href="https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/">mehrere Tage</a>. Die Umrechnung mit 2.000&nbsp;kcal ist ein Beispiel.</p>
+  <div class="et-cols">
+   <div><h3>Eiweiß</h3><p>Mit 19 bis 64 Jahren empfiehlt die DGE 0,8&nbsp;g je kg Normalgewicht. Bei 70&nbsp;kg sind das 56&nbsp;g am Tag. Ab 65 gilt ein Schätzwert von 1&nbsp;g/kg. Linsen, Tofu oder Skyr können eine Mahlzeit ergänzen.</p><a href="grundlagen-eiweiss.html">Eiweißbedarf berechnen</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/">DGE</a></div>
+   <div><h3>Kohlenhydrate und Ballaststoffe</h3><p>Für eine vollwertige Mischkost nennt die DGE über die Hälfte der Energie aus Kohlenhydraten, hier mehr als 250&nbsp;g. Für mindestens 30&nbsp;g Ballaststoffe täglich helfen Vollkorn, Hülsenfrüchte, Gemüse und Obst.</p><a href="#kapitel/ernaehrung/makro">Makronährstoffe</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/">DGE</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/">Ballaststoffe</a></div>
+   <div><h3>Fett</h3><p>Rund 30&nbsp;% der Energie, hier etwa 67&nbsp;g. Gesättigte Fettsäuren sollten höchstens 10&nbsp;% der Gesamtenergie ausmachen, hier rund 22&nbsp;g. Rapsöl anstelle von Butter liefert mehr ungesättigte Fettsäuren.</p><a href="grundlagen.html">Nährstoffe vergleichen</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Salz und Natrium</h3><p>Die DGE nennt bis zu 6&nbsp;g Salz, die WHO weniger als 5&nbsp;g. Ein Gramm Salz entspricht 400&nbsp;mg Natrium. War das Mittagessen salzig, kannst du abends mit Zitrone oder Kräutern würzen und Brühe sparsamer dosieren.</p><a href="vergleichen-grafiken.html#salz">Salz im Rezept</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/">DGE</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Freie Zucker</h3><p>Weniger als 10&nbsp;% der Energie, hier unter 50&nbsp;g. Dazu zählen zugesetzte Zucker sowie Zucker aus Honig, Sirup und Säften. Die Zeile „davon Zucker“ reicht dafür nicht aus. Eine Möglichkeit ist Wasser oder ungesüßter Tee statt Limonade.</p><a href="abnehmen.html#getraenk">Getränke vergleichen</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Vitamine und Mineralstoffe</h3><p>Bei Pflanzendrinks auf Calcium, Jod, B₂ und B₁₂ achten. 120&nbsp;mg Calcium je 100&nbsp;ml ergeben 240&nbsp;mg im 200-ml-Glas. Das sind 30&nbsp;% des EU-Etikettenwerts und 24&nbsp;% der DGE-Empfehlung für Erwachsene.</p><a href="#kapitel/ernaehrung/mikro">Mikronährstoffe</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/calcium/">DGE</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/">Pflanzendrinks</a></div>
+  </div>
+  <p class="et-info"><strong>Die Prozentzahlen auf der Packung</strong> beruhen auf einheitlichen EU-Vergleichswerten. Die dort angesetzten 90&nbsp;g Gesamtzucker sind beispielsweise kein persönliches Tagesziel für freie Zucker. <a href="alltag-etikett.html#etikettReferenz">So werden die Prozente berechnet</a></p>
+ </div>
+ <div id="etikettRecht" class="et-block">
+  <h2>Regeln und Quellen</h2>
+  <p>Für vorverpackte Lebensmittel in Deutschland gelten vor allem die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">EU-Lebensmittelinformationsverordnung (LMIV)</a> und die <a href="https://www.gesetze-im-internet.de/lmidv/">deutsche Durchführungsverordnung (LMIDV)</a>. Für manche Produkte gelten Sonderregeln, etwa für Nahrungsergänzungsmittel oder Säuglingsnahrung.</p>
+  <details id="etikettZutaten"><summary>Zutatenliste, Reihenfolge und Prozentangaben</summary>
+<p><strong>Die Reihenfolge gilt grundsätzlich für das Gewicht beim Einsatz in der Herstellung.</strong> Das steht in <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 18 und Anhang VII</a>. Stehen Haferflocken an erster Stelle, können daneben viele kleinere Zutaten zusammen mehr ausmachen. Selbst die größte einzelne Zutat muss also keine Mehrheit bilden. Die Reihenfolge verrät meist weder die exakten Anteile noch, welche Zutat wie viel zum Eiweiß oder Salz beiträgt. Mehrere süßende Zutaten wie Zucker und Glukosesirup können an unterschiedlichen Stellen vorkommen.</p>
+<ul>
+<li><strong>Kleine Anteile.</strong> Zutaten mit jeweils weniger als 2 % des Endprodukts dürfen hinter den übrigen Zutaten untereinander anders sortiert sein. Das ist keine allgemeine Erlaubnis, sie wegzulassen.</li>
+<li><strong>Wasser und Mischungen.</strong> Bei zugesetztem Wasser gelten eigene Regeln zum Gewichtsanteil im Endprodukt. Bei bestimmten Obst-, Gemüse-, Pilz- oder Gewürzmischungen können die Mengenverhältnisse variieren. Gehärtete pflanzliche Fette und Öle sind als ganz oder teilweise gehärtet kenntlich zu machen. Bei zusammengefassten pflanzlichen Ölen stehen die Pflanzenarten dabei.</li>
+<li><strong>Zutaten einer Zutat.</strong> Die Schokolade im Müsli kann als Ganzes einsortiert sein. Die Klammer dahinter erklärt, woraus die Schokolade besteht. Für solche Aufschlüsselungen gelten begrenzte Ausnahmen. Entscheidend für einen Vergleich ist deshalb, zu welcher Ebene eine Prozentangabe gehört.</li>
+<li><strong>Zusatzstoffe.</strong> Wo vorgeschrieben, stehen Funktion und Name oder E-Nummer zusammen, etwa bei einem Konservierungsstoff. Eine E-Nummer nennt keine Dosis. Manche bereits über eine Zutat eingebrachten Zusatzstoffe ohne Funktion im Endprodukt sowie Verarbeitungshilfsstoffe dürfen unter bestimmten Voraussetzungen fehlen. Allergene sind gesondert geregelt. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 19–21 und Anhang VII Teile A, C und E</a> · <a href="https://europa.eu/youreurope/business/product-rules-compliance/food/labelling-rules/index_de.htm">EU-Lesehilfe</a></li>
+</ul>
+<h3>Wann ist eine Prozentangabe Pflicht?</h3>
+<p>Die mengenmäßige Zutatenkennzeichnung heißt häufig <strong>QUID</strong>. Sie greift grundsätzlich bei namensgebenden oder typischerweise damit verbundenen Zutaten, besonderer Hervorhebung durch Text oder Bild sowie Zutaten, die zur Unterscheidung des Produkts wesentlich sind. Typisches Beispiel ist der Erdbeeranteil im Erdbeerjoghurt. Der Anteil steht beim Namen oder in der Zutatenliste. Für geringe Mengen zur Geschmacksgebung und bestimmte Zutaten mit angegebenem Abtropfgewicht bestehen Ausnahmen. Ein als solcher erkennbarer Serviervorschlag allein löst diese Pflicht in der Regel nicht aus, sofern weder Produkt noch Zutaten anderweitig hervorgehoben werden. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 22 und Anhang VIII</a> · <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A52017XC1121%2801%29">Auslegung und Beispiele der EU-Kommission, Abschnitte 2–4</a></p>
+<p>Gewichtsverlust beim Backen oder Trocknen kann den Nenner verändern. Werden etwa 120 g einer Zutat für 100 g fertiges Produkt eingesetzt, kann diese Menge als Gramm je 100 g Endprodukt angegeben sein. Eine solche Angabe beschreibt den Aufwand bei der Herstellung. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Anhang VIII Nr. 4</a></p>
+</details>
+<details id="etikettAllergene"><summary>Allergene und Spuren</summary>
+<p>Die 14 Gruppen umfassen glutenhaltiges Getreide, Krebstiere, Eier, Fisch, Erdnüsse, Soja, Milch, bestimmte Schalenfrüchte, Sellerie, Senf, Sesam, Schwefeldioxid und Sulfite, Lupinen sowie Weichtiere. Bei Schwefeldioxid und Sulfiten liegt die Kennzeichnungsschwelle bei <strong>mehr als 10 mg pro kg oder Liter</strong> als gesamtes SO₂ im verzehrfertigen Produkt. Für einzelne abgeleitete Zutaten gelten Ausnahmen. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 9 Abs. 1 Buchst. c, Art. 21 und Anhang II</a></p>
+<p>Kennzeichnungspflichtige Bestandteile werden im Verzeichnis hervorgehoben. Fehlt es zulässigerweise, steht in der Regel „Enthält …“ auf dem Produkt. Eine eindeutige Bezeichnung kann die zusätzliche Angabe erübrigen. Die Liste erfasst nicht alle möglichen persönlichen Allergieauslöser. Ein freiwilliger Spurenhinweis betrifft ungewollte Einträge. Sein Fehlen garantiert keine Spurenfreiheit und sein Vorliegen gibt keine genaue Menge an. Bei einer relevanten Allergie können weder eine Foodie-Schätzung noch eine generische Datenbank die Abklärung des konkreten Produkts ersetzen. <a href="https://www.bfr.bund.de/fragen-und-antworten/thema/allergien-die-wichtigsten-fragen-und-antworten-auf-einen-blick/">BfR zu unbeabsichtigten Einträgen und Hinweisen</a></p>
+</details>
+<details id="etikettTabelle"><summary>Nährwerttabelle und Salz aus Natrium</summary>
+<p>Im Regelfall stehen sieben Angaben in einer festen Reihenfolge zusammen. Bei ausreichend Platz stehen die Zahlen untereinander. Bei sehr kleinen Gehalten ist unter bestimmten Bedingungen ein zusammenfassender Hinweis zulässig. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 30, 32, 34 und Anhang XV</a> · <a href="https://europa.eu/youreurope/business/product-rules-compliance/food/nutrition-declaration/index_de.htm">EU-Übersicht</a></p>
+<table>
+<thead>
+<tr>
+<th scope="col">Zeile</th>
+<th scope="col">Was du daraus ablesen kannst</th>
+<th scope="col">Was offenbleibt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brennwert</td>
+<td>Energie in kJ und kcal</td>
+<td>Wie viel du individuell brauchst</td>
+</tr>
+<tr>
+<td>Fett</td>
+<td>Gesamtmenge</td>
+<td>Genaue Fettsäureverteilung</td>
+</tr>
+<tr>
+<td>davon gesättigte Fettsäuren</td>
+<td>Ein Teil des gesamten Fetts</td>
+<td>Exakter Gehalt an Omega-3- und Transfettsäuren</td>
+</tr>
+<tr>
+<td>Kohlenhydrate</td>
+<td>In der EU verwertbare Kohlenhydrate einschließlich mehrwertiger Alkohole</td>
+<td>Anteil aus Vollkorn, Stärke oder Zuckerarten im Einzelnen</td>
+</tr>
+<tr>
+<td>davon Zucker</td>
+<td>Enthaltene Einfach- und Zweifachzucker, auch aus Milch und Obst</td>
+<td>Trennung nach zugesetztem, freiem und sonstigem Zucker</td>
+</tr>
+<tr>
+<td>Eiweiß</td>
+<td>Proteinmenge</td>
+<td>Aminosäuremuster und Verdaulichkeit</td>
+</tr>
+<tr>
+<td>Salz</td>
+<td>Rechnerisches Salzäquivalent des gesamten Natriums</td>
+<td>Zugesetzte Kochsalzmenge und Jodgehalt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>„Davon“ bedeutet Teilmenge.</strong> Bei 12 g Kohlenhydraten, davon 5 g Zucker, bleiben es insgesamt 12 g Kohlenhydrate. Mehrwertige Alkohole zählen in der EU zur Kohlenhydratzeile und nicht zur Zuckerzeile. Ballaststoffe sind separat definiert. Ziehe sie bei einer deutschen Tabelle nicht noch einmal von den Kohlenhydraten ab. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Anhang I Nr. 2–12</a></p>
+<p><strong>Salz und Natrium.</strong> Ein Etikettenwert von 1 g Salz entspricht 400 mg Natrium. In Gegenrichtung ergibt Natrium in mg × 2,5 ÷ 1.000 den Salzwert in g. 320 mg Natrium ergeben damit 0,8 g Salz. Natürlich vorhandenes Natrium und Natrium aus Zusatzstoffen sind mitgezählt. Bei bereits ausgewiesenem Salz darfst du das Natrium nicht noch einmal addieren. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Anhang I Nr. 11 und Art. 30 Abs. 1</a></p>
+<p><strong>Fettqualität.</strong> Die Liste nennt etwa Raps- oder Kokosöl. Die Tabellenzeile für gesättigte Fettsäuren hilft beim Vergleich. Aus „Fett minus gesättigt“ erhältst du keine exakte Omega-3-Menge. Für Transfette außer den natürlich in tierischem Fett vorkommenden gilt bei Lebensmitteln für Endverbraucher oder Einzelhandel eine EU-Höchstmenge von 2 g je 100 g <strong>Fett</strong>. Das ist eine Produktvorschrift. Der konkrete Gehalt steht üblicherweise nicht in der Tabelle. <a href="https://food.ec.europa.eu/food-safety/labelling-and-nutrition/trans-fat-food_en">EU-Kommission zur Verordnung (EU) 2019/649</a></p>
+</details>
+<details id="etikettReferenz"><summary>Prozentwerte, Vitamine und Mineralstoffe</summary>
+<p><strong>Zutatenprozent</strong> bezieht sich auf das Lebensmittel. <strong>Prozent der Referenzmenge</strong> vergleicht den Nährstoff einer angegebenen Menge mit einem einheitlichen Erwachsenenwert. Die EU nutzt dafür 8.400 kJ bzw. 2.000 kcal, 70 g Fett, 20 g gesättigte Fettsäuren, 260 g Kohlenhydrate, 90 g Gesamtzucker, 50 g Eiweiß und 6 g Salz. Daraus ergeben sich keine persönlichen Zielmengen. Insbesondere sind 90 g Gesamtzucker keine Empfehlung für zugesetzten oder freien Zucker. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 32–33 und Anhang XIII Teil B</a></p>
+<p><strong>Vitamine und Mineralstoffe</strong> haben eigene Bezugswerte (NRV). Stehen beispielsweise 120 mg Calcium je 100 ml auf einem Getränk, entsprechen sie 15 % des EU-Etikettenwerts von 800 mg. Ein Glas mit 250 ml liefert rechnerisch 300 mg bzw. 37,5 % dieses Bezugswerts. Welche Zufuhr in einer bestimmten Lebensphase sinnvoll ist, beantwortet die Tabelle allein nicht. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Anhang XIII Teil A</a></p>
+<ul>
+<li>Die Tabelle darf freiwillig unter anderem um einfach und mehrfach ungesättigte Fettsäuren, mehrwertige Alkohole, Stärke und Ballaststoffe ergänzt werden.</li>
+<li>Für die freiwillige Angabe gelisteter Vitamine und Mineralstoffe zählt grundsätzlich eine signifikante Menge. Als Regel gelten 15 % des NRV je 100 g oder 100 ml, für Getränke 7,5 % je 100 ml oder 15 % in der einzigen Portion einer Einportionspackung. Angaben erfolgen grundsätzlich mit Menge und NRV-Prozent.</li>
+<li>Bei Anreicherung im Anwendungsbereich der Verordnung (EG) 1925/2006 ist die Angabe des Gesamtgehalts der betreffenden Vitamine und Mineralstoffe nach dem Zusatz Pflicht. Auch besondere Werbeangaben können eine Kennzeichnungspflicht auslösen. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 30, 32, 49 und 50</a> · <a href="https://europa.eu/youreurope/business/product-rules-compliance/food/nutrition-declaration/index_de.htm">EU-Nährwertübersicht</a></li>
+</ul>
+</details>
+<details id="etikettAnalyse"><summary>Analyse, Berechnung und Rundung</summary>
+<p>Ein Hersteller kann ein Lebensmittel analysieren, mit den mittleren Gehalten seiner Zutaten rechnen oder allgemein anerkannte Daten verwenden. Die angegebenen Werte sollen das Produkt im Durchschnitt repräsentieren. Sie sind keine Einzelmessung deiner Packung. Rohstoffe, Herstellung und Lagerung können zu Unterschieden führen. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 31 und Anhang I Nr. 13</a> · <a href="https://europa.eu/youreurope/business/product-rules-compliance/food/nutrition-declaration/index_de.htm">EU-Übersicht der Berechnungswege</a></p>
+<ul>
+<li><strong>Eiweiß</strong> ist rechtlich über Gesamtstickstoff nach Kjeldahl × 6,25 definiert. Das erklärt den Zahlenwert, sagt aber nichts über die Verfügbarkeit einzelner Aminosäuren.</li>
+<li><strong>Energie</strong> wird mit festgelegten Faktoren berechnet. Übliche Kohlenhydrate ohne Polyole und Eiweiß liefern rechnerisch je 4 kcal/g, Fett 9, Ballaststoffe 2, Alkohol 7, organische Säuren 3 und die meisten Polyole 2,4 kcal/g. Erythrit hat den Faktor 0. Die drei Hauptzeilen allein müssen deshalb die angegebene Energie nicht exakt ergeben. Hinzu kommen Rundungen. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Anhang I Nr. 10 und Anhang XIV</a></li>
+<li><strong>Verkauft oder zubereitet?</strong> Meist gilt der Verkaufszustand. Eine Angabe zum fertigen Lebensmittel ist bei entsprechend genauer Zubereitungsanweisung möglich. Wenn die Tabelle Milch bereits einrechnet, würde sie beim erneuten Addieren doppelt zählen. Für einen eigenen Drink, eine andere Milch oder weniger Wasser braucht man die jeweilige Ausgangsbasis. Eine Portion soll mengenmäßig erkennbar sein. Bei zusätzlichen Portionsangaben hilft auch die Zahl der enthaltenen Portionen. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 31 Abs. 3 und Art. 33</a></li>
+</ul>
+<p><strong>Beispiel mit einem Trockenmix.</strong> Ein trockener Mix von 100 g enthält 12 g Eiweiß. Mit 200 g Wasser, ohne Verluste und ohne weitere Zutaten, ergeben sich 300 g mit 4 g Eiweiß je 100 g. Wer die ganze Schüssel nimmt, bekommt weiterhin 12 g. Bei echtem Kochen kommt es auf das fertige Gewicht und darauf an, ob Kochwasser oder Zutaten zurückbleiben. Ein verlässlicher Rechner kennzeichnet daher Portionsschätzungen und lässt den Wert je 100 g fertiges Gericht ohne bekanntes Endgewicht offen.</p>
+<h3>Wie genau ist genau genug?</h3>
+<p>Der <a href="https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_1212_en.pdf">EU-Leitfaden zu Rundung und Toleranzen, Tabellen 1 und 4</a> ist eine nicht bindende Vollzugshilfe. Die Beurteilung hängt unter anderem von Nährstoff, Größenordnung, Messunsicherheit und Werbeaussage ab. Eine pauschale Abweichung von 20 % für alle Angaben wäre falsch. Bei Zucker kann die Empfehlung zur Rundung unter den genannten Bedingungen bis einschließlich 0,5 g je 100 g oder ml die Angabe 0 g zulassen. Fehlende Angabe, gerundete Null und analytisch nicht nachweisbarer Gehalt sind folglich verschiedene Fälle. Kleine rechnerische Abstände sind kein sicherer Produktvorteil.</p>
+</details>
+<details id="etikettWerbung"><summary>„High Protein“, „zuckerfrei“ und Nutri-Score</summary>
+<p>In Deutschland ist der Nutri-Score <a href="https://www.gesetze-im-internet.de/lmidv/__4a.html">freiwillig nach § 4a LMIDV</a>. Die Buchstaben A bis E fassen mehrere Merkmale je 100 g oder 100 ml zusammen. Vergleiche damit zum Beispiel zwei Müslis oder mehrere Joghurts. Wie viel Salz in <strong>deiner</strong> Portion steckt oder ob der Drink mit Jod angereichert ist, prüfst du weiterhin direkt in Tabelle und Zutatenliste. Verpackungsabfall, Tierhaltung und Arbeitsbedingungen sind keine Nährwerte. <a href="https://www.mri.bund.de/de/themen/naehrwertkennzeichnung/">Max Rubner-Institut · Berechnung und Vergleich</a></p>
+<h3>Was bedeutet die Werbung auf der Vorderseite?</h3>
+<p>Die <a href="https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims/nutrition-claims_en">EU-Kommission listet die Bedingungen für nährwertbezogene Angaben</a> nach dem Anhang der Verordnung (EG) 1924/2006 auf. Für typische Produkte gelten folgende Beispiele.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Aussage</th>
+<th scope="col">Voraussetzung in Kurzform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zuckerarm</td>
+<td>Höchstens 5 g je 100 g fester Lebensmittel bzw. 2,5 g je 100 ml Flüssigkeit</td>
+</tr>
+<tr>
+<td>Zuckerfrei</td>
+<td>Höchstens 0,5 g je 100 g oder 100 ml</td>
+</tr>
+<tr>
+<td>Ohne Zuckerzusatz</td>
+<td>Keine zugesetzten Einfach- oder Zweifachzucker und keine wegen ihrer süßenden Wirkung eingesetzten Lebensmittel. Natürlich vorhandener Zucker kann enthalten sein.</td>
+</tr>
+<tr>
+<td>Salzarm</td>
+<td>Höchstens 0,12 g Natrium bzw. 0,30 g Salz je 100 g oder 100 ml. Für Wasser gelten besondere Regeln.</td>
+</tr>
+<tr>
+<td>Salzreduziert</td>
+<td>Mindestens 25 % weniger Salz gegenüber einem vergleichbaren Produkt. Der Rest kann erheblich sein.</td>
+</tr>
+<tr>
+<td>Ballaststoffquelle</td>
+<td>Mindestens 3 g je 100 g oder 1,5 g je 100 kcal</td>
+</tr>
+<tr>
+<td>Ballaststoffreich</td>
+<td>Mindestens 6 g je 100 g oder 3 g je 100 kcal</td>
+</tr>
+<tr>
+<td>Proteinquelle bzw. hoher Proteingehalt</td>
+<td>Mindestens 12 % bzw. 20 % der Energie aus Protein</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Becher mit 5 g Eiweiß und 100 kcal je 100 g erreicht rechnerisch 20 % Energie aus Eiweiß. Ein Produkt mit 10 g Eiweiß und 300 kcal je 100 g kommt auf rund 13 %. Bei gleicher Menge liefert das zweite doppelt so viel Eiweiß. Wer eine bestimmte Menge sucht, schaut also zusätzlich auf die Gramm pro Portion. Die Rechnung ist eine Lesehilfe, keine rechtliche Freigabe für eine Werbeaussage.</p>
+<p>Gesundheitsbezogene Angaben sind gesondert geregelt. Im <a href="https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims/eu-register-health-claims_en">EU-Register</a> lassen sich zugelassene Angaben, Bedingungen und abgelehnte Anträge nachschlagen. Ein Werbesatz über einen einzelnen Nährstoff bewertet nicht die gesamte Mahlzeit. Auch der <a href="https://www.gesetze-im-internet.de/lmidv/__4a.html">freiwillige Nutri-Score nach § 4a LMIDV</a> gibt keine Auskunft über individuelle Portionsgrößen oder Allergierisiken.</p>
+</details>
+<details id="etikettPflicht"><summary>Pflichtangaben in Deutschland und Ausnahmen</summary>
+<ul>
+<li><p><strong>Pflichtangaben auf der Packung.</strong> Zum Regelfall gehören Bezeichnung, Zutaten, Allergene, gegebenenfalls Mengen bestimmter Zutaten, Nettofüllmenge, Datum, verantwortliches Unternehmen mit Anschrift und Nährwertdeklaration. Hinzu kommen je nach Fall Lagerung, Zubereitung, Ursprung, Alkoholgehalt und Warnhinweise etwa zu Süßungsmitteln oder Koffein. Die Anschrift ist kein Herkunftsnachweis der Zutaten. Grundsätzlich gilt Deutsch. Die vorgeschriebene Mindesthöhe eines kleinen x beträgt gewöhnlich 1,2 mm, bei größter Oberfläche unter 80 cm² reichen 0,9 mm. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 9–10, 13, 26 und Anhang III</a> · <a href="https://www.gesetze-im-internet.de/lmidv/__2.html">§ 2 LMIDV</a> · <a href="https://europa.eu/youreurope/business/product-rules-compliance/food/labelling-rules/index_de.htm">EU-Übersicht</a></p></li>
+<li><p><strong>Datum.</strong> Das Mindesthaltbarkeitsdatum betrifft die Qualität bei richtiger Lagerung. Sein Ablauf allein bedeutet keinen automatischen Verderb. Ein abgelaufenes Verbrauchsdatum ist dagegen sicherheitsrelevant. Danach das Produkt nicht mehr verzehren, auch wenn Geruch und Aussehen unauffällig sind. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 24</a> · <a href="https://www.efsa.europa.eu/de/news/use-or-best-new-tool-support-food-operators">EFSA zu den beiden Datumsangaben</a></p></li>
+<li><p><strong>Ausnahmen.</strong> Frisches, ungeschnittenes Obst oder Gemüse und eindeutig benannte Einzelzutaten können ohne Zutatenverzeichnis auskommen. Die Ausnahmen von der Nährwertpflicht sind gesondert geregelt. Beispiele sind unverarbeitete Erzeugnisse aus einer Zutat oder Zutatenklasse, Kräuter, Gewürze, Packungen mit größter Fläche unter 25 cm² und bestimmte direkt vermarktete Kleinmengen. Für Packungen unter 10 cm² größter Fläche gelten zusätzliche Ausnahmen. Das Zutatenverzeichnis muss dort auf anderem Weg oder auf Wunsch erhältlich sein. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 16, 19 und Anhang V</a></p></li>
+<li><p><strong>Bäckerei, Restaurant und Bedienungstheke.</strong> Bei loser Ware ist regelmäßig keine vollständige Nährwerttabelle vorgeschrieben. Zu Allergenen müssen Informationen vor dem Kauf und der Übergabe zugänglich sein. Mündliche Auskunft setzt unter anderem informiertes Personal, einen sichtbaren Hinweis und eine auf Nachfrage zugängliche schriftliche oder elektronische Dokumentation voraus. Für zum unmittelbaren Verkauf vorverpackte Selbstbedienungsware gelten weitergehende Regeln. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 44</a> · <a href="https://www.gesetze-im-internet.de/lmidv/__4.html">§ 4 LMIDV</a></p></li>
+<li><p><strong>Onlinehandel.</strong> Beim normalen Onlinekauf vorverpackter Lebensmittel müssen die verpflichtenden Informationen grundsätzlich vor Vertragsschluss ohne Zusatzkosten verfügbar sein. Ausgenommen ist hier das Mindesthaltbarkeits- oder Verbrauchsdatum. Bei Lieferung sind sämtliche Pflichtangaben erforderlich. Auch bei loser Ware im Fernabsatz gehören die einschlägigen Allergeninformationen vor den Kauf. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 14</a></p></li>
+<li><p><strong>Honig als aktuelles Beispiel.</strong> Bei Mischungen aus mehreren Ländern verlangt die deutsche Honigverordnung seit 14. Juni 2026 grundsätzlich die Ursprungsländer im Hauptsichtfeld mit Gewichtsanteilen in absteigender Reihenfolge. Für zuvor nach altem Recht hergestellte und gekennzeichnete Bestände gilt eine Übergangsregel. Das ist eine Spezialregel für die Herkunft. Daraus folgt keine allgemeine Prozentpflicht für alle Zutaten. <a href="https://www.gesetze-im-internet.de/honigv_2004/BJNR009200004.html">§ 3 Abs. 4–5 und § 6 HonigV</a></p></li>
+</ul>
+</details>
+<details id="etikettTofu"><summary>Rechenbeispiel · Tofu oder Sauce wechseln?</summary>
+<p>Eine Pfanne für zwei enthält 200 g Tofu und 15 ml Sojasauce. Angenommen, die gesamte Sauce wird mitgegessen und beide Portionen sind gleich groß. Hier zählen nur diese beiden Zutaten. Weitere Zutaten und Beilagen kommen noch dazu.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Salz pro Portion</th>
+<th scope="col"><a href="https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-sojasauce">Kikkoman Original</a> mit 16,9 g je 100 ml</th>
+<th scope="col"><a href="https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-salzreduzierte-sojasauce">Kikkoman salzreduziert</a> mit 9,2 g je 100 ml</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik">Taifun Räuchertofu Klassik</a> mit 1,70 g je 100 g</td>
+<td>2,97 g</td>
+<td>2,39 g</td>
+</tr>
+<tr>
+<td><a href="https://www.taifun-tofu.de/de/produkte/tofu-natur">Taifun Tofu natur</a> mit 0,02 g je 100 g</td>
+<td>1,29 g</td>
+<td>0,71 g</td>
+</tr>
+</tbody>
+</table>
+<p>Hier verändert der Tofuwechsel den Salzgehalt stärker als der Saucenwechsel. Dabei entfallen pro Portion 4 g Eiweiß aus dem Tofu, da 100 g der beiden Produkte 19 bzw. 15 g liefern. Wenn du das Raucharoma magst, kannst du zunächst beide Sorten zu gleichen Teilen mischen. Die Unterschiede gelten für diese Rezepturen. Beim Einkauf auch auf Weizen in der Sojasauce und im Räuchertofu achten.</p>
+<p><strong>Zwei Prozentangaben, zwei Fragen.</strong> Bei der ersten Kombination liefert die Sauce je Portion rund 1,27 g Salz. Das sind 43 % des Salzes beider Zutaten, zugleich rund 21 % des DGE-Orientierungswertes von 6 g. Die gesamte Portion aus beiden Zutaten liegt bei rund 49 % dieses Wertes. Für die Rechnung erst am Schluss runden.</p>
+</details>
+<details id="etikettFragen"><summary>Wo bekomme ich fehlende Informationen?</summary>
+<table>
+<thead>
+<tr>
+<th scope="col">Offene Frage</th>
+<th scope="col">Nächster sinnvoller Schritt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was ist genau in dieser Sorte enthalten?</td>
+<td>Packung und Chargenangabe aufbewahren. Beim verantwortlichen Unternehmen die Sorte und möglichst das Mindesthaltbarkeitsdatum nennen. Nicht jedes Rezeptdetail muss offengelegt werden.</td>
+</tr>
+<tr>
+<td>Wie viel eines nicht gelisteten Nährstoffs ist ungefähr enthalten?</td>
+<td>Der <a href="https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/">Bundeslebensmittelschlüssel des Max Rubner-Instituts</a> liefert Durchschnittswerte. Passende Lebensmittelart und Zubereitung wählen. Bei angereicherten Produkten möglichst die konkrete Produktangabe nutzen.</td>
+</tr>
+<tr>
+<td>Ist die Auskunft bei meiner Allergie ausreichend?</td>
+<td>Bedarf individuell medizinisch klären. Bei Produktunsicherheit Rückfrage beim Anbieter. Auf eine fehlende Spurenwarnung allein ist kein Verlass. <a href="https://www.bfr.bund.de/fragen-und-antworten/thema/allergien-die-wichtigsten-fragen-und-antworten-auf-einen-blick/">BfR</a></td>
+</tr>
+<tr>
+<td>Wer prüft möglicherweise irreführende Angaben?</td>
+<td>Für die Information ist in der Regel das Unternehmen verantwortlich, unter dessen Namen das Produkt verkauft wird, andernfalls gegebenenfalls der EU-Importeur. Die amtliche Lebensmittelüberwachung kontrolliert risikobasiert, auch anhand von Dokumenten und Proben. Bei konkretem Verdacht mit Fotos der gesamten Packung und Kaufdetails an die Lebensmittelüberwachung des Kreises oder der Stadt wenden. <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">Art. 7–8 LMIV</a> · <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A02017R0625-20250105">Art. 9 und 14 der Verordnung (EU) 2017/625</a> · <a href="https://landwirtschaft.hessen.de/verbraucherschutz/lebensmittelsicherheit/amtliche-lebensmittelueberwachung">Behördenbeispiel Hessen</a></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+  <p class="et-quiet">Stand 19. Dezember 2026. Überprüfe beim Einkauf die konkrete Packung. Produkte, Empfehlungen und gesetzliche Vorgaben können sich ändern.</p>
+  <div class="et-jumps"><a href="alltag-etikett.html#etikettVergleich">Zum Produktvergleich ↑</a><a href="alltag-kochbuch.html">Rezepte mit Kochmodus →</a></div>
+ </div>
+</div>
+
+<div class="pageTry"><div><h2>Zum Ausprobieren</h2><p>Vergleiche beim Sesam-Ingwer-Tofu, wie viel Salz die Sauce zur ganzen Mahlzeit beiträgt.</p></div><a href="alltag-kochbuch.html#sesam">Zum Rezept →</a></div><div class="fxSources"><h2>Quellen und Datenstand</h2><p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p><p>Abgleich am 19.12.2026</p><a href="#kapitel/alltag/einkaufen">Zurück zum Alltagsthema <span aria-hidden="true">→</span></a> <a href="alltag-kochbuch.html">Rezepte mit Kochmodus <span aria-hidden="true">→</span></a> <a href="#kapitel/quellen/preisbeleg">Preise und Mengen <span aria-hidden="true">→</span></a><a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/" rel="noreferrer noopener" target="_blank">DGE · Empfehlungen für Erwachsene</a> <a href="https://blsdb.de/download" rel="noreferrer noopener" target="_blank">MRI · BLS 4.0, Lebensmittelwerte (2025, CC BY 4.0)</a><a href="quellen.html">Daten und Rechenwege <span aria-hidden="true">→</span></a></div></section></main><div class="staticFooter"><footer>
+<div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start">Startseite</a><a href="#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="#kapitel/rechner" data-route="rechner" aria-current="page">Rechner</a><a href="#kapitel/themen" data-route="themen">Themen</a><a href="#kapitel/quellen" data-route="quellen">Quellen</a></div>
+<div class="footerInfo"><div>
+<strong>Direkt zum Beispiel</strong>
+<a data-live="einstieg/wissen" href="#wissen">Fragen aus dem Alltag</a>
+<a data-live="einstieg/ausprobieren" href="#ausprobieren">Schneller Vergleich</a>
+<a data-live="atlas" href="daten.html">Lebensmitteldaten</a>
+</div><div>
+<strong>Hintergrund</strong>
+<a data-live="autor" href="ueber.html">Über Foodie</a>
+<a data-live="quellen" href="quellen.html">Daten und Rechenwege</a>
+
+</div><div>
+<strong>Mitwirken</strong>
+<a href="https://github.com/bummsgeordy/Foodie/issues" target="_blank" rel="noopener">Fehler oder Vorschläge melden ↗</a>
+<a href="https://github.com/bummsgeordy/Foodie#readme" target="_blank" rel="noopener">Dokumentation auf GitHub ↗</a>
+</div></div>
+<p class="fxSources">Konzept und Redaktion von <a href="https://github.com/bummsgeordy" target="_blank" rel="noopener">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen, keine individuelle medizinische Beratung.</p>
+<p>Illustrationen und Rezeptbilder wurden mit KI erstellt. Maßgeblich sind die Mengen im Rezept.</p>
+</footer></div></body></html>

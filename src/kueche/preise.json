@@ -1,0 +1,57 @@
+{
+  "soy": {
+    "price": 20.6,
+    "priceUrl": "https://www.combi.de/kikkoman_sojasauce_4502080509.html",
+    "priceNote": "Combi · Kikkoman Sojasauce, 150 ml für 3,09 €"
+  },
+  "light": {
+    "price": 26.6,
+    "priceUrl": "https://asia-foodstore.de/kikkoman-sojasauce-tischflasche-salzreduziert-150ml",
+    "priceNote": "Asia-Foodstore · Kikkoman Sojasauce salzreduziert, 150 ml für 3,99 €"
+  },
+  "sesame": {
+    "price": 4.5,
+    "priceUrl": "https://www.dm.de/p/d/1447541/dmbio-sesam-ungeschaelt",
+    "priceNote": "dm · dmBio Sesam, ungeschält, 500 g für 2,25 €"
+  },
+  "oil": {
+    "price": 16.13,
+    "priceUrl": "https://www.dm.de/p/d/1714605/dmbio-sesamoel",
+    "priceNote": "dm · dmBio Sesamöl, 250 ml für 3,75 €. Die Gewichtsangabe ist geschätzt. Reines Öl mit 93 g Fett je 100 ml entspricht hier etwa 232,5 g pro Flasche."
+  },
+  "garlic": {
+    "price": 13,
+    "priceUrl": "https://www.gerweck.de/gemuese/zwiebeln/knoblauch-frisch.html",
+    "priceNote": "Gerweck · Knoblauch, frisch, 13,00 € je kg ohne Abzug der Schale"
+  },
+  "maple": {
+    "price": 24.21,
+    "priceUrl": "https://www.grizly.de/grizly-ahornsirup-bio-250-ml-330-g",
+    "priceNote": "Grizly · Bio-Ahornsirup, 330 g für 7,99 €"
+  },
+  "starch": {
+    "price": 7,
+    "priceUrl": "https://www.dm.de/p/d/1601903/dmbio-speisestaerke-reine-maisstaerke",
+    "priceNote": "dm · dmBio Speisestärke, reine Maisstärke, 250 g für 1,75 €"
+  },
+  "plain": {
+    "price": 2.99,
+    "priceUrl": "https://www.combi.de/alpro_sojadrink_ohne_zucker_uht_vegan_4503080006.html",
+    "priceNote": "Combi · Alpro Sojadrink ohne Zucker, 1 l für 2,99 €"
+  },
+  "sweet": {
+    "price": 2.99,
+    "priceUrl": "https://www.combi.de/alpro_sojadrink_original_mit_calcium_4503080003.html",
+    "priceNote": "Combi · Alpro Sojadrink Original, 1 l für 2,99 €"
+  },
+  "skyr": {
+    "price": 5.31,
+    "priceUrl": "https://www.combi.de/Arla_Skyr_Natur_4503061554.html",
+    "priceNote": "Combi · Preisbeispiel für Arla Skyr Natur mit 0,2 % Fett, 450 g für 2,39 €. Die Packungsgröße weicht vom 1-kg-Becher des Etikettenvergleichs ab."
+  },
+  "cream": {
+    "price": 5.98,
+    "priceUrl": "https://www.combi.de/arla_skyr_natur_extra_cremig_4503062047.html",
+    "priceNote": "Combi · Arla Skyr Natur Extra Cremig, 400 g für 2,39 €"
+  }
+}

@@ -367,9 +367,9 @@ function paintPath(links,title,section){
  const trail=$('trail');
  trail.dataset.section=section||'';
  trail.replaceChildren();
- for(const [key,text] of links){
+ for(const [key,text,tool] of links){
   const a=document.createElement('a');
-  a.href=guideURL(key);
+  a.href=tool?site(key):guideURL(key);
   a.textContent=text;
   const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag'})[key];
   if(short){a.dataset.short=short;a.setAttribute('aria-label',text)}
@@ -589,10 +589,20 @@ function detailPage(id,part){
   const question=['abnehmen','wirkung'].includes(id)?heading.textContent:null;
   toolTitle(heading,title,question);
  }
+ if(id==='kochbuch'&&window.cookTitle){
+  parents.push(['kochbuch',r.title,true]);
+  heading.textContent=window.cookTitle;
+ }
  const label=nested&&r?r.title:heading?.textContent;
  paintPath(parents,label);
  if(label)document.title=label+' · Foodie';
  sizeHeader();
+ if(id==='etikett'&&part){
+  const area=document.getElementById(part);
+  if(area&&document.getElementById('etikettenTool').contains(area)){
+   area.scrollIntoView({block:'start'});return true;
+  }
+ }
  if(impact||['einstieg','abnehmen','wirkung'].includes(id)){
   heading.tabIndex=-1;
   heading.focus({preventScroll:true});
@@ -643,7 +653,7 @@ window.foodReading=hash=>{
  if(id==='umwelt')state.point=selectedE;
  if(id==='einstieg'&&part==='ausprobieren')state.quick={quickIndex,quickRatio};
  if(id==='ersatz'||id==='beratung')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
- if(root.id===id&&id!=='visualisierungen'){
+ if(root.id===id&&!['visualisierungen','kochbuch','etikett'].includes(id)){
   state.form=Object.fromEntries([...root.querySelectorAll(controls)].filter(e=>!['eur0','eur1'].includes(e.id))
    .map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
  }

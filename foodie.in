@@ -1535,12 +1535,21 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="gesellschaft" hidden><h1>Wer steckt hinter dem Einkauf?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Das Herkunftsland allein verrät wenig darüber, wie Menschen arbeiten und Tiere gehalten werden.</p><div id="society"></div></section>
 <section id="gesundheit" hidden><h1>Gesunde Ernährung im Alltag</h1><p class="oneLine">Für deine Gesundheit zählt, wie du dich über längere Zeit ernährst. Je nach Frage lohnt sich ein anderer Blick auf die Zutaten, etwa auf die Fettqualität für das Herz oder die Ballaststoffe für die Verdauung.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
+<section id="kochbuch" hidden>
+<h1>Rezepte mit Kochmodus</h1>
+<!-- Kochbuch -->
+</section>
+<section id="etikett" hidden>
+<h1>Nährwerte und Zutaten verstehen</h1>
+<!-- Etikett -->
+</section>
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
 <h1>Was möchtest du kochen?</h1>
 <p class="oneLine"><b>Das Wichtigste in einem Satz</b>Für die Nährwerte und den Preis zählt die ganze Mahlzeit, von der Hauptzutat bis zur Beilage. Vergleiche drei Varianten pro Gericht. Die Einkaufsliste passt sich deiner Portionszahl an.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
 <small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
+<p id="dishFlow"><a href="#kochbuch">Alle Rezepte mit Kochmodus →</a></p>
 <nav id="dishJumps" aria-label="Im Rezept">
 <button type="button" data-jump="dishKitchen">Zutaten</button>
 <button type="button" data-jump="dishMethod">Zubereitung</button>
@@ -2222,6 +2231,8 @@ const sitePages=[
     "Kleine Veränderungen",
     "Schrittweise tauschen"
    ],
+   ["kochbuch","Rezepte mit Kochmodus","Zutaten, Nährwerte, Kosten und Klima im Ablauf"],
+   ["etikett","Nährwerte und Zutaten verstehen","Lebensmittel im Regal vergleichen"],
    [
     "gerichte",
     "Rezeptideen",
@@ -3548,6 +3559,7 @@ function kitchenView(d,plans){
  const mass=m=>F(m,Number.isInteger(m)?0:m<2?2:1)+' g';
  const plural=count===1?'1 Portion':count+' Portionen';
  const scaled=dishScale();
+ window.cookLinks?.(d.slug,idx,count,scaled);
  $('dishTime').textContent='ca. '+d.time;
  markup('dishPriceLine',`<b>${F(parts.cost,2)} € pro Portion</b>${count>1?' · '+F(parts.cost*count,2)+' € für '+plural:''} · ${F(parts.e,0)} kcal je Portion<br><small>Verbrauchte Zutaten · ${fs.some(f=>personal(f.id))?'mit eigenen Preisen':'Schätzpreise'}${scaled?' · Einkaufsliste auf 600 kcal je Portion umgerechnet, auch Bruchteile von Eiern oder Brötchen':''}</small>`);
  const names={38141:'Ei ohne Schale',45895:'Kichererbsen, abgetropft',38207:'Mais, abgetropft',46102:'Dosentomaten mit Saft',37922:'Vollkornnudeln, trocken',37919:'Reis, trocken',38575:'Linsen, trocken',38236:'Sojagranulat, trocken',22:'Currypulver'};
@@ -5108,6 +5120,8 @@ window.redrawFood=redraw;
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>redraw(location.hash.slice(1).split('/')[0]||'einstieg'),120)});
 const tryNext={
+ kochbuch:['Zwei Sojasaucen können ähnlich aussehen. Wie groß ist der Unterschied auf deinem Teller?','Etiketten vergleichen','#etikett'],
+ etikett:['Vergleiche beim Sesam-Ingwer-Tofu, wie viel Salz die Sauce zur ganzen Mahlzeit beiträgt.','Zum Rezept','#kochbuch/sesam'],
  start:['Wechsle von „Balance“ zu „Herz & Blutdruck“. Welche Zutat rückt nach vorn?','Profile vergleichen','@profiles'],
  abnehmen:['Wähle ein Getränk und trage deine übliche Menge ein. Wie viel ändert sich durch den Wechsel zu Wasser?','Getränk auswählen','#abnehmen/getraenk'],
  visualisierungen:['Welche Zutaten liefern viel Eiweiß für wenig Geld? Ändere die Portionsgröße und beobachte die Preise.','Preis und Eiweiß vergleichen','#visualisierungen/preis-protein'],

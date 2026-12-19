@@ -28,7 +28,7 @@ function shareURL(){
  }
  if(foodLocation.hash.startsWith('#gerichte/')||foodLocation.hash.startsWith('#klein/')){
   const params=new URL(location.href).searchParams;
-  for(const key of ['portionen','tausch'])if(params.has(key)&&/^\d{1,3}$/.test(params.get(key)))view.searchParams.set(key,params.get(key));
+  for(const key of ['portionen','tausch','variante'])if(params.has(key)&&/^\d{1,3}$/.test(params.get(key)))view.searchParams.set(key,params.get(key));
  }
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }

@@ -15,7 +15,15 @@ Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Ge
 
 Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen) führt „Grundlagen“ zur Energiebilanz und zu Beispielen für gute Nährstoffquellen. Die zugehörige Tabelle öffnet mit zwölf Lebensmitteln je 100 g. Unter „Vitamine“ stehen Paprika und Linsen an erster Stelle, unter „Mineralstoffe“ zwei Sojadrinks mit und ohne Anreicherung.
 
-Die 34 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+Die 36 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+
+## Vom Etikett zum Rezept
+
+Unter [Nährwerte und Zutaten verstehen](https://foodie.engert.me/alltag-etikett.html) lassen sich zwei Packungen für dieselbe Menge vergleichen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
+
+Die [Rezepte mit Kochmodus](https://foodie.engert.me/alltag-kochbuch.html) verbinden 31 Abläufe mit Kosten, Klimadaten und Nährwerten pro Portion. Jede Variante des bisherigen Rezeptvergleichs führt zum passenden Ablauf. Schrittfolgen, Zeiten und Mengen sind Rezeptideen, noch nicht in der Küche überprüft. Timer benötigen eine geöffnete Seite und geben keinen Alarm auf dem Sperrbildschirm. Ziele, geänderte Rezepte und Kochfortschritt bleiben im Tab bis zum Neuladen. Links übertragen das Grundrezept und gegebenenfalls die gewählte Beispielportion oder Produktvariante.
+
+Unter [src/kueche](src/kueche/) liegen die Abläufe und unter [src/etikett](src/etikett/) die gemeinsamen Herstellerbeispiele und die Quellenprüfung. Beide Module werden beim regulären Build in die Website eingebunden.
 
 Alle Daten und Quellen stehen für alle Bereiche am Ende der Seitenübersicht und im Seitenfuß.
 

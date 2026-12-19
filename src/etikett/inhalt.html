@@ -1,0 +1,88 @@
+<div id="etikettenTool">
+ <p class="et-lead">Wie viel Salz landet auf meinem Teller? Die Angabe für 100&nbsp;ml hilft im Laden. Zu Hause brauche ich vielleicht nur einen Löffel Sauce. Deshalb kannst du hier die Werte von der Packung auf deine Portion umrechnen.</p>
+ <div class="et-jumps">
+  <a href="#etikett/etikettVergleich">Vergleichen</a>
+  <a href="#etikett/etikettTag">Tageswerte</a>
+  <a href="#etikett/etikettRecht">Regeln &amp; Quellen</a>
+ </div>
+ <div class="et-split">
+  <div class="et-guide">
+   <h2>So lese ich die Packung</h2>
+   <ol>
+    <li><strong>Zutaten der Reihe nach lesen</strong>
+    <p>Die größte Menge steht in der Regel zuerst. Es zählt das Gewicht bei der Herstellung. Wie viel genau enthalten ist, steht nur bei bestimmten Zutaten dabei.</p></li>
+    <li><strong>Gleiche Mengen vergleichen</strong>
+    <p>Lies bei ähnlichen Produkten die Werte je 100&nbsp;g oder je 100&nbsp;ml. Achte auf „trocken“ oder „zubereitet“. Wasser verändert die Werte je 100&nbsp;g.</p></li>
+    <li><strong>Auf die eigene Portion umrechnen</strong>
+    <p>Gebt ihr 30&nbsp;ml Sauce in die Pfanne und teilt das Gericht zu zweit, rechne mit 15&nbsp;ml pro Person.</p></li>
+   </ol>
+   <details class="et-mix"><summary>Gleiche Zutatenliste, anderes Müsli?</summary>
+    <p>In beiden Müslis stehen Haferflocken, Sonnenblumenkerne und Rosinen in derselben Reihenfolge. Die Haferflocken könnten dabei 70 oder nur 40&nbsp;% ausmachen.</p>
+    <figure>
+     <div class="et-mixbar"><span style="flex:70">70</span><span style="flex:20">20</span><span style="flex:10">10</span></div>
+     <div class="et-mixbar"><span style="flex:40">40</span><span style="flex:35">35</span><span style="flex:25">25</span></div>
+     <figcaption>Je 100&nbsp;g von links nach rechts Haferflocken, Kerne und Rosinen in Gramm. Zwei erfundene Mischungen.</figcaption>
+    </figure>
+    <p>Bei einer hervorgehobenen Zutat wie Erdbeeren im Erdbeerjoghurt ist ihr Anteil in der Regel Pflicht. Zutaten unter 2&nbsp;% des Endprodukts dürfen am Ende untereinander anders sortiert sein. <a href="#etikett/etikettZutaten">Regeln und Ausnahmen</a></p>
+   </details>
+  </div>
+  <div id="etikettVergleich" class="et-panel">
+   <h2>Produkte vergleichen</h2>
+   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
+    <button type="button" data-et="0">Sojasauce</button>
+    <button type="button" data-et="1">Sojadrink</button>
+    <button type="button" data-et="2">Skyr natur</button>
+    <button type="button" data-et="3">Eigene Werte</button>
+   </div>
+   <p id="etHint"></p>
+   <div class="et-controls">
+    <label>Nährwert<select id="etKey"></select></label>
+    <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
+   </div>
+   <div id="etCustom" hidden>
+    <div class="et-basis"><label>Auf der Packung<select id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></label>
+    <button type="button" id="etClear">Eingaben löschen</button></div>
+    <p id="etPrompt"></p>
+    <div id="etEntries"></div>
+    <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
+   </div>
+   <button id="etBasis" type="button" aria-pressed="false"></button>
+   <div id="etResult" role="status" aria-atomic="true"></div>
+   <div id="etFollow"></div>
+   <details id="etFull"><summary>Nährwerttabelle und Rechenweg</summary><div id="etTable"></div></details>
+   <details id="etProof"><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
+   <div id="etTransfer">
+    <label><span id="etDish"></span><select id="etVariant"></select></label>
+    <a id="etCook" class="et-action"></a>
+   </div>
+  </div>
+ </div>
+ <div class="et-block">
+  <h2>Was die Tabelle offenlässt</h2>
+  <div class="et-cols">
+   <div><h3>„Davon“ ist schon enthalten</h3><p>12&nbsp;g Kohlenhydrate, davon 5&nbsp;g Zucker, ergeben zusammen 12&nbsp;g. Der Zucker kann zum Beispiel aus Milch, Früchten oder zugesetztem Zucker stammen. Die Aufteilung steht meist nicht dabei.</p><a href="#etikett/etikettTabelle">Alle Tabellenzeilen erklärt</a></div>
+   <div><h3>Eine leere Zeile bedeutet nicht null</h3><p>Ballaststoffe, Vitamine und Mineralstoffe können fehlen, obwohl sie im Produkt stecken. Auch die Qualität von Fett und Eiweiß lässt sich nur teilweise ablesen.</p><a href="#mix">Eiweißqualität verstehen</a> · <a href="#atlas">Lebensmitteldaten</a></div>
+   <div><h3>Bei Allergien zählt die Packung</h3><p>Vorgeschriebene Allergene unter den Zutaten sind hervorgehoben. Ein fehlender Spurenhinweis schließt unbeabsichtigte Einträge nicht aus. Bei Unsicherheit hilft eine Nachfrage beim Hersteller.</p><a href="#etikett/etikettAllergene">Allergene und Spuren</a></div>
+  </div>
+ </div>
+ <div id="etikettTag" class="et-block">
+  <h2>Was ist über den Tag sinnvoll?</h2>
+  <p>Diese Orientierung gilt für gesunde Erwachsene. Individueller Bedarf, Schwangerschaft, Stillzeit, intensiver Sport oder Erkrankungen können andere Werte erfordern. Schau auf <a href="https://www.dge.de/gesunde-ernaehrung/faq/referenzwerte/">mehrere Tage</a>. Die Umrechnung mit 2.000&nbsp;kcal ist ein Beispiel.</p>
+  <div class="et-cols">
+   <div><h3>Eiweiß</h3><p>Mit 19 bis 64 Jahren empfiehlt die DGE 0,8&nbsp;g je kg Normalgewicht. Bei 70&nbsp;kg sind das 56&nbsp;g am Tag. Ab 65 gilt ein Schätzwert von 1&nbsp;g/kg. Linsen, Tofu oder Skyr können eine Mahlzeit ergänzen.</p><a href="#bedarf">Eiweißbedarf berechnen</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/">DGE</a></div>
+   <div><h3>Kohlenhydrate und Ballaststoffe</h3><p>Für eine vollwertige Mischkost nennt die DGE über die Hälfte der Energie aus Kohlenhydraten, hier mehr als 250&nbsp;g. Für mindestens 30&nbsp;g Ballaststoffe täglich helfen Vollkorn, Hülsenfrüchte, Gemüse und Obst.</p><a href="#einstieg/kapitel/ernaehrung/makro">Makronährstoffe</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/kohlenhydrate/">DGE</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/ballaststoffe/">Ballaststoffe</a></div>
+   <div><h3>Fett</h3><p>Rund 30&nbsp;% der Energie, hier etwa 67&nbsp;g. Gesättigte Fettsäuren sollten höchstens 10&nbsp;% der Gesamtenergie ausmachen, hier rund 22&nbsp;g. Rapsöl anstelle von Butter liefert mehr ungesättigte Fettsäuren.</p><a href="#ernaehrung">Nährstoffe vergleichen</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Salz und Natrium</h3><p>Die DGE nennt bis zu 6&nbsp;g Salz, die WHO weniger als 5&nbsp;g. Ein Gramm Salz entspricht 400&nbsp;mg Natrium. War das Mittagessen salzig, kannst du abends mit Zitrone oder Kräutern würzen und Brühe sparsamer dosieren.</p><a href="#visualisierungen/salz">Salz im Rezept</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/">DGE</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Freie Zucker</h3><p>Weniger als 10&nbsp;% der Energie, hier unter 50&nbsp;g. Dazu zählen zugesetzte Zucker sowie Zucker aus Honig, Sirup und Säften. Die Zeile „davon Zucker“ reicht dafür nicht aus. Eine Möglichkeit ist Wasser oder ungesüßter Tee statt Limonade.</p><a href="#abnehmen/getraenk">Getränke vergleichen</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a></div>
+   <div><h3>Vitamine und Mineralstoffe</h3><p>Bei Pflanzendrinks auf Calcium, Jod, B₂ und B₁₂ achten. 120&nbsp;mg Calcium je 100&nbsp;ml ergeben 240&nbsp;mg im 200-ml-Glas. Das sind 30&nbsp;% des EU-Etikettenwerts und 24&nbsp;% der DGE-Empfehlung für Erwachsene.</p><a href="#einstieg/kapitel/ernaehrung/mikro">Mikronährstoffe</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/calcium/">DGE</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/">Pflanzendrinks</a></div>
+  </div>
+  <p class="et-info"><strong>Die Prozentzahlen auf der Packung</strong> beruhen auf einheitlichen EU-Vergleichswerten. Die dort angesetzten 90&nbsp;g Gesamtzucker sind beispielsweise kein persönliches Tagesziel für freie Zucker. <a href="#etikett/etikettReferenz">So werden die Prozente berechnet</a></p>
+ </div>
+ <div id="etikettRecht" class="et-block">
+  <h2>Regeln und Quellen</h2>
+  <p>Für vorverpackte Lebensmittel in Deutschland gelten vor allem die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">EU-Lebensmittelinformationsverordnung (LMIV)</a> und die <a href="https://www.gesetze-im-internet.de/lmidv/">deutsche Durchführungsverordnung (LMIDV)</a>. Für manche Produkte gelten Sonderregeln, etwa für Nahrungsergänzungsmittel oder Säuglingsnahrung.</p>
+  <!-- Regeln -->
+  <p class="et-quiet">Stand 19. Dezember 2026. Überprüfe beim Einkauf die konkrete Packung. Produkte, Empfehlungen und gesetzliche Vorgaben können sich ändern.</p>
+  <div class="et-jumps"><a href="#etikett/etikettVergleich">Zum Produktvergleich ↑</a><a href="#kochbuch">Rezepte mit Kochmodus →</a></div>
+ </div>
+</div>

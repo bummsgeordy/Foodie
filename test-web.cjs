@@ -71,6 +71,39 @@ for(const [id,p] of Object.entries(paths)){go(p,id);check(id)}
 for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':'start','#umwelt/kalender':'umwelt','#gerichte/spaghetti':'gerichte','#teller/tagesziel':'teller','#visualisierungen/proteinmix':'visualisierungen','#atlas/preise':'atlas'})){
  go(hash,id);assert.equal(w.location.pathname,new URL(root+paths[id]).pathname)
 }
+// Die Produktmenge bezieht sich auf eine Portion, auch wenn gemeinsam gekocht wird.
+go(paths.etikett,'etikett');
+input('etAmount','10');
+await Promise.resolve();
+assert($('etCook').href.endsWith(paths.kochbuch+'#sesam/light/10'));
+$('etCook').click();assert.equal(current(),'kochbuch');
+assert.match($('kb-result').textContent,/1,09 g/);
+assert.match($('kb-node-sauce').textContent,/20\s*ml/);
+$('kb-plus').click();assert.match($('kb-node-sauce').textContent,/30\s*ml/);
+assert.match($('kb-result').textContent,/1,09 g/);
+go(paths.kochbuch,'kochbuch');
+await Promise.resolve();
+const dishes=[...$('kb-list').querySelectorAll('a.kbCard')];
+assert.equal(new Set(dishes.map(a=>a.href)).size,31);
+for(const a of dishes){
+ go(a.href.slice(root.length),'kochbuch');
+ assert.equal($('kb-graph').querySelectorAll('button').length,6);
+ assert.equal($('kb-allFacts').children.length,10);
+ assert.match($('kb-allFacts').querySelector('[data-k="price"]').textContent,/€/);
+ assert(!/NaN|undefined|Infinity/.test($('kb-page').textContent));
+}
+go(paths.kochbuch+'#burger-rind','kochbuch');
+$('kb-plus').click();$('kb-shop').click();
+assert.equal(current(),'gerichte');
+assert.equal($('dishPeople').value,'3');assert.equal($('dishPick').value,'2');
+go(paths.kochbuch+'#sesam','kochbuch');
+$('kb-modes').querySelector('[data-mode="co2"]').click();
+assert.match($('kb-result').textContent,/Teil/);
+assert($('kb-edit').hidden);
+assert(!$('kb-try').hidden);
+go(paths.etikett+'#etikettZutaten','etikett');
+assert($('etikettZutaten').open);
+go('','einstieg');
 let shared;
 w.navigator.share=async({url})=>{shared=url};
 go(paths.visualisierungen+'?utm_source=old#salz','visualisierungen');
@@ -218,9 +251,9 @@ function checkPreviews(){
  });
  assert.equal(new Set(samples).size,samples.length,'Eigene Vorschau je Eintrag im Verzeichnis');
 }
-assert.equal(entries().length,43);
+assert.equal(entries().length,44);
 checkPreviews();
-assert.equal(new Set(itemKeys()).size,43);
+assert.equal(new Set(itemKeys()).size,44);
 const graphics=itemKeys();
 go(paths.visualisierungen,'visualisierungen');
 assert.deepEqual(itemKeys(),graphics);
@@ -251,9 +284,9 @@ $('vxReset').click();
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
-assert.equal(entries().length,28);
+assert.equal(entries().length,30);
 checkPreviews();
-assert.equal(new Set(itemKeys()).size,28);
+assert.equal(new Set(itemKeys()).size,30);
 const calculators=itemKeys();
 guide.querySelector('#mode').click();
 assert(guide.querySelector('#explore.compactList'));
@@ -261,7 +294,7 @@ assert.deepEqual(itemKeys(),calculators);
 guide.querySelector('#mode').click();
 menu()[3].click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,93);
+assert.equal(topics.size,95);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 // Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
 const routeKey=a=>a.pathname+a.hash;
@@ -916,6 +949,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · 34 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · 36 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

@@ -219,6 +219,8 @@ const kitchenCount=()=>{
 // Der Vergleich behält seine 15 Standardrezepte.
 window.foodRecipe=d=>{
  const entry=window.foodReturn?.recipe||{people:kitchenCount()};
+ const variant=new URL(location.href).searchParams.get('variante');
+ if(!window.foodReturn?.recipe&&entry.people&&/^[012]$/.test(variant))return {...entry,variant:Number(variant),basis:'portion'};
  const value=new URL(location.href).searchParams.get('tausch');
  if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return window.foodReturn?.recipe;
  const t=Number(value)/100;
@@ -650,7 +652,10 @@ $('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNot
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
+intro.kochbuch='Wähle ein Rezept und folge den Zutaten Schritt für Schritt. Vergleiche Nährwerte, Kosten und Klimawirkung pro Portion.';
+intro.etikett='Vergleiche Zutaten und Nährwerte je 100 g oder 100 ml und rechne die Angaben für deine eigene Portion um.';
 const dailySources={
+ kochbuch:'rezepte',etikett:'einkaufen',
  gerichte:'rezepte',kochen:'rezepte',alltag:'rezepte',klein:'tauschen',tausch:'tauschen',portionen:'tauschen',
  tage:'planen',teller:'planen',preise:'einkaufen',einkauf:'einkaufen',budget:'einkaufen'
 };
@@ -658,13 +663,15 @@ function dailyLinks(id){
  const section=dailySources[id];
  if(!section)return '';
  const links=[['einstieg/kapitel/alltag/'+section,'Zurück zum Alltagsthema']];
- if(['gerichte','kochen','alltag','klein','budget','tage'].includes(id))links.push(['einstieg/kapitel/quellen/kueche','Zubereitung und Hygiene']);
+ if(['kochbuch','gerichte','kochen','alltag','klein','budget','tage'].includes(id))links.push(['einstieg/kapitel/quellen/kueche','Zubereitung und Hygiene']);
+ if(id==='etikett')links.push(['kochbuch','Rezepte mit Kochmodus']);
+ if(['kochen','gerichte','alltag'].includes(id))links.push(['kochbuch','Alle Rezepte mit Kochmodus']);
  if(id==='kochen'||id==='alltag')links.push(['gerichte','Rezepte mit Mengen']);
  if(section!=='einkaufen')links.push(['einstieg/kapitel/quellen/rezeptdaten','Nährwerte und Bezugsgrößen']);
  if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
  return '<p>Abgleich am 19.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
 }
-const oldSources={einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene'};
+const oldSources={etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene'};
 for(const [id] of pageIndex){
  if(id==='autor'){
   $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';
@@ -741,6 +748,8 @@ window.foodVisit=(id,part)=>{
   const i=swapSlugs.indexOf(part.replace(/-(ganz|bisher)$/,''));
   if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50}
  }
+ window.cookVisit?.(id,part);
+ if(id==='etikett')window.foodieEtikett?.(part);
  renderers[id]?.();
  $('fxQuery').value='';$('fxQuery').oninput();
  const summary=(id==='wirkung'&&part==='blutdruck'?$('saltStudyPanel').querySelector('.oneLine').textContent:intro[id]).trim();
@@ -748,5 +757,6 @@ window.foodVisit=(id,part)=>{
  document.querySelector('meta[name=description]').content=summary.length<=170?summary:cut?.[0]||summary.slice(0,167).replace(/\s+\S*$/u,'')+'…';
 };
 
+/* Alltagswerkzeuge */
 /* Orientierung */
 }

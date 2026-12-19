@@ -1,0 +1,72 @@
+{
+  "sesame": {
+    "name": "Sesamsamen",
+    "unit": "g",
+    "kcal": 565,
+    "protein": 20.896,
+    "fat": 50.4,
+    "carbs": 1.42,
+    "sat": 7.55,
+    "sugar": 1.2,
+    "fiber": 11.18,
+    "salt": 0.1125,
+    "source": "BLS 4.0 · H420100 · Max Rubner-Institut 2025",
+    "url": "https://blsdb.de/food?foodId=38231"
+  },
+  "oil": {
+    "name": "Sesamöl",
+    "unit": "g",
+    "kcal": 900,
+    "protein": 0,
+    "fat": 100,
+    "carbs": 0,
+    "sat": 14.8,
+    "sugar": 0,
+    "fiber": 0,
+    "salt": 0.0025,
+    "source": "BLS 4.0 · Q230000 · Max Rubner-Institut 2025",
+    "url": "https://blsdb.de/food?foodId=39046"
+  },
+  "starch": {
+    "name": "Maisstärke",
+    "unit": "g",
+    "kcal": 348,
+    "protein": 0.431,
+    "fat": 0.08,
+    "carbs": 85.9,
+    "sat": 0.01,
+    "sugar": 0,
+    "fiber": 1,
+    "salt": 0.0075,
+    "source": "BLS 4.0 · C446000 · Max Rubner-Institut 2025",
+    "url": "https://blsdb.de/food?foodId=37983"
+  },
+  "maple": {
+    "name": "Ahornsirup",
+    "unit": "g",
+    "kcal": 240,
+    "protein": 0.04,
+    "fat": 0.06,
+    "carbs": 59.9,
+    "sat": 0.007,
+    "sugar": 59.9,
+    "fiber": null,
+    "salt": 0.03,
+    "source": "BLS 4.0 · S151100 · Max Rubner-Institut 2025",
+    "url": "https://blsdb.de/food?foodId=39062"
+  },
+  "garlic": {
+    "name": "Knoblauch, roh",
+    "unit": "g",
+    "kcal": 97,
+    "protein": 6.05,
+    "fat": 0.42,
+    "carbs": 3,
+    "sat": 0.063,
+    "sugar": 2,
+    "fiber": 28.297,
+    "salt": 0.0196695,
+    "source": "BLS 4.0 · G490100 · Max Rubner-Institut 2025",
+    "url": "https://blsdb.de/food?foodId=38544"
+  }
+}

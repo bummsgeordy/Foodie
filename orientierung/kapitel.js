@@ -344,6 +344,7 @@ const gruppen={
    "Rezepte",
    "Kochen & Mengen",
    [
+    ["kochbuch","Rezepte mit Kochmodus","Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."],
     [
      "@mahlzeiten",
      "15 Rezeptvarianten",
@@ -440,6 +441,7 @@ const gruppen={
    "Einkauf",
    "Budget & Preise",
    [
+    ["etikett","Nährwerte und Zutaten verstehen","Packungen vergleichen und für deine Portion ausrechnen, was sie zu deiner Ernährung beiträgt."],
     [
      "budget",
      "Wochenbudget planen",

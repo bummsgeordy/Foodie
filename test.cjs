@@ -37,7 +37,7 @@ assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
 const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
-assert.equal(destinations.length,19);
+assert.equal(destinations.length,21);
 assert.equal(html.split('class="oneLine"').length-1,19);
 assert.match(html,/<div id="practice">\s*<p class="oneLine">[^<]+<\/p>\s*<div id="mealChoices"/);
 assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dunkel bedeutet viel/);
@@ -54,11 +54,11 @@ const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
 const db=new Map();
 const localStorage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
-const env={routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
+const env={book:require('./src/kueche/bekannt.json'),routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
- assert.equal(Object.keys(tryNext).length,18);
+ assert.equal(Object.keys(tryNext).length,20);
  assert.ok(destinations.every(id=>id==='einstieg'||tryNext[id]));
  assert.ok(profile.Balance.every(x=>x>0));
  assert.ok(profile['Herz & Blutdruck'][4]>0);
@@ -86,7 +86,15 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','alltag','start','ernaehrung','gesundheit','umwelt']);
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
  assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(routeNames.sort()));
- assert.equal(pageIndex.size,34);
+ assert.equal(pageIndex.size,36);
+ // Das Kochbuch muss unabhängig von der Aufteilung auf Kochschritte exakt dieselben Mengen enthalten.
+ const grams=rows=>Object.entries(rows.reduce((acc,[i,m])=>{acc[i]=(acc[i]||0)+m;return acc},{}))
+   .map(([i,m])=>[i,Math.round(m*10000)]).sort();
+ for(const dish of menus)for(const [i,variant] of dish.variants.entries()){
+  const entry=book.find(x=>x.family===dish.slug&&x.variant===i);
+  assert(entry,dish.slug+' '+i);
+  assert.deepEqual(grams(entry.nodes.flatMap(x=>x.add)),grams([...dish.base,...variant[1]]),entry.id);
+ }
  assert.equal(pageIndex.get('ernaehrung').page[1],'Grundlagen');
  assert.equal(pageIndex.get('gerichte').page[1],'Rezeptideen');
  assert.equal(pageIndex.get('vergleich').group[0],'start');
@@ -117,7 +125,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   location.hash='#'+id;route();
   if(group[4])for(const [child] of group[4])assert.ok($('pageLinks').innerHTML.includes('#'+child));
  }
- console.log('Navigation mit sechs Hauptthemen, 34 Zielen und Abschnittslinks geprüft');
+ console.log('Navigation mit sechs Hauptthemen, 36 Zielen und Abschnittslinks geprüft');
  location.hash='#start';route();assert.equal($('pageLinks').hidden,false);
  showHomeDish('spaghetti');
  const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};

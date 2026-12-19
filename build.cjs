@@ -9,8 +9,9 @@ const base=new URL(process.env.FOODIE_URL||'https://'+domain+'/');
 if(!['http:','https:'].includes(base.protocol)||base.username||base.password||base.search||base.hash)throw Error('Ungültige FOODIE_URL');
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
-const raw=read('foodie.in');
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css');
+const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
+const raw=read('foodie.in').replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+labelTool.css;
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
@@ -32,7 +33,7 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
-script=script.replace('/* Orientierung */',()=>guide);
+script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;').replace('/* Orientierung */',()=>guide);
 const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.stringify(publicURL)+';\n'+read('router.js')+'\ndocument.body.innerHTML='+JSON.stringify(shell)+';\n'+script+'\nupgradeLinks(document.body);\n})();';
 new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');

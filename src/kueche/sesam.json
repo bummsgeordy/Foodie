@@ -1,0 +1,157 @@
+{
+  "id": "sesam",
+  "name": "Sesam-Ingwer-Tofu",
+  "type": [
+    "Hauptmahlzeit",
+    "Abendessen"
+  ],
+  "devices": [
+    "Pfanne",
+    "Topf"
+  ],
+  "active": 20,
+  "time": 25,
+  "focus": "Salz",
+  "key": "salt",
+  "idea": "Sieh im Ablauf, wann die Sauce zum Tofu kommt und was deine Auswahl je Portion verändert.",
+  "nodes": [
+    {
+      "key": "rice",
+      "minute": 0,
+      "title": "Reis kochen",
+      "icon": "rice",
+      "in": [],
+      "add": [
+        [
+          "37919",
+          65,
+          "Reis, trocken"
+        ]
+      ],
+      "text": "Reis mit der auf der Packung angegebenen Wassermenge ohne Salz aufsetzen. Für dieses Beispiel passt Reis mit etwa 20 Minuten Garzeit. Brokkoli waschen und in kleine Röschen teilen.",
+      "short": "Reis nach Packungsangabe garen."
+    },
+    {
+      "key": "tofu",
+      "minute": 5,
+      "title": "Tofu braten",
+      "icon": "tofu",
+      "in": [],
+      "add": [
+        [
+          "37935",
+          120,
+          "Naturtofu"
+        ],
+        [
+          "starch",
+          5,
+          "Maisstärke"
+        ],
+        [
+          "38746",
+          5,
+          "Rapsöl"
+        ]
+      ],
+      "text": "Festen Tofu trocken tupfen, in etwa 2 cm große Würfel schneiden und in der Stärke wenden. Im heißen Rapsöl in einer Lage 8–10 Minuten rundum goldbraun braten. Die Würfel zwischendurch wenden.",
+      "short": "Würfeln, in Stärke wenden und goldbraun braten."
+    },
+    {
+      "key": "sauce",
+      "minute": 10,
+      "title": "Sauce rühren",
+      "icon": "sauce",
+      "in": [],
+      "add": [
+        [
+          "soy",
+          10,
+          "Sojasauce"
+        ],
+        [
+          "38957",
+          5,
+          "Ingwer"
+        ],
+        [
+          "oil",
+          3,
+          "Sesamöl"
+        ],
+        [
+          "maple",
+          7,
+          "Ahornsirup"
+        ],
+        [
+          "garlic",
+          3,
+          "Knoblauch"
+        ],
+        [
+          "starch",
+          1.5,
+          "Maisstärke"
+        ],
+        [
+          "water",
+          25,
+          "Wasser"
+        ]
+      ],
+      "text": "Während der Tofu brät, die zweite Menge Stärke im kalten Wasser glatt rühren. Ingwer und Knoblauch fein reiben. Beides mit Sojasauce, Sesamöl und Ahornsirup einrühren. Vor dem Eingießen nochmals rühren.",
+      "short": "Stärke kalt anrühren. Mit den übrigen Zutaten mischen."
+    },
+    {
+      "key": "side",
+      "minute": 15,
+      "title": "Brokkoli dämpfen",
+      "icon": "side",
+      "in": [
+        "rice"
+      ],
+      "add": [
+        [
+          "38192",
+          150,
+          "Brokkoli"
+        ]
+      ],
+      "text": "In den letzten 5–7 Minuten die kleinen Röschen auf den Reis legen und zugedeckt mitdämpfen, bis sie bissfest sind. Alternativ separat dämpfen. Beides bis zum Anrichten warm halten.",
+      "short": "Die Röschen auf dem Reis zugedeckt mitgaren."
+    },
+    {
+      "key": "pan",
+      "minute": 18,
+      "title": "Tofu glasieren",
+      "icon": "pan",
+      "in": [
+        "tofu",
+        "sauce"
+      ],
+      "add": [],
+      "text": "Hitze reduzieren. Die Sauce über die knusprigen Tofuwürfel gießen. Unter Rühren 1–2 Minuten sanft köcheln, bis die Glasur am Tofu haftet. Wird sie zu dick, esslöffelweise Wasser einrühren.",
+      "short": "Sauce zum Tofu geben und 1–2 Minuten unter Rühren einkochen."
+    },
+    {
+      "key": "bowl",
+      "minute": 20,
+      "title": "Anrichten",
+      "icon": "bowl",
+      "in": [
+        "side",
+        "pan"
+      ],
+      "add": [
+        [
+          "sesame",
+          5,
+          "Sesam"
+        ]
+      ],
+      "text": "Reis und Brokkoli auf Schalen verteilen. Tofu mit der ganzen Sauce daraufgeben. Sesam zum Schluss darüberstreuen.",
+      "short": "Sesam zum Schluss darüberstreuen."
+    }
+  ]
+}

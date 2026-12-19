@@ -160,8 +160,9 @@
 </article>
 <article data-view="alltag" hidden>
 <h1>Umsetzung im Alltag</h1>
-<p>Du kannst eine Zutat austauschen, <a data-live="gerichte">ein Rezept auswählen</a> oder <a href="#alltag/einkaufen">deinen Einkauf planen</a>. Hier siehst du an drei Gerichten, wie sich ein Tausch auf Nährstoffe, Umwelt und Preis auswirkt.</p>
+<p>Du kannst eine Zutat austauschen, <a data-live="kochbuch">ein Rezept auswählen</a> oder <a href="#alltag/einkaufen">deinen Einkauf planen</a>. Hier siehst du an drei Gerichten, wie sich ein Tausch auf Nährstoffe, Umwelt und Preis auswirkt.</p>
 <h2 id="rezepte"></h2>
+<div class="related"><a data-live="kochbuch">Rezepte mit Kochmodus →</a><a data-live="etikett">Nährwerte und Zutaten verstehen →</a></div>
 <div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
 <div class="recipe">
 <div><h3 id="recipeName"></h3>
@@ -184,12 +185,13 @@
 <p class="note" id="flavour"></p><p class="small"><span id="care"></span> <a class="cite" href="#quellen/kueche">Küchenhinweise [14]</a></p><div id="moreMeals" class="related"></div>
 <h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
 </div></div>
-<h3 class="box">Fünf Gerichte in je drei Varianten</h3><p>Für jedes Rezept kannst du die Portionen anpassen und abhaken, was du schon zu Hause hast. So siehst du vor dem Einkauf, welche Packungen du noch brauchst.</p><div data-tools="rezepte"></div>
+<h3 class="box">Vom Rezept zum Einkauf</h3><p>Bei den fünf Gerichten mit Einkaufsliste kannst du die Portionen anpassen und abhaken, was du schon zu Hause hast. So siehst du vor dem Einkauf, welche Packungen du noch brauchst.</p><div data-tools="rezepte"></div>
 <h2 id="tauschen">Welche Zutaten kann ich tauschen?</h2>
 <p>Willst du nur einen Teil ersetzen? Stell den Anteil am Regler ein. Für zwei eigene Zutaten kannst du auch unterschiedliche Mengen wählen.</p><div data-tools="tauschen"></div>
 <h2 id="planen">Wie stelle ich Mahlzeiten zusammen?</h2>
 <p>Beginne mit deinem Teller oder vergleiche zwei ganze Beispieltage. Die Tageswerte geben Orientierung für die Planung. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p><div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>
+<p>Im Regal sehen sich viele Produkte ähnlich. <a data-live="etikett">Vergleiche die Etiketten</a> und schau nach, wie viel Salz oder Zucker deine Portion enthält.</p>
 <p>Du brauchst einen Löffel Öl, kaufst aber eine Flasche. Im Wochenbudget siehst du den Kassenpreis und den Wert der Reste getrennt. <a class="cite" href="#quellen/preisbeleg">[12]</a></p><div data-tools="einkaufen"></div>
 
 
@@ -232,6 +234,8 @@
 <h2 id="belege-alltag">Umsetzung im Alltag</h2>
 
 <section class="ref" id="rezeptdaten"><h3>[11] Was die Grafiken vergleichen</h3><p>Max Rubner-Institut · <a href="https://blsdb.de/download">Bundeslebensmittelschlüssel 4.0, 2025</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Die Angaben je 100 g wurden für die Rezeptmengen neu berechnet. <a href="#ernaehrung/makrobild">Zur Grafik</a>. <a href="https://github.com/bummsgeordy/Foodie/blob/main/LEBENSMITTEL.md">Lebensmittel und Einzelnachweise</a>.</p>
+<p>Beim <a data-live="etikett">Lesen der Packung</a> hilft die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">EU-Lebensmittelinformationsverordnung</a>. Die Zutaten stehen grundsätzlich nach Gewicht bei der Herstellung geordnet. Die Nährwerttabelle erlaubt einen Vergleich je 100 g oder 100 ml. Ihre Referenzmengen sind pauschal. Die Herstellerangaben sind beim Produkt verlinkt.</p>
+<p>Im <a data-live="kochbuch">Kochbuch</a> summiert Foodie die Beiträge der Zutaten entlang der Pfeile. Die Ziele sind einstellbare Beispiele. Fehlende Angaben führen zu ausdrücklich gekennzeichneten Teilsummen. Das Klimamodell berücksichtigt die Herstellung bis zum Einkauf, ohne Energie für die eigene Küche.</p>
 <p><b>Energieanteile.</b> Jedes Gramm Kohlenhydrate oder Eiweiß zählt mit 4 kcal, jedes Gramm Fett mit 9 kcal. Foodie teilt jeden Beitrag durch die Summe dieser drei Beiträge und ordnet Rundungsreste dem größten Anteil zu. Ballaststoffe bleiben hier außen vor. Die Grafik beschreibt das Rezept. <a href="#quellen/energie">Grundlagen [1]</a></p>
 <p><b>Zutatentausch.</b> Die Balken vergleichen je Portion 110 g rohes Hack mit 45 g trockenem Sojagranulat, 120 g rohe Hähnchenbrust mit 120 g Tofu oder je 30 g Belag. Beim halben Tausch in der Bolognese ersetzen 22,5 g trockenes Sojagranulat 55 g rohes Rinderhack. Die Ballaststoffe steigen um 4,1 g. Die berechnete Klimawirkung sinkt um rund 0,48 kg CO₂e je Portion. Die <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">ifeu-Tabelle 3, Nr. 16 und 23</a> gibt 9,2 kg CO₂e je kg Rinderhack und 1,0 kg CO₂e je kg Sojagranulat an. Jede Zeile beginnt bei null und hat eine eigene Skala. Die übrigen Zutaten bleiben gleich. Für die Klimawirkung der warmen Gerichte gelten die <a href="#quellen/klimabeleg">deutschen ifeu-Werte [9]</a>, beim Brot die <a href="#quellen/wasserbeleg">französischen AGRIBALYSE-Werte [10]</a>.</p>
 <p><b>Frühstück.</b> Beim <a data-live="abnehmen/volumen">Vergleich der Portionsgrößen</a> liefern beide Frühstücke je rund 540 kcal. Die Milch im Cappuccino zählt bei der Energie mit. Das Volumen bezieht sich nur auf die Speisen. <a href="https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md#tagesvergleich">Zutaten und Volumenschätzung</a></p>
