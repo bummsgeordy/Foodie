@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:host{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
+:host{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 :host{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
 a{color:var(--green);text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -8,13 +8,15 @@ a:hover{text-decoration:underline;text-decoration-thickness:2px}
 main:focus,[tabindex="-1"]:focus{outline:none}
 header{position:sticky;top:0;background:#fff;z-index:30;border-bottom:1px solid var(--line)}
 nav,.brand,.links{display:flex;align-items:center}
-nav,main,footer{max-width:calc(var(--wide) + 48px);margin:auto;padding-inline:24px}
+nav,main,footer{max-width:var(--food-frame);margin:auto;padding-inline:24px}
 nav{justify-content:space-between;gap:12px;min-height:var(--head)}
 .brand{gap:7px;letter-spacing:-.055em;font-size:1.42rem;font-weight:740;text-decoration:none}
 .links{gap:24px}.links a{text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;color:#36424f;font-weight:570;font-size:.96rem}
 .links a[aria-current]{color:var(--green);border-color:var(--green)}
 main{padding-top:27px;padding-bottom:38px;min-height:70vh}
-article{max-width:740px;margin:auto}article[data-view="start"],article[data-view="alltag"]{max-width:none}
+article{margin:auto}
+article:is([data-view="ernaehrung"],[data-view="protein"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
+article[data-view="quellen"]{max-width:82ch}
 h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.19;color:var(--ink);letter-spacing:-.032em;text-wrap:balance}
 h1{font-size:clamp(1.75rem,4vw,2.24rem);margin-bottom:13px}
 h2{font-size:1.41rem;margin:30px 0 10px}

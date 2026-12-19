@@ -4,7 +4,7 @@ header>nav:first-child{min-height:54px}
 header .brand{font-size:1.28rem}
 header .brand svg{width:31px;height:31px}
 header .links a{min-height:44px;display:grid;align-content:center}
-.guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
+.guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--food-wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
 .guideBack a{padding:7px 0;color:#425460;text-decoration:none}
 .guideBack a:last-child{font-weight:650;color:var(--green)}
 .guideBack a:hover{text-decoration:underline}
@@ -176,8 +176,16 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #main .welcome{margin:0 0 20px;gap:26px}
 #main .welcome h1{font-size:clamp(1.62rem,3.8vw,2.15rem);text-wrap:balance;line-height:1.13}
 .welcome p,.welcome .landscape{margin:0}
+@media(min-width:1000px){
+ #main .welcome{gap:clamp(32px,4vw,70px);margin-bottom:26px}
+ #main .welcome h1{font-size:clamp(2.15rem,2.95vw,2.85rem)}
+ .welcome p{font-size:clamp(1.0625rem,1.35vw,1.1875rem)}
+ .lead{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(26px,4vw,60px)}
+ .lead.production{grid-template-columns:1.15fr 1fr}
+ .lead.production img{aspect-ratio:auto}
+}
 .doors,.dataRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-.doors .door{padding:16px 0;gap:12px;grid-template-columns:42px minmax(0,1fr) 18px}
+.doors .door{padding:16px 0;gap:12px;grid-template-columns:42px minmax(0,1fr) auto}
 .door .symbol{width:42px;height:42px}
 .door strong{font-size:1.06rem}
 .door small{font-size:.96rem;line-height:1.36}
@@ -196,7 +204,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
  #main .welcome h1{font-size:clamp(1.4rem,6.6vw,1.75rem);margin-bottom:9px}
  .welcome p{font-size:.97rem;line-height:1.4}
  #main .welcome .landscape{margin:10px auto 0;width:auto;max-width:100%;height:auto;max-height:clamp(72px,10vh,106px)}
- .doors .door{grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;padding:11px 0}
+ .doors .door{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 0}
  .door .symbol{width:34px;height:34px}
  .door strong{font-size:1rem}
  .door small{font-size:.91rem;line-height:1.3}
@@ -204,7 +212,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
  .kitchenStart img{width:22%;aspect-ratio:1}
 }
 @media(max-width:360px){
- .doors .door{grid-template-columns:minmax(0,1fr) 16px}
+ .doors .door{grid-template-columns:minmax(0,1fr) auto}
 }
 
 #main :is(.switch a,.pill,.energyModes button),#explore :is(.tabs a,#mode){
@@ -229,6 +237,17 @@ header .links a{min-height:44px;display:grid;align-content:center}
 .comparePaths a::after{content:"→";grid-area:1/3/2/4}
 .comparePaths a:hover strong{text-decoration:underline}
 .comparePaths span{font-size:.95rem;color:var(--muted)}
+@media(min-width:1050px){
+ .comparePaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+ .comparePaths h2{grid-column:1/-1}
+ .comparePaths a{grid-template-columns:1fr 18px;gap:4px 10px;align-content:start}
+ .comparePaths a::after{grid-area:1/2}
+ .comparePaths a span{grid-column:1/-1}
+}
+@media(min-width:1220px){
+ #explore:not(.compactList) .results,#explore .subjects{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
+ #explore:not(.compactList) .result{gap:12px}
+}
 #main .guide{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;padding:0;width:100%;margin:12px 0;border-block:1px solid var(--line)}
 #main .guide a,.ref .return{min-height:44px;display:inline-flex;align-items:center;font-weight:590;text-decoration:none}
 #main .guide a:hover,.ref .return:hover{text-decoration:underline}

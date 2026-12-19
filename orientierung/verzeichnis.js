@@ -7,7 +7,7 @@ const cards={
  "calcium": [
   "Wie viel Calcium steckt im Glas?",
   "Im Beispiel liefern Milch und angereicherter Sojadrink ähnlich viel Calcium, der Haferdrink deutlich weniger.",
-  "Vergleiche gleich große Gläser. Die Milligrammangabe gilt für die gewählte Menge. Achte beim Einkauf auf die Anreicherung.",
+  "Die Füllhöhe zeigt den gewählten Nährstoff bei gleichem Getränkegewicht. Zugesetztes Calcium steht in der Zutatenliste.",
   "m"
  ],
  "ballaststoffe": [
@@ -19,13 +19,13 @@ const cards={
  "handvoll": [
   "Was liefert eine Handvoll Nüsse?",
   "Bei 25 g liegen Erdnüsse beim Eiweiß vor Mandeln und Walnüssen.",
-  "Der längste Balken zeigt den höchsten Wert. Du kannst zwei Sorten oben festhalten.",
+  "Mit „Fixieren“ bleiben bis zu zwei Sorten vorn. So kannst du zum Beispiel erst ihr Eiweiß und dann ihren Preis vergleichen.",
   "key"
  ],
  "proteinrang": [
   "Was liefert mehr Eiweiß?",
-  "Pro 100 g liegt Seitan vorn, pro 100 kcal die Hähnchenbrust.",
-  "Lies jede Seite von oben nach unten. Kreuzen sich die Linien, wechselt die Reihenfolge. Die Höhe zeigt den Platz, nicht den Abstand.",
+  "Im Vergleich mit Hähnchenbrust liefert Seitan pro 100 g mehr Eiweiß, pro 100 kcal ist es umgekehrt.",
+  "Kreuzen sich die Linien, wechselt die Reihenfolge. Die Höhe zeigt den Platz. Wie groß der Unterschied ist, siehst du an den Zahlen.",
   "key"
  ],
  "proteinmix": [
@@ -60,26 +60,26 @@ const cards={
  ],
  "phasen": [
   "Wann entstehen welche Umweltwirkungen?",
-  "Im deutschen Modell entfallen zusammen rund 62 % auf Anbau und Tierhaltung.",
-  "Lies eine Zeile von links nach rechts. Je kräftiger die Farbe, desto größer der Anteil dieser Produktionsphase.",
+  "Im deutschen Modell entfallen rund 62 % der Treibhausgase der Ernährung auf Pflanzenbau samt Futter, Tierhaltung und Fischfang.",
+  "Jede Zeile zeigt eine Umweltwirkung. Je dunkler das Feld, desto größer der Anteil dieser Phase. Tippe auf ein Feld für die Zahlen.",
   "impact"
  ],
  "flaechen": [
   "Wie weit liegen die Umweltwerte auseinander?",
   "Die Quadrate zeigen Umweltwerte. Ihre Größe entspricht keiner landwirtschaftlichen Fläche.",
-  "Vergleiche die ganze Fläche der Quadrate. Ein doppelt so breites Quadrat steht für den vierfachen Wert.",
+  "Vergleiche die Fläche der Quadrate. Ein doppelt so breites Quadrat steht für den vierfachen Wert.",
   "key"
  ],
  "umweltwert": [
   "Wie unterscheiden sich zwei Lebensmittel?",
-  "Klima, Wasserknappheit, fossile Energie und Süßwasser lassen sich getrennt vergleichen.",
+  "Vergleiche Klima, Wasserknappheit, fossile Energie und das Risiko einer Überdüngung von Süßwasser.",
   "Vergleiche die beiden Seiten immer Zeile für Zeile. Der Gesamtwert oben fasst 16 unterschiedlich gewichtete Wirkungen zusammen.",
   "a"
  ],
  "datenqualitaet": [
   "Wie verlässlich sind die Umweltdaten?",
   "Die Datenqualität sagt etwas über das Modell aus. Wie hoch die Emissionen sind, ist eine andere Frage.",
-  "Die Bewertung reicht von 1 bis 5. Die gestrichelte Linie bei 3 ist eine Orientierung von Foodie. Öffne eine Zeile für den verwendeten Datensatz.",
+  "Öffne eine Zeile, um das verwendete Lebensmittelmodell und die Quelle zu prüfen.",
   "scope"
  ],
  "preis-protein": [
@@ -90,24 +90,24 @@ const cards={
  ],
  "proteinpreis": [
   "Was kostet die gleiche Menge Eiweiß?",
-  "Für 10 g Eiweiß braucht man hier mehr Tofu als Putenbrust. Die Preise beziehen sich auf diese unterschiedlichen Mengen.",
+  "Für 10 g Eiweiß braucht man hier mehr Tofu als Putenbrust. Die Preise gelten für diese unterschiedlichen Mengen.",
   "Der Balken zeigt den Preis für dein Eiweißziel. Darunter steht, wie viel du dafür von der jeweiligen Zutat bräuchtest.",
   "grams"
  ],
  "mahlzeiten": [
   "Wie unterscheiden sich 15 Rezeptvarianten?",
   "Fünf Gerichte mit jeweils drei Varianten. Vergleiche Preis, Energie und Eiweiß.",
-  "Die drei Symbole stehen für die Rezeptvarianten. Weiter rechts bedeutet mehr. Vergleiche immer dieselbe Kennzahl.",
+  "Die Symbole zeigen die drei Rezeptvarianten. Vergleiche die Positionen für jeweils eine Kennzahl.",
   "basis"
  ],
  "tausch": [
-  "Was ändert ein Tausch von Hack zu Tofu?",
-  "Bei gleichem Gewicht hat der Tofu im Beispiel weniger Kalorien und weniger Eiweiß.",
+  "Was ändert sich, wenn ich eine Zutat austausche?",
+  "Tofu statt Rinderhack liefert im Beispiel bei gleichem Gewicht weniger Kalorien und weniger Eiweiß.",
   "Lies von der bisherigen zur neuen Zutat. Die letzte Spalte zeigt den Unterschied. Die farbliche Bewertung richtet sich nach dem jeweils angenommenen Ziel.",
   "m"
  ],
  "brot": [
-  "Wie viel steckt in einer Scheibe Belag?",
+  "Was liefert eine Portion Brotbelag?",
   "Schon bei 30 g unterscheiden sich Aufstriche und Käse bei Eiweiß, Energie und Preis.",
   "Vergleiche dieselbe Farbe über mehrere Beläge hinweg. Brot und Butter zählen hier nicht mit.",
   "m"
@@ -115,7 +115,7 @@ const cards={
  "prioritaeten": [
   "Was passt zu meinem Ziel?",
   "Bei Eiweiß, Preis und Umweltwert landen unterschiedliche Lebensmittel auf dem ersten Platz.",
-  "Wähle eine Kennzahl. Die Sortierung darunter richtet sich nach diesem Ziel. Achte auf die jeweils genannte Bezugsmenge.",
+  "Mit den fünf Karten wechselst du zwischen den Ranglisten. Beachte die Bezugsmenge auf jeder Karte.",
   "key"
  ]
 };
@@ -161,8 +161,8 @@ const extra=[
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],
  ['wasser','umwelt/envAxis','Klima und Wasser im Vergleich','Wähle die zweite Achse und vergleiche die Beispielportionen.','g','envAxis'],
- ['wasser','umwelt/tabelle','Alle fünf Werte als Tabelle','27 Lebensmittel mit Mengen, Einheiten und Rechenweg nachschlagen.',''],
- ['klima','umwelt/chain','Vom Acker bis zur Küche','Verfolge die einzelnen Schritte der Herstellung.','g','chain'],
+ ['wasser','umwelt/tabelle','Fünf Umweltwerte pro Portion',envRows.length+' Lebensmittel mit Mengen, Einheiten und Rechenweg nachschlagen.',''],
+ ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
  ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
  ['rezepte',chapter('alltag')+'/bolognese/halb','Bolognese','Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
@@ -279,9 +279,8 @@ const terms={
  "abnehmen/bilanz":"Kalorienbilanz Energiebilanz Tagesbilanz Woche Kaloriendefizit",
  "abnehmen/portion":"Blutzucker GI GL Diabetes Kohlenhydrate HbA1c Langzeitblutzucker",
  "abnehmen/fxCurve":"Gewichtsmodell Gewichtsverlauf Hall Kilogramm kg",
- "muskeln":"Krafttraining Muskelmasse GLP-1",
  "gesundheit":"Ernährung Nieren Knochen Schilddrüse Darm Diabetes Osteoporose Kalzium Jod Herz Kreislauf Vollkorn",
- "muskeln": "Muskeln beim Abnehmen erhalten GLP-1 Medikamente",
+ "muskeln": "Muskeln beim Abnehmen erhalten GLP-1 Medikamente Krafttraining Muskelmasse",
  "halten": "Gewicht halten Hunger Gewohnheiten",
  "beratung": "Kurzinfos zum Ausdrucken Beratung Praxis",
  "umwelt": "Klima, Wasser und Saison Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau",
@@ -329,12 +328,12 @@ const examples={
  fleisch:'Hähnchenbrust vor und nach dem Braten vergleichen.',
  'ernaehrung/heat':'Zum Beispiel Eiweiß und Ballaststoffe in Tofu und Tempeh.',
  'bedarf/prCalories':'Wie viele Gramm Eiweiß entsprechen 15 % der Tagesenergie?',
- 'abnehmen/portion':'Die Portionsgröße ändern und die berechnete glykämische Last ablesen.',
+ 'abnehmen/portion':'Was passiert mit der glykämischen Last, wenn du die Reismenge halbierst?',
  'abnehmen/bilanz':'Getränk, Brotzeit und Beilage für eine Woche kombinieren.',
  'abnehmen/beispiele':'Wasser statt Limo oder mehr Gemüse auf dem Brot?',
  'umwelt/ecoInputs':'Zwei Portionen bei Klima, Wasserknappheit und drei weiteren Umweltwerten vergleichen.',
  'umwelt/envAxis':'Wo liegen Tofu und Rindfleisch bei Klima und Wasserknappheit?',
- 'umwelt/chain':'Vom Anbau über die Verarbeitung bis zur Küche.',
+ 'umwelt/chain':'Wie viel trägt der Transport von Tomaten zum Klimawert bei?',
  'umwelt/kalender':'Wann gibt es Tomaten aus heimischem Anbau?',
  'gesellschaft/budgetInputs':'Was kosten zwei Zutaten pro Portion und für gleich viel Eiweiß?',
  gerichte:'Von der Bolognese bis zum Curry mit Einkaufsliste für ein bis sechs Portionen.',
@@ -366,9 +365,9 @@ function collection(view,filter){
  const within=k=>list.filter(r=>r.topics.some(g=>groups[g].k===k));
  const filters=['alle',...Object.keys(chapters)].map(k=>A(chapter(view)+(k==='alle'?'':'/'+k),
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
- const intro=topic?'Vier Kapitel mit allen Unterthemen. Einige Werkzeuge passen zu mehreren Themen.':graphic?
- 'Wähle ein Kapitel oder öffne eine Grafik, um selbst zu vergleichen.':
- 'Wähle eine Frage und probiere eigene Mengen, Preise oder Zutaten aus.';
+ const intro=topic?'Die Kapitel führen in die Grundlagen ein. Darunter findest du einzelne Fragen, Grafiken und Rechner.':graphic?
+ 'Jede Grafik erklärt einen Vergleich. Wähle ein Thema oder öffne direkt ein Beispiel, etwa zwei Brotbeläge.':
+ 'Die Rechner starten mit Beispielen. Wähle eine Frage und ändere etwa die Portion, den Preis oder eine Zutat.';
  function entry(r,g,content,attr=''){
   return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
@@ -423,15 +422,15 @@ function collection(view,filter){
 const drink=document.querySelector('#abnehmen .vxdrink');
 const calcLead=document.createElement('div');
 calcLead.className='calcLead';
-calcLead.innerHTML='<p>Wähle ein Getränk und gib an, wie viel davon du an einem Tag durch Wasser ersetzt. Beim Kaffee zählt nur die Milch.</p>';
+calcLead.innerHTML='<p>Wasser hat keine Kalorien. Wie viel Energie du beim Wechsel sparst, hängt vom Getränk und der Menge ab. Wähle zum Beispiel Cola und gib an, wie viel du am Tag durch Wasser ersetzt. Beim Cappuccino zählt nur die Milch.</p>';
 drink.prepend(calcLead);
 const articleMenu=document.createElement('nav');
 articleMenu.id='weightIndex';
 articleMenu.setAttribute('aria-label','Direkt zu den Beispielen');
 articleMenu.innerHTML='<h2>Was möchtest du vergleichen?</h2>'+
- [['getraenk','Getränke','Wasser statt Limo'],['brotzeit','Brotzeit','Zwei Teller vergleichen'],['volumen','Tagesmenüs','Gleiche Kalorien im Bild'],['faser','Ballaststoffe','Beilagen vergleichen'],['portion','Portionsgröße','Glykämische Last'],['bilanz','Wochenbilanz','Änderungen kombinieren'],['beispiele','Vier Beispiele','Energie im Vergleich'],['fxCurve','Gewichtsmodell','Verlauf über die Zeit']].map(([key,title,hint])=>
+ [['getraenk','Getränke','Wasser statt Limo'],['brotzeit','Brotzeit','Brot teilweise durch Gemüse ersetzen'],['volumen','Tagesmenüs','Gleiche Kalorien im Bild'],['faser','Ballaststoffe','Gleich schwere Portionen'],['portion','Glykämische Last','Portionsgröße verändern'],['bilanz','Wochenbilanz','Änderungen kombinieren'],['beispiele','Vier Beispiele','Kalorien pro Tag und Jahr'],['fxCurve','Gewichtsmodell','Abnahme im Zeitverlauf']].map(([key,title,hint])=>
  A('abnehmen/'+key,'<b>'+title+' ↘</b><span>'+hint+'</span>')).join('');
-el('abnehmen').querySelector('.lead').after(articleMenu);
+el('abnehmen').querySelector('.wdGoal').after(articleMenu);
 const weight=el('abnehmen'), heading=weight.querySelector('h1'),overviewTitle=heading.textContent;
 const actions=document.createElement('nav');
 actions.className='healthLinks';
@@ -442,14 +441,14 @@ const weightTopics={
  brotzeit:['Was ändert sich, wenn Gemüse Brot ersetzt?','Bread','density mri'],
  faser:['Wie viele Ballaststoffe stecken in der Portion?','Fiber','fiberGoal mri'],
  portion:['Wie verändert die Portion die glykämische Last?',null,'giValues giCans giMath mri diabetes hypo'],
- bilanz:['Wie viel ändert sich in einer Woche?',null,'mri density tissue'],
+ bilanz:['Wie verändert sich die Energiezufuhr in einer Woche?',null,'energyNeed mri density tissue'],
  beispiele:['Vier kleine Änderungen im Vergleich',null,'mri tissue'],
  volumen:['Gleiche Kalorien, mehr auf dem Teller',null,'density energyNeed'],
  fxCurve:['Wie verändert sich das Gewicht mit der Zeit?',null,'hall nih']
 };
 const weekIntro=document.createElement('div');
 weekIntro.className='weekIntro';
-weekIntro.innerHTML='<p>Wähle die Änderungen, die du kombinieren möchtest. Die Rechnung vergleicht die Energie im Essen und in Getränken mit deiner bisherigen Auswahl.</p>'+
+weekIntro.innerHTML='<p>Für den Tagesdurchschnitt zählt auch, wie oft du etwas tauschst. Wähle die Änderungen und die Anzahl der Tage pro Woche oder gib einen eigenen Tageswert ein.</p>'+
  '<div>'+A('abnehmen/getraenk','Getränk ändern')+A('abnehmen/brotzeit','Brotzeit ändern')+A('abnehmen/faser','Beilage ändern')+'</div>';
 weight.querySelector('.wdBudget').prepend(weekIntro);
 weight.querySelector('.wdBudget').dataset.example='bilanz';
@@ -498,6 +497,12 @@ function weightView(part){
 
 // Dieselben Zuordnungen steuern Verzeichnis, Inhaltsseiten und Rückwege.
 const graphNotes={
+ calcium:['mikrodaten','Calcium und Pflanzendrinks'],
+ ballaststoffe:['energie','Kohlenhydrate und Ballaststoffe'],
+ handvoll:['rezeptdaten','Nährwerte und Portionsmengen'],
+ proteinrang:['eiweissquellen','Eiweißgehalt und Qualität'],
+ proteinmix:['eiweissquellen','Das Vergleichsmuster für Eiweiß'],
+ aminosaeuren:['eiweissquellen','Aminosäuren und Referenzwerte'],
  mahlzeiten:['rezeptdaten','Rezeptmengen und Nährwerte'],
  rezeptwechsel:['rezeptdaten','Vergleich der Rezeptvarianten'],
  salz:['rezeptdaten','Salz und Tageswerte'],
@@ -513,14 +518,14 @@ const graphNotes={
  proteinpreis:['preisbeleg','Preisquellen und Rechenweg']
 };
 const impactViews={
- umwelt:['Eine Tomate aus der Nähe oder eine aus Südeuropa? Im Winter kann die Heizung im Gewächshaus fürs Klima mehr ausmachen als der Transport.','klimabeleg'],
- 'umwelt/ecoInputs':['Wähle zwei Lebensmittel und passe die Mengen an. Vergleiche die beiden Balken einer Zeile. Je kürzer der Balken, desto geringer die Belastung in diesem Vergleich.','klimabeleg'],
- 'umwelt/envAxis':['Was schneidet bei beiden Werten günstig ab? Sieh dir die Kreise unten links an. Tippe auf einen Kreis, um die Portion zu sehen.','klimabeleg'],
- 'umwelt/chain':['Was trägt am meisten zur Umweltbelastung bei? Wähle eine Wirkung. Die Werte gelten für die Ernährung in Deutschland pro Person und Jahr, einschließlich Getränken.','klimabeleg'],
- 'umwelt/kalender':['Wähle einen Monat. Die Übersicht enthält auch Lagerware und Gemüse aus geschütztem Anbau.','klimabeleg'],
- 'umwelt/tabelle':['Die Tabelle zeigt alle Lebensmittel mit Werten für Klima, Wasserknappheit, Fläche, Primärenergie und Phosphatgestein aus dem deutschen Modell.','klimabeleg'],
- gesellschaft:['Was wissen wir über den Weg eines Lebensmittels? Wähle ein Beispiel und prüfe, welche Fragen zu Arbeit und Tierhaltung offenbleiben.','sozialbeleg'],
- 'gesellschaft/budgetInputs':['Vergleiche den Preis pro Portion und für die gleiche Menge Eiweiß. Wenn du einen Grundpreis änderst, gilt er auch in den anderen Rechnern.','preisbeleg']
+ umwelt:['Für die Klimabilanz zählt neben der Entfernung auch die Anbauweise. Vergleiche Tomaten aus dem Freiland mit solchen aus einem beheizten Gewächshaus.','klimabeleg'],
+ 'umwelt/ecoInputs':['Eine Portion kann beim Klima günstig abschneiden und beim Wasser weniger gut. Wähle zwei Lebensmittel und ihre Mengen. Der kürzere Balken zeigt jeweils die geringere Belastung.','klimabeleg'],
+ 'umwelt/envAxis':['Jeder Kreis steht für eine Portion. Unten links liegen die Portionen mit niedrigen Werten auf beiden Achsen. Tippe auf einen Kreis oder wähle eine andere Umweltwirkung.','klimabeleg'],
+ 'umwelt/chain':['Je nach Umweltwirkung fallen andere Schritte ins Gewicht. Wähle eine Wirkung für die Ernährung in Deutschland einschließlich der Getränke. Unten siehst du, wie viel der Transport bei Tomaten und Linsen ausmacht.','klimabeleg'],
+ 'umwelt/kalender':['Heimisches Gemüse gibt es auch außerhalb der Erntezeit, etwa aus dem Lager. Wähle einen Monat. Der Kalender berücksichtigt auch geschützten Anbau.','klimabeleg'],
+ 'umwelt/tabelle':['Die Portionsgröße beeinflusst alle fünf Werte. Vergleiche zuerst Klima und Wasserknappheit. Für alle angezeigten Lebensmittel liegen im deutschen Modell fünf Werte vor.','klimabeleg'],
+ gesellschaft:['Herkunft und Verarbeitung können in verschiedenen Ländern liegen. Wähle ein Produkt und schau nach, was über Arbeit und Tierhaltung bekannt ist und was offenbleibt.','sozialbeleg'],
+ 'gesellschaft/budgetInputs':['Gleich teure Portionen können verschieden viel Eiweiß liefern. Vergleiche deshalb auch den Preis für je 10 g Eiweiß. Geänderte Grundpreise gelten in allen Rechnern.','preisbeleg']
 };
 const siblings={
  umwelt:['umwelt/ecoInputs','umwelt/envAxis','umwelt/chain','umwelt/kalender','umwelt/tabelle'],
@@ -569,6 +574,8 @@ pager.id='dPager';
 el('vxDetail').append(pager);
 const intro=document.createElement('div');
 intro.id='dIntro';
+const chartHeading=document.createElement('h1');
+intro.append(chartHeading);
 document.querySelector('.vxintro').prepend(intro);
 // Die Standardbeispiele in der Galerie bleiben von persönlichen Änderungen unabhängig.
 window.foodChart=slug=>{
@@ -577,10 +584,23 @@ window.foodChart=slug=>{
  const [title,,hint,field]=r.card;
  const primary=el('vxFilters').querySelector('[data-v="'+field+'"]')?.closest('label');
  if(primary)primary.classList.add('vxPrimary');
- const changed=[...el('vxFilters').querySelectorAll('select')].some(s=>s.selectedOptions.length&&!s.selectedOptions[0].defaultSelected);
- const heading=slug==='proteinpreis'||(changed&&!graphNotes[slug])?el('vxTitle').textContent:title;
- intro.innerHTML='<h1></h1>';
- intro.firstChild.textContent=heading;
+ // Beim Neuzeichnen wird die aktuelle Auswahl zum HTML-Standard. Daher die
+ // benannten Beispiele direkt mit den gewählten Zutaten abgleichen.
+ const choice=key=>el('vxFilters').querySelector('[data-v="'+key+'"]')?.value;
+ let heading=title;
+ if(slug==='proteinpreis')heading=el('vxTitle').textContent;
+ if(slug==='proteinmix'&&(choice('first')!=='38917'||choice('second')!=='38575'))heading='Wie ergänzen sich Getreide und Hülsenfrüchte?';
+ if(slug==='ballaststoffe'&&choice('group')!=='huelsen')heading='Wie unterscheiden sich die Nährwerte?';
+ if(slug==='calcium'&&choice('key')==='protein')heading='Wie viel Eiweiß steckt im Glas?';
+ if(chartHeading.textContent!==heading){
+  chartHeading.textContent=heading;
+  // Eine neue Auswahl kann die Frage ändern, ohne dass ein Seitenwechsel erfolgt.
+  const current=$('trail').querySelector('span[aria-current="page"]');
+  if(current&&foodLocation.hash==='#visualisierungen/'+slug){
+   current.textContent=heading;
+   current.setAttribute('aria-label',heading);
+  }
+ }
  el('vxReading').textContent=hint;
  document.title=heading+' · Foodie';
  const pos=charts.indexOf(r);

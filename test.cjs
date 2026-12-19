@@ -38,7 +38,8 @@ const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]
 assert.equal(ids.length,new Set(ids).size);
 const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
 assert.equal(destinations.length,19);
-assert.equal(html.split('class="oneLine"').length-1,18);
+assert.equal(html.split('class="oneLine"').length-1,19);
+assert.match(html,/<div id="practice">\s*<p class="oneLine">[^<]+<\/p>\s*<div id="mealChoices"/);
 assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dunkel bedeutet viel/);
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);

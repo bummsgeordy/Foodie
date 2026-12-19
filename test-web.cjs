@@ -106,6 +106,13 @@ assert.equal(guide.querySelectorAll('.door').length,4);
 for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
 assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
 assert.match($('autor').textContent,/Böden, Wasser und Klima/);
+// Auch ein direkter Link aus der Galerie beginnt mit der Erklärung zur Grafik.
+for(const [chapter,figure,section] of [['ernaehrung','makrobild','makro'],['umwelt','belagbild','wasser']]){
+ go('#kapitel/'+chapter+'/'+figure,'einstieg');
+ assert.equal(guide.activeElement,guide.getElementById(section));
+ const el=guide.getElementById(figure);
+ assert(guide.getElementById(el.getAttribute('aria-describedby')).textContent.trim());
+}
 const textOf=key=>guide.querySelector('[data-view="'+key+'"]').textContent;
 assert.match(textOf('ernaehrung'),/Energie.*Makronährstoffe.*Mikronährstoffe.*Reispfanne.*Spaghetti Bolognese.*4 g mehr Ballaststoffe/s);
 assert.match(textOf('gesundheit'),/Energiebilanz.*Kohlenhydrate.*Eiweiß.*Fette.*Vitamine und Mineralstoffe.*länger satt/s);
@@ -198,6 +205,13 @@ guide.querySelector('#explore a[href$="proteinmix"]').click();
 assert.equal(current(),'visualisierungen');
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal($('vxFilters').querySelector('.vxPrimary [data-v]').dataset.v,'x');
+const legume=$('vxFilters').querySelector('[data-v="second"]');
+legume.value=[...legume.options].find(o=>o.value!==legume.value).value;
+legume.dispatchEvent(new w.Event('change',{bubbles:true}));
+assert.match($('dIntro').textContent,/Getreide und Hülsenfrüchte/);
+assert.equal(guide.querySelector('#trail span').textContent,$('dIntro').textContent);
+$('vxReset').click();
+assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
 assert.equal(entries().length,28);
@@ -285,6 +299,9 @@ for(const a of linksToSources){
 for(const ref of guide.querySelectorAll('.ref[id]'))assert(ref.querySelector('.small a[data-route]'),ref.id);
 guide.querySelector('#full .brand').click();
 assert.equal(w.location.href,root);
+go(paths.abnehmen,'abnehmen');
+assert($('abnehmen').querySelector('.wdGoal').nextElementSibling===$('weightIndex'));
+assert.equal($('weightIndex').querySelectorAll('a').length,8);
 go(paths.abnehmen+'#brotzeit','abnehmen');
 $('abnehmen').querySelector('.healthLinks button').click();
 assert.equal(w.location.hash,'#bilanz');
@@ -676,12 +693,25 @@ $('fxRisk').checked=true;input('fxRisk');assert.doesNotMatch($('fxProtein').text
 go(paths.abnehmen,'abnehmen');$('wdManual').click();input('wdOwn',200);assert.match($('weightEstimate').textContent,/4,2 kg/);assert.match($('weightEstimate').textContent,/7,9 kg/);assert.match($('wdTotals').textContent,/9,5/);
 $('wdUseBread').checked=true;$('wdAuto').click();$('fxWeek').value='1';$('fxWeek').onchange();assert.match($('wdDaily').textContent,/34 kcal/);
 $('wdFactor').value='0';$('wdFactor').onchange();assert.doesNotMatch($('wdTotals').textContent,/ kg/);
+go(paths.start+'#plotAxis','start');
+for(const option of $('scatterAxis').options){
+ $('scatterAxis').value=option.value;
+ $('scatterAxis').dispatchEvent(new w.Event('change',{bubbles:true}));
+ assert.match($('plotHint').textContent,/mehr Eiweiß/);
+ check('plotHint');
+}
 // Jeweils dieselbe Auswahl in der kurzen und der vollständigen Darstellung.
 for(const a of standalone){
  const url=new URL(a.getAttribute('href'),root);
  go(paths.visualisierungen+url.hash,'visualisierungen');
+ const principle=$('vxHint').firstChild;
+ assert.equal(principle.nodeType,w.Node.TEXT_NODE,url.hash);
+ assert.match(principle.textContent,/[.?]$/,url.hash);
+ assert($('vxHint').querySelector('.vxBasis').textContent.trim(),url.hash);
+ assert($('vxHint').compareDocumentPosition($('vxLead')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
  assert($('vxLead').textContent.trim(),url.hash);
- check('vxLead');
+ assert($('vxMore').querySelector('a[href]'),url.hash);
+ check('vxHint');check('vxLead');
 }
 go(paths.visualisierungen+'?von=umwelt%2Fwasser#belag','visualisierungen');
 assert.match($('vxLead').textContent,/Gouda/);

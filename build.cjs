@@ -81,7 +81,7 @@ async function run(){
  if(id==='einstieg'){
   const start=view.querySelector('[data-view="start"]').outerHTML;
   const snapshot=document.createElement('div');
-  snapshot.innerHTML=nav.outerHTML+'<main>'+start+'</main>'+footer.outerHTML;
+  snapshot.innerHTML=nav.outerHTML+'<main id="main">'+start+'</main>'+footer.outerHTML;
   const body=snapshot.innerHTML.replaceAll(site,'./');
   return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
  }

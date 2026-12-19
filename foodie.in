@@ -1181,6 +1181,7 @@ body:has(#siteSheet[open]){overflow:hidden}
    <div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
 
  <div id="practice">
+  <p class="oneLine">Du kannst ein vertrautes Gericht beibehalten und nur eine Zutat verändern. Hier siehst du, wie sich ein kleiner oder vollständiger Tausch auf die Nährwerte, den Preis und die Klimabilanz pro Portion auswirkt.</p>
   <div id="mealChoices" class="mealChoices" role="group" aria-label="Gericht oder Situation wählen"></div>
   <div class="quickLayout">
    <div class="quickIntro">
@@ -1263,7 +1264,7 @@ body:has(#siteSheet[open]){overflow:hidden}
    </section>
    <section id="homeFoods" tabindex="-1">
     <h2>Welche Alternativen zu Fleisch gibt es?</h2>
-    <p>Das sind nur vier von vielen pflanzlichen Eiweißquellen. Auch Bohnen, Erbsen oder Kichererbsen eignen sich gut.</p>
+    <p>Auch Pflanzen liefern Eiweiß. Welche Zutat gut passt, hängt davon ab, ob du eine cremige Sauce, knusprige Würfel oder etwas mit kräftigem Biss möchtest.</p>
     <div class="homeFoods">
      <article><div role="img" aria-label="Rote Linsen in einer Schale" style="--pos:0%"></div>
       <h3>Linsen</h3><p>Rote Linsen kochen weich und machen Tomatensaucen cremig. Braune Linsen behalten mehr Biss.</p>
@@ -1285,7 +1286,7 @@ body:has(#siteSheet[open]){overflow:hidden}
    </section>
    <section id="homeMeals" tabindex="-1">
     <h2>Ein Gericht, drei Varianten</h2>
-    <p>Mit Fleisch oder Fisch, vegetarisch oder vegan? Alle Angaben gelten pro Portion mit Beilagen.</p>
+    <p>Ein Gericht lässt sich mit Fleisch oder Fisch, vegetarisch oder vegan zubereiten. Damit du die Unterschiede siehst, zählt hier die ganze Portion samt Beilagen.</p>
     <div id="homeTabs" role="group" aria-label="Gericht auswählen"></div>
 <small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
     <div id="homeResult" aria-live="polite"></div>
@@ -1293,6 +1294,7 @@ body:has(#siteSheet[open]){overflow:hidden}
    </section>
    <section id="homeImpact" tabindex="-1">
     <h2>Was bedeutet die Wahl für Mensch, Tier und Umwelt?</h2>
+    <p>Für jede Zutat brauchen wir Boden, Wasser und die Arbeit von Menschen. Bei tierischen Lebensmitteln kommt die Frage der Haltung hinzu. Was sich darüber sagen lässt, hängt von der Herkunft und der Herstellung ab.</p>
     <label>Gericht auswählen<select id="impactDish"></select></label>
     <div id="homeNotes" aria-live="polite"></div>
     <p><a href="#einstieg/gerichte">Die drei Varianten vergleichen</a> · <a href="#einstieg/kapitel/quellen/sozialbeleg">Arbeit und Tierwohl</a></p>
@@ -1350,9 +1352,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="abnehmen" hidden>
 
 <h1>Satt essen mit weniger Energie</h1>
-<p class="oneLine">Du möchtest etwas verändern und trotzdem satt vom Tisch aufstehen? Vergleiche zuerst eine Mahlzeit oder ein Getränk. In der Wochenbilanz kannst du mehrere Änderungen kombinieren.</p>
+<p class="oneLine">Wie viele Kalorien eine Mahlzeit liefert, hängt von ihrer Größe und den Zutaten ab. Auch bei einer gleich großen Portion lässt sich die Energiemenge verändern.</p>
 <p class="lead">Ob eine Gewichtsabnahme für dich sinnvoll ist, hängt auch von deiner Gesundheit und deinem Wohlbefinden ab. Die Zahl auf der Waage allein sagt darüber wenig aus.</p>
-<p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die Weltgesundheitsorganisation stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
 <div class="wdLayout">
 <aside class="wdBudget" aria-label="Wochenbilanz der ausgewählten Änderungen">
  <button id="wdFold" type="button" aria-expanded="false" aria-controls="wdBudgetBody"><span id="wdTinyTitle">Deine Bilanz</span> <b id="wdTiny"></b><span id="wdChevron" aria-hidden="true">＋</span></button>
@@ -1381,6 +1382,8 @@ body:has(#siteSheet[open]){overflow:hidden}
  <div><h2>Wie funktioniert Abnehmen?</h2>Du nimmst ab, wenn du über längere Zeit über die Ernährung weniger Energie aufnimmst, als dein Körper verbraucht. Das nennt man <b>Energiedefizit</b>.</div>
  <div><h2>Was hilft im Alltag?</h2>Wähle Mahlzeiten, die dir schmecken, lange satt machen und dich gut versorgen. Probiere zunächst <b>eine Änderung</b>, die du gerne beibehältst.</div>
 </div>
+<h2>Was bedeutet Adipositas?</h2>
+<p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die Weltgesundheitsorganisation stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
 <p class="fine"><b>Was zur Behandlung gehört.</b> Ernährung, Bewegung und die Arbeit an Gewohnheiten greifen ineinander. Die <a href="https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142">S3-Leitlinie</a> nennt im Rahmen der Adipositasbehandlung etwa 500–600 kcal Defizit pro Tag oder ein individuell bestimmtes Ziel. Plane ein persönliches Ziel gemeinsam mit einer Fachkraft.</p>
 <div class="wdIdeas">
  <article><h3>Viel auf dem Teller</h3>Wasserreiches Gemüse bringt Volumen und wenig Energie. Vollkorn und Bohnen liefern sättigende Ballaststoffe.</article>
@@ -1390,7 +1393,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="wdBox" data-example="brotzeit">
  <div class="eyebrow">Energiedichte · Kalorien pro Gramm</div>
  <h2>Was passiert, wenn Gemüse einen Teil des Brots ersetzt?</h2>
- <p>Beide Brotzeiten wiegen <b>je 400 g</b>. Tausche einen Teil des Roggenvollkornbrots gegen die gleiche Menge Gemüse. So vergleichst du die Kalorien bei gleichem Gewicht.</p>
+ <p>Die Energiedichte gibt an, wie viele Kalorien in einem Gramm stecken. Wasserreiches Gemüse liefert pro Gramm weniger Energie als Brot. Tausche einen Teil des Brots gegen Gemüse. Beide Brotzeiten wiegen <b>je 400 g</b>.</p>
  <div id="wdControls" class="wdTools">
  <label>Proteinquelle auf beiden Tellern<select id="wdProtein"><option value="37935">Tofu natur</option><option value="38681">Körniger Frischkäse</option><option value="41255">Hähnchenbrust, gekocht</option><option value="45895">Kichererbsen, abgetropft</option><option value="38285">Magerquark</option><option value="38683">Skyr natur</option><option value="6">Tempeh</option><option value="40199">Seitan</option><option value="45370">Kidneybohnen, abgetropft</option><option value="46106">Linsen, abgetropft</option><option value="39798">Rindersteak, gegrillt</option><option value="39702">Schweinefilet, Pfanne</option></select></label>
  <label>Gemüse auf beiden Tellern<select id="wdVeg"><option value="38205">Tomaten</option><option value="37929">Rote Paprika</option><option value="38203">Gurke</option><option value="38211">Möhren</option><option value="38529">Eisbergsalat</option><option value="38192">Brokkoli</option><option value="38433">Spinat</option><option value="38256">Champignons</option></select></label>
@@ -1411,7 +1414,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="wdBox" data-example="faser">
  <div class="eyebrow">Kohlenhydratqualität</div>
  <h2>Wie viele Ballaststoffe stecken in der Portion?</h2>
-  <p>Vergleiche bei gleichem Gewicht Ballaststoffe und verwertbare Kohlenhydrate. Ballaststoffe unterstützen die Verdauung und können länger satt halten.</p>
+  <p>Ballaststoffe sind weitgehend unverdauliche Bestandteile pflanzlicher Lebensmittel. Sie unterstützen die Verdauung und können länger satt halten. Vergleiche zwei gleich schwere Portionen.</p>
  <label>Gleiche Portionen vergleichen<select id="wdPair" aria-describedby="wdPairInfo"></select></label>
   <p class="fine"><strong id="wdPairInfo"></strong> Ein voller Balken entspricht dem Tagesrichtwert von 30 g für Erwachsene. Die Wochenbilanz vergleicht die Energie beider Portionen.</p>
  <div id="wdQuality" aria-live="polite"></div>
@@ -1420,7 +1423,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="wdBox" data-example="portion">
  <div class="eyebrow">Blutzucker · Lebensmittel und Portion</div>
   <h2>Was ändert die Portionsgröße?</h2>
-  <p>Was ändert sich, wenn du nur halb so viel Reis nimmst? Die glykämische Last (GL) verbindet den Testwert des Lebensmittels mit der Kohlenhydratmenge in deiner Portion. Sie sagt deinen Blutzucker nicht vorher und eignet sich nicht für die Insulindosierung.</p>
+  <p>Für den Blutzucker zählt auch, wie viele Kohlenhydrate deine Portion liefert. Die glykämische Last (GL) verbindet diese Menge mit einem Messwert für den Blutzuckeranstieg, dem glykämischen Index (GI). Bei halber Portion halbiert sich die berechnete Last. Sie sagt deinen Blutzucker nicht vorher und eignet sich nicht für die Insulindosierung.</p>
  <div class="wdGIs">
   <div><h3>Glykämischer Index (GI)</h3>
  <div id="wdIndex"></div>
@@ -1431,7 +1434,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <input id="wdPortion" type="range" min="5" max="150" step="5" value="75">
  <div id="wdMath" aria-live="polite"></div></div>
  </div>
-  <p>Der <b>glykämische Index (GI)</b> vergleicht die Blutzuckerreaktion im Test über zwei Stunden bei gleicher Menge verwertbarer Kohlenhydrate. Glukose hat den Vergleichswert 100. Die <b>glykämische Last (GL)</b> bezieht zusätzlich die Menge in deiner Portion ein.</p>
+  <p>Für den <b>glykämischen Index</b> wird die Blutzuckerreaktion über zwei Stunden bei gleicher Menge verwertbarer Kohlenhydrate verglichen. Glukose hat den Vergleichswert 100.</p>
   <p class="wdAnswer"><b>Was bedeutet das bei Diabetes?</b> Ein Speiseplan mit niedrigerem GI oder niedrigerer GL kann den Langzeitblutzucker (HbA1c) etwas senken. Für eine einzelne Mahlzeit lässt sich dieser Effekt nicht angeben.</p>
  <details class="vxdet"><summary>Wie groß war der Effekt auf den HbA1c?</summary><p>In 22 randomisierten Vergleichen mit insgesamt 1.502 Menschen mit Diabetes, überwiegend Typ 2, lag der HbA1c im Mittel um 0,31 Prozentpunkte niedriger als bei höherem GI oder höherer GL. Das 95-%-Konfidenzintervall reichte von 0,19 bis 0,42 Prozentpunkten weniger. Die Ergebnisse unterschieden sich deutlich. Die Studien der Übersicht liefen typischerweise nur zwölf Wochen.</p>
  <p>Für die Auswahl zählen auch Ballaststoffe, Fettqualität und die gesamte Mahlzeit. Größere Änderungen bei Insulin oder Medikamenten mit Unterzuckerungsrisiko vorher mit dem Behandlungsteam besprechen.</p>
@@ -1439,7 +1442,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <p><b>Und beim Abnehmen?</b> Ein niedriger GI sagt wenig über die Kalorien aus. Bei Übergewicht oder Adipositas führt eine Kost mit niedrigem GI oder niedriger GL im Vergleich zu anderen Ernährungsweisen wahrscheinlich zu wenig oder keinem zusätzlichen Gewichtsverlust.</p>
  <details class="vxdet"><summary>Woher kommen die Werte?</summary><p>Für abgetropfte Konserven stammen die Mittelwerte aus je zwei Studien (Kichererbsen 37, Kidneybohnen 40). Atkinson et al. nennen für Kichererbsen und Kidneybohnen allgemein 28 und 24. Hier zählen die Werte für Dosenware. Sorte, Reife, Verarbeitung, Garzeit und die übrige Mahlzeit verändern die tatsächliche Wirkung. Die Grafik sagt keinen individuellen Blutzuckerwert voraus.</p>
  <p>Für die GL kombiniert Foodie diese Werte mit den verfügbaren Kohlenhydraten aus dem Bundeslebensmittelschlüssel. Getreide wird trocken abgewogen und in Wasser gegart. Die Rechnung nimmt an, dass die Kohlenhydrate dabei erhalten bleiben. Alle Gewichte beziehen sich auf den essbaren Anteil.</p>
- <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/">Atkinson et al. 2008, Tabelle 1</a> für Apfel, Vollmilch, Vollkornspaghetti, Haferbrei und weißen Reis. <a href="https://glycemicindex.com/2022/01/legumes/">Universität Sydney 2022</a> für abgetropfte Konserven. <a href="https://glycemicindex.com/faqs/">GI und GL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34258626/">Internationale Tabellen 2021 und Streuung der Werte</a>.</p><p><a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane · GI, GL und Gewichtsabnahme</a></p></details>
+ <p><a href="https://glycemicindex.com/2021/11/glycemic-load-and-diabetes/">Universität Sydney · Berechnung der glykämischen Last</a>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2584181/">Atkinson et al. 2008, Tabelle 1</a> für Apfel, Vollmilch, Vollkornspaghetti, Haferbrei und weißen Reis. <a href="https://glycemicindex.com/2022/01/legumes/">Universität Sydney 2022</a> für abgetropfte Konserven. <a href="https://glycemicindex.com/faqs/">GI und GL</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34258626/">Internationale Tabellen 2021 und Streuung der Werte</a>.</p><p><a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane · GI, GL und Gewichtsabnahme</a></p></details>
 </div>
 <details data-example="hinweise" class="vxdet"><summary>Quellen, Grenzen und medizinische Hinweise</summary>
 <p>Für Erwachsene nennt die S3-Leitlinie als Gründe für eine Behandlung einen BMI ab 30 kg/m² oder einen BMI von 25 bis unter 30 kg/m², wenn z. B. Begleiterkrankungen, viel Bauchfett oder starker Leidensdruck hinzukommen. Entscheidend ist die persönliche Situation. Die Lancet-Kommission unterscheidet präklinische Adipositas bei erhaltener Organfunktion von klinischer Adipositas, wenn das überschüssige Fettgewebe Organe oder den Alltag erheblich beeinträchtigt.</p>
@@ -1465,7 +1468,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="wdBox wdExamples" data-example="beispiele">
  <div class="eyebrow">Vier Beispiele · jeden Tag</div>
  <h2>Was macht eine kleine Änderung aus?</h2>
- <p>Jede Zeile zeigt einen einzelnen Tausch, wenn sonst alles gleich bleibt. Die Beispiele werden nicht zu deiner Bilanz addiert.</p>
+ <p>Wie viel Energie du beim Tauschen einsparst, hängt von den Zutaten und den Mengen ab. Jede Zeile zeigt eine einzelne Änderung pro Tag. Die Beispiele zählen nicht zu deiner Wochenbilanz.</p>
  <p id="wdScale" class="wdAnswer"></p>
  <div id="wdScenarios"></div>
  <details open class="vxdet"><summary>Wie wird gerechnet?</summary>
@@ -1477,7 +1480,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <article data-example="volumen" class="wdBox dayCard" aria-labelledby="dayHeading">
  <div class="eyebrow">Kleine Änderungen über den Tag</div>
  <h2 id="dayHeading">Gleiche Kalorien, mehr auf dem Teller</h2>
-  <p>Wähle eine Mahlzeit und vergleiche die Bilder. Wie viel Platz braucht das Essen jeweils auf dem Teller?</p>
+  <p>Zwei Mahlzeiten können gleich viele Kalorien liefern und ganz unterschiedlich viel Platz auf dem Teller einnehmen. Wasserreiches Gemüse etwa bringt viel Volumen bei wenig Energie. Vergleiche die Portionen im Tagesverlauf.</p>
  <div id="dayNeed"></div>
  <div id="dayTabs" role="group" aria-label="Essensvolumen vergleichen"></div>
  <div id="dayFigure" aria-live="polite"></div>
@@ -1496,7 +1499,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 
 <section id="ernaehrung" hidden>
 <h1>Nährstoffe vergleichen</h1>
-<p class="oneLine">Wie unterscheiden sich zwei Lebensmittel? Vergleiche die Zahlen innerhalb einer Spalte. Je kräftiger die Farbe, desto höher der Wert in dieser Auswahl.</p>
+<p class="oneLine">Werte pro 100 g oder 100 ml helfen dir, Lebensmittel zu vergleichen. Wie viel du von einem Nährstoff aufnimmst, hängt von deiner Portion ab. Wähle die passende Menge und vergleiche die Werte in einer Spalte. Je kräftiger die Farbe, desto höher der Wert.</p>
 <div class="panel padded heatPanel limitValues">
 <div class="fields"><label>Auswahl<select id="hGroup"></select></label><label>Nährstoffe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
 <p id="hBasis" class="fine"></p>
@@ -1504,11 +1507,11 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="flow" id="nutrientTable" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Die Skala jeder Spalte reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
 <div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
-<section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Getreide und Hülsenfrüchte liefern die Bausteine von Eiweiß in unterschiedlichen Anteilen. Ändere die Mengen und beobachte den kürzesten Balken.</p>
+<section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Eiweiß besteht aus Aminosäuren. Getreide und Hülsenfrüchte enthalten sie in unterschiedlichen Anteilen und können sich so ergänzen. Der kürzeste Balken zeigt, welche Aminosäure oder Gruppe im Vergleich zum Referenzmuster am knappsten ist.</p>
 <div class="panel padded"><details class="pairExamples" id="aaChoices"><summary>Beispiel wechseln <span id="aaChoice"></span></summary><div id="aaPresets" class="pills"></div></details>
 <div id="aaInputs" class="two"></div><div id="aaResult" aria-live="polite"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
-<section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Ändere die beiden Zutaten oder ihre Mengen. Bei rohen und trockenen Zutaten zählt das Gewicht vor dem Garen.</p>
+<section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Was sich beim Austausch einer Zutat ändert, hängt auch von der Menge ab. Du kannst gleiche Gewichte vergleichen oder für jede Zutat deine übliche Portion wählen. Rohe und trockene Zutaten wiegst du vor dem Garen.</p>
 <div class="panel padded">
 <details class="pairExamples" id="swapChoices"><summary>Beispiel wechseln <span id="swapChoice"></span></summary><div id="swapPresets" class="pills"></div></details>
 <div class="two" id="swapInputs"></div><button id="turnSwap">⇄ Richtung wechseln</button>
@@ -1529,12 +1532,12 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded" data-impact="kalender"><div id="calendar" tabindex="-1"><label>Monat<select id="month"></select></label><div id="seasonView" aria-live="polite"></div></div></div>
 <div class="panel padded limitValues" data-impact="tabelle" id="allEco"><div class="readBar"><strong>Umwelt je Portion</strong><button type="button" class="moreValues" data-values aria-controls="envTable" aria-expanded="false">Alle Werte</button></div><p class="fine">Die Mengen stehen unter dem Namen. Ein Stern kennzeichnet eine Näherung. „Alle Werte“ ergänzt Fläche, Primärenergie und Phosphatgestein.</p><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></div></section>
 <section id="gesellschaft" hidden><h1>Wer steckt hinter dem Einkauf?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Das Herkunftsland allein verrät wenig darüber, wie Menschen arbeiten und Tiere gehalten werden.</p><div id="society"></div></section>
-<section id="gesundheit" hidden><h1>Gesunde Ernährung im Alltag</h1><p class="oneLine">Ob Herz, Knochen oder Verdauung – hier findest du zu jeder Frage einen Vorschlag für die Küche, einen Vergleich und die Quelle dazu.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
+<section id="gesundheit" hidden><h1>Gesunde Ernährung im Alltag</h1><p class="oneLine">Für deine Gesundheit zählt, wie du dich über längere Zeit ernährst. Je nach Frage lohnt sich ein anderer Blick auf die Zutaten, etwa auf die Fettqualität für das Herz oder die Ballaststoffe für die Verdauung.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
 <h1>Was möchtest du kochen?</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle ein Gericht und eine Variante. Die Einkaufsliste passt sich der Portionszahl an.</p>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Für die Nährwerte und den Preis zählt die ganze Mahlzeit, von der Hauptzutat bis zur Beilage. Vergleiche drei Varianten pro Gericht. Die Einkaufsliste passt sich deiner Portionszahl an.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
 <small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
 <nav id="dishJumps" aria-label="Im Rezept">
@@ -1578,7 +1581,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 </section>
 <section id="fleisch" hidden>
 <div class="eyebrow">Fleisch, Geflügel, Wurst &amp; Fisch</div><h1>Roh oder gegart gewogen?</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Beim Garen verändert sich das Gewicht – wähle deshalb die Zubereitung, die zum gewogenen essbaren Anteil passt.</p>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Fleisch und Fisch verlieren beim Garen oft Wasser. Deshalb können 100 g gegartes Fleisch mehr Eiweiß enthalten als 100 g rohes. Wähle den Zustand, in dem du den essbaren Anteil gewogen hast.</p>
 <div class="panel padded">
 <div class="cutFields"><label>Lebensmittel<select id="cutFood"></select></label><label>Gewogen als<select id="cutPrep"></select></label><label>Dein Gewicht in g<input id="cutGrams" type="number" step="any" min="1" max="5000" inputmode="decimal" value="125"></label></div>
 <div id="cutSizes" class="pills"></div>
@@ -1588,7 +1591,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded limitValues"><div class="readBar"><h2>Zubereitungen je 100 g</h2><button type="button" class="moreValues" data-values aria-controls="cutCompare" aria-expanded="false">Alle Werte</button></div><div id="cutCompare"></div></div>
 <div class="panel padded" id="cutCare"></div>
 </section>
-<section id="atlas" hidden><h1>Lebensmitteldaten</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Hier findest du alle 119 Lebensmittel mit Nährwerten, Preisen und Quellen sowie Umweltwerten, soweit sie vorliegen.</p><div class="toolbar"><div class="switch" id="views"><button data-view="table" aria-pressed="true"><i data-icon="table"></i>Tabelle</button><button data-view="bars"><i data-icon="bars"></i>Rangliste</button><button data-view="plot"><i data-icon="plot"></i>Diagramm</button></div><button id="csv" class="plain"><i data-icon="download"></i>CSV<span> exportieren</span></button></div>
+<section id="atlas" hidden><h1>Lebensmitteldaten</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Ein Vergleich hängt von der Menge und der Zubereitung ab. Achte zum Beispiel darauf, ob eine Zutat trocken oder gegart gewogen wurde. Hier findest du Nährwerte, Preise und Quellen für 119 Lebensmittel sowie die verfügbaren Umweltwerte.</p><div class="toolbar"><div class="switch" id="views"><button data-view="table" aria-pressed="true"><i data-icon="table"></i>Tabelle</button><button data-view="bars"><i data-icon="bars"></i>Rangliste</button><button data-view="plot"><i data-icon="plot"></i>Diagramm</button></div><button id="csv" class="plain"><i data-icon="download"></i>CSV<span> exportieren</span></button></div>
 <div class="panel database">
 <div class="filters"><label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Lebensmittel suchen …" aria-label="Lebensmittel suchen"></label>
 <select id="group" aria-label="Lebensmittelgruppe"><option value="">Alle Gruppen</option><option value="plant">Vegan</option><option value="veg">Vegetarisch</option><option value="cuts">Fleisch, Wurst &amp; Fisch</option><option value="animal">Alle tierischen</option></select>
@@ -1602,8 +1605,9 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="fine" id="footnote"></div>
 </section>
 <section id="vergleich" hidden>
-<div class="vTitle"><div><h1>Gleich viel Eiweiß</h1></div><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></div>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Wähle eine Eiweißmenge und vergleiche Portionen und Kalorien. Das Beispiel ist kein persönliches Tagesziel.</p>
+<h1>Gleich viel Eiweiß</h1>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Je mehr Eiweiß eine Zutat pro 100 g liefert, desto weniger brauchst du davon für dein Eiweißziel. Vergleiche die Portionen und Kalorien. Die Vorgabe ist ein Rechenbeispiel, kein persönliches Tagesziel.</p>
+<p class="otherBasis"><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></p>
 <div class="panel padded curvesBox">
 <div class="pickTop"><label>Beispiele aus einer Gruppe<select id="pickPreset" aria-label="Beispielgruppe"></select></label>
 <div class="pickGuide">Linien einzeln ein- oder ausblenden, um kleine Unterschiede zu sehen.</div></div>
@@ -1626,7 +1630,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 
 <section id="portionen" hidden>
 <h1>Was ändert sich bei gleicher Portion?</h1>
-<p class="oneLine">Wähle zwei Zutaten und vergleiche sie bei gleichem Gewicht.</p>
+<p class="oneLine">Auch wenn zwei Portionen gleich viel wiegen, können sie unterschiedlich viel Eiweiß liefern. Vergleiche bei gleichem Gewicht auch den Preis und die Umweltwirkungen der beiden Zutaten.</p>
+<p class="otherBasis"><a href="#vergleich">Gleich viel Eiweiß vergleichen →</a></p>
 <div class="panel padded pfSwap">
  <div class="pfConfig">
   <label>Lebensmittelgruppe<select id="pfGroup"></select></label>
@@ -1643,7 +1648,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  </div>
  <div id="pfDelta" role="status"></div>
  <div id="pfHint"></div>
- <p class="fine"><a href="#tausch">Unterschiedliche Mengen wählen</a> · <a href="#vergleich">Gleich viel Eiweiß vergleichen</a></p>
+ <p class="fine"><a href="#tausch">Unterschiedliche Mengen wählen</a></p>
 </div>
 <div class="panel profilePanel">
  <div class="readBar"><h2>Alle Zutaten der Gruppe</h2><button type="button" class="moreValues" id="pfMore" aria-controls="pfMatrix" aria-expanded="false">Alle Werte</button></div>
@@ -1666,7 +1671,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <details class="fold"><summary>Einzelbelege und Datenqualität der aktuellen Gruppe</summary><div id="pfEvidence"></div></details>
  <p class="fine"><a href="#preise">Preise · Recherche 12.–13.12.2026</a> · <a href="#quellen">Weitere Quellen</a> · <a href="https://github.com/bummsgeordy/Foodie/blob/main/METHODIK.md#portionsvergleich" target="_blank" rel="noopener noreferrer">Rechenwege und Zuordnung</a></p>
 </div></section>
-<section id="teller" hidden><h1>Deine Mahlzeit</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Passe die Zutaten und Mengen an und sieh direkt, was die ganze Mahlzeit kostet und wie viel sie zu deinem Tagesziel beiträgt.</p>
+<section id="teller" hidden><h1>Deine Mahlzeit</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Jede Zutat trägt je nach Menge zum Nährwert und zum Preis der Mahlzeit bei. Beginne mit einem Beispiel oder stelle deine eigene Mahlzeit zusammen. Du siehst auch, welchen Anteil deines Tagesziels sie abdeckt.</p>
 <div class="panel padded"><div class="flex presets"><b>Beispiele</b><button data-meal="brot">Tofubrot</button><button data-meal="kaese">Käsebrot</button><button data-meal="pfanne">Linsenpfanne</button><button data-meal="muesli">Apfelmüsli</button><button class="link" id="clear">Leeren</button></div><div class="readAnswer" id="mealBrief"><div id="mealTotal" role="status"></div><p id="mealSafety" class="fine" hidden>Bei bekanntem G6PD-Mangel Ackerbohnen und Produkte daraus meiden. <a href="https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf#page=4" target="_blank" rel="noopener">King’s College Hospital</a></p><button type="button" class="link" id="toMeal">Alle Werte ↓</button></div><div id="items"></div>
 <form id="addMeal" class="flex"><label class="grow">Weitere Zutat<select id="ingredient"></select></label><button class="primary"><i data-icon="plus"></i>Hinzufügen</button></form>
 <p class="fine">Die <a href="#preise">geschätzten Grundpreise</a> kannst du ersetzen. <a href="#gerichte">Fünf Gerichte in 15 Varianten</a> · <a href="#teller/tagesziel">Tagesziel einstellen</a> · <a href="#tage">Ganze Tage vergleichen</a></p>
@@ -1679,11 +1684,11 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="fine">Der Strich im Balken entspricht 100 % des FAO-Referenzmusters pro Gramm Protein. Die Werte berücksichtigen die Verdaulichkeit nicht und geben keinen Tagesbedarf an. <a href="#mix">Rechenweg und Unterschied zum DIAAS</a></p></details>
 </div>
 <p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Gewürze und Öl zählen mit, wenn du sie in der Zutatenliste siehst. Kochwasser, Abfälle, Energie im Haushalt und Einkaufsfahrt bleiben außen vor. Nutze bei Mais und Hülsenfrüchten aus der Dose den Preis nach Abtropfgewicht, bei Dosentomaten den Preis mit Saft.</p></div>
-<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Tagesziel einordnen</h2><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><p>Gib eigene Zielwerte ein. Die Voreinstellung ist ein Rechenbeispiel, keine Bedarfsempfehlung.</p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
+<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Tagesziel einordnen</h2><p>Der Prozentwert vergleicht den Beitrag deiner Mahlzeit mit einem Ziel für den ganzen Tag. Du kannst die Werte anpassen. Die Vorgaben sind Rechenbeispiele und keine persönlichen Empfehlungen.</p><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
 <section id="preise" hidden>
 <div class="eyebrow">Preisbeispiele · Recherche vom <time datetime="2026-12-12">12. Dezember 2026</time> · Tempeh vom 13. Dezember 2026</div>
 <h1>Was kosten deine Zutaten?</h1>
-<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Suche eine Zutat und trage deinen Preis pro Kilo oder Liter ein. Foodie verwendet ihn auch in den Rezepten und im Wochenbudget.</p>
+<p class="oneLine"><b>Das Wichtigste in einem Satz</b>Mit dem Preis pro Kilo oder Liter kannst du unterschiedlich große Packungen vergleichen. Trage den Grundpreis aus deinem Geschäft ein. Foodie verwendet ihn auch in den Rezepten und im Wochenbudget.</p>
 <div class="panel padded pricePanel"><p class="fine">Die Beispielpreise stammen aus einzelnen Geschäften. <a href="#einstieg/kapitel/quellen/preisbeleg">So rechnet Foodie</a> · <a href="#budget">Wochenbudget</a></p>
  <div class="priceFilter"><label>Lebensmittel oder Markt suchen<input id="priceQuery" placeholder="z. B. Tofu, Rinderhack, EDEKA24" type="search" autocomplete="off"></label>
  <label>Preisquelle<select id="priceKind"><option value="">Alle Quellen</option><option value="e">EDEKA24</option><option value="w">Märkte über Wolt</option><option value="a">EDEKA-Prospekt</option><option value="o">Weitere Shops</option><option value="m">SupermarktCheck</option><option value="g">Aus Rohware berechnet</option><option value="own">Meine Änderungen</option></select></label>
@@ -2988,7 +2993,8 @@ function bubbles(id,source,xk,yk,zk,selected,change,front){
 }
 function drawHome(){
  const x=$('scatterAxis').value;
- markup('plotHint',(x==='b'?'Oben rechts':'Oben links')+' liegen günstige Kombinationen dieser beiden Größen. Für die grünen Punkte zählen alle aktiven Ziele.');
+ const horizontal={b:'mehr Ballaststoffe',e:'weniger Kalorien',s:'weniger Salz',cost:'einen niedrigeren Preis',c:'weniger Treibhausgase'};
+ markup('plotHint','Je höher ein Punkt liegt, desto mehr Eiweiß liefert die Portion. '+(x==='b'?'Weiter rechts':'Weiter links')+' bedeutet '+horizontal[x]+'. Für die grünen Punkte zählen alle aktiven Ziele.');
  bubbles('bubble',board.valid.map(x=>x.f),x,'p',x==='e'?'b':'e',selectedP,v=>selectedP=v,new Set(board.front.map(x=>x.f.id)))
 }
 function drawEco(){bubbles('ecoPlot',envRows,'c',$('ecoAxis').value,'e',selectedE,v=>selectedE=v)}
@@ -3240,14 +3246,14 @@ markup('ecoInfo',`<div class="steps">${[
  ['Phosphat','Gramm Phosphatgestein-Äquivalente zeigen den Ressourcenbedarf. Phosphor in Lebensmitteln und die Überdüngung von Gewässern sind andere Größen.']
 ].map(([n,t])=>`<div><h3>${n}</h3>${t}</div>`).join('')}</div>`);
 markup('envTable',grid(envRows,ecoKeys,true,false));
-const phases=['Pflanzenbau inkl. Futter','Tierhaltung','Verarbeitung','Handel','Konsum'];
+const phases=['Pflanzenbau inkl. Futter','Tierhaltung und Fischfang','Verarbeitung','Handel','Konsum'];
 const chainData={
- climate:['Treibhausgase','kg CO₂e',[936,848,147,132,804],'Anbau einschließlich Futter und Tierhaltung ergeben zusammen rund 62 % der Treibhausgase. Der Rest verteilt sich auf Verarbeitung, Handel und Konsum. Ein möglicher Schritt ist, öfter Hülsenfrüchte statt Fleisch zu wählen.'],
+ climate:['Treibhausgase','kg CO₂e',[936,848,147,132,804],'Pflanzenbau einschließlich Futteranbau, Tierhaltung und Fischfang verursachen im Modell zusammen rund 62 % der Treibhausgase. Der Rest verteilt sich auf Verarbeitung, Handel und Konsum. Ein möglicher Schritt ist, öfter Hülsenfrüchte statt Fleisch zu wählen.'],
  water:['Wasserknappheit','m³ Welt-Äq.',[1216,18,2.7,2.5,10],'Im Modell dominiert der Anbau. Prüfe bei bewässerten Kulturen Herkunft und Wasserknappheit in der Anbauregion.'],
  energy:['Energieaufwand','MJ Äq.',[8782,3336,2234,2522,15114],'Fast die Hälfte entsteht beim Konsum. Mengen passend kochen und Geräte effizient nutzen sind mögliche Ansatzpunkte.'],
- marine:['Überdüngung der Meere','kg N-Äq.',[7.1,3.5,.11,.10,.66],'Stickstoffeinträge hängen stark mit Anbau und Tierhaltung zusammen. Die Transportentfernung allein sagt darüber wenig.'],
+ marine:['Überdüngung der Meere','kg N-Äq.',[7.1,3.5,.11,.10,.66],'Im Modell entfallen die meisten Stickstoffeinträge auf Pflanzenbau, Tierhaltung und Fischfang. Die Transportentfernung allein sagt darüber wenig.'],
  fresh:['Überdüngung im Süßwasser','kg P-Äq.',[.32,.12,.07,.15,.84],'Anders als beim Klima fällt in diesem Modell mehr als die Hälfte in die Konsumphase.'],
- bio:['Biodiversität','BVI × m²',[1950,182,null,null,null],'Der Indikator beschreibt modellierte Auswirkungen auf die biologische Vielfalt. Nur Anbau und Tierhaltung wurden dafür bewertet.'],
+ bio:['Biodiversität','BVI × m²',[1950,182,null,null,null],'Der Indikator beschreibt modellierte Auswirkungen auf die biologische Vielfalt. Dafür wurden nur die ersten beiden Phasen bewertet, also Pflanzenbau sowie Tierhaltung und Fischfang.'],
  land:['Landnutzung','m²',[1373,421,null,null,null],'Anbau einschließlich Futter belegt den größten Teil der erfassten Fläche. Diese Flächen sind anders definiert als im Portionsvergleich.']
 };
 const phaseColors=['#17624f','#bd542a','#6e6295','#85661f','#33749b','#52714d'];
@@ -3726,7 +3732,7 @@ function cutDraw(){
  $('cutHint').textContent=(cooked?'Gargewicht auf dem Teller. Zum Einkauf als Orientierung · ':'Beispiele für den Einkauf · ')+c.sizes;
  markup('cutCompare',`<p>Je 100 g im angegebenen Zustand. Für weitere Nährstoffe und die BLS-Quelle den Namen wählen. Ein Strich steht für einen fehlenden Wert.</p>
  ${dayKey(['s','f'])}<div class="flow" tabindex="0" aria-label="Nährwerte je 100 Gramm">${grid(c.ids.map(find),['p','e','fat','f','s','fe','b12','zn'],false,false)}</div>
- <p class="fine">${c.advice} ${c.ids.length>1?'100 g gegart und 100 g roh sind unterschiedliche Mengen Ausgangsware. Beim Garen können Wasser und Fett verloren gehen. Die Werte stammen aus getrennten BLS-Einträgen. Pfanne und Ofen sind ohne zusätzliches Fett gerechnet.':'Die Angaben beziehen sich auf das verzehrfertige Produkt.'}</p>`);
+ <p class="fine">${c.advice} ${c.ids.length>1?'100 g gegart und 100 g roh sind unterschiedliche Mengen Ausgangsware. Beim <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/retn/USDA_CookingYields_MeatPoultry02.pdf#page=5">Garen von Fleisch</a> können Wasser und Fett verloren gehen. Die Werte stammen aus getrennten BLS-Einträgen. Pfanne und Ofen sind ohne zusätzliches Fett gerechnet.':'Die Angaben beziehen sich auf das verzehrfertige Produkt.'}</p>`);
  markup('cutLinks','');
  if(m==null||m<1||m>5000){markup('cutStats','<p class="warn">Bitte 1 bis 5.000 g eingeben.</p>');return}
  markup('cutStats',`<h3>${chip(f,f.n,m)} · ${F(m,Number.isInteger(m)?0:1)} g</h3><div class="summary">${['p','e','fat','f','s','fe','b12','zn','b'].map(k=>`<div><small>${specs[k][0]}</small><b>${value(f,k,m)}</b></div>`).join('')}</div>
@@ -4012,7 +4018,29 @@ $('pfMatrix').onclick=e=>{
 
 // Visualisierungen und Gewichtsabnahme nutzen dieselben Eingabedaten wie die Fachseiten.
 const explorer=(()=>{
-const titles={1:'Wer liegt vorne?',3:'Viel Protein für wenig Geld',5:'Protein auf dem Brot',6:'Eine Zutat tauschen',7:'Fünf Gerichte, drei Wege',11:'Das Salz steckt schon drin',12:'Ein Tausch mit Nebenwirkungen',13:'Wann ergänzen sich die Proteine?',15:'Der engste Punkt',16:'Gleiches Glas, anderes Calcium',18:'Ähnlich viel Protein, mehr Ballaststoffe?',19:'Was steckt im Umweltwert?',21:'In welcher Phase entsteht was?',23:'Wie groß ist der Abstand?',27:'Was kosten 10 g Protein?',33:'Was ändert der Brotbelag?',40:'Eine Handvoll im Vergleich',42:'Was ist dir wichtig?',48:'Wie sicher sind die Umweltdaten?'};
+const titles={1:'Was liefert mehr Eiweiß?',3:'Viel Protein für wenig Geld',5:'Protein auf dem Brot',6:'Eine Zutat tauschen',7:'Fünf Gerichte, drei Wege',11:'Das Salz steckt schon drin',12:'Wie unterscheiden sich zwei Rezeptvarianten?',13:'Wann ergänzen sich die Proteine?',15:'Welcher Eiweißbaustein ist am knappsten?',16:'Wie unterscheiden sich Milch und Pflanzendrinks?',18:'Welche Nährstoffe stecken in den Portionen?',19:'Was steckt im Umweltwert?',21:'In welcher Phase entsteht was?',23:'Wie groß ist der Abstand?',27:'Was kosten 10 g Protein?',33:'Was ändert der Brotbelag?',40:'Eine Handvoll im Vergleich',42:'Was ist dir wichtig?',48:'Wie sicher sind die Umweltdaten?'};
+// Die Grundidee steht vor den Mengen. Beim Verstellen liest der Status nur das Ergebnis vor.
+const principles={
+ 1:'Die Reihenfolge kann sich ändern, wenn du Eiweiß pro 100 kcal statt pro 100 g vergleichst.',
+ 3:'Wie viel Eiweiß du für dein Geld bekommst, hängt vom Eiweißgehalt und vom Preis ab. Hier wiegen alle Portionen gleich viel.',
+ 5:'Dicke oder dünne Scheiben machen einen Unterschied. Hier vergleichst du Beläge bei gleichem Gewicht.',
+ 6:'Tauschst du eine Zutat, ändern sich oft mehrere Werte zugleich, etwa Eiweißgehalt und Preis.',
+ 7:'Portionen können unterschiedlich viele Kalorien liefern. Für jedes Gericht kannst du drei Varianten auch bei gleicher Energie vergleichen.',
+ 11:'Zum Salz im Gericht zählt auch das, was in den Zutaten steckt. Ändere die Menge einer Zutat und beobachte den Gesamtwert.',
+ 12:'Im selben Gericht kann eine andere Hauptzutat den Preis und die Nährwerte verändern. Vergleiche zwei Varianten.',
+ 13:'Eiweiß besteht aus Aminosäuren. Getreide und Hülsenfrüchte liefern diese Bausteine in unterschiedlichen Anteilen und können sich so ergänzen.',
+ 15:'Aminosäuren sind die Bausteine von Eiweiß. Wir vergleichen ihre Anteile pro Gramm Eiweiß.',
+ 16:'Pflanzendrinks können zugesetztes Calcium enthalten. Vergleiche auch den Eiweißgehalt.',
+ 18:'Zwei Portionen mit ähnlich viel Eiweiß können sich beim Ballaststoffgehalt deutlich unterscheiden. Wähle zwei Nährstoffe für den Vergleich.',
+ 19:'Ein Lebensmittel kann das Klima weniger belasten und zugleich knappe Wasservorräte stärker beanspruchen.',
+ 21:'Beim Anbau, in der Tierhaltung und in der Küche entstehen unterschiedliche Umweltbelastungen. Welche Phase trägt am meisten bei?',
+ 23:'Je nach Umweltwirkung kann die Reihenfolge der Lebensmittel wechseln. Größere Quadrate bedeuten eine höhere Belastung.',
+ 27:'Je mehr Eiweiß eine Zutat pro 100 g liefert, desto kleiner ist die Portion für dasselbe Eiweißziel.',
+ 33:'Zwei gleich schwere Beläge können unterschiedlich viel Eiweiß liefern. Du kannst das Gewicht oder die Eiweißmenge gleich halten.',
+ 40:'Eine Handvoll fällt bei jedem anders aus. Für den Vergleich wiegen alle Portionen gleich viel.',
+ 42:'Je nach Ziel kann eine andere Zutat vorn liegen. Was zählt für dich – Eiweiß, Preis oder Umwelt?',
+ 48:'Umweltwerte beruhen auf Modellrechnungen. Die Kennzahl DQR beschreibt die Qualität der verwendeten Daten.'
+};
 const topics=[['Vergleichen',[1,3,6,27,42]],['Brot & Snacks',[5,33,40]],['Gerichte',[7,11,12]],['Nährstoffe',[13,15,16,18]],['Umwelt',[19,21,23,48]]];
 const order=topics.flatMap(t=>t[1]);
 const colors=['#096858','#bf542b','#5262a0','#8b5e91'],dyes=['#7155a3','#007862','#ba4a22'];
@@ -4089,7 +4117,7 @@ function draw(n){
  const selectId=(k,label,i)=>select(k,label,names(g.ids),g.ids[i]);
  function pair(i,j){let a=selectId('a',n===33?'Belag links':'Ausgangsprodukt',i),b=selectId('b',n===33?'Belag rechts':'Vergleichsprodukt',j);return [a,b].map(id=>rows.find(r=>r.id==id))}
  if(!single){hint=[1,15,27,48].includes(n)?g.label:g.label+' · je '+m+' g';src=linkTo('portionen/'+gkey,'Portionen & Daten');more=g.hint}
- const price='Geschätzte Einkaufspreise einschließlich deiner Änderungen. '+linkTo('preise','Preise anpassen');
+ const price='Kosten für die verwendete Menge mit Schätzpreisen oder deinen eigenen Preisen. '+linkTo('preise','Preise anpassen');
  const env='AGRIBALYSE 3.2 · französische Modellwerte. Der EF-Gesamtwert gewichtet 16 Wirkungen. Fehlende Zuordnungen bleiben offen.';
  const twoCols=(a,b,ks,mirror=false)=>tbl([a.name,'Kennzahl',b.name],ks.map(k=>{
   const max=Math.max(a[k]||0,b[k]||0),fmtSide=(r,i)=>value(r[k],k)+dailyPart(k,r[k])+(mirror&&a[k]!=null&&b[k]!=null?bar(r[k],max,colors[i]):'');
@@ -4098,7 +4126,7 @@ function draw(n){
  if(n===1){
   const [a,b]=pair(gkey==='haupt'?2:0,gkey==='haupt'?3:1);
   const k=select('key','Zweite Einheit',{d:'Protein / 100 kcal',protein:'Protein / '+m+' g'},'d');
-  const list=[a,b];hint='Protein · Rang im gewählten Paar';
+  const list=[a,b];hint=g.label+' · je 100 g und je '+(k==='d'?'100 kcal':m+' g');
   answer=versus(a,b,k);
   let slope=[0,1].map(i=>list.map(r=>r[i?k:'p']));
   let eq=slope.map(([x,y])=>Math.abs(x-y)<1e-8);
@@ -4120,10 +4148,10 @@ function draw(n){
   let lx=X(r)<275?X(r)+19:X(r)-19,ly=Y(r)<88?Y(r)+34:Y(r)-18;
   chart+=txt(lx,ly,r.name,X(r)<275?'start':'end','#143930',17).replace('<text ','<text style="paint-order:stroke;stroke:white;stroke-width:5" ');
   out=svg(550,340,chart,'Preis und Protein je Portion')+tag('Gute Kompromisse')+' '+tag('Weitere Zutaten',colors[1])+' '+tag('Ring · '+r.name,'#213936')+detailBox('Alle Punkte als Zahlen',tbl(['Zutat','Preis','Protein','Guter Kompromiss'],rows.map(t=>[point(t),value(t.cost,'cost'),value(t.protein,'protein'),front.includes(t)?'Ja':'–'])));
-  why=r.name+' · '+value(r.cost,'cost')+' für '+value(r.protein,'protein')+' Protein. '+(better.length?'Günstiger oder proteinreicher, ohne beim anderen Wert schlechter abzuschneiden · '+better.map(t=>t.name).join(', ')+'. ':'Keine Alternative ist in einem der beiden Merkmale besser und im anderen mindestens gleich gut.');
+  why=better.length?'Günstiger bei mindestens so viel Eiweiß oder mehr Eiweiß zum gleichen Preis · '+better.map(t=>t.name).join(', ')+'.':'Keine andere Zutat liefert mehr Eiweiß zum gleichen Preis oder mindestens genauso viel für weniger Geld.';
   more+=' Tippe auf einen Punkt. Die gestrichelte Linie verbindet die besten Kombinationen aus Preis und Protein. Punkte können sich überdecken. '+price;
  }else if(n===5){
-  const ks=['protein','e','cost'],k=select('key','Sortieren nach', {protein:'Am meisten Protein',e:'Wenigste Kalorien',cost:'Niedrigster Preis'},'protein');
+  const ks=['protein','e','cost'],k=select('key','Sortieren nach', {protein:'Viel Eiweiß zuerst',e:'Wenig kcal zuerst',cost:'Günstigste zuerst'},'protein');
   const list=rows.slice().sort((a,b)=>k==='protein'?b[k]-a[k]:a[k]-b[k]);
   answer=versus(list[0],list[1],k);
   const maxima=ks.map(key=>Math.max(...list.map(r=>r[key])));
@@ -4157,7 +4185,7 @@ function draw(n){
  }
  else if([7,11,12].includes(n)){
   const basis=select('basis','Bezugsgröße',{portion:'Eine Rezeptportion',600:'Je 600 kcal'},'portion');
-  hint=basis==='600'?'Auf 600 kcal normiert':'Je Rezeptportion';
+  hint=basis==='600'?'Je 600 kcal':'Je Rezeptportion';
   const dish=n===7?0:+select('dish','Gericht',opts(menus.map((d,i)=>[i,d.name])),n===11?3:1),d=menus[dish];
   src=linkTo('gerichte'+(n===7?'':'/'+d.slug),'Rezepte & Mengen');
   const get=j=>recipe(dish,j,basis);
@@ -4220,7 +4248,7 @@ function draw(n){
   hint='100 g Trockengewicht · Rechenbeispiel';
   answer='<b>'+F(result.protein,1)+' g Eiweiß</b> aus '+x+' g '+a.n+' und '+(100-x)+' g '+b.n+'.';
   out=grid(stat(a.n,x+' g')+stat(b.n,(100-x)+' g')+stat('Protein',F(result.protein)+' g'))+aaChart(result.ratios,result.score);
-  why='AAS '+aaPercent(result.score,1)+' % · '+result.lim+' liegt am niedrigsten. Die Markierung zeigt 100 % des Referenzmusters.';
+  why='Im Verhältnis zum Referenzmuster ist '+result.lim+' am knappsten. Das ergibt einen Aminosäurenscore (AAS) von '+aaPercent(result.score,1)+' %.';
   more='Der Proteinbeitrag jeder Zutat bestimmt ihr Gewicht in der Rechnung. Met + Cys steht für Methionin und Cystein, Phe + Tyr für Phenylalanin und Tyrosin. '+aaNote;src=linkTo('mix','Eigene Mengen mischen');
  }else if(n===15){
   const sorted=rows.slice().sort((a,b)=>(b.quality??-1)-(a.quality??-1)),max=Math.max(110,...sorted.map(r=>r.quality));
@@ -4234,14 +4262,15 @@ function draw(n){
    +cells(sorted.filter(r=>r.quality==null),r=>'<p>'+r.name+' · Profil unvollständig</p>');
   if(profiles.length)out+=detailBox('Alle neun Aminosäuregruppen im Vergleich',
    '<div class="vxProfiles">'+cells(profiles,({r,aa})=>`<article>${point(r)}${aaChart(aa.ratios,aa.score,aaMax)}</article>`)+'</div>');
-  why='Der niedrigste Wert der neun Aminosäuregruppen bestimmt den Score. Die senkrechte Marke zeigt 100 % des Referenzmusters. In den Profilen ist die jeweils knappste Gruppe orange markiert.';
+  why='Der niedrigste der neun Werte bestimmt den Aminosäurenscore (AAS). Die Linie markiert 100 % des Referenzmusters. Orange zeigt im Profil die jeweils knappste Gruppe.';
   more=aaNote+' Ein eingetragener Nullwert kann auch an der Analytik liegen. Ein fehlendes Profil erhält keinen Rang.';src=linkTo('mix','Aminosäuren & Quellen');
  }else if(n===16){
   const k=select('key','Füllhöhe',metrics('ca protein'),'ca'),max=Math.max(...rows.map(r=>r[k]));
   answer=versus(rows[0],rows.find(r=>r.id===38969)||rows[1],k);
   out='<div class="vxglasses">'+cells(rows,r=>`<div><b>${value(r[k],k)}</b><div class="vxglass"><i style="height:${100*r[k]/max}%"></i></div>${point(r)}</div>`)+'</div>';
-  why='Jedes Glas wiegt hier '+m+' g. Die Farbe zeigt die Menge an '+dims[k][0]+'. Das höchste Glas entspricht '+value(max,k)+'.';
-  more='Produkte können unterschiedlich angereichert sein. Schau auf das Etikett. Ein Klick auf den Namen öffnet den Datensatz. Gramm sind hier keine exakte Milliliterangabe.';
+  why='Für jedes Getränk rechnen wir mit '+m+' g. Die volle Farbfläche entspricht '+value(max,k)+' '+dims[k][0]+'.';
+  more='Schau auf dem Etikett nach dem Calciumgehalt. Die Namen öffnen die Datensätze. Gramm sind hier keine exakte Milliliterangabe.';
+  src+=' · '+link('https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/','DGE · Pflanzendrinks');
  }else if(n===18){
   const opts=metrics('protein b fat kh s f'),a=select('first','Erster Balken',opts,'protein'),b=select('second','Zweiter Balken',opts,'b');
   answer=example(rows[0],a)+(a===b?'':' und <b>'+value(rows[0][b],b)+'</b> '+dims[b][0])+'.';
@@ -4260,12 +4289,12 @@ function draw(n){
   const [name,u,values,story]=chainData[which];
   hint='Deutschland · Ernährung pro Person und Jahr';
   out='<div class="vxmatrix">'+cells(entries(chainData),([k,[title,unit,vs]])=>{
-   let total=sum(vs.map(x=>x??0));return `<div class="${k===which?'vxsel':''}"><b>${title}${mode==='abs'?' · '+unit:''}</b>${cells(vs,(v,j)=>`<button data-vphase="${k}" data-cell="${j}" aria-pressed="${which===k&&(q.cell??0)===j}" aria-label="${phases[j]} · ${title} · ${v==null?'keine Angabe':F(v,2)+' '+unit}" style="background:${v==null?'#eee':'rgba(0,104,85,'+(.055+.92*v/total)+')'};color:${v/total>.62?'white':'#152b24'}"><small>${['Anbau','Tierhalt.','Verarb.','Handel','Konsum'][j]}</small>${v==null?'–':mode==='rel'?fmt(100*v/total,1)+' %':fmt(v,v>=100?0:2)}</button>`)}</div>`
+   let total=sum(vs.map(x=>x??0));return `<div class="${k===which?'vxsel':''}"><b>${title}${mode==='abs'?' · '+unit:''}</b>${cells(vs,(v,j)=>`<button data-vphase="${k}" data-cell="${j}" aria-pressed="${which===k&&(q.cell??0)===j}" aria-label="${phases[j]} · ${title} · ${v==null?'keine Angabe':F(v,2)+' '+unit}" style="background:${v==null?'#eee':'rgba(0,104,85,'+(.055+.92*v/total)+')'};color:${v/total>.62?'white':'#152b24'}"><small>${['Anbau','Tier/Fisch','Verarb.','Handel','Konsum'][j]}</small>${v==null?'–':mode==='rel'?fmt(100*v/total,1)+' %':fmt(v,v>=100?0:2)}</button>`)}</div>`
   })+'</div>'+tbl([name,u,'Anteil'],phases.map((p,j)=>[p,values[j]==null?'–':F(values[j],2),values[j]==null?'–':fmt(100*values[j]/sum(values),2)+' %']));
   const cell=q.cell??0;
-  answer=name+' · '+phases[cell]+' · <b>'+(values[cell]==null?'nicht bewertet':F(values[cell],2)+' '+u)+'</b>.';
+  answer=name+' · '+phases[cell]+' · <b>'+(values[cell]==null?'nicht bewertet':fmt(100*values[cell]/sum(values),1)+' %')+'</b>.';
   out='<div class="vxanswer">'+phases[cell]+' · '+name+' · '+(values[cell]==null?'nicht bewertet':F(values[cell],2)+' '+u+' im Jahr')+'</div>'+out;
-  why=story;more='Farbe nach Anteil innerhalb der Zeile. Wähle eine Zelle für den Modellwert. UBA, Tabelle 22, ohne Verpackung. „–“ bedeutet nicht bewertet. Anteile beziehen sich auf die erfassten Phasen des Warenkorbs.';src=linkTo('umwelt/chain','Deutsches Modell');
+  why=story;more='Das Modell umfasst Lebensmittel und Getränke ohne Verpackung. Die Anteile beziehen sich auf die erfassten Phasen. „–“ bedeutet nicht bewertet.';src=linkTo('umwelt/chain','Deutsches Modell')+' · '+link(L.uba+'#page=112','Umweltbundesamt · Tabelle 22');
  }
 
  else if(n===23){
@@ -4283,7 +4312,7 @@ function draw(n){
   answer='Für '+grams+' g Eiweiß · '+list.slice(0,2).map(r=>r.name+' <b>'+value(r.cost,'cost')+'</b>').join(', ')+'.';
   hint=g.label+' · gleiches Proteinziel';
   out=cells(list,r=>`<div class="vxprice">${point(r)}<b>${value(r.cost,'cost')}</b>${bar(r.cost,list.at(-1).cost)}<small>${F(r.m,0)} g · ${value(r.e,'e')}${r.m>g.sizes.at(-1)?' · über der größten Auswahlmenge':''}</small></div>`);
-  why='So viel kosten '+grams+' g Protein. Diese Rechenmengen können weit über einer üblichen Portion von '+g.m+' g liegen.';
+  why='Für '+grams+' g Eiweiß kann die nötige Menge deutlich größer sein als die Beispielportion von '+g.m+' g.';
   more='Der Preis berücksichtigt weder Aminosäureprofil noch Packungsreste. '+price;
  }else if(n===33){
 
@@ -4314,7 +4343,7 @@ function draw(n){
   q.pins??=[];a.sort((a,b)=>Number(q.pins.includes(b.id))-Number(q.pins.includes(a.id)));
   answer=versus(a[0],a[1],k);
   out=grid(cells(a,r=>stat(point(r),value(r[k],k),`<button data-vpin="${r.id}" aria-pressed="${q.pins.includes(r.id)}">${q.pins.includes(r.id)?'✓ Lösen':'+ Fixieren'}</button>`)));
-  why='Fixiere bis zu zwei Sorten vorn. Die übrigen sind nach '+dims[k][0]+(['cost','e','s','ef'].includes(k)?' aufsteigend':' absteigend')+' sortiert.';
+  why='Die nicht fixierten Sorten sind nach '+dims[k][0]+(['cost','e','s','ef'].includes(k)?' aufsteigend':' absteigend')+' sortiert.';
   more+=' Erdnüsse sind botanisch Hülsenfrüchte. '+(k==='ef'?env:k==='cost'?price:'');
  }else if(n===42){
   const goals={protein:'Viel Protein',cost:'Kleiner Preis',ef:'Niedriger EF-Wert',e:'Wenig Energie',d:'Viel Protein je 100 kcal'};
@@ -4334,7 +4363,7 @@ function draw(n){
   out+=`<h3 class="vxRankTitle">${k==='d'?'Protein':k==='ef'?'Umweltbelastung (EF)':dims[k][0]} ${basis(k)}</h3>`+
     cells(list,r=>`<div class="vxRank">${point(r)}${bar(r[k],max)}<b>${value(r[k],k)}</b></div>`);
   if(list.length<rows.length)out+='<p class="fine">Ohne Daten für diese Kennzahl · '+rows.filter(r=>r[k]==null).map(r=>r.name).join(', ')+'</p>';
-  why='Wähle ein Ziel, um alle Zutaten danach zu sortieren. Die ersten vier Werte gelten für '+m+' g. Die letzte Karte vergleicht den Proteingehalt bei gleicher Energie (100 kcal).';
+  why='Die ersten vier Karten vergleichen je '+m+' g. Die letzte Karte vergleicht den Eiweißgehalt bei gleicher Energie (100 kcal).';
   more=g.hint+' '+env+' Je weniger Umweltpunkte (µPt), desto geringer die modellierte Belastung. '+price;
  }else if(n===48){
   const mode=select('scope','Datensätze',{all:'Alle',high:'Nur DQR unter 3',warn:'DQR ab 3 oder fehlend'},'all');
@@ -4342,9 +4371,13 @@ function draw(n){
   const assessed=list.filter(r=>r.a.dqr!=null);
   answer=list.length?'<b>'+assessed.length+' von '+list.length+'</b> angezeigten Lebensmitteln haben eine Bewertung der Datenqualität.':'Kein Datensatz passt zum Filter.';
   out=cells(list,r=>{let a=r.a;return detailBox(r.name+' · '+(a.dqr==null?'kein Modell':'DQR '+F(a.dqr,2))+(a.dqr==null?'':`<div class="vxref">${bar(a.dqr-1,4,colors[a.dqr>=3?1:0])}<u style="left:50%"></u></div>`),a.code?`<p>${link(frenchURL(a.code),a.label)} · ${a.code}</p><p>${a.note||'Allgemeines Modell für '+r.name} · Zubereitung im Modell · ${a.prep||'offen'}</p>`:'Kein hinreichend passender AGRIBALYSE-Eintrag.',false)})||'<p>Für diesen Filter gibt es in der Gruppe keine Einträge.</p>';
-  why='DQR von 1 bis 5. Kleinere Werte stehen für bessere Datenqualität. Die Linie bei 3 ist eine Orientierung von Foodie.';
-  more='Die Bewertung gilt für den französischen Datensatz. Wie gut er zur konkreten Ware passt, ist eine zweite Frage. Das Plus zeigt die jeweilige Modellquelle. Der DQR ist kein Fehlerintervall.';
+  why='Die beste Note ist 1, die schlechteste 5. Die Linie bei 3 dient hier als Orientierung.';
+  more='Die Bewertung gilt für den französischen Datensatz. Wie gut er zur konkreten Ware passt, ist eine zweite Frage. Der DQR ist kein Fehlerintervall.';
  }
+ if(n===11)src+=' · '+cite('saltGoal');
+ if(n===13||n===15)src+=' · '+use('fao','FAO · Referenzmuster, Tabelle 5');
+ if(n===13)src+=' · '+link('https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/','DGE · Eiweißquellen kombinieren');
+ if([19,23,33,48].includes(n))src+=' · '+link('https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv','AGRIBALYSE · Methodik');
  if([19,23,48].includes(n))out='<div class="modelBasis"><strong>'+hint+'</strong><small>Umweltmodell · AGRIBALYSE 3.2, Frankreich</small></div>'+out;
  if(gkey==='trocken'||(n===13&&+q.second===38570))more+=' Bei G6PD-Mangel Ackerbohnen meiden.';
  return {controls,out,why,more,src,hint,answer}
@@ -4359,7 +4392,7 @@ function display(onlyChart=false){
  }
  if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Protein?';
  markup('vxLead',view.answer);
- markup('vxHint',view.hint);markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
+ markup('vxHint',principles[n]+'<span class="vxBasis">'+view.hint+'</span>');markup('vxResult',view.out);markup('vxWhy',view.why);markup('vxMore',view.more+' '+view.src);
  window.foodChart?.(previews[n][0]);
 }
 // Vorschaubilder für die Startbeispiele. Zahlen stehen in den geöffneten Grafiken.

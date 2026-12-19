@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=a4f6b5c667"><script defer src="foodie.js?v=a4f6b5c667"></script><style id="staticStart">*{box-sizing:border-box}
-body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--wide:900px;--head:66px}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=9246a8539f"><script defer src="foodie.js?v=9246a8539f"></script><style id="staticStart">*{box-sizing:border-box}
+body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
 a{color:var(--green);text-underline-offset:.2em;text-decoration-thickness:1px}
@@ -9,13 +9,15 @@ a:hover{text-decoration:underline;text-decoration-thickness:2px}
 main:focus,[tabindex="-1"]:focus{outline:none}
 header{position:sticky;top:0;background:#fff;z-index:30;border-bottom:1px solid var(--line)}
 nav,.brand,.links{display:flex;align-items:center}
-nav,main,footer{max-width:calc(var(--wide) + 48px);margin:auto;padding-inline:24px}
+nav,main,footer{max-width:var(--food-frame);margin:auto;padding-inline:24px}
 nav{justify-content:space-between;gap:12px;min-height:var(--head)}
 .brand{gap:7px;letter-spacing:-.055em;font-size:1.42rem;font-weight:740;text-decoration:none}
 .links{gap:24px}.links a{text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;color:#36424f;font-weight:570;font-size:.96rem}
 .links a[aria-current]{color:var(--green);border-color:var(--green)}
 main{padding-top:27px;padding-bottom:38px;min-height:70vh}
-article{max-width:740px;margin:auto}article[data-view="start"],article[data-view="alltag"]{max-width:none}
+article{margin:auto}
+article:is([data-view="ernaehrung"],[data-view="protein"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
+article[data-view="quellen"]{max-width:82ch}
 h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{font-weight:680;line-height:1.19;color:var(--ink);letter-spacing:-.032em;text-wrap:balance}
 h1{font-size:clamp(1.75rem,4vw,2.24rem);margin-bottom:13px}
 h2{font-size:1.41rem;margin:30px 0 10px}
@@ -256,7 +258,7 @@ header>nav:first-child{min-height:54px}
 header .brand{font-size:1.28rem}
 header .brand svg{width:31px;height:31px}
 header .links a{min-height:44px;display:grid;align-content:center}
-.guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
+.guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--food-wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
 .guideBack a{padding:7px 0;color:#425460;text-decoration:none}
 .guideBack a:last-child{font-weight:650;color:var(--green)}
 .guideBack a:hover{text-decoration:underline}
@@ -428,8 +430,16 @@ body :is(button,input,select){font-family:var(--food-font)}
 #main .welcome{margin:0 0 20px;gap:26px}
 #main .welcome h1{font-size:clamp(1.62rem,3.8vw,2.15rem);text-wrap:balance;line-height:1.13}
 .welcome p,.welcome .landscape{margin:0}
+@media(min-width:1000px){
+ #main .welcome{gap:clamp(32px,4vw,70px);margin-bottom:26px}
+ #main .welcome h1{font-size:clamp(2.15rem,2.95vw,2.85rem)}
+ .welcome p{font-size:clamp(1.0625rem,1.35vw,1.1875rem)}
+ .lead{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(26px,4vw,60px)}
+ .lead.production{grid-template-columns:1.15fr 1fr}
+ .lead.production img{aspect-ratio:auto}
+}
 .doors,.dataRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-.doors .door{padding:16px 0;gap:12px;grid-template-columns:42px minmax(0,1fr) 18px}
+.doors .door{padding:16px 0;gap:12px;grid-template-columns:42px minmax(0,1fr) auto}
 .door .symbol{width:42px;height:42px}
 .door strong{font-size:1.06rem}
 .door small{font-size:.96rem;line-height:1.36}
@@ -448,7 +458,7 @@ body :is(button,input,select){font-family:var(--food-font)}
  #main .welcome h1{font-size:clamp(1.4rem,6.6vw,1.75rem);margin-bottom:9px}
  .welcome p{font-size:.97rem;line-height:1.4}
  #main .welcome .landscape{margin:10px auto 0;width:auto;max-width:100%;height:auto;max-height:clamp(72px,10vh,106px)}
- .doors .door{grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;padding:11px 0}
+ .doors .door{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 0}
  .door .symbol{width:34px;height:34px}
  .door strong{font-size:1rem}
  .door small{font-size:.91rem;line-height:1.3}
@@ -456,7 +466,7 @@ body :is(button,input,select){font-family:var(--food-font)}
  .kitchenStart img{width:22%;aspect-ratio:1}
 }
 @media(max-width:360px){
- .doors .door{grid-template-columns:minmax(0,1fr) 16px}
+ .doors .door{grid-template-columns:minmax(0,1fr) auto}
 }
 
 #main :is(.switch a,.pill,.energyModes button),#explore :is(.tabs a,#mode){
@@ -481,6 +491,17 @@ body :is(button,input,select){font-family:var(--food-font)}
 .comparePaths a::after{content:"→";grid-area:1/3/2/4}
 .comparePaths a:hover strong{text-decoration:underline}
 .comparePaths span{font-size:.95rem;color:var(--muted)}
+@media(min-width:1050px){
+ .comparePaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+ .comparePaths h2{grid-column:1/-1}
+ .comparePaths a{grid-template-columns:1fr 18px;gap:4px 10px;align-content:start}
+ .comparePaths a::after{grid-area:1/2}
+ .comparePaths a span{grid-column:1/-1}
+}
+@media(min-width:1220px){
+ #explore:not(.compactList) .results,#explore .subjects{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}
+ #explore:not(.compactList) .result{gap:12px}
+}
 #main .guide{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;padding:0;width:100%;margin:12px 0;border-block:1px solid var(--line)}
 #main .guide a,.ref .return{min-height:44px;display:inline-flex;align-items:center;font-weight:590;text-decoration:none}
 #main .guide a:hover,.ref .return:hover{text-decoration:underline}
@@ -522,7 +543,7 @@ body{display:block}</style></head><body><header id="full">
 <div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="./#kapitel/alltag" data-route="alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div></div>
 
 
-</header><main><article data-view="start">
+</header><main id="main"><article data-view="start">
 <div class="welcome"><div><h1>Wie kann ich mich gesund ernähren und die Umwelt schonen?</h1>
 <p>Aus dieser Frage ist Foodie entstanden, mein unabhängiges Projekt zur Ernährung. Hier kannst du nachlesen, was dein Körper braucht, Lebensmittel vergleichen und Rezepte anpassen.</p></div>
 <img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">

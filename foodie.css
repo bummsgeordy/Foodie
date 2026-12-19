@@ -1425,7 +1425,7 @@ body.hasGuide{background:#fff;color:#27323b}
 .hasGuide .sharePage{background:transparent;color:var(--green);text-decoration:underline;border:0;padding:0;font:inherit}
 
 .staticNav nav,.staticNav .links,.staticNav .brand,.staticFooter .footerNav,.staticFooter .footerInfo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.staticNav nav,.staticFooter footer{margin:auto;max-width:948px;padding:12px 24px;justify-content:space-between}
+.staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
 .staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
 .staticFooter .footerInfo a{display:block;padding-block:5px}
 /* Diagramme, Rechenbeispiele und Rückwege */
@@ -1439,7 +1439,10 @@ body.hasGuide{background:#fff;color:#27323b}
 #visualisierungen #vxToggle{margin:0;min-height:36px;padding:3px 0;text-align:left;background:transparent;color:#155d51}
 #visualisierungen #vxFilters :is(select,input){margin:4px 0 0}
 #visualisierungen .vxcontrols:has([aria-expanded=false]) :is(#vxReset,.fine){display:none}
-#visualisierungen #vxHint{margin:7px 0 0;font-weight:500;font-size:14px}
+#visualisierungen #vxHint{margin:7px 0 0;max-width:71ch;font-size:var(--food-text);line-height:1.5;font-weight:400;color:var(--food-body)}
+#visualisierungen .vxBasis{display:block;margin-top:8px;font-size:.92rem;font-weight:560;color:var(--food-muted)}
+#contentStart .otherBasis{margin:-6px 0 15px;font-size:.95rem;font-weight:560}
+#contentStart .otherBasis a{display:inline-flex;align-items:center;min-height:40px}
 @media(max-width:740px){
  #visualisierungen .vxbox{gap:12px}
 }
@@ -1528,7 +1531,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #ernaehrung #heatKey .keyline i{width:25px}
 #ernaehrung .heatPanel .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:10px;background:#f5f7f9}
 #ernaehrung .heatPanel select{width:100%;max-width:100%;text-overflow:ellipsis}
-#einstieg .homeGuide{max-width:980px;margin:auto}
+#einstieg .homeGuide{max-width:none;margin:auto}
 #einstieg .ways a{font-size:clamp(14px,3.8vw,16px);min-height:44px}
 #einstieg #learn{background:white;border:0;padding:0}
 #einstieg #learn details{background:white;border:0;border-bottom:1px solid #dfe4e7;border-radius:0;padding-inline:0}
@@ -1567,8 +1570,8 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 @media(max-width:365px){#bedarf .proteinCalc .fxFields{gap:4px}#bedarf .proteinCalc .fxFields label{font-size:12px}}
 
 /* Ein Thema je Adresse. Der Wechsel zwischen den Beispielen erhält die Eingaben. */
-.hasGuide :is(#abnehmen,#muskeln,#wirkung,#halten,#beratung,#gesundheit){max-width:880px;margin-inline:auto}
-.hasGuide #abnehmen[data-current]:not([data-current="index"])>:is(.oneLine,.lead,.wdWhy,#weightIndex),
+.hasGuide :is(#abnehmen,#muskeln,#wirkung,#halten,#beratung,#gesundheit) p{max-width:74ch}
+.hasGuide #abnehmen[data-current]:not([data-current="index"])>:is(.oneLine,.lead),
 .hasGuide #abnehmen[data-current]:not([data-current="index"]) .wdArticle>:not([data-example]),
 .hasGuide #abnehmen [data-example][hidden],#abnehmen [data-example]>.eyebrow,
 .hasGuide #abnehmen [data-example]>h2,#abnehmen[data-current=bilanz] .wdArticle,
@@ -1646,7 +1649,9 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #contentStart :is(#abnehmen,#gesundheit,#muskeln,#wirkung,#beratung,#halten)>.pageTry{border-radius:10px;background:#f5f7f9}
 .hasGuide #abnehmen[data-current]:not([data-current="index"])>.pageTry,
 #contentStart #abnehmen .healthLinks[hidden],#abnehmen #wdLoad .giPicker{display:none!important}
-.hasGuide #abnehmen .lead{font-size:1rem;color:#40505c}
+.hasGuide #abnehmen .lead{font-size:1rem;color:#40505c;margin-bottom:16px}
+.hasGuide #abnehmen .wdWhy{margin:8px 0 14px}
+@media(min-width:1120px){#weightIndex{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #wdLoad h3{margin-top:5px}
 #wdChecks b{white-space:nowrap}
 #wdChecks label>span{overflow-wrap:anywhere}
@@ -1681,6 +1686,9 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
  --food-title:clamp(1.65rem,3.8vw,2.24rem);
  --food-heading:clamp(1.25rem,2.45vw,1.41rem);
  --food-text:clamp(1rem,2vw,1.0625rem);
+ /* Gemeinsamer Rahmen für Navigation, Kapitel, Werkzeuge und statische Vorschau. */
+ --food-wide:min(92vw,87rem);
+ --food-frame:calc(var(--food-wide) + 48px);
  --food-gutter:24px;--food-top:27px;
 }
 @media(max-width:740px){:root{--food-gutter:17px;--food-top:18px}}
@@ -1692,10 +1700,11 @@ body.hasGuide,body:has(.staticNav){
 }
 #contentStart,#contentStart *,body.hasGuide dialog,body.hasGuide dialog *{font-family:var(--food-font)!important}
 body.hasGuide #pageFrame,body:has(.staticNav) #contentStart{
- margin:0 auto;width:100%;max-width:948px;padding-inline:var(--food-gutter)
+ margin:0 auto;width:100%;max-width:var(--food-frame);padding-inline:var(--food-gutter)
 }
+body.hasGuide #contentStart{max-width:none}
 body.hasGuide #contentStart>section{padding-top:var(--food-top)}
-#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden])))){max-width:740px;margin-inline:auto}
+#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden])))){max-width:82ch;margin-inline:auto}
 body #contentStart>section h1,body #contentStart #everydayTitle,body #contentStart #dIntro h1{
  font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
  color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px
@@ -1721,6 +1730,8 @@ body #contentStart .pageTry h2{margin:0;font-size:1.1rem}
 body #contentStart :is(select,input:not([type=range]),textarea){border-color:#c3cfd5;color:var(--food-ink);accent-color:var(--food-link)}
 body #contentStart :is(select,button,input:not([type=range])){border-radius:8px}
 @media(max-width:420px) and (forced-colors:none){
+ /* Nur der sichtbare, mehrzeilige Text soll die Breite bestimmen. */
+ #contentStart #ersatz .exchangeSelect{overflow:clip;overflow-clip-margin:6px}
  #contentStart #ersatz #fxReplace{color:transparent}
  #contentStart #ersatz #fxReplace option{color:var(--food-ink)}
 }
@@ -1823,7 +1834,7 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #contentStart #visualisierungen #vxFilters label:has([data-v="a"]){order:-2}
  #contentStart #visualisierungen #vxFilters label:has([data-v="b"]){order:-1}
 }
-@media(max-width:365px){
+@media(max-width:420px){
  #contentStart #visualisierungen .vxcontrols:has(#vxToggle[hidden]) #vxFilters{grid-template-columns:minmax(0,1fr)!important}
 }
 

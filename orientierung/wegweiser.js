@@ -358,8 +358,8 @@ const toolNames={
  'einstieg/grundlagen':'DGE-Tipps','einstieg/zutaten':'Fleischalternativen','einstieg/gerichte':'Rezeptvarianten',
  'einstieg/ideen':'Alltagsideen','einstieg/folgen':'Folgen der Auswahl',
  ...Object.fromEntries(Object.entries({
-  belag:'Brotvergleich',brot:'Beläge',handvoll:'Nüsse und Kerne',ballaststoffe:'Ballaststoffe',calcium:'Calcium',
-  proteinmix:'Bulgur und Linsen',aminosaeuren:'Aminosäuren',proteinrang:'Eiweißgehalt',mahlzeiten:'15 Rezepte',
+  belag:'Brotvergleich',brot:'Beläge',handvoll:'Nüsse und Kerne',ballaststoffe:'Nährstoffe',calcium:'Milch und Drinks',
+  proteinmix:'Eiweißmix',aminosaeuren:'Aminosäuren',proteinrang:'Eiweißgehalt',mahlzeiten:'15 Rezepte',
   salz:'Salz je Zutat',rezeptwechsel:'Rezeptvergleich',tausch:'Zutatentausch',prioritaeten:'Fünf Ziele',
   'preis-protein':'Eiweiß je Euro',proteinpreis:'Eiweißkosten',umweltwert:'Umweltwerte',phasen:'Produktionsphasen',
   flaechen:'Umweltwirkungen',datenqualitaet:'Datenqualität'
@@ -494,7 +494,9 @@ function chapterPage(key){
   if(focus)$(focus).querySelector('[aria-current]').focus({preventScroll:true});
   if($('recipeName').getBoundingClientRect().top<visible)window.scrollTo(0,0);
  }else if(target){
-  reveal(target);
+  // Beim Direkteinstieg über „Grafiken“ gehört die kurze Erklärung zur Ansicht.
+  const context=target.id==='makrobild'?$('makro'):target.id==='belagbild'?$('wasser'):target;
+  reveal(context);
  }else{
   $('main').focus({preventScroll:true});window.scrollTo(0,0);
  }

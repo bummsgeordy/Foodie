@@ -157,7 +157,7 @@ Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ile
 
 **Gesamte Ernährung in Deutschland.** Modellierter Status quo, einschließlich Getränke und Konsum, ohne Verpackungen. Die Tabelle gibt die veröffentlichten Phasenwerte aus UBA Texte 164/2026, Tabelle 22, S. 112 wieder. Die fünf Phasen gelten für die gesamte Ernährung. Die Basis bildet ein gemischter nationaler Warenkorb mit tierischen und pflanzlichen Produkten.
 
-| Indikator pro Person und Jahr | Pflanzen inkl. Futter | Tierhaltung | Verarbeitung | Handel | Konsum |
+| Indikator pro Person und Jahr | Pflanzenbau inkl. Futter | Tierhaltung und Fischfang | Verarbeitung | Handel | Konsum |
 |---|---:|---:|---:|---:|---:|
 | kg CO₂e inkl. Landnutzung und -änderung | 936 | 848 | 147 | 132 | 804 |
 | m³ Welt-Äq. Wasserknappheit | 1.216 | 18 | 2,7 | 2,5 | 10 |

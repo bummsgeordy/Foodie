@@ -260,6 +260,6 @@ body.hasGuide{background:#fff;color:#27323b}
 .hasGuide .sharePage{background:transparent;color:var(--green);text-decoration:underline;border:0;padding:0;font:inherit}
 
 .staticNav nav,.staticNav .links,.staticNav .brand,.staticFooter .footerNav,.staticFooter .footerInfo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.staticNav nav,.staticFooter footer{margin:auto;max-width:948px;padding:12px 24px;justify-content:space-between}
+.staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
 .staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
 .staticFooter .footerInfo a{display:block;padding-block:5px}
