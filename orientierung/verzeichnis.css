@@ -1,4 +1,4 @@
-/* Startseite und die vier weiteren Ziele bleiben auch auf schmalen Geräten lesbar. */
+/* Gemeinsame Kopfzeile. Die Hauptnavigation wird in karte.css an die Breite angepasst. */
 header.flat :is(.chapters,.subnav){display:none}
 header>nav:first-child{min-height:54px}
 header .brand{font-size:1.28rem}

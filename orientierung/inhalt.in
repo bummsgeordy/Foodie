@@ -1,9 +1,9 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a></div></nav>
-<div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a href="#alltag"><span>Umsetzung im Alltag</span><span class="short">Alltag</span></a></nav></div></div>
+<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#alltag">Umsetzung im Alltag</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
+<div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a></nav></div></div>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
 <button id="fold" type="button">Menü schließen ↑</button>
 <nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div><button id="evidenceJump" type="button" hidden>Belege ↓</button></nav></header>
@@ -18,9 +18,11 @@
 <a class="door" href="#ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper und wo steckt es drin?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="#gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was macht eine gesunde Ernährung aus?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was bedeutet unsere Ernährung für Menschen, Tiere und Umwelt?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was koche ich heute und was kostet es?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Welche Rezepte gibt es und wie plane ich meine Mahlzeiten?</small></span><span aria-hidden="true">→</span></a>
 </div>
-<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a>
+<div class="startKitchen">
+<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt=""><span><strong>Rezepte mit Kochmodus</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
+<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a></div>
 <div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
 <a data-live="portionen"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
 <a data-live="vergleich"><strong>Gleich viel Eiweiß</strong><span>Wie viel brauche ich jeweils für 20 g Eiweiß?</span></a>
@@ -160,9 +162,18 @@
 </article>
 <article data-view="alltag" hidden>
 <h1>Umsetzung im Alltag</h1>
-<p>Du kannst eine Zutat austauschen, <a data-live="kochbuch">ein Rezept auswählen</a> oder <a href="#alltag/einkaufen">deinen Einkauf planen</a>. Hier siehst du an drei Gerichten, wie sich ein Tausch auf Nährstoffe, Umwelt und Preis auswirkt.</p>
+<p>Was möchtest du heute kochen? Wähle ein Rezept oder tausche eine einzelne Zutat aus. Du siehst, wie sich Nährwerte, Preis und Klimabilanz verändern. Für den ganzen Tag kannst du mehrere Mahlzeiten zusammenstellen und deinen Einkauf planen.</p>
+<div class="dailyPaths" aria-label="Direkt zum Angebot" role="navigation">
+<a data-live="kochbuch"><strong>Rezepte mit Kochmodus</strong><small>Alle <span data-book-count></span> Rezepte, Zutaten und Kochschritte</small></a>
+<a href="#alltag/tauschen"><strong>Zutaten tauschen</strong><small>Bolognese, Curry und Brotzeit im Vergleich</small></a>
+<a href="#alltag/rezeptbilanz"><strong>Rezeptbilanz</strong><small>Eiweiß, Kalorien und Salz für einen Tag addieren</small></a>
+<a href="#alltag/einkaufen"><strong>Einkauf</strong><small>Etiketten lesen und das Wochenbudget planen</small></a>
+</div>
 <h2 id="rezepte"></h2>
-<div class="related"><a data-live="kochbuch">Rezepte mit Kochmodus →</a><a data-live="etikett">Nährwerte und Zutaten verstehen →</a></div>
+<p>Im <a data-live="kochbuch">Kochbuch</a> findest du Rezepte nach Zeit, Mahlzeit und Küchengerät. Passe die Portionen an und sieh im Ablauf, welche Schritte du parallel erledigen kannst.</p>
+<div data-tools="rezepte"></div>
+<h2 id="tauschen">Welche Zutaten kann ich tauschen?</h2>
+<p>Wähle ein Gericht und ersetze eine Zutat zur Hälfte oder ganz. Der Vergleich zeigt dir, was sich pro Portion ändert.</p>
 <div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
 <div class="recipe">
 <div><h3 id="recipeName"></h3>
@@ -185,11 +196,11 @@
 <p class="note" id="flavour"></p><p class="small"><span id="care"></span> <a class="cite" href="#quellen/kueche">Küchenhinweise [14]</a></p><div id="moreMeals" class="related"></div>
 <h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
 </div></div>
-<h3 class="box">Vom Rezept zum Einkauf</h3><p>Bei den fünf Gerichten mit Einkaufsliste kannst du die Portionen anpassen und abhaken, was du schon zu Hause hast. So siehst du vor dem Einkauf, welche Packungen du noch brauchst.</p><div data-tools="rezepte"></div>
-<h2 id="tauschen">Welche Zutaten kann ich tauschen?</h2>
+<h3 class="box">Eigene Zutaten und Mengen vergleichen</h3>
 <p>Willst du nur einen Teil ersetzen? Stell den Anteil am Regler ein. Für zwei eigene Zutaten kannst du auch unterschiedliche Mengen wählen.</p><div data-tools="tauschen"></div>
 <h2 id="planen">Wie stelle ich Mahlzeiten zusammen?</h2>
-<p>Beginne mit deinem Teller oder vergleiche zwei ganze Beispieltage. Die Tageswerte geben Orientierung für die Planung. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p><div data-tools="planen"></div>
+@@PLANUNG
+<div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>
 <p>Im Regal sehen sich viele Produkte ähnlich. <a data-live="etikett">Vergleiche die Etiketten</a> und schau nach, wie viel Salz oder Zucker deine Portion enthält.</p>
 <p>Du brauchst einen Löffel Öl, kaufst aber eine Flasche. Im Wochenbudget siehst du den Kassenpreis und den Wert der Reste getrennt. <a class="cite" href="#quellen/preisbeleg">[12]</a></p><div data-tools="einkaufen"></div>
@@ -198,6 +209,13 @@
 <a class="next" href="#ernaehrung"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>
 </article>
 <article data-view="themen" id="explore" hidden></article>
+<article data-view="sitemap" id="siteMap" hidden>
+<h1>Sitemap</h1>
+<p>Wähle ein Kapitel für den Einstieg oder öffne einen Zweig für die einzelnen Seiten, Grafiken und Rechner.</p>
+<div id="mapRoot"></div>
+<div id="mapTree"></div>
+<div id="mapMore"></div>
+</article>
 <article data-view="quellen" hidden>
 <h1>Quellen</h1>
 <p>Die Zahlen in eckigen Klammern führen direkt zum Beleg. Hier kannst du auch nach Kapitel nachschlagen.</p>
@@ -257,6 +275,8 @@
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"></div>
 <div class="footerInfo"><div>
 <strong>Direkt zum Beispiel</strong>
+<a data-live="kochbuch">Rezepte mit Kochmodus</a>
+<a href="#alltag/planen">Mahlzeiten planen</a>
 <a data-live="einstieg/wissen">Fragen aus dem Alltag</a>
 <a data-live="einstieg/ausprobieren">Schneller Vergleich</a>
 <a data-live="atlas">Lebensmitteldaten</a>

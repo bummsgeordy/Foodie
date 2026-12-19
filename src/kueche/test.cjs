@@ -41,9 +41,27 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
    check(mode,'#kb-page .node,#kb-page .nodeFoot,#kb-goal');
   }
   el('cook').click();
+  const at=n=>sel('#kb-timeline [data-index="'+n+'"]');
+  if(!el('parallel').innerText||el('timeline').querySelectorAll('[data-state="later"],[data-state="ready"]').length<2)bad.push([url,'Kein Parallelstart']);
   for(let n=0;n<6;n++){
-   sel('#kb-step [data-index="'+n+'"]').click();
-   check('step'+n,'#kb-step, #kb-stove,.kbDots,#kb-step p');
+   at(n).click();
+   if(!at(n).hasAttribute('aria-current')||el('begin').disabled!==(at(n).dataset.state==='wait'))bad.push([url,'Freigabe',n]);
+   check('step'+n,'#kb-step,#kb-stove,.kbDots,#kb-step p,#kb-stove button');
+  }
+  if(w===320){
+   // Zwei Arbeiten beginnen, dann die frei wählbaren in umgekehrter Reihenfolge erledigen.
+   const available=()=>[5,4,3,2,1,0].filter(n=>['ready','later'].includes(at(n).dataset.state));
+   const parallel=available().slice(-2);
+   for(const n of parallel){at(n).click();el('begin').click()}
+   if(el('timeline').querySelectorAll('[data-state="active"]').length!==2)bad.push([url,'Gleichzeitigkeit']);
+   for(const n of parallel){at(n).click();el('done').click()}
+   for(let count=2;count<6;count++){
+    const n=available()[0];if(n==null){bad.push([url,'Blockiert',count]);break}
+    if(n===5&&count!==5)bad.push([url,'Zu früh anrichten']);
+    at(n).click();el('begin').click();el('done').click();
+   }
+   if(el('timeline').querySelectorAll('[data-state="done"]').length!==6)bad.push([url,'Unvollständig']);
+   check('fertig','#kb-stove,#kb-stove button');
   }
   el('exit').click();
  }
@@ -75,11 +93,25 @@ for(const w of [320,390,1024]){
  await tap('#kb-all');await width('#kb-sheet');await tap('#kb-extra summary');await p.selectOption('#kb-food','37935');await tap('#kb-add');await check('#kb-quantities',/Zutat entfernen/);await tap('#kb-quantities [data-remove]');await tap('#kb-pricesHost summary');
  await p.fill('[data-kbprice="37935"]','20');await check('#kb-delta',/€/);await tap('#kb-save');
  await tap('[data-mode="co2"]');await check('#kb-result',/Teil/);await tap('#kb-try');await check('#kb-contents',/Unterschied/);await tap('#kb-cancel');
- await tap('#kb-cook');await width('#kb-stove');await tap('#kb-start');await tap('#kb-done');await tap('#kb-next');await tap('#kb-start');
+ const step=n=>'#kb-timeline [data-index="'+n+'"]';
+ await tap('#kb-cook');await width('#kb-stove');await tap('#kb-start');
+ await check(step(0),/Läuft/);await check(step(3),/In 13 Min/);await check('#kb-next',/Tofu braten/);
+ await tap('#kb-next');await tap('#kb-start');await check('#kb-progress',/0 von 6/);
  assert.equal(await p.locator('.kbTimer').count(),2);await tap('#kb-running [data-pause="0"]');await check('#kb-running',/Weiter/);await tap('#kb-exit');
  await tap('#kb-links a[href*="etikett"]');await p.goBack();await pause(160);
  await check('#kb-scope',/Klima/);await tap('[data-mode="nutrition"]');await check('#kb-scope',/Eiweiß/);
- await tap('#kb-cook');await check('#kb-step',/Schritt 2/);assert.equal(await p.locator('.kbTimer').count(),2);await tap('#kb-exit');
+ await tap('#kb-cook');await check('#kb-step',/Schritt 2/);assert.equal(await p.locator('.kbTimer').count(),2);
+ await check(step(3),/Reis pausiert/);await tap('#kb-running [data-pause="0"]');
+ await tap(step(4));assert(await p.isDisabled('#kb-begin'));await check('#kb-detail',/Sauce rühren/);
+ await tap(step(2));await tap('#kb-begin');await tap('#kb-done');await check(step(4),/Nach 2/);
+ await tap('#kb-running [data-show="1"]');await tap('#kb-done');await check(step(4),/Jetzt/);
+ assert.equal(await p.locator('.kbTimer').count(),1);
+ await tap('#kb-done');await check(step(4),/Nach 2/);assert.equal(await p.locator('.kbTimer').count(),2);
+ await tap('#kb-done');
+ await tap(step(4));await tap('#kb-begin');await tap('#kb-done');await check('#kb-progress',/3 von 6/);
+ await tap(step(2));await tap('#kb-done');await check('#kb-progress',/1 von 6/);await check(step(4),/Nach 3/);
+ await check(step(0),/Läuft/);await tap(step(3));await tap('#kb-begin');await tap('#kb-done');
+ await check(step(5),/Nach 1 \+ 5/);await tap('#kb-exit');
  await go('alltag-etikett.html#etikettReferenz');assert(await p.locator('#etikettReferenz').evaluate(e=>e.open));
  await tap('[data-et="1"]');await tap('#etCook');await check('#kb-transfer',/200 ml/);await check('#kochbuch h1',/Apfelhafer/);
  await p.goBack();await pause(100);await tap('[data-et="2"]');await tap('#etCook');await check('#kb-transfer',/Skyr/);
@@ -89,6 +121,21 @@ for(const w of [320,390,1024]){
  await tap('#kb-clear');await check('#kb-results',/31 von 31/);
  console.log('Bedienung',w,'OK')
 }
+// Eigene Reiszeit und ein versetzter Start. Auch abgelaufene Timer ersetzen keinen Garcheck.
+await go('alltag-kochbuch.html#sesam');
+const now=Date.now();
+await p.clock.setFixedTime(new Date(now));
+await tap('#kb-cook');await p.fill('#kb-duration','12');await tap('#kb-start');
+await check('#kb-timeline [data-index="3"]',/In 5 Min/);
+await p.clock.setFixedTime(new Date(now+5*60000));
+await p.waitForSelector('#kb-timeline [data-index="3"][data-state="ready"]');
+await tap('#kb-timeline [data-index="1"]');await tap('#kb-start');
+await p.clock.setFixedTime(new Date(now+12*60000));
+await p.waitForSelector('#kb-timeline [data-index="0"][data-state="due"]');
+await check('#kb-running [data-sec="1"]',/2:00/);await check('#kb-progress',/0 von 6/);
+await tap('#kb-running [data-pause="0"]');await check('#kb-running [data-sec="0"]',/12:00/);
+await tap('#kb-running [data-stop="0"]');assert.equal(await p.locator('.kbTimer').count(),1);
+await tap('#kb-exit');
  }
  assert.deepEqual(errors,[]);
  console.log(engine,'OK');

@@ -11,7 +11,7 @@ if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
 const raw=read('foodie.in').replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+labelTool.css;
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css;
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
@@ -27,11 +27,13 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
-const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css');
-const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replaceAll('@@LOGO',logo);
+const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css');
+const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
+ .replace('/* Karte */',()=>read('orientierung/karte.js'))
+ .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;').replace('/* Orientierung */',()=>guide);
 const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.stringify(publicURL)+';\n'+read('router.js')+'\ndocument.body.innerHTML='+JSON.stringify(shell)+';\n'+script+'\nupgradeLinks(document.body);\n})();';

@@ -342,7 +342,7 @@ const gruppen={
   [
    "rezepte",
    "Rezepte",
-   "Kochen & Mengen",
+   "Kochmodus & Zutaten",
    [
     ["kochbuch","Rezepte mit Kochmodus","Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."],
     [
@@ -380,7 +380,7 @@ const gruppen={
   [
    "tauschen",
    "Zutaten tauschen",
-   "Tausch & Vergleich",
+   "Nährwerte, Preis & Klima",
    [
     [
      "klein",
@@ -417,7 +417,7 @@ const gruppen={
   [
    "planen",
    "Mahlzeiten planen",
-   "Teller & Tagesbilanz",
+   "Eiweiß, Kalorien & Salz",
    [
     [
      "teller",
@@ -439,7 +439,7 @@ const gruppen={
   [
    "einkaufen",
    "Einkauf",
-   "Budget & Preise",
+   "Etiketten & Preise",
    [
     ["etikett","Nährwerte und Zutaten verstehen","Packungen vergleichen und für deine Portion ausrechnen, was sie zu deiner Ernährung beiträgt."],
     [

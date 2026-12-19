@@ -70,6 +70,8 @@
     "allergens": "Soja, Weizen",
     "source": "https://recipetables.com/r/b90086b358",
     "original": "https://plantbasedjess.com/sticky-tempeh/",
+    "originalTitle": "Sticky Tempeh",
+    "originalCredit": "Jessica Laroche (Plant Based Jess)",
     "focus": "Eiweiß",
     "nodes": [
       {"key":"rice","minute":0,"title":"Bulgur garen","icon":"pot","in":[],"add":[["38917",60,"Bulgur, trocken"]],"text":"Den Bulgur nach Packungsangabe in Wasser ohne Salzzugabe garen und quellen lassen.","short":"Nach Packungsangabe garen."},

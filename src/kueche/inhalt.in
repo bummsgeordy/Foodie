@@ -1,8 +1,9 @@
 <div id="kitchen">
 @@ART
 <div id="kb-index">
-<p class="kbLead">Oft reicht es, eine Zutat zu ändern. Deshalb zeige ich dir bei jedem Schritt, wie viel sie zu Nährwerten, Kosten und Klimabilanz deiner Portion beiträgt.</p>
-<div class="kbLinks"><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
+<p class="kbLead">Wähle ein Rezept, passe die Portionen an und hake deine Zutaten ab. Der Kochmodus zeigt dir, was schon läuft, was parallel geht und was noch warten muss.</p>
+<div class="kbLinks"><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
+<h2 id="kb-listHeading"></h2>
 <div class="kbSearch"><input type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" id="kb-query"><button id="kb-filterToggle" aria-expanded="false" aria-controls="kb-filters">Filter</button></div>
 <div class="kbFilter" id="kb-filters">
 <label>Mahlzeit<select id="kb-type"></select></label>
@@ -10,10 +11,11 @@
 <label>Küchengerät<select id="kb-device"></select></label>
 <label>Schwerpunkt<select id="kb-focus"></select></label>
 </div>
-<div class="graphHead"><strong id="kb-results" role="status"></strong><button id="kb-clear">Filter löschen</button></div>
-<div id="kb-list"></div>
+<div class="graphHead" id="kb-match" hidden><strong id="kb-results" role="status"></strong><button id="kb-clear">Filter löschen</button></div>
+<div id="kb-list" role="region" aria-labelledby="kb-listHeading"></div>
 </div>
 <div id="kb-page" hidden>
+<p id="kb-origin"></p>
 <div class="kbTools"><a href="#kochbuch">← Alle Rezepte</a><button id="kb-cook" class="primary">Kochmodus starten</button></div>
 <div class="titlebar"><p id="kb-meta" class="meta"></p>
 <div class="counter" role="group" aria-label="Portionen"><button id="kb-minus" aria-label="Eine Portion weniger">−</button><span id="kb-serves"></span><button id="kb-plus" aria-label="Eine Portion mehr">+</button></div></div>
@@ -26,15 +28,23 @@
  <p id="kb-reason" class="hint" hidden></p>
  <button id="kb-try" aria-haspopup="dialog"></button>
 </section>
-<section class="canvas" aria-label="Ablaufdiagramm">
- <div class="graphHead"><strong id="kb-scope"></strong><button id="kb-all" aria-haspopup="dialog">Alle Zutaten</button></div>
+<div class="canvas">
+ <section aria-label="Ablaufdiagramm">
+ <div class="graphHead"><strong id="kb-scope"></strong><button id="kb-showIngredients">Zutatenliste ↓</button></div>
  <div id="kb-graph"><svg id="kb-edges" aria-hidden="true"></svg></div>
  <p class="legend">Tippe auf einen Schritt, um Anleitung und Zutaten zu sehen. Σ enthält die vorherigen Schritte entlang der Pfeile. Die Zutatenmengen gelten für alle Portionen, die Werte jeweils für eine.</p>
-</section>
+ </section>
+ <section class="kbShopping" aria-labelledby="kb-ingredientsTitle">
+  <div class="graphHead"><h2 id="kb-ingredientsTitle" tabindex="-1"></h2><button id="kb-all" aria-haspopup="dialog">Zutaten anpassen</button></div>
+  <p class="hint">Hake ab, was du für dieses Rezept schon hast. Ändert sich eine Menge, wird der Haken dafür entfernt.</p>
+  <ul id="kb-ingredients"></ul>
+ </section>
+</div>
 <aside>
  <h2>Pro Portion <small>geschätzt</small></h2>
  <div id="kb-allFacts"></div>
  <p class="hint">„Teil“ bedeutet, dass Angaben fehlen. Ein Stern kennzeichnet Näherungen. Wähle einen Wert für die Aufschlüsselung.</p>
+ <button type="button" id="kb-addDay">1 Portion zum Tagesplan hinzufügen →</button>
  <details id="kb-parts"><summary id="kb-breakTitle"></summary><div id="kb-breakdown"></div></details>
  <div class="actions"><button id="kb-restart">Zurücksetzen</button><button id="kb-print">Drucken</button></div>
 </aside>
@@ -42,8 +52,8 @@
 <div class="below">
  <h2>Worauf kommt es hier an?</h2><p id="kb-note"></p><p id="kb-allergens" class="footnote"></p>
  <div class="kbLinks" id="kb-links"></div>
- <details id="kb-proof"><summary>Quellen, Rezeptidee und Berechnung</summary>
- <p id="kb-origin"></p>
+ <details id="kb-proof"><summary>Quellen und Berechnung</summary>
+ <p id="kb-template" hidden></p>
  <p>Wir rechnen je Zutat mit dem Wert für 100 g oder 100 ml, multipliziert mit der verwendeten Menge und geteilt durch 100 und die Portionszahl. Erst die Anzeige wird gerundet. Salz aus Natrium gemäß <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">LMIV, Anhang I</a>. „Zucker“ umfasst auch natürlich enthaltenen Zucker.</p>
  <p>Bei jedem Pfeil fließen die bisherigen Werte einmal in die Summe ein. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
  <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
@@ -60,9 +70,23 @@
  <div class="sheetfoot"><div id="kb-delta" hidden role="status"></div><button type="button" id="kb-cancel">Abbrechen</button><button type="submit" class="primary" id="kb-save">Übernehmen</button></div></form>
 </dialog>
 <dialog id="kb-stove" aria-labelledby="kb-stoveName">
- <div class="sheetbar"><strong id="kb-stoveName"></strong><button id="kb-exit" aria-label="Kochmodus schließen">×</button></div>
- <div id="kb-running" hidden></div>
- <div id="kb-step"></div>
- <div class="sheetfoot"><button id="kb-prev">← Zurück</button><button id="kb-next" class="primary"></button></div>
+ <div class="kbStoveHead">
+  <div class="sheetbar"><strong id="kb-stoveName"></strong><button id="kb-exit" aria-label="Kochmodus schließen">×</button></div>
+  <div id="kb-running" hidden></div>
+  <div id="kb-alert" role="status"></div>
+ </div>
+ <div id="kb-step">
+  <div class="kbPlan">
+   <div class="kbProgress"><strong id="kb-progress" role="status"></strong><small id="kb-elapsed"></small></div>
+   <div class="kbDots" role="group" aria-label="Zeitplan, Schritt auswählen" id="kb-timeline"></div>
+   <p class="hint" id="kb-parallel"></p>
+  </div>
+  <div id="kb-detail"></div>
+ </div>
+ <div class="sheetfoot">
+  <button id="kb-begin" class="primary">Beginnen</button>
+  <button id="kb-done" class="primary" hidden></button>
+  <button id="kb-next"><small></small><span></span></button>
+ </div>
 </dialog>
 </div>

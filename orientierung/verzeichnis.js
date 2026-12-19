@@ -154,6 +154,7 @@ const extra=[
  ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
+ ['planen',chapter('alltag')+'/rezeptbilanz','Rezeptbilanz','Mehrere Rezepte für einen Tag zusammenstellen und Eiweiß, Kalorien und Salz addieren.','r'],
  ['planen','teller/tagesziel','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
  ['makro','ernaehrung/heat','Welche Nährstoffe stecken wo?','Je kräftiger die Farbe, desto höher der Wert in derselben Spalte.','g','heat'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
@@ -165,9 +166,9 @@ const extra=[
  ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
  ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
- ['rezepte',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
- ['rezepte',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
- ['rezepte',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
+ ['tauschen',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
+ ['tauschen',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
+ ['tauschen',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
 ];
 for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
@@ -263,7 +264,8 @@ const motifs={
 for(const [id,target] of Object.entries({mix:'aaChoices',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
 for(const r of rows){
  r.img=samples[r.target]||motifs[r.dest]||r.img||icon('lesen');
- if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
+ if(r.dest===chapter('alltag')+'/rezeptbilanz')r.img=glyph(rect(8,8,98,58,'#def0e9')+rect(19,20,52,6,ink)+rect(19,33,76,6,warm)+rect(19,46,36,6,ink));
+ else if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
 }
 
 const terms={
@@ -293,7 +295,7 @@ const terms={
  "visualisierungen/belag":"Brotvergleich Cheddar Käse Gouda Hummus Tofu Brotbelag Salz",
  "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
  "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
- "kochbuch":"Rezept Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
+ "kochbuch":"Kochbuch Rezepte Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
  "etikett":"Etikett Zutatenliste Packung Salz Natrium Produktvergleich Lebensmittelinformation Zucker",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
  "kochen": "Schnell kochen Zutaten zubereiten Linsen Hülsenfrüchte",
@@ -318,7 +320,8 @@ const introTerms={
  'ernaehrung/formen':'vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost',
  'ernaehrung/protein':'Eiweißquellen pflanzliches Eiweiß pflanzlich tierisch',
  'gesundheit/grundlagen':'gesunde Ernährung Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln',
- 'alltag/rezepte':'schnell kochen pflanzlich günstig',
+ 'alltag/rezepte':'schnell kochen pflanzlich günstig Kochbuch',
+ 'alltag/planen':'Rezeptbilanz Eiweiß Kalorien Kochsalz Mahlzeiten planen Tagesbilanz',
  'alltag/einkaufen':'Geld sparen preiswert einkaufen Einkauf planen'
 };
 const introductions=[

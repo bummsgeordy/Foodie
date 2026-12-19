@@ -55,9 +55,25 @@ function totals(rec,k){
  return results;
 }
 const current=k=>totals(recipe,k).bowl;
+// Grundrezepte und geänderte Varianten immer pro Person rechnen. Lücken sind keine Nullwerte.
+function balancePortion(r){
+ const portion={id:r.id,title:r.name};
+ for(const k of ['protein','kcal','salt']){
+  const sum=totals(r.nodes,k).bowl;
+  portion[k]=sum.incomplete?null:sum.value;
+ }
+ return portion;
+}
+window.cookBalance=()=>recipes.map(balancePortion);
+$('addDay').onclick=()=>{
+ const changed=JSON.stringify(recipe)!==JSON.stringify(dish.nodes);
+ const copy=changed?{...balancePortion({...dish,nodes:recipe}),href:urlOf(foodLocation.hash).href}:null;
+ if(window.addPlanRecipe(dish.id,copy))visit('#einstieg/kapitel/alltag/rezeptbilanz');
+};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
 const ingredients=r=>r.nodes.flatMap(n=>n.add.map(titleOf)).join(' ');
 const lookup=recipes.map(r=>norm([r.name,r.type.join(' '),r.focus,r.devices.join(' '),ingredients(r)].join(' ')));
+window.cookDirectory=recipes.map(({id,name})=>({id,title:name}));
 window.cookTerms=recipes.map(r=>r.name).join(' ');
 for(const [id,heading,key] of [['type','Alle Mahlzeiten','type'],['device','Alle Geräte','devices'],['focus','Alle Werte','focus']]){
  const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'de'));
@@ -73,6 +89,8 @@ function list(){
  const nFilters=[type,device,focus,max].filter(Boolean).length;
  filterToggle.textContent=nFilters?'Filter ('+nFilters+')':'Filter';
  const found=recipes.filter((r,i)=>(!max||r.time<=max)&&(!type||r.type.includes(type))&&(!device||r.devices.includes(device))&&(!focus||r.focus===focus)&&q.split(/\s+/).every(w=>lookup[i].includes(w)));
+ $('match').hidden=!q&&!nFilters;
+ $('listHeading').textContent=$('match').hidden?'Alle '+recipes.length+' Rezepte':'Gefilterte Rezepte';
  $('results').textContent=found.length+' von '+recipes.length+' Rezepten';
  $('list').innerHTML=found.map(r=>{
   const val=summarize(r.nodes.flatMap(n=>n.add),r.key);
@@ -81,9 +99,9 @@ function list(){
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Probiere einen anderen Filter.</p>';
 }
 for(const id of ['query','type','device','focus','time'])$(id).oninput=list;
-$('clear').onclick=()=>{for(const id of ['query','type','device','focus','time'])$(id).value='';list()};
+$('clear').onclick=()=>{for(const id of ['query','type','device','focus','time'])$(id).value='';list();$('query').focus()};
 const sheet=$('sheet'),stove=$('stove');
-const initial=r=>({recipe:clone(r.nodes),serves:2,metric:r.key,overrides:{},done:[],timers:{},transfer:'',step:0});
+const initial=r=>({recipe:clone(r.nodes),serves:2,metric:r.key,overrides:{},checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
 function save(){
  if(session)Object.assign(session,{recipe,metric,serves,overrides,lastMetric,step:chosenStep});
 }
@@ -92,6 +110,19 @@ window.cookLinks=(family,variant,count,scaled)=>{
  const link=r&&!scaled?`<a href="#kochbuch/${r.id}/portionen/${count}">Zum Ablauf dieser Variante →</a> · `:'';
  document.getElementById('dishFlow').innerHTML=link+'<a href="#kochbuch">Alle Rezepte</a>';
 };
+function showOrigin(){
+ const template=dish.source?`<a href="${safe(dish.source)}">RecipeTables ↗</a>`:'';
+ let text='Allgemeines Rezept von Foodie nach gängigen Varianten. Eine einzelne Originalquelle ist nicht bekannt.';
+ if(dish.original){
+  text=`Foodie-Variante nach dem Originalrezept <a href="${safe(dish.original)}" lang="en">${safe(dish.originalTitle)} ↗</a> von ${safe(dish.originalCredit)}.`;
+ }else if(template){
+  text=`Foodie-Variante nach der Vorlage auf ${template}. Die Vorlage nennt keine Originalquelle.`;
+  if(dish.sameTitle)text+=` Ein Rezept mit demselben Titel steht in <a href="${safe(dish.sameTitle)}">${safe(dish.issue)} ↗</a>.`;
+ }
+ $('origin').innerHTML='<strong>Rezeptquelle</strong> · '+text;
+ $('template').hidden=!(template&&dish.original);
+ $('template').innerHTML=template&&dish.original?`Die Vorlage auf ${template} verweist auf das Originalrezept. Foodie hat Mengen und Zubereitung angepasst.`:'';
+}
 window.cookVisit=(id,part)=>{
  save();
  if(sheet.open)sheet.close();
@@ -124,7 +155,7 @@ window.cookVisit=(id,part)=>{
  $('allergens').textContent='Allergenhinweis zum Grundrezept · '+dish.allergens+'. Bei Änderungen und Allergien bitte alle Packungen prüfen.';
  $('links').innerHTML='<a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
  (dish.family?`<a id="kb-shop">Einkaufsliste für das Grundrezept</a>`:'<a href="#teller">Eigene Mahlzeit berechnen</a>');
- $('origin').innerHTML=(dish.source?`Eigene Foodie-Variante mit angepassten Mengen. <a href="${dish.source}">Geteilte Vorlage ↗</a> `:'Eigene Foodie-Rezeptidee. ')+(dish.original?`<a href="${dish.original}">Originalrezept ↗</a>`:'');
+ showOrigin();
  $('parts').open=false;$('proof').open=false;
  draw();
 };
@@ -180,7 +211,7 @@ function drawGoal(){
  $('metric').hidden=!nutrition;
  $('goal').classList.toggle('financial',!nutrition);
  $('reason').hidden=nutrition&&metric!=='sugar';
- $('reason').textContent=metric==='sugar'?'Hier zählt der gesamte Zucker, auch der aus Obst und Milch. Das Beispielziel ist frei gewählt. Die WHO-Empfehlung bezieht sich nur auf freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Alle Zutaten“ ein.':'Der Anbau und die Herstellung der Zutaten verursachen Treibhausgase. Vergleiche die Beiträge der Zutaten. Das Klimamodell erfasst nur einen Teil der Umweltwirkungen.';
+ $('reason').textContent=metric==='sugar'?'Hier zählt der gesamte Zucker, auch der aus Obst und Milch. Das Beispielziel ist frei gewählt. Die WHO-Empfehlung bezieht sich nur auf freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'Der Anbau und die Herstellung der Zutaten verursachen Treibhausgase. Vergleiche die Beiträge der Zutaten. Das Klimamodell erfasst nur einen Teil der Umweltwirkungen.';
  $('edit').hidden=sum.incomplete;
  if(sum.incomplete){
   $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong></div><div class="ref">Je Portion · Es fehlen Werte für ${safe(sum.gaps.join(', '))}. Kein Zielvergleich möglich.</div>`;
@@ -248,6 +279,29 @@ function drawEdges(){
  $('edges').innerHTML=paths.join('')+markers.join('');
 }
 
+function drawIngredients(){
+ // Eine Zeile pro Lebensmittel. Die Teilmengen erst nach dem Addieren runden.
+ const groups=new Map();
+ for(const row of recipe.flatMap(n=>n.add)){
+  const [id]=row;
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push(row);
+ }
+ $('ingredientsTitle').textContent='Zutaten für '+portions();
+ for(const id of session.checked.keys())if(!groups.has(id))session.checked.delete(id);
+ $('ingredients').innerHTML=[...groups].map(([id,rows])=>{
+  const total=displayQty([id,rows.reduce((sum,row)=>sum+row[1],0)]);
+  if(session.checked.get(id)!==total)session.checked.delete(id);
+  const parts=rows.length>1?`<small>${rows.map(displayQty).join(' + ')}</small>`:'';
+  return `<li><label><input type="checkbox" data-food="${id}" value="${total}" ${session.checked.has(id)?'checked':''}>
+   <span>${safe(titleOf(rows[0]))}</span> <b>${total}</b>${parts}</label></li>`;
+ }).join('');
+}
+$('ingredients').onchange=({target:box})=>{
+ const id=box.dataset.food;
+ if(box.checked)session.checked.set(id,box.value);else session.checked.delete(id);
+};
+$('showIngredients').onclick=()=>window.foodReveal($('ingredientsTitle'));
 function sources(){
  const ids=[...new Set(recipe.flatMap(n=>n.add.map(r=>r[0])))];
  $('sources').innerHTML=ids.map(id=>{
@@ -268,14 +322,14 @@ function draw(){
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';
  $('transfer').hidden=!session.transfer;$('transfer').textContent=session.transfer;
  $('metric').value=['price','co2'].includes(metric)?lastMetric:metric;
- drawGoal();renderFlow();
+ drawGoal();renderFlow();drawIngredients();
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
  $('breakTitle').textContent=rules[metric][0]+' nach Zutat';
  const rows=recipe.flatMap(n=>n.add.map(row=>({name:titleOf(row),value:contribution(row,metric),step:n.title})));
  $('breakdown').innerHTML=rows.sort((a,b)=>(b.value??-1)-(a.value??-1))
  .map(n=>`<p><span>${safe(n.name)}<small>${n.step}</small></span><b>${label(n.value)}</b></p>`).join('')+
  '<small>Je Portion. Teil bedeutet, dass mindestens eine Angabe fehlt. * Näherung im Klimamodell.</small>';
- $('cook').textContent=session.done.length===recipe.length?'Kochmodus ✓':session.done.length||chosenStep||Object.keys(session.timers).length?'Weiterkochen':'Kochmodus starten';
+ $('cook').textContent=session.done.length===recipe.length?'Kochmodus ✓':session.since!=null||session.done.length||chosenStep||Object.keys(session.timers).length?'Weiterkochen':'Kochmodus starten';
  sources();
 }
 let submit;
@@ -414,7 +468,7 @@ $('allFacts').onclick=e=>{const b=e.target.closest('button');if(b){metric=b.data
 $('try').onclick=switchFood;
 $('edit').onclick=editGoal;
 $('all').onclick=()=>editAmounts();
-$('restart').onclick=()=>openSheet('Zurück zum Grundrezept?','Zurücksetzen','<p>Damit setzt du die Mengen, eigenen Rezeptpreise, den Kochfortschritt und die Timer dieses Rezepts sowie alle Vergleichsziele zurück.</p>','Zurücksetzen',()=>{
+$('restart').onclick=()=>openSheet('Zurück zum Grundrezept?','Zurücksetzen','<p>Damit setzt du die Mengen, Haken auf der Zutatenliste, eigenen Rezeptpreise, den Kochfortschritt und die Timer dieses Rezepts sowie alle Vergleichsziele zurück.</p>','Zurücksetzen',()=>{
  Object.assign(session,initial(dish));({recipe,serves,metric,overrides,step:chosenStep}=session);lastMetric=dish.key;goals=preset();
 });
 $('print').onclick=()=>window.print();
@@ -430,81 +484,209 @@ window.addEventListener('resize',drawEdges);
 window.addEventListener('beforeprint',()=>requestAnimationFrame(drawEdges));
 window.addEventListener('afterprint',drawEdges);
 
-// Timer laufen parallel, auch während andere Schritte abgehakt werden.
-// Eine absolute Endzeit verhindert Drift, wenn mobile Browser den Tab anhalten.
-let pulse;
+// Timer laufen parallel. Die Pfeile in n.in berechnen Zutatensummen. Für den
+// Kochmodus zählen dagegen die tatsächlich benötigten Zwischenergebnisse.
+function cookPlan(){
+ const group=dish.id.split('-')[0];
+ const needs=[[],[],[],[0],[1,2],[3,4]],during=[];
+ if(group==='sesam'){
+  // Der Brokkoli gart auf dem Reis. Beide müssen vor dem Anrichten fertig sein.
+  needs[3]=[];during[3]=0;needs[5].unshift(0);
+ }
+ if(['hoisin','grill','bowl'].includes(group)){
+  // Paprika, Brokkoli und Erbsen lassen sich separat zubereiten.
+  needs[3]=[];needs[5].unshift(0);
+ }
+ if(['curry-tofu','curry-haehnchen'].includes(dish.id))needs[2]=[1]; // dieselbe Pfanne
+ if(dish.id==='bowl-lachs')during[1]=0; // Ofen beim Reis vorheizen
+ if(dish.id==='miso')during[3]=1; // Ofen beim Gemüse vorheizen
+ const tips={
+  sesam:'Während der Reis kocht, Tofu braten und Sauce rühren. Brokkoli in den letzten 5–7 Minuten mitgaren.',
+  ramen:'Während die Brühe köchelt, Miso anrühren und den Tofu in der Pfanne braten.',
+  rotkohl:'Während der Kohl röstet, Kartoffeln aufsetzen und Zwiebeln schmoren.',
+  rauchtofu:'Während der Tofu mariniert, Belag schneiden und Senfcreme rühren.',
+  miso:'Während der Tempeh mariniert, Gemüse vorbereiten, Ofen vorheizen und Dressing rühren.',
+  hoisin:'Während der Reis kocht, Tofu braten. Die Glasur und die rohe Paprika kannst du schon vorbereiten.',
+  ingwer:'Während der Reis gart, Tofu braten und die Erdnusssauce anrühren.',
+  hafer:'Während der Hafer warm wird und quillt, Apfel raspeln und Nüsse hacken.',
+  tempeh:'Während der Bulgur gart, Tempeh braten und die Apfelglasur rühren.',
+  blech:'Während das Gemüse im Ofen ist, Gurke würfeln und Hummus anrühren.',
+  snack:'Während die Kichererbsen rösten, den Currydip vorbereiten.',
+  suppe:'Während die Nudeln garen, Pilze und Tofu braten und die Brühe mischen.',
+  gurkenbrot:'Brot, Gurke und Belag kannst du in beliebiger Reihenfolge vorbereiten.',
+  brotzeit:'Das Brot und die Beilagen kannst du unabhängig voneinander vorbereiten.',
+  gemuesepfanne:'Während der Tofu brät, Gemüse vorbereiten und das Brot schneiden.',
+  linsenreis:'Während die Linsen garen, Reis separat aufsetzen und Paprika braten.',
+  burger:'Während die Kartoffelspalten backen, Patty und Belag getrennt vorbereiten.',
+  spaghetti:'Das Nudelwasser nebenbei aufkochen. Die Garzeit der Pasta auf die Sauce abstimmen.',
+  curry:'Während der Reis kocht, das Curry zubereiten. Erst kurz vor dem Servieren den Spinat zugeben.',
+  grill:'Während die Kartoffeln backen, Grillgut und Pilze vorbereiten. Brokkoli separat dämpfen.',
+  bowl:'Während der Reis kocht, Belag und Sauce vorbereiten. Erbsen separat garen und später zum Reis geben.'
+ };
+ // Nach dem Abwiegen der Pasta oder dem Mischen des Dressings ist der
+ // Topf zwar frei, die Nudeln sollen aber erst zum Servieren fertig sein.
+ const later=needs.map((keys,i)=>!keys.length||group==='spaghetti'&&i===3||['miso','rauchtofu'].includes(group)&&i===4);
+ return {needs,during,later,tip:tips[group]};
+}
+let pulse,workflow;
+const finished=i=>session.done.includes(i);
+const started=i=>!!session.started[i];
 const clockText=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const seconds=t=>t.until?Math.max(0,Math.ceil((t.until-Date.now())/1000)):t.left;
+const minute=()=>session.since==null?0:Math.max(0,Math.floor((Date.now()-session.since)/60000));
+function waiting(i){
+ const pending=workflow.needs[i].filter(k=>!finished(k)),first=workflow.during[i];
+ if(first!=null&&!started(first))pending.push(first);
+ return pending;
+}
+function schedule(i){
+ const n=recipe[i],t=session.timers[i],pending=waiting(i);
+ if(finished(i))return {state:'done',label:'✓ Erledigt',rank:Infinity};
+ if(pending.length){
+  const before=pending.filter(k=>k!==workflow.during[i]).map(k=>k+1);
+  const label=before.length?'Nach '+before.join(' + '):'Mit '+(workflow.during[i]+1);
+  return {state:'wait',label,rank:Infinity};
+ }
+ if(t&&!seconds(t))return {state:'due',label:'Zeit um',rank:-1};
+ if(started(i))return {state:'active',label:t&&!t.until?'Pausiert':'Läuft',rank:1000};
+ // Der tatsächliche Reis-Timer hat Vorrang vor den Minuten im Beispielplan.
+ if(dish.id==='sesam'&&i===3&&(session.timers[0]||finished(0))){
+  if(finished(0))return {state:'ready',label:'Jetzt',rank:0};
+  const rice=session.timers[0];
+  if(!rice.until)return {state:'later',label:'Reis pausiert',rank:900};
+  const delay=Math.ceil(seconds(rice)/60)-7;
+  if(delay>0)return {state:'later',label:'In '+delay+' Min.',rank:delay};
+  return {state:'ready',label:'Jetzt',rank:0};
+ }
+ const delay=n.minute-minute();
+ if(delay>0&&workflow.later[i])
+  return {state:'later',label:session.since==null?'Ab Min. '+n.minute:'In '+delay+' Min.',rank:delay};
+ return {state:'ready',label:'Jetzt',rank:0};
+}
+function write(el,value){if(el.textContent!==value)el.textContent=value}
 function tick(){
  if(!session||!stove.open)return;
+ const due=[];
  for(const el of $('running').querySelectorAll('[data-sec]')){
-  const t=session.timers[el.dataset.sec];
-  if(!t)continue;
-  const seconds=t.until?Math.max(0,Math.ceil((t.until-Date.now())/1000)):t.left;
-  el.textContent=seconds?clockText(seconds):'Zeit um';
-  if(!seconds){
+  const i=+el.dataset.sec,t=session.timers[i],s=seconds(t);
+  write(el,s?clockText(s):'Zeit um');
+  if(!s){
    el.closest('.kbTimer').classList.add('finished');
-   el.nextElementSibling.textContent='Erneut';
-   if(!t.announced){t.announced=true;$('alert').textContent=recipe[el.dataset.sec].title+' · Zeit um'}
+   write(el.nextElementSibling,'Erneut');
+   due.push(recipe[i].title);
   }
  }
+ write($('alert'),due.length?due.join(', ')+' · Zeit um. Bitte prüfen.':'');
+ const states=recipe.map((_,i)=>schedule(i));
+ const all=session.done.length===recipe.length;
+ write($('elapsed'),all?'Guten Appetit!':session.since==null?'Zeitplan · ca. '+dish.time+' Min.':'Seit Start · '+minute()+' Min.');
+ for(const el of $('timeline').children){
+  const i=+el.dataset.index,{state,label}=states[i];
+  if(el.dataset.state!==state)el.dataset.state=state;
+  write(el.querySelector('small'),label);
+ }
+ // Erst fällige Timer, dann freie Arbeiten, zuletzt schon laufende Schritte.
+ const pending=waiting(chosenStep);
+ const picks=states.map((s,i)=>i).filter(i=>i!==chosenStep&&Number.isFinite(states[i].rank));
+ const next=picks.sort((a,b)=>states[a].rank-states[b].rank||recipe[a].minute-recipe[b].minute)[0];
+ const target=pending.find(i=>Number.isFinite(states[i].rank))??next;
+ const nav=$('next'),s=states[target];
+ nav.dataset.target=target??'';
+ const parallel=recipe.some((_,i)=>started(i)&&!finished(i));
+ write(nav.firstElementChild,!s?'':pending.includes(target)?'Zuerst':s.state==='active'?'Zurück zu':s.state==='due'?'Bitte prüfen':s.state==='later'?s.label:parallel?'Parallel möglich':'Jetzt möglich');
+ write(nav.lastElementChild,s?recipe[target].title+' →':'Zum Rezept');
 }
 function timers(){
  const active=Object.entries(session.timers);
  $('running').hidden=!active.length;
- $('running').innerHTML=active.map(([i,t])=>`<div class="kbTimer"><span>${recipe[i].title}</span><b data-sec="${i}"></b><button data-pause="${i}">${t.until?'Pause':'Weiter'}</button><button data-stop="${i}" aria-label="Timer für ${recipe[i].title} entfernen">×</button></div>`).join('')+'<span id="kb-alert" role="status"></span>';
+ $('running').innerHTML=active.map(([i,t])=>{
+  const title=safe(recipe[i].title);
+  return `<div class="kbTimer"><button data-show="${i}">${title}</button><b data-sec="${i}"></b><button data-pause="${i}">${t.until?'Pause':'Weiter'}</button><button data-stop="${i}" aria-label="Timer für ${title} entfernen">×</button></div>`;
+ }).join('');
  tick();
 }
 function renderStep(){
- const n=recipe[chosenStep],done=session.done.includes(chosenStep);
-$('stoveName').textContent=dish.name;
- $('step').innerHTML=`<div class="kbDots">${recipe.map((step,i)=>`<button data-index="${i}" aria-label="${i+1}. ${step.title}${session.done.includes(i)?', erledigt':''}" ${i===chosenStep?'aria-current="step"':''}>${session.done.includes(i)?'✓':i+1}</button>`).join('')}</div>
- <div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${chosenStep+1} von ${recipe.length} · ${portions()}</small><h2>${n.title}</h2></div></div>
- ${n.in.length?`<p class="hint">Aus den Schritten ${n.in.map(key=>recipe.findIndex(s=>s.key===key)+1).join(' und ')}</p>`:''}
- <ul>${n.add.map(row=>`<li><b>${displayQty(row)}</b> ${safe(titleOf(row))}</li>`).join('')}</ul>
- <p>${n.text}</p>
- <label class="kbCheck"><input id="kb-done" type="checkbox" ${done?'checked':''}> Schritt erledigt</label>
- ${session.timers[chosenStep]?'':`<div class="kbCountdown"><label>${n.timer?'Minuten':'Eigene Min.'}<input id="kb-duration" type="number" step="0.5" min="0.5" max="300" inputmode="decimal" value="${n.timer||''}" placeholder="Min." required></label><button id="kb-start">Timer starten</button></div>`}
- <small>Timer sind hier sichtbar, solange die Seite geöffnet ist. Bei gesperrtem Bildschirm gibt es keinen Alarm. Prüfe den Garzustand selbst.</small>`;
- for(const el of $('step').querySelectorAll('[data-index]'))el.onclick=()=>move(+el.dataset.index);
- $('done').onchange=e=>{
-  session.done=session.done.filter(i=>i!==chosenStep);
-  if(e.target.checked)session.done.push(chosenStep);
-  const dot=$('step').querySelector('[aria-current]');
-  dot.textContent=e.target.checked?'✓':chosenStep+1;
-  dot.setAttribute('aria-label',(chosenStep+1)+'. '+n.title+(e.target.checked?', erledigt':''));
-  $('next').textContent=nextText();
- };
- if($('start'))$('start').onclick=()=>{
-  const input=$('duration');if(!input.reportValidity())return;
-  session.timers[chosenStep]={duration:Number(input.value)*60000,until:Date.now()+Number(input.value)*60000};
-  timers();renderStep();stove.scrollTop=0;
- };
- $('prev').disabled=!chosenStep;
- $('next').textContent=nextText();
+ const i=chosenStep,n=recipe[i],done=finished(i),pending=waiting(i);
+ $('stoveName').textContent=dish.name;
+ $('progress').textContent=session.done.length+' von '+recipe.length+' erledigt';
+ $('timeline').innerHTML=recipe.map((step,k)=>`<button data-index="${k}" ${k===i?'aria-current="step"':''}><span>${k+1}. ${safe(step.title)}</span><small></small></button>`).join('');
+ $('parallel').textContent=workflow.tip;
+ const missing=pending.map(k=>(k===workflow.during[i]?'Beginnen':'Abschließen')+' · '+recipe[k].title);
+ const countdown=done||pending.length||session.timers[i]?'':`<div class="kbCountdown"><label>${n.timer?'Minuten':'Eigene Min.'}<input id="kb-duration" type="number" step="0.5" min="0.5" max="300" inputmode="decimal" value="${n.timer||''}" placeholder="Min." required></label><button id="kb-start">Timer starten</button></div>`;
+ $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${i+1} · ${portions()} · ${dish.id==='sesam'&&i===3?'Letzte 5–7 Min. Reiszeit':n.minute?'ab ca. Min. '+n.minute:'Start'}</small><h2>${safe(n.title)}</h2></div></div>
+ ${pending.length?`<p class="kbWait">Vorher noch offen<br>${missing.map(safe).join('<br>')}</p>`:''}
+ ${n.timer?countdown:''}
+ ${n.add.length?`<ul>${n.add.map(row=>`<li><b>${displayQty(row)}</b> ${safe(titleOf(row))}</li>`).join('')}</ul>`:''}
+ <p>${safe(n.text)}</p>
+ ${n.timer?'':countdown}
+ ${!done&&!pending.length?'<small>Startzeiten sind Vorschläge. Timer laufen im Tab weiter. Kein Alarm bei gesperrtem Bildschirm. Prüfe den Garzustand selbst.</small>':''}`;
+ $('begin').hidden=started(i);
+ $('begin').disabled=!!pending.length;
+ $('begin').textContent=pending.length?'Vorschau':'Beginnen';
+ $('done').hidden=!started(i);
+ $('done').disabled=!!pending.length;
+ $('done').textContent=done?'Rückgängig':'Erledigt ✓';
+ $('done').classList.toggle('primary',!done);
  timers();
-}
-function nextText(){
- if(chosenStep===recipe.length-1)return session.done.length===recipe.length?'Fertig ✓':'Zum Rezept';
- return 'Weiter →';
 }
 function move(i){
  chosenStep=i;session.step=i;renderStep();stove.scrollTop=0;
- $('step').querySelector('[aria-current]').focus({preventScroll:true});
+ $('timeline').querySelector('[aria-current]').focus({preventScroll:true});
 }
-$('next').onclick=()=>chosenStep<recipe.length-1?move(chosenStep+1):stove.close();
-$('prev').onclick=()=>move(chosenStep-1);
+function begin(duration){
+ const i=chosenStep;
+ if(waiting(i).length||finished(i))return;
+ session.since??=Date.now();
+ session.started[i]??={};
+ if(duration)session.timers[i]={duration,until:Date.now()+duration};
+ move(i);
+}
+$('begin').onclick=()=>begin();
+$('detail').onclick=e=>{
+ if(!e.target.closest('#kb-start'))return;
+ const input=$('duration');if(input.reportValidity())begin(Number(input.value)*60000);
+};
+$('done').onclick=()=>{
+ const i=chosenStep;
+ if(!started(i)||waiting(i).length)return;
+ if(finished(i)){
+  // Auch abhängige Häkchen entfernen. Andere Zweige und laufende Timer bleiben erhalten.
+  session.done=session.done.filter(k=>k!==i);
+  const timer=session.started[i].timer;
+  if(timer)session.timers[i]=timer;
+  for(let k=0;k<recipe.length;k++){
+   if(finished(k)&&waiting(k).length){
+    session.done.splice(session.done.indexOf(k),1);
+    delete session.started[k];
+   }
+  }
+ }else{
+  session.done.push(i);
+  session.started[i].timer=session.timers[i];
+  delete session.timers[i];
+ }
+ move(i);
+};
+$('timeline').onclick=e=>{const b=e.target.closest('[data-index]');if(b)move(+b.dataset.index)};
+$('next').onclick=()=>{
+ const key=$('next').dataset.target;
+ if(key==='')stove.close();else move(+key);
+};
 $('running').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-show')){move(+b.dataset.show);return}
  if(b.hasAttribute('data-stop')){delete session.timers[b.dataset.stop];renderStep();return}
  const t=session.timers[b.dataset.pause];
- if(t.announced){t.until=Date.now()+t.duration;t.announced=false}
- else if(t.until){t.left=Math.max(0,Math.ceil((t.until-Date.now())/1000));t.until=null}
+ if(!seconds(t))t.until=Date.now()+t.duration;
+ else if(t.until){t.left=seconds(t);t.until=null}
  else t.until=Date.now()+1000*t.left;
  timers();
+ $('running').querySelector('[data-pause="'+b.dataset.pause+'"]').focus({preventScroll:true});
 };
 $('exit').onclick=()=>stove.close();
 $('cook').onclick=()=>{
+ workflow=cookPlan();$('alert').textContent='';
  stove.showModal();move(chosenStep);clearInterval(pulse);pulse=setInterval(tick,500);
 };
-stove.onclose=()=>{clearInterval(pulse);if(session)draw()};
+stove.onclose=()=>{if(!stove.open){clearInterval(pulse);if(session)draw()}};
 })(foods);

@@ -17,6 +17,8 @@
     "idea": "Nudeln, Miso oder Brühe – welche Zutat bringt wie viel Salz in die Schale?",
     "source": "https://recipetables.com/r/cbc3e12bb6",
     "original": "https://www.justonecookbook.com/vegetarian-ramen/",
+    "originalTitle": "Vegetarian Ramen",
+    "originalCredit": "Namiko Hirasawa Chen (Just One Cookbook)",
     "note": "Diese schnelle Variante nutzt frische Pilze für die Brühe. Die Nudeln garen direkt darin. Die Rechnung umfasst die ganze Brühe. Bleibt etwas davon übrig, nimmst du auch weniger Salz auf.",
     "allergens": "Weizen, Soja und Sesam",
     "nodes": [
@@ -187,6 +189,8 @@
     "key": "fat",
     "idea": "Was tragen die Würzpaste, das Öl für die Zwiebeln und der Räuchertofu zum Fettgehalt bei?",
     "source": "https://recipetables.com/r/6eacaf2c0b",
+    "sameTitle": "https://www.koestlich-vegetarisch.de/herbstkueche-fuer-geniesser-2026",
+    "issue": "köstlich vegetarisch 5/2026, S. 16",
     "note": "Während der Kohl im Ofen röstet, bleibt Zeit für den Stampf und die süßsauren Zwiebeln. Das Öl steht bei jedem Schritt einzeln. Für die Rechnung zählt beim Kohl das geputzte Gewicht.",
     "allergens": "Soja, Weizen und Senf",
     "nodes": [
@@ -346,6 +350,8 @@
     "idea": "Wie viel Salz steckt schon im Brot und wie viel bringt die Marinade dazu?",
     "source": "https://recipetables.com/r/1ec5b76007",
     "original": "https://plantbasedjess.com/marinated-smoky-tofu-sandwich/",
+    "originalTitle": "Marinated Smoky Tofu",
+    "originalCredit": "Jessica Laroche (Plant Based Jess)",
     "note": "Rauchpaprika gibt dem Naturtofu sein Aroma. Die Marinade wird in der Pfanne eingekocht. Die Rechnung nimmt an, dass du sie vollständig mitisst. Die 30 Minuten zum Durchziehen zählen zur Gesamtzeit.",
     "allergens": "Soja, Weizen, Roggen und Senf",
     "nodes": [
@@ -517,6 +523,8 @@
     "idea": "Wie viel Eiweiß kommt vom Tempeh und wie viel aus den Nudeln und dem Gemüse?",
     "source": "https://recipetables.com/r/58170185e8",
     "original": "https://plantbasedjess.com/miso-tempeh-noodle-bowl/",
+    "originalTitle": "Miso Tempeh Noodle Bowl",
+    "originalCredit": "Jessica Laroche (Plant Based Jess)",
     "note": "Miso würzt hier zweimal. Ein Teil haftet am gebackenen Tempeh, der andere kommt frisch über die Nudeln. Die beiden Mengen sind getrennt angegeben und zählen jeweils einmal.",
     "allergens": "Soja, Weizen und Sesam",
     "nodes": [
@@ -689,6 +697,8 @@
     "idea": "Wie viel Salz bringen Hoisin und Sojasauce gemeinsam in die Glasur?",
     "source": "https://recipetables.com/r/1330516635",
     "original": "https://plantbasedjess.com/easy-hoisin-tofu/",
+    "originalTitle": "Easy Hoisin Tofu",
+    "originalCredit": "Jessica Laroche (Plant Based Jess)",
     "note": "Die Hoisin-Sauce ist schon süß und salzig. Deshalb kommt hier nur wenig Sirup dazu. Falls du eine andere Marke verwendest, vergleiche die Angaben je 100 g und wiege die Sauce ab.",
     "allergens": "Soja, Weizen und Sesam",
     "nodes": [

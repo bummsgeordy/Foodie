@@ -1,0 +1,37 @@
+<h3 id="rezeptbilanz">Rezeptbilanz</h3>
+<p>Was kommt bei Frühstück, Mittagessen und Abendessen zusammen? Wähle Rezepte aus dem <a data-live="kochbuch">Kochbuch</a> und ändere die Mengen in halben Portionen.</p>
+<div class="planGrid">
+ <div class="planChoice">
+  <label for="planRecipe">Grundrezept auswählen</label>
+  <div class="planPick">
+   <select id="planRecipe" aria-describedby="planPreview"></select>
+   <button id="planAdd" type="button">+ 1 Portion zum Plan</button>
+  </div>
+  <p class="small" id="planPreview"></p>
+ </div>
+ <div class="planSum">
+  <div role="status" aria-atomic="true">
+   <strong id="planCount">Dein Plan ist leer</strong>
+   <div class="planFigures">
+    <span>Eiweiß<b id="planProtein">–</b></span>
+    <span>Energie<b id="planKcal">–</b></span>
+    <span>Salz<b id="planSalt">–</b></span>
+   </div>
+   <p class="small" id="planGaps" hidden>Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.</p>
+  </div>
+  <p class="small">Angepasste Rezepte kannst du direkt im Kochbuch hinzufügen. Die Schätzung bleibt auf dem Stand beim Hinzufügen. Nachsalzen zählt extra. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
+ </div>
+ <ul id="planRows" aria-label="Gewählte Rezepte" hidden></ul>
+ <div class="planTips">
+  <details>
+   <summary>Wie plane ich Eiweiß, Kalorien und Salz?</summary>
+   <p><b>Eiweiß.</b> Schau beim Planen auf den ganzen Tag. Kombiniere zum Beispiel Linsen mit Reis. Hülsenfrüchte und Getreide ergänzen sich bei den Aminosäuren. <a data-live="bedarf">Eiweißbedarf einordnen</a></p>
+   <p><b>Kalorien.</b> Wie viel Energie du brauchst, hängt unter anderem davon ab, wie aktiv du bist. Denk beim Überschlagen auch an Getränke, Snacks und extra Öl.</p>
+   <p><b>Kochsalz.</b> Für gesunde Erwachsene nennt die DGE bis zu 6&nbsp;g am ganzen Tag als Orientierung. Salz aus Brot, Käse und Soßen zählt dazu. <a data-live="etikett">Vergleiche etwa zwei Sojasoßen.</a></p>
+   <p id="planSaltIdea" hidden></p>
+   <p class="small">Deutsche Gesellschaft für Ernährung (DGE) · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener">Protein</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/energie/" target="_blank" rel="noopener">Energie</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/" target="_blank" rel="noopener">Speisesalz</a> · geprüft am 19.12.2026</p>
+  </details>
+  <p class="small">Dein Plan bleibt in diesem Tab bis zum Neuladen erhalten.</p>
+ </div>
+</div>
+<p>Im separaten Rechner kannst du <a data-live="teller">einzelne Lebensmittel zusammenstellen</a> und die Mahlzeit mit <a data-live="teller/tagesziel">Tageswerten für Eiweiß und Energie</a> vergleichen.</p>
