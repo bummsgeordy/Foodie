@@ -1,16 +1,19 @@
 <section id="naehrstoffquellen" class="guideExample" hidden>
 <h1>Gute Nährstoffquellen</h1>
-<p class="oneLine">Vollkornnudeln liefern neben Kohlenhydraten auch Ballaststoffe. Linsen bringen Eiweiß und Eisen dazu. Wie viel davon auf deinem Teller landet, hängt von der Menge und der Zubereitung ab.</p>
+<p class="oneLine">Wie viel steckt in deiner Portion? Wähle einen Nährstoff und vergleiche die Lebensmittel.</p>
+<div class="foodJumps"><button type="button" class="link" id="foodListBtn" aria-controls="foodExamples">Lebensmittel ↓</button><button type="button" class="link" id="foodRoutesBtn" aria-controls="foodRoutes">Rechner und Grafiken ↓</button></div>
 <div id="foodFamilies" class="pickRow" role="group" aria-label="Nährstoffgruppe"></div>
 <div id="foodAdvice"></div>
 <div id="foodMetrics" class="pickRow" role="group" aria-label="Nährstoff auswählen"></div>
 <div class="measureHeading"><h3 id="foodHeading"></h3><div id="foodScales" class="pickRow" role="group" aria-label="Bezugsmenge"></div></div>
-<p class="fine">Über die Namen findest du das Produkt, seine Datenquelle und weitere Werte. Ein Strich steht für fehlende Angaben. Vergleiche trockene und gegarte Lebensmittel am besten in den Mengen, die du tatsächlich verwendest.</p>
+<p class="fine" id="foodBasis"></p>
 <div id="foodExamples" aria-live="polite"></div>
 <button type="button" class="link" id="foodShow" aria-expanded="false" aria-controls="foodExamples"></button>
-<div class="guideLinks"><a href="#ernaehrung">Nährstoffe vergleichen</a><a href="#atlas">Lebensmitteldaten</a><a href="#etikett">Etikett prüfen</a><a href="#einstieg/kapitel/gesundheit/grundlagen">Grundlagen der Gesundheit</a></div>
+<h2 id="foodRoutesTitle">Bei Foodie weiterlesen</h2>
+<nav id="foodRoutes" aria-label="Passende Grafiken und Rechner"></nav>
 <h2>Wie viel brauche ich?</h2>
-<p>Die Lebensmittelwerte sind Durchschnittswerte aus dem Bundeslebensmittelschlüssel oder Angaben zum jeweiligen Produkt. Die Auswahl ist keine Rangliste. Bei den Balken steht die volle Länge für den höchsten Wert in dieser Auswahl.</p>
+<p>Eine Portion steht hier für eine übliche Verzehrmenge, etwa 60 g Haferflocken im Müsli. Sie lässt sich je nach Appetit und Mahlzeit anpassen. Für den direkten Vergleich ähnlicher Produkte nimm die Angaben je 100 g oder je 100 ml.</p>
+<p>Die Daten beruhen auf dem Bundeslebensmittelschlüssel, weiteren Nährwerttabellen und Produktangaben. Über den Namen gelangst du zu den Einzelwerten und ihrer Quelle. Ein Strich bedeutet, dass der Wert fehlt.</p>
 <p>Der Bedarf hängt zum Beispiel vom Alter und der Lebenssituation ab. Die <a href="https://www.dge.de/wissenschaft/referenzwerte/">Referenzwerte der DGE</a> helfen dir, Mengen über längere Zeit einzuordnen. Eine einzelne Mahlzeit muss nicht alles abdecken.</p>
 <p class="fine">Zum Nachlesen bei der <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">DGE zu Lebensmittelgruppen</a>, der <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO zur Qualität von Fetten und Kohlenhydraten</a> und der <a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/vitamine-und-mineralstoffe-von-az-5949">Verbraucherzentrale zu Vitaminen und Mineralstoffen</a>.</p>
 </section>

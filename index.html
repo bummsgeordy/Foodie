@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=a69a07719a"><script defer src="foodie.js?v=a69a07719a"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=01f8f27bc0"><script defer src="foodie.js?v=01f8f27bc0"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -561,10 +561,9 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 #main .dataRoutes+.small{margin-top:12px}
 #main .refIndex+.small{margin:8px 0 16px}
 #main .ref.focused{padding-inline:6px}
-/* Acht Hauptziele, auf dem Handy in zwei Reihen mit je vier Links. */
+/* Hauptziele und Fußnavigation */
 header .links{gap:clamp(12px,1.9vw,28px)}
 header .links a{line-height:1.22;text-align:center}
-header.practical .chapters{display:none}
 @media(min-width:761px) and (max-width:1020px){
  header .brand span{display:none}
  header .links{flex:auto;justify-content:space-between}
@@ -581,7 +580,6 @@ header.practical .chapters{display:none}
  .footerNav{display:grid;grid-template-columns:repeat(4,auto);gap:0 6px;justify-content:space-between}
  @media(min-width:590px){header .brand span{display:block}}
  .chapters nav,.chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(3,1fr)}
- #full.practical .chapterRow{display:none}
  #full.practical #back{display:flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:first-child{display:inline-flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) span{flex-basis:100%;padding-bottom:4px;line-height:1.2}
@@ -690,15 +688,27 @@ header.practical .chapters{display:none}
 }
 .planGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0;align-items:start}
 .planChoice label,.planTips summary{font-weight:620;color:var(--ink)}
-.planPick,.planControls,.planSteps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.planPick{margin:5px 0 7px}
-#main #planRecipe{
- appearance:none;display:block;width:100%;min-width:0;max-width:100%;flex:1 1 17rem;
- color:var(--ink);border:1px solid var(--food-control);padding:8px 32px 8px 10px;overflow:hidden;text-overflow:ellipsis;
+.planControls,.planSteps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.planHint{display:flex;align-items:baseline;gap:.25rem .75rem;justify-content:space-between;flex-wrap:wrap;margin:.6rem 0 .25rem}
+.planPick,#planKinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.planCard{margin:0 0 10px}
+#planOpen{font-weight:620;display:inline-flex;align-items:center;min-height:var(--food-hit)}
+.planCard p:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#planPreview{margin-top:0;font-variant-numeric:tabular-nums}
+/* Mobil darf der vollständige Name umbrechen. Der native Auswahldialog bleibt bedienbar. */
+.planSelect{position:relative;overflow:hidden}
+#main #planRecipe{position:absolute;inset:0;width:100%;height:100%;min-width:0;cursor:pointer;opacity:0;overflow:hidden}
+.planSelect:focus-within{outline:3px solid var(--food-focus);outline-offset:3px;border-radius:8px}
+#planName{
+ display:flex;align-items:center;min-height:var(--food-hit);border-radius:8px;
+ color:var(--ink);border:1px solid var(--food-control);padding:8px 32px 8px 10px;line-height:1.38;
  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2310594d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center
 }
-.planGrid button{border:1px solid var(--food-control);border-radius:8px;background:white;min-height:var(--food-hit);min-width:var(--food-hit);font-size:.95rem;font-weight:600}
-#planAdd{flex:1 0 auto;max-width:100%;background:var(--green);color:white;border-color:var(--green);padding:7px 12px}
+.planGrid button{cursor:pointer;border:1px solid var(--food-control);border-radius:8px;background:white;color:var(--green);min-height:var(--food-hit);min-width:var(--food-hit);font-size:.95rem;font-weight:600}
+#planAdd,#planKinds button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#planKinds button{padding:7px 4px;line-height:1.28}
+.planGrid .planPick button{padding:7px;line-height:1.28}
+#planEstimate,#planSaltIdea{margin-top:5px}
 .planGrid button:hover,.planTips summary:hover{text-decoration:underline;text-underline-offset:.2em}
 .planSum{background:#edf5f1;color:var(--green);padding:12px 14px;border-radius:11px}
 .planFigures{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;margin:8px 0;font-size:.92rem;color:var(--body);font-variant-numeric:tabular-nums}
@@ -714,14 +724,150 @@ header.practical .chapters{display:none}
 .planTips summary{cursor:pointer;min-height:var(--food-hit);color:var(--green);padding:9px 0;line-height:1.35}
 .planTips details[open]{margin-bottom:13px}
 .planGrid :is(p,a,span,b){overflow-wrap:anywhere}
+@media(min-width:510px){
+ #planKinds{grid-template-columns:.75fr 1.15fr 1.5fr .85fr}
+}
 @media(min-width:990px){
  .planGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:30px}
- #planRows{grid-area:2/1}
- .planTips{grid-area:2/2}
+ .planChoice{grid-area:1/1/3/2}
+ #planRows{grid-area:3/1}
+ .planTips{grid-area:2/2/4/3}
 }
-body{display:block}</style></head><body><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a></div></nav>
-<div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit">Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a></nav></div></div>
+
+/* Im Alltag zuerst die Aufgabe zeigen, danach die Werkzeuge und die Beispiele. */
+#main .dailyPaths{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#main .dailyPaths a{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;
+ padding:13px 25px 13px 0;background:white;border-radius:0;border-bottom:1px solid var(--line)
+}
+#main .dailyPaths a::after{top:calc(50% - .6em);right:5px}
+#main .dailyPaths .symbol{width:42px;height:42px}
+#main .dailyPaths a:nth-child(2) .symbol{background:#e4f0ef;color:#22645d}
+#main .dailyPaths a:nth-child(3) .symbol{background:#fae9df;color:#914129}
+#main .dailyPaths a:nth-child(4) .symbol{background:#faefce;color:#836015}
+#main .dailyPaths strong{font-size:1.06rem}
+#main .dailyPaths small{margin-top:3px}
+#main .dailyPaths + h2{border:0;padding:0}
+#dailyList,#dailyCook{margin-top:0}
+#main .recipe>div,#main .shop>div{min-width:0}
+#main #ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#main #ratios a{display:grid;align-items:center;padding:7px 4px;hyphens:none;text-wrap:balance}
+#main .ingredients span,#main #steps li{overflow-wrap:anywhere;hyphens:auto}
+.swapJumps{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+.swapJumps button{cursor:pointer;text-align:left;background:none;border:0;color:var(--green);padding:6px 0;font-weight:600;line-height:1.3;font-size:.95rem;min-height:var(--food-hit)}
+.swapJumps button:hover{text-decoration:underline;text-underline-offset:.2em}
+.swapJumps+.shop{margin-top:6px}
+@media(max-width:700px){
+ #main .dailyPaths{grid-template-columns:minmax(0,1fr)}
+ #main .dailyPaths a{padding-block:10px;gap:10px}
+ #main .dailyPaths .symbol{width:35px;height:35px}
+ #main .dailyPaths .symbol svg{width:21px;height:21px}
+ #main .dailyPaths strong{font-size:1rem}
+ #main .dailyPaths small{font-size:.89rem}
+ #main .recipe .switch a{font-size:.92rem}
+ #main #dishes{margin:10px 0 15px}
+ #main #dishes img{height:clamp(54px,16vw,96px)}
+ #main .swapJumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .swapJumps button{font-size:.88rem;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:359px){
+ #main .recipe .switch a{font-size:.84rem}
+ #main .swapJumps{display:flex;gap:0 16px}
+ .planGrid #planKinds button{font-size:.9rem}
+}
+/* Drei Wissenszweige und der grafische Einstieg bleiben auf jeder Seite am selben Ort. */
+#full .chapterRow,#full .chapters{display:block}
+#full .chapters nav{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(8rem, .68fr);
+ gap:0;align-items:stretch;min-height:44px
+}
+#full .chapters a{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;
+ line-height:1.2;font-size:clamp(.86rem,1.42vw,.98rem);padding:5px 3px;min-height:44px;
+ color:#354856;text-decoration:none;box-shadow:none;background:transparent
+}
+#full .chapters svg{
+ flex:none;display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;
+ stroke-linecap:round;stroke-linejoin:round;color:#226451
+}
+#full .chapters a:nth-child(2) svg{color:#a44930}
+#full .chapters a:nth-child(3) svg{color:#216862}
+#full .chapters #graphLink svg{color:#3f6284}
+#full .chapters a:is(:hover,[aria-current]){
+ background:#f0f6f4;color:#104e43;box-shadow:inset 0 -3px var(--green)
+}
+#full .chapters #graphLink{border-left:1px solid var(--line);font-weight:655}
+#full .chapters a:not(:first-child,:last-child)::before{
+ content:"";width:20px;height:1px;position:absolute;inset:auto auto auto -10px;background:#c4d4d0
+}
+#full .chapters a[aria-current]::before,#full .chapters [aria-current]+a::before{visibility:hidden}
+#compact[data-path] #shortcuts{display:none}
+#compact .line #miniProof::before{display:none}
+#compact .line #miniProof{color:var(--green);font-size:.84rem;margin:0}
+#compact[data-path] #context{min-width:0;flex:1;display:block;margin:0;line-height:1.3;min-height:0;
+ padding:10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem}
+#compact[data-path] .line{gap:7px;padding:0 10px}
+#compact[data-path] .line .previous{font-size:0;min-width:30px}
+#compact[data-path] .line .previous::before{content:'←';font-size:1.2rem}
+@media(min-width:761px) and (max-width:970px){
+ #full .chapters nav{grid-template-columns:1.3fr .87fr 1.3fr .8fr}
+ #full .chapters a{font-size:.83rem}
+}
+@media(max-width:760px){
+ #full>nav:first-child{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 6px}
+ #full .brand{grid-column:1;grid-row:1}
+ #full .brand svg{width:26px;height:26px}
+ #full .chapters nav,#full .chapterRow:has(.previous:not([hidden])) .chapters nav{
+  grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:6px;max-width:none;min-height:0}
+ #full .chapters a{flex-direction:column;gap:3px;min-height:51px;font-size:clamp(.71rem,3.18vw,.87rem);padding:5px 0}
+ #full .chapters svg{width:18px;height:18px}
+ #full .chapters a:not(:first-child,:last-child)::before{width:15px;left:-7px;top:15px}
+ #full .chapters a span{display:none}
+ #full .chapters a .short{display:block}
+ #full:not(.flat) .chapterRow>.previous{display:none}
+ #full:not(.flat):not(.practical) #back:has(.previous:not([hidden])){display:flex}
+ #full:not(.flat) #back{min-height:0;padding:0 12px}
+ #full:not(.flat) #back .previous{min-height:34px}
+ #full:not(.flat) #trail a,#full:not(.flat) #trail span{font-size:.79rem;min-height:0}
+ #full:not(.flat) #trail a{min-height:32px}
+ #full:not(.flat) #trail a:first-child:has(+a){display:none}
+ #full .subnav span{display:none}
+ #full .subnav a{min-height:37px;padding-block:4px}
+ #full .subnav [data-topic=grundlagen]{min-height:35px}
+ #full .subnav b{font-size:clamp(.78rem,3.52vw,.88rem)}
+ #full .links a{min-width:0}
+ #compact[data-book] .line #context{display:none}
+}
+@media(max-width:360px){
+ #compact[data-path] .line{gap:4px;padding-inline:6px}
+ #compact[data-path] .line :is(#miniProof,#expand){font-size:.77rem}
+ #full .links a:not([aria-label]){font-size:.77rem}
+}
+@media(max-height:520px) and (max-width:1024px){
+ #full .chapters a{flex-direction:row;min-height:35px}
+ #full .chapters svg{display:none}
+}
+@media print{#full{display:none!important}}
+
+.sourceDoor{
+ display:grid;grid-template-columns:clamp(72px,17vw,160px) minmax(0,1fr) auto;
+ gap:clamp(10px,2vw,20px);padding:12px;align-items:center;
+ color:var(--body);font-size:.92rem;line-height:1.4;background:#f3f7f6;
+ border:1px solid #d9e7e2;border-radius:12px;text-decoration:none;margin:1rem 0
+}
+.sourceDoor img{width:100%;height:auto;aspect-ratio:1.42;object-fit:cover;border-radius:8px}
+.sourceDoor :is(strong,small){display:block;color:var(--green)}
+.sourceDoor strong{font-size:1.14rem;margin:2px 0}
+.sourceDoor b{font-size:1.5rem;color:var(--green)}
+@media(max-width:440px){
+ .sourceDoor{grid-template-columns:64px minmax(0,1fr);font-size:.87rem}
+ .sourceDoor b{display:none}
+ .sourceDoor strong{font-size:1rem}
+ .sourceDoor strong::after{content:" →"}
+}
+body{display:block}</style></head><body><header id="full" data-section="start">
+<nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a></div></nav>
+<div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Themen und Grafiken"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg>Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a id="graphLink" href="./#kapitel/grafiken" data-route="grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"></path></svg>Grafiken</a></nav></div></div>
 
 
 </header><main id="main"><article data-view="start">
@@ -744,7 +890,7 @@ body{display:block}</style></head><body><header id="full">
 <a data-live="atlas" href="./daten.html"><strong>Lebensmitteldaten</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
 <p class="projectLinks"><a data-live="autor" href="./ueber.html">Über Foodie</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a data-live="quellen" href="./quellen.html">Daten und Rechenwege</a></p>
 </article></main><footer>
-<div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a></div>
+<div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a></div>
 <div class="footerInfo"><div>
 <strong>Direkt zum Beispiel</strong>
 <a href="./#kapitel/alltag/planen" data-route="alltag/planen">Mahlzeiten planen</a>

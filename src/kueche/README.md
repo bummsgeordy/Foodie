@@ -2,6 +2,12 @@
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
+## Finden, einkaufen und weiterkochen
+
+- Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Auf kleinen Bildschirmen können häufige Filter direkt über der Liste zu- und abgeschaltet werden. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende.
+- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Ablauf, Varianten, Zutaten und Nährwerten. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
+- Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
+
 ## Varianten und Vergleich
 
 - In `varianten.js` stehen die Alternativen pro Rezept und die Änderungen an Anleitung, Garzeit und Allergenen. Gruppen beziehen sich auf die ursprünglichen Zutaten im selben Schritt. Separat hinzugefügte Lebensmittel bleiben unverändert. Ein einzelner Tausch behält das aktuelle Gewicht pro Portion bei. Der Reis-Quinoa-Mix teilt die Trockenmenge beim Wechsel je zur Hälfte auf.

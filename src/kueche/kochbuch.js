@@ -57,7 +57,7 @@ function totals(rec,k){
 const current=k=>totals(recipe,k).bowl;
 // Grundrezepte und geänderte Varianten immer pro Person rechnen. Lücken sind keine Nullwerte.
 function balancePortion(r){
- const portion={id:r.id,title:r.name};
+ const portion={id:r.id,title:r.name,type:r.type,time:r.time};
  for(const k of ['protein','kcal','salt']){
   const sum=totals(r.nodes,k).bowl;
   portion[k]=sum.incomplete?null:sum.value;
@@ -104,26 +104,79 @@ filterToggle.onclick=()=>{
  const open=filterToggle.getAttribute('aria-expanded')!=='true';
  filterToggle.setAttribute('aria-expanded',String(open));$('filters').classList.toggle('expanded',open);
 };
+// Suchbegriffe, Schnellfilter und die vollständige Auswahl verwenden denselben Zustand.
+const filters=['query','type','focus','time'];
+function filter(key,value){
+ if(key==='device')device=value;
+ else $(key).value=value;
+ list();
+}
+$('quick').onclick=e=>{
+ const b=e.target.closest('button');
+ if(b)filter(b.dataset.choiceFilter,b.getAttribute('aria-pressed')==='true'?'':b.value);
+};
+$('active').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const i=[...$('active').children].indexOf(b);
+ filter(b.dataset.removeFilter,'');
+ const visible=[...$('active').children].filter(item=>item.offsetWidth);
+ (visible[i]||visible.at(-1)||(filterToggle.offsetWidth?filterToggle:$('query'))).focus({preventScroll:true});
+};
 function list(){
  const q=norm($('query').value.trim()),type=$('type').value,focus=$('focus').value,max=+$('time').value;
+ const selections={time:$('time').value,type,device,focus};
  for(const b of $('device').children)b.setAttribute('aria-pressed',String(b.dataset.device===device));
- const nFilters=[type,device,focus,max].filter(Boolean).length;
- filterToggle.textContent=nFilters?'Filter ('+nFilters+')':'Filter';
+ const quick=new Set();
+ for(const b of $('quick').children){
+  const on=selections[b.dataset.choiceFilter]===b.value;
+  b.setAttribute('aria-pressed',String(on));
+  if(on)quick.add(b.dataset.choiceFilter);
+ }
+ const selected=Object.entries(selections).filter(([,val])=>val);
+ filterToggle.querySelector('span').textContent=selected.length?'Filter ('+selected.length+')':'Filter';
  const found=recipes.filter((r,i)=>(!max||r.time<=max)&&(!type||r.type.includes(type))&&(!device||r.devices.includes(device))&&(!focus||r.focus===focus)&&q.split(/\s+/).every(w=>lookup[i].includes(w)));
- $('match').hidden=!q&&!nFilters;
- $('listHeading').textContent=$('match').hidden?'Alle '+recipes.length+' Rezepte':'Gefilterte Rezepte';
- $('results').textContent=found.length+' von '+recipes.length+' Rezepten';
- $('list').innerHTML=found.map(r=>{
-  const val=summarize(r.nodes.flatMap(n=>n.add),r.key);
+ $('match').hidden=!q&&!selected.length;
+ $('match').classList.toggle('onlyQuick',!q&&selected.length===quick.size);
+ $('active').innerHTML=selected.map(([key,val])=>{
+  const label=key==='time'?'Bis '+val+' Min.':val;
+  return `<button type="button" data-remove-filter="${key}" data-quick="${quick.has(key)}" aria-label="Filter entfernen · ${safe(label)}">${safe(label)} <span aria-hidden="true">×</span></button>`;
+ }).join('');
+ $('listHeading').textContent=$('match').hidden?'Alle '+recipes.length+' Rezepte':found.length===1?'1 Rezept':found.length+' Rezepte';
+ const sort=$('sort').value;
+ // Vergleichbare Grundrezepte. Preisänderungen in einem Einzelrezept bleiben dort.
+ const rows=found.map(r=>{
+  const k=['protein','salt'].includes(sort)?sort:r.key;
+  const items=r.nodes.flatMap(n=>n.add);
+  const sum=summarize(items,k),amounts=items.map(([id,m])=>{
+   const rate=defaultPrice(id);
+   return Number.isFinite(rate)?rate*m/1000:null;
+  });
+  const price=amounts.includes(null)?null:amounts.reduce((a,b)=>a+b,0);
+  const value=sort==='price'?price:sort==='time'?r.time:sum.incomplete?null:sum.value;
+  return {r,price,sum,k,value};
+ });
+ if(sort==='name')rows.sort((a,b)=>a.r.name.localeCompare(b.r.name,'de'));
+ else if(sort)rows.sort((a,b)=>{
+  if(a.value==null||b.value==null)return Number(a.value==null)-Number(b.value==null);
+  return (a.value-b.value)*(sort==='protein'?-1:1);
+ });
+ $('list').innerHTML=rows.map(({r,sum,k,price})=>{
+  const stats=[sum.display+' '+rules[k][0],label(price,'price')];
+  if(sort==='price')stats.reverse();
   return `<a class="kbCard" href="#kochbuch/${r.id}"><span>${art(r.nodes[5].icon)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
-  <span>${r.idea}</span><small>Grundrezept · ${val.display} ${r.focus} je Portion</small></span><i aria-hidden="true">›</i></a>`;
- }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Probiere einen anderen Filter.</p>';
+  <small>${stats.join(' · ')} je Portion</small></span><i aria-hidden="true">›</i></a>`;
+ }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
 }
-const filters=['query','type','focus','time'];
-for(const id of filters)$(id).oninput=list;
-$('clear').onclick=()=>{device='';for(const id of filters)$(id).value='';list();$('query').focus()};
+for(const id of [...filters,'sort'])$(id).oninput=list;
+$('clear').onclick=()=>{device='';for(const id of filters)$(id).value='';list();$('query').focus({preventScroll:true})};
+function showCooking(){
+ const open=[...sessions].filter(([,s])=>s.since!==null&&s.done.length<s.recipe.length);
+ $('resume').hidden=!open.length;
+ $('resume').innerHTML=open.map(([url,s])=>`<a href="${safe(url)}"><strong>Weiterkochen · ${safe(s.heading)}</strong><small>${s.serves} ${s.serves===1?'Portion':'Portionen'} · ${s.done.length} von ${s.recipe.length} Schritten erledigt →</small></a>`).join('');
+}
 const sheet=$('sheet'),stove=$('stove');
-const initial=r=>({recipe:clone(r.nodes),serves:2,metric:r.key,overrides:{},checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
+const initial=r=>({recipe:clone(r.nodes),serves:2,metric:r.key,overrides:{},onlyOpen:false,checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
 function save(){
  if(session)Object.assign(session,{recipe,metric,serves,overrides,lastMetric,step:chosenStep});
 }
@@ -153,7 +206,7 @@ window.cookVisit=(id,part)=>{
  if(id!=='kochbuch')return;
  dish=recipes.find(r=>r.id===part);
  $('index').hidden=!!dish;$('page').hidden=!dish;
- if(!dish){list();return}
+ if(!dish){showCooking();list();return}
  window.cookTitle=dish.name;
  const [,,prod,quantity]=foodLocation.hash.slice(1).split('/');
  const addr=foodLocation.hash;
@@ -316,12 +369,54 @@ function drawIngredients(){
   return `<li><label><input type="checkbox" data-food="${id}" value="${total}" ${session.checked.has(id)?'checked':''}>
    <span>${safe(titleOf(rows[0]))}</span> <b>${total}</b>${parts}</label></li>`;
  }).join('');
+ updateShopping();
 }
+function updateShopping(){
+ const items=[...$('ingredients').children];
+ const open=items.length-session.checked.size;
+ $('openCount').textContent=open?open+' von '+items.length+' noch offen':'Alle Zutaten abgehakt';
+ $('onlyOpen').setAttribute('aria-pressed',String(!!session.onlyOpen));
+ for(const item of items)item.hidden=!!session.onlyOpen&&item.querySelector('input').checked;
+}
+$('onlyOpen').onclick=()=>{
+ session.onlyOpen=!session.onlyOpen;
+ updateShopping();
+};
 $('ingredients').onchange=({target:box})=>{
  const id=box.dataset.food;
+ const refocus=session.onlyOpen&&document.activeElement===box;
+ const index=refocus?[...$('ingredients').querySelectorAll('li:not([hidden]) input')].indexOf(box):0;
  if(box.checked)session.checked.set(id,box.value);else session.checked.delete(id);
+ updateShopping();
+ if(refocus){
+  const remaining=$('ingredients').querySelectorAll('li:not([hidden]) input');
+  (remaining[index]||remaining[index-1]||$('onlyOpen')).focus({preventScroll:true});
+ }
 };
-$('showIngredients').onclick=()=>window.foodReveal($('ingredientsTitle'));
+
+// Die kompakte Sprungzeile bezieht sich nur auf dieses Rezept und ergänzt den Seitenkopf.
+const sections=[...$('jump').children];
+function markSection(){
+ if(!session||!$('jump').offsetHeight)return;
+ const line=$('jump').getBoundingClientRect().bottom+24;
+ const active=sections.filter(b=>$(b.dataset.section).getBoundingClientRect().top<=line).at(-1)||sections[0];
+ for(const b of sections){
+  if((b===active)!==b.hasAttribute('aria-current')){
+   if(b===active)b.setAttribute('aria-current','location');
+   else b.removeAttribute('aria-current');
+  }
+ }
+}
+function jumpTo(part){
+ window.foodReveal($(part),$('jump').offsetHeight);
+ markSection();
+}
+for(const button of sections)button.onclick=()=>jumpTo(button.dataset.section);
+$('readout').onclick=()=>jumpTo('goal');
+$('showVariants').onclick=()=>jumpTo('choices');
+$('showIngredients').onclick=()=>jumpTo('basket');
+window.addEventListener('scroll',markSection,{passive:true});
+window.addEventListener('resize',markSection);
 function sources(){
  const ids=[...new Set(recipe.flatMap(n=>n.add.map(r=>r[0])))];
  $('sources').innerHTML=ids.map(id=>{
@@ -342,6 +437,10 @@ function draw(){
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';
  $('transfer').hidden=!session.transfer;$('transfer').textContent=session.transfer;
  drawGoal();drawChoices();renderFlow();drawIngredients();
+ session.heading=window.cookTitle;
+ $('idea').textContent=JSON.stringify(recipe)===JSON.stringify(dish.nodes)?dish.idea:'';
+ $('idea').hidden=!$('idea').textContent;
+ $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
  $('breakTitle').textContent=rules[metric][0]+' nach Zutat';
  const rows=recipe.flatMap(n=>n.add.map(row=>({name:titleOf(row),value:contribution(row,metric),step:n.title})));
@@ -349,7 +448,7 @@ function draw(){
  .map(n=>`<p><span>${safe(n.name)}<small>${n.step}</small></span><b>${label(n.value)}</b></p>`).join('')+
  '<small>Je Portion. Teil bedeutet, dass mindestens eine Angabe fehlt. * Näherung im Klimamodell.</small>';
  $('cook').textContent=session.done.length===recipe.length?'Kochmodus ✓':session.since!=null||session.done.length||recipe[chosenStep].minute>0||Object.keys(session.timers).length?'Weiterkochen':'Kochmodus starten';
- sources();
+ sources();markSection();
 }
 let submit;
 function openSheet(title,tag,content,button,action){
@@ -488,7 +587,7 @@ $('allFacts').onclick=e=>{
  if(!b)return;
  metric=b.dataset.k;draw();
  ($('metric').hidden?$('modes'):$('metric')).querySelector('[aria-pressed=true]').focus({preventScroll:true});
- $('goal').scrollIntoView({block:'nearest'});
+ if($('jump').offsetHeight)jumpTo('goal');else $('goal').scrollIntoView({block:'nearest'});
 };
 $('try').onclick=switchFood;
 $('edit').onclick=editGoal;

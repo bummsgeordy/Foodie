@@ -2,14 +2,14 @@
  // Die erste Auswahl zeigt typische Lebensmittel zum jeweiligen Thema.
  // Weitere Lebensmittel kommen ausschließlich aus der gemeinsamen Datentabelle.
  const families=[
-  ['Kohlenhydrate',['kh','b','sugar'],[37914,38110,38113,37922,37919,38587,41008,38147,8,19],
-   'Wie viel Vollkorn steckt darin?',
-   ['Vollkornbrot, Haferflocken und Vollkornnudeln liefern Stärke und Ballaststoffe. Beim Brot verrät die Zutatenliste mehr als die Farbe. Vergleiche die ersten Zutaten und den Ballaststoffgehalt.',
-    'Kartoffeln, Bohnen und Obst bringen andere Nährstoffe mit. Im ganzen Apfel stecken auch Ballaststoffe. „Zucker gesamt“ umfasst den natürlichen Zucker im Obst ebenso wie zugesetzten Zucker. Den Unterschied klärt die <a href="#etikett">Zutatenliste</a>.']],
-  ['Eiweiß',['p','b','s','f'],[41008,40096,42409,37935,6,7,1,8,38285,38141,38867,38440],
-   'Welche Eiweißquelle passt zur Mahlzeit?',
-   ['Linsen in der Sauce, Bohnen im Salat oder Tofu in der Pfanne liefern Eiweiß. Hülsenfrüchte und Getreide ergänzen einander bei den unentbehrlichen Aminosäuren. Ein Beispiel ist Linsensuppe mit Vollkornbrot.',
-    'Auch Quark, Ei, Fisch und Fleisch liefern Eiweiß. Bei Aufschnitt oder Räuchertofu lohnt sich ein Blick auf Salz und gesättigte Fette. Vergleiche erst die Portion, dann die <a href="#vergleich">gleiche Menge Eiweiß</a>.']],
+  ['Kohlenhydrate',['kh','b','sugar'],[...foodQuality.carbs.map(x=>x.id),38110,38113,38587,41008,8,19],
+   'Welche Kohlenhydrate lassen den Blutzucker weniger steigen?',
+   ['<strong>Auf die Struktur kommt es an.</strong> Bevorzuge ballaststoffreiche Quellen wie Vollkorn und Hülsenfrüchte. Ihre Stärke besteht aus langen Zuckerketten. Auch weißer Reis liefert diese komplexen Kohlenhydrate. Sein GI kann trotzdem hoch sein, denn Verarbeitung und Garzeit beeinflussen, wie schnell Stärke verdaut wird.',
+    '<strong>Der glykämische Index (GI)</strong> vergleicht den Blutzuckeranstieg bei gleicher Menge verfügbarer Kohlenhydrate. Die glykämische Last (GL) berücksichtigt zusätzlich, wie viele davon in deiner Portion stecken.']],
+  ['Eiweiß',['p','b','s','f'],[41008,40096,42409,37935,6,7,1,8,38285,38141,38867,38440,40199,38575,38917,38110],
+   'Welche Eiweißquellen ergänzen sich?',
+   ['<strong>Eiweiß besteht aus Aminosäuren.</strong> Neun davon müssen wir mit der Nahrung aufnehmen. Getreide liefert im Verhältnis oft wenig Lysin. Hülsenfrüchte steuern davon mehr bei. Dafür können Getreideprodukte das Muster der Hülsenfrüchte ergänzen.',
+    '<strong>Probier Bulgur mit Linsen.</strong> Zusammen liefern beide die unentbehrlichen Bausteine in einem ausgewogeneren Verhältnis. Auch unterschiedliche Eiweißquellen über den Tag tragen dazu bei. Wie gut dein Körper das Eiweiß verdaut und aufnimmt, ist eine eigene Frage.']],
   ['Fette',['fat','f','mono','poly','ala','epa','dha'],[38746,38435,38230,38232,38563,38559,38440,38277,41981,15],
    'Welche Fette überwiegen?',
    ['Welche Fette man gegeneinander austauscht, zählt. Rapsöl im Dressing oder Nüsse im Müsli bringen ungesättigte Fettsäuren mit. Käse und manche Produkte auf Kokosfettbasis liefern vergleichsweise viele gesättigte Fettsäuren.',
@@ -32,26 +32,97 @@
  const label=k=>labels[k]||specs[k][0];
  let family=0,metric='kh',uniform=false,all=false;
  const choices=(key,items,active)=>items.map(([id,text])=>`<button type="button" data-${key}="${id}" aria-pressed="${active===id}">${text}</button>`).join('');
+ const refs={
+  oats:'https://pubmed.ncbi.nlm.nih.gov/26330200/',
+  amount:'https://glycemicindex.com/faqs/',
+  gl:'https://glycemicindex.com/2008/08/gi-symbol-news-with-alan-barclay-14/',
+  dge:'https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/',
+  fao:'https://www.fao.org/4/i3124e/i3124e.pdf#page=38'
+ };
+ const carbNames={37914:'Haferbrei aus Flocken',37922:'Vollkornspaghetti',37919:'Weißer Reis',45370:'Kidneybohnen',45895:'Kichererbsen'};
+ const staple=q=>!!carbNames[q?.id];
+ const badges=['niedrig','mittel','hoch'];
+ const byCarbs=(a,b)=>{
+  const x=foodQuality.carb(a),y=foodQuality.carb(b);
+  if(staple(x)!==staple(y))return staple(x)?-1:1;
+  if(x&&y)return foodQuality.carbs.indexOf(x)-foodQuality.carbs.indexOf(y);
+  return x?-1:y?1:short(a).localeCompare(short(b),'de');
+ };
+ const withQuery=(path,key,id)=>{
+  const u=urlOf('#'+path);
+  u.searchParams.set(key,id);
+  return u.href;
+ };
+ const glLink=id=>withQuery('abnehmen/portion','lebensmittel',id);
+ const aaLink=id=>withQuery('mix','profil',id);
+ const extra=(href,text)=>`<a class="sourceJump" href="${href}">${text} <span aria-hidden="true">→</span></a>`;
+ const reasoning=()=>family===0?`<p><strong>Zum Frühstück</strong> sind kernige Haferflocken oft günstiger als Instantbrei. Unser Beispiel für Haferbrei hat einen niedrigen GI von 55. Bei 60 g trockenen Flocken liegt die GL bei etwa ${F(foodQuality.carb(find(37914)).gl,0)} und damit im mittleren Bereich. Eine niedrige GL bei üblicher Portion bieten hier zum Beispiel Kidneybohnen und Kichererbsen.</p>
+ ${extra(glLink(37914),'Haferportion im GL-Rechner ändern')}
+ <p class="fine">Zum Nachlesen · ${link(refs.oats,'Hafer und Verarbeitung')} · ${link('https://www.who.int/news-room/fact-sheets/detail/healthy-diet','WHO zur Auswahl')} · ${link(refs.amount,'GI und GL')} · ${link(foodQuality.carb(find(37914)).source,'GI-Tabelle')} · ${link(refs.gl,'GL-Bereiche')}</p>`:
+ family===1?`${extra(aaLink(38917),'Bulgur und Linsen im Profilvergleich')}
+ <p class="fine">Zum Nachlesen · ${link(refs.dge,'DGE zu Aminosäuren')} · ${link(refs.fao,'Vergleichsmuster der FAO')}</p>`:'';
+ function qualityRow(f,main){
+  const q=foodQuality.carb(f),p=foodQuality.protein(f);
+  const served=metric==='kh'&&q?q.portion:f.m,m=uniform?100:served;
+  const name=metric==='kh'&&q?carbNames[f.id]||q.name:short(f);
+  const unit=m+' '+f.unit;
+  const measure=uniform||!q||metric!=='kh'?unit:unit+' · '+q.kind;
+  let info;
+  if(metric==='kh'&&q){
+   const band=foodQuality.glBand(q.gl);
+   info=`<div class="qPairs"><span>${value(f,'b',served)} Ballaststoffe</span><span>GI ${q.gi}</span><strong>GL ${F(q.gl,1)} · ${badges[band]}</strong></div>
+    ${extra(glLink(f.id),'Portion ändern')}`;
+  }else if(metric==='p'&&p){
+   const score=aaPercent(p.score,1)+' %';
+   const lim=({'Met + Cys':'Methionin + Cystein','Phe + Tyr':'Phenylalanin + Tyrosin'})[p.lim]||p.lim;
+   info=`<div class="qPairs"><strong>${score} des Musters</strong><span>${p.score<100?'Knappster Anteil · '+lim:'Alle neun Gruppen erreicht'}</span></div>`+
+    (p.partner?extra(aaLink(f.id),'Mit '+p.partner.m+' '+p.partner.unit+' '+short(p.partner)+' · zusammen '+aaPercent(p.mixed,1)+'\u00a0%'):extra(aaLink(f.id),'Aminosäuren ansehen'));
+  }else return `<div class="foodLine">${chip(f,name,m)}<small>${unit}</small><b>${main}</b></div>`;
+  return `<div class="qualityRow${metric==='p'&&p?.partner?' complement':''}">
+   <div>${chip(f,name,m)}<span>${measure}</span><b>${main}</b></div>
+   ${uniform&&metric==='kh'?'<small>Ballaststoffe und GL für '+served+' '+f.unit+' '+q.kind+'</small>':uniform&&p?.partner?'<small>Für die Kombination · '+served+' '+f.unit+'</small>':''}
+   ${info}</div>`;
+ }
+ const hints={
+  kh:'Zuerst die stärkehaltigen Lebensmittel mit niedriger GL je üblicher Portion, dann die mit mittlerer und höherer GL. In derselben Gruppe stehen mehr Ballaststoffe vorn. Niedrig bedeutet hier eine GL bis 10, hoch ab 20.',
+  p:'Sortiert nach dem Aminosäurenscore. Er vergleicht den knappsten Baustein je Gramm Eiweiß mit dem FAO-Muster. 100 % heißt, dass alle Gruppen das Muster erreichen. Ein höherer Wert bietet nicht automatisch einen weiteren Vorteil. Unter 100 % zeigen wir eine passende Ergänzung für die Beispielportionen.'
+ };
+ function listFood(ids){
+  const size=f=>uniform?100:f.m;
+  const amount=f=>calc(f,metric,size(f));
+  const rows=all?[...foods]:ids.map(find);
+  const quality=metric==='kh'||metric==='p';
+  if(quality)rows.sort(metric==='p'?foodQuality.byProtein:byCarbs);
+  else if(all)rows.sort((a,b)=>(amount(b)??-1)-(amount(a)??-1));
+  const max=Math.max(...rows.map(f=>amount(f)??0));
+  $('foodExamples').classList.toggle('byQuality',quality);
+  const seen=new Set();
+  $('foodExamples').innerHTML=rows.map(f=>{
+   const m=size(f),v=amount(f);
+   const main=v==null?'<span aria-label="Keine Angabe">–</span>':value(f,metric,m);
+   if(quality){
+    const c=foodQuality.carb(f),p=foodQuality.protein(f);
+    const group=metric==='kh'?(staple(c)?'Stärkereiche Lebensmittel':c?'Weitere Beispiele mit GI':'Ohne passenden GI · nur Mengen'):p?'Mit Aminosäurenprofil':'Ohne belastbares Profil · nur Mengen';
+    const title=seen.has(group)?'':`<h4>${group}</h4>`;
+    seen.add(group);
+    return title+qualityRow(f,main);
+   }
+   return `<div class="foodLine">${chip(f,short(f),m)}<small>${m} ${f.unit}</small>
+    <b>${main}</b><i aria-hidden="true">${max&&v!=null?'<i style="width:'+100*v/max+'%"></i>':''}</i></div>`
+  }).join('');
+  $('foodBasis').textContent=(quality?hints[metric]:'Längere Balken zeigen größere Mengen. Der Balken sagt nur etwas über den Gehalt aus.')+' '+(uniform?
+   'Je 100 g oder 100 ml kannst du Produkte direkt vergleichen. Die Einordnung bezieht sich weiter auf die übliche Portion.':'Die Mengen entsprechen üblichen Beispielportionen und können je nach Mahlzeit variieren.');
+  $('foodShow').textContent=all?'Zurück zu den Beispielen':'Alle '+foods.length+' Lebensmittel anzeigen';
+  $('foodShow').setAttribute('aria-expanded',String(all));
+ }
  function foodsView(){
   const [,keys,ids,question,tips]=families[family];
   $('foodFamilies').innerHTML=choices('family',families.map(([n],i)=>[i,n]),family);
-  $('foodAdvice').innerHTML='<h2>'+question+'</h2><div class="foodTips">'+tips.map(t=>'<p>'+t+'</p>').join('')+'</div>';
+  $('foodAdvice').innerHTML='<h2>'+question+'</h2><div class="foodTips">'+tips.map(t=>'<p>'+t+'</p>').join('')+'</div>'+reasoning();
   $('foodMetrics').innerHTML=choices('metric',keys.map(k=>[k,label(k)]),metric);
-  $('foodHeading').textContent=label(metric)+(uniform?' je 100 g oder 100 ml':' je Beispielportion');
+  $('foodHeading').textContent=label(metric)+(uniform?' je 100 g oder 100 ml':' je Portion');
   $('foodScales').innerHTML=choices('uniform',[[0,'Portion'],[1,'100 g / ml']],+uniform);
-  const size=f=>uniform?100:f.m;
-  const amount=f=>calc(f,metric,size(f));
-  const others=foods.filter(f=>!ids.includes(f.id)&&amount(f)!=null);
-  const rows=all?[...foods].sort((a,b)=>(amount(b)??-1)-(amount(a)??-1)):ids.map(find);
-  const max=Math.max(...rows.map(f=>amount(f)??0));
-  $('foodExamples').innerHTML=rows.map(f=>{
-   const m=size(f),v=amount(f);
-   return `<div class="foodLine">${chip(f,short(f),m)}<small>${m} ${f.unit}</small>
-    <b>${v==null?'<span aria-label="Keine Angabe">–</span>':value(f,metric,m)}</b>
-    <i aria-hidden="true">${max&&v!=null?'<i style="width:'+100*v/max+'%"></i>':''}</i></div>`
-  }).join('');
-  $('foodShow').textContent=all?'Zurück zu den Beispielen':'Alle '+foods.length+' Lebensmittel anzeigen ('+others.length+' weitere mit Wert)';
-  $('foodShow').setAttribute('aria-expanded',String(all));
+  listFood(ids);
  }
  $('naehrstoffquellen').addEventListener('click',event=>{
   const btn=event.target.closest('button');

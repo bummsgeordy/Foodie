@@ -14,7 +14,7 @@ const raw=read('foodie.in').replace('<!-- Vertiefung -->',()=>read('src/vertiefu
 const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
- .replace('/* Erweiterungen */',()=>read('erweiterung.js'))
+ .replace('/* Erweiterungen */',()=>read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
@@ -27,7 +27,7 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
-const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css');
+const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/navigation.css');
 const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))

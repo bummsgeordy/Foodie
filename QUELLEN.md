@@ -6,6 +6,8 @@
 
 ## Kapitel, Rechenbeispiele und Vertiefungen · 20. Dezember 2026
 
+[Gute Nährstoffquellen](src/qualitaet.md) führt die Studien zu Hafer und glykämischem Index, Portionsbeispiele, das Aminosäurenmuster der FAO und Grenzen der Vergleichbarkeit zusammen.
+
 - Die [DGE-Referenzwerte](https://www.dge.de/wissenschaft/referenzwerte/) und die [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) geben Orientierung für die Lebensmittelauswahl. Für die Beispiele zu den Vitaminen und Mineralstoffen dienen die [Übersicht der Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/vitamine-und-mineralstoffe-von-az-5949) und die DGE zu [Biotin](https://www.dge.de/wissenschaft/referenzwerte/biotin/), [Eisen](https://www.dge.de/wissenschaft/referenzwerte/eisen/), [Selen](https://www.dge.de/gesunde-ernaehrung/faq/selen/) und [Fluorid](https://www.dge.de/wissenschaft/referenzwerte/fluorid/). Die Portionswerte selbst kommen aus den unten dokumentierten Lebensmitteldaten.
 - Die Gleichungen für Ruheenergie und die Beispiele zur Bewegung stehen in den [DGE-Fragen 6 bis 9](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/). Die Hervorhebung der US-Planungsspanne drückt eine persönliche Präferenz aus, keine Überlegenheit gegenüber DGE oder EFSA.
 - Die [Deutsche Diabetes-Hilfe](https://www.diabetesde.org/ernaehre-mich-diabetes) und [diabinfo](https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html) bieten vertiefende Informationen zur Ernährung bei Diabetes.

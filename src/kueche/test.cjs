@@ -118,9 +118,40 @@ for(const w of [320,390,1024]){
  await go('alltag-kochbuch.html#burger-rind');await tap('#kb-plus');await tap('#kb-shop');assert.equal(await p.inputValue('#dishPick'),'2');assert.equal(await p.inputValue('#dishPeople'),'3');
  await tap('#dishFlow a');await check('#kb-serves',/3/);await check('#kochbuch h1',/Rind/);
  await tap('#kb-page .kbTools a');await p.fill('#kb-query','Hoisin');assert.equal(await p.locator('.kbCard').count(),1);
- await tap('#kb-clear');await check('#kb-results',/34 von 34/);
+ await tap('#kb-clear');await check('#kb-listHeading',/Alle 34 Rezepte/);assert.equal(await p.locator('.kbCard').count(),34);
  console.log('Bedienung',w,'OK')
 }
+// Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
+await size(320,800);await go('alltag-kochbuch.html');
+for(const key of ['time','type'])await tap('#kb-quick [data-choice-filter="'+key+'"]');
+await p.selectOption('#kb-sort','time');
+const times=await p.locator('.kbCard small:first-child').evaluateAll(all=>all.map(e=>parseInt(e.textContent,10)));
+assert(times.length>1&&times.every(t=>t<=20));
+assert.deepEqual(times,times.slice().sort((a,b)=>a-b));
+assert.equal(await p.inputValue('#kb-type'),'Frühstück');
+await tap('#kb-filterToggle');await tap('#kb-clear');await tap('#kb-filterToggle');
+await p.selectOption('#kb-sort','price');
+const prices=await p.locator('.kbCard small:last-child').evaluateAll(all=>all.map(e=>parseFloat(e.textContent.replace(',','.'))));
+assert.equal(prices.length,34);assert(prices.every(Number.isFinite));
+assert.deepEqual(prices,prices.slice().sort((a,b)=>a-b));
+await go('alltag-kochbuch.html#sesam');
+const jump=async part=>{
+ const selector='#kb-jump [data-section="'+part+'"]';
+ await tap(selector);
+ await p.waitForSelector(selector+'[aria-current="location"]',{timeout:2400});
+ const offset=await p.evaluate(part=>document.getElementById('kb-'+part).getBoundingClientRect().top-document.getElementById('kb-jump').getBoundingClientRect().bottom,part);
+ assert(offset>=-1&&offset<40,part+' Abstand '+offset);
+};
+await jump('basket');await tap('#kb-ingredients input');await tap('#kb-onlyOpen');
+assert.equal(await p.locator('#kb-ingredients li[hidden]').count(),1);
+await check('#kb-openCount',/11 von 12/);
+await jump('goal');await tap('#kb-metric [data-metric="protein"]');await jump('steps');await check('#kb-scope',/Eiweiß/);
+await jump('choices');await jump('basket');await tap('#kb-onlyOpen');await tap('#kb-ingredients input');
+await tap('#kb-cook');await tap('#kb-start');await tap('#kb-exit');await tap('#kb-page .kbTools a');
+await check('#kb-resume',/Sesam-Ingwer-Tofu/);await tap('#kb-resume a');await tap('#kb-cook');
+assert.equal(await p.locator('.kbTimer').count(),1);await tap('#kb-exit');
+await go('alltag-etikett.html');
+
 // Jede angebotene Variante ist erreichbar und die Vorschau verändert noch keine Mengen.
 await size(320,800);await go('alltag-kochbuch.html');
 const options=await p.evaluate(views=>{

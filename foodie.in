@@ -5339,9 +5339,14 @@ const weightPage=(()=>{
    if(saved.expanded!==expanded)$('wdFold').click();
    dayView(saved.day??0);
   }
+  if(!saved&&location.hash==='#abnehmen/portion'){
+   const id=new URLSearchParams(location.search).get('lebensmittel');
+   const i=items.findIndex(row=>String(row[0])===id);
+   if(i>=0)chooseGI(i);
+  }
   compare();drink();showFiber();load();examples();
  }
- return {open,snapshot,plate,drinks,fiberPairs,days,dayTotals,dailyNeed}
+ return {open,snapshot,plate,drinks,fiberPairs,days,dayTotals,dailyNeed,items}
 
 })();
 
@@ -5469,6 +5474,14 @@ window.pageReady=id=>{
   if(id==='gesellschaft')journey();
  }
  if(!window.foodReturn&&['mix','tausch','portionen','vergleich'].includes(id))applyTransfer(id);
+ if(id==='mix'&&!window.foodReturn&&location.search&&!window.foodTransfer()){
+  const profile=new URLSearchParams(location.search).get('profil');
+  const f=aaRows.find(row=>String(row.id)===profile);
+  if(f){
+   const q=foodQuality.protein(f);
+   if(q)loadPair('aa',f.id,f.m,q.partner?.id||(f.id===38575?38917:38575),q.partner?.m??0,false);
+  }
+ }
  if(id==='preiswert'||id==='naehrstoffquellen')window.updateGuideExample?.(id);
  if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
  if(id==='ernaehrung'){

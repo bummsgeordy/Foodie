@@ -1,7 +1,6 @@
-/* Acht Hauptziele, auf dem Handy in zwei Reihen mit je vier Links. */
+/* Hauptziele und Fußnavigation */
 header .links{gap:clamp(12px,1.9vw,28px)}
 header .links a{line-height:1.22;text-align:center}
-header.practical .chapters{display:none}
 @media(min-width:761px) and (max-width:1020px){
  header .brand span{display:none}
  header .links{flex:auto;justify-content:space-between}
@@ -18,7 +17,6 @@ header.practical .chapters{display:none}
  .footerNav{display:grid;grid-template-columns:repeat(4,auto);gap:0 6px;justify-content:space-between}
  @media(min-width:590px){header .brand span{display:block}}
  .chapters nav,.chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(3,1fr)}
- #full.practical .chapterRow{display:none}
  #full.practical #back{display:flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:first-child{display:inline-flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) span{flex-basis:100%;padding-bottom:4px;line-height:1.2}

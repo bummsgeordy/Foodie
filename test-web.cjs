@@ -93,10 +93,25 @@ for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':
   for(const metric of [...$('foodMetrics').children].map(el=>el.dataset.metric)){
    $('foodMetrics').querySelector('[data-metric="'+metric+'"]').click();
    assert($('foodExamples').children.length>=9);
-   assert($('foodExamples').querySelector('i i'));
+   if(['p','kh'].includes(metric)){
+    assert($('foodExamples').querySelector('.qualityRow a'));
+    assert(!$('foodExamples').querySelector('i i'));
+   }else assert($('foodExamples').querySelector('i i'));
    check('foodExamples');
   }
  }
+ $('foodFamilies').querySelector('[data-family="0"]').click();
+ const ex=$('foodExamples');
+ assert.deepEqual([...ex.querySelectorAll('.qualityRow [data-info]')].slice(0,5).map(b=>+b.dataset.info),[45370,45895,37914,37922,37919]);
+ assert.match(ex.querySelector('[data-info="37914"]').closest('.qualityRow').textContent,/GL 17,6/);
+ ex.querySelector('.sourceJump[href*="37914"]').click();
+ assert.equal($('giSelect').value,'5');
+ $('wdIndex6').click();
+ go(paths.naehrstoffquellen,'naehrstoffquellen');
+ $('foodFamilies').querySelector('[data-family="1"]').click();
+ ex.querySelector('.sourceJump[href*="38917"]').click();
+ assert.equal($('aaSel0').value,'38917');
+ assert.equal($('aaSel1').value,'38575');
  go(paths.preiswert,'preiswert');
  assert.equal($('dayOptions').querySelectorAll('button').length,9);
  assert.equal($('dayOptions').querySelectorAll('[aria-pressed=true]').length,3);
@@ -214,6 +229,16 @@ planEl('planRows').querySelector('.planRemove').click();
 assert.equal(planEl('planSalt').textContent,'1,09 g');
 planEl('planRows').querySelector('.planRemove').click();
 assert(planEl('planRows').hidden);
+const planFilter=value=>planEl('planKinds').querySelector('[value="'+value+'"]').click();
+planFilter('breakfast');
+assert.equal(planEl('planRecipe').options.length,3);
+planEl('planHalf').click();
+assert.match(planEl('planCount').textContent,/½ Portion/);
+planFilter('meal');
+assert.equal(planEl('planRows').children.length,1);
+planEl('planRows').querySelector('.planRemove').click();
+planFilter('all');
+assert.equal(planEl('planRecipe').options.length,34);
 go(paths.kochbuch+'#burger-rind','kochbuch');
 $('kb-plus').click();$('kb-shop').click();
 assert.equal(current(),'gerichte');
@@ -238,8 +263,8 @@ for(const [id,path] of Object.entries(paths)){
  go(path,id);
  assert.equal(guide.querySelectorAll('footer').length,1,id);
  assert.equal(d.querySelectorAll('footer').length,0,id);
- assert.deepEqual(navLinks('footer .footerNav a'),navLinks('#full .links a'),id);
- assert.equal(guide.querySelectorAll('#full .links a[aria-current]').length,1,id);
+ assert.deepEqual(navLinks('footer .footerNav a'),navLinks('#full .links a,#graphLink'),id);
+ assert.equal(guide.querySelectorAll('#full .links a[aria-current],#graphLink[aria-current]').length,1,id);
  if(!d.body.classList.contains('onGuide'))assert(guide.querySelector('#back a[href]'),id);
 }
 for(const [key,tab] of [['wissen','alltag'],['ausprobieren','alltag']]){
@@ -361,7 +386,7 @@ guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
 assert.equal(w.location.hash,'#kapitel/gesundheit/gewicht');
 go('#kapitel/themen/grafiken','einstieg');
 const menu=()=>[...guide.querySelectorAll('#full .links a')];
-assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Grafiken','Rechner','Umsetzung im Alltag','Rezepte','Themen','Quellen','Sitemap']);
+assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Umsetzung im Alltag','Themen','Rezepte','Rechner','Quellen','Sitemap']);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
 for(const key of ['aa','swap','eco']){
  const presets=$(key+'Presets');
@@ -405,7 +430,7 @@ for(const a of standalone){
 menu()[0].click();
 assert.equal(w.location.href,root);
 assert.equal(menu()[0].getAttribute('aria-current'),'page');
-menu()[1].click();
+guide.querySelector('#graphLink').click();
 assert.deepEqual(itemKeys(),graphics);
 guide.querySelector('#mode').click();
 assert(guide.querySelector('#explore.compactList'));
@@ -422,7 +447,7 @@ assert.equal(guide.querySelector('#trail span').textContent,$('dIntro').textCont
 $('vxReset').click();
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
-menu()[2].click();
+menu().find(a=>a.dataset.route==='rechner').click();
 assert.equal(entries().length,32);
 checkPreviews();
 assert.equal(new Set(itemKeys()).size,32);

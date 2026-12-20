@@ -88,7 +88,7 @@
 #kitchen summary{font-weight:610;min-height:46px;padding:11px 0}
 #kitchen .actions{border-top:1px solid var(--line);margin-top:6px;font-size:.91rem}
 #kitchen .below{margin:15px 0 30px;padding:10px 0;border-top:1px solid var(--line)}
-#kitchen .below p{max-width:77ch;margin:10px 0}
+#kitchen .below p{max-width:none;margin:10px 0}
 #kitchen #kb-sources{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:15px}
 #kitchen .footnote,#kitchen .hint{color:var(--muted);font-size:.9rem}
 body:has(#kitchen dialog[open]){overflow:hidden}
@@ -256,13 +256,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-sheet{scroll-padding:0 0 135px}
 }
 
-#kitchen .kbLead{max-width:75ch;color:var(--copy);margin:7px 0}
-#kitchen #kb-listHeading{margin:16px 0 10px}
+#kitchen .kbLead{max-width:none;color:var(--copy);margin:7px 0}
+#kitchen #kb-listHeading{margin:0}
 #kitchen #kb-origin{margin:5px 0;font-size:.94rem;color:var(--muted);overflow-wrap:anywhere}
 #kitchen #kb-origin a{font-weight:600}
 #kitchen .kbShopping .graphHead{margin:18px 0 3px;padding-top:7px;border-top:1px solid var(--line);gap:0 10px;flex-wrap:wrap}
 #kitchen #kb-ingredientsTitle{scroll-margin-top:14px}
-#kitchen #kb-ingredients{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));column-gap:28px}
+#kitchen #kb-ingredients{list-style:none;padding:0;margin:3px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));column-gap:28px}
 #kitchen #kb-ingredients li{margin:0;padding:0;min-width:0;border-bottom:1px solid var(--line);break-inside:avoid}
 #kitchen #kb-ingredients label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;cursor:pointer;min-height:46px;padding:8px 0;margin:0;font-size:.97rem;overflow-wrap:anywhere;line-height:1.35}
 #kitchen #kb-ingredients input{appearance:auto;width:20px;height:20px;min-height:0;accent-color:var(--green);cursor:pointer;margin:0}
@@ -277,11 +277,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbTools{justify-content:space-between;gap:6px}
 #kitchen .titlebar{padding:0 0 14px}
 #kitchen #kb-transfer{background:var(--soft);border-radius:8px;margin:0 0 10px;padding:8px 12px}
-#kitchen .kbFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0 17px}
+#kitchen .kbFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0}
 #kitchen .kbFilter label:not(.quantity),#kitchen .kbDeviceFilter{min-width:0;margin:0;font-size:.9rem;font-weight:580}
 #kitchen .kbDeviceFilter{grid-column:1/-1}
 #kitchen .kbDevices,#kitchen #kb-device{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
-#kitchen .kbCard .kbDevices{margin:6px 0}
+#kitchen .kbCard .kbDevices{margin:4px 0}
 #kitchen .kbDevice,#kitchen #kb-device button{display:inline-flex;align-items:center;gap:5px;background:var(--pale);color:var(--copy);border-radius:7px;line-height:1.25}
 #kitchen .kbDevice{font-size:.8rem;font-weight:550;padding:4px 7px}
 #kitchen .kbDevice svg,#kitchen #kb-device svg{width:1.22em;height:1.22em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -293,7 +293,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbCard strong{display:block;font-size:1.14rem;margin:5px 0}
 #kitchen .kbCard i{font-style:normal;font-size:1.7rem;color:var(--green)}
 #kitchen .kbCard small,#kitchen #kb-breakdown small{display:block}
-#kitchen .kbCard small:last-child{color:var(--green);font-weight:570;margin-top:6px}
+#kitchen .kbCard small:last-child{color:var(--copy);font-weight:550;margin-top:5px}
 #kitchen #kb-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px;font-size:.9rem}
 #kitchen #kb-sources p{padding:8px;border-top:1px solid var(--line);margin:0}
 #kitchen .art{max-width:100%;height:auto}
@@ -344,7 +344,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .kbFilter{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding-block:6px 12px}
  #kitchen .kbFilter label:last-of-type{grid-column:1/-1}
  #kitchen #kb-list{grid-template-columns:minmax(0,1fr)}
- #kitchen .kbCard{gap:10px;padding-block:14px;font-size:.9rem;grid-template-columns:52px 1fr auto}
+ #kitchen .kbCard{gap:10px;padding-block:12px;font-size:.9rem;grid-template-columns:52px 1fr auto}
  #kitchen .kbCard strong{font-size:1.01rem}
  #kitchen .kbLinks{gap:0}
  #kitchen #kb-index .kbLinks a{width:100%;font-size:.9rem}
@@ -410,13 +410,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-parts{margin-top:5px}
 #kitchen #kb-sources p{overflow-wrap:anywhere}
 @media(min-width:981px){
- #kitchen .kbSearch input{max-width:500px}
+ #kitchen #kb-query{max-width:38rem}
  #kitchen .kbTools,#kitchen .titlebar{display:inline-flex!important;width:49%;vertical-align:middle;gap:8px;margin:9px 0 15px;padding:0}
  #kitchen .kbTools{justify-content:flex-start;gap:18px}
  #kitchen .titlebar{width:50%}
 }
 @media(max-width:980px){
- #kitchen #kb-filterToggle{display:block;flex-shrink:0;padding-inline:15px;border:1px solid #bccfca;border-radius:8px}
+ #kitchen #kb-filterToggle{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding-inline:11px;border:1px solid #bccfca;border-radius:8px}
  #kitchen .kbFilter:not(.expanded){display:none}
  #kitchen .kbSearch{margin:10px 0}
  #kitchen #kb-origin{font-size:.89rem}
@@ -449,3 +449,74 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 }
 #kitchen #kb-addDay{width:100%;margin:12px 0 4px;background:var(--soft);border-radius:8px;padding:8px 10px;line-height:1.35}
 @media print{#kb-addDay{display:none}}
+
+/* Die Auswahl bleibt direkt über den Treffern greifbar. */
+#kitchen #kb-filterToggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+#kitchen #kb-quick,#kitchen #kb-match,#kitchen #kb-active,#kitchen .kbOrder,#kitchen .kbOrder label,
+#kitchen .kbShoppingStatus{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#kitchen #kb-quick{display:none}
+#kitchen #kb-quick button,#kitchen #kb-active button,#kitchen #kb-onlyOpen{
+ border:1px solid #c1d0ce;border-radius:8px;font-size:.87rem;font-weight:600;line-height:1.2;
+ padding:6px 9px;min-height:40px
+}
+#kitchen #kb-quick [aria-pressed=true],#kitchen #kb-active button,#kitchen #kb-onlyOpen[aria-pressed=true]{
+ background:var(--soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)
+}
+#kitchen #kb-active span{font-size:1.1rem;vertical-align:-1px;margin-left:4px}
+#kitchen #kb-clear{font-size:.875rem;text-decoration:underline}
+#kitchen #kb-match{justify-content:space-between;margin-top:6px}
+#kitchen .kbOrder{justify-content:space-between;gap:4px 12px;min-height:52px;margin:6px 0}
+#kitchen .kbOrder label{margin:0;font-size:.93rem;gap:9px}
+#kitchen #kb-sort{width:auto;min-width:10rem;padding-left:9px}
+#kitchen #kb-resume a{display:block;padding:10px 12px;margin:8px 0;background:var(--soft);border-left:3px solid var(--green);text-decoration:none}
+#kitchen #kb-resume small{display:block}
+#kitchen .kbCard strong{hyphens:auto;overflow-wrap:anywhere}
+#kitchen #kb-steps .graphHead{border:0}
+#kitchen #kb-choices{margin-top:20px;border-top:1px solid var(--line);padding:16px 0 0}
+#kitchen #kb-overview{font-weight:550;margin:0 0 9px;color:var(--copy);font-size:.95rem}
+#kitchen #kb-readout,#kitchen #kb-jump{display:none}
+#kitchen .kbShoppingStatus{justify-content:space-between;margin-top:7px;gap:5px 10px}
+#kitchen #kb-openCount{font-size:.89rem;font-weight:600}
+#kitchen #kb-onlyOpen{padding-inline:7px}
+@media(min-width:981px){
+ #kitchen .kbSearch{margin-top:14px}
+ #kitchen #kb-showVariants{margin-left:auto}
+ #kitchen .workspace{border-top:1px solid var(--line);padding-top:12px}
+}
+@media(max-width:980px){
+ #kitchen #kb-index:not(:has(.kbFilter.expanded)) #kb-quick{display:flex}
+ #kitchen #kb-filters:not(.expanded) + #kb-match.onlyQuick,
+ #kitchen #kb-filters:not(.expanded) + #kb-match [data-quick=true]{display:none}
+ #kitchen #kb-overview{font-size:.88rem;margin-bottom:4px}
+ #kitchen .kbOrder label span{display:none}
+ #kitchen #kb-sort{border-color:transparent;padding-left:0;background-position:right 2px center;min-width:0;padding-right:24px;color:var(--green);font-weight:600;max-width:45vw}
+ #kitchen #kb-jump{display:flex;align-items:stretch;justify-content:space-between;
+  background:white;position:sticky;top:var(--bar,0px);z-index:4;
+  border-block:1px solid var(--line);margin:8px 0 3px}
+ #kitchen #kb-jump button{min-width:0;line-height:1.2;font-size:.94rem;padding:5px;color:var(--copy);
+  font-weight:600;overflow-wrap:anywhere;border-radius:0}
+ #kitchen #kb-jump button[aria-current]{color:var(--green);box-shadow:inset 0 -3px currentColor}
+ #kitchen #kb-readout{display:block;flex:none}
+ #kitchen #kb-showVariants,#kitchen #kb-showIngredients{display:none}
+ #kitchen #kb-goal{margin-top:10px}
+ #kitchen .workspace :is(button,input,select,summary,a){scroll-margin-top:calc(var(--bar,0px) + 52px)}
+}
+@media(max-width:425px){
+ #kitchen #kb-quick button{flex:1;padding:4px 5px}
+ #kitchen #kb-jump button{font-size:.87rem;padding:4px}
+ #kitchen #kb-sort{font-size:.93rem}
+ #kitchen #kb-listHeading{font-size:1.06rem}
+ #kitchen #kb-ingredientsTitle{font-size:1.04rem}
+}
+@media(max-width:360px){
+ #kitchen #kb-jump button{font-size:.82rem;padding-inline:1px}
+ #kitchen #kb-filterToggle svg{display:none}
+ #kitchen #kb-query{font-size:16px;padding-inline:5px}
+ #kitchen #kb-filterToggle{padding-inline:8px}
+ #kitchen #kb-quick button{font-size:.82rem}
+ #kitchen #kb-overview{font-size:.83rem}
+}
+@media print{
+ #kitchen #kb-jump,#kitchen #kb-readout,#kitchen #kb-showVariants,#kitchen .kbShoppingStatus{display:none}
+ #kitchen #kb-ingredients li[hidden]{display:list-item!important}
+}

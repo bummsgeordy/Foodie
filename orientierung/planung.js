@@ -16,16 +16,39 @@ function initPlanung(){
   display(amount(r,'kcal',n),'kcal'),
   display(amount(r,'salt',n),'salt')+' Salz'
  ].join(' · ');
+ // Die vier Schaltflächen filtern nur die Vorschau. Die Bilanz bleibt dabei erhalten.
+ const types={breakfast:['Frühstück'],meal:['Hauptmahlzeit','Abendessen'],snack:['Snack']};
+ const matches=(r,key)=>key==='all'||r.type.some(t=>types[key].includes(t));
  function preview(){
-  const r=recipes[picker.selectedIndex];
-  $('planPreview').textContent=r.title+' je Portion · '+contribution(r,1);
+  const r=recipes.find(item=>item.id===picker.value);
+  $('planName').textContent=r.title;
+  $('planOpen').href=site('kochbuch/'+r.id);
+  $('planTime').textContent=r.time+' Min.';
+  $('planPreview').textContent='Je Portion · '+contribution(r,1).replace(/ (g|kcal)\b/g,'\u00a0$1');
  }
- for(const r of recipes)picker.add(new Option(r.title,r.id));
+ function filter(key){
+  const previous=picker.value;
+  const results=recipes.filter(r=>matches(r,key));
+  for(const button of $('planKinds').children)button.setAttribute('aria-pressed',String(button.value===key));
+  picker.replaceChildren(...results.map(r=>new Option(r.title,r.id)));
+  if(results.some(r=>r.id===previous))picker.value=previous;
+  $('planMatches').textContent=results.length+(results.length===1?' Rezept':' Rezepte');
+  preview();
+ }
+ $('planKinds').onclick=e=>{
+  const button=e.target.closest('button');
+  if(button)filter(button.value);
+ };
  picker.onchange=preview;
- preview();
+ filter('all');
+ for(const button of shadow.querySelectorAll('[data-swap-go]')){
+  button.onclick=()=>reveal($(button.dataset.swapGo));
+ }
 
  function totals(){
   list.hidden=!plan.size;
+  $('planEmpty').hidden=!!plan.size;
+  $('planFigures').hidden=$('planEstimate').hidden=!plan.size;
   const entries=[...plan.values()];
   const count=entries.reduce((n,r)=>n+r.count,0);
   $('planCount').textContent=count?'Dein Plan · '+portions(count):'Dein Plan ist leer';
@@ -46,7 +69,7 @@ function initPlanung(){
    const salt=r=>r.count*r.recipe.salt;
    const main=entries.reduce((a,b)=>salt(a)>=salt(b)?a:b);
    if(salt(main)>0){
-    tip.textContent='Möchtest du weniger Salz einplanen? Schau zuerst bei „'+main.name+'“ auf die Zutaten. Dieser Eintrag trägt '+display(salt(main),'salt')+' Salz bei.';
+    tip.textContent='Den größten Salzanteil hat „'+main.name+'“ mit '+display(salt(main),'salt')+'.';
     tip.hidden=false;
    }
   }
@@ -58,14 +81,15 @@ function initPlanung(){
   entry.values.textContent=contribution(entry.recipe,entry.count);
   totals();
  }
- function add(id,adjusted){
+ function add(id,adjusted,quantity=1){
   const base=recipes.find(r=>r.id===id);
   if(!base)return false;
+  if(![...picker.options].some(o=>o.value===id))filter('all');
   picker.value=id;
   preview();
   // Eine spätere Änderung im Kochbuch soll frühere Portionen nicht umrechnen.
   const key=adjusted?Symbol(id):id;
-  if(plan.has(key)){change(plan.get(key),1);return true}
+  if(plan.has(key)){change(plan.get(key),quantity);return true}
   const recipe=adjusted?{...adjusted}:base;
   const name=(adjusted?.title||base.title)+(adjusted?' (angepasst)':'');
   const row=document.createElement('li');
@@ -93,9 +117,10 @@ function initPlanung(){
   };
   list.append(row);
   plan.set(key,entry);
-  change(entry,1);
+  change(entry,quantity);
   return true;
  }
+ $('planHalf').onclick=()=>add(picker.value,null,.5);
  $('planAdd').onclick=()=>add(picker.value);
  window.addPlanRecipe=add;
 }

@@ -352,17 +352,17 @@ const gruppen={
     [
      "kochbuch",
      "Rezepte",
-     "Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."
+     "Nach Zeit oder Küchengerät auswählen. Beim Kochen helfen dir der Ablauf und die Timer."
+    ],
+    [
+     "gerichte",
+     "Rezepte und Einkaufsliste",
+     "Fünf Gerichte in jeweils drei Varianten. Zutaten abhaken und die Einkaufskosten berechnen."
     ],
     [
      "@mahlzeiten",
      "15 Rezeptvarianten",
      "Fünf Gerichte nach Preis, Kalorien und Eiweiß vergleichen."
-    ],
-    [
-     "gerichte",
-     "Rezepte und Einkaufsliste",
-     "Variante und Portionen wählen, Vorräte abhaken und Einkauf berechnen."
     ],
     [
      "@rezeptwechsel",
@@ -392,9 +392,9 @@ const gruppen={
    "Nährwerte, Preis & Klima",
    [
     [
-     "klein",
-     "Schrittweise tauschen",
-     "Die Hälfte oder die ganze Zutat in vertrauten Gerichten ersetzen."
+     "tausch",
+     "Eigene Mengen vergleichen",
+     "Zwei Zutaten in deinen Portionsgrößen gegenüberstellen."
     ],
     [
      "@tausch",
@@ -402,9 +402,9 @@ const gruppen={
      "Auf einen Blick erkennen, welche Werte steigen oder sinken."
     ],
     [
-     "tausch",
-     "Eigene Mengen vergleichen",
-     "Zwei Zutaten und ihre Portionen festlegen und die Unterschiede ablesen."
+     "klein",
+     "Schrittweise tauschen",
+     "Den Anteil mit einem Regler selbst bestimmen."
     ],
     [
      "@brot",
@@ -453,7 +453,7 @@ const gruppen={
     [
      "etikett",
      "Nährwerte und Zutaten verstehen",
-     "Packungen vergleichen und für deine Portion ausrechnen, was sie zu deiner Ernährung beiträgt."
+     "Zwei Packungen vergleichen und die Werte für deine Portion berechnen."
     ],
     [
      "budget",
@@ -468,7 +468,7 @@ const gruppen={
     [
      "einkauf",
      "Etiketten lesen",
-     "Angaben auf der Packung und Siegel einordnen."
+     "Angaben und Siegel auf der Verpackung einordnen."
     ]
    ]
   ]

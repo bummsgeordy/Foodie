@@ -243,6 +243,7 @@ const samples={
  priceQuery:glyph(tag+words(62,45,'€/kg',23))
 };
 const motifs={
+ naehrstoffquellen:'<img alt="" src="eiweissquellen.webp">',
  ernaehrung:samples.heat,preiswert:glyph('<circle cx="40" cy="37" r="31" fill="#d9eae1"/><circle cx="40" cy="37" r="22" fill="#448371"/><path d="M40 15v22h22a22 22 0 0 0-22-22" fill="#ecb65c"/><circle cx="84" cy="46" r="22" fill="#f8eaca"/>'+words(84,54,'€',25)),
  kochbuch:glyph('<path d="M22 18v18h36m36-18v18H58v22" stroke="#296858" stroke-width="4" fill="none"/>'+rect(4,3,36,19,warm)+rect(76,3,36,19,ink)+rect(36,49,44,21,ink)),
  etikett:glyph(tag+words(67,44,'100 g',19)),
@@ -646,6 +647,7 @@ function toolsFor(g,items){
  const options=items.concat(additions);
  // Die Kapitel zeigen eine Auswahl. Spezialvergleiche bleiben über Grafiken, Rechner und Sitemap erreichbar.
  const picks={
+  grundlagen:['ernaehrung','gesundheit'],
   makro:['ernaehrung','atlas'],protein:['bedarf','vergleich','@proteinrang','einstieg/zutaten'],
   mikro:['@calcium'],wohlbefinden:['abnehmen/volumen','abnehmen/faser'],
   gewicht:['abnehmen','abnehmen/beispiele','abnehmen/bilanz','muskeln','halten'],

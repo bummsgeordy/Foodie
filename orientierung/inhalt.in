@@ -1,9 +1,9 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#grafiken">Grafiken</a><a href="#rechner">Rechner</a><a href="#alltag" aria-label="Umsetzung im Alltag">Umsetzung im Alltag</a><a data-live="kochbuch">Rezepte</a><a href="#themen">Themen</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
-<div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Kapitel"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a></nav></div></div>
+<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#alltag" aria-label="Umsetzung im Alltag">Umsetzung im Alltag</a><a href="#themen">Themen</a><a data-live="kochbuch">Rezepte</a><a href="#rechner">Rechner</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
+<div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Themen und Grafiken"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a id="graphLink" href="#grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Grafiken</a></nav></div></div>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
 <button id="fold" type="button">Menü schließen ↑</button>
 <nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div><button id="evidenceJump" type="button" hidden>Belege ↓</button></nav></header>
@@ -99,7 +99,7 @@
 <p>Für ein stabiles Gewicht zählt die <strong>Energiebilanz</strong>. Sie ist ausgeglichen, wenn du auf Dauer etwa so viel Energie aufnimmst, wie du verbrauchst. <a class="cite" href="#quellen/gewichtbeleg">[6]</a></p>
 </div><img width="1536" height="1024" src="portionen-fruehstueck.webp" alt="Zwei Frühstücksideen mit Käsebrot und Müsli mit Banane."></div>
 <h3>Woran erkenne ich gute Nährstoffquellen?</h3>
-<p><a data-live="naehrstoffquellen" data-from="gesundheit/grundlagen">Zu den Lebensmitteln und ihren Nährwerten pro Portion →</a></p>
+<a class="sourceDoor" data-live="naehrstoffquellen" data-from="gesundheit/grundlagen"><img src="eiweissquellen.webp" alt="" width="128" height="84"><span><small>Bei Foodie vertiefen</small><strong>Gute Nährstoffquellen</strong>Welche Kohlenhydrate und Eiweißquellen passen zu mir? Vergleiche Lebensmittel nach Zusammensetzung und Portion.</span><b aria-hidden="true">→</b></a>
 <dl>
 <div><dt>Kohlenhydrate</dt><dd>Achte auf die Ballaststoffe. Haferflocken, Vollkornbrot und Bohnen liefern reichlich davon, Weißbrot wenig und Limonade praktisch keine. <a class="cite" href="#quellen/energie">[1]</a></dd></div>
 <div><dt>Eiweiß</dt><dd>Bei Eiweiß zählen die Verdaulichkeit und die Bausteine, die dein Körper nicht selbst herstellen kann. Diese Aminosäuren stecken in günstigen Anteilen in Eiern oder Milch. Bei pflanzlichen Quellen ergänzen sich etwa Reis und Bohnen. <a class="cite" href="#quellen/eiweissquellen">[2]</a></dd></div>
@@ -170,18 +170,16 @@
 </article>
 <article data-view="alltag" hidden>
 <h1>Umsetzung im Alltag</h1>
-<p>Was möchtest du heute kochen? Wähle ein Rezept oder tausche eine einzelne Zutat aus. Du siehst, wie sich Nährwerte, Preis und Klimabilanz verändern. Für den ganzen Tag kannst du mehrere Mahlzeiten zusammenstellen und deinen Einkauf planen.</p>
+<p>Du kannst einen ganzen Tag planen oder erst einmal eine Zutat austauschen.</p>
 <div class="dailyPaths" aria-label="Direkt zum Angebot" role="navigation">
-<a data-live="kochbuch"><strong>Rezepte</strong><small>Alle <span data-book-count></span> Rezepte mit Zutaten und Kochmodus</small></a>
-<a href="#alltag/tauschen"><strong>Zutaten tauschen</strong><small>Bolognese, Curry und Brotzeit im Vergleich</small></a>
-<a href="#alltag/rezeptbilanz"><strong>Rezeptbilanz</strong><small>Eiweiß, Kalorien und Salz für einen Tag addieren</small></a>
-<a href="#alltag/einkaufen"><strong>Einkauf</strong><small>Etiketten lesen und das Wochenbudget planen</small></a>
+<a data-live="kochbuch"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong>Alle <span data-book-count></span> Rezepte</strong><small>Mit Einkaufsliste und Kochmodus</small></span></a>
+<a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong>Zutaten tauschen</strong><small>Nährwerte, Preis und Klima vergleichen</small></span></a>
+<a href="#alltag/rezeptbilanz"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong>Mahlzeiten planen</strong><small>Eiweiß, Kalorien und Salz für einen Tag addieren</small></span></a>
+<a href="#alltag/einkaufen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg></span><span><strong>Einkauf</strong><small>Etiketten lesen und das Budget prüfen</small></span></a>
 </div>
-<h2 id="rezepte"></h2>
-<p>Im <a data-live="kochbuch">Kochbuch</a> findest du Rezepte nach Zeit, Mahlzeit und Küchengerät. Passe die Portionen an und sieh im Ablauf, welche Schritte du parallel erledigen kannst.</p>
+<h2 id="rezepte">Was koche ich heute und welche Varianten gibt es?</h2>
 <div data-tools="rezepte"></div>
-<h2 id="tauschen">Welche Zutaten kann ich tauschen?</h2>
-<p>Wähle ein Gericht und ersetze eine Zutat zur Hälfte oder ganz. Der Vergleich zeigt dir, was sich pro Portion ändert.</p>
+<h2 id="tauschen">Was ändert sich, wenn ich eine Zutat ersetze?</h2>
 <div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
 <div class="recipe">
 <div><h3 id="recipeName"></h3>
@@ -192,25 +190,28 @@
 </div>
 <figure id="swapFigure"><div class="figureTitle"><strong>Je Portion</strong><button type="button" class="pill" id="showAmounts" aria-pressed="false" aria-controls="chart">Werte anzeigen</button></div><div id="chart"></div><figcaption id="caption"></figcaption></figure>
 </div>
+<div class="swapJumps" role="group" aria-label="Weiter zum gewählten Gericht">
+<button type="button" data-swap-go="dailyList">Einkaufsliste ↓</button><button type="button" data-swap-go="dailyCook">Zubereitung ↓</button><button type="button" data-swap-go="dailyOwn">Eigene Zutaten ↓</button>
+</div>
 <div class="shop box"><div>
-<h3 style="margin-top:0">Einkaufsliste</h3>
+<h3 id="dailyList">Einkaufsliste</h3>
 <label for="portions">Wie viele Portionen? </label>
 <select id="portions" aria-label="Anzahl der Portionen"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
 <p class="stockInfo"><strong>Schon zu Hause?</strong> Hake ab, wovon du genug hast. Die Häkchen gelten für alle Rezeptlisten bis zum Neuladen.</p>
 <div id="ingredients" class="ingredients"></div><p class="small">Reis, Nudeln und Sojagranulat trocken wiegen. <a data-live="preise">Eigene Preise eintragen</a></p>
 </div>
 <div>
-<h3 style="margin-top:0">So geht’s</h3><ol id="steps"></ol>
+<h3 id="dailyCook">Zubereitung</h3><ol id="steps"></ol>
 <p class="note" id="flavour"></p><p class="small"><span id="care"></span> <a class="cite" href="#quellen/kueche">Küchenhinweise [14]</a></p><div id="moreMeals" class="related"></div>
 <h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
 </div></div>
-<h3 class="box">Eigene Zutaten und Mengen vergleichen</h3>
-<p>Willst du nur einen Teil ersetzen? Stell den Anteil am Regler ein. Für zwei eigene Zutaten kannst du auch unterschiedliche Mengen wählen.</p><div data-tools="tauschen"></div>
+<h3 class="box" id="dailyOwn">Eigene Zutaten und Mengen vergleichen</h3>
+<p>Du kannst den Anteil selbst einstellen oder zwei Lebensmittel mit eigenen Mengen vergleichen.</p><div data-tools="tauschen"></div>
 <h2 id="planen">Wie stelle ich Mahlzeiten zusammen?</h2>
 @@PLANUNG
 <div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>
-<p>Im Regal sehen sich viele Produkte ähnlich. <a data-live="etikett">Vergleiche die Etiketten</a> und schau nach, wie viel Salz oder Zucker deine Portion enthält.</p>
+<p>Für ein Tagesbudget kannst du <a data-live="preiswert">drei Mahlzeiten auswählen und die Zutatenliste berechnen</a>.</p>
 <p>Du brauchst einen Löffel Öl, kaufst aber eine Flasche. Im Wochenbudget siehst du den Kassenpreis und den Wert der Reste getrennt. <a class="cite" href="#quellen/preisbeleg">[12]</a></p><div data-tools="einkaufen"></div>
 
 
