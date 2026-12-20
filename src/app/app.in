@@ -1,0 +1,40 @@
+<div id="appOffer" hidden>
+ <button id="appOpen" type="button" aria-haspopup="dialog" aria-controls="appDialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Foodie als App speichern</span></button>
+ <button type="button" id="appDismiss" aria-label="Hinweis ausblenden">×</button>
+</div>
+<dialog id="appDialog" aria-labelledby="appTitle">
+ <div class="appHead"><img src="icons/foodie-192.png" width="38" height="38" alt=""><h2 id="appTitle">Foodie als App</h2><button id="appClose" autofocus aria-label="Schließen" type="button">×</button></div>
+ <div class="appBody">
+  <section id="appUpdate" hidden>
+   <h3>Neue Version verfügbar</h3>
+   <p>Beim Neuladen gehen laufende Timer, Kochfortschritt und ungespeicherte Eingaben in diesem Tab verloren. Du kannst auch erst fertig kochen.</p>
+   <button id="appApply" class="appPrimary" type="button">Jetzt neu laden</button>
+   <button id="appLater" type="button">Später</button>
+  </section>
+  <div id="appHow">
+   <p>Starte Foodie direkt über das Blatt-Symbol auf deinem Gerät.</p>
+   <button type="button" id="appInstall" class="appPrimary" hidden>Foodie installieren</button>
+   <label for="appPlatform">Gerät und Browser</label>
+   <select id="appPlatform">
+    <option value="ios">iPhone oder iPad · Safari</option>
+    <option value="android">Android · Chrome</option>
+    <option value="firefox">Android · Firefox</option>
+    <option value="mac">Mac · Safari</option>
+    <option value="chrome">Computer · Chrome</option>
+    <option value="edge">Computer · Microsoft Edge</option>
+    <option value="other">Andere Browser</option>
+   </select>
+   <ol id="appSteps"></ol>
+  </div>
+  <section class="appOffline">
+   <h3>Foodie offline nutzen</h3>
+   <p id="appState" aria-live="polite"></p>
+   <p>Öffne die App nach der Installation einmal online. Sobald sie bereit ist, kannst du auch ohne Netz lesen, rechnen und kochen. Externe Quellen brauchen Internet.</p>
+   <p>Die App speichert die Website auf diesem Gerät. Wie im Browser enden Timer und Kochfortschritt beim Neuladen.</p>
+   <button id="appCheck" type="button">Nach Updates suchen</button>
+   <button id="appPersist" type="button" hidden>Offline-Speicher schützen</button>
+   <small id="appStorage"></small>
+   <p role="status" id="appFeedback"></p>
+  </section>
+ </div>
+</dialog>

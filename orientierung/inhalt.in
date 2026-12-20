@@ -23,8 +23,10 @@
 <dialog id="panel" aria-labelledby="panelLabel">
  <div><h2 id="panelLabel">Alle Bereiche</h2><button type="button" autofocus>Schließen ×</button></div>
  <section class="tiles" aria-label="Hauptziele"></section>
+ <button id="appMenu" hidden type="button" aria-haspopup="dialog" aria-controls="appDialog">Foodie als App</button>
  <h3>Direkt zum Unterthema</h3>
 </dialog>
+@@APP
 <main id="main" tabindex="-1">
 
 <article data-view="start">

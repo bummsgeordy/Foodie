@@ -1,0 +1,125 @@
+{
+  "ingwer": {
+    "kind": "eigen",
+    "note": "Foodie kombiniert die Reispfanne mit einer Ingwer-Erdnusssauce. Deryn Maceys Bowl dient zum Vergleich der Zubereitung.",
+    "check": "Die Tofuwürfel zuerst rundum bräunen. Für kleine Brokkoliröschen passen die fünf Minuten unter dem Deckel zu Maceys Pfannenvariante. Vor dem Anrichten die Bissfestigkeit prüfen.",
+    "refs": [
+      {
+        "title": "Taifun Tofu · Gebratene Tofuwürfel mit Sojasoße und geröstetem Sesam",
+        "url": "https://www.taifun-tofu.de/de/rezepte/gebratene-tofuwuerfel-mit-sojasosse-und-geroestetem-sesam"
+      },
+      {
+        "title": "Deryn Macey · Peanut Tofu Bowls mit Pfannenvariante",
+        "url": "https://runningonrealfood.com/peanut-tofu-bowl/"
+      }
+    ]
+  },
+  "hafer": {
+    "kind": "eigen",
+    "note": "Foodie nutzt den warmen Apfelhafer für den Vergleich zweier Sojadrinks. Die verlinkten Rezepte zeigen andere Porridge-Varianten.",
+    "check": "50 g Flocken auf 200 ml Drink entsprechen dem Mischverhältnis bei Oohmami. Bei 600 Watt nach zwei Minuten je Schale umrühren und bei Bedarf weiter erhitzen. Mehrere Schalen brauchen nacheinander länger.",
+    "refs": [
+      {
+        "title": "Oohmami · Schoko-Porridge aus der Mikrowelle",
+        "url": "https://oohmami.de/schoko-porridge-aus-der-mikrowelle/"
+      },
+      {
+        "title": "Bunte Küchenabenteuer · Porridge aus der Mikrowelle für eine Portion",
+        "url": "https://bunte-kuechenabenteuer.de/porridge-aus-der-mikrowelle-1-portion/"
+      }
+    ]
+  },
+  "blech": {
+    "kind": "eigen",
+    "note": "Die Kombination aus Ofengemüse und Gurken-Hummus-Dip ist eine Foodie-Rezeptidee.",
+    "check": "Die Kartoffelgerichte zeigen, wie die Backzeit bei 200 °C je nach Schnitt und Blechbelegung variiert. Nach rund 30 Minuten mit der Gabel prüfen und bei Bedarf weiterbacken.",
+    "refs": [
+      {
+        "title": "Die Kartoffel · Bunte Salatbowl mit Kartoffeln",
+        "url": "https://die-kartoffel.de/rezepte/bunte-salatbowl-mit-kartoffeln/"
+      },
+      {
+        "title": "Küchengötter · Buntes Ofengemüse mit Kartoffeln",
+        "url": "https://www.kuechengoetter.de/rezepte/buntes-ofengemuese-mit-kartoffeln-16231"
+      }
+    ]
+  },
+  "snack": {
+    "kind": "eigen",
+    "note": "Foodie serviert die gerösteten Kichererbsen mit einem separaten Currydip. Die Rezepte zum Vergleich würzen die Kichererbsen selbst.",
+    "check": "Einfach Malene röstet bei 180 °C etwa 15 Minuten, REWE bei 200 °C für 15–20 Minuten. Hier nach dem Schütteln früh prüfen und bei Bedarf länger rösten. Bei größeren Mengen in mehreren Durchgängen arbeiten.",
+    "refs": [
+      {
+        "title": "Einfach Malene · Geröstete Kichererbsen aus dem Airfryer",
+        "url": "https://www.einfachmalene.de/gesund-snacken-mit-geroesteten-kichererbsen/"
+      },
+      {
+        "title": "REWE · Kichererbsen aus der Heißluftfritteuse",
+        "url": "https://www.rewe.de/rezepte/kichererbsen-heissluftfritteuse/"
+      }
+    ]
+  },
+  "suppe": {
+    "kind": "eigen",
+    "note": "Die schnelle Foodie-Pilzbrühe mit Vollkornnudeln ist eine eigene Alternative zu Ramen. Just One Cookbook zeigt eine aufwendigere Brühe mit Dashi und Miso.",
+    "check": "Die Nudeln separat nach Packungsangabe garen. Die Brühe mit Sojadrink nur sanft erhitzen, damit sie glatt bleibt. Auch Namiko Hirasawa Chen rät von sprudelndem Kochen ab.",
+    "refs": [
+      {
+        "title": "Namiko Hirasawa Chen · Vegetarian Ramen bei Just One Cookbook",
+        "url": "https://www.justonecookbook.com/vegetarian-ramen/"
+      }
+    ]
+  },
+  "gurkenbrot": {
+    "kind": "eigen",
+    "note": "Die Mengen stammen aus dem Foodie-Vergleich von Hummus und Gouda auf Gurkenbrot.",
+    "check": "Die DGE nennt Gurke und Hummus als Pausensnack, das BZfE empfiehlt unter anderem Vollkornbrot mit Käse oder Aufstrich. Für den Vergleich bleiben pro Portion 100 g Brot und 70 g Gurke gleich. Nur die 30 g Belag wechseln.",
+    "refs": [
+      {
+        "title": "Deutsche Gesellschaft für Ernährung · Power für die Pause",
+        "url": "https://www.dge.de/blog/2024/power-fuer-die-pause/"
+      },
+      {
+        "title": "Bundeszentrum für Ernährung · Ideen für ein gesundes und leckeres Pausenfrühstück",
+        "url": "https://www.bzfe.de/presse/pressemeldungen-archiv-2024-und-frueher/ideen-fuer-ein-gesundes-und-leckeres-pausenfruehstueck"
+      }
+    ]
+  },
+  "brotzeit": {
+    "kind": "eigen",
+    "note": "Dieses Rezept führt das Foodie-Beispiel „Brotzeit mit Erdnussmus“ für unterwegs aus.",
+    "check": "Auch das BZfE nennt Vollkornbrot mit Nussmus und empfiehlt, Äpfel und Möhren im Ganzen mitzunehmen. Beim Erdnussmus die Lagerhinweise auf dem Glas beachten.",
+    "refs": [
+      {
+        "title": "Bundeszentrum für Ernährung · Fit fürs Festival",
+        "url": "https://www.bzfe.de/presse/pressemeldungen-archiv/fit-fuers-festival"
+      }
+    ]
+  },
+  "gemuesepfanne": {
+    "kind": "eigen",
+    "note": "Die Mengen stammen aus dem Foodie-Alltagsbeispiel „Schnelle Gemüsepfanne“. Die Quellen erläutern die einzelnen Garschritte.",
+    "check": "Erst den Tofu bräunen, dann das Gemüse mit Wasser zugeben. FRoSTA nennt für seine tiefgekühlten Erbsen im Topf fünf bis sechs Minuten ab dem Aufkochen. In der Pfanne können die Erbsen länger brauchen. Die Packungsangabe geht vor.",
+    "refs": [
+      {
+        "title": "Taifun Tofu · Gebratene Tofuwürfel mit Sojasoße und geröstetem Sesam",
+        "url": "https://www.taifun-tofu.de/de/rezepte/gebratene-tofuwuerfel-mit-sojasosse-und-geroestetem-sesam"
+      },
+      {
+        "title": "FRoSTA · Gartenerbsen zubereiten",
+        "url": "https://www.frosta.de/produkte/tiefkuehlgemuese/gartenerbsen/"
+      }
+    ]
+  },
+  "linsenreis": {
+    "kind": "eigen",
+    "note": "Die Grundversion entspricht der mittleren Einstellung im Foodie-Vergleich „Reis und Linsen“. Pro Portion sind das je 40 g Reis und Linsen, trocken gewogen.",
+    "check": "Rapunzel nennt für Belugalinsen 20–30 Minuten ohne Einweichen. Die geplanten 25 Minuten liegen in diesem Bereich. Reis und Linsen separat garen, damit du die Zeiten an die jeweilige Sorte anpassen kannst.",
+    "refs": [
+      {
+        "title": "Rapunzel · Belugalinsen, Zubereitungshinweise",
+        "url": "https://shop.rapunzel.de/702730/Beluga-Linsen-schwarz/"
+      }
+    ]
+  }
+}

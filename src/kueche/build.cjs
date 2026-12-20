@@ -7,6 +7,8 @@ Object.assign(sesam,{source:'https://recipetables.com/r/2c971a75c6',original:'ht
 sesam.nodes[2].add[0][3]=['light'];
 sesam.nodes.forEach((n,i)=>n.timer=[20,9,0,5,2,0][i]);
 const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json')];
+const evidence={...require('./quellen-vorlagen.json'),...require('./quellen-gruppen.json'),...require('./quellen-alltag.json')};
+assert.deepEqual(Object.keys(evidence).sort(),recipes.map(r=>r.id).sort());
 const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
  blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://datafood.ch/de/lebensmittel/tempeh-nature/',source:'BLV 7.1 über datafood · 28 mg Natrium je 100 g',base:6}};
@@ -18,6 +20,17 @@ for(const id of ['sweet','plain'])Object.assign(more[id],{co2:.4,proxy:'Sojadrin
 const art=read('motive.svg').replace('</svg>',read('mehr.svg')+'</svg>');
 const ids=new Set();
 for(const r of recipes){
+ const e=r.evidence=evidence[r.id];
+ assert(['eigen','original','vorlage'].includes(e.kind)&&e.note&&e.check,r.id);
+ if(e.kind==='eigen')assert(e.refs?.length&&!r.original&&!r.source,r.id);
+ else{
+  assert(e.author&&e.title&&e.url,r.id);
+  assert.equal(e.url,e.kind==='original'?r.original:r.source,r.id);
+ }
+ for(const ref of [...(e.refs||[]),...(e.url?[e]:[])]){
+  assert(ref.title&&new URL(ref.url).protocol==='https:',r.id);
+ }
+ if(r.source)assert.equal(new URL(r.source).hostname,'recipetables.com');
  assert(!ids.has(r.id)&&/^[a-z0-9-]+$/.test(r.id),r.id);ids.add(r.id);
  const seen=new Set();
  assert.deepEqual(r.nodes.map(n=>n.key),['rice','tofu','sauce','side','pan','bowl'],r.id);

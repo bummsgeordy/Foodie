@@ -90,7 +90,8 @@
  <h2>Worauf kommt es hier an?</h2><p id="kb-idea"></p><p id="kb-note"></p><p id="kb-allergens" class="footnote"></p>
  <div class="kbLinks" id="kb-links"></div>
  <details id="kb-proof"><summary>Quellen und Berechnung</summary>
- <p id="kb-template" hidden></p>
+ <div id="kb-template"></div>
+ <h3>Mengen und Nährwerte</h3>
  <p id="kb-variantSources" hidden></p>
  <p>Wir rechnen je Zutat mit dem Wert für 100 g oder 100 ml, multipliziert mit der verwendeten Menge und geteilt durch 100 und die Portionszahl. Erst die Anzeige wird gerundet. Salz aus Natrium gemäß <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">LMIV, Anhang I</a>. „Zucker“ umfasst auch natürlich enthaltenen Zucker.</p>
  <p>Die mit Σ gekennzeichneten Werte enthalten die Zutaten der vorherigen Schritte entlang der durchgezogenen Pfeile. Gestrichelte Verbindungen zeigen nur den Ablauf. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>

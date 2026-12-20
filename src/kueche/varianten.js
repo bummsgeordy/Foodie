@@ -68,11 +68,13 @@ function instructions(list,tip=''){
    (dish.id==='sesam'?' Brokkoli waschen und in kleine Röschen teilen.':'');
   if(dish.id==='linsenreis'){r.minute=0;nodes[0].minute=extra;tip='Zuerst die Beilage aufsetzen. Linsen in einem zweiten Topf garen und die Paprika braten.'}
   if(!whole){
+   if(dish.id==='linsenreis')note='Linsen, Reis und Quinoa trocken abwiegen. Die Linsen garen getrennt vom Reis-Quinoa-Mix.';
    for(const n of nodes)if(n!==r){
     for(const key of ['text','short'])if(n[key])n[key]=n[key].replace(/\bReis\b/g,'Reis-Quinoa-Mix');
     if(n.title.startsWith('Reis '))n.title=n.title.replace('Reis ','Mix ');
    }
   }
+  if(dish.family==='bowl')name=name.replace(/^Reis-Bowl/,whole?'Vollkornreis-Bowl':'Reis-Quinoa-Bowl');
   if(name.endsWith(' und Reis'))name=name.slice(0,-4)+(whole?'Vollkornreis':'Reis-Quinoa-Mix');
   notes.push(whole?'Vollkornreis braucht hier etwa 20 Minuten länger. Packungsangaben gehen vor.':'Weißer Reis und Quinoa teilen sich einen Topf. Nach dem Garen 5 Minuten ruhen lassen.');
  }
@@ -85,7 +87,7 @@ function instructions(list,tip=''){
   if(dish.id==='sesam')note='Die Stärke umhüllt die Hähnchenwürfel und bindet später die Sauce. Beide Mengen sind getrennt aufgeführt.';
   const n=nodes[1];
   n.icon='pan';n.title='Hähnchen braten';
-  n.text=safeChicken+(dish.id==='sesam'?'Die Stücke in der Stärke wenden. ':'')+heatCheck;
+  n.text=safeChicken+(dish.id==='sesam'?'Die Stücke in der ersten Menge Maisstärke wenden. ':'')+heatCheck;
   n.short=dish.id==='sesam'?'Separat würfeln, in Maisstärke wenden und durchbraten.':'Getrennt vorbereiten und vollständig durchgaren.';
   n.timer=10;
   tip='Hähnchen getrennt vorbereiten. Während es gart, mit sauberen Geräten die übrigen Zutaten vorbereiten.';
@@ -104,7 +106,7 @@ function instructions(list,tip=''){
   }
  }
  if(has('37935')){
-  if(dish.id==='rotkohl'){rename('Räuchertofu','Naturtofu');nodes[3].text='Den Naturtofu gut abtupfen. '+nodes[3].text}
+  if(dish.id==='rotkohl'){rename('Räuchertofu','Naturtofu');nodes[3].text='Den Naturtofu gut abtupfen. '+nodes[3].text;allergens='Soja und Senf'}
   if(dish.id==='linsenpaprika'){
    rename('Feta','Tofu');allergens=allergens.replace('Milch','Soja');
    nodes[2].text=nodes[2].text.replace('Tofu hineinbröseln','Tofu trocken tupfen, grob in die Schüssel reiben');
@@ -113,7 +115,7 @@ function instructions(list,tip=''){
   if(['miso','tempeh'].includes(dish.id)){
    rename('Tempeh','Tofu');
    const step=nodes[dish.id==='miso'?0:1];
-   step.text='Den Tofu zuerst trocken tupfen. '+step.text;
+   step.text=step.text.replace('Direkt bratfertigen Tofu in ','Festen Naturtofu trocken tupfen. In ');
    step.short=dish.id==='miso'?'Tofu abtupfen, würfeln und 20 Min. kalt marinieren.':'Tofu abtupfen, in Streifen braten und Paprika zugeben.';
   }
   if(dish.id==='tempeh')note='Geriebener Apfel süßt die Glasur. Paprika und Bulgur ergänzen den Tofu.';
@@ -124,6 +126,7 @@ function instructions(list,tip=''){
   const n=nodes.find(n=>n.add.some(row=>row[0]==='8'&&!row[4]));
   if(dish.family==='spaghetti'){
    rename('Spaghetti','Linsenpasta');rename('Linsenpasta sollen','Linsenpasta soll');nodes[3].timer=0;
+   allergens=allergens.replace(/^Weizen,? ?/,'')||'Bei Linsenpasta die Packung auf Getreidezusätze prüfen';
   }else{
    n.title='Linsenpasta garen';if(dish.id==='suppe')n.timer=0;
   }
@@ -159,6 +162,7 @@ function instructions(list,tip=''){
  }
  if(has('cream'))notes.push('Auch beim cremigeren Skyr bleibt die Menge im Dip gleich.');
  if(has('38277')){
+  allergens=has('19')?'Dinkel (Weizen), ggf. Roggen, Milch':'Roggen, Milch';
   name='Gurkenbrot mit Gouda';nodes[2].text='Gouda in dünne Scheiben schneiden. Bei vegetarischem Käse auf mikrobielles Lab achten.';
   nodes[2].short='Gouda in dünne Scheiben schneiden.';
   nodes[5].text='Gouda auf das Brot legen und mit den Gurkenscheiben belegen.';

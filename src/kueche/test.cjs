@@ -43,7 +43,8 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
    if(!timing.includes(start+' Dauer '+(t.dataset.end-t.dataset.start)+' Min.'))bad.push([url,timing]);
    const line=directions[index];
    if(!line||line.dataset.step!==t.dataset.task||line.querySelector('h3').textContent!==t.querySelector('strong').textContent||
-      !line.querySelector('p:last-child').textContent.trim()||+t.dataset.end>time)bad.push([url,'Textanleitung',index]);
+      !line.querySelector('p:last-child').textContent.trim()||
+      line.querySelector('p:last-child').textContent!==t.querySelector('.kbTaskLong').textContent||+t.dataset.end>time)bad.push([url,'Textanleitung',index]);
   }
   const boxes=tasks.map(b=>b.getBoundingClientRect());
   if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)))bad.push([url,'Überlagerung']);
@@ -52,6 +53,10 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
   for(const a of el('work').querySelectorAll('.kbTaskSpace span')){
    if(getComputedStyle(a).visibility==='visible'&&a.getBoundingClientRect().bottom>a.parentNode.getBoundingClientRect().bottom+1)bad.push([url,'Text zu lang',a.innerText]);
   }
+  el('proof').open=true;
+  check('Quellen','#kb-template,#kb-template li,#kb-origin,#kb-readProof');
+  if(!el('template').querySelector('a[href^="https://"]'))bad.push([url,'Rezeptbeleg']);
+  el('proof').open=false;
   check('Anleitung','#kb-classic,#kb-directions li,#kb-jump,#kb-jump button');
   const area=el('work').getBoundingClientRect();
   const links=[...el('edges').querySelectorAll('g[data-to]')];

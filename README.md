@@ -21,6 +21,12 @@ Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verä
 
 Die 38 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
+## Foodie als App
+
+Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung. Du findest sie später unter „Mehr“. Öffne Foodie nach der Installation einmal online. Unter „Offline & Updates“ siehst du, wann die Seiten, Bilder, Rezepte und Rechner auf dem Gerät bereitliegen. Externe Links brauchen eine Internetverbindung. Während des Kochens kannst du ein Update verschieben und die Timer weiterlaufen lassen.
+
+[Hinweise zu Installation, Updates und Tests](src/app/README.md)
+
 ## Vom Etikett zum Rezept
 
 Unter [Nährwerte und Zutaten verstehen](https://foodie.engert.me/alltag-etikett.html) lassen sich zwei Packungen für dieselbe Menge vergleichen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.

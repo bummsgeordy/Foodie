@@ -5,6 +5,14 @@
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
+## Was ist belegt?
+
+Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Unterschieden bei Mengen, Zubereitung oder Zeiten. Die Angaben betreffen das Grundrezept. Die Zeiten der Foodie-Fassungen sind Planwerte. Ein praktischer Kochtest steht aus.
+
+- [Zehn Vorlagen](quellen-vorlagen.json) umfassen neun zugeordnete Originalrezepte und die Rotkohlsteaks nach RecipeTables. Bei den Rotkohlsteaks ist die Erstveröffentlichung offen.
+- [15 Vergleichsrezepte](quellen-gruppen.json) und [neun weitere Foodie-Gerichte](quellen-alltag.json) sind eigene Kombinationen. Die Links belegen einzelne Methoden oder dienen dem Vergleich. Sie sind keine Urheberangaben für das gesamte Gericht.
+- Beim Ergänzen das Feld `kind` mit `original`, `vorlage` oder `eigen` angeben, die Abweichungen unter `note` erklären und den konkreten Abgleich unter `check` festhalten. Quellen zur Einordnung stehen in `refs`. Der Build verlangt für jedes Rezept einen Eintrag. Neue Links und ihre inhaltliche Aussage müssen redaktionell geprüft werden.
+
 ## Finden, einkaufen und weiterkochen
 
 - Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Auf kleinen Bildschirmen können häufige Filter direkt über der Liste zu- und abgeschaltet werden. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende. „Alle Rezepte“ stellt beim Rückweg aus einem Rezept Filter, Sortierung und Leseposition wieder her.

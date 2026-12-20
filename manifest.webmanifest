@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Foodie – Ernährung und Rezepte",
+  "short_name": "Foodie",
+  "lang": "de",
+  "description": "Ernährung verstehen, Lebensmittel vergleichen und mit Zeitplan kochen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#125740",
+  "categories": ["food", "education"],
+  "icons": [
+    {"src": "icons/foodie-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/foodie-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/foodie-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Rezepte", "url": "./alltag-kochbuch.html"},
+    {"name": "Rechner", "url": "./#kapitel/rechner"},
+    {"name": "Umsetzung im Alltag", "url": "./#kapitel/alltag"}
+  ]
+}

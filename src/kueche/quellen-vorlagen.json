@@ -1,0 +1,88 @@
+{
+  "sesam": {
+    "author": "Jessica Laroche (Plant Based Jess)",
+    "title": "Sesame Ginger Tofu",
+    "url": "https://plantbasedjess.com/sesame-ginger-tofu/",
+    "kind": "original",
+    "note": "Bei Foodie rührst du die Sauce an, während der Tofu brät. Der Zeitplan für das Grundrezept umfasst 25 Minuten einschließlich Reis und Brokkoli. Die Vorlage nennt 30 Minuten.",
+    "check": "Die bebilderte Anleitung bestätigt zwei getrennte Mengen Stärke. Die erste umhüllt die trockenen Tofuwürfel, die zweite bindet die Sauce. Erst nach dem Anbraten beides zusammenführen."
+  },
+  "ramen": {
+    "author": "Namiko Hirasawa Chen (Just One Cookbook)",
+    "title": "Vegetarian Ramen",
+    "url": "https://www.justonecookbook.com/vegetarian-ramen/",
+    "kind": "original",
+    "note": "Die Vorlage verwendet eine Brühe aus Kombu und getrockneten Shiitake und kocht die Nudeln separat. Bei Foodie garen die trockenen Nudeln direkt in der Champignonbrühe, dazu kommen Tofu, Möhre und Spinat.",
+    "check": "Das Einweichen für die Originalbrühe dauert allein mindestens 30 Minuten. Die kürzere Zubereitung gelingt hier durch die frischen Pilze. Nach Zugabe des Sojadrinks die Suppe sanft erhitzen, damit sie nicht ausflockt."
+  },
+  "rotkohl": {
+    "author": "RecipeTables",
+    "title": "Rotkohlsteaks mit Tofu, Kartoffelstampf und Zwiebel-Preiselbeer-Topping",
+    "url": "https://recipetables.com/r/6eacaf2c0b",
+    "kind": "vorlage",
+    "note": "Foodie würzt den Kohl mit Senf, Ahornsirup und Rauchpaprika. Der Räuchertofu kommt erst nach dem Wenden auf das Blech.",
+    "check": "Die Tabelle nennt 180 °C Umluft und zwei Backphasen von je 20 Minuten. Im Inhaltsverzeichnis von köstlich vegetarisch steht derselbe Rezepttitel. Ob die Tabelle auf dem Heft beruht, ist offen.",
+    "refs": [
+      {
+        "title": "köstlich vegetarisch 5/2026, Herbstküche für Genießer, S. 16 · Inhaltsverzeichnis",
+        "url": "https://www.koestlich-vegetarisch.de/herbstkueche-fuer-geniesser-2026"
+      }
+    ]
+  },
+  "rauchtofu": {
+    "author": "Jessica Laroche (Plant Based Jess)",
+    "title": "Marinated Smoky Tofu",
+    "url": "https://plantbasedjess.com/marinated-smoky-tofu-sandwich/",
+    "kind": "original",
+    "note": "Foodie kombiniert Rauchpaprika mit einer Senfcreme auf Sojajoghurtbasis. Die Vorlage verwendet Flüssigrauch und empfiehlt, den Tofu vor dem Marinieren länger zu pressen.",
+    "check": "Im Original ziehen die Scheiben 1–2 Stunden in der Marinade. Die 30 Minuten bei Foodie sind eine kürzere Variante. Die süße Marinade beim Braten nach und nach zugeben, damit sie nicht anbrennt."
+  },
+  "miso": {
+    "author": "Jessica Laroche (Plant Based Jess)",
+    "title": "Miso Tempeh Noodle Bowl",
+    "url": "https://plantbasedjess.com/miso-tempeh-noodle-bowl/",
+    "kind": "original",
+    "note": "Die Vorlage kocht den Tempeh vor dem Marinieren etwa 10 Minuten. Foodie verwendet direkt backfertigen Tempeh und rührt ein eigenes Dressing für die Nudeln an.",
+    "check": "Die Vorlage lässt den Tempeh 20 Minuten ziehen und wendet ihn nach 15 Minuten im Ofen. Danach bäckt er noch etwa 10 Minuten. Der Backtimer erinnert ans Wenden."
+  },
+  "hoisin": {
+    "author": "Jessica Laroche (Plant Based Jess)",
+    "title": "Easy Hoisin Tofu",
+    "url": "https://plantbasedjess.com/easy-hoisin-tofu/",
+    "kind": "original",
+    "note": "Im Foodie-Grundrezept sind 140 g Tofu je Portion vorgesehen, in der Vorlage rund 200–227 g. Hier gehören Reis und rohe Paprika zur Mahlzeit.",
+    "check": "Die Vorlage brät die Würfel etwa 10 Minuten. Dann die Hitze reduzieren und die Sauce erst zum Schluss für etwa 1–2 Minuten in die Pfanne geben."
+  },
+  "tempeh": {
+    "author": "Jessica Laroche (Plant Based Jess)",
+    "title": "Sticky Tempeh",
+    "url": "https://plantbasedjess.com/sticky-tempeh/",
+    "kind": "original",
+    "note": "Wie in der Vorlage kommt die Sauce erst zum gebräunten Tempeh. Foodie ergänzt Apfel, Paprika und Bulgur. Ohne Sirup und Stärke bleibt die Sauce weniger klebrig.",
+    "check": "Die Vorlage kocht den Tempeh vor dem Braten 10 Minuten in Wasser. Der Foodie-Zeitplan setzt direkt bratfertigen Tempeh voraus. Zusätzliche Garzeit nach Packungsangabe einplanen."
+  },
+  "knuspertofu": {
+    "author": "Christina Kynigos (Healthy Air Fryer Feasts, HQ HarperCollins)",
+    "title": "Peanut tofu fingers with a zingy slaw · Buchauszug in The Independent",
+    "url": "https://www.independent.co.uk/life-style/food-and-drink/recipes/air-fryer-recipe-peanut-tofu-fingers-zingy-slaw-b2658494.html",
+    "kind": "original",
+    "note": "Foodie verwendet 150 g Tofu pro Portion und eine Kruste aus Erdnussmus, Miso und Haferflocken. Im Buchauszug sind es 140 g Tofu mit Cornflakes und Erdnüssen.",
+    "check": "Die Vorlage heizt den Airfryer 5 Minuten auf 200 °C vor. Die Stifte garen anschließend bei 180 °C für 8–10 Minuten. Die andere Panade kann schneller oder langsamer bräunen."
+  },
+  "backkartoffel": {
+    "author": "Jamie Oliver",
+    "title": "Air-fryer jacket potato",
+    "url": "https://www.jamieoliver.com/recipes/potato/air-fryer-jacket-potato/",
+    "kind": "original",
+    "note": "Die Backmethode stammt von Jamie Oliver. Die Füllung aus Kichererbsen, Mais und Tomaten mit Gurkendip ist eine Foodie-Variante.",
+    "check": "Die Vorlage gart die Kartoffeln einlagig etwa 40 Minuten bei 180 °C und wendet sie im Korb nach der Hälfte der Zeit. Je nach Größe und Gerät kann die Mitte länger brauchen."
+  },
+  "linsenpaprika": {
+    "author": "Health and Wellbeing Queensland",
+    "title": "Air Fryer Stuffed Capsicums",
+    "url": "https://hw.qld.gov.au/healthy-recipes/air-fryer-stuffed-capsicums/",
+    "kind": "original",
+    "note": "Foodie plant eine ganze Paprika je Portion mit Linsen, Tomaten und Feta sowie einem Brotsalat. Die Vorlage rechnet mit einer halben Paprika und verwendet auch Couscous, Zucchini und Oliven.",
+    "check": "Die Vorlage gart die Hälften bei 200 °C zunächst 10 Minuten leer und dann 5 Minuten gefüllt. Die größere Füllung bei Foodie vor dem Servieren auch in der Mitte prüfen."
+  }
+}

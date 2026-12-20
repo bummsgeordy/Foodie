@@ -2603,6 +2603,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-pickValues button{font-size:.84rem;padding-inline:7px}
 }
 
+#kitchen #kb-readProof{font:inherit;font-weight:600;min-height:38px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+#kitchen #kb-template{overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-bottom:10px}
+#kitchen #kb-template h4{margin:1em 0 .25em}
+#kitchen #kb-template ul{margin:.25rem 0 1rem;padding-left:1.2rem}
+#kitchen #kb-template li+li{margin-top:.5rem}
+@media print{#kitchen #kb-readProof{display:none}}
+
 #kitchen #kb-choices{padding-bottom:1rem}
 #kitchen #kb-choices h2{font-size:1.04rem;line-height:1.35;margin:0 0 .6rem;letter-spacing:-.02em}
 #kitchen #kb-choices h2 span{color:var(--muted);font-size:.92em;font-weight:500;display:inline-block}

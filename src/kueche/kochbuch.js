@@ -189,17 +189,24 @@ window.cookLinks=(family,variant,count,scaled)=>{
  document.getElementById('dishFlow').innerHTML=link+'<a href="#kochbuch">Alle Rezepte</a>';
 };
 function showOrigin(){
- const template=dish.source?`<a href="${safe(dish.source)}">RecipeTables ↗</a>`:'';
- let text='Allgemeines Rezept von Foodie nach gängigen Varianten. Eine einzelne Originalquelle ist nicht bekannt.';
- if(dish.original){
-  text=`Foodie-Variante nach dem Originalrezept <a href="${safe(dish.original)}" lang="en">${safe(dish.originalTitle)} ↗</a> von ${safe(dish.originalCredit)}.`;
- }else if(template){
-  text=`Foodie-Variante nach der Vorlage auf ${template}. Die Vorlage nennt keine Originalquelle.`;
-  if(dish.sameTitle)text+=` Ein Rezept mit demselben Titel steht in <a href="${safe(dish.sameTitle)}">${safe(dish.issue)} ↗</a>.`;
- }
- const credit=dish.original?`nach <a href="${safe(dish.original)}" lang="en" aria-label="${safe(dish.originalTitle)} · ${safe(dish.originalCredit)}">${safe(dish.originalCredit)} ↗</a>`:template?'nach '+template:'Foodie · allgemeines Rezept';
- $('origin').innerHTML='<strong>Rezeptquelle</strong> · '+credit;
- $('template').innerHTML=text+(template&&dish.original?` Die Vorlage auf ${template} verweist auf das Originalrezept. Foodie hat Mengen und Zubereitung angepasst.`:'');
+ const e=dish.evidence,original=e.kind==='original',own=e.kind==='eigen';
+ const link=(url,title)=>`<a href="${safe(url)}">${safe(title)} ↗</a>`;
+ const author=own?'':e.author.split(' (')[0];
+ const credit=own?(dish.family?'Foodie · Vergleichsrezept':'Foodie · eigene Rezeptidee'):
+  original?`nach <a href="${safe(e.url)}" lang="en" aria-label="${safe(e.title)} · ${safe(e.author)}">${safe(author)} ↗</a>`:
+  `nach ${link(e.url,author)} · Original offen`;
+ $('origin').innerHTML=`<strong>Rezeptquelle</strong> · ${credit} <button type="button" class="link" id="kb-readProof" aria-controls="kb-proof">Quellenabgleich ↓</button>`;
+ const source=own?'':`<p>${original?'Originalrezept':'Vorlage'} von ${safe(e.author)} · ${link(e.url,e.title)}${original&&dish.source?' · '+link(dish.source,'Zwischenschritt auf RecipeTables'):''}</p>`;
+ const refs=e.refs?`<h4>${own?'Vergleichsquellen zur Zubereitung':'Weitere Fundstelle'}</h4>
+  <ul>${e.refs.map(r=>`<li>${link(r.url,r.title)}</li>`).join('')}</ul>`:'';
+ $('template').innerHTML=`<h3>Abgleich des Grundrezepts</h3>
+  ${source}<p>${safe(e.note)}</p><p>${safe(e.check)}</p>${refs}
+  <p class="hint">Stand 20.12.2026 · Mengen, Zubereitung und Zeitplan anhand der Quellen geprüft. Die Foodie-Fassung wurde nicht probegekocht.</p>`;
+ $('readProof').onclick=()=>{
+  $('proof').open=true;
+  jumpTo('proof');
+  $('proof').querySelector('summary').focus({preventScroll:true});
+ };
 }
 // Die Listenposition wird relativ zur ersten sichtbaren Karte gespeichert.
 // So verschiebt eine neue „Weiterkochen“-Zeile die Auswahl nicht.

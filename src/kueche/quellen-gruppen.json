@@ -1,0 +1,231 @@
+{
+  "burger-kichererbsen": {
+    "kind": "eigen",
+    "note": "Foodie hat für den Burgervergleich einen Bratling aus Kichererbsen und Haferflocken mit Gouda kombiniert.",
+    "check": "Abgetropfte Kichererbsen gut zerdrücken. Zarte Flocken lassen sich gut einarbeiten. Gib nur so viel Wasser dazu, dass die Masse beim Formen zusammenhält.",
+    "refs": [
+      {
+        "title": "Klara & Ida · Kichererbsenbratlinge mit Haferflocken",
+        "url": "https://www.klaraida.de/rezepte/kichererbsen-bratlinge"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "burger-soja": {
+    "kind": "eigen",
+    "note": "Für die pflanzliche Variante des Foodie-Burgers binden Haferflocken und Erdnussmus das Granulat.",
+    "check": "Der Zeitplan setzt schnell quellendes Granulat voraus. Vantastic nennt für sein feines Produkt 3–5 Minuten. Prüfe die Zeit auf deiner Packung.",
+    "refs": [
+      {
+        "title": "Vantastic · Quellzeit von feinem Sojagranulat",
+        "url": "https://www.velivery.com/de/vegane-lebensmittel/fleisch-alternativen/texturate/vantastic-minced-soy-15kg"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "burger-rind": {
+    "kind": "eigen",
+    "note": "Der Rindfleischburger dient bei Foodie als Vergleich für die beiden pflanzlichen Bratlinge. Kartoffelspalten und Gemüse bleiben gleich.",
+    "check": "Bei dünnen Spalten passen zwei Backabschnitte von je etwa 15 Minuten. Beim Hack zählt die Kerntemperatur. Es muss überall mindestens 2 Minuten lang 70 °C erreichen.",
+    "refs": [
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "spaghetti-linsen": {
+    "kind": "eigen",
+    "note": "Für die Foodie-Bolognese mit Linsen und Gouda werden die Linsen separat vorgekocht.",
+    "check": "Die Sorte bestimmt die Garzeit. Geschälte rote Linsen können schon nach 5–10 Minuten weich sein und zerfallen beim weiteren Köcheln in der Sauce.",
+    "refs": [
+      {
+        "title": "Rapunzel · Kochanleitung für rote Linsen",
+        "url": "https://shop.rapunzel.de/702630/Linsen-rot/"
+      },
+      {
+        "title": "Barilla · Kochzeit für Vollkornspaghetti",
+        "url": "https://www.barilla.com/de-de/produkte/pasta/integrale-vollkornpasta/spaghetti-integrale"
+      }
+    ]
+  },
+  "spaghetti-soja": {
+    "kind": "eigen",
+    "note": "In der pflanzlichen Foodie-Bolognese ersetzt feines Sojagranulat das Hack. Die Menge bezieht sich auf das trockene Granulat.",
+    "check": "Die kurze Vorbereitung passt zu Granulat mit 3–5 Minuten Quellzeit. Gut abtropfen lassen und vor dem Anrösten ausdrücken. Bei längerer Quellzeit früher beginnen.",
+    "refs": [
+      {
+        "title": "Vantastic · Quellzeit von feinem Sojagranulat",
+        "url": "https://www.velivery.com/de/vegane-lebensmittel/fleisch-alternativen/texturate/vantastic-minced-soy-15kg"
+      },
+      {
+        "title": "Barilla · Kochzeit für Vollkornspaghetti",
+        "url": "https://www.barilla.com/de-de/produkte/pasta/integrale-vollkornpasta/spaghetti-integrale"
+      }
+    ]
+  },
+  "spaghetti-rind": {
+    "kind": "eigen",
+    "note": "Foodie vergleicht die Hackfleischsauce mit einer Linsen- und einer Sojavariante. Die Pastamenge bleibt gleich.",
+    "check": "Für den parallelen Ablauf brauchst du zwei Pfannen. Das Hack vollständig durchgaren. Die Zeit für die Pasta umfasst auch das Aufkochen des Wassers.",
+    "refs": [
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "Barilla · Kochzeit für Vollkornspaghetti",
+        "url": "https://www.barilla.com/de-de/produkte/pasta/integrale-vollkornpasta/spaghetti-integrale"
+      }
+    ]
+  },
+  "curry-ei": {
+    "kind": "eigen",
+    "note": "Für den Foodie-Vergleich kommt hart gekochtes Ei in die Tomaten-Erdnuss-Sauce. Das Eigewicht gilt ohne Schale.",
+    "check": "Reis und Eier garen in getrennten Töpfen. Eiweiß und Eigelb sollen fest sein. Zum Schluss die Eihälften im heißen Curry erwärmen.",
+    "refs": [
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "REWE · Gewürze und Spinat im veganen Curry",
+        "url": "https://www.rewe.de/rezepte/veganes-curry/"
+      }
+    ]
+  },
+  "curry-tofu": {
+    "kind": "eigen",
+    "note": "Foodie verwendet im pflanzlichen Tomaten-Spinat-Curry Naturtofu. Die Sauce ist in allen drei Varianten gleich gewürzt.",
+    "check": "Festen Tofu trocken tupfen und die Würfel von allen Seiten bräunen. Erst herausnehmen, dann in derselben Pfanne die Sauce zubereiten.",
+    "refs": [
+      {
+        "title": "Taifun · Der richtige Umgang mit Naturtofu",
+        "url": "https://www.taifun-tofu.de/de/magazin/der-richtige-umgang-mit-naturtofu"
+      },
+      {
+        "title": "REWE · Gewürze und Spinat im veganen Curry",
+        "url": "https://www.rewe.de/rezepte/veganes-curry/"
+      }
+    ]
+  },
+  "curry-haehnchen": {
+    "kind": "eigen",
+    "note": "Foodie kombiniert die gemeinsame Currysauce mit Hähnchenbrust. Für den Vergleich zählt das rohe Filet.",
+    "check": "Das Geflügel getrennt vom Gemüse vorbereiten, ohne es abzuwaschen. Prüfe die dicksten Stücke. Alle Stellen müssen für mindestens 2 Minuten 70 °C erreichen.",
+    "refs": [
+      {
+        "title": "BfR · Fragen und Antworten zu Geflügelfleisch",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/"
+      },
+      {
+        "title": "REWE · Hähnchen mit Tomaten und Spinat",
+        "url": "https://www.rewe.de/rezepte/chicken-saag/"
+      }
+    ]
+  },
+  "grill-halloumi": {
+    "kind": "eigen",
+    "note": "Foodie kombiniert für den vegetarischen Grillteller Halloumi mit denselben Beilagen wie bei Seitan und Steak.",
+    "check": "Die Grillzeit hängt von der Dicke ab. Dodoni nennt für etwa 2 cm dicke Scheiben in der Grillpfanne rund 2 Minuten pro Seite.",
+    "refs": [
+      {
+        "title": "Dodoni · Halloumi in der Grillpfanne",
+        "url": "https://de.dodoni.com/rezepte/vegetarian-halloumi-burger/"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "grill-seitan": {
+    "kind": "eigen",
+    "note": "Beim pflanzlichen Foodie-Grillteller ersetzt grillfertiger Seitan den Käse oder das Steak.",
+    "check": "Verwende bereits gegarten Seitan. Mit etwas Öl bei mittlerer Hitze beidseitig bräunen. Die Angaben auf deiner Packung haben Vorrang.",
+    "refs": [
+      {
+        "title": "Wheaty · Grillen und Braten von Seitan",
+        "url": "https://www.wheaty.de/themen/how-to-vegan-bbq/"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "grill-steak": {
+    "kind": "eigen",
+    "note": "Das Steak ist die Fleischvariante des Foodie-Grilltellers. Seine Menge bezieht sich auf das rohe Stück.",
+    "check": "Bei einem dicken Steak kann das Grillen länger dauern. Foodie plant vollständig durchgegartes Fleisch nach der BfR-Empfehlung. Zum Servieren sauberes Besteck und einen frischen Teller nehmen.",
+    "refs": [
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "REWE · Garzeiten für Kartoffeln im Ofen",
+        "url": "https://www.rewe.de/rezeptsammlung/ofenkartoffel/"
+      }
+    ]
+  },
+  "bowl-ei": {
+    "kind": "eigen",
+    "note": "Foodie serviert in dieser Reis-Bowl feine Omelettstreifen. Die Eier werden ohne Schale gewogen.",
+    "check": "Das Omelett auch innen vollständig stocken lassen. Die Erbsen separat nach Packungsangabe garen und erst zum Anrichten mit dem fertigen Reis mischen.",
+    "refs": [
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "iglo · Gartenerbsen im Kochtopf",
+        "url": "https://www.iglo.de/sortiment/spinat-und-gemuese/feldfrisch-gartenerbsen"
+      }
+    ]
+  },
+  "bowl-tofu": {
+    "kind": "eigen",
+    "note": "Foodie ergänzt die Reis-Bowl in der pflanzlichen Variante mit gebratenem Naturtofu.",
+    "check": "Die Würfel gleich groß schneiden und in heißem Öl mehrmals wenden. Gib die Sauce erst beim Anrichten darüber, damit die Kruste möglichst lange knusprig bleibt.",
+    "refs": [
+      {
+        "title": "Taifun · Der richtige Umgang mit Naturtofu",
+        "url": "https://www.taifun-tofu.de/de/magazin/der-richtige-umgang-mit-naturtofu"
+      },
+      {
+        "title": "iglo · Gartenerbsen im Kochtopf",
+        "url": "https://www.iglo.de/sortiment/spinat-und-gemuese/feldfrisch-gartenerbsen"
+      }
+    ]
+  },
+  "bowl-lachs": {
+    "kind": "eigen",
+    "note": "In der Fischvariante der Foodie-Bowl kommt das Lachsfilet aus dem Ofen. Das Gewicht gilt für das rohe Filet.",
+    "check": "Bei 180 °C sind 15–20 Minuten für frisches oder aufgetautes Filet eine Orientierung. Die Dicke entscheidet mit. Nach 15 Minuten erstmals prüfen und bei Bedarf weitergaren.",
+    "refs": [
+      {
+        "title": "Deutsche See · Lachs aus dem Ofen bei 180 °C",
+        "url": "https://www.deutschesee.de/rezepte/lachs-aus-dem-ofen-mit-spargel-und-garnelen.html"
+      },
+      {
+        "title": "BfR · Lebensmittelinfektionen im Privathaushalt",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "iglo · Gartenerbsen im Kochtopf",
+        "url": "https://www.iglo.de/sortiment/spinat-und-gemuese/feldfrisch-gartenerbsen"
+      }
+    ]
+  }
+}

@@ -146,8 +146,8 @@
             "Ramen, trocken"
           ]
         ],
-        "text": "Nudeln in die kochende Pilzbrühe geben. Nach Packungsangabe garen, bei den Beispielnudeln etwa 4–5 Minuten. Die Misomischung einrühren und die Suppe noch einmal kurz erhitzen.",
-        "short": "Ramen in der Brühe garen, Misomischung einrühren.",
+        "text": "Nudeln in die kochende Pilzbrühe geben. Bei Bedarf heißes Wasser nachgießen, bis die Nudeln bedeckt sind. Nach Packungsangabe garen, bei den Beispielnudeln etwa 4–5 Minuten. Die Hitze reduzieren und die Misomischung einrühren. Die Suppe sanft erhitzen, ohne sie erneut aufzukochen.",
+        "short": "Ramen garen. Mit Miso und Sojadrink nur sanft erhitzen.",
         "timer": 4
       },
       {
@@ -467,8 +467,8 @@
             "Rapsöl"
           ]
         ],
-        "text": "Tofu aus der Marinade heben. In der Pfanne im Öl bei mittlerer Hitze von beiden Seiten je etwa 4 Minuten braten. Den Timer beim Wenden erneut starten. Die übrige Marinade zugeben und unter Wenden kurz einkochen, bis sie an den Scheiben haftet.",
-        "short": "Beide Seiten bräunen, Marinade kurz einkochen.",
+        "text": "Tofu aus der Marinade heben. In der Pfanne im Öl bei mittlerer Hitze von beiden Seiten je etwa 4 Minuten braten. Den Timer beim Wenden erneut starten. Hitze reduzieren und die übrige Marinade nach und nach zugeben, damit sie nicht anbrennt. Scheiben darin wenden, bis die Glasur haftet.",
+        "short": "Beide Seiten bräunen. Marinade nach und nach zugeben.",
         "timer": 4
       },
       {
@@ -569,8 +569,8 @@
             "Wasser"
           ]
         ],
-        "text": "Tempeh in 2 cm große Würfel schneiden. Knoblauch fein reiben und mit Miso, Sojasauce, Sirup und Wasser verrühren. Tempeh darin wenden und 20 Minuten abgedeckt im Kühlschrank ziehen lassen.",
-        "short": "Tempeh würfeln und 20 Min. in der Misomischung kalt stellen.",
+        "text": "Direkt bratfertigen Tempeh in 2 cm große Würfel schneiden. Knoblauch fein reiben und mit Miso, Sojasauce, Sirup und Wasser verrühren. Tempeh darin wenden und 20 Minuten abgedeckt im Kühlschrank ziehen lassen.",
+        "short": "Bratfertigen Tempeh würfeln und 20 Min. kalt marinieren.",
         "timer": 20
       },
       {
@@ -811,8 +811,8 @@
           "sauce"
         ],
         "add": [],
-        "text": "Hitze auf mittlere Stufe reduzieren. Die Sauce zum gebräunten Tofu geben und unter Wenden etwa 2 Minuten einkochen. Sobald sie an den Würfeln haftet, die Pfanne vom Herd nehmen.",
-        "short": "Sauce mit dem Tofu kurz einkochen.",
+        "text": "Die Pfanne kurz vom Herd nehmen und die Hitze reduzieren. Die Sauce zum gebräunten Tofu geben. Die Pfanne wieder aufsetzen und die Sauce unter Wenden etwa 2 Minuten einkochen, bis sie an den Würfeln haftet.",
+        "short": "Pfanne vom Herd nehmen. Sauce zugeben und sanft einkochen.",
         "timer": 2
       },
       {

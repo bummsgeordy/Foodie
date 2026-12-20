@@ -27,13 +27,13 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
-const guideStyle=read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/navigation.css');
-const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
+const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/navigation.css');
+const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replace('@@APP',()=>read('src/app/app.in')).replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Karte */',()=>read('orientierung/karte.js'))
- .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js'))
+ .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>guide);
@@ -42,7 +42,7 @@ new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
 const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
 const site='http://localhost:7123'+base.pathname;
-const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title.replaceAll('&','&amp;')+'</title><meta name="description" content="'+desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><link rel="canonical" href="'+canonical+'"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
+const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title.replaceAll('&','&amp;')+'</title><meta name="description" content="'+desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><link rel="canonical" href="'+canonical+'"><link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
 async function run(){
 
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
@@ -130,6 +130,7 @@ if(oldPath){
 </script></head><body><main class="wrap"><h1>Seite nicht gefunden</h1>
 <p>Auf der Startseite kannst du unter „Alle Themen“ nach einem Stichwort suchen.</p>
 <a href="${publicURL}">Zur Foodie-Startseite</a></main></body></html>\n`);
+ require('./src/app/build.cjs')(paths,rev);
  console.log(Object.keys(paths).length+' Seiten generiert.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

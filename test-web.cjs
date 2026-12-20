@@ -211,6 +211,12 @@ for(const a of dishes){
  assert.equal($('kb-meta').querySelector('.kbDevices').textContent,a.querySelector('.kbDevices').textContent);
  assert.match($('kb-origin').textContent,/Rezeptquelle/);
  if($('kb-origin').querySelector('a[lang="en"]'))originals++;
+ $('kb-readProof').click();
+ assert($('kb-proof').open);
+ assert(!$('kb-template').hidden);
+ assert($('kb-template').querySelectorAll('a[href^="https://"]').length,a.href);
+ assert.match($('kb-template').textContent,/Abgleich des Grundrezepts/);
+ $('kb-proof').open=false;
  assert(!$('kb-ingredients').closest('details,[hidden]'));
  const items=[...$('kb-ingredients').querySelectorAll('input[data-food]')];
  assert(items.length&&new Set(items.map(i=>i.dataset.food)).size===items.length);
