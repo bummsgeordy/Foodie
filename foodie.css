@@ -2654,6 +2654,38 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-ingredients li[hidden]{display:list-item!important}
 }
 
+/* Die Auswahl bleibt auf dem Handy während des Ablaufs am oberen Rand. */
+#kitchen #kb-direct{display:none}
+#kitchen #kb-picker{width:min(410px,95vw);padding-bottom:8px;scroll-padding-top:56px}
+#kitchen #kb-picker .sheetbar{padding:0 10px 0 16px;justify-content:space-between}
+#kitchen #kb-pickerClose{font-size:1.55rem;font-weight:450;min-width:44px}
+#kitchen #kb-pickValues{padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#kitchen #kb-pickValues button{display:grid;gap:3px;align-content:center;line-height:1.22;
+ color:var(--ink);font-size:.92rem;text-align:left;background:#f4f6f7;border-radius:8px;
+ padding:8px 10px;overflow-wrap:anywhere;hyphens:auto;border:1px solid transparent}
+#kitchen #kb-pickValues b{color:var(--copy);font-size:.87rem;font-weight:470}
+#kitchen #kb-pickValues [aria-pressed=true]{color:var(--green);background:#e6f4ee;border:2px solid currentColor;padding:7px 9px}
+#kitchen #kb-picker button:focus-visible{outline-offset:0}
+@media screen and (max-width:980px){
+ #kitchen #kb-valueBar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;
+  background:white;padding:5px 0 6px;position:sticky;top:calc(var(--bar,0px) + 46px);z-index:3}
+ #kitchen #kb-direct{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;
+  padding:2px;background:#edf2f2;border-radius:9px}
+ #kitchen #kb-direct button{display:block;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
+  line-height:1.18;padding:4px 2px;border-radius:7px}
+ #kitchen #kb-direct [aria-pressed=true]{color:#fff;background:var(--green)}
+ #kitchen #kb-direct span{display:inline-block;margin-left:2px;transform:translateY(-2px);font-size:1.1em}
+ #kitchen #kb-scope{font-weight:620;font-size:.88rem;line-height:1.25;margin-top:3px}
+ #kitchen #kb-steps :is(.node,.kbTask){scroll-margin-top:128px}
+}
+@media screen and (min-width:600px) and (max-width:980px){
+ #kitchen #kb-valueBar{grid-template-columns:minmax(285px,1fr) minmax(0,1.1fr);gap:14px}
+}
+@media screen and (max-width:355px){
+ #kitchen #kb-direct button,#kitchen #kb-scope{font-size:.81rem}
+ #kitchen #kb-pickValues button{font-size:.84rem;padding-inline:7px}
+}
+
 #kitchen #kb-choices{padding-bottom:1rem}
 #kitchen #kb-choices h2{font-size:1.04rem;line-height:1.35;margin:0 0 .6rem;letter-spacing:-.02em}
 #kitchen #kb-choices h2 span{color:var(--muted);font-size:.92em;font-weight:500;display:inline-block}
@@ -2746,6 +2778,23 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .kbTask:not(.kbServe) .kbTaskSum:after{display:none}
 }
 @media print{#kitchen #kb-views{display:none}#kitchen #kb-work{break-inside:avoid}#kitchen .kbTask{print-color-adjust:exact}}
+
+/* Start und Dauer bleiben als zusammengehörige Angaben erkennbar. */
+#kitchen .node .when{line-height:1.26;hyphens:none}
+#kitchen .node .kbStart{display:inline-block;font-weight:510;margin-right:5px}
+#kitchen .node .kbDuration{display:inline-block;font-weight:720}
+@media(max-width:465px){
+ /* In schmalen Doppelspalten ist der Platz neben der Illustration zu klein. */
+ #kitchen .node:not(.rice,.bowl) .nodeMain{display:contents}
+ #kitchen .node:not(.rice,.bowl){grid-template-rows:auto auto 1fr auto}
+ #kitchen .node:not(.rice,.bowl) .when{grid-area:1/1/2/-1;margin:0}
+ #kitchen .node:not(.rice,.bowl) .nodeArt{grid-area:2/1}
+ #kitchen .node:not(.rice,.bowl) strong{grid-area:2/2;text-wrap:balance}
+}
+@media(max-width:360px){
+ #kitchen #kb-graph :is(.bowl,.rice){grid-template-columns:auto minmax(0,1fr) fit-content(39%)}
+ #kitchen .node:not(.bowl,.rice) .chev{display:none}
+}
 #kitchen #kb-climate{grid-column:1/-1;min-width:0}
 #kitchen #kb-climate>button{font-size:.87rem;font-weight:600}
 #kitchen .kbCarbon{margin:0;padding:10px 0 0;border-top:1px solid #cadfd6;font-size:.88rem;line-height:1.28}
@@ -2773,11 +2822,18 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-stove .sheetbar,#kitchen #kb-running{position:static}
 #kitchen #kb-stove .sheetbar{padding-block:3px}
 #kitchen #kb-stoveName{overflow-wrap:anywhere}
-#kitchen #kb-stove .sheetfoot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-#kitchen #kb-stove #kb-done{width:auto;height:auto}
+#kitchen #kb-stove .sheetfoot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px}
+#kitchen #kb-launch{display:flex;align-items:stretch;gap:8px;min-width:0}
+#kitchen #kb-stove #kb-launch button{display:block;flex:1;min-width:0;width:auto;height:auto;line-height:1.2;font-size:.96rem;white-space:normal;overflow-wrap:anywhere;border-radius:8px;padding:7px 8px}
+#kitchen #kb-launch button:not(.primary){border:1px solid #afcac3}
+#kitchen #kb-launch #kb-start span{display:block;white-space:nowrap;font-size:.9em;margin-top:2px}
 #kitchen #kb-next{display:flex;flex-direction:column;justify-content:center;align-items:end;text-align:right;line-height:1.2;overflow-wrap:anywhere}
 #kitchen #kb-next small:empty{display:none}
 #kitchen #kb-next small{font-size:.82rem;margin-bottom:3px}
+#kitchen [data-timer-state]:empty{display:none}
+#kitchen #kb-cook{display:block;line-height:1.22}
+#kitchen #kb-cook small:not(:empty){display:block;font-size:.83rem;color:inherit;margin-top:2px}
+#kitchen #kb-resume [data-timer-state]:not(:empty){font-weight:600;color:var(--green)}
 #kitchen #kb-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 #kitchen .kbPlan{align-self:start}
 #kitchen .kbProgress{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:10px}
@@ -2796,11 +2852,16 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-step .kbWait{font-size:.95rem;background:var(--pale);border-radius:8px;padding:8px 12px;color:var(--muted)}
 #kitchen #kb-step #kb-parallel{line-height:1.38}
 #kitchen #kb-detail{overflow-wrap:anywhere}
-#kitchen #kb-detail>.kbStepTitle{margin-bottom:10px;gap:12px}
-#kitchen #kb-detail>.kbStepTitle small{font-size:.83rem}
-#kitchen #kb-detail>small{display:block;line-height:1.36;margin-top:12px}
-#kitchen #kb-stove .kbCountdown{margin-bottom:0}
-#kitchen #kb-stove .kbCountdown label{margin-bottom:0}
+#kitchen #kb-detail>.kbStepTitle{gap:12px}
+#kitchen #kb-detail>.kbStepTitle small{font-size:.85rem}
+#kitchen #kb-detail>.kbStepTitle h2:focus{outline:none}
+#kitchen #kb-detail>small,#kitchen .kbClockHint{display:block;line-height:1.36;margin-top:8px}
+#kitchen #kb-detail .kbTiming{font-size:.92rem;font-weight:600;color:var(--green);margin:7px 0}
+#kitchen #kb-detail ul{display:flex;flex-wrap:wrap;gap:4px 12px;margin:9px 0;padding:8px 0;border-block:1px solid var(--line);font-size:.96rem}
+#kitchen #kb-detail li{padding:0;border-bottom:none}
+#kitchen #kb-detail p{font-size:1.04rem;line-height:1.42}
+#kitchen #kb-detail .kbTimeInput{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.25;color:var(--ink);font-weight:600;margin:12px 0 0}
+#kitchen #kb-detail .kbTimeInput input{width:5.5rem;flex-shrink:0}
 #kitchen #kb-stove .kbTimer [data-show]{overflow-wrap:anywhere;line-height:1.2;text-align:left}
 #kitchen #kb-stove .kbTimer{border-bottom:1px solid var(--line);padding-inline:16px}
 #kitchen #kb-alert:not(:empty){padding-block:4px;font-size:.89rem}
@@ -2810,12 +2871,21 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-timeline{gap:5px}
  #kitchen #kb-timeline button{padding:7px 4px;font-size:.86rem}
  #kitchen #kb-timeline small{font-size:.77rem}
- #kitchen #kb-detail{padding-top:12px;border-top:1px solid var(--line)}
+ #kitchen .kbPlan{padding-top:12px;border-top:1px solid var(--line)}
+ #kitchen #kb-stove{scroll-padding-bottom:136px}
+ #kitchen #kb-stove .sheetfoot{grid-template-columns:minmax(108px,.85fr) minmax(0,1.15fr);gap:5px;padding-top:7px}
+ #kitchen #kb-stove .sheetfoot:has(#kb-start:not([hidden])){grid-template-columns:1fr}
+ #kitchen #kb-stove .sheetfoot:has(#kb-start:not([hidden])) #kb-next{flex-flow:row wrap;align-items:center;justify-content:space-between;gap:4px}
+ #kitchen #kb-next{font-size:.94rem}
+ #kitchen #kb-detail>.kbStepTitle .art{width:56px}
  #kitchen #kb-stove .kbTimer{padding-inline:10px}
 }
 @media(max-width:370px){
  #kitchen #kb-stove .sheetfoot{font-size:.9rem}
- #kitchen #kb-stove .primary{padding-inline:11px}
+ #kitchen #kb-stove #kb-launch button{font-size:.88rem;padding-inline:5px}
+ #kitchen #kb-detail ul{margin-block:5px;padding-block:5px}
+ #kitchen #kb-detail .kbTimeInput{margin-top:7px}
+ #kitchen #kb-detail p{font-size:1rem}
  #kitchen #kb-timeline button{font-size:.8rem}
  #kitchen #kb-stove .kbTimer{padding-inline:6px}
  #kitchen #kb-detail>.kbStepTitle h2{font-size:1.26rem}

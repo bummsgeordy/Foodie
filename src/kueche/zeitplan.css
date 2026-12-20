@@ -61,3 +61,20 @@
  #kitchen .kbTask:not(.kbServe) .kbTaskSum:after{display:none}
 }
 @media print{#kitchen #kb-views{display:none}#kitchen #kb-work{break-inside:avoid}#kitchen .kbTask{print-color-adjust:exact}}
+
+/* Start und Dauer bleiben als zusammengehörige Angaben erkennbar. */
+#kitchen .node .when{line-height:1.26;hyphens:none}
+#kitchen .node .kbStart{display:inline-block;font-weight:510;margin-right:5px}
+#kitchen .node .kbDuration{display:inline-block;font-weight:720}
+@media(max-width:465px){
+ /* In schmalen Doppelspalten ist der Platz neben der Illustration zu klein. */
+ #kitchen .node:not(.rice,.bowl) .nodeMain{display:contents}
+ #kitchen .node:not(.rice,.bowl){grid-template-rows:auto auto 1fr auto}
+ #kitchen .node:not(.rice,.bowl) .when{grid-area:1/1/2/-1;margin:0}
+ #kitchen .node:not(.rice,.bowl) .nodeArt{grid-area:2/1}
+ #kitchen .node:not(.rice,.bowl) strong{grid-area:2/2;text-wrap:balance}
+}
+@media(max-width:360px){
+ #kitchen #kb-graph :is(.bowl,.rice){grid-template-columns:auto minmax(0,1fr) fit-content(39%)}
+ #kitchen .node:not(.bowl,.rice) .chev{display:none}
+}

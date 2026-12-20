@@ -1,15 +1,15 @@
 # Kochbuch
 
-- [Zutatenfluss und Zeitplan](zeitfenster.md) zeigen dieselben Arbeitsschritte aus zwei Blickwinkeln. Jedes Rezept öffnet mit dem Zutatenfluss. Die farbige Markierung auf jeder Zeitleiste zeigt Beginn und Dauer im Verhältnis zur gesamten Zubereitungszeit. Der Zeitplan daneben zeigt parallele Arbeitsschritte im Detail. Die Dauer enthält Vorbereitung und Wartezeit. Der Kochmodus berücksichtigt weiterhin Abhängigkeiten und laufende Timer.
+- [Zutatenfluss und Zeitplan](zeitfenster.md) zeigen dieselben Arbeitsschritte aus zwei Blickwinkeln. Ein neuer Aufruf zeigt immer den Zutatenfluss mit Energie je Portion. Beim Zurückblättern im Browser wird die zuvor gewählte Ansicht wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ gilt für den einzelnen Schritt. Die farbige Markierung auf jeder Zeitleiste zeigt Beginn und Dauer im Verhältnis zur gesamten Zubereitungszeit. Der Zeitplan daneben zeigt parallele Arbeitsschritte im Detail. Die Dauer enthält Vorbereitung und Wartezeit. Der Kochmodus berücksichtigt weiterhin Abhängigkeiten und laufende Timer.
 - [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
 ## Finden, einkaufen und weiterkochen
 
-- Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Auf kleinen Bildschirmen können häufige Filter direkt über der Liste zu- und abgeschaltet werden. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende.
-- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Ablauf, Varianten, Zutaten und Nährwerten. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
-- Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
+- Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Auf kleinen Bildschirmen können häufige Filter direkt über der Liste zu- und abgeschaltet werden. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende. „Alle Rezepte“ stellt beim Rückweg aus einem Rezept Filter, Sortierung und Leseposition wieder her.
+- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Ablauf, Varianten, Zutaten und Bilanz. Über dem Ablauf kannst du die Anzeige zwischen Nährwerten, Kosten und Klima wechseln. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
+- Der Kochmodus zeigt zuerst Zutaten und Anleitung. Ein Schritt kann auch ohne Timer beginnen. Der Timer zählt nur die dafür vorgesehene Zeit. Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
 
 ## Varianten und Vergleich
 

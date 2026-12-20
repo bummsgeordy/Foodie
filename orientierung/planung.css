@@ -47,13 +47,22 @@
 }
 
 /* Im Alltag zuerst die Aufgabe zeigen, danach die Werkzeuge und die Beispiele. */
+#main .dailyIntro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+#main .dailyIntro p{flex:1 1 32rem}
+#main .dailyBook{
+ display:flex;align-items:center;gap:10px;justify-content:center;text-decoration:none;
+ padding:10px 14px;min-height:var(--food-hit);border-radius:8px;
+ color:var(--green);background:#e8f4ef;font-size:.96rem;font-weight:630;line-height:1.35
+}
+#main .dailyBook svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#main .dailyBook:hover span:first-of-type{text-decoration:underline}
 #main .dailyPaths{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 #main .dailyPaths a{
  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;
  padding:13px 25px 13px 0;background:white;border-radius:0;border-bottom:1px solid var(--line)
 }
 #main .dailyPaths a::after{top:calc(50% - .6em);right:5px}
-#main .dailyPaths .symbol{width:42px;height:42px}
+#main .dailyPaths .symbol{display:grid;width:42px;height:42px}
 #main .dailyPaths a:nth-child(2) .symbol{background:#e4f0ef;color:#22645d}
 #main .dailyPaths a:nth-child(3) .symbol{background:#fae9df;color:#914129}
 #main .dailyPaths a:nth-child(4) .symbol{background:#faefce;color:#836015}
@@ -71,6 +80,8 @@
 .swapJumps button:hover{text-decoration:underline;text-underline-offset:.2em}
 .swapJumps+.shop{margin-top:6px}
 @media(max-width:700px){
+ #main .dailyBook{width:100%;font-size:.92rem;padding-inline:10px}
+ #main .dailyBook span:first-of-type{flex:1}
  #main .dailyPaths{grid-template-columns:minmax(0,1fr)}
  #main .dailyPaths a{padding-block:10px;gap:10px}
  #main .dailyPaths .symbol{width:35px;height:35px}

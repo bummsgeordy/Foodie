@@ -520,3 +520,35 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-jump,#kitchen #kb-readout,#kitchen #kb-showVariants,#kitchen .kbShoppingStatus{display:none}
  #kitchen #kb-ingredients li[hidden]{display:list-item!important}
 }
+
+/* Die Auswahl bleibt auf dem Handy während des Ablaufs am oberen Rand. */
+#kitchen #kb-direct{display:none}
+#kitchen #kb-picker{width:min(410px,95vw);padding-bottom:8px;scroll-padding-top:56px}
+#kitchen #kb-picker .sheetbar{padding:0 10px 0 16px;justify-content:space-between}
+#kitchen #kb-pickerClose{font-size:1.55rem;font-weight:450;min-width:44px}
+#kitchen #kb-pickValues{padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#kitchen #kb-pickValues button{display:grid;gap:3px;align-content:center;line-height:1.22;
+ color:var(--ink);font-size:.92rem;text-align:left;background:#f4f6f7;border-radius:8px;
+ padding:8px 10px;overflow-wrap:anywhere;hyphens:auto;border:1px solid transparent}
+#kitchen #kb-pickValues b{color:var(--copy);font-size:.87rem;font-weight:470}
+#kitchen #kb-pickValues [aria-pressed=true]{color:var(--green);background:#e6f4ee;border:2px solid currentColor;padding:7px 9px}
+#kitchen #kb-picker button:focus-visible{outline-offset:0}
+@media screen and (max-width:980px){
+ #kitchen #kb-valueBar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;
+  background:white;padding:5px 0 6px;position:sticky;top:calc(var(--bar,0px) + 46px);z-index:3}
+ #kitchen #kb-direct{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;
+  padding:2px;background:#edf2f2;border-radius:9px}
+ #kitchen #kb-direct button{display:block;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
+  line-height:1.18;padding:4px 2px;border-radius:7px}
+ #kitchen #kb-direct [aria-pressed=true]{color:#fff;background:var(--green)}
+ #kitchen #kb-direct span{display:inline-block;margin-left:2px;transform:translateY(-2px);font-size:1.1em}
+ #kitchen #kb-scope{font-weight:620;font-size:.88rem;line-height:1.25;margin-top:3px}
+ #kitchen #kb-steps :is(.node,.kbTask){scroll-margin-top:128px}
+}
+@media screen and (min-width:600px) and (max-width:980px){
+ #kitchen #kb-valueBar{grid-template-columns:minmax(285px,1fr) minmax(0,1.1fr);gap:14px}
+}
+@media screen and (max-width:355px){
+ #kitchen #kb-direct button,#kitchen #kb-scope{font-size:.81rem}
+ #kitchen #kb-pickValues button{font-size:.84rem;padding-inline:7px}
+}

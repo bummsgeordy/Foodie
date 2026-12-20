@@ -33,6 +33,7 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
   const title=sel('#kochbuch h1').textContent;
   const [flow,clock]=el('views').children;
   if(flow.dataset.clockView!=='flow'||clock.dataset.clockView!=='clock'||flow.getAttribute('aria-pressed')!=='true'||el('graph').hidden||!el('clock').hidden)bad.push([url,'Standardansicht']);
+  if(el('metric').querySelector('[aria-pressed=true]').dataset.metric!=='kcal')bad.push([url,'Energie als Vorgabe']);
   const slots=[...el('graph').querySelectorAll('.kbSlot')];
   if(slots.length!==6||slots.some(s=>!s.offsetWidth||!s.offsetHeight))bad.push([url,'Zeitleisten']);
   check('Zutatenfluss','#kb-graph .node,#kb-graph .when');
@@ -43,6 +44,9 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
   const time=parseInt(el('meta').textContent);
   for(const t of tasks){
    const slot=slots[+t.dataset.task];
+   const timing=slot.parentElement.textContent.replace(/\s+/g,' ');
+   const start=+t.dataset.start?'Start nach '+t.dataset.start+' Min.':'Sofort starten';
+   if(!timing.includes(start+' Dauer '+(t.dataset.end-t.dataset.start)+' Min.'))bad.push([url,timing]);
    const minute=key=>Math.round(time*parseFloat(slot.style.getPropertyValue(key))/100);
    if(minute('--begin')!==+t.dataset.start||minute('--span')!==t.dataset.end-t.dataset.start)bad.push([url,'Zeitfenster stimmt nicht überein']);
   }
@@ -105,7 +109,8 @@ for(const w of [320,390,1024]){
  await tap('a[href$="#etikettVergleich"]');
  await check('#etResult',/2,54 g/);await p.fill('#etAmount','10');await check('#etResult',/0,92 g/);
  await tap('#etCook');
- await check('#kochbuch h1',/Sesam/);await check('#kb-result',/1,09 g/);await check('#kb-transfer',/10 ml/);
+ await check('#kochbuch h1',/Sesam/);await check('#kb-result',/kcal/);
+ await tap('#kb-metric [data-metric="salt"]');await check('#kb-result',/1,09 g/);await check('#kb-transfer',/10 ml/);
  await tap('#kb-plus');await check('#kb-node-sauce',/30\s*ml/);
  await tap('#kb-try');await width('#kb-sheet');await check('#kb-contents',/1,86 g/);await tap('#kb-save');
  await check('#kb-result',/1,86 g/);
@@ -119,10 +124,10 @@ for(const w of [320,390,1024]){
  await p.fill('[data-kbprice="37935"]','20');await check('#kb-delta',/€/);await tap('#kb-save');
  await tap('[data-mode="co2"]');await check('#kb-result',/Teil/);await tap('#kb-try');await check('#kb-contents',/Unterschied/);await tap('#kb-cancel');
  const step=n=>'#kb-timeline [data-index="'+n+'"]';
- await tap('#kb-cook');await width('#kb-stove');await tap('#kb-start');
+ await tap('#kb-cook');await width('#kb-stove');await check('#kb-start',/Mit Timer starten/);await check('#kb-begin',/Ohne Timer starten/);await tap('#kb-start');
  await check(step(0),/Läuft/);await check(step(3),/In 13 Min/);await check('#kb-next',/Tofu braten/);
  await tap('#kb-next');await tap('#kb-start');await check('#kb-progress',/0 von 6/);
- assert.equal(await p.locator('.kbTimer').count(),2);await tap('#kb-running [data-pause="0"]');await check('#kb-running',/Weiter/);await tap('#kb-exit');
+ assert.equal(await p.locator('.kbTimer').count(),2);await tap('#kb-running [data-pause="0"]');await check('#kb-running',/Weiter/);await tap('#kb-exit');await check('#kb-cook',/2 Timer/);
  await tap('#kb-links a[href*="etikett"]');await p.goBack();await pause(160);
  await check('#kb-scope',/Klima/);await tap('[data-mode="nutrition"]');await check('#kb-scope',/Eiweiß/);
  await tap('#kb-cook');await check('#kb-step',/Schritt 2/);assert.equal(await p.locator('.kbTimer').count(),2);
@@ -159,6 +164,27 @@ await p.selectOption('#kb-sort','price');
 const prices=await p.locator('.kbCard small:last-child').evaluateAll(all=>all.map(e=>parseFloat(e.textContent.replace(',','.'))));
 assert.equal(prices.length,34);assert(prices.every(Number.isFinite));
 assert.deepEqual(prices,prices.slice().sort((a,b)=>a-b));
+// Auch eine andere Sortierung ändert die Vorgabe im Rezept nicht.
+await p.selectOption('#kb-sort','protein');
+const topOf=locator=>locator.evaluate(el=>el.getBoundingClientRect().top);
+const listCard=p.locator('#kb-list .kbCard').nth(10);
+await listCard.evaluate(el=>el.scrollIntoView({block:'center'}));await pause();
+const listTop=await topOf(listCard);
+await listCard.tap();await pause();
+await check('#kb-scope',/Energie/);
+await tap('#kb-page .kbTools a');await pause();
+assert.equal(await p.inputValue('#kb-sort'),'protein');
+assert(Math.abs(await topOf(listCard)-listTop)<4,'Leseposition beim Zurückkehren');
+await go('alltag-kochbuch.html#sesam');
+const sauceCard=p.locator('#kb-node-sauce');
+await sauceCard.evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-203));await pause();
+const sauceTop=await topOf(sauceCard);
+await tap('#kb-readout');await tap('#kb-picker [data-pick="salt"]');
+await check('#kb-scope',/Salz/);
+assert(Math.abs(await topOf(sauceCard)-sauceTop)<8,'Schritt beim Wertwechsel');
+await tap('#kb-direct [data-direct="co2"]');await check('#kb-scope',/Klima/);
+assert(Math.abs(await topOf(sauceCard)-sauceTop)<8,'Schritt beim Klimawechsel');
+await tap('#kb-direct [data-direct="price"]');await check('#kb-scope',/Kosten/);
 await go('alltag-kochbuch.html#sesam');
 const jump=async part=>{
  const selector='#kb-jump [data-section="'+part+'"]';
@@ -244,7 +270,7 @@ await check('#kb-allFacts [data-k="protein"]',/41,1 g/);await tap('#kb-addDay');
 await check('.planRowTitle',/Sesam-Ingwer-Hähnchen/);await check('#planProtein',/41,1 g/);
 await go('alltag-kochbuch.html#burger-rind');
 await tap('#kb-plus');await tap('[data-mode="price"]');await swap('burger-soja');
-await check('#kb-serves',/3/);await check('#kb-scope',/Kosten/);await check('#kochbuch h1',/Soja/);
+await check('#kb-serves',/3/);await check('#kb-scope',/Energie/);await check('#kochbuch h1',/Soja/);
 await p.goBack();await pause();await check('#kochbuch h1',/Rind/);
 // Eigene Reiszeit und ein versetzter Start. Auch abgelaufene Timer ersetzen keinen Garcheck.
 await go('alltag-kochbuch.html#sesam');

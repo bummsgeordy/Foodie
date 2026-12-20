@@ -45,6 +45,14 @@ function rememberReading(){
  readings.set(currentEntry,{readingY:scrollY,...window.foodReading(currentRoute)});
 }
 function visitURL(url,extra={},replace=false){
+ const next=hashOf(url);
+ const bookEntry=history.state?.bookEntry;
+ // Neben der normalen Zurück-Navigation auch über „Alle Rezepte“, Pfad und Fußleiste
+ // zum zuletzt benutzten Verzeichnis zurückkehren, selbst nach einem Variantenwechsel.
+ const list=!replace&&next==='#kochbuch'&&currentRoute.startsWith('#kochbuch/')&&readings.get(bookEntry);
+ if(list&&history.state.previous&&hashOf(new URL(history.state.previous))==='#kochbuch'){
+  history.back();return;
+ }
  if(location.href!==url.href){
   if(replace)history.replaceState({...history.state,...extra},'',url);
   else{
@@ -54,12 +62,17 @@ function visitURL(url,extra={},replace=false){
     history.replaceState({...history.state,entry:currentEntry},'',previous);
    }
    rememberReading();
+   if(next.startsWith('#kochbuch/')){
+    if(currentRoute==='#kochbuch')extra.bookEntry=currentEntry;
+    else if(currentRoute.startsWith('#kochbuch/')&&bookEntry)extra.bookEntry=bookEntry;
+   }
    currentEntry=nextReading();
    history.pushState({entry:currentEntry,previous,previousTitle:document.title,...extra},'',url);
   }
   currentRoute=foodLocation.hash;
  }
- route();
+ if(list)restoreVisit(list);
+ else route();
 }
 function visit(hash,replace=false){
  visitURL(urlOf(hash),{},replace);
@@ -102,14 +115,16 @@ window.addEventListener('popstate',()=>{
  rememberReading();
  currentEntry=history.state?.entry;
  currentRoute=foodLocation.hash;
- const saved=readings.get(currentEntry);
+ restoreVisit(readings.get(currentEntry));
+});
+function restoreVisit(saved){
  window.foodReturn=saved;
  try{
   if(saved)window.prepareReading(saved);
   route();
   if(saved)window.restoreReading(saved);
  }finally{window.foodReturn=null}
-});
+}
 new MutationObserver(records=>{
  for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
 }).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});

@@ -54,6 +54,13 @@ const phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-wid
 let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
 const canFold=()=>phone.matches;
 $('bookCook').onclick=()=>document.getElementById('kb-cook').click();
+window.cookTimerStatus=label=>{
+ const b=$('bookCook');
+ const text=label==='Zeit um'?label:label==='Pausiert'?'Timer pausiert':label?'Timer '+label:'Kochmodus';
+ if(b.textContent===text)return;
+ b.textContent=text;
+ b.setAttribute('aria-label',label?'Kochmodus öffnen · '+text:'Kochmodus öffnen');
+};
 function menuState(){
  const small=canFold()&&scrollY>Math.max(1,expanded-compactSize);
  if(opened&&(!small||Math.abs(openingY-scrollY)>50)){
@@ -657,6 +664,12 @@ function detailPage(id,part){
  }
  const label=nested&&r?r.title:heading?.textContent;
  paintPath(parents,label);
+ if(id==='kochbuch'&&!window.cookTitle){
+  const current=$('context');
+  current.href=site('kochbuch');
+  current.textContent=current.title='Rezepte';
+  current.setAttribute('aria-label','Rezepte · zum Anfang der Liste');
+ }
  if(label)document.title=label+' · Foodie';
  sizeHeader();
  if(id==='etikett'&&part){
@@ -698,7 +711,7 @@ window.foodReading=hash=>{
  const root=readingRoot(id);
  const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
  if(!root)return state;
- if(id==='kochbuch'&&part)state.cookFlow=document.getElementById('kb-clock').hidden;
+ if(id==='kochbuch')state.book=window.cookReading();
  state.details=[...root.querySelectorAll('details')].map(e=>e.open);
  state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
  state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);
@@ -755,7 +768,8 @@ window.restoreReading=state=>{
  if(state.returnY!=null&&proof)markReturn(state.returnY);
  sizeHeader();
  shadow.querySelectorAll('main a')[state.focus]?.focus({preventScroll:true});
- window.scrollTo(0,state.readingY);
+ const listY=state.book?.fields?window.cookListOffset(state.book):null;
+ window.scrollTo(0,listY??state.readingY);
  menuState();trackSection();
 };
 const sharePage=shadow.querySelector('.sharePage');
@@ -774,6 +788,7 @@ window.showFoodie=(id,part)=>{
  evidence.hidden=true;
  $('miniProof').hidden=true;
  compact.toggleAttribute('data-book',id==='kochbuch'&&!!window.cookTitle);
+ compact.toggleAttribute('data-recipes',id==='kochbuch'&&!window.cookTitle);
  const gallery=id==='visualisierungen'&&document.getElementById('vxDetail').hidden;
  const guide=gallery||id==='einstieg'&&(!part||part==='kapitel');
  document.body.classList.toggle('drinkExample',id==='abnehmen'&&part==='getraenk');

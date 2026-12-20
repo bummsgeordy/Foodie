@@ -247,7 +247,7 @@ function previewChoice(row,option){
  <small>„Teil“ steht für eine unvollständige Summe. Bei unterschiedlichen Datenlücken bleibt der Vergleich offen. * Näherung im Klimamodell. Prüfe bei Änderungen Garzeiten und Allergene.</small>`,action,()=>{
   if(r){
    sheet.close();
-   Object.assign(option.other,{metric,lastMetric,serves});
+   option.other.serves=serves;
    sessions.set(option.addr,option.other);
    visit(option.addr);
    return false;

@@ -140,6 +140,8 @@ input('etAmount','10');
 await Promise.resolve();
 assert($('etCook').href.endsWith(paths.kochbuch+'#sesam/light/10'));
 $('etCook').click();assert.equal(current(),'kochbuch');
+assert.match($('kb-result').textContent,/kcal/);
+$('kb-metric').querySelector('[data-metric="salt"]').click();
 assert.match($('kb-result').textContent,/1,09 g/);
 assert.match($('kb-node-sauce').textContent,/20\s*ml/);
 $('kb-plus').click();assert.match($('kb-node-sauce').textContent,/30\s*ml/);
@@ -148,11 +150,14 @@ go('','einstieg');
 const guideBook=$('orientation').shadowRoot;
 const recipeLink=guideBook.querySelector('#altDock [data-live="kochbuch"]');
 assert.equal(recipeLink.href,root+paths.kochbuch);
-for(const a of ['.bookStart','.dailyPaths [data-live="kochbuch"]','.footerNav [data-live="kochbuch"]','#mapTree [data-page="kochbuch"]','#kueche [data-live="kochbuch"]']){
+for(const a of ['.bookStart','.dailyBook[data-live="kochbuch"]','.footerNav [data-live="kochbuch"]','#mapTree [data-page="kochbuch"]','#kueche [data-live="kochbuch"]']){
  assert.equal(guideBook.querySelector(a).href,recipeLink.href,a);
 }
 // Der alte Anker führt zum Vergleich. Die Rezeptliste hat überall dasselbe Ziel.
 go('#kapitel/alltag/rezepte','einstieg');
+const dailyTasks=[...guideBook.querySelectorAll('.dailyPaths a')];
+assert.deepEqual(dailyTasks.map(a=>a.href),[...guideBook.querySelectorAll('.subnav [data-topic]')].map(a=>a.href));
+assert.deepEqual(dailyTasks.map(a=>a.querySelector('strong').textContent),['Gerichte vergleichen','Zutaten tauschen','Mahlzeiten planen','Einkauf']);
 const compareSection=guideBook.querySelector('[data-tools="rezepte"]');
 const [variations,allRecipes]=compareSection.querySelectorAll(':scope > .tools > a');
 assert.equal(guideBook.getElementById('rezepte').textContent,'Gerichte vergleichen');
@@ -183,10 +188,14 @@ await Promise.resolve();
 const dishes=[...$('kb-list').querySelectorAll('a.kbCard')];
 assert.equal(new Set(dishes.map(a=>a.href)).size,34);
 assert.equal($('kb-listHeading').textContent,'Alle 34 Rezepte');
+assert.equal(guideBook.querySelector('#context').textContent,'Rezepte');
+assert(dishes.every(card=>card.textContent.includes('kcal')));
 let originals=0,foodCount=0;
 for(const a of dishes){
  go(a.href.slice(root.length),'kochbuch');
  assert.equal($('kb-graph').querySelectorAll('button').length,6);
+ assert.equal($('kb-metric').querySelector('[aria-pressed=true]').dataset.metric,'kcal');
+ assert.match($('kb-scope').textContent,/Energie je Portion/);
  const tasks=[...$('kb-work').querySelectorAll('[data-task]')];
  assert.equal(tasks.length,6);
  assert(tasks.every(t=>+t.dataset.end>+t.dataset.start));
@@ -212,6 +221,8 @@ assert.equal(originals,9);
 assert.equal(foodCount,302);
 go(paths.kochbuch+'#sesam','kochbuch');
 assert.deepEqual([...$('kb-work').querySelectorAll('[data-task]')].map(t=>[+t.dataset.start,+t.dataset.end]),[[0,20],[5,18],[10,14],[15,20],[18,20],[20,25]]);
+assert.match($('kb-node-tofu').textContent.replace(/\s+/g,' '),/Start nach 5 Min\. Dauer 13 Min\./);
+assert.match($('kb-node-sauce').textContent.replace(/\s+/g,' '),/Start nach 10 Min\. Dauer 4 Min\./);
 assert.equal($('kb-views').firstElementChild.dataset.clockView,'flow');
 assert.equal($('kb-views').firstElementChild.getAttribute('aria-pressed'),'true');
 assert($('kb-clock').hidden&&!$('kb-graph').hidden);

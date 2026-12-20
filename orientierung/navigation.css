@@ -104,3 +104,13 @@ footer{padding-bottom:calc(35px + var(--food-dock,59px))}
  .sourceDoor strong{font-size:1rem}
  .sourceDoor strong::after{content:" →"}
 }
+
+/* Im Kochbuch bleibt der Name der Liste vom Rückweg getrennt. */
+#compact[data-recipes] .line .previous{font-size:.82rem;display:inline-flex;align-items:center;min-height:44px;padding-right:8px;border-right:1px solid var(--line);white-space:nowrap}
+#compact[data-recipes] .line .previous::before{content:none}
+#compact[data-recipes] #context{font-weight:680}
+#compact[data-book] .line #bookCook{white-space:normal;line-height:1.15;text-align:center;padding:3px}
+@media(max-width:355px){
+ #compact[data-recipes] .line .previous{font-size:.76rem;padding-right:4px}
+ #compact[data-recipes] .line #context{font-size:.8rem}
+}
