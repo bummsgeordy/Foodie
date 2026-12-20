@@ -383,7 +383,7 @@ const swapNext=[
  ['kochen','Tipps zum Garen von Linsen'],
  ['gerichte/curry','Curry mit meinen Mengen kochen']
 ];
-pageFx('klein','Wie viel bringt ein kleiner Tausch?','Schon der Tausch einer Zutat kann Nährwerte, Preis und Klimabilanz einer Mahlzeit verändern. Wähle ein Gericht und entscheide, wie viel du ersetzen möchtest.',`<div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label><span id="fxSwapLabel"></span> · <output id="fxPct" for="fxBlend"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div></div><div id="fxMix"><div id="mixPortion" role="status"></div><div class="mixWeek">${optsFx('fxOften','Wie viele Portionen pro Woche?',['1','2','3','4','5','6','7'])}<div id="mixWeekResult" role="status"></div></div><div id="mixDetail"></div></div><div class="fxCard" id="swapBasket"></div><p class="fine">Das Gewicht nach dem Kochen kann variieren. Die Wochenrechnung setzt voraus, dass sich sonst nichts ändert.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
+pageFx('klein','Wie viel bringt ein kleiner Tausch?','Was ändert sich bei Eiweiß, Preis und Klima? Verschiebe den Regler für dein Gericht.',`<div id="fxMix"><div id="mixPortion" role="status"></div><div class="fxCard">${optsFx('fxRecipe','Gericht',little.map(x=>x[0]))}<label><span id="fxSwapLabel"></span> · <output id="fxPct" for="fxBlend"></output><input type="range" min="0" max="100" step="5" value="50" id="fxBlend"></label><div class="fxBetween"><span>Wie bisher</span><span>Ganz tauschen</span></div></div><div class="mixWeek">${optsFx('fxOften','Wie viele Portionen pro Woche?',['1','2','3','4','5','6','7'])}<div id="mixWeekResult" role="status"></div></div><div id="mixDetail"></div></div><div class="fxCard" id="swapBasket"></div><p class="fine">Das Gewicht nach dem Kochen kann variieren. Die Wochenrechnung setzt voraus, dass sich sonst nichts ändert.</p>`,'mri ifeu fr',['gerichte/spaghetti','Drei ganze Rezepte vergleichen'],()=>{
  const i=ix('fxRecipe'),[,base,a]=little[i],t=ix('fxBlend')/100,w=ix('fxOften')+1;
  const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
@@ -392,12 +392,13 @@ pageFx('klein','Wie viel bringt ein kleiner Tausch?','Schon der Tausch einer Zut
  const changes=n=>`<dl class="changes"><dt>Eiweiß</dt><dd>${tradeChange((m.y.p-m.x.p)*n,'g')}</dd>
  <dt>Zutatenpreis</dt><dd>${tradeChange((m.y.cost-m.x.cost)*n,'€',2)}</dd>
  <dt>Klima</dt><dd>${m.climate==null?'offen':m.fr?tradeChange(m.climate*n,'kg CO₂e',2):climateDifference(m.climate*n)}</dd></dl>`;
- $('mixPortion').innerHTML=`<div class="readAnswer"><strong>Pro Portion</strong>
+ $('mixPortion').innerHTML=`<div class="readAnswer"><strong>${little[i][0]} · ${F(t*100,0)} % getauscht</strong><small>Änderung pro Portion</small>
  ${i===0&&t===.5?'<p>Mit halb so viel Hack und 22,5 g trockenem Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.</p>':''}
  ${t?changes(1)+'<small>'+(m.climate==null?climateNote(m):'Klima der getauschten Zutaten · '+note)+'</small>':'Unverändert. Du hast noch nichts getauscht.'}</div>`;
  $('mixWeekResult').innerHTML=t?`<div class="readAnswer"><strong>Pro Woche · ${w} ${w===1?'Portion':'Portionen'}</strong>${changes(w)}</div>`:'';
  $('mixDetail').innerHTML=`<h2>Zutaten für eine Portion</h2>`+grid([['Bisher',nameFx(a)],['Deine Variante',amounts(m.changed)]])+`<p><b>In beiden Portionen</b> · ${foodLine(base)}</p><p>${cookTip(i,t)}</p>${i===3?'<p class="fine">Im Regler bleibt die Einlage bei 120 g. Im Rezeptvergleich ändern sich auch die Portionsmengen.</p>':''}`+fxCompare(m.x,m.y,['p','b','f','s','e','cost'],'mixValues')+`<p class="fine">Bei fehlenden Nährwerten bleibt der Vergleich offen. Für die Klimadifferenz zählen nur die Zutaten, deren Menge sich ändert. Eine Klimasumme für die gesamte Mahlzeit wird hier nicht berechnet. ${climateSource(m)}</p>`;
  swapList(m.now);
+ window.foodMixNext?.();
  const next=$('klein').querySelector('.pageTry');
  next.innerHTML='<h2>Zum Ausprobieren</h2>'+fxLink(...swapNext[i]);
  if(i===0||i===3)next.querySelector('a').href=kitchenURL(swapNext[i][0],$('swapCount').value,t);
@@ -412,15 +413,17 @@ const replacements=[
  ['Gouda → Hummus',38277,43318,30,'ca b12','Für den Rest des Tages eine Calciumquelle vorsehen, z. B. angereicherten Sojadrink. Prüfe den Salzgehalt deines Aufstrichs.'],
  ['Joghurt → Sojajoghurt',38605,38240,150,'ca b12 b2 iod','Je nach Rezeptur unterscheiden sich Anreicherung und Eiweiß. Vergleiche ungesüßte Sorten auf derselben Bezugsmenge.'],
  ['Ei → Tofu',38141,37935,100,'ca b12 iod vd','Verglichen werden die Zutaten vor dem Garen, Ei ohne Schale. Das Calcium im Tofu hängt vom Herstellungsverfahren ab. Für Rührtofu mit Kurkuma und Schnittlauch würzen.'],
- ['Haferdrink → angereicherter Sojadrink',38136,38969,200,'ca iod b2 b12','Beide Drinks sind ungesüßt. Der Sojadrink liefert mehr Eiweiß. Die Anreicherung kann je nach Marke anders ausfallen.']
+ ['Haferdrink → angereicherter Sojadrink',38136,38969,200,'ca iod b2 b12','Beide Drinks sind ungesüßt. Der Sojadrink liefert mehr Eiweiß. Prüfe bei Hafer- und Sojadrinks auf der Packung, welche Nährstoffe zugesetzt wurden.']
 ];
-pageFx('ersatz','Was ändert sich beim Austausch?','Bei gleichem Gewicht können zwei Lebensmittel ganz unterschiedliche Mengen an Eiweiß, Vitaminen oder Mineralstoffen liefern. Wähle ein Paar und stelle deine Portion ein.',`<div class="fxCard"><div class="exchangeSelect">${optsFx('fxReplace','Austausch wählen',replacements.map(x=>x[0]),3)}<span aria-hidden="true" id="exchangeLabel"></span></div><label>Menge je Lebensmittel · <output id="fxAmount"></output><input id="fxEqual" type="range" min="50" max="200" value="100" step="10"></label><button id="fxResetPair">Übliche Portion</button></div>${outFx('fxNutrients')}<h2>Wenn du dauerhaft umstellst</h2>`+grid([['Vitamin B₁₂','Bei veganer Ernährung ist ein Vitamin-B₁₂-Präparat erforderlich. Die passende Versorgung und Kontrolle individuell klären.'],['Jod','Jodsalz anstelle von gewöhnlichem Salz verwenden, ohne die Salzmenge zu erhöhen. Jod in Pflanzendrinks gezielt prüfen.'],['Omega-3','Walnüsse, Leinsamen und Rapsöl liefern ALA. EPA und DHA werden getrennt ausgewiesen. Bei regelmäßigem Verzicht auf Fisch die Versorgung mitbedenken.'],['Was „offen“ bedeutet','Fehlende Angaben, Spuren und Werte unter der Messgrenze ergeben keine belastbare Differenz. Details stehen beim jeweiligen Lebensmittel.']]),'milk vegan mri',['tausch','Andere Zutaten selbst vergleichen'],()=>{
+pageFx('ersatz','Was ändert sich beim Austausch?','Vergleiche gleich schwere Portionen. Welche Nährstoffe solltest du bei einem Wechsel im Blick behalten?',`<div class="readAnswer" role="status" id="exchangeQuick"></div><div class="fxCard"><div class="exchangeSelect">${optsFx('fxReplace','Austausch wählen',replacements.map(x=>x[0]),3)}<span aria-hidden="true" id="exchangeLabel"></span></div><label>Menge je Lebensmittel · <output id="fxAmount"></output><input id="fxEqual" type="range" min="50" max="200" value="100" step="10"></label><button id="fxResetPair">Übliche Portion</button></div>${outFx('fxNutrients')}<h2>Wenn du dauerhaft umstellst</h2>`+grid([['Vitamin B₁₂','Bei veganer Ernährung ist ein Vitamin-B₁₂-Präparat erforderlich. Die passende Versorgung und Kontrolle individuell klären.'],['Jod','Jodsalz anstelle von gewöhnlichem Salz verwenden, ohne die Salzmenge zu erhöhen. Jod in Pflanzendrinks gezielt prüfen.'],['Omega-3','Walnüsse, Leinsamen und Rapsöl liefern ALA. EPA und DHA werden getrennt ausgewiesen. Bei regelmäßigem Verzicht auf Fisch die Versorgung mitbedenken.'],['Was „offen“ bedeutet','Fehlende Angaben, Spuren und Werte unter der Messgrenze ergeben keine belastbare Differenz. Details stehen beim jeweiligen Lebensmittel.']]),'milk vegan mri',['tausch','Andere Zutaten selbst vergleichen'],()=>{
  const [title,a,b,m,ks,hint]=replacements[ix('fxReplace')],g=m*ix('fxEqual')/100;
  $('exchangeLabel').textContent=title;
  $('fxAmount').textContent=fmt(g)+' g';
  $('fxEqual').setAttribute('aria-valuetext',fmt(g)+' Gramm je Lebensmittel');
  const keys=('p b f s '+ks).split(' '), vals=id=>Object.fromEntries(keys.map(k=>[k,totalFx([[id,g]],k)]));
- $('fxNutrients').innerHTML=grid([['Bisher',nameFx([a,g])],['Variante',nameFx([b,g])]])+`<p class="fxNotice">${hint}</p>`+fxCompare(vals(a),vals(b),keys,'exchangeValues','Je '+fmt(g)+' g',['p',...ks.split(' ').slice(0,2)])+`<p class="fine">${m===200?'Auch Getränke sind hier gewogen. 200 g entsprechen ungefähr einem kleinen Glas. ':''}Die Werte stammen aus dem Bundeslebensmittelschlüssel und können je nach Marke abweichen. Eine Portion allein zeigt noch nicht, ob du ausreichend versorgt bist.</p>`;
+ const first=vals(a),second=vals(b);
+ $('exchangeQuick').innerHTML=`<strong>${title} · je ${fmt(g)} g</strong><span>Eiweiß · ${F(first.p,1)} g → ${F(second.p,1)} g</span>`;
+ $('fxNutrients').innerHTML=`<p class="fxNotice">${hint}</p>`+fxCompare(first,second,keys,'exchangeValues','Je '+fmt(g)+' g',['p',...ks.split(' ').slice(0,2)])+`<p class="fine">${m===200?'Auch Getränke sind hier gewogen. 200 g entsprechen ungefähr einem kleinen Glas. ':''}Die Werte stammen aus dem Bundeslebensmittelschlüssel und können je nach Marke abweichen. Eine Portion allein zeigt noch nicht, ob du ausreichend versorgt bist.</p>`;
 });
 $('fxResetPair').onclick=()=>{$('fxEqual').value=100;renderers.ersatz()};
 $('fxReplace').oninput=()=>{$('fxEqual').value=100};
@@ -479,9 +482,13 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal}){
  return `<div class="prReadout"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
   ${dailyEnergy(w,age,sport)}</div>
-  <p>${insight}</p>
+  ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
+   <span>Auf drei Mahlzeiten verteilt wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>. Du kannst die Mengen auch anders verteilen.</span>
+   <button type="button" class="link" data-meal-protein="${Math.round(lo/3)}">Was liefert ${Math.round(lo/3)} g Eiweiß? →</button>
+  </div>`:''}
+  <div class="prInterpret"><p>${insight}</p>
   <p class="fine">Der Aktivitätsfaktor (PAL) erfasst, wie viel du dich bewegst. ${sportHint} Die Schätzung beschreibt deinen Verbrauch und enthält keinen Abzug zum Abnehmen.</p>
-  ${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>
+  ${fxLink('muskeln','Kraft und Versorgung erhalten')}</div></div>
   ${compareProtein(normal?w:null,age)}`;
 }
 function moreProtein(){
@@ -504,8 +511,9 @@ function moreProtein(){
  ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Alter, Gewicht und Bewegung beeinflussen deinen Bedarf. Hier kannst du Eiweiß und Energie für einen Tag abschätzen.',`
+pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbedarf. Die Beispielwerte kannst du anpassen.',`
 <div class="fxSplit proteinCalc">
+ ${outFx('fxProtein')}
  <div class="fxCard">
   <h2>Deine Angaben</h2>
   <p>Ändere die Beispielwerte. Deine Angaben bleiben im Browser.</p>
@@ -526,7 +534,6 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Alter, Gewicht und Bewe
   </div>
   <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
  </div>
- ${outFx('fxProtein')}
 </div>
 <details class="prMethods"><summary>Wie berechnet Foodie den Energiebedarf?</summary>
  <p>Auch in Ruhe brauchst du Energie, etwa für Herzschlag und Atmung. Der <a href="${external.energyPal[1]}">Rechenweg der DGE</a> verwendet dafür Gewicht, Alter und Geschlecht. Die Größe hilft hier, das Gewicht für den Eiweißvergleich einzuordnen.</p>
@@ -562,6 +569,17 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Alter, Gewicht und Bewe
  const caption=`${basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25});
+});
+// Nur beim bewussten Übernehmen fließt der gerundete Wert in den laufenden
+// Vergleich. Weder der Wert noch persönliche Angaben gehören in den Link.
+$('fxProtein').addEventListener('click',event=>{
+ const button=event.target.closest('[data-meal-protein]');
+ if(!button)return;
+ $('domain').value='auto';
+ $('target').max=140;
+ $('target').value=button.dataset.mealProtein;
+ compare();
+ visit('#vergleich');
 });
 pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann der Körper neben Fett auch Muskelmasse verlieren. Wie du deine Muskeln beanspruchst und wie viel Eiweiß du aufnimmst, spielt dabei eine Rolle.',grid([
  ['Was kann ich heute tun?','Plane zu einer Mahlzeit eine Eiweißquelle ein, etwa Bohnen, Tofu, Joghurt oder Fisch. Überlege, wann ein Krafttraining in deine Woche passt. Fällt dir das Aufstehen vom Stuhl mit der Zeit leichter?'],
@@ -624,7 +642,7 @@ const foodDays=[
 ];
 const dayLabels=['Frühstück','Mittagessen','Abendessen','Zwischendurch'];
 const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${dayLabels[i]}</b><br>${foodLine(l)}</p>`).join('');
-pageFx('tage','Wie sieht ein ganzer Tag aus?','Was beim Frühstück fehlt, kann später am Tag dazukommen. Vergleiche zwei Tage mit je vier Mahlzeiten. Du siehst, wie sich Kalorien, Nährstoffe und Kosten über den Tag summieren.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Beispieltage liefern unterschiedlich viel Energie und sind nicht auf deinen Bedarf abgestimmt. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
+pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche Energie, Nährstoffe und Kosten für je vier Mahlzeiten. Was beim Frühstück fehlt, kann später dazukommen.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Beispieltage liefern unterschiedlich viel Energie und sind nicht auf deinen Bedarf abgestimmt. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
  $('fxDays').innerHTML=fxCompare(...sums,keys,'dayValues','Je Tag',['e','p','cost'])+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
@@ -635,8 +653,8 @@ const weekSets=[
  [['Müsli',[[37914,70],[38969,200],[38147,150],[38435,25]]],['Vollkornnudeln mit Linsen',[[37922,90],[38575,60],[46102,150],[38211,100],[38746,10]]],['Tofu und Brokkoli',[[37919,80],[37935,130],[38192,200],[38746,10]]],['Rohkost und Erdnussmus',[[38211,100],[38559,30]]]],
  [['Apfelquark',[[37914,60],[38285,200],[38147,150],[38435,25]]],['Gemüsepfanne',[[37919,80],[38557,120],[37935,125],[38211,100],[38746,10]]],['Kartoffel-Linsen-Teller',[[38587,280],[46106,135],[37929,130],[38205,130],[38746,10]]],['Brot und Nüsse',[[38110,70],[38563,25]]]]
 ];
-pageFx('budget','Was zahle ich wirklich an der Kasse?','An der Kasse zahlst du für ganze Packungen, auch wenn du nur einen Teil brauchst. Wähle einen Wochenplan und prüfe, ob dein Budget reicht und wie viel übrig bleibt.',`<div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Budget für alle in €',50,1,1000,.01)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Sieben Tage mit je vier Mahlzeiten, ohne Vorräte. Das ist ein Kostenbeispiel. Die Pläne sind nicht auf deinen Nährstoffbedarf abgestimmt. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'project',['preise','Eigene Preise eintragen'],()=>{
- if(['fxLimit','fxPersons'].some(k=>!$(k).value||!$(k).validity.valid)){$('fxBill').textContent='Bitte Budget und Personenzahl prüfen.';return}
+pageFx('budget','Was zahle ich wirklich an der Kasse?','An der Kasse zahlst du ganze Packungen. Was kostet dein Wochenplan und was bleibt übrig?',`<div id="fxCash" role="status"></div><div class="fxFields">${optsFx('fxBasket','Warenkorb',['Einfach','Mehr Auswahl','Abwechslungsreich'],1)}${inputFx('fxLimit','Budget für alle in €',50,1,1000,.01)}${inputFx('fxPersons','Personen',1,1,10)}</div>${outFx('fxBill')}<p class="fine">Sieben Tage mit je vier Mahlzeiten, ohne Vorräte. Das ist ein Kostenbeispiel. Die Pläne sind nicht auf deinen Nährstoffbedarf abgestimmt. Verglichen werden Lebensmittel für zu Hause, ohne Gewürze, Getränke, Anfahrt und Energie. Gewichte beziehen sich auf die Rechengröße, z. B. Abtropfgewicht. Geschätzte Preise verschiedener Geschäfte in Deutschland, Dezember 2026. Eigene Grundpreise gelten auch für die modellierte Packung.</p>`,'project',['preise','Eigene Preise eintragen'],()=>{
+ if(['fxLimit','fxPersons'].some(k=>!$(k).value||!$(k).validity.valid)){$('fxCash').textContent='';$('fxBill').textContent='Bitte Budget und Personenzahl prüfen.';return}
  const sequences=[[0,0,0,0,0,0,0],[0,1,0,1,0,1,0],[0,1,2,0,1,2,1]],seq=sequences[ix('fxBasket')], quantities=new Map();
  for(const n of seq)for(const [,l] of weekSets[n])for(const [id,m] of l)quantities.set(id,(quantities.get(id)||0)+m*ix('fxPersons'));
  let cash=0,used=0;
@@ -645,7 +663,8 @@ pageFx('budget','Was zahle ich wirklich an der Kasse?','An der Kasse zahlst du f
  cash+=line.cash;used+=line.used;
  return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',line.rest+' g',money(line.cash)]});
  const gap=(Math.round(ix('fxLimit')*100)-Math.round(cash*100))/100;
- $('fxBill').innerHTML=`<div class="fxHighlight"><span>An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div><p>Im Wochenplan verwendest du Zutaten für <b>${money(used)}</b>. Der Rest ist etwa <b>${money(cash-used)}</b> wert.</p><h2>Was steckt im Warenkorb?</h2>`+
+ $('fxCash').innerHTML=`<div class="fxHighlight"><span>${$('fxBasket').selectedOptions[0].textContent} · An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div>`;
+ $('fxBill').innerHTML=`<p>Im Wochenplan verwendest du Zutaten für <b>${money(used)}</b>. Der Rest ist etwa <b>${money(cash-used)}</b> wert.</p><h2>Was steckt im Warenkorb?</h2>`+
  grid([...new Set(seq)].map(n=>[seq.map((v,i)=>v===n?['Mo','Di','Mi','Do','Fr','Sa','So'][i]:'').filter(Boolean).join(' · '),weekSets[n].map(([t,l])=>`<b>${t}</b><br>${foodLine(l)}`).join('<br>')]))+
  `<p>Je Person und Tag. Der einfache Warenkorb wiederholt denselben Beispieltag zur Kostenrechnung. Wechsle Gemüse, Eiweißquellen und Beilagen für mehr Vielfalt.</p>`+matrix(['Produkt','Einkauf','Verbrauch','Rest','Kasse'],rows)+`<p class="fxNotice">Tomatenreste passen in die nächste Sauce, Gemüse in eine Suppe. Teile Brot zum Einfrieren auf. Kühle geöffnete Produkte nach Packungshinweis. Haltbare Vorräte reduzieren den nächsten Einkauf.</p>`;
 });

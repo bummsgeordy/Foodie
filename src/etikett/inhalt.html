@@ -1,12 +1,44 @@
 <div id="etikettenTool">
- <p class="et-lead">Wie viel Salz landet auf meinem Teller? Die Angabe für 100&nbsp;ml hilft im Laden. Zu Hause brauche ich vielleicht nur einen Löffel Sauce. Deshalb kannst du hier die Werte von der Packung auf deine Portion umrechnen.</p>
+ <p class="et-lead">Im Laden helfen die Werte je 100&nbsp;g oder 100&nbsp;ml. Was steckt in deiner Portion?</p>
  <div class="et-jumps">
   <a href="#etikett/etikettVergleich">Vergleichen</a>
+  <a href="#etikett/etikettLesen">Lesehilfe</a>
   <a href="#etikett/etikettTag">Tageswerte</a>
   <a href="#etikett/etikettRecht">Regeln &amp; Quellen</a>
  </div>
  <div class="et-split">
-  <div class="et-guide">
+  <div id="etikettVergleich" class="et-panel">
+   <h2>Produkte vergleichen</h2>
+   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
+    <button type="button" data-et="0">Sojasauce</button>
+    <button type="button" data-et="1">Sojadrink</button>
+    <button type="button" data-et="2">Skyr natur</button>
+    <button type="button" data-et="3">Eigene Werte</button>
+   </div>
+   <div id="etResult" role="status" aria-atomic="true"></div>
+   <div class="et-controls">
+    <label>Nährwert<select id="etKey"></select></label>
+    <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
+   </div>
+   <div id="etCustom" hidden>
+    <div class="et-basis"><label>Auf der Packung<select id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></label>
+    <button type="button" id="etClear">Eingaben löschen</button></div>
+    <p id="etPrompt"></p>
+    <div id="etEntries"></div>
+    <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
+   </div>
+   <button id="etBasis" type="button" aria-pressed="false"></button>
+
+   <p id="etHint"></p>
+   <div id="etFollow"></div>
+   <details id="etFull"><summary>Nährwerttabelle und Rechenweg</summary><div id="etTable"></div></details>
+   <details id="etProof"><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
+   <div id="etTransfer">
+    <label><span id="etDish"></span><select id="etVariant"></select></label>
+    <a id="etCook" class="et-action"></a>
+   </div>
+  </div>
+  <div class="et-guide" id="etikettLesen">
    <h2>So lese ich die Packung</h2>
    <ol>
     <li><strong>Zutaten der Reihe nach lesen</strong>
@@ -25,36 +57,6 @@
     </figure>
     <p>Bei einer hervorgehobenen Zutat wie Erdbeeren im Erdbeerjoghurt ist ihr Anteil in der Regel Pflicht. Zutaten unter 2&nbsp;% des Endprodukts dürfen am Ende untereinander anders sortiert sein. <a href="#etikett/etikettZutaten">Regeln und Ausnahmen</a></p>
    </details>
-  </div>
-  <div id="etikettVergleich" class="et-panel">
-   <h2>Produkte vergleichen</h2>
-   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
-    <button type="button" data-et="0">Sojasauce</button>
-    <button type="button" data-et="1">Sojadrink</button>
-    <button type="button" data-et="2">Skyr natur</button>
-    <button type="button" data-et="3">Eigene Werte</button>
-   </div>
-   <p id="etHint"></p>
-   <div class="et-controls">
-    <label>Nährwert<select id="etKey"></select></label>
-    <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
-   </div>
-   <div id="etCustom" hidden>
-    <div class="et-basis"><label>Auf der Packung<select id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></label>
-    <button type="button" id="etClear">Eingaben löschen</button></div>
-    <p id="etPrompt"></p>
-    <div id="etEntries"></div>
-    <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
-   </div>
-   <button id="etBasis" type="button" aria-pressed="false"></button>
-   <div id="etResult" role="status" aria-atomic="true"></div>
-   <div id="etFollow"></div>
-   <details id="etFull"><summary>Nährwerttabelle und Rechenweg</summary><div id="etTable"></div></details>
-   <details id="etProof"><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
-   <div id="etTransfer">
-    <label><span id="etDish"></span><select id="etVariant"></select></label>
-    <a id="etCook" class="et-action"></a>
-   </div>
   </div>
  </div>
  <div class="et-block">

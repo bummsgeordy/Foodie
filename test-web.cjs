@@ -866,7 +866,7 @@ for(const key of ['aa','swap','eco']){
  assert(!choices.contains($(key+'Sel0')));
  assert($(key+'Choice').textContent);
 }
-assert($('swapInputs').compareDocumentPosition($('swapBrief')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
+assert($('swapBrief').compareDocumentPosition($('swapInputs')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
 assert($('swapBrief').compareDocumentPosition($('freq')) & w.Node.DOCUMENT_POSITION_FOLLOWING);
 assert.match($('swapBrief').textContent,/unter 1 Cent/);
 for(const [j,id] of [38277,43318].entries())$('swapSel'+j).value=id;
@@ -1092,7 +1092,7 @@ for(const slug of ['burger','spaghetti','curry','grill','bowl']){
 }
 count('dishPeople',1);
 go(paths.tage,'tage');assert.match($('fxDays').textContent,/Je Tag/);
-go(paths.budget,'budget');input('fxLimit','50.82');input('fxBasket',1);assert.match($('fxBill').textContent,/Genau im Budget/);
+go(paths.budget,'budget');input('fxLimit','50.82');input('fxBasket',1);assert.match($('fxCash').textContent,/Genau im Budget/);
 input('fxPersons','0');assert.match($('fxBill').textContent,/prüfen/);input('fxPersons',1);
 go(paths.beratung,'beratung');
 const handouts=['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html'];
@@ -1444,7 +1444,7 @@ firstVisit.close();
  await travel('forward');
  assert.deepEqual(portions(),['brot','50','38277','43318']);
  one('#portionen .otherBasis a').click();
- assert.deepEqual(fields('pick0','pick1','target'),['38277','43318','20']);
+ assert.deepEqual(fields('pick0','pick1','target'),['38277','43318','19']);
  assert.equal(by('compareResult').children.length,2);
  by('lineToggle2').click();
  assert.equal(by('compareResult').children.length,3);

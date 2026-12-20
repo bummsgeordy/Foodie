@@ -1,0 +1,44 @@
+/* Die Kurzantwort bleibt mit ihrer Bezugsgröße zusammen, auch wenn am Handy
+   die Einstellungen vor der ausführlichen Grafik liegen. */
+#contentStart #visualisierungen #vxHint{margin-top:5px;line-height:1.38;max-width:none}
+#contentStart #visualisierungen .vxBasis{margin-top:5px;font-size:.88rem}
+#contentStart #visualisierungen #vxLead{font-variant-numeric:tabular-nums}
+#contentStart #visualisierungen #vxLead:has(.vxBrief){padding:0 10px;border:0;border-radius:10px}
+#contentStart #vxLead .vxBrief{width:100%;min-width:0;margin:0;background:transparent;border:0;border-collapse:collapse;line-height:1.25}
+#contentStart #vxLead .vxBrief :is(th,td){
+ position:static;color:var(--food-ink);font-weight:550;letter-spacing:normal;line-height:inherit;
+ text-align:right;text-transform:none;font-size:.94rem;padding:6px 4px;vertical-align:middle;
+ border:0;background:transparent;overflow-wrap:anywhere;white-space:normal;hyphens:auto
+}
+#contentStart #vxLead .vxBrief thead th{color:var(--food-muted);font-size:.84rem;padding-block:8px 6px}
+#contentStart #vxLead .vxBrief th:first-child{text-align:left;padding-left:0}
+#contentStart #vxLead .vxBrief :is(th,td):last-child{padding-right:0}
+#contentStart #vxLead .vxBrief tbody tr{border-top:1px solid #d5e3df}
+#contentStart #vxLead .vxBrief tbody th span{display:flex;align-items:center;gap:6px}
+#contentStart #vxLead .vxBrief td{white-space:nowrap;color:var(--food-link);font-weight:690}
+#contentStart #vxLead .vxBrief svg.thumb{width:29px;height:29px;margin:0;flex-shrink:0}
+#contentStart #visualisierungen #vxLead .vxSwapNames>div span{display:block;margin:3px 0}
+#contentStart #visualisierungen #vxLead .vxSwapNames b{display:block;font-size:.88rem;white-space:normal;hyphens:none}
+#contentStart #visualisierungen .vxNeed:not([hidden]){display:flex;align-items:center;order:-1;min-height:44px;font-size:.9rem}
+#contentStart #visualisierungen .vxActions{display:flex;align-items:center;gap:8px 15px;margin-top:8px;line-height:1.27}
+#contentStart #visualisierungen .vxActions #toGraph{flex-shrink:0;padding:4px 5px}
+#contentStart #visualisierungen .vxActions #vxContinue:not([hidden]){font-size:.92rem;padding:7px 12px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+#contentStart #visualisierungen .vxRecipe:not([hidden]){
+ display:flex;align-items:center;gap:12px;min-height:60px;background:#fbf4e8;padding:7px 12px;
+ color:#704321;text-decoration:none;border-radius:10px;line-height:1.27
+}
+#contentStart #visualisierungen .vxRecipe svg{flex-shrink:0;width:54px;height:46px}
+#contentStart #visualisierungen .vxRecipe small{display:block;font-size:.86rem;color:#704321;margin-bottom:2px}
+#contentStart #visualisierungen .vxRecipe b{margin-left:auto}
+#contentStart #visualisierungen .vxRecipe:hover strong{text-decoration:underline}
+@media(max-width:500px){
+ #contentStart #visualisierungen .vxActions{gap:7px;justify-content:space-between}
+ #contentStart #visualisierungen .vxActions #vxContinue:not([hidden]){font-size:.88rem;padding-inline:8px}
+ #contentStart #visualisierungen .vxActions #toGraph{font-size:.9rem;padding-inline:0}
+ #contentStart #vxLead .vxBrief :is(th,td){font-size:.89rem}
+}
+@media(max-width:370px){
+ #contentStart #vxLead .vxBrief svg.thumb{display:none}
+ #contentStart #vxLead .vxBrief :is(th,td){padding-inline:3px}
+}
+@media print{#contentStart #visualisierungen .vxActions{display:none}}

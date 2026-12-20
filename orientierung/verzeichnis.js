@@ -333,7 +333,7 @@ const introductions=[
 ];
 // Die Beispiele beschreiben die Aufgabe. Die Werte berechnet erst das geöffnete Werkzeug.
 const examples={
- vergleich:'Wie viel Tofu oder Hähnchen liefert dieselbe Menge Eiweiß?',
+ vergleich:'Wie viel Tofu, Rinderhack oder Hähnchen liefert gleich viel Eiweiß?',
  mix:'Bulgur und Linsen mischen und die Eiweißbausteine vergleichen.',
  bedarf:'Was muss berücksichtigt werden?',
  ersatz:'Milch und Sojadrink bei gleicher Menge auf Calcium und Jod prüfen.',
@@ -537,13 +537,13 @@ const graphNotes={
 };
 const impactViews={
  umwelt:['Für die Klimabilanz zählt neben der Entfernung auch die Anbauweise. Vergleiche Tomaten aus dem Freiland mit solchen aus einem beheizten Gewächshaus.','klimabeleg'],
- 'umwelt/ecoInputs':['Eine Portion kann beim Klima günstig abschneiden und beim Wasser weniger gut. Wähle zwei Lebensmittel und ihre Mengen. Der kürzere Balken zeigt jeweils die geringere Belastung.','klimabeleg'],
- 'umwelt/envAxis':['Jeder Kreis steht für eine Portion. Unten links liegen die Portionen mit niedrigen Werten auf beiden Achsen. Tippe auf einen Kreis oder wähle eine andere Umweltwirkung.','klimabeleg'],
- 'umwelt/chain':['Je nach Umweltwirkung fallen andere Schritte ins Gewicht. Wähle eine Wirkung für die Ernährung in Deutschland einschließlich der Getränke. Unten siehst du, wie viel der Transport bei Tomaten und Linsen ausmacht.','klimabeleg'],
+ 'umwelt/ecoInputs':['Klima und Wasserknappheit können unterschiedlich ausfallen. Je kürzer der Balken, desto niedriger der Modellwert.','klimabeleg'],
+ 'umwelt/envAxis':['Unten links liegen Portionen mit niedrigen Werten auf beiden Achsen. Tippe auf einen Kreis, um die Werte zu sehen.','klimabeleg'],
+ 'umwelt/chain':['Wie viel tragen Anbau, Transport und Küche bei? Wähle eine Umweltwirkung für die Ernährung in Deutschland einschließlich der Getränke.','klimabeleg'],
  'umwelt/kalender':['Heimisches Gemüse gibt es auch außerhalb der Erntezeit, etwa aus dem Lager. Wähle einen Monat. Der Kalender berücksichtigt auch geschützten Anbau.','klimabeleg'],
  'umwelt/tabelle':['Die Portionsgröße beeinflusst alle fünf Werte. Vergleiche zuerst Klima und Wasserknappheit. Für alle angezeigten Lebensmittel liegen im deutschen Modell fünf Werte vor.','klimabeleg'],
  gesellschaft:['Herkunft und Verarbeitung können in verschiedenen Ländern liegen. Wähle ein Produkt und schau nach, was über Arbeit und Tierhaltung bekannt ist und was offenbleibt.','sozialbeleg'],
- 'gesellschaft/budgetInputs':['Gleich teure Portionen können verschieden viel Eiweiß liefern. Vergleiche deshalb auch den Preis für je 10 g Eiweiß. Geänderte Grundpreise gelten in allen Rechnern.','preisbeleg']
+ 'gesellschaft/budgetInputs':['Vergleiche den Preis pro Portion und für die gleiche Menge Eiweiß. Eigene Grundpreise gelten in allen Rechnern.','preisbeleg']
 };
 const siblings={
  umwelt:['umwelt/ecoInputs','umwelt/envAxis','umwelt/chain','umwelt/kalender','umwelt/tabelle'],

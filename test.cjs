@@ -46,7 +46,7 @@ assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dun
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPairScale:1,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'all',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPairScale:1,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'all',dailyP:80,dailyK:2000,target:19,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}

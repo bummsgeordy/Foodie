@@ -11,7 +11,9 @@ if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
 const raw=read('foodie.in').replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css');
+const answers=['einstieg','vergleich','grafiken','gesundheit'];
+const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join('\n');
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
@@ -36,7 +38,7 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
-script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;');
+script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;\n'+answerFiles('js'));
 // Die Startseite und die einzelnen Fachseiten verwenden exakt dieselbe Anwendung.
 // Bei einem abgebrochenen Start bleiben die ursprünglichen Links benutzbar.
 const bundle=`(()=>{
@@ -46,6 +48,7 @@ const initialStyle=document.getElementById('staticStart');
 try{
  const paths=${JSON.stringify(paths)},publicURL=${JSON.stringify(publicURL)};
  ${read('router.js')}
+${read('src/antwort/titel.js')}
  startupPhase=2;
  document.getElementById('foodieApp')?.remove();
  const frameTemplate=document.createElement('template');

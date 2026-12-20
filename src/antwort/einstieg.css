@@ -1,0 +1,62 @@
+/* Die knappe Antwort steht bei den Eingaben. Hinweise, Methoden und
+   Volltabellen bleiben unter dem Beispiel erreichbar. */
+#contentStart .stepLink,#contentStart .prMeal button.link {
+ display:inline-flex;align-items:center;min-height:44px;padding:5px 0;
+ text-align:left;color:var(--food-green,#095d50);font-weight:650;font-size:.95rem;line-height:1.35;
+}
+#contentStart .stepLink:hover,#contentStart .prMeal button.link:hover{text-decoration:underline}
+#contentStart #mealBrief .stepLink{margin-left:14px}
+#contentStart #bedarf .prMeal{margin-top:12px;line-height:1.45}
+#contentStart #bedarf .prMeal span{display:block}
+#contentStart #bedarf .prInterpret p{margin-block:6px}
+#contentStart #bedarf .prPair{margin-top:0}
+#contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
+#contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/2}
+#contentStart #bedarf .prComparison{grid-row:2}
+#contentStart :is(#aaQuick,#swapBrief,#ecoQuick,#heatExample,#exchangeQuick,#budgetResult){margin:0 0 12px}
+#contentStart #budgetResult>div+div{margin-top:8px}
+#contentStart #budgetResult .fine{margin-bottom:0}
+#contentStart #cutStats h3{margin-top:0}
+#contentStart #dishPriceLine{margin-top:9px}
+#contentStart #dishFlow{margin:0}
+#contentStart #dishFlow a{display:inline-flex;align-items:center;min-height:42px}
+#contentStart #dishKitchen .dishNote{display:block;margin-top:8px}
+#contentStart #mealBrief{margin-block:10px}
+#contentStart #aaQuick small a{display:inline-block;font-weight:600}
+#contentStart #etResult{margin-block:10px}
+#contentStart #etHint{margin-top:8px}
+#contentStart .nextFood {
+ display:flex;align-items:center;gap:12px;line-height:1.32;padding:11px 0;
+ margin:7px 0 12px;max-width:100%;border-block:1px solid #dfe6e7;min-height:48px;
+ font-size:1rem;font-weight:650;color:#0d594d;text-decoration:none;
+}
+#contentStart .nextFood svg{width:53px;height:44px;flex-shrink:0}
+#contentStart .nextFood span{flex:1;min-width:0;overflow-wrap:anywhere}
+#contentStart .nextFood small{display:block;font-weight:450;font-size:.9rem;color:#425962;margin-top:3px}
+#contentStart .nextFood::after{content:"→";font-size:1.22rem}
+#contentStart .nextFood:hover span{text-decoration:underline}
+#contentStart .foodIntro{display:flex;align-items:center;gap:12px;line-height:1.35;margin:5px 0 9px}
+#contentStart .foodIntro svg{flex:none;width:62px;height:53px}
+#contentStart .foodIntro span{min-width:0}
+#contentStart #kb-retrace{font-size:.92rem;margin:0 0 5px}
+#contentStart #kb-retrace:not([hidden]){display:inline-flex;align-items:center;min-height:42px}
+#contentStart .foodIntro[hidden],#contentStart #kb-retrace[hidden]{display:none}
+@media(max-width:850px){
+ #contentStart #bedarf .proteinCalc{gap:12px}
+ #contentStart #bedarf .proteinCalc>.fxCard{grid-area:3/1}
+ #contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/1}
+ #contentStart #bedarf .prReadout{display:contents}
+ #contentStart #bedarf .prPair{grid-area:1/1}
+ #contentStart #bedarf .prMeal{grid-area:2/1;margin:0}
+ #contentStart #bedarf .prInterpret{grid-area:4/1}
+ #contentStart #bedarf .prComparison{grid-area:5/1}
+ #contentStart #bedarf .proteinCalc>.fxCard p{margin-top:0}
+ #contentStart #bedarf .prInterpret:empty{display:none}
+ #contentStart #etResult{font-size:.95rem}
+ #contentStart #etResult .et-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contentStart #mealBrief .stepLink{font-size:.88rem;margin-left:10px}
+ #contentStart .foodIntro{font-size:.92rem}
+}
+@media print{#contentStart :is(.nextFood,.stepLink,#kb-retrace,.prMeal button.link){display:none}}
+#contentStart #bedarf .prMeal button.link{background:#0d594d;color:white;border:0;border-radius:8px;justify-content:center;text-align:center;padding:9px 14px;margin-top:8px}
+#contentStart #bedarf .prMeal button.link:is(:hover,:focus-visible){background:#073f36}

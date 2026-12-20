@@ -1,0 +1,141 @@
+/* Gleiche Portion und gleich viel Eiweiß. Die erste Ansicht beantwortet die
+   Frage, die fachlichen Details und Diagramme folgen direkt darunter. */
+#contentStart :is(#portionen,#vergleich)>:is(.toolQuestion,.oneLine,.selectedResult),
+#contentStart #pfDelta>:is(p,.pfChanges),#contentStart #portionen .pfSwap>.vTitle{display:none!important}
+#contentStart :is(#portionen,#vergleich)>h1{margin-bottom:6px}
+#contentStart #portionen .pfSwap{background:white;padding:0;border:none}
+#contentStart :is(.qa,.qaMore){
+ --accent:#095d50;--text:#1b2b34;--muted:#4a606a;--hair:#dbe5e6;
+ color:var(--text);font:500 16px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em
+}
+#contentStart .qa :is(button,[data-pivot]){
+ font:inherit;background:white;color:var(--accent);border:1px solid #c5d6d3;border-radius:10px;
+ padding:8px;min-height:44px;font-size:14px;font-weight:650;line-height:1.2;box-shadow:none;
+ cursor:pointer;text-align:center;text-decoration:none
+}
+#contentStart .qa button:not(:disabled):hover{background:#e8f4ef;border-color:var(--accent)}
+#contentStart .qa button:disabled{opacity:.42;cursor:default}
+#contentStart .qa :is(a,button):focus-visible{outline:3px solid #db9d31;outline-offset:2px}
+.qaTop,.qaCtrl,.qaQty,.qaLinks{display:flex;align-items:center}
+.qaTop{justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 11px}
+.qaAsk{font-size:clamp(16px,2.4vw,20px);color:#435762;letter-spacing:-.02em}
+.qaCtrl{gap:10px;justify-content:space-between;color:var(--muted);font-size:15px}
+#contentStart .qaCtrl label{font:inherit;margin:0}
+.qaQty{background:white;border:1px solid #c5d6d3;border-radius:11px;width:max-content}
+#contentStart .qa .qaQty button{width:44px;border:0;background:transparent;font-size:22px;font-weight:550;padding:0}
+#contentStart .qa .qaQty :is(select,input),.qaQty span{
+ width:46px;color:var(--text);font-size:17px;font-weight:680;min-height:44px;margin:0;padding:0;
+ background:none;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums;
+ appearance:textfield;border:0;box-shadow:none
+}
+#contentStart .qa .qaMass{position:relative;overflow:hidden;border-radius:4px}
+#contentStart .qa .qaMass select{min-width:0;max-width:100%;padding:0;width:100%;height:100%;cursor:pointer;opacity:0;position:absolute;inset:0}
+#contentStart .qa .qaMass:focus-within{outline:2px solid #db9d31}
+#contentStart .qa .qaMass output{display:block;width:68px;min-height:44px;background:white;color:var(--text);font:680 17px/44px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:0;text-align:center}
+#contentStart .qa .qaQty input::-webkit-inner-spin-button{appearance:none}
+.qaQty span{display:flex;align-items:center;width:auto;padding-right:6px}
+#contentStart .qaPlan{font-size:14px;line-height:1.4;margin-bottom:8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 20px}
+#contentStart .qaPlan a{font-weight:620;line-height:1.4}
+#contentStart .qaPlan>a,#contentStart .qaPlan summary{min-height:30px;padding:5px 0}
+#contentStart .qaPlan details{font-size:inherit;line-height:inherit;border:0;background:none;margin:0;padding:0;max-width:70ch}
+#contentStart .qaPlan summary{font:inherit;color:var(--accent);list-style:revert;display:list-item}
+#contentStart .qaPlan summary::after{content:none}
+#contentStart .qaPlan details[open] summary{margin-bottom:7px}
+.qaMain{display:grid;grid-template-columns:100%;align-items:center;gap:12px}
+#contentStart .qa .qaDelta{font-size:15px;background:#eaf5f0;padding:13px 15px;border-radius:12px;margin:0 0 8px;overflow-wrap:anywhere;color:#274d44}
+.qaDelta>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;margin-top:8px}
+.qaDelta span+span{border-left:1px solid #c1d9ce;padding-left:14px;min-width:0}
+#contentStart .qa .qaDelta small{font-size:13px;display:block;font-weight:560}
+#contentStart .qa .qaDelta strong{font-size:clamp(16px,4vw,22px);display:block;letter-spacing:-.025em;font-weight:710;color:#0b5548}
+#contentStart .qa table{width:100%;border-collapse:collapse;min-width:0;max-width:100%;margin:0;color:var(--text);font-size:15px;border:0;table-layout:auto;font-variant-numeric:tabular-nums}
+#contentStart .qa table :is(th,td){color:inherit;text-transform:none;font-weight:530;line-height:1.22;letter-spacing:-.01em;background:white;position:static;font-size:inherit;border:0;border-bottom:1px solid var(--hair);white-space:normal;padding:9px 4px;vertical-align:middle;text-align:right}
+#contentStart .qa table thead th{color:var(--muted);font-size:13px;font-weight:570}
+#contentStart .qa table th:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere;max-width:360px;hyphens:auto}
+#contentStart .qa table td:last-child{padding-right:0}
+#contentStart .qa table td{white-space:nowrap;min-width:0}
+#contentStart .qa table th span{display:flex;align-items:center;gap:7px}
+#contentStart .qa table svg.thumb{width:31px;height:31px;flex-shrink:0;display:block;margin:0}
+#contentStart .qa td strong{color:var(--accent);font-size:17px;font-weight:710}
+#contentStart .qaAnswer>small,#contentStart .qaPairNote:not([hidden]){font-size:13.4px;color:var(--muted);margin:8px 0 0;display:block;line-height:1.36}
+#contentStart .qaPairNote:not([hidden]){margin:-12px 0 16px}
+#contentStart .qaLinks{margin:13px 0 20px;gap:9px;justify-content:flex-start}
+#contentStart .qaLinks .otherBasis{margin:0;padding:0}
+#contentStart .qaLinks [data-pivot]{color:white;background:#0a5b4e;border-color:#0a5b4e;display:flex;align-items:center;justify-content:center;gap:6px}
+#contentStart .qaLinks [data-pivot]:hover{background:#08483f;color:white}
+#contentStart .qaLinks :is(button,[data-pivot]){padding-inline:19px}
+#contentStart .qaLinks svg,#contentStart .qaWay svg{width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+#contentStart :is(.qa,.qaMore) a.qaWay{display:flex;align-items:center;gap:12px;min-height:64px;color:var(--accent);padding:10px 0;text-decoration:none;line-height:1.3}
+#contentStart :is(.qa,.qaMore) a.qaWay:hover strong{text-decoration:underline}
+#contentStart .qaWay>span{display:flex;align-items:center;justify-content:center;background:#eef4fa;border-radius:50%;width:41px;height:41px;flex-shrink:0}
+#contentStart .qaWay>svg{margin-left:auto}
+#contentStart .qaWay strong{font-size:16px;letter-spacing:-.015em;font-weight:680;overflow-wrap:anywhere}
+#contentStart .qaWay small{display:block;color:var(--muted);font-weight:450;font-size:14px;margin-top:3px}
+#contentStart .qaWays a.qaWay{background:#fbf4e8;padding:8px 10px 8px 6px;border-radius:11px;gap:8px;color:#704321}
+#contentStart .qaWays a.qaWay span{width:61px;height:54px;background:none}
+#contentStart .qaWays a.qaWay span svg{width:100%;height:100%}
+#contentStart .qaMore{margin:22px 0 12px}
+#contentStart .qaMore h2{margin-bottom:6px}
+#contentStart .qaMore .qaWay{border-top:1px solid var(--hair)}
+#contentStart .qa .pfSwitch{display:flex;align-items:center;background:transparent;gap:8px;border:0;padding:0}
+#contentStart #portionen .qa .pfSwitch button{border:0;background:transparent;box-shadow:none;color:var(--muted);height:44px;border-radius:9px;border-bottom:3px solid transparent;padding:8px 13px;outline-offset:0;font-size:15px;white-space:nowrap;flex:auto;width:auto}
+#contentStart #portionen .qa .pfSwitch [aria-pressed=true]{color:var(--accent);border-color:var(--accent);box-shadow:none}
+#contentStart #portionen .qa .pfSwitch button:hover{background:#eff7f4}
+#contentStart .qaSheet{padding:0;margin:auto;max-height:92vh;max-height:92dvh;background:white;color:#1b2b34;width:min(470px,calc(100% - 24px));border:0;border-radius:17px;box-shadow:0 6px 26px #162c3826;overscroll-behavior:contain;overflow:auto}
+#contentStart .qaSheet::backdrop{background:#162b37a3}
+#contentStart .qaSheet form{margin:0;padding:16px;display:grid;grid-template-columns:100%;gap:13px}
+#contentStart .qaSheet form>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:17px;gap:6px;letter-spacing:-.02em}
+#contentStart .qaSheet form>div:first-child button{min-width:44px;min-height:44px;padding:0;font:400 25px/1 system-ui;background:white;color:#134c41}
+#contentStart .qaSheet .qaFields :is(.pickTop,.pfConfig){display:grid;grid-template-columns:100%;gap:12px;background:white;padding:2px 0 12px;margin:0 0 10px}
+#contentStart .qaSheet .pickTop label{display:block}
+#contentStart .qaSheet label{font-size:14px}
+#contentStart .qaSheet select{display:block;width:100%;max-width:100%;font-size:16px;min-height:44px;text-overflow:ellipsis}
+#contentStart .qaSheet #triplet{grid-template-columns:100%;gap:9px}
+#contentStart .qaSheet .pickGuide{max-width:none}
+#contentStart .qaSheet .pfPair{grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+#contentStart .qaSheet .pfPair label{grid-column:1}
+#contentStart .qaSheet #pfReverse{grid-area:1/2/3/3;justify-self:center;align-self:center;transform:rotate(90deg);height:44px;width:44px;margin:0}
+#contentStart .qaSheet .qaDone{background:#0b594a;color:white;min-height:46px;font-size:16px;width:100%;border-radius:11px}
+@media(min-width:740px){
+ .qaMain{grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:24px}
+ #contentStart .qaWays a.qaWay{padding-block:24px}
+ #contentStart .qa table :is(th,td){font-size:16px}
+}
+@media(max-width:620px){
+ .qaTop{gap:10px}.qaCtrl{width:100%}
+ #contentStart .qaLinks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:7px}
+ #contentStart .qaLinks :is(button,[data-pivot]){font-size:14px;padding-inline:5px;height:100%}
+ #contentStart .qa .qaDelta strong{font-size:17px}
+ #contentStart .qa .pfSwitch{gap:6px}
+ #contentStart .qa .pfSwitch button{flex:1}
+ #contentStart .qaAsk{width:100%}
+ #contentStart .qaSheet{margin:auto auto 0;border-radius:19px 19px 0 0;width:100%;max-width:100%;max-height:96dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-width:371px){
+ #contentStart .qa table{font-size:14px}
+ #contentStart .qa table svg.thumb,#contentStart .qaLinks svg{display:none}
+ #contentStart .qaLinks :is(button,[data-pivot]){font-size:13px}
+ #contentStart .qa .qaDelta{padding:10px;font-size:14px}
+ #contentStart .qa .qaDelta strong{font-size:15px}
+ .qaDelta span+span{padding-left:9px}
+ .qaDelta>div{gap:8px}
+ #contentStart .qa td strong{font-size:15px}
+ #contentStart .qa .qaWays .qaWay small{font-size:13px}
+ #contentStart #portionen .qa .pfSwitch button{font-size:14px;padding-inline:4px;white-space:nowrap}
+ #contentStart .qa table td{white-space:normal;overflow-wrap:anywhere;min-width:62px}
+ #contentStart .qa table thead th{font-size:12px}
+}
+@media(max-height:705px) and (max-width:465px){
+ #contentStart .qa table :is(th,td){padding-block:6px}
+ #contentStart .qa .qaDelta{padding-block:9px;margin-bottom:3px}
+ #contentStart .qa .qaDelta>div{margin-top:4px}
+ #contentStart .qaMain{gap:8px}
+ #contentStart .qaLinks{margin-block:8px 14px}
+ #contentStart .qaTop{gap:5px;margin-bottom:7px}
+ #contentStart .qa table svg.thumb{width:24px;height:24px}
+ #contentStart .qaWays a.qaWay{padding-block:4px;min-height:54px}
+ #contentStart .qaWays a.qaWay span{height:45px}
+ #contentStart .qa .qaDelta strong{font-size:15px}
+ #contentStart .qaAnswer>small{font-size:13px;margin-top:5px}
+}
+#foodieReading :is(.qaCtrl,.qaLinks,.qaWays .qaWay>span,.qa .pfSwitch){display:none}
+@media print{.qaLinks,.qaCtrl,.qaWays,.qaMore,.qaPairNote{display:none!important}}

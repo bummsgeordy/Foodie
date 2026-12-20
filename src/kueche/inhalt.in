@@ -25,6 +25,7 @@
 <div class="kbLinks"><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
 </div>
 <div id="kb-page" hidden>
+<div id="kb-intro" class="foodIntro" hidden></div>
 <p id="kb-origin"></p>
 <div class="kbTools"><a href="#kochbuch">← Alle Rezepte</a><button id="kb-cook" class="primary">Kochmodus starten</button></div>
 <div class="titlebar"><p id="kb-meta" class="meta"></p>
@@ -38,6 +39,7 @@
  <button type="button" data-section="goal" aria-controls="kb-goal" aria-label="Bilanz mit allen Nährwerten, Kosten und Klima">Bilanz</button>
  <button type="button" data-section="classic" aria-controls="kb-classic">Anleitung</button>
 </nav>
+<button type="button" class="link" id="kb-retrace" hidden></button>
 <div class="workspace">
 <div class="canvas">
  <section id="kb-steps" aria-label="Ablaufdiagramm">

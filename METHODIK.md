@@ -64,7 +64,7 @@ Mit dem angenommenen Käsefaktor von 6,0 wäre der Klimavorteil bei einem Räuch
 | g Protein je 100 kcal | `100 × P / E` | [Tofu](https://blsdb.de/food?foodId=37935) mit 15,51 g bei 115 kcal ergibt 13,49 g |
 | kg CO₂e je 100 g Protein | `10 × C / P` | Bei Tofu mit C = 1,0 rund 0,645 kg |
 | kg CO₂e je 1.000 kcal | `100 × C / E` | Bei Tofu rund 0,870 kg |
-| Menge für T g Protein | `100 × T / P` | 20 g Protein entsprechen rund 129 g Tofu |
+| Menge für T g Protein | `100 × T / P` | 19 g Protein entsprechen rund 123 g Tofu |
 | kcal für T g Protein | `T × E / P` | Rund 148 kcal für dasselbe Beispiel |
 | g CO₂e für T g Protein | `100 × T × C / P` | Rund 129 g CO₂e für dasselbe Beispiel |
 | Portion eines Nährstoffs | `M × N / 100` | Einheit bleibt g oder mg |
@@ -73,6 +73,8 @@ Mit dem angenommenen Käsefaktor von 6,0 wäre der Klimavorteil bei einem Räuch
 | Mittlere Proteindichte des Tages | `100 × Z / K` | 80 g bei 2.000 kcal entsprechen 4 g je 100 kcal |
 | Energieanteil aus Protein in Prozent | `400 × Z / K` | 16 % bei diesen Beispielwerten. Grundlage sind [4 kcal/g Eiweiß, Anhang XIV](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32011R1169). |
 | Anteil einer Mahlzeit am Ziel in Prozent | `100 × Mahlzeitenwert / Tagesziel` | Getrennt nach Protein und Energie |
+
+**Warum 19 g je Mahlzeit?** Der [Eiweißvergleich](https://foodie.engert.me/vergleichen-protein.html) beginnt mit demselben Beispiel wie der [Bedarfsrechner](https://foodie.engert.me/grundlagen-eiweiss.html). Für einen gesunden, normalgewichtigen Mann mit 40 Jahren und 70 kg ergeben sich aus dem [DGE-Referenzwert](https://www.dge.de/wissenschaft/referenzwerte/protein/) von 0,8 g je kg und Tag 56 g Eiweiß täglich. Für das Beispiel teilen wir diese Menge gleichmäßig auf drei Mahlzeiten auf und runden erst dann auf ganze Gramm. Die DGE gibt hier einen Tageswert an. Die Verteilung ist frei wählbar. Alle Zutaten einer Mahlzeit tragen zur Summe bei. Geprüft am 20.12.2026. Bei Änderungen des DGE-Referenzwerts oder des Beispielprofils neu prüfen.
 
 Die Kurven im Vergleich verlaufen linear, weil sich die zugrunde gelegte Zusammensetzung mit der Portionsgröße nicht ändert. Bei P = 0, etwa Rapsöl, entfällt jede Division durch P. Rapsöl kann weiterhin in einer Mahlzeit vorkommen. Für den vly-Drink sind die Bezugsgrößen 100 ml, ml und €/Liter. Die App rechnet kein Gewicht aus dem Volumen. Die BLS-Getränke sind je 100 g erfasst. Für diese muss ein Literpreis vor der Eingabe anhand der tatsächlichen Dichte in einen Kilopreis umgerechnet werden.
 

@@ -3576,3 +3576,329 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
 @media(max-height:520px) and (max-width:520px){#foodieReading #readDock svg{display:none}}
 @media print{#foodieReading #readDock,#foodieReading #readMore:target{display:none}}
 #foodieReading .startCode{display:block;color:#40505c;font-size:.81rem;font-variant-numeric:tabular-nums}
+
+/* Die knappe Antwort steht bei den Eingaben. Hinweise, Methoden und
+   Volltabellen bleiben unter dem Beispiel erreichbar. */
+#contentStart .stepLink,#contentStart .prMeal button.link {
+ display:inline-flex;align-items:center;min-height:44px;padding:5px 0;
+ text-align:left;color:var(--food-green,#095d50);font-weight:650;font-size:.95rem;line-height:1.35;
+}
+#contentStart .stepLink:hover,#contentStart .prMeal button.link:hover{text-decoration:underline}
+#contentStart #mealBrief .stepLink{margin-left:14px}
+#contentStart #bedarf .prMeal{margin-top:12px;line-height:1.45}
+#contentStart #bedarf .prMeal span{display:block}
+#contentStart #bedarf .prInterpret p{margin-block:6px}
+#contentStart #bedarf .prPair{margin-top:0}
+#contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
+#contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/2}
+#contentStart #bedarf .prComparison{grid-row:2}
+#contentStart :is(#aaQuick,#swapBrief,#ecoQuick,#heatExample,#exchangeQuick,#budgetResult){margin:0 0 12px}
+#contentStart #budgetResult>div+div{margin-top:8px}
+#contentStart #budgetResult .fine{margin-bottom:0}
+#contentStart #cutStats h3{margin-top:0}
+#contentStart #dishPriceLine{margin-top:9px}
+#contentStart #dishFlow{margin:0}
+#contentStart #dishFlow a{display:inline-flex;align-items:center;min-height:42px}
+#contentStart #dishKitchen .dishNote{display:block;margin-top:8px}
+#contentStart #mealBrief{margin-block:10px}
+#contentStart #aaQuick small a{display:inline-block;font-weight:600}
+#contentStart #etResult{margin-block:10px}
+#contentStart #etHint{margin-top:8px}
+#contentStart .nextFood {
+ display:flex;align-items:center;gap:12px;line-height:1.32;padding:11px 0;
+ margin:7px 0 12px;max-width:100%;border-block:1px solid #dfe6e7;min-height:48px;
+ font-size:1rem;font-weight:650;color:#0d594d;text-decoration:none;
+}
+#contentStart .nextFood svg{width:53px;height:44px;flex-shrink:0}
+#contentStart .nextFood span{flex:1;min-width:0;overflow-wrap:anywhere}
+#contentStart .nextFood small{display:block;font-weight:450;font-size:.9rem;color:#425962;margin-top:3px}
+#contentStart .nextFood::after{content:"→";font-size:1.22rem}
+#contentStart .nextFood:hover span{text-decoration:underline}
+#contentStart .foodIntro{display:flex;align-items:center;gap:12px;line-height:1.35;margin:5px 0 9px}
+#contentStart .foodIntro svg{flex:none;width:62px;height:53px}
+#contentStart .foodIntro span{min-width:0}
+#contentStart #kb-retrace{font-size:.92rem;margin:0 0 5px}
+#contentStart #kb-retrace:not([hidden]){display:inline-flex;align-items:center;min-height:42px}
+#contentStart .foodIntro[hidden],#contentStart #kb-retrace[hidden]{display:none}
+@media(max-width:850px){
+ #contentStart #bedarf .proteinCalc{gap:12px}
+ #contentStart #bedarf .proteinCalc>.fxCard{grid-area:3/1}
+ #contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/1}
+ #contentStart #bedarf .prReadout{display:contents}
+ #contentStart #bedarf .prPair{grid-area:1/1}
+ #contentStart #bedarf .prMeal{grid-area:2/1;margin:0}
+ #contentStart #bedarf .prInterpret{grid-area:4/1}
+ #contentStart #bedarf .prComparison{grid-area:5/1}
+ #contentStart #bedarf .proteinCalc>.fxCard p{margin-top:0}
+ #contentStart #bedarf .prInterpret:empty{display:none}
+ #contentStart #etResult{font-size:.95rem}
+ #contentStart #etResult .et-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contentStart #mealBrief .stepLink{font-size:.88rem;margin-left:10px}
+ #contentStart .foodIntro{font-size:.92rem}
+}
+@media print{#contentStart :is(.nextFood,.stepLink,#kb-retrace,.prMeal button.link){display:none}}
+#contentStart #bedarf .prMeal button.link{background:#0d594d;color:white;border:0;border-radius:8px;justify-content:center;text-align:center;padding:9px 14px;margin-top:8px}
+#contentStart #bedarf .prMeal button.link:is(:hover,:focus-visible){background:#073f36}
+
+/* Gleiche Portion und gleich viel Eiweiß. Die erste Ansicht beantwortet die
+   Frage, die fachlichen Details und Diagramme folgen direkt darunter. */
+#contentStart :is(#portionen,#vergleich)>:is(.toolQuestion,.oneLine,.selectedResult),
+#contentStart #pfDelta>:is(p,.pfChanges),#contentStart #portionen .pfSwap>.vTitle{display:none!important}
+#contentStart :is(#portionen,#vergleich)>h1{margin-bottom:6px}
+#contentStart #portionen .pfSwap{background:white;padding:0;border:none}
+#contentStart :is(.qa,.qaMore){
+ --accent:#095d50;--text:#1b2b34;--muted:#4a606a;--hair:#dbe5e6;
+ color:var(--text);font:500 16px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em
+}
+#contentStart .qa :is(button,[data-pivot]){
+ font:inherit;background:white;color:var(--accent);border:1px solid #c5d6d3;border-radius:10px;
+ padding:8px;min-height:44px;font-size:14px;font-weight:650;line-height:1.2;box-shadow:none;
+ cursor:pointer;text-align:center;text-decoration:none
+}
+#contentStart .qa button:not(:disabled):hover{background:#e8f4ef;border-color:var(--accent)}
+#contentStart .qa button:disabled{opacity:.42;cursor:default}
+#contentStart .qa :is(a,button):focus-visible{outline:3px solid #db9d31;outline-offset:2px}
+.qaTop,.qaCtrl,.qaQty,.qaLinks{display:flex;align-items:center}
+.qaTop{justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 11px}
+.qaAsk{font-size:clamp(16px,2.4vw,20px);color:#435762;letter-spacing:-.02em}
+.qaCtrl{gap:10px;justify-content:space-between;color:var(--muted);font-size:15px}
+#contentStart .qaCtrl label{font:inherit;margin:0}
+.qaQty{background:white;border:1px solid #c5d6d3;border-radius:11px;width:max-content}
+#contentStart .qa .qaQty button{width:44px;border:0;background:transparent;font-size:22px;font-weight:550;padding:0}
+#contentStart .qa .qaQty :is(select,input),.qaQty span{
+ width:46px;color:var(--text);font-size:17px;font-weight:680;min-height:44px;margin:0;padding:0;
+ background:none;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums;
+ appearance:textfield;border:0;box-shadow:none
+}
+#contentStart .qa .qaMass{position:relative;overflow:hidden;border-radius:4px}
+#contentStart .qa .qaMass select{min-width:0;max-width:100%;padding:0;width:100%;height:100%;cursor:pointer;opacity:0;position:absolute;inset:0}
+#contentStart .qa .qaMass:focus-within{outline:2px solid #db9d31}
+#contentStart .qa .qaMass output{display:block;width:68px;min-height:44px;background:white;color:var(--text);font:680 17px/44px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:0;text-align:center}
+#contentStart .qa .qaQty input::-webkit-inner-spin-button{appearance:none}
+.qaQty span{display:flex;align-items:center;width:auto;padding-right:6px}
+#contentStart .qaPlan{font-size:14px;line-height:1.4;margin-bottom:8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 20px}
+#contentStart .qaPlan a{font-weight:620;line-height:1.4}
+#contentStart .qaPlan>a,#contentStart .qaPlan summary{min-height:30px;padding:5px 0}
+#contentStart .qaPlan details{font-size:inherit;line-height:inherit;border:0;background:none;margin:0;padding:0;max-width:70ch}
+#contentStart .qaPlan summary{font:inherit;color:var(--accent);list-style:revert;display:list-item}
+#contentStart .qaPlan summary::after{content:none}
+#contentStart .qaPlan details[open] summary{margin-bottom:7px}
+.qaMain{display:grid;grid-template-columns:100%;align-items:center;gap:12px}
+#contentStart .qa .qaDelta{font-size:15px;background:#eaf5f0;padding:13px 15px;border-radius:12px;margin:0 0 8px;overflow-wrap:anywhere;color:#274d44}
+.qaDelta>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;margin-top:8px}
+.qaDelta span+span{border-left:1px solid #c1d9ce;padding-left:14px;min-width:0}
+#contentStart .qa .qaDelta small{font-size:13px;display:block;font-weight:560}
+#contentStart .qa .qaDelta strong{font-size:clamp(16px,4vw,22px);display:block;letter-spacing:-.025em;font-weight:710;color:#0b5548}
+#contentStart .qa table{width:100%;border-collapse:collapse;min-width:0;max-width:100%;margin:0;color:var(--text);font-size:15px;border:0;table-layout:auto;font-variant-numeric:tabular-nums}
+#contentStart .qa table :is(th,td){color:inherit;text-transform:none;font-weight:530;line-height:1.22;letter-spacing:-.01em;background:white;position:static;font-size:inherit;border:0;border-bottom:1px solid var(--hair);white-space:normal;padding:9px 4px;vertical-align:middle;text-align:right}
+#contentStart .qa table thead th{color:var(--muted);font-size:13px;font-weight:570}
+#contentStart .qa table th:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere;max-width:360px;hyphens:auto}
+#contentStart .qa table td:last-child{padding-right:0}
+#contentStart .qa table td{white-space:nowrap;min-width:0}
+#contentStart .qa table th span{display:flex;align-items:center;gap:7px}
+#contentStart .qa table svg.thumb{width:31px;height:31px;flex-shrink:0;display:block;margin:0}
+#contentStart .qa td strong{color:var(--accent);font-size:17px;font-weight:710}
+#contentStart .qaAnswer>small,#contentStart .qaPairNote:not([hidden]){font-size:13.4px;color:var(--muted);margin:8px 0 0;display:block;line-height:1.36}
+#contentStart .qaPairNote:not([hidden]){margin:-12px 0 16px}
+#contentStart .qaLinks{margin:13px 0 20px;gap:9px;justify-content:flex-start}
+#contentStart .qaLinks .otherBasis{margin:0;padding:0}
+#contentStart .qaLinks [data-pivot]{color:white;background:#0a5b4e;border-color:#0a5b4e;display:flex;align-items:center;justify-content:center;gap:6px}
+#contentStart .qaLinks [data-pivot]:hover{background:#08483f;color:white}
+#contentStart .qaLinks :is(button,[data-pivot]){padding-inline:19px}
+#contentStart .qaLinks svg,#contentStart .qaWay svg{width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+#contentStart :is(.qa,.qaMore) a.qaWay{display:flex;align-items:center;gap:12px;min-height:64px;color:var(--accent);padding:10px 0;text-decoration:none;line-height:1.3}
+#contentStart :is(.qa,.qaMore) a.qaWay:hover strong{text-decoration:underline}
+#contentStart .qaWay>span{display:flex;align-items:center;justify-content:center;background:#eef4fa;border-radius:50%;width:41px;height:41px;flex-shrink:0}
+#contentStart .qaWay>svg{margin-left:auto}
+#contentStart .qaWay strong{font-size:16px;letter-spacing:-.015em;font-weight:680;overflow-wrap:anywhere}
+#contentStart .qaWay small{display:block;color:var(--muted);font-weight:450;font-size:14px;margin-top:3px}
+#contentStart .qaWays a.qaWay{background:#fbf4e8;padding:8px 10px 8px 6px;border-radius:11px;gap:8px;color:#704321}
+#contentStart .qaWays a.qaWay span{width:61px;height:54px;background:none}
+#contentStart .qaWays a.qaWay span svg{width:100%;height:100%}
+#contentStart .qaMore{margin:22px 0 12px}
+#contentStart .qaMore h2{margin-bottom:6px}
+#contentStart .qaMore .qaWay{border-top:1px solid var(--hair)}
+#contentStart .qa .pfSwitch{display:flex;align-items:center;background:transparent;gap:8px;border:0;padding:0}
+#contentStart #portionen .qa .pfSwitch button{border:0;background:transparent;box-shadow:none;color:var(--muted);height:44px;border-radius:9px;border-bottom:3px solid transparent;padding:8px 13px;outline-offset:0;font-size:15px;white-space:nowrap;flex:auto;width:auto}
+#contentStart #portionen .qa .pfSwitch [aria-pressed=true]{color:var(--accent);border-color:var(--accent);box-shadow:none}
+#contentStart #portionen .qa .pfSwitch button:hover{background:#eff7f4}
+#contentStart .qaSheet{padding:0;margin:auto;max-height:92vh;max-height:92dvh;background:white;color:#1b2b34;width:min(470px,calc(100% - 24px));border:0;border-radius:17px;box-shadow:0 6px 26px #162c3826;overscroll-behavior:contain;overflow:auto}
+#contentStart .qaSheet::backdrop{background:#162b37a3}
+#contentStart .qaSheet form{margin:0;padding:16px;display:grid;grid-template-columns:100%;gap:13px}
+#contentStart .qaSheet form>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:17px;gap:6px;letter-spacing:-.02em}
+#contentStart .qaSheet form>div:first-child button{min-width:44px;min-height:44px;padding:0;font:400 25px/1 system-ui;background:white;color:#134c41}
+#contentStart .qaSheet .qaFields :is(.pickTop,.pfConfig){display:grid;grid-template-columns:100%;gap:12px;background:white;padding:2px 0 12px;margin:0 0 10px}
+#contentStart .qaSheet .pickTop label{display:block}
+#contentStart .qaSheet label{font-size:14px}
+#contentStart .qaSheet select{display:block;width:100%;max-width:100%;font-size:16px;min-height:44px;text-overflow:ellipsis}
+#contentStart .qaSheet #triplet{grid-template-columns:100%;gap:9px}
+#contentStart .qaSheet .pickGuide{max-width:none}
+#contentStart .qaSheet .pfPair{grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+#contentStart .qaSheet .pfPair label{grid-column:1}
+#contentStart .qaSheet #pfReverse{grid-area:1/2/3/3;justify-self:center;align-self:center;transform:rotate(90deg);height:44px;width:44px;margin:0}
+#contentStart .qaSheet .qaDone{background:#0b594a;color:white;min-height:46px;font-size:16px;width:100%;border-radius:11px}
+@media(min-width:740px){
+ .qaMain{grid-template-columns:minmax(0,1fr) minmax(240px,30%);gap:24px}
+ #contentStart .qaWays a.qaWay{padding-block:24px}
+ #contentStart .qa table :is(th,td){font-size:16px}
+}
+@media(max-width:620px){
+ .qaTop{gap:10px}.qaCtrl{width:100%}
+ #contentStart .qaLinks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:7px}
+ #contentStart .qaLinks :is(button,[data-pivot]){font-size:14px;padding-inline:5px;height:100%}
+ #contentStart .qa .qaDelta strong{font-size:17px}
+ #contentStart .qa .pfSwitch{gap:6px}
+ #contentStart .qa .pfSwitch button{flex:1}
+ #contentStart .qaAsk{width:100%}
+ #contentStart .qaSheet{margin:auto auto 0;border-radius:19px 19px 0 0;width:100%;max-width:100%;max-height:96dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+@media(max-width:371px){
+ #contentStart .qa table{font-size:14px}
+ #contentStart .qa table svg.thumb,#contentStart .qaLinks svg{display:none}
+ #contentStart .qaLinks :is(button,[data-pivot]){font-size:13px}
+ #contentStart .qa .qaDelta{padding:10px;font-size:14px}
+ #contentStart .qa .qaDelta strong{font-size:15px}
+ .qaDelta span+span{padding-left:9px}
+ .qaDelta>div{gap:8px}
+ #contentStart .qa td strong{font-size:15px}
+ #contentStart .qa .qaWays .qaWay small{font-size:13px}
+ #contentStart #portionen .qa .pfSwitch button{font-size:14px;padding-inline:4px;white-space:nowrap}
+ #contentStart .qa table td{white-space:normal;overflow-wrap:anywhere;min-width:62px}
+ #contentStart .qa table thead th{font-size:12px}
+}
+@media(max-height:705px) and (max-width:465px){
+ #contentStart .qa table :is(th,td){padding-block:6px}
+ #contentStart .qa .qaDelta{padding-block:9px;margin-bottom:3px}
+ #contentStart .qa .qaDelta>div{margin-top:4px}
+ #contentStart .qaMain{gap:8px}
+ #contentStart .qaLinks{margin-block:8px 14px}
+ #contentStart .qaTop{gap:5px;margin-bottom:7px}
+ #contentStart .qa table svg.thumb{width:24px;height:24px}
+ #contentStart .qaWays a.qaWay{padding-block:4px;min-height:54px}
+ #contentStart .qaWays a.qaWay span{height:45px}
+ #contentStart .qa .qaDelta strong{font-size:15px}
+ #contentStart .qaAnswer>small{font-size:13px;margin-top:5px}
+}
+#foodieReading :is(.qaCtrl,.qaLinks,.qaWays .qaWay>span,.qa .pfSwitch){display:none}
+@media print{.qaLinks,.qaCtrl,.qaWays,.qaMore,.qaPairNote{display:none!important}}
+
+/* Die Kurzantwort bleibt mit ihrer Bezugsgröße zusammen, auch wenn am Handy
+   die Einstellungen vor der ausführlichen Grafik liegen. */
+#contentStart #visualisierungen #vxHint{margin-top:5px;line-height:1.38;max-width:none}
+#contentStart #visualisierungen .vxBasis{margin-top:5px;font-size:.88rem}
+#contentStart #visualisierungen #vxLead{font-variant-numeric:tabular-nums}
+#contentStart #visualisierungen #vxLead:has(.vxBrief){padding:0 10px;border:0;border-radius:10px}
+#contentStart #vxLead .vxBrief{width:100%;min-width:0;margin:0;background:transparent;border:0;border-collapse:collapse;line-height:1.25}
+#contentStart #vxLead .vxBrief :is(th,td){
+ position:static;color:var(--food-ink);font-weight:550;letter-spacing:normal;line-height:inherit;
+ text-align:right;text-transform:none;font-size:.94rem;padding:6px 4px;vertical-align:middle;
+ border:0;background:transparent;overflow-wrap:anywhere;white-space:normal;hyphens:auto
+}
+#contentStart #vxLead .vxBrief thead th{color:var(--food-muted);font-size:.84rem;padding-block:8px 6px}
+#contentStart #vxLead .vxBrief th:first-child{text-align:left;padding-left:0}
+#contentStart #vxLead .vxBrief :is(th,td):last-child{padding-right:0}
+#contentStart #vxLead .vxBrief tbody tr{border-top:1px solid #d5e3df}
+#contentStart #vxLead .vxBrief tbody th span{display:flex;align-items:center;gap:6px}
+#contentStart #vxLead .vxBrief td{white-space:nowrap;color:var(--food-link);font-weight:690}
+#contentStart #vxLead .vxBrief svg.thumb{width:29px;height:29px;margin:0;flex-shrink:0}
+#contentStart #visualisierungen #vxLead .vxSwapNames>div span{display:block;margin:3px 0}
+#contentStart #visualisierungen #vxLead .vxSwapNames b{display:block;font-size:.88rem;white-space:normal;hyphens:none}
+#contentStart #visualisierungen .vxNeed:not([hidden]){display:flex;align-items:center;order:-1;min-height:44px;font-size:.9rem}
+#contentStart #visualisierungen .vxActions{display:flex;align-items:center;gap:8px 15px;margin-top:8px;line-height:1.27}
+#contentStart #visualisierungen .vxActions #toGraph{flex-shrink:0;padding:4px 5px}
+#contentStart #visualisierungen .vxActions #vxContinue:not([hidden]){font-size:.92rem;padding:7px 12px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+#contentStart #visualisierungen .vxRecipe:not([hidden]){
+ display:flex;align-items:center;gap:12px;min-height:60px;background:#fbf4e8;padding:7px 12px;
+ color:#704321;text-decoration:none;border-radius:10px;line-height:1.27
+}
+#contentStart #visualisierungen .vxRecipe svg{flex-shrink:0;width:54px;height:46px}
+#contentStart #visualisierungen .vxRecipe small{display:block;font-size:.86rem;color:#704321;margin-bottom:2px}
+#contentStart #visualisierungen .vxRecipe b{margin-left:auto}
+#contentStart #visualisierungen .vxRecipe:hover strong{text-decoration:underline}
+@media(max-width:500px){
+ #contentStart #visualisierungen .vxActions{gap:7px;justify-content:space-between}
+ #contentStart #visualisierungen .vxActions #vxContinue:not([hidden]){font-size:.88rem;padding-inline:8px}
+ #contentStart #visualisierungen .vxActions #toGraph{font-size:.9rem;padding-inline:0}
+ #contentStart #vxLead .vxBrief :is(th,td){font-size:.89rem}
+}
+@media(max-width:370px){
+ #contentStart #vxLead .vxBrief svg.thumb{display:none}
+ #contentStart #vxLead .vxBrief :is(th,td){padding-inline:3px}
+}
+@media print{#contentStart #visualisierungen .vxActions{display:none}}
+
+/* Orientierung an der Stelle, an der der Vergleich greifbar wird. */
+#contentStart a.qaHealth{
+ display:flex;align-items:center;gap:12px;width:100%;max-width:39rem;min-height:54px;
+ padding:9px 12px;margin:12px 0;background:#eef5f3;color:#10594d;border-radius:10px;
+ line-height:1.32;font-size:1rem;font-weight:650;text-align:left;text-decoration:none;
+ overflow-wrap:anywhere;hyphens:auto;white-space:normal
+}
+#contentStart a.qaHealth:hover span{text-decoration:underline}
+#contentStart a.qaHealth::after{content:"→";font-size:1.2rem;margin-left:auto}
+#contentStart a.qaHealth small{display:block;color:#435560;font-size:.9rem;font-weight:450;margin-top:3px}
+#contentStart a.qaHealth.qaDish{background:#fcf5e8;color:#704321}
+#contentStart a.qaHealth svg{flex:0 0 52px;width:52px;height:46px}
+#contentStart a.qaHealth.qaDish small{color:#665747}
+#contentStart #abnehmen button.qaHealthWeek{
+ display:block;color:#10594d;font-size:.95rem;line-height:1.35;min-height:44px;
+ font-weight:640;text-align:left;white-space:normal;background:none;
+ box-shadow:none;border:0;padding:7px 0;margin:0
+}
+#contentStart #abnehmen button.qaHealthWeek:hover{text-decoration:underline}
+#contentStart #abnehmen #wdOutput:not(:has(strong)) + .qaHealthWeek{display:none}
+#contentStart #abnehmen #wdOutput{
+ background:#eef5f3;border-radius:11px;padding:12px 14px;line-height:1.4;
+ font-variant-numeric:tabular-nums;color:#233743
+}
+#contentStart #abnehmen #wdOutput strong{color:#10594d;margin:4px 0}
+#contentStart #abnehmen #wdOutput b{margin-top:5px}
+.hasGuide.drinkExample #contentStart #abnehmen .vxdrink{gap:10px}
+.hasGuide.drinkExample #contentStart #abnehmen .vxdrink>.qaHealthWeek{margin-block:-9px}
+.hasGuide.drinkExample #contentStart #abnehmen .wdGlassPlan{padding:14px;row-gap:0}
+#contentStart #abnehmen .wdGlassResult{min-width:0}
+#contentStart #abnehmen #wdDiff{margin:0;padding:11px 14px;line-height:1.45}
+#contentStart #abnehmen #wdBreadDetails .wdTools{margin:10px 0}
+@supports(grid-template-rows:subgrid){
+ #contentStart #abnehmen #wdQuality .wdMeal{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:4px}
+}
+#contentStart #abnehmen #wdQuality .wdMeal strong{margin-top:0}
+#contentStart #abnehmen #wdQuality .wdAnswer{margin:10px 0 0}
+#contentStart #abnehmen .wdGlassPlan .qaHealthWeek{padding:6px 0;margin-top:8px;width:100%;text-align:center;background:white;border-radius:8px}
+#contentStart #abnehmen #wdFiberIdea{margin:10px 0}
+#contentStart #abnehmen .wdFiberRefs{margin-top:0}
+#contentStart #abnehmen [data-example=portion]>.wdGIs{margin-block:10px}
+#contentStart #abnehmen .wdExamples #wdScale{margin:8px 0;padding:10px 12px;font-size:.94rem}
+#contentStart #abnehmen .dayCard .dayNote + .qaHealth{align-self:center}
+#contentStart #abnehmen .qaHealthDaily{
+ display:flex;align-items:center;gap:12px;max-width:31rem;margin:10px 0;line-height:1.35
+}
+#contentStart #abnehmen .qaHealthDaily input{width:6em;min-width:0;flex-shrink:0;margin:0}
+#contentStart #abnehmen #weightEstimate{margin:8px 0 12px;line-height:1.45}
+#contentStart #abnehmen #weightEstimate p{margin-block:6px}
+#contentStart #abnehmen #weightEstimate .fxBar{margin:12px 0}
+#contentStart #abnehmen #useWeek{max-width:100%;min-height:44px;white-space:normal}
+#contentStart #abnehmen #weightIndex{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){
+ #contentStart #abnehmen #wdBreadDetails #wdControls{gap:9px}
+ #contentStart #abnehmen #wdBreadDetails #wdControls label:has(#wdSwap){order:-1}
+ #contentStart #abnehmen #wdLoad h3{display:none}
+ #contentStart #abnehmen #wdLoad p{line-height:1.4}
+ #contentStart #abnehmen #wdLoad #wdItem{margin-top:6px}
+ #contentStart #abnehmen .wdInner{padding-top:6px}
+ #contentStart #abnehmen #wdJump{font-size:1.04rem;line-height:1.4;margin:8px 0}
+ #contentStart #abnehmen .wdScenario{padding:10px 0;gap:5px}
+ #contentStart #abnehmen .wdSceneTitle button{margin:0}
+ #contentStart #abnehmen #weightEstimate h2{margin:0}
+ #contentStart #abnehmen #dayTabs{margin:6px 0}
+ #contentStart #abnehmen #wdMeals{margin-bottom:10px}
+ #contentStart #abnehmen .wdGoal{gap:8px}
+ #contentStart #abnehmen .wdGoal h2{margin-bottom:4px}
+}
+@media(max-width:510px){
+ #contentStart #abnehmen #weightIndex{grid-template-columns:1fr}
+ #contentStart #abnehmen #weightIndex a{padding:10px}
+ #contentStart #abnehmen #weightIndex b{font-size:1rem}
+ #contentStart a.qaHealth svg{flex-basis:46px;width:46px}
+ #contentStart a.qaHealth{gap:8px}
+}

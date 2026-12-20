@@ -1,0 +1,75 @@
+/* Orientierung an der Stelle, an der der Vergleich greifbar wird. */
+#contentStart a.qaHealth{
+ display:flex;align-items:center;gap:12px;width:100%;max-width:39rem;min-height:54px;
+ padding:9px 12px;margin:12px 0;background:#eef5f3;color:#10594d;border-radius:10px;
+ line-height:1.32;font-size:1rem;font-weight:650;text-align:left;text-decoration:none;
+ overflow-wrap:anywhere;hyphens:auto;white-space:normal
+}
+#contentStart a.qaHealth:hover span{text-decoration:underline}
+#contentStart a.qaHealth::after{content:"→";font-size:1.2rem;margin-left:auto}
+#contentStart a.qaHealth small{display:block;color:#435560;font-size:.9rem;font-weight:450;margin-top:3px}
+#contentStart a.qaHealth.qaDish{background:#fcf5e8;color:#704321}
+#contentStart a.qaHealth svg{flex:0 0 52px;width:52px;height:46px}
+#contentStart a.qaHealth.qaDish small{color:#665747}
+#contentStart #abnehmen button.qaHealthWeek{
+ display:block;color:#10594d;font-size:.95rem;line-height:1.35;min-height:44px;
+ font-weight:640;text-align:left;white-space:normal;background:none;
+ box-shadow:none;border:0;padding:7px 0;margin:0
+}
+#contentStart #abnehmen button.qaHealthWeek:hover{text-decoration:underline}
+#contentStart #abnehmen #wdOutput:not(:has(strong)) + .qaHealthWeek{display:none}
+#contentStart #abnehmen #wdOutput{
+ background:#eef5f3;border-radius:11px;padding:12px 14px;line-height:1.4;
+ font-variant-numeric:tabular-nums;color:#233743
+}
+#contentStart #abnehmen #wdOutput strong{color:#10594d;margin:4px 0}
+#contentStart #abnehmen #wdOutput b{margin-top:5px}
+.hasGuide.drinkExample #contentStart #abnehmen .vxdrink{gap:10px}
+.hasGuide.drinkExample #contentStart #abnehmen .vxdrink>.qaHealthWeek{margin-block:-9px}
+.hasGuide.drinkExample #contentStart #abnehmen .wdGlassPlan{padding:14px;row-gap:0}
+#contentStart #abnehmen .wdGlassResult{min-width:0}
+#contentStart #abnehmen #wdDiff{margin:0;padding:11px 14px;line-height:1.45}
+#contentStart #abnehmen #wdBreadDetails .wdTools{margin:10px 0}
+@supports(grid-template-rows:subgrid){
+ #contentStart #abnehmen #wdQuality .wdMeal{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:4px}
+}
+#contentStart #abnehmen #wdQuality .wdMeal strong{margin-top:0}
+#contentStart #abnehmen #wdQuality .wdAnswer{margin:10px 0 0}
+#contentStart #abnehmen .wdGlassPlan .qaHealthWeek{padding:6px 0;margin-top:8px;width:100%;text-align:center;background:white;border-radius:8px}
+#contentStart #abnehmen #wdFiberIdea{margin:10px 0}
+#contentStart #abnehmen .wdFiberRefs{margin-top:0}
+#contentStart #abnehmen [data-example=portion]>.wdGIs{margin-block:10px}
+#contentStart #abnehmen .wdExamples #wdScale{margin:8px 0;padding:10px 12px;font-size:.94rem}
+#contentStart #abnehmen .dayCard .dayNote + .qaHealth{align-self:center}
+#contentStart #abnehmen .qaHealthDaily{
+ display:flex;align-items:center;gap:12px;max-width:31rem;margin:10px 0;line-height:1.35
+}
+#contentStart #abnehmen .qaHealthDaily input{width:6em;min-width:0;flex-shrink:0;margin:0}
+#contentStart #abnehmen #weightEstimate{margin:8px 0 12px;line-height:1.45}
+#contentStart #abnehmen #weightEstimate p{margin-block:6px}
+#contentStart #abnehmen #weightEstimate .fxBar{margin:12px 0}
+#contentStart #abnehmen #useWeek{max-width:100%;min-height:44px;white-space:normal}
+#contentStart #abnehmen #weightIndex{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){
+ #contentStart #abnehmen #wdBreadDetails #wdControls{gap:9px}
+ #contentStart #abnehmen #wdBreadDetails #wdControls label:has(#wdSwap){order:-1}
+ #contentStart #abnehmen #wdLoad h3{display:none}
+ #contentStart #abnehmen #wdLoad p{line-height:1.4}
+ #contentStart #abnehmen #wdLoad #wdItem{margin-top:6px}
+ #contentStart #abnehmen .wdInner{padding-top:6px}
+ #contentStart #abnehmen #wdJump{font-size:1.04rem;line-height:1.4;margin:8px 0}
+ #contentStart #abnehmen .wdScenario{padding:10px 0;gap:5px}
+ #contentStart #abnehmen .wdSceneTitle button{margin:0}
+ #contentStart #abnehmen #weightEstimate h2{margin:0}
+ #contentStart #abnehmen #dayTabs{margin:6px 0}
+ #contentStart #abnehmen #wdMeals{margin-bottom:10px}
+ #contentStart #abnehmen .wdGoal{gap:8px}
+ #contentStart #abnehmen .wdGoal h2{margin-bottom:4px}
+}
+@media(max-width:510px){
+ #contentStart #abnehmen #weightIndex{grid-template-columns:1fr}
+ #contentStart #abnehmen #weightIndex a{padding:10px}
+ #contentStart #abnehmen #weightIndex b{font-size:1rem}
+ #contentStart a.qaHealth svg{flex-basis:46px;width:46px}
+ #contentStart a.qaHealth{gap:8px}
+}

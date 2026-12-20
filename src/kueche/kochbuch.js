@@ -85,7 +85,10 @@ const devicePaths={
 const deviceIcon=name=>devicePaths[name]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${devicePaths[name]}"/></svg>`:'';
 const deviceTags=r=>`<span class="kbDevices">${r.devices.map(name=>`<span class="kbDevice">${deviceIcon(name)}${safe(name)}</span>`).join(' ')}</span>`;
 const lookup=recipes.map(r=>norm([r.name,r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
-window.cookDirectory=recipes.map(({id,name})=>({id,title:name}));
+window.cookDirectory=recipes.map(r=>({
+ id:r.id,title:r.name,time:r.time,icon:r.nodes.at(-1).icon,
+ foodIds:[...new Set(r.nodes.flatMap(n=>n.add.map(([id])=>Number(foods[id].base??id))).filter(Number.isFinite))]
+}));
 window.cookTerms=recipes.map(r=>r.name).join(' ');
 for(const [id,heading,key] of [['type','Alle Mahlzeiten','type'],['focus','Alle Werte','focus']]){
  const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'de'));
@@ -248,6 +251,13 @@ window.cookVisit=(id,part)=>{
   showCooking();list();return;
  }
  window.cookTitle=dish.name;
+ // Der Rückweg nutzt den vorhandenen Verlauf mit den gewählten Mengen.
+ const previous=pageState()?.previous;
+ const ref=previous&&hashOf(new URL(previous)).slice(1).split('/')[0];
+ const back=new Map([['vergleich','Eiweißvergleich'],['portionen','Portionsvergleich'],['klein','Zutatentausch'],['visualisierungen','Grafik'],['abnehmen','Rechner'],['wirkung','Studie'],['etikett','Etikettenvergleich'],['gerichte','Rezeptvergleich']]).get(ref);
+ $('retrace').hidden=!back;
+ $('retrace').textContent=back?'← Zurück zu'+(back==='Grafik'||back==='Studie'?'r ':'m ')+back:'';
+ $('retrace').onclick=()=>history.back();
  const [,,prod,quantity]=foodLocation.hash.slice(1).split('/');
  const addr=foodLocation.hash;
  if(!sessions.has(addr)){
@@ -267,7 +277,7 @@ window.cookVisit=(id,part)=>{
  ({recipe,serves,overrides,step:chosenStep}=session);
  metric=saved?.metric??'kcal';
  lastMetric=saved?.lastMetric??'kcal';
- $('links').innerHTML='<a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
+ $('links').innerHTML='<a href="#vergleich">Gleich viel Eiweiß vergleichen</a> <a href="#bedarf">Eiweißbedarf berechnen</a> <a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
  (dish.family?`<a id="kb-shop">Einkaufsliste für das Grundrezept</a>`:'<a href="#teller">Eigene Mahlzeit berechnen</a>');
  showOrigin();
  $('parts').open=false;$('proof').open=false;
@@ -437,7 +447,11 @@ function draw(){
  $('transfer').hidden=!session.transfer;$('transfer').textContent=session.transfer;
  drawGoal();drawChoices();drawPlan();drawIngredients();
  session.heading=window.cookTitle;
- $('idea').textContent=JSON.stringify(recipe)===JSON.stringify(dish.nodes)?dish.idea:'';
+ const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
+ const intro=$('intro');
+ intro.hidden=dish.id!=='sesam'||!original;
+ intro.innerHTML=intro.hidden?'':art('bowl')+'<span>Knusprige Tofuwürfel mit Ingwer und Sesam glasieren. Dazu gibt es Reis und Brokkoli.</span>';
+ $('idea').textContent=original?dish.idea:'';
  $('idea').hidden=!$('idea').textContent;
  $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
