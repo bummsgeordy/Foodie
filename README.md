@@ -17,6 +17,8 @@ Unter [Informationen](https://foodie.engert.me/#kapitel/themen) findest du die S
 
 Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen) führt „Grundlagen“ zur Energiebilanz und zu Beispielen für gute Nährstoffquellen. Die zugehörige Tabelle öffnet mit zwölf Lebensmitteln je 100 g. Unter „Vitamine“ stehen Paprika und Linsen an erster Stelle, unter „Mineralstoffe“ zwei Sojadrinks mit und ohne Anreicherung.
 
+Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verändern. Meine vier Empfehlungen sind farblich hervorgehoben. „Grafik + Rechner“ steht auch im [Grafikverzeichnis](https://foodie.engert.me/#kapitel/grafiken). Beim Wechsel zwischen den Verzeichnissen bleibt der Themenfilter erhalten.
+
 Die 38 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
 ## Vom Etikett zum Rezept
@@ -44,7 +46,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 - [Gute Nährstoffquellen](https://foodie.engert.me/gesundheit-naehrstoffquellen.html) · Kohlenhydrate, Eiweiß, Fette, Vitamine und Mineralstoffe anhand von Beispielportionen und gleichen Bezugsgrößen einordnen. Über die Namen kommst du zum Datenblatt des Lebensmittels. Die [Sortierung und die Belege](src/qualitaet.md) erklären, was glykämische Last und Aminosäurenprofil aussagen.
 - [Eiweiß und Energiebedarf](https://foodie.engert.me/grundlagen-eiweiss.html) · Referenzwerte vergleichen und den Energieverbrauch abhängig von Alter, Gewicht, Geschlecht und Aktivität abschätzen.
 - [Ausgewogen und günstig planen](https://foodie.engert.me/umwelt-preiswert.html) · Drei Mahlzeiten zusammenstellen, Tagesbudget und Klimabilanz vergleichen und die Zutatenliste für mehrere Personen und Tage berechnen.
-- [Gewichtsabnahme](https://foodie.engert.me/abnehmen.html) · Die [Wochenbilanz](https://foodie.engert.me/abnehmen.html#bilanz) kombiniert Getränke, Brotzeit und Ballaststoffquellen mit je eigener Wochenhäufigkeit. Alternativ lässt sich ein eigener Tagesdurchschnitt eingeben. Die Anzeige startet mit Kilokalorien und dem Energieäquivalent in Fettgewebe. Das [Gewichtsmodell](https://foodie.engert.me/abnehmen.html#fxCurve) ist ein getrenntes Rechenbeispiel für Gruppen und erlaubt keine persönliche Vorhersage.
+- [Gewichtsabnahme](https://foodie.engert.me/abnehmen.html) · Die [Wochenbilanz](https://foodie.engert.me/abnehmen.html#bilanz) kombiniert Getränke, Süßigkeiten und Snacks, Brot, Beilagen und Ballaststoffquellen. Für jede Gruppe kannst du die Mengen und die Tage pro Woche anpassen. Die Einzelbeiträge zeigen auch, wenn eine Änderung mehr Energie liefert. Alternativ lässt sich ein eigener Tagesdurchschnitt eingeben. Die Anzeige startet mit Kilokalorien und dem Energieäquivalent in Fettgewebe. Das [Gewichtsmodell](https://foodie.engert.me/abnehmen.html#fxCurve) ist ein getrenntes Rechenbeispiel für Gruppen und erlaubt keine persönliche Vorhersage.
 
 ## Gleiche Portion oder gleiche Proteinmenge?
 
@@ -73,7 +75,7 @@ Die Zutatensuche öffnet sich mit vegetarischer Auswahl. Unter „Ernährungswei
 
 ## Vergleiche lesen
 
-Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://foodie.engert.me/vergleichen-mahlzeit.html#tagesziel) ist ein veränderbares Beispiel.
+Der [Nährstoffvergleich](https://foodie.engert.me/grundlagen.html) beginnt mit allen sechs Wertgruppen. Sprunglinks führen direkt zur gesuchten Tabelle. Über „Reduzierte Übersicht“ lässt sich eine einzelne Gruppe wählen. Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://foodie.engert.me/vergleichen-mahlzeit.html#tagesziel) ist ein veränderbares Beispiel.
 
 „Balance“ berücksichtigt Eiweiß, Klima, Ballaststoffe, Salz, gesättigte Fette und Preis. „Herz & Blutdruck“ betont Ballaststoffe, Salz und gesättigte Fette. „Nur Nährwerte“ lässt Klima und Preis außen vor.
 

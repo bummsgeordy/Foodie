@@ -36,7 +36,7 @@ const gruppen={
    [
     [
      "bedarf",
-     "Wie viel Eiweiß brauche ich?",
+     "Wie viel Eiweiß/Energie brauche ich?",
      "Eiweiß und Energiebedarf abschätzen und die Empfehlungen aus Deutschland, Europa und den USA vergleichen."
     ],
     [
@@ -169,7 +169,7 @@ const gruppen={
     [
      "abnehmen/bilanz",
      "Wochenbilanz",
-     "Getränke, Brotzeit und Beilagen zusammenstellen und die Energieänderung für die Woche ablesen."
+     "Getränke, Süßigkeiten, Brot und Beilagen zusammenstellen und die Energieänderung für die Woche ablesen."
     ],
     [
      "abnehmen/brotzeit",

@@ -490,7 +490,7 @@ function moreProtein(){
  ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß brauche ich?','Alter, Gewicht und Bewegung beeinflussen deinen Bedarf. Hier kannst du Eiweiß und Energie für einen Tag abschätzen.',`
+pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Alter, Gewicht und Bewegung beeinflussen deinen Bedarf. Hier kannst du Eiweiß und Energie für einen Tag abschätzen.',`
 <div class="fxSplit proteinCalc">
  <div class="fxCard">
   <h2>Deine Angaben</h2>

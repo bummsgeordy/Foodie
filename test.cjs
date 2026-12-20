@@ -390,6 +390,7 @@ assert.equal(pareto(v,w,false).front.length,3);assert.equal(pareto(v,[1,0,0,0,0,
 assert.ok(!pareto(listRole('brot'),w,true).valid.some(x=>x.f.proxy));
 assert.equal(pareto(v,[0,0,0,0,0,1],false).valid.length,0);
 for(const k of Object.keys(chainData)){$('chainPick').value=k;chain();assert.ok(!$('stages').innerHTML.includes('NaN'))}
+$('hComplete').onclick();
 for(const s of Object.keys(hSets)){$('hSet').value=s;$('hGroup').value='all';heat();assert.ok(!/NaN|undefined/.test($('nutrientTable').innerHTML))}
 // Für alle 119 Lebensmittel alle Felder genau einmal, auch die Umweltwerte.
 $('hComplete').onclick();

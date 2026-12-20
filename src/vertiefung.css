@@ -48,12 +48,23 @@
 #contentStart .phaseButton span{overflow-wrap:anywhere;hyphens:auto}
 #contentStart .phaseButton small{font-size:.88rem}
 #contentStart #hComplete{white-space:normal;overflow-wrap:anywhere;height:auto;flex:0 1 auto;min-width:0}
-#contentStart #ernaehrung .readBar{flex-wrap:wrap}
+#contentStart #ernaehrung .readBar{flex-wrap:wrap;margin-top:0}
+@media(min-width:1000px){#ernaehrung .hSwipe{display:none}}
+#ernaehrung .heatPanel .fields:has(#hFilter[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){
+ #ernaehrung .heatPanel .fields:has(#hFilter[hidden]){grid-template-columns:minmax(0,1fr)}
+}
 #nutrientTable.allNutrients{overflow:visible;max-height:none}
-#nutrientTable.allNutrients h3{margin-top:1.3rem}
+#nutrientTable .hTitle{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+#nutrientTable .hTitle h3{margin:0}
+#nutrientTable .hTitle button{min-height:44px;padding:.3rem 0;font-size:.92rem}
 #nutrientTable.allNutrients .flow{max-width:100%;overflow:auto}
-#contentStart .hJumps{gap:.45rem 1.1rem}
-#contentStart .hJumps button{padding:.3rem 0;min-height:40px}
+#contentStart .hJumps{gap:.25rem 1rem;margin:.5rem 0}
+#contentStart .hJumps button{padding:.3rem 0;min-height:44px}
+@media(max-width:720px){
+ #contentStart .hJumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .6rem}
+ #contentStart .hJumps button{font-size:.92rem;line-height:1.25;text-align:left;overflow-wrap:anywhere;white-space:normal;border-bottom:1px solid #dfe4e7}
+}
 @media(min-width:840px){
  #foodExamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
 }

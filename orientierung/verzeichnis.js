@@ -271,7 +271,7 @@ const terms={
  "einstieg/wissen":"Alltagsfragen Frühstück Wasser Getränke Vollkorn Haferdrink Sättigung Lebensmittelabfälle",
  "einstieg/ausprobieren":"Bolognese Brotzeit Curry Soja Hummus schneller Vergleich",
  "ernaehrung": "Nährstoffe verstehen Fett Trinken Ballaststoffe Vitamine Mineralstoffe Kohlenhydrate",
- "bedarf": "Wie viel Eiweiß brauche ich? Proteinbedarf Referenzwert DGE",
+ "bedarf": "Wie viel Eiweiß brauche ich? Energiebedarf kcal Kalorien Proteinbedarf Referenzwert DGE",
  "mix": "Wie ergänzen sich Eiweißquellen? Proteinqualität Aminosäuren",
  "fleisch": "Fleisch und Fisch richtig portionieren Roh gegart Gewicht",
  "fragen": "Was ist dran an Ernährungsmythen? Soja Zucker Verarbeitung Testosteron",
@@ -335,12 +335,12 @@ const introductions=[
 const examples={
  vergleich:'Wie viel Tofu oder Hähnchen liefert dieselbe Menge Eiweiß?',
  mix:'Bulgur und Linsen mischen und die Eiweißbausteine vergleichen.',
- bedarf:'Was ändert sich am Rechenbeispiel, wenn du Alter oder Gewicht änderst?',
+ bedarf:'Was muss berücksichtigt werden?',
  ersatz:'Milch und Sojadrink bei gleicher Menge auf Calcium und Jod prüfen.',
  fleisch:'Hähnchenbrust vor und nach dem Braten vergleichen.',
- 'ernaehrung':'Zum Beispiel Eiweiß und Ballaststoffe in Tofu und Tempeh.',
+ 'ernaehrung':'Was ist in Nahrungsmitteln enthalten?',
  'abnehmen/portion':'Was passiert mit der glykämischen Last, wenn du die Reismenge halbierst?',
- 'abnehmen/bilanz':'Getränk, Brotzeit und Beilage für eine Woche kombinieren.',
+ 'abnehmen/bilanz':'Wie viel kcal kann ich durch Austausch von Nahrungsmitteln sparen?',
  'abnehmen/beispiele':'Wasser statt Limo oder mehr Gemüse auf dem Brot?',
  'umwelt/ecoInputs':'Zwei Portionen bei Klima, Wasserknappheit und drei weiteren Umweltwerten vergleichen.',
  'umwelt/envAxis':'Wo liegen Tofu und Rindfleisch bei Klima und Wasserknappheit?',
@@ -377,15 +377,15 @@ function collection(view,filter){
  const filters=['alle',...Object.keys(chapters)].map(k=>A(chapter(view)+(k==='alle'?'':'/'+k),
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
  const intro=topic?'Die Kapitel führen in die Grundlagen ein. Darunter findest du einzelne Fragen, Grafiken und Rechner.':graphic?
- 'Jede Grafik erklärt einen Vergleich. Wähle ein Thema oder öffne direkt ein Beispiel, etwa zwei Brotbeläge.':
- 'Die Rechner starten mit Beispielen. Wähle eine Frage und ändere etwa die Portion, den Preis oder eine Zutat.';
+ 'Hier findest du Erklärungen in Bildern und interaktive Vergleiche. Die Einträge mit „Grafik + Rechner“ findest du auch unter '+A(chapter('rechner')+(filter?'/'+filter:''),'Rechner')+'.':
+ 'Alle Rechner sind interaktiv. Manche findest du auch unter '+A(chapter('grafiken')+(filter?'/'+filter:''),'Grafiken')+'. Dort gibt es weitere Erklärungen und Einordnungen.';
  function entry(r,g,content,attr=''){
   return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
   const type=r.graph&&r.calc?'Grafik + Rechner':view==='rechner'?'Rechner':r.card?'Interaktiv':r.dest.startsWith(chapter('alltag'))?'Rezept':'Im Beitrag';
-  return entry(r,g,'<span class="sample" aria-hidden="true">'+r.img+'</span><span class="copy"><small>'+groups[g].label+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
+  return entry(r,g,'<span class="sample" aria-hidden="true">'+r.img+'</span><span class="copy"><small>'+(r.dest==='bedarf'?'Eiweiß/kcal':groups[g].label)+' · '+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result"');
  }
  function block(g,match){
   const found=list.filter(r=>r.topics.includes(g)&&match(r,g));
@@ -410,9 +410,13 @@ function collection(view,filter){
   const start=matches.length?'<section class="projectIndex"><h2>Zum Einstieg</h2><div class="subject">'+matches.map(([key,title])=>A(chapter(key),title+' →')).join('')+'</div></section>':'';
   const projectLinks=topic&&!filter?rows.filter(r=>r.project&&match(r,'')).map(r=>'<a data-entry href="'+site(r.dest)+'">'+r.title+'</a>').join(''):'';
   const section=projectLinks?'<section class="projectIndex"><h2>'+A(chapter('quellen'),'Quellen und Projekt →')+'</h2><div class="subject">'+projectLinks+'</div></section>':'';
-  $('directory').innerHTML=start+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
+  // Empfehlungen innerhalb des aktiven Filters, jedes Ziel nur einmal.
+  const picks=view==='rechner'?['bedarf','ernaehrung','abnehmen/bilanz','kochbuch']
+   .map(key=>entries.get(key)).filter(r=>r?.calc&&(!filter||r.topics.some(g=>groups[g].k===filter))):[];
+  const featured=picks.length?'<section class="picked" aria-labelledby="pickTitle"><h2 id="pickTitle">Meine Empfehlungen</h2><div class="results">'+picks.map(item).join('')+'</div></section>':'';
+  $('directory').innerHTML=start+featured+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
    const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
-    (filter?within(k):list.filter(r=>r.k===k)).map(item).join('');
+    (filter?within(k):list.filter(r=>r.k===k)).filter(r=>!picks.includes(r)).map(item).join('');
    return html?'<section><h2>'+A(chapter(k),titles[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
   }).join('')+section||'<p role="status">Kein Treffer. '+(filter?'Wähle „Alle“, um in allen Kapiteln zu suchen.':'Versuche ein Stichwort wie „Eiweiß“, „vegan“ oder „Kosten“.')+'</p>';
  }
@@ -436,7 +440,7 @@ articleMenu.setAttribute('aria-label','Direkt zu den Beispielen');
 articleMenu.innerHTML='<h2>Was möchtest du vergleichen?</h2>'+
  [
   ['beispiele','Vier kleine Änderungen bei Getränken und Brot vergleichen.'],
-  ['bilanz','Getränke, Brotzeit und Ballaststoffquellen tauschen und die Woche berechnen.']
+  ['bilanz','Süßigkeiten, Getränke, Brot und Beilagen tauschen und die Woche berechnen.']
  ].map(([key,hint])=>
  A('abnehmen/'+key,'<b>'+entries.get('abnehmen/'+key).title+' ↘</b><span>'+hint+'</span>')).join('');
 el('abnehmen').querySelector('.wdGoal').after(articleMenu);
@@ -450,14 +454,14 @@ const weightTopics={
  brotzeit:['Was ändert sich, wenn Gemüse Brot ersetzt?','Bread','density mri'],
  faser:['Wie viele Ballaststoffe stecken in der Portion?','Fiber','fiberGoal mri'],
  portion:['Wie verändert die Portion die glykämische Last?',null,'giValues giCans giMath mri diabetes hypo'],
- bilanz:['Wie viele Kalorien spare ich, wenn ich Getränke oder Mahlzeiten tausche?',null,'dge water mri density tissue hall'],
+ bilanz:['Wochenbilanz',null,'dge water mri density tissue hall'],
  beispiele:['Vier kleine Änderungen im Vergleich',null,'mri tissue'],
  volumen:['Gleiche Kalorien, mehr auf dem Teller',null,'density energyNeed'],
  fxCurve:['Wie verändert sich das Gewicht mit der Zeit?',null,'hall nih']
 };
 const weekIntro=document.createElement('div');
 weekIntro.className='weekIntro';
-weekIntro.innerHTML='<p>Wie oft tauschst du etwas aus? Wähle eine oder mehrere Änderungen. Die Bilanz zählt nur, was du ankreuzt.</p>';
+weekIntro.innerHTML='<p>Wie viel ändert sich, wenn du zum Beispiel Cola durch Wasser ersetzt? Wähle einen oder mehrere Vorschläge und passe Mengen und Tage an.</p>';
 weight.querySelector('.wdBudget').prepend(weekIntro);
 weight.querySelector('.wdBudget').dataset.example='bilanz';
 const sources=weight.querySelector('.fxSources');

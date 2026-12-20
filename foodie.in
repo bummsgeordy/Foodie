@@ -1404,31 +1404,56 @@ body:has(#siteSheet[open]){overflow:hidden}
     <button id="wdManual" type="button" aria-pressed="false">Eigener Wert</button>
    </div>
    <div id="wdChecks">
-    <div class="wdChoicesHead"><span>Was möchtest du tauschen?</span><span>Je Portion</span></div>
-    <label class="wdCheck"><input id="wdUseDrink" type="checkbox" checked aria-controls="wdEditDrink"><span>Getränk ersetzen<small id="wdDrinkLabel"></small></span><b id="wdDrinkSum"></b></label>
-    <label class="wdCheck"><input id="wdUseBread" type="checkbox" aria-controls="wdEditBread"><span>Brot durch Gemüse ersetzen<small id="wdBreadLabel"></small></span><b id="wdBreadSum"></b></label>
-    <label class="wdCheck"><input id="wdUseFiber" type="checkbox" aria-controls="wdEditFiber"><span>Ballaststoffquellen tauschen<small id="wdFiberLabel"></small></span><b id="wdFiberSum"></b></label>
-    <label class="fxOftenWd">Tage pro Woche für alle Änderungen<select id="fxWeek"><option value="" disabled>Einzeln</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
-    <small>Die Mengen und Tage kannst du unten einzeln ändern. Zähle jede Portion nur einmal.</small>
     <button id="wdJump" type="button" aria-controls="wdWeekSummary"></button>
-    <section class="wdPick" id="wdEditDrink" aria-label="Getränk ersetzen">
-     <div class="wdEdit">
+    <div class="wdChoicesHead" tabindex="-1" id="wdChooser"><span>Was möchtest du tauschen?</span><span>Je Portion</span></div>
+    <label class="wdCheck"><input id="wdUseDrink" type="checkbox" checked aria-controls="wdEditDrink"><span>Getränke<small id="wdDrinkLabel"></small></span><b id="wdDrinkSum"></b></label>
+    <label class="wdCheck"><input id="wdUseSnack" type="checkbox" aria-controls="wdEditSnack"><span>Süßigkeiten und Snacks<small id="wdSnackLabel"></small></span><b id="wdSnackSum"></b></label>
+    <label class="wdCheck"><input id="wdUseBread" type="checkbox" aria-controls="wdEditBread"><span>Weniger Brot, mehr Gemüse<small id="wdBreadLabel"></small></span><b id="wdBreadSum"></b></label>
+    <label class="wdCheck"><input id="wdUseSide" type="checkbox" aria-controls="wdEditSide"><span>Beilagen verändern<small id="wdSideLabel"></small></span><b id="wdSideSum"></b></label>
+    <label class="wdCheck"><input id="wdUseFiber" type="checkbox" aria-controls="wdEditFiber"><span>Ballaststoffquellen<small id="wdFiberLabel"></small></span><b id="wdFiberSum"></b></label>
+    <label class="fxOftenWd">Tage pro Woche für alle Änderungen<select id="fxWeek"><option value="" disabled>Einzeln</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
+    <small>Pro Gruppe kannst du unten ein Beispiel anpassen. Zähle jede Portion nur einmal.</small>
+    <nav id="wdLinks" aria-label="Direkt zur gewählten Änderung"></nav>
+    <section class="wdPick" tabindex="-1" id="wdEditDrink" aria-label="Getränk ersetzen">
+     <div class="wdEdit"><h3>Getränke</h3>
       <div id="wdDrinkInline"></div>
       <label class="wdDays">Tage pro Woche<select id="wdDrinkDays" aria-label="Getränk ersetzen · Tage pro Woche"></select></label>
       <p class="wdLine" id="wdDrinkWeek"></p>
       <a class="wdMore" href="#abnehmen/getraenk">Getränke im Bild vergleichen →</a>
      </div>
     </section>
-    <section class="wdPick" id="wdEditBread" aria-label="Brot durch Gemüse ersetzen">
-     <div class="wdEdit">
+    <section class="wdPick" id="wdEditSnack" aria-label="Süßigkeiten und Snacks" tabindex="-1" hidden>
+     <div class="wdEdit"><h3>Süßigkeiten und Snacks</h3>
+      <div id="wdSnackOptions" class="wdSwapOptions" role="group" aria-label="Beispiel für Süßigkeiten und Snacks"></div>
+      <p id="wdSnackHint" class="wdHint"></p>
+      <div class="wdSwapAmounts"><label><span id="wdSnackName0"></span><input id="wdSnackG0" type="number" step="any" min="0" max="2000" inputmode="decimal"></label><label><span id="wdSnackName1"></span><input id="wdSnackG1" type="number" step="any" min="0" max="2000" inputmode="decimal"></label><label><span id="wdSnackName2"></span><input id="wdSnackG2" type="number" step="any" min="0" max="2000" inputmode="decimal"></label></div>
+      <div id="wdSnackCalc" class="wdCompareEnergy"></div>
+      <details class="wdProof"><summary>Mengen und Quellen</summary><div id="wdSnackSources"></div></details>
+      <label class="wdDays">Tage pro Woche<select id="wdSnackDays" aria-label="Süßigkeiten und Snacks · Tage pro Woche"></select></label>
+      <p class="wdLine" id="wdSnackWeek"></p>
+     </div>
+    </section>
+    <section class="wdPick" tabindex="-1" id="wdEditBread" aria-label="Brot durch Gemüse ersetzen">
+     <div class="wdEdit"><h3>Weniger Brot, mehr Gemüse</h3><p class="wdHint">Von 120 g Roggenvollkornbrot ersetzt du einen Teil durch gleich viel Gemüse. Der Belag bleibt gleich.</p>
       <div id="wdBreadInline"></div>
       <label class="wdDays">Tage pro Woche<select id="wdBreadDays" aria-label="Brot durch Gemüse ersetzen · Tage pro Woche"></select></label>
       <p class="wdLine" id="wdBreadWeek"></p>
       <a class="wdMore" href="#abnehmen/brotzeit">Die beiden Teller ansehen →</a>
      </div>
     </section>
-    <section class="wdPick" id="wdEditFiber" aria-label="Ballaststoffquellen tauschen">
-     <div class="wdEdit">
+    <section class="wdPick" id="wdEditSide" aria-label="Reis und Nudeln" tabindex="-1" hidden>
+     <div class="wdEdit"><h3>Beilagen verändern</h3>
+      <div id="wdSideOptions" class="wdSwapOptions" role="group" aria-label="Beispiel für Reis und Nudeln"></div>
+      <p id="wdSideHint" class="wdHint"></p>
+      <div class="wdSwapAmounts"><label><span id="wdSideName0"></span><input id="wdSideG0" type="number" step="any" min="0" max="2000" inputmode="decimal"></label><label><span id="wdSideName1"></span><input id="wdSideG1" type="number" step="any" min="0" max="2000" inputmode="decimal"></label><label><span id="wdSideName2"></span><input id="wdSideG2" type="number" step="any" min="0" max="2000" inputmode="decimal"></label></div>
+      <div id="wdSideCalc" class="wdCompareEnergy"></div>
+      <details class="wdProof"><summary>Mengen und Quellen</summary><div id="wdSideSources"></div></details>
+      <label class="wdDays">Tage pro Woche<select id="wdSideDays" aria-label="Reis und Nudeln · Tage pro Woche"></select></label>
+      <p class="wdLine" id="wdSideWeek"></p>
+     </div>
+    </section>
+    <section class="wdPick" tabindex="-1" id="wdEditFiber" aria-label="Ballaststoffquellen tauschen">
+     <div class="wdEdit"><h3>Ballaststoffquellen</h3>
       <label>Gleich große Portionen<select id="wdFiberPick"></select></label>
       <label class="wdDays">Menge pro Portion<select id="wdFiberAmount"></select></label>
       <small id="wdFiberHint"></small>
@@ -1437,12 +1462,18 @@ body:has(#siteSheet[open]){overflow:hidden}
       <a class="wdMore" href="#abnehmen/faser">Ballaststoffe pro Portion vergleichen →</a>
      </div>
     </section>
+    <button class="wdReturn" id="wdReturn" type="button">↑ Auswahl ändern</button>
+    <details class="wdProof"><summary>Woher kommen die Tauschideen?</summary>
+     <p>Die <a href="https://www.dge.de/presse/meldungen/2026/genussvoll-kalorien-sparen-wie-die-energiedichte-hilft/">DGE</a> schlägt vor, energiereiche Zutaten zum Teil durch Obst oder Gemüse zu ersetzen. Wenn du gern Brot isst, kannst du zum Beispiel eine Scheibe behalten und die zweite durch Tomaten ersetzen. Dabei entfallen auch Ballaststoffe aus dem Vollkornbrot.</p>
+     <p>Weitere Ideen findest du bei der <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/am-besten-wasser-trinken/">DGE zu Getränken</a>, beim <a href="https://www.nhs.uk/healthier-families/food-facts/healthier-food-swaps/">NHS zu Snacks</a> und bei den <a href="https://www.cdc.gov/healthy-weight-growth/healthy-eating/fruits-vegetables.html">CDC zu Gemüse statt eines Teils der Beilage</a>.</p>
+     <p>Foodie hat die Produkte und Portionsgrößen als Beispiele gewählt. Vergleiche bei verpackten Produkten das Etikett. Die Bilanz bezieht sich nur auf das, was du änderst.</p>
+    </details>
    </div>
    <div id="wdOwnPanel" hidden><label>Weniger kcal pro Tag im Schnitt<input type="number" inputmode="decimal" min="0" step="any" id="wdOwn" value="200"></label><small>Dieser Wert ersetzt die Summe deiner Auswahl.</small></div>
   </div>
   <div class="wdReport">
    <div class="wdSum" tabindex="-1" id="wdWeekSummary"><div class="eyebrow">Veränderung in sieben Tagen</div><div id="wdWeekly" aria-live="polite"></div><div id="wdDaily"></div></div>
-   <div id="wdTotals"></div>
+   <div id="wdBreakdown"></div><button id="wdAdjust" class="wdReturn" type="button">↑ Wochenplan anpassen</button><div id="wdTotals"></div>
    <label class="wdFactor">Energie umrechnen<select id="wdFactor"><option value="7700" selected>kcal und Fettgewebe</option><option value="9440">kcal und reines Fett</option><option value="0">Nur Kilokalorien</option></select></label>
    <p class="wdCaution">Weniger Energie als bisher bedeutet erst dann ein Defizit, wenn deine Aufnahme unter dem Verbrauch liegt. Der Körper kann seinen Energieverbrauch anpassen.</p>
    <button id="wdToModel" type="button">Im Gewichtsmodell ansehen →</button>
@@ -1603,11 +1634,14 @@ body:has(#siteSheet[open]){overflow:hidden}
 <!-- Vertiefung -->
 <section id="ernaehrung" hidden>
 <h1>Nährstoffe vergleichen</h1>
-<p class="oneLine">Werte pro 100 g oder 100 ml helfen dir, Lebensmittel zu vergleichen. Wie viel du von einem Nährstoff aufnimmst, hängt von deiner Portion ab. Wähle die passende Menge und vergleiche die Werte in einer Spalte. Je kräftiger die Farbe, desto höher der Wert.</p>
+<p class="oneLine">Vergleiche pro Portion oder je 100&nbsp;g bzw. 100&nbsp;ml. Je kräftiger die Farbe in einer Spalte, desto höher der Wert. <span class="hSwipe">Wische seitlich für weitere Spalten.</span></p>
 <div class="panel padded heatPanel">
-<div class="fields"><label>Auswahl<select id="hGroup"></select></label><label>Nährstoffe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
+<div class="readBar"><strong id="hView">Alle Werte</strong><button type="button" id="hComplete" class="moreValues" aria-controls="nutrientTable" aria-expanded="true">Reduzierte Übersicht</button></div>
+<div class="fields"><label>Auswahl<select id="hGroup"></select></label><label id="hFilter" hidden>Wertgruppe<select id="hSet"></select></label><label>Bezugsmenge<select id="hBase"><option value="m" id="hPortion">Beispielportion</option><option value="100">100 g bzw. ml</option></select></label></div>
+<nav id="hJumps" class="hJumps" aria-label="Direkt zur Wertgruppe"></nav>
 <p id="hBasis" class="fine"></p>
-<p id="heatExample" class="readAnswer" role="status"></p><div class="readBar"><strong>Nährstoffe</strong><button type="button" id="hComplete" class="moreValues" aria-controls="nutrientTable" aria-expanded="false">Alles anzeigen</button></div><div id="heatKey"></div>
+<p id="heatExample" class="readAnswer" role="status"></p>
+<div id="heatKey"></div>
 <div class="flow" id="nutrientTable" tabindex="0" aria-label="Nährstoffvergleich, seitlich scrollbar"></div><p class="fine">Die Skala jeder Spalte reicht von null bis zum höchsten Wert der Auswahl. Für die Zutatenquelle tippe auf den Namen. Hülsenfrüchte und Mais aus der Dose zählen abgetropft, Dosentomaten mit Saft und Trockenware vor dem Garen. BLS-Getränke sind gewogen.</p></div>
 <div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
@@ -2579,11 +2613,12 @@ function route(){
  for(const root of ['topTopics','smallTopics','mobileStart'])markLocation(root,'#'+parent,id===parent?'page':'true');
  markLocation('pageLinks',anchor?location.hash:'#'+id,anchor?'location':'page');
  markLocation('siteLinks','#'+id,'page');
- if(window.pageReady)window.pageReady(id);
+ const groupTarget=window.pageReady?.(id);
  if(window.foodVisit)window.foodVisit(id,part);
  const title=id==='gerichte'&&window.pageReady?page[1]+' · '+$('dishTitle').textContent:page[1];
  document.title=id==='einstieg'?'Foodie · Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title+' · Foodie';
  if(window.showFoodie?.(id,part))return;
+ if(groupTarget)return window.foodReveal(groupTarget);
  if(target){
   target.focus?.({preventScroll:true});target.scrollIntoView?.({block:'start'});
  }else{
@@ -3183,18 +3218,20 @@ const allGroups=[
  ['Mineralstoffe',hSets.minerals[1]],['Vitamine',hSets.vit[1]],
  ['Aminosäuren',hSets.amino[1]],['Preis und Umwelt',['cost',...ecoKeys]]
 ];
-let heatExpanded=false;
+let heatExpanded=true;
 function heat(){
- const group=$('hGroup').value,set=$('hSet').value,normal=$('hBase').value==='m';
+ const group=$('hGroup').value,set=heatExpanded?'base':$('hSet').value,normal=$('hBase').value==='m';
  $('hPortion').textContent=group==='mine'?'Eigene Portion':'Beispielportion';
  const list=group==='mine'?selectedPortions():group==='cuts'?foods.filter(f=>f.cut!=null):group==='start'?heatExampleIds.map(find):group==='health'?healthExamples(set):group.startsWith('all')?foods.filter(f=>group==='all'||f.code).sort(alpha):portions[group][1].map(id=>({...find(id),m:defaults(group,find(id))}));
  const groups=heatExpanded?allGroups:[hSets[set]];
  const keys=groups.flatMap(([,ks])=>ks);
  $('hComplete').setAttribute('aria-expanded',String(heatExpanded));
- $('hComplete').textContent=heatExpanded?'Zurück zu „'+hSets[set][0]+'“':'Alles anzeigen';
+ $('hView').textContent=heatExpanded?'Alle Werte':'Eine Gruppe';
+ $('hFilter').hidden=heatExpanded;
+ $('hComplete').textContent=heatExpanded?'Reduzierte Übersicht':'Alles anzeigen';
  const data=heatExpanded?list.map(f=>({...f,cost:rateOf(f.id)*(normal?f.m:100)/1000})):list;
  markup('nutrientTable',groups.map(([title,fields])=>heatExpanded?
-  `<h3>${title}</h3><div class="flow" tabindex="0" aria-label="${title}">${grid(data,fields,normal)}</div>`:grid(data,fields,normal)).join(''));
+  `<div class="hTitle"><h3>${title}</h3><button type="button" class="link" data-filters>Zur Auswahl ↑</button></div><div class="flow" tabindex="0" aria-label="${title}">${grid(data,fields,normal)}</div>`:grid(data,fields,normal)).join(''));
  $('nutrientTable').classList?.toggle('allNutrients',heatExpanded);
  const first=keys[0];
  const pair=list.filter(f=>f[first]!=null).slice(0,2);
@@ -3204,9 +3241,11 @@ function heat(){
   const amount=value(f,first,m);
   return '<span>'+m+' '+f.unit+' '+short(f)+' · <b>'+amount+'</b></span>';
  }).join(''));
- markup('heatKey',heatKey(keys)+(heatExpanded?
-  '<nav class="hJumps" aria-label="Wertgruppen">'+groups.map(([label],i)=>`<button class="link" data-block="${i}">${label}</button>`).join('')+'</nav>':''));
- choose('#heatKey [data-block]',e=>window.foodReveal($('nutrientTable').querySelectorAll('h3')[+e.currentTarget.dataset.block]),'click');
+ markup('heatKey',heatKey(keys));
+ $('hJumps').hidden=!heatExpanded;
+ markup('hJumps',heatExpanded?groups.map(([label],i)=>`<button type="button" class="link" data-block="${i}">${label}</button>`).join(''):'');
+ choose('#hJumps [data-block]',e=>window.foodReveal($('nutrientTable').querySelectorAll('h3')[+e.currentTarget.dataset.block]),'click');
+ choose('#nutrientTable [data-filters]',()=>window.foodReveal($('hComplete')),'click');
  const column=heatExpanded?-1:keys.indexOf('s');
  $('nutrientTable').scrollLeft=0;
  if(column>0){
@@ -3226,8 +3265,7 @@ function heat(){
  markup('hNote',hint+(hints.length?'<div class="fine">'+hints.join(' ')+'</div>':''));
 }
 $('hComplete').onclick=()=>{heatExpanded=!heatExpanded;heat()};
-choose('#hGroup,#hBase',heat);
-choose('#hSet',()=>{heatExpanded=false;heat()});
+choose('#hGroup,#hBase,#hSet',heat);
 markup('nutritionTips',`<div class="steps">${[
  ['Linsen in die Pfanne','Kombiniere sie mit Bulgur und Brokkoli. Die Zutaten ergänzen sich bei Protein und Ballaststoffen.','<button data-meal="pfanne">Zutaten anpassen</button>'],
  ['Milch im Müsli ersetzen','Prüfe bei Pflanzendrinks Protein, Calcium, Jod, B₂ und B₁₂ auf dem Etikett. Produkte unterscheiden sich deutlich.',use('soja','DGE · Pflanzendrinks')],
@@ -3622,8 +3660,7 @@ const topics=[
  ['Darm & Ballaststoffe','Wechsle zwischen Vollkorn, Hülsenfrüchten, Gemüse und Obst. Erhöhe die Menge schrittweise und trinke ausreichend.','base','Ballaststoffe vergleichen','fiber','DGE · Ballaststoffe'],
  ['Verarbeitungsgrad','NOVA beschreibt die Verarbeitung. Prüfe zusätzlich Zutatenliste, Salz, Zucker, gesättigte Fette, Ballaststoffe und die tatsächliche Portion.','cardio','Zusammensetzung prüfen','upf','DGE · Einordnung']
 ];
-markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung':route}" ${hSets[route]?`data-heat="${route}"`:''}>${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
-choose('[data-heat]',e=>{$('hSet').value=e.currentTarget.dataset.heat;$('hGroup').value='start';$('hBase').value='m';heat()},'click');
+markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung/'+route:route}">${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
 $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Daten für die Vergleiche</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
 <p><b>Orientierung pro Tag</b> · ${cite('fiberGoal')} · ${cite('saltGoal')} · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE · Gesättigte Fettsäuren</a>. 10 % der Tagesenergie geteilt durch 9 kcal je Gramm ergeben bei 2.000 kcal rund 22,2 g. Für die Prozentwerte zählt der ungerundete Wert.</p>
 <p><a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/">Fisch und langkettige Omega-3-Fettsäuren</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/alkohol/">Alkohol</a></p>
@@ -4964,7 +5001,7 @@ const weightPage=(()=>{
     <div>${F(r.protein)} g Protein</div><div>${F(r.b)} g Ballaststoffe</div>
     <small>${F(r.ratio)} g Protein je 100 kcal</small>
     </div>`).join('')}</div>`);
-  measure('Bread',a.e-b.e,x+' g Brot → '+x+' g '+veg);balance();
+  measure('Bread',a.e-b.e,'120 g Brot → '+(120-x)+' g Brot + '+x+' g '+veg);balance();
   markup('wdDiff',x?`<b>${x} g Brot durch ${x} g Gemüse ersetzt</b> · ${F(a.e-b.e,0)} kcal weniger bei gleichem Gewicht. Weil Vollkornbrot mehr Ballaststoffe pro Gramm liefert, sind es auch ${F(a.b-b.b)} g Ballaststoffe weniger. Die Proteinmenge pro 100 kcal ${b.ratio>=a.ratio?'steigt':'sinkt'}.`:'Beide Brotzeiten sind gleich. Bewege den Regler, um Brot durch Gemüse zu ersetzen.');
  }
  // Mengen und Voreinstellungen sind Beispiele, keine individuellen Ziele.
@@ -4993,7 +5030,7 @@ const weightPage=(()=>{
   [150,38203,38211,'Gurke und Möhren · roh'],
   [150,38205,38192,'Tomaten und Brokkoli · roh']
  ];
- const measures=['Bread','Drink','Fiber'],savings={};
+ const measures=['Drink','Snack','Bread','Side','Fiber'],savings={};
  let manual=false,expanded=false;
  const factor=()=>+$('wdFactor').value;
  const readNumber=el=>el.value===''||!el.validity.valid||!Number.isFinite(+el.value*3650)||+el.value<0?null:+el.value;
@@ -5005,6 +5042,81 @@ const weightPage=(()=>{
   $('wd'+key+'Label').textContent=label;
   markup('wd'+key+'Sum',n==null?'Eingabe?':diffText(n));
  }
+ // Die erste Zutat entfällt ganz oder teilweise. Die weiteren bilden die neue Portion.
+ // Bei Beilagen wird die verbleibende Menge der ursprünglichen Beilage mitgerechnet.
+ const products={
+  chocolate:['kinder Schokolade',566,'https://www.kinder.com/de/de/kinder-schokolade'],
+  bears:['HARIBO Goldbären',343,'https://www.haribo.com/de-de/produkte/haribo/goldbaeren'],
+  biscuit:['LEIBNIZ Butterkeks',435,'https://www.leibniz.com/de/original-butterkeks'],
+  crisps:['Chipsfrisch ungarisch',533,'https://www.funny-frisch.de/produkte/chipsfrisch/chipsfrisch-ungarisch.html']
+ };
+ const swaps={
+  Snack:[
+   ['Schokolade','Statt Schokolade kannst du zum Beispiel einen Apfel in Spalten schneiden.',['chocolate',25,'Schokolade'],[38147,150,'Apfel']],
+   ['Fruchtgummi','Lust auf etwas Fruchtiges? Probiere einen knackigen Apfel statt Fruchtgummi.',['bears',40,'Fruchtgummi'],[38147,150,'Apfel']],
+   ['Kekse','Statt Keksen einen Apfel in ungesüßten Sojajoghurt schneiden.',['biscuit',40,'Butterkekse'],[38240,150,'Sojajoghurt'],[38147,100,'Apfel']],
+   ['Chips','Möhren in Stifte schneiden und mit Hummus dippen.',['crisps',40,'Chips'],[38211,110,'Möhren'],[43318,30,'Hummus']],
+   ['Schokolade teilweise ersetzen','Behalte einen Riegel und ersetze den zweiten durch einen halben Apfel.',['chocolate',25,'Schokolade'],['chocolate',12.5,'Schokolade'],[38147,75,'Apfel']]
+  ],
+  Side:[
+   ['Reis','Etwas weniger Reis kochen und Brokkoli mitgaren.',[37919,75,'Reis'],[37919,45,'Reis'],[38192,100,'Brokkoli']],
+   ['Nudeln','Einen Teil der Vollkornnudeln durch rote Paprika in der Sauce ersetzen.',[37922,75,'Vollkornnudeln'],[37922,50,'Vollkornnudeln'],[37929,100,'Paprika']]
+  ]
+ };
+ const picks={Snack:0,Side:0};
+ function redrawSwap(key,reset=false,savedForm={}){
+  const prefix='wd'+key,control=suffix=>$(prefix+suffix);
+  const [,tip,...rows]=swaps[key][picks[key]];
+  const data=rows.map(([id,,name])=>products[id]||[find(id).n,find(id).e,src(find(id))]);
+  if(reset){
+   for(let i=0;i<3;i++){
+    const input=control('G'+i);
+    input.value=savedForm[input.id]??rows[i]?.[1]??0;
+    if(input.parentElement)input.parentElement.hidden=!rows[i];
+    if(rows[i])control('Name'+i).textContent=(i===0?'Bisher · ':i===1?'Stattdessen · ':'Dazu · ')+rows[i][2]+' (g)';
+   }
+   for(const b of control('Options').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.option===picks[key]));
+   control('Hint').textContent=tip+(key==='Side'?' Wiege Reis und Nudeln trocken und Gemüse roh.':'');
+   markup(prefix+'Sources','<p>Beispielwerte je 100 g. Obst und Gemüse sind roh gewogen, ohne Schale oder Kerngehäuse, soweit diese nicht mitgegessen werden. Zusätzliches Öl und Saucen sind nicht eingerechnet.</p>'+
+    data.map(([name,e,url],i)=>i&&rows[i][0]===rows[0][0]?'':`<div>${link(url,name)} · ${F(e,0)} kcal</div>`).join(''));
+  }
+  const amounts=rows.map((row,i)=>readNumber(control('G'+i)));
+  if(amounts.includes(null)){
+   markup(prefix+'Calc','Bitte gib je Zutat eine Menge zwischen 0 und 2.000 g ein.');
+   measure(key,null,'Mengen prüfen');
+   return;
+  }
+  const portions=rows.map(([, ,name],i)=>amounts[i].toLocaleString('de-DE')+' g '+name);
+  const energies=amounts.map((g,i)=>g*data[i][1]/100);
+  const before=energies[0],after=energies.slice(1).reduce((a,b)=>a+b,0);
+  const delta=before-after;
+  measure(key,Math.abs(delta)<1e-8?0:delta,portions[0]+' → '+portions.slice(1).join(' + '));
+  markup(prefix+'Calc',`<span>Bisher <b>${F(before,1)} kcal</b></span><span aria-hidden="true">→</span><span>Neu <b>${F(after,1)} kcal</b></span>`);
+ }
+ for(const [key,options] of Object.entries(swaps)){
+  const prefix='wd'+key;
+  markup(prefix+'Options',options.map(([label],i)=>`<button type="button" data-option="${i}">${label}</button>`).join(''));
+  $(prefix+'Options').onclick=e=>{
+   const button=e.target.closest('button');
+   if(!button||+button.dataset.option===picks[key])return;
+   picks[key]=+button.dataset.option;
+   redrawSwap(key,true);balance();
+  };
+  for(let i=0;i<3;i++)$(prefix+'G'+i).oninput=()=>{redrawSwap(key);balance()};
+  redrawSwap(key,true);
+ }
+ const names={Drink:'Getränke',Snack:'Snacks',Bread:'Brot',Side:'Beilagen',Fiber:'Ballaststoffe'};
+ function moveTo(id){
+  const target=$(id);
+  target.focus({preventScroll:true});
+  window.foodReveal(target);
+ }
+ $('wdReturn').onclick=()=>moveTo('wdChooser');
+ $('wdAdjust').onclick=()=>moveTo(manual?'wdOwn':'wdChooser');
+ $('wdLinks').onclick=e=>{
+  const button=e.target.closest('[data-edit]');
+  if(button)moveTo('wdEdit'+button.dataset.edit);
+ };
  const frequency=k=>+$('wd'+k+'Days').value||+$('fxWeek').value||7;
  function balance(){
   // Erst je Änderung mit der eigenen Häufigkeit rechnen, dann die Woche addieren.
@@ -5017,13 +5129,23 @@ const weightPage=(()=>{
    markup('wd'+key+'Week',n==null?'Eingabe prüfen':`${times} × ${n===0?'0':F(Math.abs(n),2)} kcal · ${diffText(n*times)} pro Woche`);
    $('wdEdit'+key).hidden=!$('wdUse'+key).checked;
   }
+  $('wdLinks').hidden=!active.length;
+  const signature=active.join(' ');
+  if($('wdLinks').dataset?.active!==signature){
+   $('wdLinks').setAttribute('data-active',signature);
+   markup('wdLinks','<b>Mengen anpassen</b>'+active.map(k=>`<button type="button" data-edit="${k}">${names[k]} ↓</button>`).join(''));
+  }
+  $('wdReturn').hidden=!active.length;
+  $('wdBreakdown').hidden=manual||!active.length;
+  markup('wdBreakdown',active.map(k=>`<div><span>${names[k]} · ${frequency(k)}×</span><b>${savings[k]==null?'Menge prüfen':diffText(savings[k]*frequency(k))}</b></div>`).join(''));
   $('wdFiberPick').value=$('wdPair').value;
   $('wdFiberAmount').value=$('wdPairScale').value;
   $('wdFiberHint').textContent=$('wdPairInfo').textContent;
   const title=daily==null?'Eingabe prüfen':daily===0?'0 kcal Änderung':diffText(daily);
   markup('wdWeekly',daily==null?title:!manual&&!active.length?'Wähle mindestens eine Änderung':diffText(daily*7));
   markup('wdDaily',title+' pro Tag im Schnitt');
-  markup('wdJump',daily==null?'Eingabe prüfen ↓':diffText(daily*7)+' pro Woche ↓');
+  markup('wdJump',!active.length?'Wähle eine Änderung':daily==null?'Eingabe prüfen ↓':diffText(daily*7)+' pro Woche ↓');
+  $('wdJump').disabled=!active.length;
   markup('wdTiny',daily==null?title:title+' / Tag'+(factor()?`<small>Energieäquivalent · 30 Tage ≈ ${kg(daily,30)} kg ${factor()===7700?'Fettgewebe':'reines Fett'}</small>`:''));
   modelButton($('wdToModel'),daily,'Wochenwert im Gewichtsmodell ansehen');
   if(daily==null){
@@ -5218,7 +5340,7 @@ const weightPage=(()=>{
  $('wdManual').onclick=()=>mode(true);$('wdAuto').onclick=()=>mode(false);
  $('wdFactor').onchange=()=>{balance();examples()};
  $('wdOwn').oninput=balance;
- $('wdJump').onclick=()=>window.foodReveal($('wdWeekSummary'));
+ $('wdJump').onclick=()=>moveTo('wdWeekSummary');
  const dayOptions=Array.from({length:7},(_,i)=>`<option${i===6?' selected':''}>${i+1}</option>`).join('');
  for(const key of measures){
   const days=$('wd'+key+'Days');
@@ -5249,7 +5371,7 @@ const weightPage=(()=>{
   const i=+b.dataset.wdExample;
   $('wdUseBread').checked=i===0;
   $('wdUseDrink').checked=i!==0;
-  $('wdUseFiber').checked=false;
+  $('wdUseFiber').checked=$('wdUseSnack').checked=$('wdUseSide').checked=false;
   $('fxWeek').value='7';$('fxWeek').onchange();
   if(i===0)$('wdReset').onclick();
   else{
@@ -5328,13 +5450,17 @@ const weightPage=(()=>{
  for(let i=0;i<=4;i++)$('dayView'+i).onclick=()=>dayView(i);
  dayView(0);
  function snapshot(){
-  return {manual,expanded,day:[0,1,2,3,4].find(i=>$('dayView'+i).getAttribute('aria-pressed')==='true')};
+  return {manual,expanded,picks:{...picks},day:[0,1,2,3,4].find(i=>$('dayView'+i).getAttribute('aria-pressed')==='true')};
  }
  function open(){
   const saved=window.foodReturn?.weight;
   if(saved){
    chooseGI(+$('giSelect').value);
    portion.value=window.foodReturn.form.wdPortion;
+   if(saved.picks)for(const key of Object.keys(picks)){
+    picks[key]=saved.picks[key];
+    redrawSwap(key,true,window.foodReturn.form);
+   }
    mode(saved.manual);
    if(saved.expanded!==expanded)$('wdFold').click();
    dayView(saved.day??0);
@@ -5486,10 +5612,16 @@ window.pageReady=id=>{
  if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
  if(id==='ernaehrung'){
   const preset=location.search&&new URLSearchParams(location.search).get('von')==='gesundheit/grundlagen';
-  heatExpanded=!!window.foodReturn?.heatExpanded;
-  const values=window.foodReturn?null:preset?['health','base','100']:[$('hGroup').value,'base',$('hBase').value];
+  heatExpanded=window.foodReturn?.heatExpanded??true;
+  const topic=location.hash.split('/')[1];
+  const values=window.foodReturn?null:preset?['health','base','100']:Object.hasOwn(hSets,topic)?['start',topic,'m']:[$('hGroup').value,'base',$('hBase').value];
   if(values)['hGroup','hSet','hBase'].forEach((key,i)=>$(key).value=values[i]);
   heat();
+  // Verweise aus den Lebenssituationen springen in die vollständige Tabelle.
+  if(!window.foodReturn&&Object.hasOwn(hSets,topic)){
+   const block=allGroups.findIndex(([,keys])=>keys===hSets[topic][1]);
+   if(block>=0)return $('nutrientTable').querySelectorAll('h3')[block];
+  }
  }
  if(id==='gesellschaft'){[0,1].forEach(i=>$('eur'+i).value=rateOf($('budget'+i).value));budget()}redraw(id)};
 window.redrawFood=redraw;
