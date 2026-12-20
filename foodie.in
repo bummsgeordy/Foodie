@@ -1348,22 +1348,10 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="choiceBasics"><label>Lebensmittelgruppe<select id="role"></select></label>
 <label>Ernährungsweise<select id="diet"><option value="veg">Vegetarisch</option><option value="plant">Vegan</option><option value="all">Alle · mit Fleisch &amp; Fisch</option></select></label></div>
 <div id="roleMass" class="fine"></div>
-<input type="hidden" id="choiceMode" value="limits">
-<div class="choiceSwitch" role="group" aria-label="Art des Vergleichs">
-<button type="button" id="byLimits" aria-pressed="true" aria-controls="ownLimits">Eigene Ziele</button>
-<button type="button" id="byWeights" aria-pressed="false" aria-controls="weightedSetup">Schwerpunkte</button></div>
-<div id="ownLimits">
-<div class="choiceFields">
-<label>Eiweiß ab<span><input id="limitP" type="number" value="20" placeholder="Offen" min="0" step="any" inputmode="decimal" aria-label="Mindestens so viel Eiweiß in Gramm pro Portion"><b>g</b></span></label>
-<label>Klima bis<span><input id="limitC" type="number" value="300" placeholder="Offen" min="0" step="any" inputmode="decimal" aria-label="Höchstens so viele Gramm CO₂e pro Portion"><b>g CO₂e</b></span></label>
-</div>
-<div class="choiceClear"><span class="fine" id="limitHelp"></span><button type="button" class="link" id="clearLimits">Ziele leeren</button></div>
-</div>
-<div id="weightedSetup" hidden>
-<p class="fine">Was zählt für dich? Die Reihenfolge gilt für diese Auswahl. Schon kleine Unterschiede können viel ausmachen.</p>
-<div class="pills" id="profiles"></div>
+<h2 id="focusTitle">Schwerpunkte</h2>
+<p class="fine" id="focusHint">„Balance“ ist meine Voreinstellung. Je nach Ziel kannst du einen anderen Schwerpunkt wählen oder die Gewichtung selbst anpassen.</p>
+<div class="pills" id="profiles" role="group" aria-labelledby="focusTitle" aria-describedby="focusHint"></div>
 <button id="weightToggle" aria-expanded="false" aria-controls="weights">Gewichte anpassen</button><div id="weights"></div>
-</div>
 <button type="button" id="compactChoice" aria-controls="picks"></button>
 <details class="fold"><summary>Filter, Preise &amp; Portionen</summary>
 <label class="tick" id="directOption"><input id="direct" type="checkbox"> Nur passende Klimakategorien</label>
@@ -1374,16 +1362,14 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="row"><h2>Deine Auswahl</h2><select id="viewP" aria-label="Umfang der Auswahl"><option value="short">Kurzliste</option><option value="front">Gute Kompromisse</option><option value="all">Alle im Vergleich</option></select></div>
 <div id="summaryP" role="status"></div><div id="qualityP"></div><div id="winners"></div>
 <div class="note" id="trade"></div>
-<div id="otherChoices"></div>
 <div id="noRating"></div>
-<button type="button" id="changeLimits" class="link">↑ Auswahl ändern</button>
+<button type="button" id="changeFocus" class="link">↑ Auswahl ändern</button>
 <div class="fine" id="gaps"></div>
 <button type="button" id="showPortionHeat">Alle Nährwerte meiner Auswahl vergleichen →</button>
-<details class="fold"><summary id="choiceExplanation">Wie wird verglichen?</summary>
-<p id="limitMethod">Alle Zutaten, die deine Angaben pro Portion erfüllen, stehen gleichberechtigt nebeneinander, alphabetisch nach Namen. Leere Felder lassen ein Ziel offen. Bei fehlenden Angaben für ein gewähltes Ziel bleibt die Portion ohne Wertung. Eine Lücke bedeutet keine schlechte Wahl.</p>
-<div id="weightMethod" hidden><p>Ein guter Kompromiss lässt sich in einem Punkt nur verbessern, wenn du dafür bei einem anderen etwas aufgibst. Die Kurzliste zeigt bis zu drei solcher Portionen.</p>
+<details class="fold"><summary>Wie entsteht die Reihenfolge?</summary>
+<p>Ein guter Kompromiss lässt sich in einem Punkt nur verbessern, wenn du dafür bei einem anderen etwas aufgibst. Die Kurzliste zeigt bis zu drei solcher Portionen.</p>
 <p>Die Regler gewichten die Unterschiede zwischen der niedrigsten und der höchsten Ausprägung im Vergleich. Null schaltet das Ziel aus. Selbst kleine Abstände können dadurch viel zählen. Nimmst du eine Zutat hinzu, kann sich die Reihenfolge der anderen ändern. Die Rangfolge ist eine persönliche Abwägung und keine Gesundheitsnote.</p>
-<p>„Am wenigsten Salz“ und ähnliche Hinweise beziehen sich auf alle gewerteten Portionen. Gleichstände sind möglich.</p></div>
+<p>„Am wenigsten Salz“ und ähnliche Hinweise beziehen sich auf alle gewerteten Portionen. Gleichstände sind möglich.</p>
 <p>Die Zahlen sind gerundet. Für den Vergleich zählen die Werte vor dem Runden. Eine passende Klimakategorie steht für einen Durchschnitt. Bei einer Näherung nutzen wir eine ähnliche Kategorie. Tippe auf den Namen, um die Quelle zu sehen.</p>
 <p>„Tausch“ vergleicht die gewählte Zutat mit der ersten anderen Portion in der Liste. Beide kannst du danach ändern. <a href="#gesellschaft">Arbeitsbedingungen und Tierwohl beim Einkauf →</a></p></details>
 </div></div>
@@ -3073,7 +3059,7 @@ const wkeys=['Mehr Protein','Weniger CO₂e','Mehr Ballaststoffe','Weniger Salz'
 markup('role',opt(roleNames));markup('profiles',Object.keys(profile).map(p=>`<button>${p}</button>`).join(''));
 const weightField=i=>`<label class="rng"><span>${wkeys[i]}<output id="wt${i}"></output></span><input id="w${i}" type="range" min="0" max="10" value="0" aria-label="${wkeys[i]}"></label>`;
 markup('weights',goals.slice(0,5).map((k,i)=>weightField(i)).join(''));markup('costWeight',weightField(5));
-function setW(p,activate=true){if(activate)$('choiceMode').value='weights';profile[p].forEach((w,i)=>$('w'+i).value=w);rankP()}
+function setW(p){profile[p].forEach((w,i)=>$('w'+i).value=w);rankP()}
 function portionInputs(){
  const r=$('role').value;
  const n=defaults(r,find(portions[r][1][0])),own=selectedPortions().some(f=>f.m!==n);
@@ -3141,48 +3127,12 @@ function highlights(valid,active){
  });
  return f=>best.filter(x=>x.visible(f)===x.top).map(x=>labels[x.j]).join(' · ');
 }
-// Ein Ziel gilt für eine Zutat pro Portion. Ein leeres Feld schränkt die Auswahl nicht ein.
-const goalMemory=new Map();
-const inLimitMode=()=>$('choiceMode').value!=='weights';
-function limitsForRole(r){return goalMemory.get(r)??(r==='haupt'?['20','300']:['',''])}
-function applyLimits(fields){
- [$('limitP').value,$('limitC').value]=fields;
- rankP();
-}
-function readLimits(){
- const ids=['limitP','limitC'];
- const values=ids.map(id=>$(id).value);
- const invalid=ids.some(id=>$(id).validity.valid===false);
- if(!invalid)goalMemory.set($('role').value,values);
- return {p:values[0]===''?null:+values[0],c:values[1]===''?null:+values[1],invalid};
-}
-function matchPortions(choices,{p,c},direct){
- const valid=[],front=[],missing=[],rest=[];
- for(const f of [...choices].sort((a,b)=>short(a).localeCompare(short(b),'de'))){
-  const row={f,missing:[],outside:[]},protein=calc(f,'p'),carbon=calc(f,'c');
-  if(p!=null){
-   if(protein==null)row.missing.push('Eiweiß fehlt');
-   else if(benefit(p,protein))row.outside.push(Number(protein.toFixed(1))>=p?'Eiweiß vor Rundung knapp unter Ziel':'Eiweiß unter Ziel');
-  }
-  if(c!=null){
-   if(carbon==null)row.missing.push('Klimawert fehlt');
-   else if(direct&&f.proxy)row.missing.push('Nur Näherung');
-   else if(benefit(carbon,c))row.outside.push(Number(carbon.toPrecision(2))<=c?'Klima vor Rundung knapp über Ziel':'Klima über Ziel');
-  }
-  if(row.missing.length)missing.push(row);
-  else{
-   valid.push(row);
-   (row.outside.length?rest:front).push(row);
-  }
- }
- return {valid,front,missing,rest};
-}
-function choiceRow({f,outside,missing},canSwap=false){
- const reason=[...missing,...(outside||[])].join(' · ');
+function choiceRow({f,missing}){
+ const reason=missing.map(k=>k==='Ersatzwert'?'Nur Näherung':k+' fehlt').join(' · ');
  const c=calc(f,'c');
  return `<article class="choiceRow" data-portion-id="${f.id}">
   <div class="choiceTitle">${thumb(f)}<div>${chip(f,short(f)+' · '+qty(f).replace(' ',' '))}${fishTag(f)}</div>
-  ${canSwap?`<button type="button" class="toSwap" data-target="${f.id}" aria-label="${f.n} als Alternative im Austausch testen">Tausch</button>`:''}</div>
+  </div>
   <div class="choiceFacts">
    <div><small>Eiweiß</small><b>${value(f,'p')}</b></div>
    <div><small>Klima${f.proxy&&c!=null?' · Näherung':''}</small><b>${c==null?'offen':climateText(c)+' g CO₂e'}</b></div>
@@ -3190,52 +3140,18 @@ function choiceRow({f,outside,missing},canSwap=false){
   </div>${reason?`<small class="choiceReason">${reason}</small>`:''}
  </article>`;
 }
-function noRating(rows,limited){
+function noRating(rows){
  const text=rows.length+' ohne Wertung';
- const filtered=rows.some(x=>x.missing.some(k=>k==='Ersatzwert'||k==='Nur Näherung'));
- const reason=filtered?(rows.some(x=>x.missing.some(k=>k!=='Ersatzwert'&&k!=='Nur Näherung'))?'Filter und Datenlücken':'nur Näherungen'):'fehlende Angaben';
- const list=rows.map(x=>choiceRow(limited?x:{...x,missing:x.missing.map(k=>k==='Ersatzwert'?'Nur Näherung':k+' fehlt')})).join('');
+ const filtered=rows.some(x=>x.missing.some(k=>k==='Ersatzwert'));
+ const reason=filtered?(rows.some(x=>x.missing.some(k=>k!=='Ersatzwert'))?'Filter und Datenlücken':'nur Näherungen'):'fehlende Angaben';
+ const list=rows.map(choiceRow).join('');
  markup('noRating',!rows.length?'':`<details class="fold" ${rows.length<=2||!board.valid.length?'open':''}><summary>${text} · ${reason}</summary>${list}</details>`);
 }
 function choiceSources(choices){
- return `Klima · ${link(pdf(7),'ifeu, Deutschland')} · bis zur Supermarktkasse, gerundet. ${choices.some(f=>f.proxy)?(inLimitMode()?'':'* ')+'Näherung über eine ähnliche Lebensmittelgruppe. ':''}<a href="#preise">Preise</a> geschätzt oder selbst eingetragen. ${choices.some(f=>f.id===6)?'Tempeh · Nährwerte aus den USA, Ballaststoffe aus der Schweiz. ':''}${choices.some(f=>[4,5,38570].includes(f.id))?'Bei G6PD-Mangel Ackerbohnen und Fava-Snacks meiden. ':''}<a href="#portionen">Zwei Portionen vergleichen</a> · <a href="#atlas">Lebensmitteldaten</a>`;
-}
-function showLimits(choices){
- const {p,c,invalid}=readLimits(),empty=p==null&&c==null;
- $('directOption').hidden=c==null;
- const strict=c!=null&&$('direct').checked;
- board=matchPortions(invalid?[]:choices,{p,c},strict);
- const {valid,front,rest,missing}=board;
- const n=front.length,active=[];
- if(p!=null&&!invalid)active.push('ab '+p.toLocaleString('de-DE',{maximumSignificantDigits:12})+' g Eiweiß');
- if(c!=null&&!invalid)active.push('bis '+c.toLocaleString('de-DE',{maximumSignificantDigits:12})+' g CO₂e');
- if(strict)active.push('nur direkte Klimawerte');
- const message=invalid?'Bitte gib eine Zahl ab null ein oder lass das Feld offen.':empty?'Alle '+n+' Portionen':n===0?'Keine passende Portion':n+' von '+choices.length+(n===1?' passt':' passen');
- const hint=invalid?'':!choices.length?'Wähle eine andere Ernährungsweise oder Gruppe.':!n?(!valid.length?strict?'Keine passende Klimakategorie. Lass Näherungen zu oder leere das Klimaziel.':'Für diese Auswahl fehlen Angaben. Lass ein Ziel offen.':'Ändere die Ziele oder sieh dir die weiteren Zutaten an.'):active.join(' · ')||'Werte je Portion';
- $('limitHelp').textContent=invalid?'Zahl ab null eingeben':p===20&&c===300&&$('role').value==='haupt'?'Beispiel pro Portion':empty?'Beide Angaben sind freiwillig.':'Pro Portion · leere Felder bleiben offen';
- $('clearLimits').hidden=empty&&!invalid&&$('role').value!=='haupt';
- $('clearLimits').textContent=empty&&!invalid?'Beispiel laden':'Ziele leeren';
- $('compactChoice').className=invalid?'warnChoice':'';
- markup('compactChoice',`<span class="compactLabel"><strong>${message}</strong><span>Zur Auswahl ↓</span></span>${n?`<small>${front.slice(0,3).map(x=>short(x.f)).join(' · ')}${n>3?' …':''}</small>`:''}`);
- markup('summaryP',`<b>${message}</b>${hint?'<br>'+hint:''}`);
- markup('qualityP','');
- markup('winners',front.map(x=>choiceRow(x,valid.length>1)).join(''));
- $('trade').hidden=true;markup('trade','');
- markup('otherChoices',rest.length?`<details class="fold" ${!n?'open':''}><summary>${rest.length} außerhalb deiner Ziele</summary>${rest.map(x=>choiceRow(x,valid.length>1)).join('')}</details>`:'');
- noRating(missing,true);
- markup('gaps',choiceSources(choices)+' <a href="#bedarf">Eiweißbedarf</a> · <a href="#mix">Eiweißqualität</a>');
- selectedP=front[0]?.f.id??valid[0]?.f.id;
- drawHome();
+ return `Klima · ${link(pdf(7),'ifeu, Deutschland')} · bis zur Supermarktkasse, gerundet. ${choices.some(f=>f.proxy)?'* Näherung über eine ähnliche Lebensmittelgruppe. ':''}<a href="#preise">Preise</a> geschätzt oder selbst eingetragen. ${choices.some(f=>f.id===6)?'Tempeh · Nährwerte aus den USA, Ballaststoffe aus der Schweiz. ':''}${choices.some(f=>[4,5,38570].includes(f.id))?'Bei G6PD-Mangel Ackerbohnen und Fava-Snacks meiden. ':''}<a href="#portionen">Zwei Portionen vergleichen</a> · <a href="#atlas">Lebensmitteldaten</a>`;
 }
 function rankP(){
- const limited=inLimitMode(),choices=selectedPortions();
- $('byLimits').setAttribute('aria-pressed',String(limited));
- $('byWeights').setAttribute('aria-pressed',String(!limited));
- for(const id of ['weightedSetup','costWeight','viewP','weightMethod'])$(id).hidden=limited;
- for(const id of ['ownLimits','limitMethod'])$(id).hidden=!limited;
- $('choiceExplanation').textContent=limited?'Wie wird verglichen?':'Wie entsteht die Reihenfolge?';
- if(limited){showLimits(choices);return}
- markup('otherChoices','');
+ const choices=selectedPortions();
  const ws=goals.map((k,i)=>+$('w'+i).value),total=ws.reduce((a,x)=>a+x,0);
  by('#profiles button').forEach(el=>el.setAttribute('aria-pressed',String(profile[el.textContent].join()==ws.join())));
  ws.forEach((v,i)=>$('wt'+i).textContent=v?F(v/total*100,0)+' %':'aus');
@@ -3263,26 +3179,22 @@ function rankP(){
  }
  $('trade').hidden=!!error;markup('trade',notes);
  markup('gaps',choiceSources(choices)+(ws[5]?' Preisgewicht · '+F(ws[5]/total*100,0)+' %.':''));
- noRating(missing,false);
+ noRating(missing);
  if(error){board.front=[];if(!total)board.valid=[]}
  selectedP=win?.f.id;drawHome();
 }
-$('role').onchange=()=>{portionInputs();applyLimits(limitsForRole($('role').value))};
+$('role').onchange=()=>{portionInputs();rankP()};
 $('resetM').onclick=()=>{custom={};prices={};persist();portionInputs();rankP()};
-$('byLimits').onclick=()=>{$('choiceMode').value='limits';rankP()};
-$('byWeights').onclick=()=>{$('choiceMode').value='weights';rankP()};
-$('changeLimits').onclick=()=>{const el=$(inLimitMode()?'limitP':'byWeights');el.focus({preventScroll:true});$('choiceSettings').scrollIntoView({block:'start'})};
-$('clearLimits').onclick=()=>{
- const example=$('role').value==='haupt'&&['limitP','limitC'].every(id=>$(id).validity.valid&&$(id).value==='');
- applyLimits(example?['20','300']:['','']);$('limitP').focus({preventScroll:true});
+$('changeFocus').onclick=()=>{
+ const el=$('profiles').querySelector('[aria-pressed=true]')||$('profiles').querySelector('button');
+ el.focus({preventScroll:true});$('choiceSettings').scrollIntoView({block:'start'});
 };
-choose('#limitP,#limitC',rankP,'input');
 choose('#profiles button',e=>setW(e.currentTarget.textContent),'click');
 choose('#weights input,#costWeight input',rankP,'input');choose('#direct,#viewP',rankP);$('diet').onchange=()=>{portionInputs();rankP()};
 $('scatterAxis').onchange=drawHome;
 $('picks').onclick=e=>{
  const b=e.target.closest('button[data-target]');if(!b)return;
- const fi=[...board.front,...board.valid].map(x=>x.f),to=fi.find(f=>f.id===+b.dataset.target),from=fi.find(x=>x.id!==to?.id);
+ const fi=board.valid.map(x=>x.f),to=fi.find(f=>f.id===+b.dataset.target),from=fi.find(x=>x.id!==to?.id);
  if(!to||!from)return;
  loadPair('swap',from.id,from.m,to.id,to.m);location.hash='tausch';
 };
@@ -3316,15 +3228,14 @@ function bubbles(id,source,xk,yk,zk,selected,change,front){
    const info=[f.n,qty(f),...([xk,yk,zk].map(k=>specs[k][0]+' '+value(f,k)))].join(' · ');
    plot+=`<g role="button" aria-label="${info}" tabindex="0" data-dot="${f.id}" transform="translate(${x},${y})"><title>${info}</title><circle r="${Math.max(10,r)}" fill="transparent"/><circle r="${r||3}" fill="${r?c:'white'}" fill-opacity=".72" stroke="${c}" stroke-width="1.2"/><circle class="ring" r="${r+3}" stroke="#142f28" stroke-width="2" fill="none" opacity="${f.id===selected?1:0}"/></g>`;
  }
- const green=inLimitMode()?'Zielauswahl':'gute Kompromisse';
- const legend=front?'Grün · '+green+' &nbsp; Grau · weitere Optionen':'Grün · pflanzlich &nbsp; Rost · tierisch';
+ const legend=front?'Grün · gute Kompromisse &nbsp; Grau · weitere Optionen':'Grün · pflanzlich &nbsp; Rost · tierisch';
  markup(id,`<div class="chart"><svg viewBox="0 0 ${W} ${H}" aria-label="${axis(yk)} nach ${axis(xk)}" role="group">${plot}</svg><div class="plotAside"><b>Jede Blase ist eine Portion.</b><p>Die Fläche zeigt ${specs[zk][0]} (${specs[zk][1]}).${dots.some(a=>a.r===0)?' Leerer Punkt = null.':''} ${legend}.</p><label>Portion auswählen<select aria-label="Punkt auswählen">${options(data)}</select></label><div class="dotValue" aria-live="polite"></div><small>${data.length} von ${source.length} mit Achsenwerten · Blasen können sich überdecken. * Ersatzwert</small></div></div>`);
  const select=el.querySelector('select');
  function focusPoint(fid){
    const f=data.find(f=>f.id===+fid);if(!f)return;
    change(f.id);select.value=f.id;
    by('[data-dot]',el).forEach(n=>{const on=+n.dataset.dot===f.id;n.querySelector('.ring').setAttribute('opacity',on?'1':'0');n.setAttribute('aria-pressed',on)});
-   el.querySelector('.dotValue').innerHTML=chip(f,short(f)+' · '+qty(f))+[yk,xk,zk].map(k=>`<div class="row"><span>${specs[k][0]}</span><b>${value(f,k)}</b></div>`).join('')+(front?`<small>${front.has(f.id)?(inLimitMode()?'Zielauswahl':'Guter Kompromiss'):'Weitere Option'} · alle aktiven Ziele</small>`:'');
+   el.querySelector('.dotValue').innerHTML=chip(f,short(f)+' · '+qty(f))+[yk,xk,zk].map(k=>`<div class="row"><span>${specs[k][0]}</span><b>${value(f,k)}</b></div>`).join('')+(front?`<small>${front.has(f.id)?'Guter Kompromiss':'Weitere Option'} · alle aktiven Ziele</small>`:'');
  }
  select.onchange=()=>focusPoint(select.value);
  by('[data-dot]',el).forEach(n=>{n.onclick=n.onfocus=n.onmouseenter=()=>focusPoint(n.dataset.dot);n.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();focusPoint(n.dataset.dot)}}});
@@ -3333,7 +3244,7 @@ function bubbles(id,source,xk,yk,zk,selected,change,front){
 function drawHome(){
  const x=$('scatterAxis').value;
  const horizontal={b:'mehr Ballaststoffe',e:'weniger Kalorien',s:'weniger Salz',cost:'einen niedrigeren Preis',c:'weniger Treibhausgase'};
- markup('plotHint','Je höher ein Punkt liegt, desto mehr Eiweiß liefert die Portion. '+(x==='b'?'Weiter rechts':'Weiter links')+' bedeutet '+horizontal[x]+'. '+(inLimitMode()?'Grün zeigt deine Auswahl.':'Für die grünen Punkte zählen alle aktiven Ziele.'));
+ markup('plotHint','Je höher ein Punkt liegt, desto mehr Eiweiß liefert die Portion. '+(x==='b'?'Weiter rechts':'Weiter links')+' bedeutet '+horizontal[x]+'. Für die grünen Punkte zählen alle aktiven Ziele.');
  bubbles('bubble',board.valid.map(x=>x.f),x,'p',x==='e'?'b':'e',selectedP,v=>selectedP=v,new Set(board.front.map(x=>x.f.id)))
 }
 function drawEco(){bubbles('ecoPlot',envRows,'c',$('ecoAxis').value,'e',selectedE,v=>selectedE=v)}
@@ -5795,7 +5706,7 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 const tryNext={
  kochbuch:['Zwei Sojasaucen können ähnlich aussehen. Wie groß ist der Unterschied auf deinem Teller?','Etiketten vergleichen','#etikett'],
  etikett:['Vergleiche beim Sesam-Ingwer-Tofu, wie viel Salz die Sauce zur ganzen Mahlzeit beiträgt.','Zum Rezept','#kochbuch/sesam'],
- start:['Welche Hauptzutaten passen zu deiner Mahlzeit? Probiere eigene Ziele aus oder gewichte Eiweiß, Klima und Preis.','Zutaten auswählen','@role'],
+ start:['Wie verändert sich die Auswahl, wenn dir etwa der Preis wichtiger ist?','Schwerpunkte vergleichen','@profiles'],
  abnehmen:['Wähle ein Getränk und trage deine übliche Menge ein. Wie viel ändert sich durch den Wechsel zu Wasser?','Getränk auswählen','#abnehmen/getraenk'],
  visualisierungen:['Welche Zutaten liefern viel Eiweiß für wenig Geld? Ändere die Portionsgröße und beobachte die Preise.','Preis und Eiweiß vergleichen','#visualisierungen/preis-protein'],
  ernaehrung:['Vergleiche zwei Brotbeläge. Wie viel Salz und gesättigte Fette liefert jeder davon?','Brotbeläge vergleichen','#visualisierungen/belag'],
@@ -5836,7 +5747,7 @@ for(const id of ['portions','items','priceList','dishPrices','budgetResult','eco
 choose('[data-remember]',e=>toggleMemory(e.target.checked));
 memoryReady=true;memoryUI();
 /* Erweiterungen */
-portionInputs();setW('Balance',false);heat();chain();french();season();journey();budget();route();
+portionInputs();setW('Balance');heat();chain();french();season();journey();budget();route();
 
 })();
 

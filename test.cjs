@@ -13,8 +13,8 @@ for(const id of ['diet','group']){
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
 assert.match(html,/<select id="wdFactor">[^]*?<option value="7700" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
-assert.match(html,/<summary id="choiceExplanation">Wie wird verglichen\?/);
-assert.match(html,/id="weightMethod" hidden>[^]*?Reihenfolge der anderen ändern/);
+assert.match(html,/id="focusHint">„Balance“ ist meine Voreinstellung/);
+assert.match(html,/<summary>Wie entsteht die Reihenfolge\?[^]*?Reihenfolge der anderen ändern/);
 for (const name of ['Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
  'Was bedeuten die fünf Werte?',
  'Weitere Nährwerte und Umweltwirkungen', 'Was steckt in den Zahlen?', 'Übliche Mengen und Proteinqualität',
@@ -46,7 +46,7 @@ assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dun
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
-const defaultValues={choiceMode:'limits',limitP:'20',limitC:'300',wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPairScale:1,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'all',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPairScale:1,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'all',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -68,10 +68,9 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.equal(heatTone('ca'),'more');assert.equal(heatTone('s'),'less');assert.equal(heatTone('e'),'neutral');
  assert.ok($('nutrientTable').innerHTML.includes('EPA und DHA'));
  assert.match($('nutrientTable').innerHTML,/dailyPart/);
- assert.equal(inLimitMode(),true);
- assert.match($('winners').innerHTML,/choiceFacts/);
- assert.equal(board.front.length,3);
- assert.deepEqual(board.front.map(x=>short(x.f)),['Seitan','Taifun Räuchertofu','Tempeh']);
+ assert.deepEqual(goals.map((k,i)=>+$('w'+i).value),profile.Balance);
+ assert.match($('winners').innerHTML,/dailyPart/);
+ assert.equal(board.front[0].f.id,6);
  assert.match(dailyPart('s',3),/>50 %</);
  assert.match(dailyPart('b',30),/>100 %</);
  assert.match(dailyPart('s',9),/>150 %</);
@@ -368,15 +367,14 @@ assert.equal(climateText(1104),'≈ 1.100');assert.equal(climateText(0),'0');ass
 assert.equal(climateText(.0048),'≈ 0,0048');
 for(const role of Object.keys(portions)){
  const fs=listRole(role);
- for(const p of [null,0,20])for(const c of [null,0,300])for(const direct of [false,true]){
-  const choices=matchPortions(fs,{p,c},direct);
-  const all=[...choices.front,...choices.rest,...choices.missing].map(x=>x.f.id);
+ for(const weights of Object.values(profile))for(const direct of [false,true]){
+  const choices=pareto(fs,weights,direct);
+  const all=[...choices.valid,...choices.missing].map(x=>x.f.id);
   assert.equal(fs.length,all.length);
   assert.equal(new Set(all).size,fs.length);
   for(const f of fs){
-   const unknown=c!=null&&(f.c==null||direct&&!!f.proxy);
+   const unknown=goals.some((key,i)=>weights[i]>0&&(calc(f,key)==null||key==='c'&&direct&&!!f.proxy));
    assert.equal(choices.missing.some(x=>x.f.id===f.id),unknown);
-   assert.equal(choices.front.some(x=>x.f.id===f.id),!unknown&&(p==null||calc(f,'p')>=p)&&(c==null||calc(f,'c')<=c));
   }
  }
 }

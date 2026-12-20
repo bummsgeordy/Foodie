@@ -1453,25 +1453,13 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 .nutrientContext{display:flex;flex-wrap:wrap;gap:.32rem 1.25rem;font-size:.92rem;line-height:1.45;color:#43525d;margin:.55rem 0 .75rem;overflow-wrap:anywhere}
 .nutrientContext a{text-decoration:underline;text-underline-offset:.14em;color:#075b50}
 
-/* Zutaten finden. Die Übersicht und die optionale Gewichtung teilen sich dieselbe Auswahl. */
+/* Zutaten finden. Die Gewichtung startet mit dem Schwerpunkt Balance. */
 #choiceSettings,#picks{scroll-margin-top:var(--food-header-height,9rem)}
-.choiceFields,.choiceBasics,.choiceSwitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.choiceBasics{grid-template-columns:minmax(0,1fr)}
+.choiceBasics{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 #start .choiceBasics select{width:100%;text-overflow:ellipsis}
-#start .choiceSwitch{margin:16px 0 12px;border-bottom:1px solid var(--line);gap:0}
-#start .choiceSwitch button{padding:7px 3px;border:0;border-bottom:3px solid transparent;border-radius:0;color:#465865;min-height:44px;background:transparent;font-size:1rem}
-#start .choiceSwitch button[aria-pressed=true]{color:#065c4f;border-color:#096557;background:#f0f7f5}
-.choiceFields label{font-size:.92rem}
-.choiceFields label span{display:flex;border:1px solid #b6c8c8;align-items:center;margin-top:5px;border-radius:9px;padding-right:9px;background:#fff}
-.choiceFields label span:focus-within{outline:2px solid #096557;outline-offset:2px}
-#start .choiceFields input{appearance:textfield;-moz-appearance:textfield;min-width:0;width:100%;min-height:44px;font-size:1rem;margin:0;padding:7px;border:0;outline:none;background:none}
-#start .choiceFields input::-webkit-inner-spin-button,#start .choiceFields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.choiceFields b{font-size:.85rem;white-space:nowrap;color:#526373}
-.choiceClear,.choiceTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.choiceClear .fine{margin:0;font-size:.87rem}
-#start .choiceClear button,#changeLimits{min-height:44px;font-size:.89rem;white-space:nowrap}
-#start #weightedSetup .fine{margin:0 0 10px}
-#start #noRating .fold,#start #otherChoices .fold{margin:.5rem 0}
+.choiceTitle{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#changeFocus{min-height:44px;font-size:.89rem;white-space:nowrap}
+#start #noRating .fold{margin:.5rem 0}
 #start .choiceRow{padding:.75rem 0;border-top:1px solid var(--line);margin:0}
 #start .choiceTitle{justify-content:flex-start}
 #start .choiceTitle .nameBtn,.gapList .nameBtn{min-height:40px;font-size:1.04rem;overflow-wrap:anywhere;white-space:normal;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#a6c4be}
@@ -1485,7 +1473,7 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 #start #gaps{line-height:1.55;margin-bottom:12px}
 #start #noRating .choiceRow{padding-block:.45rem}
 #start .picks,#start .settings{container-type:inline-size}
-#start #changeLimits{display:none}
+#start #changeFocus{display:none}
 #start #compactChoice .compactLabel{flex-wrap:wrap;font-size:.91rem}
 .gapList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px 14px}
 @container(max-width:440px){
@@ -1499,15 +1487,11 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 @container(max-width:298px){
  #start .choiceTitle .thumb{display:none}
  #start .choiceFacts{grid-template-columns:.94fr 1.48fr .76fr}
- #start .choiceClear{gap:4px}
- #start .choiceFields b{font-size:.78rem}
 }
 @media(min-width:480px) and (max-width:720px){.choiceBasics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
- #start #changeLimits{display:block}
- #start #picks>.row:has(#viewP[hidden]){display:flex}
+ #start #changeFocus{display:block}
  #start #roleMass{margin:5px 0 0}
- #start .choiceSwitch{margin:9px 0}
  #start #compactChoice{margin-top:5px}
  #start .choiceBasics{gap:7px}
  #start .choiceBasics select{font-size:1rem;min-height:44px}
@@ -1516,14 +1500,15 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 #start #profiles button{min-height:44px}
 #start #profiles button[aria-pressed=false]{background:white;color:#314750;border-color:#cdd7dc}
 #start #profiles button[aria-pressed=true]{background:#085b4e;color:white;border-color:#085b4e}
-#start .choiceSwitch button{border-radius:0}
-#start .choiceSwitch button:focus-visible,#start #profiles button:focus-visible{outline-offset:2px;outline:2px solid #096557}
+#start #profiles button:focus-visible{outline-offset:2px;outline:2px solid #096557}
 @media(max-width:740px){
  #start .hero .oneLine{margin:4px 0}
- #start .choiceSwitch button{font-size:.92rem}
  #start .choiceRow .nameBtn{min-height:44px}
 }
-#start .choiceSwitch button,#start #profiles button{transition:none}
+#start #profiles button{transition:none}
+
+#start #focusTitle{margin:1rem 0 .4rem;font-size:1.13rem}
+#start #focusHint{margin:0 0 .7rem;line-height:1.45}
 /* Diagramme, Rechenbeispiele und Rückwege */
 #vxTopic,#vxTitle{display:none}
 #visualisierungen .vxbox{border:none;margin-top:0;padding:0;gap:16px 30px}

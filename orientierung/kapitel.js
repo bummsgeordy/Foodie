@@ -441,7 +441,7 @@ const gruppen={
     [
      "start",
      "Zutaten finden",
-     "Sieh, welche Zutaten zu deinen Zielen für Eiweiß und Klima passen und wie viel eine Portion kostet."
+     "Wähle deinen Schwerpunkt und vergleiche Zutaten nach Nährwerten, Klima und Preis."
     ]
    ]
   ],

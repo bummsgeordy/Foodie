@@ -67,7 +67,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 Alle 119 Lebensmittel haben einen geschätzten Grundpreis. Die Recherche vom **12. und 13. Dezember 2026** umfasst EDEKA24, Marktangebote über Wolt, ergänzende Shops, drei Preismeldungen und einen zurückliegenden Aktionspreis. 20 gegarte Produkte beziehen sich auf die jeweilige Ausgangsware. Die Preisquellen zeigen Packungsgröße und Rechenweg. Bei Lieferdiensten sind Aufschläge möglich. Die Beispiele bilden keinen Marktdurchschnitt ab.
 
-Wähle in der Zutatensuche „Schwerpunkte“ und dann „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Grundpreise gelten in allen Ansichten. Auf Wunsch merkt sich der Browser die Eingaben. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
+Wähle in der Zutatensuche unter „Schwerpunkte“ das Profil „Preis“ für die günstigste Portion oder vergleiche unter „Alle Daten → Preise“ die Kosten je 10 g Protein. Deine Grundpreise gelten in allen Ansichten. Auf Wunsch merkt sich der Browser die Eingaben. Unter „Preise“ lassen sich einzelne Grundpreise oder alle Änderungen zurücksetzen.
 
 ## Fünf Gerichte, drei Ernährungsweisen
 
@@ -77,18 +77,18 @@ Jedes Gericht gibt es vegetarisch, vegan und omnivor. Vergleiche übliche Portio
 
 [Fleisch und Fisch nach Zubereitung](https://foodie.engert.me/grundlagen-fleisch-fisch.html) enthält 28 Datensätze zu elf Lebensmitteln mit Portionsbeispielen. Wähle Rohware oder eine im BLS verfügbare Zubereitung. Für die Umweltbilanz einer gegarten Portion benötigst du das Gewicht derselben Portion vor dem Garen.
 
-Die Zutatensuche öffnet sich mit vegetarischen Hauptzutaten. „Eigene Ziele“ zeigt passende Portionen alphabetisch. Die 20 g Eiweiß und 300 g CO₂e sind ein veränderbares Beispiel. Leere ein Feld, wenn du dafür keine Grenze setzen möchtest. Andere Gruppen starten ohne Vorgaben. Unter „Ernährungsweise“ stehen auch „Vegan“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
+Die Zutatensuche startet mit vegetarischen Hauptzutaten und „Balance“ als persönlicher Voreinstellung. Unter „Ernährungsweise“ stehen auch „Vegan“ und „Alle · mit Fleisch & Fisch“ zur Wahl. In „Alle Daten“ sind alle Lebensmittel frei zugänglich.
 
 ## Vergleiche lesen
 
 Der [Nährstoffvergleich](https://foodie.engert.me/grundlagen.html) beginnt mit allen sechs Wertgruppen. Sprunglinks führen direkt zur gesuchten Tabelle. Über „Reduzierte Übersicht“ lässt sich eine einzelne Gruppe wählen. Die Heatmap zeigt mit Grün und ↑, wo mehr meist günstig ist, mit Rost und ↓, wo weniger meist günstig ist. Grau zeigt die Menge ohne Wertung. Vergleiche die Farbstärke innerhalb einer Spalte. Die Prozentzahlen beziehen sich auf den Tag. Für Ballaststoffe sind 30 g ein Mindestwert, für Salz sind 6 g ein oberer Orientierungswert. Bei gesättigten Fetten entsprechen 10 % der Tagesenergie etwa 22,2 g bei 2.000 kcal. Die [Tagesenergie](https://foodie.engert.me/vergleichen-mahlzeit.html#tagesziel) ist ein veränderbares Beispiel.
 
-Unter „Schwerpunkte“ gibt es weiterhin eine gewichtete Reihenfolge. Sie hängt von der aktuellen Auswahl ab. „Balance“ berücksichtigt Eiweiß, Klima, Ballaststoffe, Salz, gesättigte Fette und Preis. „Herz & Blutdruck“ betont Ballaststoffe, Salz und gesättigte Fette. „Nur Nährwerte“ lässt Klima und Preis außen vor.
+Der gewählte Schwerpunkt und die verglichenen Zutaten bestimmen die Reihenfolge. „Balance“ berücksichtigt Eiweiß, Klima, Ballaststoffe, Salz, gesättigte Fette und Preis. „Herz & Blutdruck“ betont Ballaststoffe, Salz und gesättigte Fette. „Nur Nährwerte“ lässt Klima und Preis außen vor.
 
 ## Schnell einsteigen
 
-1. Wähle in der [Zutatensuche](https://foodie.engert.me/vergleichen.html) den Verwendungszweck, z. B. „Hauptzutaten“. Probiere die eigenen Ziele aus oder ändere unter „Schwerpunkte“ das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
-2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Im Modus „Schwerpunkte“ enthält die Kurzliste bis zu drei gute Kompromisse. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
+1. Wähle in der [Zutatensuche](https://foodie.engert.me/vergleichen.html) den Verwendungszweck, z. B. „Hauptzutaten“. Ändere unter „Schwerpunkte“ das Profil von „Protein“ zu „Klima“. Auf dem Smartphone öffnet „Gewichte anpassen“ die Regler. Die Regler zeigen die Gewichtung als Prozentanteile. Bei Null scheidet das Kriterium aus.
+2. Öffne „Filter, Preise & Portionen“. Vergleiche die eigenen Mengen und bei Bedarf die Grundpreise vom Regal. Die Kurzliste enthält bis zu drei gute Kompromisse. „Alle im Vergleich“ zeigt auch die übrigen bewertbaren Portionen, „ohne Wertung“ erklärt Lücken.
 3. Mit **Alle Nährwerte meiner Auswahl vergleichen** siehst du die Zutaten der aktuellen Gruppe einschließlich derjenigen mit Datenlücken. Per Klick auf den Namen öffnest du die Details. **Zur Mahlzeit** übernimmt die angezeigte Menge. Unter der Mahlzeit kannst du zusätzliche Nährstoffe und das Aminosäuremuster aufklappen. Probiere dafür das Apfelmüsli aus.
 4. Probiere einen [Austausch](https://foodie.engert.me/vergleichen-austausch.html). Die Jahresbilanz rechnet mit derselben Häufigkeit über 52 Wochen. Ändere die Häufigkeit und prüfe dabei auch Salz und Calcium.
 

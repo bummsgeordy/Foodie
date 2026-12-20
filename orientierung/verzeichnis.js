@@ -304,7 +304,7 @@ const terms={
  "klein": "Eine Zutat schrittweise tauschen Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat",
  "ersatz": "Welche Nährstoffe ändern sich beim Tausch? Milch ersetzen Vitamin B12 Jod Calcium Eisen",
  "tausch": "Zwei Zutaten direkt vergleichen Austausch Preis",
- "start": "Passende Zutaten finden Lebensmittel Filter Protein Eiweiß Klima Ziel Preis Gewichten Rangliste",
+ "start": "Passende Zutaten finden Lebensmittel Filter Protein Eiweiß Klima Ziel Preis Gewichten Rangliste Balance Schwerpunkte",
  "vergleich": "Gleich viel Eiweiß vergleichen Proteinvergleich",
  "portionen": "Gleiche Portionen vergleichen Umweltwert",
  "teller": "Eine Mahlzeit zusammenstellen Tagesziel",
