@@ -7,7 +7,80 @@ const startLabel=w=>w.start?'Start nach '+w.start+'\u00a0Min.':'Sofort starten';
 const durationLabel=w=>'Dauer '+w.duration+'\u00a0Min.';
 const timeRange=w=>startLabel(w)+' · '+durationLabel(w);
 const work=$('work');
+// Die Schaltfläche nennt die Zutaten bereits im zugänglichen Namen.
+// Die zusätzliche, rein visuelle Vorschau folgt der Maus oder dem Tastaturfokus.
+const preview=$('preview');
+let previewTimer,previewCard;
+function hidePreview(){
+ clearTimeout(previewTimer);
+ previewCard=null;
+ preview.hidden=true;
+}
+function showPreview(card){
+ hidePreview();
+ const n=recipe[+card.dataset.task];
+ const rect=card.getBoundingClientRect();
+ if(!rect.width||sheet.open||stove.open)return;
+ previewCard=card;
+ const rows=n.add.map(row=>`<li><span>${safe(titleOf(row))}</span><b>${displayQty(row)}</b></li>`);
+ const prior=n.in.map(key=>dishKey(recipe,key).title);
+ preview.innerHTML=`<div>${art(n.icon)}<span><strong>${safe(n.title)}</strong><small>${timeRange(windows[+card.dataset.task])}</small></span></div>
+  ${rows.length?`<p>Für ${portions()}</p><ul>${rows.join('')}</ul>`:`<p>${safe(n.short||n.text)}</p>`}
+  ${prior.length?`<small>Vorher · ${safe(prior.join(' · '))}</small>`:''}`;
+ preview.hidden=false;
+ preview.style.borderTopColor=getComputedStyle(card).borderLeftColor;
+ preview.scrollTop=0;
+ const {width,height}=preview.getBoundingClientRect();
+ // Zuerst neben der Karte, sonst in die größte freie Fläche am Schritt.
+ const gap=8,maxX=document.documentElement.clientWidth-width-gap;
+ const topBar=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||0)+$('jump').offsetHeight;
+ const minY=innerHeight>=height+topBar+80?topBar+gap:gap;
+ const maxY=Math.max(minY,innerHeight-height-(minY>gap?68:gap));
+ const x=rect.left+(rect.width-width)/2,y=rect.top+(rect.height-height)/2;
+ const others=[...work.querySelectorAll('[data-task]')].filter(el=>el!==card).map(el=>el.getBoundingClientRect());
+ const area=work.getBoundingClientRect();
+ const positions=[[rect.right+gap,y],[rect.left-gap-width,y],[x,rect.top-gap-height],[x,rect.bottom+gap],
+  [area.right+gap,y],[area.left-width-gap,y]];
+ const overlap=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
+ const places=positions.map(([a,b])=>{
+  const left=Math.max(gap,Math.min(maxX,a)),top=Math.max(minY,Math.min(maxY,b));
+  const covered=r=>overlap(left,left+width,r.left,r.right)*overlap(top,top+height,r.top,r.bottom);
+  return {left,top,score:covered(rect)*100+others.reduce((sum,r)=>sum+covered(r),0)};
+ });
+ const best=places.sort((a,b)=>a.score-b.score)[0];
+ preview.style.left=best.left+'px';
+ preview.style.top=best.top+'px';
+}
+function leavePreview(){
+ clearTimeout(previewTimer);
+ previewTimer=setTimeout(hidePreview,140);
+}
+preview.onpointerenter=()=>clearTimeout(previewTimer);
+preview.onpointerleave=leavePreview;
+work.addEventListener('pointerover',e=>{
+ if(e.pointerType!=='mouse')return;
+ const card=e.target.closest('button[data-task]');
+ if(!card||card.contains(e.relatedTarget))return;
+ clearTimeout(previewTimer);
+ if(card===previewCard)return;
+ hidePreview();
+ previewTimer=setTimeout(()=>showPreview(card),200);
+});
+work.addEventListener('pointerout',e=>{
+ const card=e.target.closest('button[data-task]');
+ if(e.pointerType==='mouse'&&card&&!card.contains(e.relatedTarget))leavePreview();
+});
+work.addEventListener('focusin',e=>{
+ if(e.target.matches('button[data-task]:focus-visible'))requestAnimationFrame(()=>{
+  if(document.activeElement===e.target)showPreview(e.target);
+ });
+});
+work.addEventListener('focusout',hidePreview);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePreview()});
+window.addEventListener('scroll',hidePreview,{passive:true});
+window.addEventListener('resize',hidePreview);
 work.onclick=e=>{
+ hidePreview();
  const b=e.target.closest('button[data-task]');
  if(b)editAmounts(recipe[+b.dataset.task].key);
 };
@@ -35,6 +108,7 @@ function planColumns(){
 }
 
 function drawPlan(){
+ hidePreview();
  workflow=cookPlan();
  windows=recipeWindows(dish,recipe,workflow);
  const values=totals(recipe,metric),goal=goals[metric];

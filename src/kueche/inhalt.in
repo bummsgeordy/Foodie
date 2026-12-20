@@ -1,4 +1,5 @@
 <div id="kitchen">
+<div id="kb-preview" hidden aria-hidden="true"></div>
 @@ART
 <div id="kb-index">
 <p class="kbLead">Passe Zutaten an und koche Schritt für Schritt. Nährwerte und Preise sind Schätzungen pro Portion.</p>
@@ -57,9 +58,13 @@
  <section id="kb-choices" aria-label="Varianten vergleichen"></section>
  <section id="kb-basket" class="kbShopping" aria-labelledby="kb-ingredientsTitle">
   <div class="graphHead"><h2 id="kb-ingredientsTitle" tabindex="-1"></h2><button id="kb-all" aria-haspopup="dialog">Zutaten anpassen</button></div>
-  <p class="hint">Hake ab, was du für dieses Rezept schon hast. Ändert sich eine Menge, wird der Haken dafür entfernt.</p>
+  <div id="kb-ingredientMode" role="group" aria-label="Zutaten ordnen">
+   <button type="button" aria-controls="kb-ingredients" data-ingredients="steps" aria-pressed="true">Nach Zubereitung</button>
+   <button type="button" aria-controls="kb-ingredients" data-ingredients="shopping" aria-pressed="false">Einkaufsliste</button>
+  </div>
+  <p class="hint" id="kb-ingredientHint"></p>
   <div class="kbShoppingStatus"><span id="kb-openCount" role="status"></span><button type="button" id="kb-onlyOpen" aria-pressed="false" aria-controls="kb-ingredients">Nur offene</button></div>
-  <ul id="kb-ingredients"></ul>
+  <div id="kb-ingredients"></div>
  </section>
 </div>
 <section id="kb-goal" aria-label="Wert und Ziel">

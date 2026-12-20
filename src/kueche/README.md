@@ -19,6 +19,12 @@ Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Un
 - Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Zeitplan, Varianten, Zutaten, Bilanz und Anleitung. Über dem Zeitplan kannst du die Anzeige zwischen Nährwerten, Kosten und Klima wechseln. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
 - Der Kochmodus zeigt zuerst Zutaten und Anleitung. Ein Schritt kann auch ohne Timer beginnen. Der Timer zählt nur die dafür vorgesehene Zeit. Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
 
+### Zutaten nach Zubereitung und Einkauf
+
+- Unter „Nach Zubereitung“ steht die Menge je Bestandteil. „Einkaufsliste“ bündelt die Mengen nach Lebensmittel und zeigt bei gemeinsam genutzten Zutaten die Aufteilung und gegebenenfalls den offenen Rest. Beide Ansichten teilen sich die Haken. Ändert sich eine Teilmenge, wird sie erneut als offen behandelt.
+- `zutaten.js` folgt der Reihenfolge des Zeitplans. `ingredientSections` verbindet bei Bedarf mehrere Schritte eines Rezeptes zu einer Gruppe. Ein geänderter Zeitplan oder eine neue Variante muss die Zuordnung der Zutaten beibehalten.
+- Im Zeitplan öffnen Maus und Tastaturfokus eine Vorschau für den jeweiligen Arbeitsschritt. Escape schließt sie. Klick, Enter und Fingertipp führen direkt zur ausführlichen Anleitung mit anpassbaren Mengen.
+
 ## Varianten und Vergleich
 
 - In `varianten.js` stehen die Alternativen pro Rezept und die Änderungen an Anleitung, Garzeit und Allergenen. Gruppen beziehen sich auf die ursprünglichen Zutaten im selben Schritt. Separat hinzugefügte Lebensmittel bleiben unverändert. Ein einzelner Tausch behält das aktuelle Gewicht pro Portion bei. Der Reis-Quinoa-Mix teilt die Trockenmenge beim Wechsel je zur Hälfte auf.

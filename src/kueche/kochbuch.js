@@ -179,7 +179,7 @@ function showCooking(){
  trackTimers();
 }
 const sheet=$('sheet'),stove=$('stove');
-const initial=r=>({recipe:clone(r.nodes),serves:2,overrides:{},onlyOpen:false,checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
+const initial=r=>({recipe:clone(r.nodes),serves:2,overrides:{},shopping:false,onlyOpen:false,checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
 function save(){
  if(session)Object.assign(session,{recipe,serves,overrides,step:chosenStep});
 }
@@ -227,6 +227,7 @@ window.cookListOffset=state=>{
  return card?scrollY+card.getBoundingClientRect().top-state.top:null;
 };
 window.cookVisit=(id,part)=>{
+ hidePreview();
  save();
  if($('picker').open)$('picker').close();
  if(sheet.open)sheet.close();
@@ -352,47 +353,7 @@ function drawGoal(){
 /*Varianten*/
 const ingredientsText=n=>n.add.map(row=>displayQty(row)+' '+titleOf(row)).join(' · ');
 /*Zeitplan*/
-function drawIngredients(){
- // Eine Zeile pro Lebensmittel. Die Teilmengen erst nach dem Addieren runden.
- const groups=new Map();
- for(const row of recipe.flatMap(n=>n.add)){
-  const [id]=row;
-  if(!groups.has(id))groups.set(id,[]);
-  groups.get(id).push(row);
- }
- $('ingredientsTitle').textContent='Zutaten für '+portions();
- for(const id of session.checked.keys())if(!groups.has(id))session.checked.delete(id);
- $('ingredients').innerHTML=[...groups].map(([id,rows])=>{
-  const total=displayQty([id,rows.reduce((sum,row)=>sum+row[1],0)]);
-  if(session.checked.get(id)!==total)session.checked.delete(id);
-  const parts=rows.length>1?`<small>${rows.map(displayQty).join(' + ')}</small>`:'';
-  return `<li><label><input type="checkbox" data-food="${id}" value="${total}" ${session.checked.has(id)?'checked':''}>
-   <span>${safe(titleOf(rows[0]))}</span> <b>${total}</b>${parts}</label></li>`;
- }).join('');
- updateShopping();
-}
-function updateShopping(){
- const items=[...$('ingredients').children];
- const open=items.length-session.checked.size;
- $('openCount').textContent=open?open+' von '+items.length+' noch offen':'Alle Zutaten abgehakt';
- $('onlyOpen').setAttribute('aria-pressed',String(!!session.onlyOpen));
- for(const item of items)item.hidden=!!session.onlyOpen&&item.querySelector('input').checked;
-}
-$('onlyOpen').onclick=()=>{
- session.onlyOpen=!session.onlyOpen;
- updateShopping();
-};
-$('ingredients').onchange=({target:box})=>{
- const id=box.dataset.food;
- const refocus=session.onlyOpen&&document.activeElement===box;
- const index=refocus?[...$('ingredients').querySelectorAll('li:not([hidden]) input')].indexOf(box):0;
- if(box.checked)session.checked.set(id,box.value);else session.checked.delete(id);
- updateShopping();
- if(refocus){
-  const remaining=$('ingredients').querySelectorAll('li:not([hidden]) input');
-  (remaining[index]||remaining[index-1]||$('onlyOpen')).focus({preventScroll:true});
- }
-};
+/*Zutaten*/
 
 // Die kompakte Sprungzeile bezieht sich nur auf dieses Rezept und ergänzt den Seitenkopf.
 const sections=[...$('jump').children];

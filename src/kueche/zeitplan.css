@@ -121,3 +121,16 @@
  #kitchen #kb-planUnit{font-size:.76rem}
 }
 #kitchen .kbTask:hover:not(:disabled){text-decoration:none}
+
+#kitchen #kb-preview{position:fixed;z-index:90;top:0;left:0;max-height:calc(100vh - 16px);overflow:auto;
+ width:min(19rem,100vw - 16px);padding:13px 15px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);
+ border-radius:11px;box-shadow:0 6px 24px #172f3930;color:var(--copy);font-size:.94rem;line-height:1.35;overflow-wrap:anywhere}
+#kitchen #kb-preview div{display:flex;align-items:center;gap:10px}
+#kitchen #kb-preview .art{width:44px;flex-shrink:0}
+#kitchen #kb-preview strong{display:block;font-size:1.05rem}
+#kitchen #kb-preview small{display:block;margin-top:3px}
+#kitchen #kb-preview p{margin:10px 0 0}
+#kitchen #kb-preview ul{margin:5px 0 0;list-style:none;padding:0}
+#kitchen #kb-preview li{display:flex;justify-content:space-between;gap:10px;margin:0;padding:5px 0;border-top:1px solid var(--line)}
+#kitchen #kb-preview b{color:var(--ink);flex:none}
+@media print{#kitchen #kb-preview{display:none!important}}

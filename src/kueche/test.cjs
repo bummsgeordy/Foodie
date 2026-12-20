@@ -57,6 +57,7 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
   check('Quellen','#kb-template,#kb-template li,#kb-origin,#kb-readProof');
   if(!el('template').querySelector('a[href^="https://"]'))bad.push([url,'Rezeptbeleg']);
   el('proof').open=false;
+  check('Zutaten','#kb-ingredients,#kb-ingredients li,.kbIngredientGroup,.kbIngredientGroup h3,#kb-ingredientMode');
   check('Anleitung','#kb-classic,#kb-directions li,#kb-jump,#kb-jump button');
   const area=el('work').getBoundingClientRect();
   const links=[...el('edges').querySelectorAll('g[data-to]')];
@@ -211,7 +212,9 @@ const jump=async part=>{
 };
 await jump('classic');await tap('#kb-toPlan');await jump('basket');await tap('#kb-ingredients input');await tap('#kb-onlyOpen');
 assert.equal(await p.locator('#kb-ingredients li[hidden]').count(),1);
-await check('#kb-openCount',/11 von 12/);
+await check('#kb-openCount',/12 von 13/);
+await tap('[data-ingredients="shopping"]');await check('#kb-openCount',/11 von 12/);
+await tap('[data-ingredients="steps"]');
 await jump('goal');await tap('#kb-metric [data-metric="protein"]');await jump('steps');await check('#kb-scope',/Eiweiß/);
 await jump('choices');await jump('basket');await tap('#kb-onlyOpen');await tap('#kb-ingredients input');
 await tap('#kb-cook');await tap('#kb-start');await tap('#kb-exit');await tap('#kb-page .kbTools a');
@@ -305,6 +308,37 @@ await tap('#kb-running [data-pause="0"]');await check('#kb-running [data-sec="0"
 await tap('#kb-running [data-stop="0"]');assert.equal(await p.locator('.kbTimer').count(),1);
 await tap('#kb-exit');
  }
+ // Desktop mit Maus und Tastatur, ohne Touch-Emulation.
+ const desktop=await browser.newPage({viewport:{width:1344,height:968},locale:'de-DE'});
+ desktop.setDefaultTimeout(5000);
+ desktop.on('pageerror',err=>errors.push(err.message));
+ await desktop.goto(new URL('alltag-kochbuch.html#sesam',root).href,{timeout:35000});
+ const sauce=desktop.locator('#kb-node-sauce'),preview=desktop.locator('#kb-preview');
+ await sauce.evaluate(b=>b.scrollIntoView({block:'center'}));
+ await desktop.waitForTimeout(200);
+ await sauce.hover();
+ await preview.waitFor();
+ assert.equal(await preview.locator('li').count(),7);
+ assert.match(await preview.innerText(),/3\s*g/);
+ const covered=await preview.evaluate(tooltip=>{
+  const r=tooltip.getBoundingClientRect();
+  return [...document.querySelectorAll('#kb-work .kbTask')].some(card=>{
+   const t=card.getBoundingClientRect();
+   return r.right>t.left&&r.left<t.right&&r.bottom>t.top&&r.top<t.bottom;
+  });
+ });
+ assert(!covered,'Freie Fläche neben dem Zeitplan nutzen');
+ await desktop.keyboard.press('Escape');
+ assert(!await preview.isVisible());
+ await desktop.mouse.move(20,250);
+ await desktop.locator('#kb-node-tofu').focus();
+ await desktop.keyboard.press(engine==='webkit'?'Alt+Tab':'Tab');
+ await preview.waitFor();
+ assert.match(await preview.innerText(),/Sauce rühren/);
+ await desktop.keyboard.press('Enter');
+ await desktop.locator('#kb-sheet').waitFor();
+ assert(!await preview.isVisible());
+ await desktop.close();
  assert.deepEqual(errors,[]);
  console.log(engine,'OK');
  }finally{await browser.close()}

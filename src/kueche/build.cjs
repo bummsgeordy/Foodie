@@ -54,4 +54,4 @@ for(const recipe of recipes){
  }
 }
 const data=JSON.stringify({recipes,more}).replaceAll('<','\\u003c');
-module.exports={html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};
+module.exports={html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};

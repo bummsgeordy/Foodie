@@ -2324,7 +2324,15 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-origin a{font-weight:600}
 #kitchen .kbShopping .graphHead{margin:18px 0 3px;padding-top:7px;border-top:1px solid var(--line);gap:0 10px;flex-wrap:wrap}
 #kitchen #kb-ingredientsTitle{scroll-margin-top:14px}
-#kitchen #kb-ingredients{list-style:none;padding:0;margin:3px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));column-gap:28px}
+#kitchen #kb-ingredientMode{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:3px 0 9px}
+#kitchen #kb-ingredientMode button{border-radius:0;flex:1;font-size:.95rem;color:var(--copy);border-bottom:3px solid transparent;line-height:1.2}
+#kitchen #kb-ingredientMode [aria-pressed=true]{color:var(--green);border-bottom-color:currentColor}
+#kitchen #kb-ingredients{margin:8px 0 12px;columns:2 17rem;column-gap:28px}
+#kitchen #kb-ingredients ul{list-style:none;margin:0;padding:0}
+#kitchen .kbIngredientGroup{display:inline-block;vertical-align:top;break-inside:avoid;width:100%;margin:0;padding:0 0 17px}
+#kitchen .kbIngredientGroup h3{display:flex;align-items:center;gap:9px;margin:0;background:var(--pale);border-radius:8px;padding:5px 8px;overflow-wrap:anywhere}
+#kitchen .kbIngredientGroup h3 .art{width:37px;height:31px;flex:none}
+#kitchen #kb-ingredients [data-left]{display:block;margin:0 0 4px;color:var(--green)}
 #kitchen #kb-ingredients li{margin:0;padding:0;min-width:0;border-bottom:1px solid var(--line);break-inside:avoid}
 #kitchen #kb-ingredients label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;cursor:pointer;min-height:46px;padding:8px 0;margin:0;font-size:.97rem;overflow-wrap:anywhere;line-height:1.35}
 #kitchen #kb-ingredients input{appearance:auto;width:20px;height:20px;min-height:0;accent-color:var(--green);cursor:pointer;margin:0}
@@ -2569,6 +2577,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media print{
  #kitchen #kb-jump,#kitchen #kb-readout,#kitchen #kb-showVariants,#kitchen .kbShoppingStatus{display:none}
  #kitchen #kb-ingredients li[hidden]{display:list-item!important}
+ #kitchen #kb-ingredientMode{display:none}
+ #kitchen .kbIngredientGroup[hidden]{display:inline-block!important}
 }
 
 /* Die Auswahl bleibt auf dem Handy während des Ablaufs am oberen Rand. */
@@ -2762,6 +2772,19 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-planUnit{font-size:.76rem}
 }
 #kitchen .kbTask:hover:not(:disabled){text-decoration:none}
+
+#kitchen #kb-preview{position:fixed;z-index:90;top:0;left:0;max-height:calc(100vh - 16px);overflow:auto;
+ width:min(19rem,100vw - 16px);padding:13px 15px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--green);
+ border-radius:11px;box-shadow:0 6px 24px #172f3930;color:var(--copy);font-size:.94rem;line-height:1.35;overflow-wrap:anywhere}
+#kitchen #kb-preview div{display:flex;align-items:center;gap:10px}
+#kitchen #kb-preview .art{width:44px;flex-shrink:0}
+#kitchen #kb-preview strong{display:block;font-size:1.05rem}
+#kitchen #kb-preview small{display:block;margin-top:3px}
+#kitchen #kb-preview p{margin:10px 0 0}
+#kitchen #kb-preview ul{margin:5px 0 0;list-style:none;padding:0}
+#kitchen #kb-preview li{display:flex;justify-content:space-between;gap:10px;margin:0;padding:5px 0;border-top:1px solid var(--line)}
+#kitchen #kb-preview b{color:var(--ink);flex:none}
+@media print{#kitchen #kb-preview{display:none!important}}
 #kitchen #kb-climate{grid-column:1/-1;min-width:0}
 #kitchen #kb-climate>button{font-size:.87rem;font-weight:600}
 #kitchen .kbCarbon{margin:0;padding:10px 0 0;border-top:1px solid #cadfd6;font-size:.88rem;line-height:1.28}
