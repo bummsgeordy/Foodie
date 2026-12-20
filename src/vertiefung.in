@@ -7,6 +7,7 @@
 <div id="foodMetrics" class="pickRow" role="group" aria-label="Nährstoff auswählen"></div>
 <div class="measureHeading"><h3 id="foodHeading"></h3><div id="foodScales" class="pickRow" role="group" aria-label="Bezugsmenge"></div></div>
 <p class="fine" id="foodBasis"></p>
+<div id="foodContext"></div>
 <div id="foodExamples" aria-live="polite"></div>
 <button type="button" class="link" id="foodShow" aria-expanded="false" aria-controls="foodExamples"></button>
 <h2 id="foodRoutesTitle">Bei Foodie weiterlesen</h2>

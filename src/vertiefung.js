@@ -110,6 +110,7 @@
    return `<div class="foodLine">${chip(f,short(f),m)}<small>${m} ${f.unit}</small>
     <b>${main}</b><i aria-hidden="true">${max&&v!=null?'<i style="width:'+100*v/max+'%"></i>':''}</i></div>`
   }).join('');
+  $('foodContext').innerHTML=metric==='p'?'<p class="fine">Der AAS beschreibt das Aminosäuremuster. <a href="#mix">Wie berücksichtigt der DIAAS die Verdaulichkeit?</a></p>':nutrientContext([metric]);
   $('foodBasis').textContent=(quality?hints[metric]:'Längere Balken zeigen größere Mengen. Der Balken sagt nur etwas über den Gehalt aus.')+' '+(uniform?
    'Je 100 g oder 100 ml kannst du Produkte direkt vergleichen. Die Einordnung bezieht sich weiter auf die übliche Portion.':'Die Mengen entsprechen üblichen Beispielportionen und können je nach Mahlzeit variieren.');
   $('foodShow').textContent=all?'Zurück zu den Beispielen':'Alle '+foods.length+' Lebensmittel anzeigen';

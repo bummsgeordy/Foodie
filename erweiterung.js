@@ -17,6 +17,10 @@ const external={
  dge:['DGE · Empfehlungen für Erwachsene','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/'],
  mri:['MRI · BLS 4.0, Lebensmittelwerte (2025, CC BY 4.0)','https://blsdb.de/download'],
  milk:['DGE · Pflanzliche Milchalternativen','https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/'],
+ veganPlan:['DGE · Vegane Ernährung (2024)','https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/neubewertung-der-position-zu-veganer-ernaehrung/'],
+ espghan:['ESPGHAN · Kinder und Jugendliche (2025)','https://www.espghan.org/dam/jcr%3A26b7ea1d-f994-4636-852b-97a8d5b11bab/JPN3-81-1318.pdf#page=25'],
+ iarc:['IARC · Fleisch und Krebsrisiko','https://www.iarc.who.int/wp-content/uploads/2018/07/Monographs-QA_Vol114.pdf'],
+ fleischRisiko:['Chan und Team · Darmkrebsrisiko (2011)','https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0020456'],
  vegan:['DGE · Vegane Ernährung und Nährstoffe','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],
  hygiene:['BfR · Lebensmittel kühlen','https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/'],
  energyPal:['DGE · Energiebedarf und Aktivitätsfaktoren, Fragen 6–9','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],
@@ -394,7 +398,7 @@ const replacements=[
  ['Milch → Sojadrink ohne Anreicherung',38263,38581,200,'ca iod b2 b12','Für Calcium helfen z. B. angereicherte Drinks oder calciumreiches Mineralwasser. Für Jod auf weitere Quellen achten.'],
  ['Milch → Haferdrink',38263,38136,200,'ca iod b2 b12','Der Haferdrink liefert hier weniger Eiweiß als Milch. Probiere einen angereicherten Sojadrink oder ergänze das Frühstück mit einer Eiweißquelle.'],
  ['Lachs → Tofu',38440,37935,120,'epa dha ala iod vd b12','Lachs liefert langkettige Omega-3-Fettsäuren. Bei dauerhaft fischfreier Ernährung kommen EPA und DHA aus Mikroalgenöl infrage. ALA lässt sich nur begrenzt und variabel umwandeln.'],
- ['Rinderhack → Tofu',41981,37935,120,'fe zn b12','Eisen aus Pflanzen ist anders verfügbar. Paprika oder Zitrone liefern Vitamin C und können die Aufnahme verbessern. B₁₂ im Blick behalten.'],
+ ['Rinderhack → Tofu',41981,37935,120,'fe zn b12','Tofu enthält hier mehr Eisen. Wie viel du aufnimmst, hängt auch von der Eisenform und der Mahlzeit ab. <a href="#einstieg/kapitel/ernaehrung/mikro">Wie Vitamin C hilft →</a> Achte beim Austausch auch auf B₁₂.'],
  ['Gouda → Hummus',38277,43318,30,'ca b12','Für den Rest des Tages eine Calciumquelle vorsehen, z. B. angereicherten Sojadrink. Prüfe den Salzgehalt deines Aufstrichs.'],
  ['Joghurt → Sojajoghurt',38605,38240,150,'ca b12 b2 iod','Je nach Rezeptur unterscheiden sich Anreicherung und Eiweiß. Vergleiche ungesüßte Sorten auf derselben Bezugsmenge.'],
  ['Ei → Tofu',38141,37935,100,'ca b12 iod vd','Verglichen werden die Zutaten vor dem Garen, Ei ohne Schale. Das Calcium im Tofu hängt vom Herstellungsverfahren ab. Für Rührtofu mit Kurkuma und Schnittlauch würzen.'],
@@ -682,10 +686,11 @@ pageFx('leben','Wenn sich der Bedarf verändert','Was dein Körper braucht, kann
  ['Kraftsport','Belastung und Erholung zusammen planen. Eine Mahlzeit mit Kohlenhydraten und Eiweiß kann z. B. aus Reis, Tofu und Gemüse bestehen. '+fxLink('tage','Beispieltage'),'sport'],
  ['Schwangerschaft und Stillzeit','Schon bei Schwangerschaftsplanung Folsäure zusätzlich einnehmen. Wer erst kurz vor oder während der Schwangerschaft beginnt, sollte die passende Menge frühzeitig klären. Auch Jod, Eisen, die Omega-3-Fettsäure DHA und sichere Lebensmittel mit der betreuenden Praxis besprechen.','folic pregnancy'],
  ['Kinder','Biete regelmäßig verschiedene Lebensmittel an und achte auf Hunger und Sättigung. Bei Kleinkindern Konsistenz und Stückgröße anpassen. Erwachsenenrechner und Abnehmziele passen hier nicht.','child'],
- ['Vegan in besonderen Lebensphasen','In Schwangerschaft, Stillzeit, Kindheit, Jugend und im höheren Alter ist eine besonders sorgfältige Planung nötig. Die DGE empfiehlt qualifizierte Beratung. Auch hier ist ein Vitamin-B₁₂-Präparat erforderlich.','vegan'],
+ ['Vegan in besonderen Lebensphasen','Gesunde Erwachsene können sich mit guter Planung und einem Vitamin-B₁₂-Präparat ausgewogen vegan ernähren. Für Schwangerschaft, Stillzeit, Kindheit, Jugend und höheres Alter sind die Daten begrenzt. Die DGE spricht sich daher weder eindeutig für noch gegen vegane Ernährung aus. Eine Unterversorgung kann bleibende Schäden verursachen. Wichtig sind qualifizierte Ernährungsberatung, ein dauerhaftes B₁₂-Präparat und regelmäßige ärztliche Kontrollen.','veganPlan vegan'],
+ ['Vegan im Kindes- und Jugendalter','Wie sich vegane Ernährung auf das Wachstum auswirkt, ist noch nicht sicher geklärt. Gib täglich ein altersgerechtes B₁₂-Präparat. Lass Wachstum und Nährstoffversorgung regelmäßig in der Kinderarztpraxis prüfen. Besonders bei raschem Wachstum oder möglicher Unterversorgung sind B₁₂-Bluttests sinnvoll.','espghan'],
  ['Diabetes','Die Menge verfügbarer Kohlenhydrate, Ballaststoffe und die ganze Mahlzeit betrachten. Bei Insulin oder Medikamenten mit Unterzuckerungsrisiko größere Ernährungsänderungen mit dem Behandlungsteam planen.','diabetes'],
  ['Chronische Nierenkrankheit','Eiweißziele hängen unter anderem vom Stadium, einer Dialyse und dem Ernährungszustand ab. Kalium und Phosphat nur nach individuellem Befund begrenzen.','kidney']
-]),'protein geriatrics sport folic pregnancy child vegan diabetes kidney',['beratung','Ein Thema für das nächste Gespräch wählen']);
+]),'protein geriatrics sport folic pregnancy child veganPlan vegan espghan diabetes kidney',['beratung','Ein Thema für das nächste Gespräch wählen']);
 pageFx('onehealth','Was verbindet unseren Teller mit One Health?','„One Health“ beschreibt, wie eng die Gesundheit von Menschen, Tieren, Pflanzen und ihren Lebensräumen zusammenhängt. Schon bei einer Mahlzeit lohnt deshalb ein Blick auf die Herkunft der Zutaten.',`<div class="fxHighlight"><h2>Was lässt sich an einer Bolognese erkennen?</h2>Wenn du die Hälfte des Rinderhacks durch Sojagranulat ersetzt, kannst du die Nährwerte beider Varianten vergleichen. Wie die Tiere gelebt haben, bleibt offen. ${fxLink('einstieg/kapitel/alltag/bolognese/halb','Beispiel ansehen')}</div>`+grid([
  ['Menschen','Sojagranulat bringt Ballaststoffe ins Gericht. Wie sich ein Tausch langfristig auswirkt, hängt von der übrigen Ernährung ab. '+fxLink('klein','Mengen verändern')],
  ['Tiere','Platz, Beschäftigung, Gesundheit und Transport sind verschiedene Fragen. Ein Label kann Vorgaben zur Haltung belegen. Für Aussagen über Verletzungen oder Erkrankungen braucht es zusätzliche Beobachtungen. '+fxLink('gesellschaft','Tierwohl prüfen')],
@@ -733,7 +738,7 @@ function dailyLinks(id){
  if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
  return '<p>Abgleich am 19.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
 }
-const oldSources={preiswert:'dge mri ifeu vegan',naehrstoffquellen:'dge mri vegan milk',etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene'};
+const oldSources={preiswert:'dge mri ifeu vegan',naehrstoffquellen:'dge mri vegan milk',etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene iarc fleischRisiko'};
 for(const [id] of pageIndex){
  if(id==='autor'){
   $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';

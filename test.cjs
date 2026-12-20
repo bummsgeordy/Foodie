@@ -661,7 +661,8 @@ for(const [key,g] of Object.entries(portionGroups)){
  }
 }
 location.hash='#portionen';route();changePfView(false);
-assert.equal(pfWeight(),120);assert.ok($('pfDelta').innerHTML.includes('niedriger'));
+assert.equal(pfWeight(),120);
+for(const label of ['französischen Modell','97 % niedriger','16 Wirkungen','roh, 15 % Fett','Mikrowelle'])assert.ok($('pfDelta').innerHTML.includes(label),label);
 $('pfReverse').onclick();assert.ok($('pfDelta').innerHTML.includes('höher'));
 prices[41981]=20;renderProfile();near(pfData(41981,120).cost,2.4);prices={};
 detail(find(41981),120);assert.ok($('content').innerHTML.includes('402 µPt'));

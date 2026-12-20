@@ -222,7 +222,7 @@ main{padding-top:22px}
 #dishList .baseList .dlrow{padding-block:8px}
 #dishSummary .note,#dishMore .note{font-size:.96rem;margin:14px 0 0}
 #dishSummary .fine,#dishMore .fine,#dishBoard .fine,#cutHint{margin-top:9px}
-#dishScope p,#dishHygiene,#cutCare p,#cutCompare p{margin:12px 0}
+#dishScope p,#dishHygiene,#cutCare p,#cutCompare p,#cutRisk p{margin:12px 0}
 #dishSociety .fine{font-size:.91rem}
 .cutFields{grid-template-columns:1.45fr 1fr .75fr}.cutFields :is(select,input){width:100%}
 #cutSizes{margin:0 0 8px}#cutLinks,.cutActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
@@ -1449,6 +1449,9 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 .staticNav #hybridTop a{display:flex;align-items:center;gap:6px}
 .staticNav #hybridTop a:not(.brand) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75}
 @media print{html:has(.hasGuide){scroll-padding:0}}
+
+.nutrientContext{display:flex;flex-wrap:wrap;gap:.32rem 1.25rem;font-size:.92rem;line-height:1.45;color:#43525d;margin:.55rem 0 .75rem;overflow-wrap:anywhere}
+.nutrientContext a{text-decoration:underline;text-underline-offset:.14em;color:#075b50}
 /* Diagramme, Rechenbeispiele und Rückwege */
 #vxTopic,#vxTitle{display:none}
 #visualisierungen .vxbox{border:none;margin-top:0;padding:0;gap:16px 30px}

@@ -283,3 +283,6 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 .staticNav #hybridTop a{display:flex;align-items:center;gap:6px}
 .staticNav #hybridTop a:not(.brand) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75}
 @media print{html:has(.hasGuide){scroll-padding:0}}
+
+.nutrientContext{display:flex;flex-wrap:wrap;gap:.32rem 1.25rem;font-size:.92rem;line-height:1.45;color:#43525d;margin:.55rem 0 .75rem;overflow-wrap:anywhere}
+.nutrientContext a{text-decoration:underline;text-underline-offset:.14em;color:#075b50}
