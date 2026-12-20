@@ -830,7 +830,7 @@ window.foodVisit=(id,part)=>{
  $('fxQuery').value='';$('fxQuery').oninput();
  const summary=(id==='wirkung'&&part==='blutdruck'?$('saltStudyPanel').querySelector('.oneLine').textContent:intro[id]).trim();
  const cut=summary.slice(0,170).match(/^.{25,}[.!?](?=\s|$)/u);
- document.querySelector('meta[name=description]').content=summary.length<=170?summary:cut?.[0]||summary.slice(0,167).replace(/\s+\S*$/u,'')+'…';
+ describePage(summary.length<=170?summary:cut?.[0]||summary.slice(0,167).replace(/\s+\S*$/u,'')+'…');
 };
 
 /* Alltagswerkzeuge */

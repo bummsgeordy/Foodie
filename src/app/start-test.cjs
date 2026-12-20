@@ -25,13 +25,31 @@ const engine=process.argv[2]||'webkit';
      history.replaceState=denied;
     }
     if(mode==='withoutShare'){
-     const original=Object.getOwnPropertyDescriptor(ShadowRoot.prototype,'innerHTML');
-     Object.defineProperty(ShadowRoot.prototype,'innerHTML',{...original,set(value){
-      original.set.call(this,value);
+     const original=ShadowRoot.prototype.replaceChildren;
+     ShadowRoot.prototype.replaceChildren=function(...args){
+      original.apply(this,args);
       this.querySelector('.sharePage')?.remove();
-     }});
+     };
     }
-    if(mode==='interrupted')Element.prototype.attachShadow=denied;
+    if(mode==='restricted'){
+     Element.prototype.attachShadow=denied;
+     Object.defineProperty(ShadowRoot.prototype,'innerHTML',{set:denied});
+     window.MutationObserver=window.ResizeObserver=class{constructor(){denied()}};
+     history.replaceState=()=>{throw new TypeError('Test: blockiert')};
+     Object.defineProperty(history,'state',{get:denied});
+     window.matchMedia=undefined;
+     const select=document.querySelector.bind(document);
+     document.querySelector=key=>key==='meta[name=description]'?null:select(key);
+     const listen=window.addEventListener;
+     window.addEventListener=function(key,...args){
+      if(key==='beforeinstallprompt')denied();
+      return listen.call(this,key,...args);
+     };
+    }
+    if(mode==='interrupted'){
+     const create=document.createElement.bind(document);
+     document.createElement=(name,...args)=>name==='template'?denied():create(name,...args);
+    }
    },mode);
    const visit=url=>p.goto(new URL(url,root).href,{timeout:35000});
    const l=s=>p.locator(s).first();
@@ -44,18 +62,46 @@ const engine=process.argv[2]||'webkit';
    if(mode==='noscript'||mode==='interrupted'){
     await l('#foodieReading .readStatus').waitFor();
     await capture('home');
+    const code=p.locator('#foodieReading .startCode');
+    if(mode==='interrupted')assert.match(await code.innerText(),/^Fehlercode H2-S(?:-\d+)?$/);
+    else assert.equal(await code.count(),0);
+    const dock=p.locator('#readDock a');
+    assert.equal(await dock.count(),6);
+    for(const a of await dock.all()){
+     const box=await a.boundingBox();
+     assert(box&&box.y+box.height<=821&&box.y>=740&&box.width>=44);
+    }
+    await dock.last().tap();
+    await l('#readMore:target').waitFor();
+    await capture('more');
+    await l('#readMore a[data-route=sitemap]').tap();
+    await l('[id="kapitel/sitemap"]:target').waitFor();
+    await dock.last().tap();
+    await l('#readMore [href="#readDock"]').tap();
+    await l('#readMore').waitFor({state:'hidden'});
+    for(const key of ['alltag','rechner','quellen','themen']){
+     await l('#readDock [data-route='+key+']').tap();
+     await l('[id="kapitel/'+key+'"]:target').waitFor();
+    }
     for(const key of ['ernaehrung','gesundheit','umwelt','alltag']){
      await l('.doors a[href="#kapitel/'+key+'"]').tap();
      await l('.readChapter:target').waitFor();
      assert.equal(await l('.readChapter:target').getAttribute('id'),'kapitel/'+key);
      await capture(key);
-     await l('.readChapter:target .related a').tap();
+     const back=l('.readChapter:target .related a');
+     await back.evaluate(a=>a.scrollIntoView({block:'center'}));
+     await back.tap();
     }
     await l('.doors a[href="#kapitel/ernaehrung"]').tap();
     await l('.readChapter:target .cite').tap();
     await l('.readChapter:target a[href^="https://"]').waitFor();
+    await l('#readDock a[href*="alltag-kochbuch"]').tap();
+    await p.waitForURL(/alltag-kochbuch/);
+    await l('#readDock').waitFor();
     if(mode==='interrupted'){
-     assert.equal(errors.length,1);
+     await l('.startCode').waitFor();
+     assert.match(await l('.startCode').innerText(),/^Fehlercode D2-S(?:-\d+)?$/);
+     assert.equal(errors.length,2);
      assert.match(errors[0],/Test: blockiert/);
      errors.length=0;
     }
@@ -77,6 +123,11 @@ const engine=process.argv[2]||'webkit';
     assert.equal(await l('#profiles button[aria-pressed=true]').textContent(),'Klima');
     await capture('interactive');
     assert.equal(scripts,1);
+    if(mode==='restricted'){
+     await l('#altDock a[href*="alltag-kochbuch"]').tap();
+     await l('a[data-recipe="sesam"]').tap();
+     await l('#kb-directions li').waitFor();
+    }
     if(mode==='blocked'){
      await visit('alltag-kochbuch.html?von=alltag#sesam');
      await l('.readStatus a').tap();
@@ -94,6 +145,6 @@ const engine=process.argv[2]||'webkit';
   }finally{await ctx.close()}
  }
  try{
-  for(const [mode,width] of [['blocked',375],['noscript',320],['storage',390],['withoutShare',390],['interrupted',375]])await test(mode,width);
+  for(const [mode,width] of [['blocked',375],['noscript',320],['storage',390],['withoutShare',390],['restricted',390],['interrupted',375]])await test(mode,width);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

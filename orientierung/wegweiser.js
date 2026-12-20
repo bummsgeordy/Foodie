@@ -1,11 +1,15 @@
 // Die Einführungen teilen Daten, Preise, Diagramme und Verlauf mit den Fachseiten.
 (()=>{
 document.getElementById('staticStart')?.remove();
-const host=document.createElement('div');
+// Safari kann beim Einlesen selbst den Rahmen anlegen. Ältere Browser
+// und die statische Seitengenerierung verwenden die JavaScript-Variante.
+const host=document.querySelector('[data-foodie-shell]')||document.createElement('div');
 host.id='orientation';
-document.body.prepend(host);
-const shadow=host.attachShadow({mode:'open'});
-shadow.innerHTML=/* Vorlage */;
+if(!host.isConnected)document.body.prepend(host);
+const shadow=host.shadowRoot||host.attachShadow({mode:'open'});
+const markup=document.createElement('template');
+markup.innerHTML=/* Vorlage */;
+shadow.replaceChildren(markup.content);
 // Ein gemeinsamer Rahmen um die Kapitel und die älteren, interaktiven Fachseiten.
 const frame=document.getElementById('pageFrame');
 frame.slot='fachseiten';
@@ -50,9 +54,10 @@ function ingredients(i){
 
 // Das große Menü bleibt im Layout, auch wenn nur die Leseleiste zu sehen ist.
 const header=$('full'), compact=$('compact');
-const phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)');
+let phone;
+try{phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)')}catch{}
 let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
-const canFold=()=>phone.matches;
+const canFold=()=>phone?.matches??(innerWidth<=760||innerHeight<=520&&innerWidth<=1024);
 $('bookCook').onclick=()=>document.getElementById('kb-cook').click();
 window.cookTimerStatus=label=>{
  const b=$('bookCook');
@@ -107,10 +112,7 @@ document.addEventListener('pointerdown',e=>{if(opened&&!e.composedPath().include
 document.addEventListener('focusin',e=>{
  if(opened&&!e.composedPath().includes(header))fold();
 });
-if(window.ResizeObserver){
- const observer=new ResizeObserver(sizeHeader);
- observer.observe(header);observer.observe(compact);
-}
+watchSize(sizeHeader,header,compact);
 window.addEventListener('resize',sizeHeader);
 window.addEventListener('scroll',menuState,{passive:true});
 function showTabs(chapter,active){
@@ -444,8 +446,8 @@ function paintPath(links,title,section){
   context.title=title||name;
   context.setAttribute('aria-label',current?.[1]||name);
  }else{context.removeAttribute('aria-label');context.removeAttribute('title')}
- const {previousTitle}=history.state||{};
- const source=history.state?.previous;
+ const {previousTitle}=pageState()||{};
+ const source=pageState()?.previous;
  const previous=source&&new URL(source,location.href).origin===location.origin?source:null;
 
  for(const a of shadow.querySelectorAll('.previous')){
@@ -508,7 +510,7 @@ function chapterPage(key){
  const focus=keep&&shadow.activeElement?.closest('.switch')?.id;
  const browse=katalog.views.includes(id);
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id);
- const list=history.state?.list;
+ const list=pageState()?.list;
  markPrimary(id==='alltag'?'alltag':list||(browse||!gruppen[id]?id:'themen'));
  header.classList.toggle('practical',id==='alltag');
  header.classList.remove('toolPage');
@@ -540,17 +542,17 @@ function chapterPage(key){
  }
  if(browse)katalog.collection(id,Object.hasOwn(gruppen,part)?part:'');
  const topic=groups.find(g=>g[0]===active);
- document.querySelector('meta[name=description]').content=summaries[active]||summaries[id];
+ describePage(summaries[active]||summaries[id]);
  document.title='Foodie · '+titles[id]+(topic?' · '+topic[1]:'');
  let target=dish?$('tauschen'):!browse&&part!=='grafiken'&&part&&shadow.querySelector('article[data-view="'+id+'"]').contains($(part))?$(part):null;
  shadow.querySelectorAll('.focused').forEach(el=>el.classList.remove('focused'));
  shadow.querySelectorAll('.return').forEach(el=>el.remove());
  if(id==='quellen'&&target?.classList.contains('ref')){
   target.classList.add('focused');
-  const from=history.state?.from;
+  const from=pageState()?.from;
   if(from){
    if(from.id!=='quellen'&&Object.hasOwn(titles,from.id)){
-    const el=document.createElement('a');el.className='return';el.href=history.state.previous||guideURL(from.id);el.textContent='← Zurück zu „'+titles[from.id]+'“';target.prepend(el);
+    const el=document.createElement('a');el.className='return';el.href=pageState().previous||guideURL(from.id);el.textContent='← Zurück zu „'+titles[from.id]+'“';target.prepend(el);
    }
   }
  }
@@ -628,7 +630,7 @@ function detailPage(id,part){
  }
  const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
  const chapter=katalog.groups[g]?.k;
- const list=history.state?.list;
+ const list=pageState()?.list;
  const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':chapter==='alltag'?'alltag':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
@@ -690,8 +692,8 @@ shadow.addEventListener('click',e=>{
  const a=e.target.closest('a');
  if(!a||a.getRootNode()!==shadow||e.defaultPrevented||e.metaKey||e.shiftKey||e.altKey||e.ctrlKey||a.target||a.origin!==location.origin)return;
  e.preventDefault();
- if(a.classList.contains('previous')&&history.state?.previous){history.back();return}
- if(a.classList.contains('return')&&history.state?.from){history.back();return}
+ if(a.classList.contains('previous')&&pageState()?.previous){history.back();return}
+ if(a.classList.contains('return')&&pageState()?.from){history.back();return}
  const id=shadow.querySelector('article:not([hidden])')?.dataset.view;
  const from=a.dataset.route?.startsWith('quellen/')&&id&&id!=='quellen'?{id}:null;
  const list=a.closest('#directory')?$('explore').dataset.list:null;

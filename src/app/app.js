@@ -1,6 +1,12 @@
 // Das Angebot ist klein und einmalig. Unter „Mehr“ bleibt die Hilfe erreichbar.
 (()=>{
  const dialog=$('appDialog'),offer=$('appOffer'),menu=$('appMenu'),platform=$('appPlatform');
+ try{setup()}catch{
+  // Installationshilfe und Updateprüfung dürfen die Seite nicht blockieren.
+  if(offer)offer.hidden=true;
+  if(menu)menu.hidden=true;
+ }
+ function setup(){
  if(!window.isSecureContext||!('serviceWorker' in navigator)||location.protocol==='file:')return;
  let sw;
  try{sw=navigator.serviceWorker}catch{return}
@@ -26,7 +32,7 @@
  };
  platform.onchange();
  const seenKey='foodie-app-intro-v1';
- let standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ let standalone=navigator.standalone===true||!!window.matchMedia?.('(display-mode: standalone)').matches;
  let intro=!standalone,installEvent=null,reg=null,lastCheck=0,update=null,paused=false;
  try{intro=intro&&!localStorage.getItem(seenKey);if(intro)localStorage.setItem(seenKey,'1')}catch{}
  const state=text=>$('appState').textContent=text;
@@ -155,6 +161,7 @@
  sw.addEventListener('controllerchange',()=>checkCache());
  window.addEventListener('online',()=>{lastCheck=0;reg?check(false):start()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)});
- setInterval(()=>{if(!document.hidden)check(false)},60*60*1000);
+ try{setInterval(()=>{if(!document.hidden)check(false)},60*60*1000)}catch{}
  show();start();
+ }
 })();

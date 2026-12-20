@@ -66,9 +66,6 @@ panel.addEventListener('click',e=>{
  if(e.target.closest('button,a')||e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close();
 });
 panel.addEventListener('close',()=>openPanel.setAttribute('aria-expanded','false'));
-if(window.ResizeObserver){
- const watchDock=new ResizeObserver(()=>{
-  if(dock.offsetHeight)document.documentElement.style.setProperty('--food-dock',dock.offsetHeight+'px');
- });
- watchDock.observe(dock);
-}
+watchSize(()=>{
+ if(dock.offsetHeight)document.documentElement.style.setProperty('--food-dock',dock.offsetHeight+'px');
+},dock);

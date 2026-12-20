@@ -421,9 +421,9 @@ function collection(view,filter){
   }).join('')+section||'<p role="status">Kein Treffer. '+(filter?'Wähle „Alle“, um in allen Kapiteln zu suchen.':'Versuche ein Stichwort wie „Eiweiß“, „vegan“ oder „Kosten“.')+'</p>';
  }
  if(topic){
-  $('search').value=history.state?.query||'';
+  $('search').value=pageState()?.query||'';
   $('search').oninput=()=>{
-   history.replaceState({...history.state,query:$('search').value},'',location.href);
+   rememberURL({...pageState(),query:$('search').value},location.href);
    show();
   };
  }
@@ -584,7 +584,7 @@ function impactView(id,part){
  if(part==='kalender')sources.insertAdjacentHTML('beforeend',use('month','NDR · Angebotsmonate'));
  if(id==='gesellschaft'&&!part)sources.insertAdjacentHTML('beforeend',use('saison','Destatis · Landwirtschaft')+use('nuss','Destatis · Haselnüsse')+use('eu','Eurostat · EU-SILC'));
  if(part==='budgetInputs')sources.insertAdjacentHTML('beforeend',A('preise','Einzelpreise und Packungsgrößen'));
- document.querySelector('meta[name=description]').content=intro;
+ describePage(intro);
 }
 const charts=rows.filter(r=>r.card);
 const pager=document.createElement('div');

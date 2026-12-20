@@ -11,14 +11,14 @@ if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
 const raw=read('foodie.in').replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css');
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
- .replace('/* Erweiterungen */',()=>read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
+ .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
- .replace("history.replaceState(null,'','#preise')","history.replaceState(history.state,'',urlOf('#preise'))")
+ .replace("history.replaceState(null,'','#preise')","rememberURL(pageState(),urlOf('#preise'))")
  .replace("if(link.hash===hash)","if(hashOf(link)===hash)")
  .replace("function route(){","function route(){\n updateAddress();")
  .replace("src='portionen-'","src=homeURL.href+'portionen-'")
@@ -36,29 +36,34 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
-script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>guide);
+script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;');
 // Die Startseite und die einzelnen Fachseiten verwenden exakt dieselbe Anwendung.
 // Bei einem abgebrochenen Start bleiben die ursprünglichen Links benutzbar.
 const bundle=`(()=>{
+${read('src/app/start.js')}
 const fallback=document.getElementById('foodieReading');
 const initialStyle=document.getElementById('staticStart');
 try{
  const paths=${JSON.stringify(paths)},publicURL=${JSON.stringify(publicURL)};
  ${read('router.js')}
+ startupPhase=2;
  document.getElementById('foodieApp')?.remove();
  const frameTemplate=document.createElement('template');
  frameTemplate.innerHTML=${JSON.stringify(shell)};
  if(fallback)fallback.replaceWith(frameTemplate.content);
  else document.body.replaceChildren(frameTemplate.content);
+ startupPhase=3;
 ${script}
+ startupPhase=8;
  upgradeLinks(document.body);
  navigationReady=true;
 }catch(error){
  if(fallback){
-  document.body.classList.remove('hasGuide');
+  document.body.classList.remove('hasGuide','onGuide','drinkExample');
   document.body.replaceChildren(fallback);
   if(initialStyle&&!initialStyle.isConnected)document.head.append(initialStyle);
   fallback.querySelector('.readStatus span').textContent='Der interaktive Teil konnte nicht starten.';
+  reportStartError(fallback,error);
  }
  throw error;
 }
@@ -168,7 +173,7 @@ async function run(){
  const startCSS=guideStyle.replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
  const program=p?readingLinks:'<script id="foodieApp">'+bundle+'</script>';
- put(p||'index.html',pageHead+body+program+'</body></html>\n');
+ put(p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+program+'</body></html>\n');
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}

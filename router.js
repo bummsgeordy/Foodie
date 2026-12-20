@@ -2,12 +2,17 @@
 // Alle Einstiege liegen im selben Verzeichnis, auch die Startseite mit eingebettetem Skript.
 const homeURL=new URL('.',location.href);
 let navigationReady=false;
+function pageState(){
+ try{return history.state}catch{return null}
+}
 function rememberURL(state,url){
- try{history.replaceState(state,'',url)}
- catch(error){
-  if(error.name!=='SecurityError')throw error;
-  // Der erste Aufruf funktioniert auch ohne beschreibbaren Verlauf.
- }
+ // Manche Browser lassen den Verlauf beim ersten Aufruf nicht überschreiben.
+ try{history.replaceState(state,'',url);return true}
+ catch{return false}
+}
+function describePage(text){
+ const element=document.querySelector('meta[name=description]');
+ if(element)element.content=text;
 }
 const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
 function hashOf(url){
@@ -46,8 +51,8 @@ function shareURL(){
 const readings=new Map();
 let sequence=0;
 const nextReading=()=>performance.timeOrigin+'-'+(++sequence);
-let currentEntry=history.state?.entry||nextReading();
-if(!history.state?.entry)rememberURL({...history.state,entry:currentEntry},location.href);
+let currentEntry=pageState()?.entry||nextReading();
+if(!pageState()?.entry)rememberURL({...pageState(),entry:currentEntry},location.href);
 let currentRoute=foodLocation.hash;
 function rememberReading(){
  if(!currentEntry||!window.foodReading)return;
@@ -55,20 +60,22 @@ function rememberReading(){
 }
 function visitURL(url,extra={},replace=false){
  const next=hashOf(url);
- const bookEntry=history.state?.bookEntry;
+ const bookEntry=pageState()?.bookEntry;
  // Neben der normalen Zurück-Navigation auch über „Alle Rezepte“, Pfad und Fußleiste
  // zum zuletzt benutzten Verzeichnis zurückkehren, selbst nach einem Variantenwechsel.
  const list=!replace&&next==='#kochbuch'&&currentRoute.startsWith('#kochbuch/')&&readings.get(bookEntry);
- if(list&&history.state.previous&&hashOf(new URL(history.state.previous))==='#kochbuch'){
+ if(list&&pageState().previous&&hashOf(new URL(pageState().previous))==='#kochbuch'){
   history.back();return;
  }
  if(location.href!==url.href){
-  if(replace)history.replaceState({...history.state,...extra},'',url);
+  if(replace){
+   if(!rememberURL({...pageState(),...extra},url)){location.replace(url);return}
+  }
   else{
    const previous=location.href;
    if(!currentEntry){
     currentEntry=nextReading();
-    rememberURL({...history.state,entry:currentEntry},previous);
+    rememberURL({...pageState(),entry:currentEntry},previous);
    }
    rememberReading();
    if(next.startsWith('#kochbuch/')){
@@ -76,7 +83,8 @@ function visitURL(url,extra={},replace=false){
     else if(currentRoute.startsWith('#kochbuch/')&&bookEntry)extra.bookEntry=bookEntry;
    }
    currentEntry=nextReading();
-   history.pushState({entry:currentEntry,previous,previousTitle:document.title,...extra},'',url);
+   try{history.pushState({entry:currentEntry,previous,previousTitle:document.title,...extra},'',url)}
+   catch{location.assign(url);return}
   }
   currentRoute=foodLocation.hash;
  }
@@ -91,7 +99,7 @@ function updateAddress(){
  if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0])){
   const destination=urlOf(hash);
   destination.search=location.search;
-  rememberURL(history.state,destination);
+  rememberURL(pageState(),destination);
  }
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href=new URL(paths[hash.slice(1).split('/')[0]],publicURL);
@@ -119,16 +127,16 @@ document.addEventListener('click',e=>{
  if(hash){
   e.preventDefault();
   // Die Gerichte sind Varianten desselben Werkzeugs. Den Einstieg im Verlauf behalten.
-  visitURL(url,a.closest('#dishTabs')?{list:history.state?.list||'rechner'}:{});
+  visitURL(url,a.closest('#dishTabs')?{list:pageState()?.list||'rechner'}:{});
  }
 });
-if('scrollRestoration' in history)history.scrollRestoration='manual';
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch{}
 window.addEventListener('popstate',()=>{
  if(!navigationReady)return;
  // Beim Browser-Zurück gehört die URL schon zum Ziel, die sichtbaren Felder
  // dagegen noch zur verlassenen Seite. So funktioniert auch Vorwärts.
  rememberReading();
- currentEntry=history.state?.entry;
+ currentEntry=pageState()?.entry;
  currentRoute=foodLocation.hash;
  restoreVisit(readings.get(currentEntry));
 });
@@ -140,7 +148,11 @@ function restoreVisit(saved){
   if(saved)window.restoreReading(saved);
  }finally{window.foodReturn=null}
 }
-if(window.MutationObserver)new MutationObserver(records=>{
- if(!navigationReady)return;
- for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
-}).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});
+try{
+ new MutationObserver(records=>{
+  if(!navigationReady)return;
+  for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
+ }).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});
+}catch{
+ // Die erste Umwandlung der Links und die Klicknavigation laufen auch ohne Beobachter.
+}

@@ -163,10 +163,8 @@ function drawPlan(){
   return `<li data-step="${t.i}"><div><h3>${safe(n.title)}</h3><span>${timeRange(t)}</span></div>
    ${foods?`<p class="kbAmounts">${safe(foods)}</p>`:''}<p>${safe(n.text)}</p></li>`;
  }).join('');
- if(planObserver){
-  planObserver.disconnect();planObserver.observe(work);
-  for(const node of work.querySelectorAll('.kbTaskSpace'))planObserver.observe(node);
- }
+ planObserver?.disconnect();
+ planObserver=watchSize(fitPlan,work,...work.querySelectorAll('.kbTaskSpace'));
  fitPlan();
 }
 
@@ -231,7 +229,7 @@ function drawArrows(cards){
  });
  $('edges').innerHTML=paths.join('');
 }
-const planObserver=window.ResizeObserver?new ResizeObserver(fitPlan):null;
+let planObserver;
 window.addEventListener('resize',fitPlan);
 window.addEventListener('beforeprint',fitPlan);
 window.addEventListener('afterprint',fitPlan);

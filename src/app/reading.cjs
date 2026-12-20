@@ -78,6 +78,25 @@ module.exports = function reading({root,view,site,paths,id}){
   }
  }
 
+ // Die Leseansicht übernimmt Reihenfolge, Beschriftungen und Symbole direkt aus
+ // der Navigation. Ein Linkziel statt des Dialogs funktioniert auch ohne Skript.
+ const dock=view.getElementById('altDock').cloneNode(true);
+ dock.id='readDock';
+ dock.tabIndex=-1;
+ const more=dock.querySelector('button');
+ const open=link('#readMore');
+ open.setAttribute('aria-controls','readMore');
+ open.append(...more.childNodes);
+ more.replaceWith(open);
+ const menu=view.querySelector('#panel .tiles').cloneNode(true);
+ menu.id='readMore';
+ menu.removeAttribute('class');
+ menu.tabIndex=-1;
+ const close=link('#readDock','Schließen ×');
+ close.setAttribute('aria-label','Mehr schließen');
+ menu.append(close);
+ root.append(menu,dock);
+
  // Ein nacktes #kapitel/… auf einer Werkzeugseite würde dort ins Leere zeigen.
  const existing=new Set([...root.querySelectorAll('[id]')].map(el=>el.id));
  for(const a of root.querySelectorAll('a[href]')){

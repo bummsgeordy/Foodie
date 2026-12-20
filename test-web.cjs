@@ -62,6 +62,10 @@ for(const [id,p] of Object.entries(paths)){
  }
  assert(!/undefined|NaN|localhost|\[object Object\]/.test(d.getElementById('foodieReading').innerHTML),id);
  const reading=d.getElementById('foodieReading');
+ assert(d.querySelector('[data-foodie-shell] template[shadowrootmode=open]'),id);
+ assert.equal(reading.querySelectorAll('#readDock > a[href]').length,6,id);
+ assert(reading.querySelector('#readDock [href="#readMore"]'),id);
+ assert(reading.querySelector('#readMore [href="#readDock"]'),id);
  readingIds.set(root+p,new Set([...reading.querySelectorAll('[id]')].map(e=>e.id)));
  for(const a of reading.querySelectorAll('a[data-open]'))assert(Object.hasOwn(paths,a.dataset.open.split('/')[0]),a.dataset.open);
  for(const a of reading.querySelectorAll('a[href]')){
