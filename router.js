@@ -1,5 +1,14 @@
 // Als Einstieg funktionieren neue Verzeichnisse und frühere Hash-Links.
-const homeURL=new URL('.',document.currentScript.src);
+// Alle Einstiege liegen im selben Verzeichnis, auch die Startseite mit eingebettetem Skript.
+const homeURL=new URL('.',location.href);
+let navigationReady=false;
+function rememberURL(state,url){
+ try{history.replaceState(state,'',url)}
+ catch(error){
+  if(error.name!=='SecurityError')throw error;
+  // Der erste Aufruf funktioniert auch ohne beschreibbaren Verlauf.
+ }
+}
 const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
 function hashOf(url){
  const fragment=url.hash.slice(1);
@@ -38,7 +47,7 @@ const readings=new Map();
 let sequence=0;
 const nextReading=()=>performance.timeOrigin+'-'+(++sequence);
 let currentEntry=history.state?.entry||nextReading();
-if(!history.state?.entry)history.replaceState({...history.state,entry:currentEntry},'',location.href);
+if(!history.state?.entry)rememberURL({...history.state,entry:currentEntry},location.href);
 let currentRoute=foodLocation.hash;
 function rememberReading(){
  if(!currentEntry||!window.foodReading)return;
@@ -59,7 +68,7 @@ function visitURL(url,extra={},replace=false){
    const previous=location.href;
    if(!currentEntry){
     currentEntry=nextReading();
-    history.replaceState({...history.state,entry:currentEntry},'',previous);
+    rememberURL({...history.state,entry:currentEntry},previous);
    }
    rememberReading();
    if(next.startsWith('#kochbuch/')){
@@ -79,7 +88,11 @@ function visit(hash,replace=false){
 }
 function updateAddress(){
  const hash=foodLocation.hash;
- if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))history.replaceState(history.state,'',urlOf(hash));
+ if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0])){
+  const destination=urlOf(hash);
+  destination.search=location.search;
+  rememberURL(history.state,destination);
+ }
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href=new URL(paths[hash.slice(1).split('/')[0]],publicURL);
 }
@@ -97,7 +110,8 @@ function upgradeLinks(root){
  root.querySelectorAll('a[href^="#"]').forEach(refreshHref);
 }
 document.addEventListener('click',e=>{
- const a=e.target.closest('a');
+ if(!navigationReady)return;
+ const a=e.target.closest('a[href]');
  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.target||a.hasAttribute('download'))return;
  const url=new URL(a.href);
  if(url.origin!==location.origin||(!byPath.has(url.pathname)&&location.protocol!=='file:'))return;
@@ -110,6 +124,7 @@ document.addEventListener('click',e=>{
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>{
+ if(!navigationReady)return;
  // Beim Browser-Zurück gehört die URL schon zum Ziel, die sichtbaren Felder
  // dagegen noch zur verlassenen Seite. So funktioniert auch Vorwärts.
  rememberReading();
@@ -125,6 +140,7 @@ function restoreVisit(saved){
   if(saved)window.restoreReading(saved);
  }finally{window.foodReturn=null}
 }
-new MutationObserver(records=>{
+if(window.MutationObserver)new MutationObserver(records=>{
+ if(!navigationReady)return;
  for(const item of records)if(item.type==='attributes')refreshHref(item.target);else item.addedNodes.forEach(upgradeLinks);
 }).observe(document.body,{subtree:true,childList:true,attributeFilter:['href']});

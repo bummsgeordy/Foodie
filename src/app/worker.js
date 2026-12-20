@@ -8,6 +8,9 @@ async function download(key){
  if(/\/foodie\.(css|js)$/.test(url.pathname))url.searchParams.set('v',release.rev);
  const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'});
  if(!response.ok)throw Error('Foodie · '+response.status+' '+url.pathname);
+ return verified(key,response);
+}
+async function verified(key,response){
  const digest=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
  const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
  if(hash!==files.get(key))throw Error('Unvollständige Veröffentlichung · '+url.pathname);
@@ -18,7 +21,17 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  // Begrenzte Parallelität auch beim ersten Besuch über Mobilfunk.
  const queue=files.keys();
  const worker=async()=>{
-  for(const key of queue)await store.put(key,await download(key));
+  for(const key of queue){
+   if(key===base+'foodie.js')continue;
+   const response=await download(key);
+   if(key===base+'index.html'){
+    // Die Fachseiten nutzen das in der Startseite enthaltene Programm auch separat.
+    const bytes=await response.clone().arrayBuffer();
+    const program=new Response(bytes.slice(...release.program),{headers:{'Content-Type':'text/javascript; charset=utf-8'}});
+    await store.put(base+'foodie.js',await verified(base+'foodie.js',program));
+   }
+   await store.put(key,response);
+  }
  };
  const results=await Promise.allSettled(Array.from({length:5},worker));
  const failed=results.find(r=>r.status==='rejected');

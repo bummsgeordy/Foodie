@@ -33,6 +33,7 @@ for(const file of ['README.md','QUELLEN.md','METHODIK.md','LEBENSMITTEL.md']){
  }
 }
 async function run(){
+const readingIds=new Map(),readingLinks=[];
 for(const [id,p] of Object.entries(paths)){
  const raw=read(p||'index.html');
  const {window:w}=new JSDOM(raw,{url:root+p}),d=w.document;
@@ -53,7 +54,19 @@ for(const [id,p] of Object.entries(paths)){
  assert.match(d.querySelector('meta[name=description]').content,/[.!?…]$/,id+' · vollständige Beschreibung');
  assert(!seen.has(d.title),id);seen.add(d.title);
  assert(d.querySelector('.fxSources'),id);
- assert(!/undefined|NaN|localhost|\[object Object\]/.test(raw),id);
+ const embedded=d.getElementById('foodieApp');
+ if(p)assert.equal(embedded,null);
+ else{
+  assert.equal(embedded.textContent,read('foodie.js'));
+  assert.equal(d.querySelector('script[src]'),null);
+ }
+ assert(!/undefined|NaN|localhost|\[object Object\]/.test(d.getElementById('foodieReading').innerHTML),id);
+ const reading=d.getElementById('foodieReading');
+ readingIds.set(root+p,new Set([...reading.querySelectorAll('[id]')].map(e=>e.id)));
+ for(const a of reading.querySelectorAll('a[data-open]'))assert(Object.hasOwn(paths,a.dataset.open.split('/')[0]),a.dataset.open);
+ for(const a of reading.querySelectorAll('a[href]')){
+  if(a.href.startsWith(root)&&a.hash)readingLinks.push([p,a.href.split('#')[0],decodeURIComponent(a.hash.slice(1))]);
+ }
  for(const a of d.querySelectorAll('a, img, script, link')){
  const url=a.href||a.src;
  if(!url?.startsWith(root))continue;
@@ -62,13 +75,14 @@ for(const [id,p] of Object.entries(paths)){
  }
  w.close()
 }
+for(const [from,path,fragment] of readingLinks)assert(readingIds.get(path)?.has(fragment),from+' → '+path+'#'+fragment);
 function openSite(url){
  const dom=new JSDOM(read('index.html'),{url,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window;
  w.addEventListener('error',e=>errors.push(e.error));
  w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
  w.matchMedia=()=>({matches:true,addEventListener(){}});
- w.eval(read('foodie.js').replace('document.currentScript.src',JSON.stringify(root+'foodie.js')));
+ w.eval(read('foodie.js'));
  return w;
 }
 const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);

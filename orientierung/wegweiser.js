@@ -773,7 +773,11 @@ window.restoreReading=state=>{
  menuState();trackSection();
 };
 const sharePage=shadow.querySelector('.sharePage');
-sharePage.onclick=()=>document.getElementById('share').click();
+if(sharePage){
+ const share=document.getElementById('share');
+ if(share)sharePage.onclick=()=>share.click();
+ else sharePage.remove();
+}
 
 basics();
 initPlanung();

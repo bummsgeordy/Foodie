@@ -37,7 +37,33 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>guide);
-const bundle='(()=>{\nconst paths='+JSON.stringify(paths)+',publicURL='+JSON.stringify(publicURL)+';\n'+read('router.js')+'\ndocument.body.innerHTML='+JSON.stringify(shell)+';\n'+script+'\nupgradeLinks(document.body);\n})();';
+// Die Startseite und die einzelnen Fachseiten verwenden exakt dieselbe Anwendung.
+// Bei einem abgebrochenen Start bleiben die ursprünglichen Links benutzbar.
+const bundle=`(()=>{
+const fallback=document.getElementById('foodieReading');
+const initialStyle=document.getElementById('staticStart');
+try{
+ const paths=${JSON.stringify(paths)},publicURL=${JSON.stringify(publicURL)};
+ ${read('router.js')}
+ document.getElementById('foodieApp')?.remove();
+ const frameTemplate=document.createElement('template');
+ frameTemplate.innerHTML=${JSON.stringify(shell)};
+ if(fallback)fallback.replaceWith(frameTemplate.content);
+ else document.body.replaceChildren(frameTemplate.content);
+${script}
+ upgradeLinks(document.body);
+ navigationReady=true;
+}catch(error){
+ if(fallback){
+  document.body.classList.remove('hasGuide');
+  document.body.replaceChildren(fallback);
+  if(initialStyle&&!initialStyle.isConnected)document.head.append(initialStyle);
+  fallback.querySelector('.readStatus span').textContent='Der interaktive Teil konnte nicht starten.';
+ }
+ throw error;
+}
+})();`;
+if(/<\/?script[\s/>]/i.test(bundle))throw Error('Unerwartetes Skript-Tag im Foodie-Programm');
 new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
 const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
@@ -53,7 +79,26 @@ function sharePreview(title,desc,canonical){
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
 }
-const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical)+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
+const head=(lead,title,desc,canonical,inline=false)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical)+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+(inline?'':'<script defer src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+// Auf einem direkt aufgerufenen Werkzeug kann die externe Programmdatei fehlen.
+// In diesem Fall führt ein normaler Link zur vollständigen Einstiegsseite.
+// Es gibt keine automatische Weiterleitung und keine weiteren Ladeversuche.
+const readingLinks=`<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.getElementById('foodieReading');
+ if(!root)return;
+ for(const link of root.querySelectorAll('a[data-open]')){
+  const target=new URL('./',location.href);
+  if(link.hidden){
+   target.search=location.search;
+   const part=location.hash.slice(1).replace(/^abschnitt-/,'');
+   target.hash=link.dataset.open+(part?'/'+part:'');
+  }else target.hash=link.dataset.open;
+  link.href=target.href;
+  link.hidden=false;
+ }
+});
+</script>`;
 async function run(){
 
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
@@ -64,7 +109,7 @@ async function run(){
  window.HTMLElement.prototype.scrollIntoView=()=>{};
  window.scrollTo=()=>{};
  window.matchMedia=()=>({matches:true,addEventListener(){}});
- window.eval(bundle.replace('document.currentScript.src',JSON.stringify(site+'foodie.js')));
+ window.eval(bundle);
  // Die gedruckten QR-Codes verwenden dieselben Ziele wie die Links auf den Karten.
  const picker=document.getElementById('fxTalk');
  for(const option of picker.options){
@@ -88,34 +133,42 @@ async function run(){
  const copy=el.cloneNode(true);
  const view=document.getElementById('orientation').shadowRoot;
  const footer=view.querySelector('footer').cloneNode(true);
- footer.querySelector('button').remove();
+ footer.querySelector('button')?.remove();
  const nav=view.querySelector('header').cloneNode(true);
  nav.querySelector('#fold').remove();
  nav.querySelector('#back').remove();
  nav.querySelector('.subnav').remove();
+ const root=document.createElement('div');
+ root.id='foodieReading';
  if(id==='einstieg'){
   const start=view.querySelector('[data-view="start"]').outerHTML;
-  const snapshot=document.createElement('div');
-  snapshot.innerHTML=nav.outerHTML+'<main id="main">'+start+'</main>'+footer.outerHTML;
-  const body=snapshot.innerHTML.replaceAll(site,'./');
-  return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
+  root.innerHTML=nav.outerHTML+'<main id="main">'+start+'</main>'+footer.outerHTML;
+ }else{
+  const controls=el.querySelectorAll('select');
+  copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
+  copy.querySelectorAll('[hidden],.rememberBox,dialog,script').forEach(n=>n.remove());
+  for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
+  for(const button of copy.querySelectorAll('#profiles button')){
+   const tag=document.createElement('span');
+   tag.textContent=button.textContent;
+   button.replaceWith(tag);
+  }
+  copy.querySelectorAll('input,button').forEach(n=>n.replaceWith(' '+(n.tagName==='BUTTON'?n.textContent:n.value==='on'?'':n.value)+' '));
+  root.innerHTML='<div class="staticNav">'+nav.querySelector('nav').outerHTML+'</div><main id="contentStart">'+copy.outerHTML+'</main><div class="staticFooter">'+footer.outerHTML+'</div>';
  }
- const controls=el.querySelectorAll('select');
- copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
- copy.querySelectorAll('[hidden],.rememberBox,dialog,script').forEach(n=>n.remove());
- for(const e of copy.querySelectorAll('select'))e.replaceWith(e.options[e.selectedIndex]?.textContent||'');
- copy.querySelectorAll('input,button').forEach(n=>n.replaceWith(n.tagName==='BUTTON'?n.textContent:n.value==='on'?'':n.value));
- const helper=document.createElement('div');
- helper.innerHTML='<div class="staticNav">'+nav.querySelector('nav').outerHTML+'</div><main id="contentStart"><noscript><p>Beispielansicht · Für die interaktiven Vergleiche bitte JavaScript aktivieren.</p></noscript>'+copy.outerHTML+'</main><div class="staticFooter">'+footer.outerHTML+'</div>';
- helper.querySelectorAll('[href],[src]').forEach(a=>{for(const key of ['href','src']){const v=a.getAttribute(key);if(v?.startsWith(site))a.setAttribute(key,lead+v.slice(site.length)||'./')}});
- return {body:helper.innerHTML.replace(/[ \t]+\n/g,"\n"),title:document.title,desc:document.querySelector('meta[name=description]').content};
+ require('./src/app/reading.cjs')({root,view,site,paths,id});
+ const retry=id==='einstieg'?'':' <a hidden data-open="'+id+'">Interaktive Ansicht öffnen →</a>';
+ root.querySelector('main').insertAdjacentHTML('afterbegin','<aside class="readStatus"><strong>Leseansicht</strong> · <span>Rechner und Kochmodus sind noch nicht aktiv.</span>'+retry+'<noscript> JavaScript ist deaktiviert.</noscript></aside>');
+ const body=root.outerHTML.replaceAll(site,'./').replace(/[ \t]+\n/g,"\n");
+ return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
  },{id,site,lead});
  if(/NaN|\[object Object\]|undefined|localhost:7123/.test(body))throw Error('Ungültiger Inhalt '+id+': '+body.match(/.{0,50}(NaN|\[object Object\]|undefined|localhost:7123).{0,55}/)?.[0]);
 
- const opening=head(lead,title,desc,publicURL+p);
+ const opening=head(lead,title,desc,publicURL+p,!p);
  const startCSS=guideStyle.replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
- put(p||'index.html',pageHead+body+'</body></html>\n');
+ const program=p?readingLinks:'<script id="foodieApp">'+bundle+'</script>';
+ put(p||'index.html',pageHead+body+program+'</body></html>\n');
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}

@@ -10,6 +10,10 @@ module.exports=function offline(paths,rev){
  const entries=files.map(name=>[name,hash(fs.readFileSync(name))]);
  const source=fs.readFileSync('src/app/worker.js','utf8');
  const version=hash(JSON.stringify(entries)+source).slice(0,20);
- const manifest=JSON.stringify({entries,version,rev});
+ // Beim Offline-Speichern die identischen Skriptbytes nur einmal herunterladen.
+ const home=fs.readFileSync('index.html'),program=fs.readFileSync('foodie.js');
+ const offset=home.indexOf(program);
+ if(offset<0)throw Error('Das eingebettete Programm weicht von foodie.js ab.');
+ const manifest=JSON.stringify({entries,version,rev,program:[offset,offset+program.length]});
  fs.writeFileSync('sw.js','// Generiert mit npm run build\nconst release='+manifest+';\n'+source);
 };

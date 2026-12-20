@@ -1,0 +1,102 @@
+// Nur für die beim Build erzeugte HTML-Ansicht. Beim Start ersetzt Foodie sie
+// durch die vollständige Oberfläche mit ihren eigenen Routen und Bedienelementen.
+module.exports = function reading({root,view,site,paths,id}){
+ const doc=root.ownerDocument;
+ const home=id==='einstieg';
+ const refs=[...view.querySelectorAll('[data-view="quellen"] .ref[id]')];
+ const chapters={
+  ernaehrung:['ernaehrung','bedarf','mix'],
+  gesundheit:['naehrstoffquellen','gesundheit','abnehmen'],
+  umwelt:['gesellschaft','onehealth','preiswert'],
+  alltag:['kochbuch','etikett','klein','teller']
+ };
+ const direct={
+  wissen:'fragen',ausprobieren:'portionen','kapitel/grafiken':'visualisierungen',
+  'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'teller',
+  'kapitel/umwelt/kosten':'preiswert'
+ };
+ const element=(tag,text)=>{
+  const el=doc.createElement(tag);
+  if(text)el.textContent=text;
+  return el;
+ };
+ const link=(href,text)=>{
+  const a=element('a',text);
+  a.setAttribute('href',href);
+  return a;
+ };
+ if(home){
+  const main=root.querySelector('main');
+  main.querySelector('.doors').id='kapitel/themen';
+  const section=(key,title)=>{
+   const el=element('section');
+   el.className='readChapter';
+   el.id='kapitel/'+key;
+   el.tabIndex=-1;
+   el.append(element('h2',title));
+   main.append(el);
+   return el;
+  };
+  const names={start:'Zutaten finden',klein:'Schrittweise tauschen',teller:'Eigene Mahlzeit zusammenstellen',mix:'Eiweißqualität verstehen'};
+  const links=(el,keys)=>{
+   const ul=element('ul');
+   ul.className='readLinks';
+   for(const key of keys){
+    const li=element('li');
+    li.append(link(paths[key],names[key]||doc.getElementById(key).querySelector('h1').textContent));
+    ul.append(li);
+   }
+   el.append(ul);
+  };
+  for(const [key,tools] of Object.entries(chapters)){
+   const article=view.querySelector('[data-view="'+key+'"]');
+   const el=section(key,article.querySelector('h1').textContent);
+   for(const p of article.querySelectorAll('.lead > div > p, .dailyIntro > p'))el.append(p.cloneNode(true));
+   links(el,tools);
+  }
+  links(section('rechner','Rechner'),['bedarf','start','vergleich','tausch','teller','budget']);
+  links(section('sitemap','Sitemap'),Object.keys(paths).filter(k=>paths[k]));
+  const sources=section('quellen','Quellen');
+  const list=element('ul');
+  list.className='readLinks';
+  sources.append(list);
+  for(const ref of refs){
+   const title=ref.querySelector('h3').textContent;
+   const source=section('quellen/'+ref.id,title);
+   const li=element('li');
+   li.append(link('#'+source.id,title));
+   list.append(li);
+   // Zitate mitsamt dem Kontext der Originalbelege, ohne dynamische Rücksprünge.
+   for(const p of ref.querySelectorAll(':scope > p:not(.small)'))source.append(p.cloneNode(true));
+  }
+  for(const el of main.querySelectorAll('.readChapter')){
+   const back=element('p');
+   back.className='related';
+   back.append(link('#kapitel/themen','↑ Alle Themen'));
+   if(el!==sources)back.append(link('#kapitel/quellen','Quellen'));
+   el.append(back);
+  }
+ }
+
+ // Ein nacktes #kapitel/… auf einer Werkzeugseite würde dort ins Leere zeigen.
+ const existing=new Set([...root.querySelectorAll('[id]')].map(el=>el.id));
+ for(const a of root.querySelectorAll('a[href]')){
+  const url=new URL(a.getAttribute('href'),site);
+  if(!url.href.startsWith(site)||!url.hash)continue;
+  const key=url.hash.slice(1);
+  const [,chapter,part]=key.split('/');
+  if(Object.hasOwn(direct,key)){
+   a.setAttribute('href',paths[direct[key]]);
+  }else if(key.startsWith('kapitel/')){
+   const sub=chapter==='quellen'&&refs.some(ref=>ref.id===part)?'/'+part:'';
+   a.setAttribute('href',(home?'':'./')+'#kapitel/'+chapter+sub);
+  }else{
+   const path=url.pathname.slice(new URL(site).pathname.length);
+   if(path&&path!==paths[id])a.setAttribute('href',path);
+   else if(!existing.has(key)){
+    a.dataset.open=id+'/'+key.replace(/^abschnitt-/,'');
+    a.removeAttribute('href');
+   }
+  }
+ }
+};

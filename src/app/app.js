@@ -2,7 +2,9 @@
 (()=>{
  const dialog=$('appDialog'),offer=$('appOffer'),menu=$('appMenu'),platform=$('appPlatform');
  if(!window.isSecureContext||!('serviceWorker' in navigator)||location.protocol==='file:')return;
- const sw=navigator.serviceWorker;
+ let sw;
+ try{sw=navigator.serviceWorker}catch{return}
+ if(!sw?.addEventListener||!sw.register)return;
  const guide={
   ios:['Öffne Foodie in Safari. Tippe auf „Teilen“, je nach Ansicht zuerst auf „Mehr“.','Wähle „Zu Home-Bildschirm hinzufügen“. Fehlt der Eintrag, schau unter „Aktionen bearbeiten“ nach.','Aktiviere „Als Web-App öffnen“, falls angeboten, und tippe auf „Hinzufügen“.'],
   android:['Öffne Foodie in Chrome und tippe oben rechts auf ⋮.','Wähle „Installieren und Verknüpfung erstellen“ oder „Zum Startbildschirm hinzufügen“.','Tippe auf „Installieren“ und bestätige.'],
