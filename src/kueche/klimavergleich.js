@@ -34,7 +34,7 @@ const drawClimateContext=(()=>{
    <p><b>Tofu-Gemüsepfanne</b> · ${ingredients(pan)}. <a href="${urlOf('#kochbuch/gemuesepfanne').href}">Zum Grundrezept →</a></p>
    <p><b>Rindfleischburger</b> · ${ingredients(burger)}. Ohne Beilage und Sauce.${beef!=null&&!bases[2].incomplete?' Allein auf das Hack entfallen rund '+fmt(100*beef/bases[2].value,0)+' % der Klimawirkung.':''}</p>
   </div></div>
-  <p>Wir multiplizieren das Gewicht jeder Zutat mit ihrem Klimawert und addieren die Beiträge. ${bases[0].incomplete?'':'Bei Joghurt ergeben zum Beispiel 150 g × '+fmt(foods[38605].co2)+' g CO₂e je Gramm rund '+fmt(bases[0].value,0)+' g CO₂e. '}Beim Brot verwenden wir den Wert für Mischbrot, bei Salat eine Salatmischung und bei Käse den Durchschnitt. Die Faktoren stammen aus den <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8">ifeu-Tabellen 1 bis 4</a> für Deutschland, Bezugsjahr 2019. Die Portionen sind Beispiele von Foodie.</p>
+  <p>Wir multiplizieren das Gewicht jeder Zutat mit ihrem Klimawert und addieren die Beiträge. ${bases[0].incomplete?'':'Bei Joghurt ergeben zum Beispiel 150 g × '+fmt(foods[38605].co2)+' g CO₂e je Gramm rechnerisch '+fmt(bases[0].value,0)+' g CO₂e. Das zeigen wir gerundet als „'+climateText(bases[0].value)+' g“. '}Beim Brot verwenden wir den Wert für Mischbrot, bei Salat eine Salatmischung und bei Käse den Durchschnitt. Die Faktoren stammen aus den <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8">ifeu-Tabellen 1 bis 4</a> für Deutschland, Bezugsjahr 2019. Die Portionen sind Beispiele von Foodie.</p>
   <button type="button" aria-controls="kb-goal">Zum Klimawert im Rezept ↑</button>`;
  proof.querySelector('button').onclick=()=>{
   $('modes').querySelector('[data-mode="co2"]').click();
@@ -44,21 +44,23 @@ const drawClimateContext=(()=>{
  return function draw(){
   target.hidden=metric!=='co2';
   const meal=current('co2');
-  if(meal.display===previous)return;
-  previous=meal.display;
+  const key=[meal.value,meal.incomplete,meal.proxy].join('|');
+  if(key===previous)return;
+  previous=key;
   const entries=[meal,...bases],max=Math.max(...entries.map(s=>s.value??0));
-  const bars=entries.map(({value,incomplete},i)=>{
+  const bars=entries.map(({value,incomplete,proxy},i)=>{
    const known=Number.isFinite(value);
    const size=known&&max?100*value/max:0;
    const name=i?portions[i-1][0]:'Deine Portion';
    return `<div class="kbCarbonRow${incomplete?' kbCarbonPart':''}">
     <svg aria-hidden="true" viewBox="0 0 32 32" stroke="#394f49" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" fill="none">${icons[i]}</svg>
-    <span>${name}${incomplete&&known?' · Teil':''}</span><b>${known?fmt(value,0):'offen'}</b>
+    <span>${name}${incomplete&&known?' · Teil':''}</span><b>${known?climateText(value)+(proxy?'*':''):'offen'}</b>
     <span class="kbCarbonTrack" aria-hidden="true"><i style="width:${size}%"></i></span>
    </div>`;
   }).join('');
   const chart=`<figure class="kbCarbon"><figcaption>Beispielportionen <span>g CO₂e · geschätzt</span></figcaption>
    ${bars}
+   ${entries.some(s=>s.proxy)?'<small>* Mindestens eine Zutat nutzt einen Ersatzwert.</small>':''}
    ${entries.some(s=>s.incomplete)?'<small>Bei fehlenden Werten ist nur der bekannte Teil schraffiert. Der Gesamtwert bleibt offen.</small>':''}
   </figure>`;
   target.firstElementChild.innerHTML=chart;

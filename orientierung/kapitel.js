@@ -441,7 +441,7 @@ const gruppen={
     [
      "start",
      "Zutaten finden",
-     "Lebensmittel filtern und die Reihenfolge nach deinem Ziel ändern."
+     "Sieh, welche Zutaten zu deinen Zielen für Eiweiß und Klima passen und wie viel eine Portion kostet."
     ]
    ]
   ],

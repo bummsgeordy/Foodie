@@ -11,8 +11,9 @@ const rules={
  sat:['Gesättigte Fette','g',6,'max'],salt:['Salz','g',1.5,'max'],sugar:['Zucker','g',15,'max'],fiber:['Ballaststoffe','g',10,'min'],price:['Kosten','€',3,'max'],co2:['Klima','g CO₂e',600,'max']
 };
 const fmt=(x,d=1)=>Number(x.toFixed(7)).toLocaleString('de-DE',{maximumFractionDigits:d});
-const label=(v,k=metric)=>{
+const label=(v,k=metric,estimate=true)=>{
  if(!Number.isFinite(v))return 'offen';
+ if(k==='co2'&&estimate)return climateText(v)+' '+rules[k][1];
  const places=['kcal','co2'].includes(k)?0:['price','salt'].includes(k)?2:1,step=10**(-places);
  return (v>0&&v<step?'< '+fmt(step,places):k==='price'?v.toFixed(2).replace('.',','):fmt(v,places))+' '+rules[k][1];
 };
@@ -277,12 +278,13 @@ const goalStatus=(v,k)=>{
  const g=goals[k],base=g.day?g.other:0,total=base+v;
  const diff=Number((total-g.limit).toFixed(8));
  const met=g.kind==='min'?diff>=0:diff<=0;
- const message=diff===0?'Ziel genau erreicht':diff>0?(g.kind==='min'?label(diff,k)+' über dem Mindestziel':label(diff,k)+' über dem Ziel'):(g.kind==='min'?label(-diff,k)+' bis zum Ziel':label(-diff,k)+' Spielraum');
+ const near=k==='co2'&&climateText(total)===climateText(g.limit);
+ const message=near?'Etwa auf Zielhöhe':diff===0?'Ziel genau erreicht':diff>0?(g.kind==='min'?label(diff,k)+' über dem Mindestziel':label(diff,k)+' über dem Ziel'):(g.kind==='min'?label(-diff,k)+' bis zum Ziel':label(-diff,k)+' Spielraum');
  return {total,base,met,message};
 };
 const goalText=k=>{
  const g=goals[k];
- return (g.example?'Beispiel':'Dein Ziel')+' · '+(g.kind==='max'?'max. ':'mind. ')+label(g.limit,k)+(g.day?' am Tag':' je Portion');
+ return (g.example?'Beispiel':'Dein Ziel')+' · '+(g.kind==='max'?'max. ':'mind. ')+label(g.limit,k,false)+(g.day?' am Tag':' je Portion');
 };
 const bar=(v,k)=>{
  const {total,base,met}=goalStatus(v,k);
@@ -338,7 +340,7 @@ function drawGoal(){
  <div class="ref">${goalText(metric)}</div>
  ${bar(v,metric)}
  <div class="status ${stat.met?'':'over'}">${stat.message}</div>
- ${g.day?`<p class="daily">Heute eingeplant · ${label(stat.base)} + ${label(v)} = <b>${label(stat.total)}</b></p>`:''}`;
+ ${g.day?`<p class="daily">Heute eingeplant · ${metric==='co2'?label(stat.base,metric,false)+' plus diese Portion · ':label(stat.base)+' + '+label(v)+' = '}<b>${label(stat.total)}</b></p>`:''}`;
  }
  drawClimateContext();
  swapPlan=plan();

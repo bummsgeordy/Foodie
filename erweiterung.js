@@ -202,12 +202,20 @@ function mixture(i,t){
  const parts=rows=>Object.fromEntries(['p','e','b','f','s','ca','cost'].map(k=>[k,totalFx(rows,k)]));
  return {prev,now,changed,missing,climate,fr,env,emissions,x:parts(prev),y:parts(now)};
 }
+function climateDifference(kg){
+ if(kg==null)return 'offen';
+ if(Math.abs(kg)<1e-9)return 'unverändert';
+ return climateText(Math.abs(kg))+' kg CO₂e '+(kg<0?'weniger':'mehr');
+}
 function climateNote(m,w=1){
  if(m.climate==null)return 'Für '+m.missing.join(' und ')+' fehlt ein Klimawert. Ob der Tausch Emissionen spart, bleibt offen.';
- return 'Klimamodell für den Tausch · '+changeText(m.climate*w,'kg CO₂e')+(m.fr?' (AGRIBALYSE, Frankreich)':' (ifeu, Deutschland)');
+ return 'Klimamodell für den Tausch · '+(m.fr?changeText(m.climate*w,'kg CO₂e')+' (AGRIBALYSE, Frankreich)':climateDifference(m.climate*w)+' (ifeu, Deutschland)');
 }
 function climateSource(m){
- if(!m.fr)return 'ifeu · Klimawerte bis zur Supermarktkasse, teils mit Ersatzwerten.';
+ if(!m.fr){
+  const proxies=m.env.filter(f=>f?.proxy).map(f=>f.proxy);
+  return 'ifeu · Klimawerte bis zur Supermarktkasse.'+(m.climate!=null&&proxies.length?' Näherung über '+proxies.join(' und ')+'.':'');
+ }
  return 'ADEME · AGRIBALYSE 3.2, Frankreich. '+m.env.map(a=>`<a href="https://agribalyse.ademe.fr/app/aliments/${a.code}">${a.name}</a> ${F(a.c,2)} kg CO₂e/kg`).join(' · ')+'. Der Wasserwert gewichtet den Verbrauch nach der örtlichen Wasserknappheit. Er lässt sich nicht als Literzahl ablesen.';
 }
 // Nur die Küchenmengen ins Linkziel übernehmen, auch beim Öffnen in einem neuen Tab.
@@ -337,8 +345,10 @@ function quickDraw(){
   const [,rows,tip]=plate[0];
   $('quickText').innerHTML='<p>Vollkornbrot mit Erdnussmus, Apfel und Möhren. Für unterwegs eignet sich ein Mus, das laut Etikett ungekühlt haltbar ist.</p><p class="fxNotice">In fünf Minuten eingepackt. Bei einer Erdnussallergie ist dieses Beispiel ungeeignet.</p>';
   $('quickCook').textContent=tip;
-  const climate=rows.every(([id])=>find(id).c!=null)?F(rows.reduce((v,[id,m])=>v+find(id).c*m/1000,0),2)+' kg CO₂e':'offen';
-  $('quickMetrics').innerHTML=stats(rows)+'<p>Klima bis zur Kasse · '+climate+' (Modell mit Ersatzwerten).</p>';
+  const complete=rows.every(([id])=>find(id).c!=null);
+  const climate=complete?climateText(rows.reduce((v,[id,m])=>v+find(id).c*m/1000,0))+' kg CO₂e':'offen';
+  const proxy=complete&&rows.some(([id])=>find(id).proxy);
+  $('quickMetrics').innerHTML=stats(rows)+'<p>Klima bis zur Kasse · '+climate+(proxy?' (mit Ersatzwerten)':'')+'.</p>';
   $('quickNext').innerHTML=fxLink('alltag','Weitere Ideen für unterwegs');
   quickList(rows);
   return;
@@ -378,10 +388,10 @@ pageFx('klein','Wie viel bringt ein kleiner Tausch?','Schon der Tausch einer Zut
  const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
  $('fxSwapLabel').textContent=['Hack durch Sojagranulat','Gouda durch Hummus','Reis durch Linsen','Hähnchen durch Tofu'][i]+' ersetzen';
- const note=m.fr?'AGRIBALYSE, Frankreich':'ifeu, Deutschland · bis zur Supermarktkasse';
+ const note=m.fr?'AGRIBALYSE, Frankreich':'ifeu, Deutschland · bis zur Supermarktkasse'+(m.env.some(f=>f?.proxy)?' · mit Ersatzwerten':'');
  const changes=n=>`<dl class="changes"><dt>Eiweiß</dt><dd>${tradeChange((m.y.p-m.x.p)*n,'g')}</dd>
  <dt>Zutatenpreis</dt><dd>${tradeChange((m.y.cost-m.x.cost)*n,'€',2)}</dd>
- <dt>Klima</dt><dd>${m.climate==null?'offen':tradeChange(m.climate*n,'kg CO₂e',2)}</dd></dl>`;
+ <dt>Klima</dt><dd>${m.climate==null?'offen':m.fr?tradeChange(m.climate*n,'kg CO₂e',2):climateDifference(m.climate*n)}</dd></dl>`;
  $('mixPortion').innerHTML=`<div class="readAnswer"><strong>Pro Portion</strong>
  ${i===0&&t===.5?'<p>Mit halb so viel Hack und 22,5 g trockenem Sojagranulat liefert die Bolognese fast gleich viel Eiweiß und rund 4 g mehr Ballaststoffe.</p>':''}
  ${t?changes(1)+'<small>'+(m.climate==null?climateNote(m):'Klima der getauschten Zutaten · '+note)+'</small>':'Unverändert. Du hast noch nichts getauscht.'}</div>`;
@@ -715,7 +725,6 @@ $('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
 pageFx('autor','Über Foodie','Foodie ist mein unabhängiges Projekt rund um Ernährung. Hier kannst du nachlesen, was gesunde Ernährung ausmacht, und selbst vergleichen, wie sich deine Wahl auf Umwelt und Kosten auswirkt.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich mich gesund und umweltbewusst ernähren kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Zu einer guten Ernährung gehört für mich auch der Genuss. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p><p>Mit kurzen Erklärungen, Grafiken und Rechnern möchte ich diese Zusammenhänge verständlich machen. An einer <a href="#einstieg/kapitel/alltag/bolognese/halb">Bolognese</a> kannst du selbst ausprobieren, wie sich Nährwerte, Kosten und Klimabilanz ändern, wenn du einen Teil des Hacks durch Soja ersetzt.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Ich entwickle Foodie als <strong>privates Hobbyprojekt</strong> für mich und teile es öffentlich mit allen, die sich für Ernährung interessieren. Foodie ist weder ein kommerzielles Produkt noch ein journalistisches Angebot.</p><p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Ich unterscheide zwischen Referenzwerten, gemessenen Effekten und Rechenbeispielen. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Der Eiweißrechner speichert deine persönlichen Angaben nicht.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
 ($('einkauf').querySelector('[data-meal="muesli"]')||$('einkauf').querySelector('.panel')).insertAdjacentHTML('afterend',` ${fxLink('ersatz/drinks','Drinks vergleichen')}<h3>Was bedeutet „davon Zucker“?</h3><p>Die Nährwerttabelle zählt auch natürlich enthaltenen Zucker mit. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen. Vergleiche bei Getränken die Werte je 100 ml und den Preis je Liter.</p>`);
-$('start').querySelector('.hero').insertAdjacentHTML('afterend',`<p class="fxNotice">„Balance“ gewichtet mehrere Ziele. Wähle einen Schwerpunkt, um die Reihenfolge zu ändern. Wie viel Eiweiß sinnvoll ist, hängt auch von Aktivität und Alter ab. ${fxLink('bedarf','Internationale Empfehlungen vergleichen')}</p>`);
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';

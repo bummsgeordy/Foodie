@@ -172,7 +172,7 @@ function bars(d,active,keys=d.keys,short=false){
   return '<tr class="'+(k==='c'?'eco boundary':k==='water'?'eco':'')+'"><th scope="row">'+lab[k]+'<span class="reading" aria-hidden="true">'+(unit[k]||'g')+'</span></th>'+steps.map((t,j)=>{
    const z=x*(1-t)+y*t;
    // kg CO₂e/kg und m³-Äq./kg ergeben bei Gramm direkt g CO₂e und Liter-Äq.
-   const value=num(k==='water'||k==='c'?z:z/100, k==='ca'?0:1);
+   const value=k==='c'&&d!==dishes.brot?climateText(z):num(k==='water'||k==='c'?z:z/100, k==='ca'?0:1);
    const detail=value+' '+(unit[k]||'g');
    const direction=!j?'Ausgangswert':z>x?'mehr als bisher':z<x?'weniger als bisher':'gleich viel';
    return '<td'+attr(j)+'><i role="img" aria-label="'+detail+' · '+direction+'"><b style="width:'+(max?100*z/max:0)+'%"></b></i><span class="reading" aria-hidden="true">'+value+'</span></td>'
@@ -241,7 +241,7 @@ function cook(id,level){
  $('recipeName').textContent=d.title;
  $('recipeLead').textContent=d.lead;
  $('chart').innerHTML=bars(d,t);
- $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Der Klimawert für Hähnchen ist ein Durchschnitt. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
+ $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Für die Brust gilt der Durchschnitt für Hähnchen als Näherung. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse geschätzt · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
  $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
  $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
  $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Mit meinen Mengen weiterkochen')+'</a>';
