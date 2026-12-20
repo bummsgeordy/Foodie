@@ -31,46 +31,57 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
  for(const url of views){
   act(url);
   const title=sel('#kochbuch h1').textContent;
-  const [flow,clock]=el('views').children;
-  if(flow.dataset.clockView!=='flow'||clock.dataset.clockView!=='clock'||flow.getAttribute('aria-pressed')!=='true'||el('graph').hidden||!el('clock').hidden)bad.push([url,'Standardansicht']);
+  if(el('views')||el('graph')||el('clock').hidden||!title||title==='Rezepte')bad.push([url,'Zeitplan als einzige Ansicht']);
   if(el('metric').querySelector('[aria-pressed=true]').dataset.metric!=='kcal')bad.push([url,'Energie als Vorgabe']);
-  const slots=[...el('graph').querySelectorAll('.kbSlot')];
-  if(slots.length!==6||slots.some(s=>!s.offsetWidth||!s.offsetHeight))bad.push([url,'Zeitleisten']);
-  check('Zutatenfluss','#kb-graph .node,#kb-graph .when');
-  clock.click();
-  if(clock.getAttribute('aria-pressed')!=='true'||el('clock').hidden||!el('graph').hidden)bad.push([url,'Zeitplan öffnen']);
+  const directions=[...el('directions').children];
   const tasks=[...el('work').querySelectorAll('[data-task]')];
   if(tasks.length!==6||tasks.some(t=>!(+t.dataset.end>+t.dataset.start)))bad.push([url,'Zeitfenster']);
   const time=parseInt(el('meta').textContent);
-  for(const t of tasks){
-   const slot=slots[+t.dataset.task];
-   const timing=slot.parentElement.textContent.replace(/\s+/g,' ');
+  for(const [index,t] of tasks.entries()){
+   const timing=t.querySelector('small').textContent.replace(/\s+/g,' ');
    const start=+t.dataset.start?'Start nach '+t.dataset.start+' Min.':'Sofort starten';
    if(!timing.includes(start+' Dauer '+(t.dataset.end-t.dataset.start)+' Min.'))bad.push([url,timing]);
-   const minute=key=>Math.round(time*parseFloat(slot.style.getPropertyValue(key))/100);
-   if(minute('--begin')!==+t.dataset.start||minute('--span')!==t.dataset.end-t.dataset.start)bad.push([url,'Zeitfenster stimmt nicht überein']);
+   const line=directions[index];
+   if(!line||line.dataset.step!==t.dataset.task||line.querySelector('h3').textContent!==t.querySelector('strong').textContent||
+      !line.querySelector('p:last-child').textContent.trim()||+t.dataset.end>time)bad.push([url,'Textanleitung',index]);
   }
   const boxes=tasks.map(b=>b.getBoundingClientRect());
   if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)))bad.push([url,'Überlagerung']);
   if(el('work').offsetHeight>940)bad.push([url,'Zu hoch',el('work').offsetHeight]);
   check('Zeitplan','#kb-clock,#kb-work .kbTask,#kb-work .kbTaskHead');
-  for(const a of el('work').querySelectorAll('.kbTaskSpace small')){
-   if(a.offsetHeight>a.parentNode.offsetHeight+1)bad.push([url,'Text zu lang',a.innerText]);
+  for(const a of el('work').querySelectorAll('.kbTaskSpace span')){
+   if(getComputedStyle(a).visibility==='visible'&&a.getBoundingClientRect().bottom>a.parentNode.getBoundingClientRect().bottom+1)bad.push([url,'Text zu lang',a.innerText]);
   }
-  flow.click();
-  if(!title||title==='Rezepte'||el('edges').querySelectorAll('circle').length!==2)bad.push([url,title]);
+  check('Anleitung','#kb-classic,#kb-directions li,#kb-jump,#kb-jump button');
+  const area=el('work').getBoundingClientRect();
+  const links=[...el('edges').querySelectorAll('g[data-to]')];
+  if(links.filter(g=>!g.classList.contains('kbPrep')).length!==5)bad.push([url,'Zutatenpfeile',links.length]);
+  for(const g of links){
+   const {from,to}=g.dataset,stem=g.firstElementChild,length=stem.getTotalLength();
+   const b=tasks.find(t=>t.dataset.task===to).getBoundingClientRect();
+   const end=stem.getPointAtLength(length);
+   if(end.x+area.x<b.x-4||end.x+area.x>b.right+2||end.y+area.y<b.y-4||end.y+area.y>b.bottom)bad.push([url,'Pfeilziel',from,to]);
+   for(let y=1;y<length;y+=4){
+    const p=stem.getPointAtLength(y),x=area.x+p.x,v=area.y+p.y;
+    if(boxes.some(box=>box.left+1<x&&box.right-1>x&&box.top+1<v&&box.bottom-1>v)){
+     bad.push([url,'Pfeil kreuzt Karte',from,to]);break;
+    }
+   }
+  }
+  if(url.endsWith('#sesam')&&![1,2].every(i=>links.some(g=>+g.dataset.from===i&&g.dataset.to==='4')))bad.push([url,'Beide Zutaten zum Glasieren']);
   if(/NaN|undefined|\[object Object\]/.test(el('page').innerText))bad.push([url,'NaN']);
   if(sel('[data-k="price"]').textContent.includes('Teil'))bad.push([url,'Preis']);
   if(el('allFacts').querySelector('[data-k="co2"]').textContent.includes('Teil'))incomplete++;
-  check('start','#kb-page .node,#kb-page .nodeText,#kb-page .nodeFoot,#kb-goal,#kb-scope');
+  check('start','#kb-work .kbTask,#kb-work .kbTaskSum,#kb-goal,#kb-scope');
   for(const mode of ['price','co2']){
    sel('#kb-modes [data-mode="'+mode+'"]').click();
-   check(mode,'#kb-page .node,#kb-page .nodeFoot,#kb-goal');
+   check(mode,'#kb-work .kbTask,#kb-work .kbTaskSum,#kb-goal');
   }
-  clock.click();
   check('Klima','#kb-climate,.kbCarbonRow,.kbTask');
   el('cook').click();
   const at=n=>sel('#kb-timeline [data-index="'+n+'"]');
+  if(directions.some((line,i)=>el('timeline').children[i].dataset.index!==line.dataset.step||
+    !at(+line.dataset.step).textContent.startsWith((i+1)+'. '+line.querySelector('h3').textContent)))bad.push([url,'Schrittreihenfolge']);
   if(!el('parallel').innerText||el('timeline').querySelectorAll('[data-state="later"],[data-state="ready"]').length<2)bad.push([url,'Kein Parallelstart']);
   for(let n=0;n<6;n++){
    at(n).click();
@@ -111,7 +122,7 @@ for(const w of [320,390,1024]){
  await tap('#etCook');
  await check('#kochbuch h1',/Sesam/);await check('#kb-result',/kcal/);
  await tap('#kb-metric [data-metric="salt"]');await check('#kb-result',/1,09 g/);await check('#kb-transfer',/10 ml/);
- await tap('#kb-plus');await check('#kb-node-sauce',/30\s*ml/);
+ await tap('#kb-plus');await check('#kb-directions [data-step="2"]',/30\s*ml/);
  await tap('#kb-try');await width('#kb-sheet');await check('#kb-contents',/1,86 g/);await tap('#kb-save');
  await check('#kb-result',/1,86 g/);
  await tap('#kb-node-tofu');await width('#kb-sheet');await p.fill('[data-q="tofu-0"]','480');await tap('#kb-save');
@@ -193,7 +204,7 @@ const jump=async part=>{
  const offset=await p.evaluate(part=>document.getElementById('kb-'+part).getBoundingClientRect().top-document.getElementById('kb-jump').getBoundingClientRect().bottom,part);
  assert(offset>=-1&&offset<40,part+' Abstand '+offset);
 };
-await jump('basket');await tap('#kb-ingredients input');await tap('#kb-onlyOpen');
+await jump('classic');await tap('#kb-toPlan');await jump('basket');await tap('#kb-ingredients input');await tap('#kb-onlyOpen');
 assert.equal(await p.locator('#kb-ingredients li[hidden]').count(),1);
 await check('#kb-openCount',/11 von 12/);
 await jump('goal');await tap('#kb-metric [data-metric="protein"]');await jump('steps');await check('#kb-scope',/Eiweiß/);
@@ -235,6 +246,7 @@ const options=await p.evaluate(views=>{
    bad(ends.length===6&&Math.max(...ends)===parseInt(el('meta').textContent),id+' Zeitplan');
    el('cook').click();
    bad(el('stoveName').textContent===document.querySelector('#kochbuch h1').textContent,id+' Kochmodus');
+   bad([...el('directions').children].every((line,i)=>el('timeline').children[i].dataset.index===line.dataset.step),id+' Schrittfolge');
    bad(el('stove').scrollWidth<=el('stove').clientWidth+1,id+' Kochmodusbreite');
    el('exit').click();
    el('choices').querySelector(selector(previous)).click();el('save').click();
@@ -253,7 +265,7 @@ const swap=async id=>{await tap('[data-choice="'+id+'"]');await tap('#kb-save')}
 await tap('#kb-metric [data-metric="protein"]');await tap('[data-choice="38867"]');
 await check('#kb-contents',/40,8 g/);await tap('#kb-save');
 assert.match(await p.locator('#trail span').textContent(),/Hähnchen/);await check('#kb-node-tofu',/Hähnchen/);await check('#kb-result',/40,8 g/);
-await tap('[data-clock-view=clock]');await check('#kb-work [data-task="1"]',/Hähnchen/);
+await check('#kb-directions',/Hähnchen/);await check('#kb-work [data-task="1"]',/Hähnchen/);
 await tap('[data-mode="co2"]');await check('[data-choice="mix"]',/Vergleich offen/);
 await swap('mix');await check('#kb-ingredients',/Quinoa/);await check('#kb-result',/Teil|offen|fehlen/);
 await swap('brownrice');await check('#kb-ingredients',/Vollkornreis/);await check('#kb-meta',/50 Min/);

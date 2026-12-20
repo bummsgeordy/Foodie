@@ -30,8 +30,8 @@
           "Reis, trocken"
         ]
       ],
-      "text": "Reis mit der auf der Packung angegebenen Wassermenge ohne Salz aufsetzen. Für dieses Beispiel passt Reis mit etwa 20 Minuten Garzeit. Brokkoli waschen und in kleine Röschen teilen.",
-      "short": "Reis nach Packungsangabe garen."
+      "text": "Reis mit der auf der Packung angegebenen Wassermenge ohne Salz aufkochen. Bei kleiner Hitze zugedeckt garen. Für den Zeitplan passt eine Sorte mit etwa 20 Minuten Garzeit. Inzwischen den Brokkoli waschen und in kleine Röschen teilen.",
+      "short": "Mit Wasser ohne Salz aufkochen. Zugedeckt garen."
     },
     {
       "key": "tofu",
@@ -56,8 +56,8 @@
           "Rapsöl"
         ]
       ],
-      "text": "Festen Tofu trocken tupfen, in etwa 2 cm große Würfel schneiden und in der Stärke wenden. Im heißen Rapsöl in einer Lage 8–10 Minuten rundum goldbraun braten. Die Würfel zwischendurch wenden.",
-      "short": "Würfeln, in Stärke wenden und goldbraun braten."
+      "text": "Festen Tofu zwischen Küchentüchern leicht ausdrücken und trocken tupfen. In etwa 2 cm große Würfel schneiden und in der ersten Menge Maisstärke wenden. Im heißen Rapsöl in einer Lage 8–10 Minuten rundum goldbraun braten. Die Würfel zwischendurch wenden.",
+      "short": "Trocken tupfen, würfeln und in Maisstärke wenden. In Öl braten."
     },
     {
       "key": "sauce",
@@ -103,16 +103,14 @@
         ]
       ],
       "text": "Während der Tofu brät, die zweite Menge Stärke im kalten Wasser glatt rühren. Ingwer und Knoblauch fein reiben. Beides mit Sojasauce, Sesamöl und Ahornsirup einrühren. Vor dem Eingießen nochmals rühren.",
-      "short": "Stärke kalt anrühren. Mit den übrigen Zutaten mischen."
+      "short": "Maisstärke kalt anrühren. Ingwer und Knoblauch hineinreiben."
     },
     {
       "key": "side",
       "minute": 15,
       "title": "Brokkoli dämpfen",
       "icon": "side",
-      "in": [
-        "rice"
-      ],
+      "in": [],
       "add": [
         [
           "38192",
@@ -142,6 +140,7 @@
       "title": "Anrichten",
       "icon": "bowl",
       "in": [
+        "rice",
         "side",
         "pan"
       ],

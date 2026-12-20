@@ -204,7 +204,7 @@ function showOrigin(){
 // Die Listenposition wird relativ zur ersten sichtbaren Karte gespeichert.
 // So verschiebt eine neue „Weiterkochen“-Zeile die Auswahl nicht.
 window.cookReading=()=>{
- if(session)return {metric,lastMetric,flowView};
+ if(session)return {metric,lastMetric};
  const card=[...$('list').querySelectorAll('[data-recipe]')].find(a=>a.getBoundingClientRect().bottom>48);
  return {
   fields:Object.fromEntries([...filters,'sort'].map(id=>[id,$(id).value])),
@@ -255,7 +255,6 @@ window.cookVisit=(id,part)=>{
  }
  session=sessions.get(addr);
  // Nur beim Vor- oder Zurückblättern die Ansicht der Lesestelle übernehmen.
- flowView=saved?.flowView??true;
  ({recipe,serves,overrides,step:chosenStep}=session);
  metric=saved?.metric??'kcal';
  lastMetric=saved?.lastMetric??'kcal';
@@ -346,53 +345,6 @@ function drawGoal(){
 /*Varianten*/
 const ingredientsText=n=>n.add.map(row=>displayQty(row)+' '+titleOf(row)).join(' · ');
 /*Zeitplan*/
-function renderFlow(){
- workflow=cookPlan();
- windows=recipeWindows(dish,recipe,workflow);
- const values=totals(recipe,metric),g=goals[metric];
- for(const n of recipe){
-  const button=$('node-'+n.key),sum=values[n.key],period=windows[recipe.indexOf(n)];
-  const pct=100*sum.value/g.limit;
-  const share=(pct>0&&pct<1?'< 1':pct>999?'> 999':pct>100&&pct<100.5?'> 100':pct<100&&pct>=99.5?'< 100':fmt(pct,0))+' %';
-  const text=ingredientsText(n)||n.short;
-  const short=n.add.length>3?[displayQty(n.add[0])+' '+titleOf(n.add[0]),...n.add.slice(1).map(row=>(row[0]==='starch'?displayQty(row)+' ':'')+titleOf(row))].join(', '):text;
-  button.innerHTML=`<span class="nodeArt">${art(n.icon)}</span>
-  <span class="nodeMain"><span class="when">${timeSlot(period)}<span class="kbStart">${startLabel(period)}</span> <b class="kbDuration">${durationLabel(period)}</b></span><strong>${n.title}</strong></span>
-  <span class="nodeText"><span class="long">${safe(text)}</span><span class="short">${safe(short)}</span></span>
-  <span class="nodeFoot"><b>${n.in.length?'Σ ':''}${sum.display}</b>${sum.incomplete||values.bowl.incomplete?'':`<span class="share${g.kind==='max'&&pct>100?' excess':''}">${share}</span>`}<span class="chev" aria-hidden="true">›</span></span>`;
-  button.setAttribute('aria-label',`${timeRange(period)} · ${n.title}. ${n.in.length?'Mit '+n.in.map(i=>dishKey(recipe,i).title).join(' und ')+'. ':''}${text}. ${rules[metric][0]} je Portion bis hierhin ${sum.display}. Schritt öffnen`);
- }
- drawClock(values);
-}
-function drawEdges(){
- const graph=$('graph');if(!graph?.offsetWidth||!recipe.length)return;const rect=graph.getBoundingClientRect();
- const box=id=>{
-  const r=$('node-'+id).getBoundingClientRect();
-  return {x:r.x-rect.x+r.width/2,y:r.y-rect.y,b:r.bottom-rect.y,l:r.left-rect.x,w:r.width};
- };
- const paths=[],markers=[];
- const arrow=(x,y)=>markers.push(`<path d="M${x-4.5} ${y-6} l4.5 5 4.5 -5" />`);
- const path=d=>paths.push(`<path d="${d}"/>`);
- const join=(x,y,end,mid)=>{
-  const s=Math.sign(end-x),r=Math.min(10,Math.abs(end-x),(mid-y)*.85);
-  path(`M${x} ${y} V${mid-r} Q${x} ${mid} ${x+s*r} ${mid} H${end}`);
- };
- for(const n of recipe.filter(n=>n.in.length)){
-  const end=box(n.key),src=n.in.map(box),y=end.y-4;
-  if(src.length===1){
-   const narrow=box('tofu').y>src[0].y+5,x=narrow?10:end.x;
-   path(`M${x} ${src[0].b} V${y}`);arrow(x,y);
-  }else{
-   const first=src[0],last=src[1],cy=(Math.max(first.b,last.b)+end.y)/2-2;
-   const x=Math.min(last.x-18,Math.max(first.x+18,end.x));
-   for(const a of src)join(a.x,a.b,x,cy);
-   path(`M${x} ${cy} V${y}`);arrow(x,y);
-   markers.push(`<circle cx="${x}" cy="${cy}" r="3.1" fill="currentColor"/>`);
-  }
- }
- $('edges').innerHTML=paths.join('')+markers.join('');
-}
-
 function drawIngredients(){
  // Eine Zeile pro Lebensmittel. Die Teilmengen erst nach dem Addieren runden.
  const groups=new Map();
@@ -458,7 +410,7 @@ for(const button of sections)button.onclick=()=>jumpTo(button.dataset.section);
 const picker=$('picker');
 function chooseValue(key){
  const edge=$('valueBar').getBoundingClientRect().bottom;
- const cards=()=>[...$(flowView?'graph':'work').querySelectorAll(flowView?'.node':'[data-task]')];
+ const cards=()=>[...$('work').querySelectorAll('[data-task]')];
  const anchor=cards().findIndex(el=>el.getBoundingClientRect().bottom>edge+8);
  const top=()=>cards()[anchor]?.getBoundingClientRect().top;
  const before=top();
@@ -513,7 +465,7 @@ function draw(){
  $('minus').disabled=serves<=1;$('plus').disabled=serves>=6;
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';
  $('transfer').hidden=!session.transfer;$('transfer').textContent=session.transfer;
- drawGoal();drawChoices();renderFlow();drawIngredients();
+ drawGoal();drawChoices();drawPlan();drawIngredients();
  session.heading=window.cookTitle;
  $('idea').textContent=JSON.stringify(recipe)===JSON.stringify(dish.nodes)?dish.idea:'';
  $('idea').hidden=!$('idea').textContent;
@@ -673,31 +625,13 @@ $('restart').onclick=()=>openSheet('Zurück zum Grundrezept?','Zurücksetzen','<
  Object.assign(session,initial(dish));({recipe,serves,overrides,step:chosenStep}=session);metric=lastMetric='kcal';goals=preset();
 });
 $('print').onclick=()=>window.print();
-for(const key of ['rice','tofu','sauce','side','pan','bowl']){
- const b=document.createElement('button');b.id='kb-node-'+key;b.className='node '+key;b.setAttribute('aria-haspopup','dialog');
- b.onclick=()=>editAmounts(key);$('graph').append(b);
-}
-if(window.ResizeObserver){
- const observer=new ResizeObserver(drawEdges);
- for(const el of [$('graph'),...$('graph').querySelectorAll('.node')])observer.observe(el);
-}
-window.addEventListener('resize',drawEdges);
-window.addEventListener('beforeprint',()=>requestAnimationFrame(drawEdges));
-window.addEventListener('afterprint',drawEdges);
-
-// Timer laufen parallel. Die Pfeile in n.in berechnen Zutatensummen. Für den
-// Kochmodus zählen dagegen die tatsächlich benötigten Zwischenergebnisse.
 function cookPlan(){
  const group=dish.id.split('-')[0];
- const needs=[[],[],[],[0],[1,2],[3,4]],during=[];
- if(group==='sesam'){
-  // Der Brokkoli gart auf dem Reis. Beide müssen vor dem Anrichten fertig sein.
-  needs[3]=[];during[3]=0;needs[5].unshift(0);
- }
- if(['hoisin','grill','bowl'].includes(group)){
-  // Paprika, Brokkoli und Erbsen lassen sich separat zubereiten.
-  needs[3]=[];needs[5].unshift(0);
- }
+ // Die Zutaten kommen erst zusammen, wenn alle Vorgänger fertig sind.
+ // Eine gemeinsam genutzte Pfanne und parallel laufende Vorbereitungen
+ // können weitere Bedingungen stellen, ohne Zutaten doppelt zu zählen.
+ const needs=recipe.map(n=>n.in.map(key=>recipe.findIndex(source=>source.key===key))),during=[];
+ if(group==='sesam')during[3]=0; // Über dem Reis mitdämpfen.
  if(['curry-tofu','curry-haehnchen'].includes(dish.id))needs[2]=[1]; // dieselbe Pfanne
  if(dish.id==='bowl-lachs')during[1]=0; // Ofen beim Reis vorheizen
  if(dish.id==='miso')during[3]=1; // Ofen beim Gemüse vorheizen
@@ -790,8 +724,8 @@ function schedule(i){
  const n=recipe[i],t=session.timers[i],pending=waiting(i);
  if(finished(i))return {state:'done',label:'✓ Erledigt',rank:Infinity};
  if(pending.length){
-  const before=pending.filter(k=>k!==workflow.during[i]).map(k=>k+1);
-  const label=before.length?'Nach '+before.join(' + '):'Mit '+(workflow.during[i]+1);
+  const before=pending.filter(k=>k!==workflow.during[i]).map(stepNumber).sort((a,b)=>a-b);
+  const label=before.length?'Nach '+before.join(' + '):'Mit '+stepNumber(workflow.during[i]);
   return {state:'wait',label,rank:Infinity};
  }
  if(t&&!seconds(t))return {state:'due',label:'Zeit um',rank:-1};
@@ -864,13 +798,13 @@ function renderStep(){
  const i=chosenStep,n=recipe[i],done=finished(i),pending=waiting(i);
  $('stoveName').textContent=window.cookTitle;
  $('progress').textContent=session.done.length+' von '+recipe.length+' erledigt';
- $('timeline').innerHTML=recipe.map((step,k)=>`<button data-index="${k}" ${k===i?'aria-current="step"':''}><span>${k+1}. ${safe(step.title)}</span><small></small></button>`).join('');
+ $('timeline').innerHTML=stepOrder.map(k=>`<button data-index="${k}" ${k===i?'aria-current="step"':''}><span>${stepNumber(k)}. ${safe(recipe[k].title)}</span><small></small></button>`).join('');
  $('parallel').textContent=workflow.tip;
  const missing=pending.map(k=>(k===workflow.during[i]?'Beginnen':'Abschließen')+' · '+recipe[k].title);
  const canTime=!done&&!pending.length&&!session.timers[i];
  const countdown=canTime?`<label class="kbTimeInput">${n.timer?'Timer in Minuten':'Eigener Timer in Minuten'}<input id="kb-duration" type="number" step="0.5" min="0.5" max="300" inputmode="decimal" value="${n.timer||''}" placeholder="Min." required></label>`:'';
  const timing=dish.id==='sesam'&&i===3?'Start 5–7 Min. vor Ende der Reiszeit · Dauer '+windows[i].duration+' Min.':timeRange(windows[i]);
- $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${i+1} · ${portions()}</small><h2 tabindex="-1">${safe(n.title)}</h2></div></div>
+ $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${stepNumber(i)} · ${portions()}</small><h2 tabindex="-1">${safe(n.title)}</h2></div></div>
  <small class="kbTiming">${timing}</small>
  ${pending.length?`<p class="kbWait">Vorher noch offen<br>${missing.map(safe).join('<br>')}</p>`:''}
  ${n.add.length?`<ul>${n.add.map(row=>`<li><b>${displayQty(row)}</b> ${safe(titleOf(row))}</li>`).join('')}</ul>`:''}

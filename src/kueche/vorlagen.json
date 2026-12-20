@@ -82,7 +82,7 @@
           ]
         ],
         "text": "Pilze putzen, in Scheiben schneiden und im Topf im Öl etwa 4 Minuten braten. Ingwer und Knoblauch hineinreiben, kurz mitbraten. Mit dem Wasser ablöschen und zugedeckt 8 Minuten köcheln. Den Timer nach dem Aufgießen starten.",
-        "short": "Pilze bräunen, mit Ingwer und Knoblauch köcheln.",
+        "short": "Pilze anbraten. Mit Ingwer, Knoblauch und Wasser köcheln.",
         "timer": 8
       },
       {
@@ -228,7 +228,7 @@
           ]
         ],
         "text": "Ofen auf 180 °C Umluft vorheizen. Geputzten Rotkohl quer in etwa 2 cm dicke Scheiben schneiden und auf ein Blech mit Backpapier legen. Öl, Senf, Sirup und Paprika verrühren. Kohl beidseitig bestreichen und zunächst 20 Minuten rösten.",
-        "short": "Kohlscheiben mit Senfpaste bestreichen und rösten.",
+        "short": "Kohlscheiben mit Senfpaste bestreichen. Bei 180 °C Umluft rösten.",
         "timer": 20
       },
       {
@@ -245,7 +245,7 @@
           ]
         ],
         "text": "Kartoffeln mit dünner Schale gründlich abbürsten, in etwa 2 cm große Stücke schneiden und knapp mit Wasser bedecken. Aufkochen. Ab jetzt etwa 18 Minuten köcheln lassen, bis sie sich leicht zerdrücken lassen. Abgießen, etwas Kochwasser auffangen.",
-        "short": "Kartoffelstücke weich kochen und abgießen.",
+        "short": "Kartoffeln würfeln und weich kochen. Etwas Kochwasser aufheben.",
         "timer": 18
       },
       {
@@ -291,7 +291,7 @@
           ]
         ],
         "text": "Räuchertofu in knapp 1 cm dicke Scheiben schneiden. Kohl nach den ersten 20 Minuten vorsichtig wenden. Tofu dazulegen und alles weitere 15–20 Minuten rösten. Mit einer Gabel prüfen, ob der Kohl weich ist. Den Tofu bei Bedarf früher herausnehmen.",
-        "short": "Kohl wenden und mit dem Räuchertofu fertig rösten.",
+        "short": "Kohl wenden und mit den Räuchertofuscheiben 15–20 Min. rösten.",
         "timer": 15
       },
       {
@@ -402,7 +402,7 @@
           ]
         ],
         "text": "Festen Tofu trocken tupfen und in knapp 1 cm dicke Scheiben schneiden. Knoblauch fein reiben und mit den übrigen Zutaten in einer flachen Schale verrühren. Tofu darin wenden und zugedeckt für 30 Minuten in den Kühlschrank stellen.",
-        "short": "Tofu in der rauchigen Marinade kalt stellen.",
+        "short": "Tofu abtupfen, in Scheiben schneiden und 30 Min. kalt marinieren.",
         "timer": 30
       },
       {
@@ -570,7 +570,7 @@
           ]
         ],
         "text": "Tempeh in 2 cm große Würfel schneiden. Knoblauch fein reiben und mit Miso, Sojasauce, Sirup und Wasser verrühren. Tempeh darin wenden und 20 Minuten abgedeckt im Kühlschrank ziehen lassen.",
-        "short": "Tempeh würfeln und in der Misomischung ziehen lassen.",
+        "short": "Tempeh würfeln und 20 Min. in der Misomischung kalt stellen.",
         "timer": 20
       },
       {
@@ -635,7 +635,7 @@
         ],
         "add": [],
         "text": "Tempeh mit der gesamten Marinade auf einem Blech mit Backpapier verteilen. Etwa 15 Minuten backen, dann wenden und weitere 8–10 Minuten bräunen. Der Timer erinnert ans Wenden. Bei abweichenden Garhinweisen die Packung beachten.",
-        "short": "15 Minuten backen, wenden und weitere 8–10 Minuten bräunen.",
+        "short": "Bei 200 °C 15 Min. backen, wenden und 8–10 Min. bräunen.",
         "timer": 15
       },
       {
@@ -675,7 +675,7 @@
           ]
         ],
         "text": "Nudeln und Gemüse auf Schalen verteilen. Den warmen Tempeh mit der gebackenen Glasur daraufsetzen. Mit Sesam bestreuen.",
-        "short": "Mit Ofentempeh und Sesam anrichten."
+        "short": "Mit gebackenem Tempeh und Sesam anrichten."
       }
     ]
   },
@@ -715,8 +715,8 @@
             "Reis, trocken"
           ]
         ],
-        "text": "Reis ohne Salzzugabe nach Packungsangabe garen. Für den Zeitplan passt eine Sorte mit etwa 20 Minuten Garzeit. Die Wassermenge an die Reissorte anpassen.",
-        "short": "Reis ohne Salzzugabe garen.",
+        "text": "Reis mit Wasser ohne Salz aufkochen und zugedeckt nach Packungsangabe garen. Für den Zeitplan passt eine Sorte mit etwa 20 Minuten Garzeit. Die Wassermenge an die Reissorte anpassen.",
+        "short": "Reis mit Wasser ohne Salz aufkochen und zugedeckt garen.",
         "timer": 20
       },
       {
@@ -738,7 +738,7 @@
           ]
         ],
         "text": "Festen Tofu trocken tupfen und in 2 cm große Würfel schneiden. Im heißen Öl in einer großen Pfanne etwa 10 Minuten braten, zwischendurch wenden.",
-        "short": "Tofuwürfel im Öl rundum goldbraun braten.",
+        "short": "Tofu abtupfen, würfeln und in Öl rundum goldbraun braten.",
         "timer": 10
       },
       {
@@ -790,9 +790,7 @@
         "title": "Paprika schneiden",
         "minute": 13,
         "icon": "knife",
-        "in": [
-          "rice"
-        ],
+        "in": [],
         "add": [
           [
             "37929",
@@ -801,7 +799,7 @@
           ]
         ],
         "text": "Paprika waschen, entkernen und in feine Streifen schneiden. Bis zum Anrichten beiseitelegen. Später roh auf dem Reis verteilen, damit sie knackig bleibt.",
-        "short": "Paprika in feine Streifen schneiden und zum Reis geben."
+        "short": "Paprika entkernen und für den Reis in feine Streifen schneiden."
       },
       {
         "key": "pan",
@@ -823,6 +821,7 @@
         "minute": 21,
         "icon": "bowl",
         "in": [
+          "rice",
           "side",
           "pan"
         ],

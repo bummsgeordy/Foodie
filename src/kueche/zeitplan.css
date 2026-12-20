@@ -1,15 +1,7 @@
-/* Zeit und Zutaten sind zwei Ansichten desselben Ablaufs. */
-#kitchen .kbSlot{display:block;position:relative;width:min(7.5rem,100%);height:4px;
- background:var(--stroke,#d2dedb);border-radius:8px;overflow:hidden;margin-bottom:5px}
-#kitchen .kbSlot::after{content:'';position:absolute;inset:0 auto 0 var(--begin);width:var(--span);
- background:currentColor;border-radius:inherit}
-#kitchen #kb-views{display:flex;gap:4px;padding:3px;border-radius:10px;background:#edf2f2;margin:5px 0 12px}
-#kitchen #kb-views button{flex:1;min-height:39px;border-radius:7px;color:#415661;font-size:.94rem}
-#kitchen #kb-views [aria-pressed=true]{color:var(--green);box-shadow:0 1px 5px #20404321;background:white}
 #kitchen #kb-whenHint{font-size:.95rem;line-height:1.42;color:#344a55}
 #kitchen #kb-clock{container-type:inline-size}
 #kitchen #kb-work{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));position:relative;
- margin:22px 0 18px 38px;column-gap:12px;isolation:isolate}
+ margin:22px 0 18px 38px;column-gap:20px;isolation:isolate}
 #kitchen .kbTick{position:relative;grid-column:1/-1;border-top:1px dashed #d4dfde;pointer-events:none}
 #kitchen .kbTick b{position:absolute;left:-42px;width:26px;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
 #kitchen .kbTick:before{content:'';position:absolute;left:-9px;top:0;bottom:-1px;width:2px;background:#adc9c0}
@@ -19,7 +11,7 @@
  width:6px;left:-11px}
 #kitchen .kbTask{--tone:#245f4c;--paper:#f4f9f4;--outline:#cfe2d7;
  position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
- min-height:max(71px,var(--minTime));margin-bottom:6px;border:1px solid var(--outline);border-left:4px solid var(--tone);
+ min-height:max(96px,var(--minTime));margin-bottom:25px;border:1px solid var(--outline);border-left:4px solid var(--tone);
  border-radius:11px;padding:10px 12px 8px;background:var(--paper);color:var(--tone);text-align:left;
  line-height:1.2;font-size:.96rem;gap:7px;overflow-wrap:anywhere;hyphens:auto}
 #kitchen .kbTask:is(.task-tofu,.task-pan){--tone:#8c5711;--paper:#fffbf1;--outline:#ecdfc3}
@@ -28,53 +20,104 @@
 #kitchen .kbTaskHead{display:flex;align-items:center;gap:9px}
 #kitchen .kbTaskHead>span{display:block;min-width:0}
 #kitchen .kbTaskHead .art{flex:none;width:clamp(35px,8cqw,63px)}
-#kitchen .kbTaskHead small{display:block;color:var(--tone);font-weight:655;line-height:1.2}
+#kitchen .kbTaskHead small{display:block;color:var(--tone);font-weight:500;line-height:1.2}
 #kitchen .kbTaskHead strong{display:block;font-size:1.04rem;line-height:1.15;hyphens:manual;margin-top:3px}
-#kitchen .kbTaskSpace{container-type:size;display:block;flex:1;align-self:stretch}
-#kitchen .kbTaskSpace small{display:none;line-height:1.33;color:var(--copy);overflow-wrap:anywhere}
-@container (min-height:225px) or ((min-height:92px) and (min-width:200px)){
- #kitchen .kbTaskSpace small{display:block;font-size:.88rem}
-}
-#kitchen .kbTaskSum{display:flex;align-items:center;gap:4px;justify-content:space-between;line-height:1.17}
-#kitchen .kbTaskSum:after{content:"›";font-size:1.2em;line-height:.7}
-#kitchen .kbServe{flex-direction:row;align-items:center;gap:8px;--paper:#e7f4ed;margin-bottom:0}
-#kitchen .kbServe .kbTaskSum{flex:none;max-width:45%;font-size:1.12rem}
-@container(max-width:540px){
- #kitchen #kb-work{column-gap:6px;margin-left:28px}
+#kitchen .kbWide{flex-direction:row;align-items:center;gap:8px}
+#kitchen .kbServe{--paper:#e7f4ed;margin-bottom:0}
+#kitchen .kbWide .kbTaskSum{flex:none;max-width:45%;font-size:1.12rem}
+#kitchen #kb-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;
+ fill:none;color:#246858;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#kitchen #kb-edges .kbPrep{color:#596e77;stroke-width:1.75}
+#kitchen .kbPrep path:first-child{stroke-dasharray:3 3}
+#kitchen .kbPlanTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#kitchen .kbPlanTitle h2{font-size:1.08rem;letter-spacing:-.02em}
+#kitchen #kb-toText,#kitchen #kb-toPlan{font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+#kitchen .kbTaskHead small span,#kitchen .kbTaskHead small b{display:inline-block}
+#kitchen .kbTaskHead small span{margin-right:5px}
+#kitchen .kbTaskSpace{display:block;position:relative;flex:1;align-self:stretch;min-height:0;contain:size;overflow:hidden}
+#kitchen .kbTaskSpace span{display:block;line-height:1.3;font-size:.91rem;color:var(--copy);font-weight:450;visibility:hidden}
+#kitchen .kbTaskSpace .kbTaskFoods{font-weight:560}
+#kitchen .kbTaskSpace.hasCopy .kbTaskCopy,#kitchen .kbTaskSpace.hasFoods .kbTaskFoods{visibility:visible}
+#kitchen .kbTaskSpace.hasCopy .kbTaskFoods{margin-top:6px}
+#kitchen .kbTaskSpace:not(.hasCopy) .kbTaskFoods{position:absolute;inset:0 0 auto}
+#kitchen .kbTaskSum{display:flex;align-items:center;line-height:1.17;flex-wrap:wrap;justify-content:start;padding-top:5px;border-top:1px solid var(--outline);gap:4px 8px}
+#kitchen .kbTaskSum:after{content:"›";font-size:1.2em;line-height:.7;margin-left:auto}
+#kitchen .kbTaskSum b{overflow-wrap:anywhere;line-height:1.23}
+#kitchen .kbTaskSum .share{color:var(--muted);font-weight:550}
+#kitchen .kbTaskSum .excess{color:var(--rust)}
+#kitchen .kbWide .kbTaskSum{border:0;padding:0}
+#kitchen #kb-classic{border-top:1px solid var(--line);margin:24px 0 0;padding-top:20px}
+#kitchen #kb-textInfo{color:var(--muted);margin:5px 0}
+#kitchen #kb-directions{list-style:none;padding:0;margin:0;counter-reset:step}
+#kitchen #kb-directions li{counter-increment:step;position:relative;padding:16px 0 16px 45px;border-bottom:1px solid var(--line);break-inside:avoid}
+#kitchen #kb-directions li:before{content:counter(step);position:absolute;left:0;top:15px;display:grid;place-items:center;
+ color:var(--green);font-weight:650;font-size:.95rem;background:var(--soft);border-radius:50%;width:32px;height:32px}
+#kitchen #kb-directions h3{margin:0;font-size:1.05rem}
+#kitchen #kb-directions li div{display:flex;align-items:baseline;gap:3px 14px;flex-wrap:wrap}
+#kitchen #kb-directions li div span{font-size:.87rem;font-weight:550;color:var(--green)}
+#kitchen #kb-directions li p{max-width:none;margin:6px 0 0;font-weight:430;line-height:1.5}
+#kitchen #kb-directions li .kbAmounts{font-size:.92rem;font-weight:550;color:var(--muted)}
+@container(max-width:640px){
+ #kitchen #kb-work{column-gap:12px;margin-left:28px}
  #kitchen .kbTick b{left:-32px;width:18px;font-size:.77rem}
  #kitchen .kbTask{border-radius:8px;border-left-width:3px;padding:6px 6px 7px;font-size:.84rem}
- #kitchen .kbTask:not(.kbServe) .kbTaskHead{flex-direction:column;align-items:start;gap:5px}
- #kitchen .kbTask.kbBrief:not(.kbServe) .kbTaskHead .art{display:none}
- #kitchen .kbTaskSpace small{font-size:.81rem}
+ #kitchen .kbTaskSpace span{font-size:.83rem}
+ #kitchen .kbTaskHead small{hyphens:manual;text-wrap:balance;font-size:.79rem}
+ #kitchen .kbTaskHead small span{margin-right:0}
  #kitchen .kbTaskHead strong{font-size:.9rem}
- #kitchen .kbTaskHead small{font-size:.79rem}
- #kitchen .kbTaskHead .art{width:37px}
- #kitchen .kbTaskSum{font-size:.83rem}
- #kitchen .kbServe .kbTaskSum{font-size:.95rem}
+ #kitchen .kbTaskSum .share{margin-left:0;font-size:.79rem}
+ #kitchen .kbTaskSum{gap:2px 6px;font-size:.83rem}
+ #kitchen .kbWide .kbTaskSpace{display:none}
+ #kitchen .kbWide .kbTaskSum{max-width:33%;font-size:.95rem}
+ #kitchen .kbWide .kbTaskHead{flex:1;min-width:0}
+ #kitchen .kbTask:not(.kbWide) .kbTaskHead{flex-direction:column;align-items:start;gap:5px}
+ #kitchen .kbTaskHead .art{width:35px}
+ #kitchen .kbTask.kbBrief:not(.kbWide) .kbTaskHead .art{display:none}
  #kitchen #kb-whenHint{font-size:.9rem}
+}
+@container(max-width:370px){
+ #kitchen .kbPlanTitle h2{font-size:.96rem}
+ #kitchen .kbTaskSum .share,#kitchen .kbTaskHead small{font-size:.76rem}
+ #kitchen .kbTaskSpace span{font-size:.8rem}
+ #kitchen .kbTaskHead small span,#kitchen .kbTaskHead small b{display:block}
+ #kitchen .kbTaskSum:after{display:none}
 }
 @container(max-width:336px){
  #kitchen .kbTask{padding:5px 4px;gap:6px}
  #kitchen .kbTaskHead .art{width:30px}
  #kitchen .kbTaskHead strong{font-size:.82rem}
  #kitchen .kbTaskSum{font-size:.77rem}
- #kitchen .kbTask:not(.kbServe) .kbTaskSum:after{display:none}
 }
-@media print{#kitchen #kb-views{display:none}#kitchen #kb-work{break-inside:avoid}#kitchen .kbTask{print-color-adjust:exact}}
-
-/* Start und Dauer bleiben als zusammengehörige Angaben erkennbar. */
-#kitchen .node .when{line-height:1.26;hyphens:none}
-#kitchen .node .kbStart{display:inline-block;font-weight:510;margin-right:5px}
-#kitchen .node .kbDuration{display:inline-block;font-weight:720}
-@media(max-width:465px){
- /* In schmalen Doppelspalten ist der Platz neben der Illustration zu klein. */
- #kitchen .node:not(.rice,.bowl) .nodeMain{display:contents}
- #kitchen .node:not(.rice,.bowl){grid-template-rows:auto auto 1fr auto}
- #kitchen .node:not(.rice,.bowl) .when{grid-area:1/1/2/-1;margin:0}
- #kitchen .node:not(.rice,.bowl) .nodeArt{grid-area:2/1}
- #kitchen .node:not(.rice,.bowl) strong{grid-area:2/2;text-wrap:balance}
+@media(max-width:550px){
+ #kitchen #kb-directions li{padding-left:0}
+ #kitchen #kb-directions li:before{width:26px;height:26px;font-size:.87rem}
+ #kitchen #kb-directions li div{padding-left:35px;display:grid}
+ #kitchen #kb-directions li p{margin-top:9px}
 }
-@media(max-width:360px){
- #kitchen #kb-graph :is(.bowl,.rice){grid-template-columns:auto minmax(0,1fr) fit-content(39%)}
- #kitchen .node:not(.bowl,.rice) .chev{display:none}
+@media print{
+ #kitchen #kb-toText,#kitchen #kb-toPlan{display:none}
+ #kitchen #kb-work{break-inside:avoid}
+ #kitchen .kbTask{print-color-adjust:exact}
 }
+@media(max-width:405px){
+ #kitchen #kb-jump button{font-size:clamp(.75rem,3.55vw,.87rem);padding:4px 1px}
+}
+#kitchen #kb-classicTitle:focus:not(:focus-visible),#kitchen #kb-planTitle:focus:not(:focus-visible){outline:0}
+#kitchen .kbTaskSpace .kbTaskLong,#kitchen .kbTaskSpace:not(.hasCopy) .kbTaskCopy{position:absolute;inset:0 0 auto}
+#kitchen .kbTaskSpace.hasLong .kbTaskLong{position:static;visibility:visible}
+#kitchen .kbTaskSpace.hasLong .kbTaskFoods{position:static;margin-top:6px}
+#kitchen #kb-jump{gap:0}
+#kitchen #kb-jump button{white-space:nowrap;letter-spacing:-.02em}
+#kitchen #kb-planUnit{color:var(--muted);font-size:.82rem;font-weight:520}
+@media(min-width:981px){
+ #kitchen #kb-planUnit{margin-right:auto;margin-left:10px}
+}
+@media(max-width:980px){
+ #kitchen #kb-toText{display:none}
+ #kitchen .kbPlanTitle{min-height:40px}
+}
+@media(max-width:355px){
+ #kitchen #kb-jump button{font-size:.76rem;letter-spacing:-.025em}
+ #kitchen #kb-planUnit{font-size:.76rem}
+}
+#kitchen .kbTask:hover:not(:disabled){text-decoration:none}

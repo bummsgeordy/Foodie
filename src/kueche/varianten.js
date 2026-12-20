@@ -28,7 +28,7 @@ const groupMass=(nodes,g)=>variantRows(nodes,g).reduce((sum,r)=>sum+r[1],0);
 const bfrChicken='https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlte-fragen-und-antworten-zu-gefluegelfleisch/';
 const safeChicken='Hähnchenbrust nicht abwaschen. Auf einem eigenen Brett in kleine Würfel schneiden. Hände und Arbeitsgeräte gründlich reinigen. ';
 const heatCheck='In der heißen Pfanne in Rapsöl durchbraten. Mit einem Thermometer prüfen, dass alle Stücke im Kern mindestens 2 Minuten lang 70 °C erreichen. Die Zeit allein reicht als Kontrolle nicht aus.';
-const grainHelp='Reis und Quinoa trocken nach Zutatenliste abwiegen. Weiße Quinoa heiß abspülen und weißen Reis mit ähnlicher Garzeit wählen. Die Wassermengen beider Packungen anteilig addieren. Zusammen etwa 20 Minuten garen, dann 5 Minuten zugedeckt ruhen lassen.';
+const grainHelp='Reis und Quinoa trocken nach Zutatenliste abwiegen. Weiße Quinoa heiß abspülen und weißen Reis mit ähnlicher Garzeit wählen. Die Wassermengen beider Packungen anteilig addieren. Zusammen ohne Salz etwa 20 Minuten garen, dann 5 Minuten zugedeckt ruhen lassen.';
 function withChoice(nodes,g,id){
  const list=clone(nodes),before=variantRows(list,g);
  const n=list.find(n=>n.add.includes(before[0]));
@@ -59,10 +59,12 @@ function instructions(list,tip=''){
   // Die Beilage zuerst beginnen. So bleiben die späteren Arbeiten synchron.
   for(const n of nodes)if(n!==r)n.minute+=extra;
   r.title=title+' garen';
-  r.timer=whole?40:20;r.short=whole?'Etwa 40 Minuten nach Packungsangabe garen.':'Zusammen garen und 5 Minuten ruhen lassen.';
+  r.timer=whole?40:20;
+  r.short=whole?'Ohne Salz nach Packungsangabe garen.':'Quinoa abspülen, mit Reis garen und 5 Min. ruhen lassen.';
+  if(dish.id==='bowl-lachs')r.short='Ofen auf 180 °C vorheizen. '+(whole?'Reis ohne Salz garen.':'Mix garen und 5 Min. ruhen lassen.');
   tip=tip.replace('der Reis',whole?'der Vollkornreis':'der Reis-Quinoa-Mix');
   r.text=(dish.id==='bowl-lachs'?'Backofen auf 180 °C Ober- und Unterhitze vorheizen. ':'')+
-   (whole?'Vollkornreis nach Packungsangabe garen. Für den Langkornreis im Beispiel etwa die doppelte Menge Wasser und 40 Minuten einplanen. Den Timer bei Bedarf anpassen.':grainHelp)+
+   (whole?'Vollkornreis ohne Salz nach Packungsangabe garen. Für den Langkornreis im Beispiel etwa die doppelte Menge Wasser und 40 Minuten einplanen. Den Timer bei Bedarf anpassen.':grainHelp)+
    (dish.id==='sesam'?' Brokkoli waschen und in kleine Röschen teilen.':'');
   if(dish.id==='linsenreis'){r.minute=0;nodes[0].minute=extra;tip='Zuerst die Beilage aufsetzen. Linsen in einem zweiten Topf garen und die Paprika braten.'}
   if(!whole){
@@ -84,7 +86,7 @@ function instructions(list,tip=''){
   const n=nodes[1];
   n.icon='pan';n.title='Hähnchen braten';
   n.text=safeChicken+(dish.id==='sesam'?'Die Stücke in der Stärke wenden. ':'')+heatCheck;
-  n.short='Getrennt vorbereiten und vollständig durchgaren.';
+  n.short=dish.id==='sesam'?'Separat würfeln, in Maisstärke wenden und durchbraten.':'Getrennt vorbereiten und vollständig durchgaren.';
   n.timer=10;
   tip='Hähnchen getrennt vorbereiten. Während es gart, mit sauberen Geräten die übrigen Zutaten vorbereiten.';
   notes.push('Hähnchen getrennt verarbeiten. Alle Stücke im Kern mindestens 2 Minuten auf 70 °C erhitzen.');
@@ -98,6 +100,7 @@ function instructions(list,tip=''){
   notes.push('Räuchertofu ist bereits gewürzt. Erst zum Schluss abschmecken.');
   if(dish.id==='knuspertofu'){
    nodes[0].text=nodes[0].text.replace('zwischen Küchentüchern sanft ausdrücken und in 2 cm','abtupfen und in knapp 3 cm');
+   nodes[0].short='Räuchertofu abtupfen, in Stifte schneiden und panieren.';
   }
  }
  if(has('37935')){
@@ -105,8 +108,14 @@ function instructions(list,tip=''){
   if(dish.id==='linsenpaprika'){
    rename('Feta','Tofu');allergens=allergens.replace('Milch','Soja');
    nodes[2].text=nodes[2].text.replace('Tofu hineinbröseln','Tofu trocken tupfen, grob in die Schüssel reiben');
+   nodes[2].short='Tofu grob reiben und mit Linsen und Tomaten mischen.';
   }
-  if(['miso','tempeh'].includes(dish.id))rename('Tempeh','Tofu');
+  if(['miso','tempeh'].includes(dish.id)){
+   rename('Tempeh','Tofu');
+   const step=nodes[dish.id==='miso'?0:1];
+   step.text='Den Tofu zuerst trocken tupfen. '+step.text;
+   step.short=dish.id==='miso'?'Tofu abtupfen, würfeln und 20 Min. kalt marinieren.':'Tofu abtupfen, in Streifen braten und Paprika zugeben.';
+  }
   if(dish.id==='tempeh')note='Geriebener Apfel süßt die Glasur. Paprika und Bulgur ergänzen den Tofu.';
   notes.push('Für diese Variante festen Naturtofu verwenden und trocken tupfen.');
  }
@@ -141,13 +150,19 @@ function instructions(list,tip=''){
   rename('Magerquark','Sojajoghurt');rename('Quark','Sojajoghurt');rename('Skyr','Sojajoghurt');
   allergens=allergens.replace('Milch','Soja');
   if(dish.id==='snack')note='Probiere den Curry-Dip mit ungesüßtem Sojajoghurt und vergleiche ihn mit den beiden Skyrsorten.';
-  if(dish.id==='backkartoffel')nodes[2].text=nodes[2].text.replace('Beides samt Gurkensaft','Die Gurke gut ausdrücken und den Saft für die Salsa aufheben. Gurke und Zwiebel');
+  if(dish.id==='backkartoffel'){
+   nodes[2].text=nodes[2].text.replace('Beides samt Gurkensaft','Die Gurke gut ausdrücken und den Saft für die Salsa aufheben. Gurke und Zwiebel');
+   nodes[2].short='Gurke ausdrücken. Mit Zwiebel und Sojajoghurt verrühren.';
+   nodes[4].text+=' Nach Bedarf etwas Gurkensaft unterrühren.';
+  }
   notes.push('Ungesüßten Sojajoghurt verwenden. Der Dip wird etwas flüssiger.');
  }
  if(has('cream'))notes.push('Auch beim cremigeren Skyr bleibt die Menge im Dip gleich.');
  if(has('38277')){
   name='Gurkenbrot mit Gouda';nodes[2].text='Gouda in dünne Scheiben schneiden. Bei vegetarischem Käse auf mikrobielles Lab achten.';
+  nodes[2].short='Gouda in dünne Scheiben schneiden.';
   nodes[5].text='Gouda auf das Brot legen und mit den Gurkenscheiben belegen.';
+  nodes[5].short='Brot mit Gouda und Gurke belegen.';
   notes.push('Der Belag enthält Milch.');
  }
  return {nodes,name,time,allergens,tip,note,notes};

@@ -31,10 +31,11 @@
 <p id="kb-transfer" role="status" hidden></p>
 <p id="kb-overview"></p>
 <nav id="kb-jump" aria-label="Im Rezept">
- <button type="button" data-section="steps" aria-controls="kb-steps">Ablauf</button>
+ <button type="button" data-section="steps" aria-controls="kb-steps">Zeitplan</button>
  <button type="button" data-section="choices" aria-controls="kb-choices">Varianten</button>
  <button type="button" data-section="basket" aria-controls="kb-basket">Zutaten</button>
  <button type="button" data-section="goal" aria-controls="kb-goal" aria-label="Bilanz mit allen Nährwerten, Kosten und Klima">Bilanz</button>
+ <button type="button" data-section="classic" aria-controls="kb-classic">Anleitung</button>
 </nav>
 <div class="workspace">
 <div class="canvas">
@@ -46,15 +47,10 @@
    <button type="button" data-direct="co2">Klima</button>
   </div>
   <strong id="kb-scope"></strong><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
- <div id="kb-views" role="group" aria-label="Ansicht des Ablaufs">
-  <button type="button" aria-controls="kb-graph" data-clock-view="flow" aria-pressed="true">Zutatenfluss</button>
-  <button type="button" aria-controls="kb-clock" data-clock-view="clock" aria-pressed="false">Zeitplan</button>
- </div>
- <div id="kb-graph"><svg id="kb-edges" aria-hidden="true"></svg></div>
- <p id="kb-flowNote" class="legend">Jede Leiste reicht vom Rezeptbeginn bis zum Servieren. Der farbige Abschnitt zeigt den empfohlenen Start und die geschätzte Dauer einschließlich Gar- und Wartezeit. Tippe auf die Karte für Anleitung und Zutaten. Σ zählt die Zutaten entlang der Pfeile mit. Mengen gelten für alle Portionen, Nährwerte, Kosten und Klima jeweils für eine.</p>
- <div id="kb-clock" hidden>
+ <div id="kb-clock">
+  <div class="kbPlanTitle"><h2 id="kb-planTitle" tabindex="-1">Zeitplan</h2><span id="kb-planUnit"></span><button id="kb-toText" type="button" aria-controls="kb-classic">Anleitung ↓</button></div>
   <p id="kb-whenHint"></p>
-  <div id="kb-work" aria-label="Vorgeschlagener Zeitplan in Minuten" role="group"></div>
+  <div id="kb-work" aria-label="Zeitplan in Minuten ab Beginn der Zubereitung" role="group"></div>
   <p class="legend" id="kb-scaleNote"></p>
  </div>
  </section>
@@ -84,6 +80,12 @@
  <div class="actions"><button id="kb-restart">Zurücksetzen</button><button id="kb-print">Drucken</button></div>
 </aside>
 </div>
+<section id="kb-classic" aria-labelledby="kb-classicTitle">
+ <h2 id="kb-classicTitle" tabindex="-1">Klassische Rezeptanweisung</h2>
+ <p id="kb-textInfo"></p>
+ <ol id="kb-directions"></ol>
+ <button type="button" id="kb-toPlan" aria-controls="kb-steps">↑ Zum Zeitplan</button>
+</section>
 <div class="below">
  <h2>Worauf kommt es hier an?</h2><p id="kb-idea"></p><p id="kb-note"></p><p id="kb-allergens" class="footnote"></p>
  <div class="kbLinks" id="kb-links"></div>
@@ -91,7 +93,7 @@
  <p id="kb-template" hidden></p>
  <p id="kb-variantSources" hidden></p>
  <p>Wir rechnen je Zutat mit dem Wert für 100 g oder 100 ml, multipliziert mit der verwendeten Menge und geteilt durch 100 und die Portionszahl. Erst die Anzeige wird gerundet. Salz aus Natrium gemäß <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">LMIV, Anhang I</a>. „Zucker“ umfasst auch natürlich enthaltenen Zucker.</p>
- <p>Bei jedem Pfeil fließen die bisherigen Werte einmal in die Summe ein. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
+ <p>Die mit Σ gekennzeichneten Werte enthalten die Zutaten der vorherigen Schritte entlang der durchgezogenen Pfeile. Gestrichelte Verbindungen zeigen nur den Ablauf. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
  <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
  <p>Klima zeigt die Treibhausgase der Zutaten bis zum Einkauf nach dem <a href="https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichten-in-deutschland/">ifeu-Modell für Deutschland</a>. Küchenenergie und Einkaufsfahrt sind ausgenommen. Bei fehlenden Werten steht eine Teilsumme, ohne Hochrechnung. Ein Stern kennzeichnet Näherungen. <a href="#umwelt">Weitere Umweltwirkungen</a></p>
  <div id="kb-climateProof"></div>

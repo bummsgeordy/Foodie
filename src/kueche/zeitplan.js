@@ -1,75 +1,163 @@
-// Alle Spuren benutzen dieselben Zeitmarken. Die Reihenfolge der Zutatenpfeile
-// bleibt unabhängig von der zeitlichen Überlappung (z. B. Reis und Brokkoli).
-let windows=[],flowView=true;
+// Eine Zeitachse für den Zutatenweg, den Kochmodus und die Textanleitung.
+let windows=[],stepOrder=[];
+// Nummern im Kochmodus folgen der Textanleitung. Die IDs für Timer und
+// Abhängigkeiten ändern sich bei einer anderen Startreihenfolge nicht.
+const stepNumber=i=>stepOrder.indexOf(i)+1;
 const startLabel=w=>w.start?'Start nach '+w.start+'\u00a0Min.':'Sofort starten';
 const durationLabel=w=>'Dauer '+w.duration+'\u00a0Min.';
 const timeRange=w=>startLabel(w)+' · '+durationLabel(w);
-function timeSlot(w){
- const begin=100*w.start/workflow.time,span=100*w.duration/workflow.time;
- return `<span aria-hidden="true" class="kbSlot" style="--begin:${begin}%;--span:${span}%"></span>`;
-}
-function showFlow(){
- $('graph').hidden=$('flowNote').hidden=!flowView;
- $('clock').hidden=flowView;
- for(const btn of $('views').children)btn.setAttribute('aria-pressed',String((btn.dataset.clockView==='flow')===flowView));
- $('scope').innerHTML=rules[metric][0]+' je Portion'+(flowView?' <span>·</span> '+(current(metric).incomplete?'Teilsummen':'% vom '+(goals[metric].day?'Tagesziel':'Ziel')):'');
- if(flowView)drawEdges();
-}
-$('views').onclick=e=>{
- const b=e.target.closest('button');
- if(!b)return;
- flowView=b.dataset.clockView==='flow';
- showFlow();
-};
-$('work').onclick=e=>{
+const work=$('work');
+work.onclick=e=>{
  const b=e.target.closest('button[data-task]');
  if(b)editAmounts(recipe[+b.dataset.task].key);
 };
-function drawClock(values){
- // In Startreihenfolge immer die erste freie Bahn belegen. Wo während der
- // gesamten Dauer Platz bleibt, darf sich die Karte seitlich ausdehnen.
+$('toText').onclick=()=>{
+ $('classicTitle').focus({preventScroll:true});
+ jumpTo('classic');
+};
+$('toPlan').onclick=()=>{
+ $('planTitle').focus({preventScroll:true});
+ jumpTo('steps');
+};
+
+// Die beiden Zweige des Kochbuchs bleiben bis zum Anrichten nebeneinander.
+// Wo die Beilage unabhängig gart, bekommt sie eine eigene Spur. Die Sauce
+// darf diese nur davor oder danach nutzen. So bleibt jede Verbindung sichtbar.
+function planColumns(){
+ const separate=!recipe[3].in.length;
+ const split=windows[1].parallel.includes(2);
+ const count=separate||split?3:2;
+ const middle=separate&&!windows[3].parallel.includes(2);
+ return {
+  count,lanes:[0,separate?2:1,middle?1:count-1,separate?1:0,separate?2:1,0],
+  spans:[1,1,1,1,separate?1:count-1,count]
+ };
+}
+
+function drawPlan(){
+ workflow=cookPlan();
+ windows=recipeWindows(dish,recipe,workflow);
+ const values=totals(recipe,metric),goal=goals[metric];
  const tasks=windows.map((w,i)=>({...w,i})).sort((a,b)=>a.start-b.start||a.i-b.i);
- const lanes=[];
- for(const t of tasks){
-  let k=lanes.findIndex(end=>end<=t.start);
-  if(k<0)k=lanes.length;
-  t.lane=k;lanes[k]=t.end;
- }
+ stepOrder=tasks.map(t=>t.i);
+ const {count,lanes,spans}=planColumns();
  const times=[...new Set(tasks.flatMap(t=>[t.start,t.end]))].sort((a,b)=>a-b);
  const row=t=>times.indexOf(t)+1;
- const breaks=new Set();
- const scale=Math.min(24,465/workflow.time);
+ const breaks=new Set(),scale=Math.min(25,510/workflow.time);
  const tracks=times.slice(1).map((end,i)=>{
   const minutes=end-times[i];
   if(minutes>10)breaks.add(times[i]);
-  // Die Grid-Inhalte bilden die zweite Untergrenze bei großen Schriften.
-  return 'minmax('+Math.round(Math.max(24,Math.min(minutes,10)*scale))+'px,auto)';
+  return 'minmax('+Math.round(Math.max(25,Math.min(minutes,10)*scale))+'px,auto)';
  });
- const work=$('work');
- work.style.setProperty('--tracks',lanes.length);
+ work.style.setProperty('--tracks',count);
  work.style.gridTemplateRows=tracks.join(' ')+' 1px';
  const ticks=times.map((t,i)=>`<span aria-hidden="true" class="kbTick${breaks.has(t)?' kbCut':''}" style="grid-row:${i+1}"><b>${t}</b></span>`);
  const boxes=tasks.map(t=>{
-  const n=recipe[t.i],sum=values[n.key];
-  const next=tasks.filter(x=>x.lane>t.lane&&t.parallel.includes(x.i)).map(x=>x.lane);
-  const span=Math.min(lanes.length,...next)-t.lane;
-  const total=n.in.length?'Σ ':'';
-  const range=timeRange(t);
-  const info=sum.incomplete?' · unvollständig':'';
-  const final=t.i===5;
-  const detail=ingredientsText(n)||n.short;
-  return `<button type="button" class="kbTask task-${n.key}${final?' kbServe':''}${t.duration<4?' kbBrief':''}" data-task="${t.i}" data-start="${t.start}" data-end="${t.end}" aria-haspopup="dialog"
-   aria-label="${safe(n.title)} · ${range}. ${rules[metric][0]} je Portion${total?' bis hierhin':''} ${sum.display}${info}. Anleitung und Mengen öffnen."
-   style="grid-area:${row(t.start)}/${t.lane+1}/${row(t.end)}/span ${span};--minTime:${Math.min(290,Math.round(t.duration*scale))}px">
-   <span class="kbTaskHead">${art(n.icon)}<span><small>${durationLabel(t)}</small><strong>${safe(n.title)}</strong></span></span>
-   ${!final&&detail?`<span class="kbTaskSpace"><small>${safe(detail.length<=96?detail:n.short||'')}</small></span>`:''}
-   <span class="kbTaskSum">${total}${sum.display}</span>
+  const n=recipe[t.i],sum=values[n.key],total=n.in.length?'Σ ':'';
+  const pct=100*sum.value/goal.limit;
+  const share=(pct>0&&pct<1?'&lt; 1':pct>999?'&gt; 999':pct>100&&pct<100.5?'&gt; 100':pct<100&&pct>=99.5?'&lt; 100':fmt(pct,0))+' %';
+  const req=workflow.needs[t.i].map(i=>recipe[i].title);
+  const during=workflow.during[t.i];
+  const prerequisites=(req.length?' Zuerst abschließen · '+req.join(' und ')+'.':'')+
+    (during!=null?' Zuerst beginnen · '+recipe[during].title+'.':'');
+  const label=`${n.title} · ${timeRange(t)}.${prerequisites} ${ingredientsText(n)}. ${rules[metric][0]} je Portion${total?' bis hierhin':''} ${sum.display}. Anleitung und Mengen öffnen.`;
+  const final=t.i===5,solo=t.i===0&&!t.parallel.length;
+  return `<button type="button" class="kbTask task-${n.key}${final||solo?' kbWide':''}${final?' kbServe':''}${t.duration<=5?' kbBrief':''}" id="kb-node-${n.key}"
+   data-task="${t.i}" data-start="${t.start}" data-end="${t.end}" aria-haspopup="dialog" aria-label="${safe(label)}"
+   style="grid-area:${row(t.start)}/${lanes[t.i]+1}/${row(t.end)}/span ${solo?count:spans[t.i]};--minTime:${Math.min(320,Math.max(t.duration>=10&&!final?210:0,Math.round(t.duration*scale)))}px">
+   <span class="kbTaskHead">${art(n.icon)}<span><small><span>${startLabel(t)}</span> <b>${durationLabel(t)}</b></small><strong>${safe(n.title)}</strong></span></span>
+   <span class="kbTaskSpace" aria-hidden="true">
+    <span class="kbTaskLong">${safe(n.text)}</span>
+    <span class="kbTaskCopy">${safe(n.short||n.text)}</span>
+    <span class="kbTaskFoods">${safe(ingredientsText(n))}</span>
+   </span>
+   <span class="kbTaskSum"><b>${total}${sum.display}</b>${values.bowl.incomplete?'':`<span class="share${goal.kind==='max'&&pct>100?' excess':''}">${share}</span>`}</span>
    </button>`;
  });
- work.innerHTML=ticks.join('')+boxes.join('');
+ work.innerHTML=ticks.join('')+boxes.join('')+'<svg id="kb-edges" aria-hidden="true"></svg>';
+ $('scope').innerHTML=rules[metric][0]+' je Portion <span>·</span> '+(values.bowl.incomplete?'Teilsummen':'% vom '+(goal.day?'Tagesziel':'Ziel'));
+ $('planTitle').textContent='Zeitplan · ca. '+workflow.time+' Min.';
  $('whenHint').textContent=workflow.tip;
- $('scaleNote').textContent='Die Zeitachse links zeigt die Minuten seit Beginn der Zubereitung. Die Oberkante jeder Karte markiert den empfohlenen Start. Die Höhe zeigt die geschätzte Dauer einschließlich Wartezeit. Kurze Schritte bleiben lesbar.'+
-  (breaks.size?' Punkte auf der Zeitachse markieren eine verkürzte Zeitspanne.':'')+
-  ' Tippe auf einen Schritt für Anleitung und Mengen. Σ zählt vorherige Zutaten mit.';
- showFlow();
+ $('planUnit').textContent='Minuten ab Start';
+ $('scaleNote').textContent='Schritte nebeneinander können parallel laufen. Pfeile zeigen, was zusammenkommt.'+
+  (dish.id==='sesam'?' Der gestrichelte Pfeil bedeutet, dass der Brokkoli über dem Reis mitgart.':workflow.during.length?' Der gestrichelte Pfeil erinnert ans Vorheizen.':workflow.needs.some((a,i)=>a.length>recipe[i].in.length)?' Der gestrichelte Pfeil zeigt, wann die Pfanne frei ist.':'')+
+  (breaks.size?' Punkte auf der Achse markieren verkürzte Zeitspannen.':'')+
+  ' Σ zählt vorherige Zutaten mit. Tippe auf eine Karte für Anleitung und Mengen.';
+ $('textInfo').textContent=portions()+' · ca. '+workflow.time+' Min. insgesamt';
+ $('directions').innerHTML=tasks.map(t=>{
+  const n=recipe[t.i],foods=ingredientsText(n);
+  return `<li data-step="${t.i}"><div><h3>${safe(n.title)}</h3><span>${timeRange(t)}</span></div>
+   ${foods?`<p class="kbAmounts">${safe(foods)}</p>`:''}<p>${safe(n.text)}</p></li>`;
+ }).join('');
+ if(planObserver){
+  planObserver.disconnect();planObserver.observe(work);
+  for(const node of work.querySelectorAll('.kbTaskSpace'))planObserver.observe(node);
+ }
+ fitPlan();
 }
+
+// Eine Kurzfassung und die Zutaten erscheinen nur, wenn der jeweilige Text
+// vollständig Platz hat. Sie bestimmen selbst nicht die Länge der Zeitfenster.
+function fitPlan(){
+ if(!session||!work.offsetWidth)return;
+ const rect=work.getBoundingClientRect();
+ const cards=[];
+ for(const node of work.querySelectorAll('[data-task]')){
+  const r=node.getBoundingClientRect(),space=node.querySelector('.kbTaskSpace');
+  const [full,copy,amounts]=space.children;
+  const showCopy=copy.offsetHeight<=space.clientHeight;
+  const showAmounts=amounts.offsetHeight+(showCopy?copy.offsetHeight+6:0)<=space.clientHeight;
+  const showLong=(space.clientWidth>=145||full.textContent.length<=123)&&full.offsetHeight+(showAmounts?amounts.offsetHeight+6:0)<=space.clientHeight;
+  cards[node.dataset.task]={space,showLong,showCopy,showAmounts,x:r.left-rect.left,y:r.top-rect.top,w:r.width,b:r.bottom-rect.top};
+ }
+ for(const {space,showLong,showCopy,showAmounts} of cards){
+  space.classList.toggle('hasLong',showLong);
+  space.classList.toggle('hasCopy',!showLong&&showCopy);
+  space.classList.toggle('hasFoods',showAmounts);
+ }
+ drawArrows(cards);
+}
+
+// Die Linien verlaufen außerhalb der Karten. Jede Zutat erhält am Ziel eine
+// eigene Spitze, auch wenn zwei Pfeile in dieselbe Pfanne führen.
+function drawArrows(cards){
+ const paths=[];
+ function connect(i,j,prep){
+  const a=cards[i],b=cards[j];
+  const x=a.w>b.w+1?b.x+b.w/2:a.x+a.w/2,y=a.b,end=b.y-3;
+  const parallel=prep&&a.b>b.y;
+  let d,tip;
+  if(parallel){
+   const h=b.y+18;
+   d=`M${a.x+a.w} ${h} H${b.x-2}`;
+   tip=`M${b.x-6} ${h-3} l4 3 -4 3`;
+  }else{
+   // Gleiche Spalte, keine dazwischenliegende Karte.
+   let tx=x;
+   const blocked=cards.some(c=>c!==a&&c!==b&&c.y>=y&&c.b<=end&&c.x<x&&c.x+c.w>x);
+   if(!blocked&&x>b.x&&x<b.x+b.w){
+    d=`M${x} ${y} V${end}`;
+   }else{
+    // An einer späteren Karte vorbei, z. B. von der Sauce zum Glasieren.
+    const left=x>b.x+b.w||(blocked&&x>=b.x);
+    const edge=left?a.x:a.x+a.w,sign=left?-1:1;
+    const neighbor=cards.find(c=>Math.abs((left?c.x+c.w:c.x)-edge)<24&&c!==a);
+    const gutter=neighbor?(edge+(left?neighbor.x+neighbor.w:neighbor.x))/2:edge+sign*6;
+    tx=Math.min(b.x+b.w-15,Math.max(b.x+15,blocked?edge-sign*15:gutter));
+    const bend=Math.min(6,(end-y)/4);
+    d=`M${edge-sign*14} ${y} V${y+bend} H${gutter} V${end-10} H${tx} V${end}`;
+   }
+   tip=`M${tx-4} ${end-5} l4 5 4 -5`;
+  }
+  paths.push(`<g data-from="${i}" data-to="${j}"${prep?' class="kbPrep"':''}><path d="${d}"/><path d="${tip}"/></g>`);
+ }
+ workflow.needs.forEach((prev,j)=>{
+  for(const i of prev)connect(i,j,!recipe[j].in.includes(recipe[i].key));
+  if(workflow.during[j]!=null)connect(workflow.during[j],j,true);
+ });
+ $('edges').innerHTML=paths.join('');
+}
+const planObserver=window.ResizeObserver?new ResizeObserver(fitPlan):null;
+window.addEventListener('resize',fitPlan);
+window.addEventListener('beforeprint',fitPlan);
+window.addEventListener('afterprint',fitPlan);
