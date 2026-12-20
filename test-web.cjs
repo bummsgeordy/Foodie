@@ -39,6 +39,16 @@ for(const [id,p] of Object.entries(paths)){
  assert.equal(d.querySelectorAll('h1').length,1,id);
  assert(!raw.includes('bummsgeordy.github.io/'),id);
  assert.equal(d.querySelector('link[rel=canonical]').href,root+p);
+ const og=key=>d.head.querySelector('meta[property="og:'+key+'"]').content;
+ assert.equal(og('url'),root+p);
+ assert.equal(og('site_name'),'Foodie');
+ assert(og('title').trim()&&!og('title').includes('Startseite'),id);
+ assert.equal(og('description'),d.querySelector('meta[name=description]').content);
+ assert.equal(og('image'),root+'bilder/foodie-vorschau.jpg');
+ assert(fs.existsSync(og('image').slice(root.length)),id);
+ assert.equal(og('image:type'),'image/jpeg');
+ assert(Number(og('image:width'))>=900&&Number(og('image:height'))>0,id);
+ assert(og('image:alt').includes('Foodie'),id);
  assert(d.querySelector('meta[name=description]').content.length>15,id);
  assert.match(d.querySelector('meta[name=description]').content,/[.!?…]$/,id+' · vollständige Beschreibung');
  assert(!seen.has(d.title),id);seen.add(d.title);

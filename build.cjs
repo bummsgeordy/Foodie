@@ -42,7 +42,18 @@ new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
 const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
 const site='http://localhost:7123'+base.pathname;
-const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title.replaceAll('&','&amp;')+'</title><meta name="description" content="'+desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"><link rel="canonical" href="'+canonical+'"><link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
+const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function sharePreview(title,desc,canonical){
+ const caption=canonical===publicURL?'Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title.replace(/^Foodie · | · Foodie$/g,'');
+ const metadata={
+  type:'website',locale:'de_DE',site_name:'Foodie',url:canonical,title:caption,description:desc,
+  image:publicURL+'bilder/foodie-vorschau.jpg','image:type':'image/jpeg',
+  'image:width':'1942','image:height':'810','image:alt':'Foodie: Bunter Schriftzug mit Blättern, Tomate, Orange und Kirsche.'
+ };
+ return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
+  '<meta name="twitter:card" content="summary_large_image">';
+}
+const head=(lead,title,desc,canonical)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical)+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'"><script defer src="'+lead+'foodie.js?v='+rev+'"></script></head><body>';
 async function run(){
 
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
