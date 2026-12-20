@@ -772,7 +772,7 @@ for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
    original.textContent=({'in Studien':'Lebensmitteltausch und Herz-Kreislauf-Risiko · Metaanalyse','schont meist Klima und Böden':'DGE · Pflanzliche Ernährung und Umwelt'})[text]||text;
    source.append(original);urls.add(a.href)
   }
-  a.replaceWith(a.textContent);
+  a.replaceWith(document.createTextNode(a.textContent));
  }
 }
 const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};

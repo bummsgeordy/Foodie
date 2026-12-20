@@ -24,6 +24,16 @@ const engine=process.argv[2]||'webkit';
      Object.defineProperty(document,'currentScript',{get:()=>null});
      history.replaceState=denied;
     }
+    if(mode==='nodesOnly'){
+     // 12c3505 bricht unter dieser Bedingung auf der Rezeptseite mit D6-T-8794 ab.
+     for(const method of ['append','replaceWith']){
+      const original=Element.prototype[method];
+      Element.prototype[method]=function(...args){
+       if(args.some(value=>typeof value==='string'))throw new TypeError('Test: DOM-Knoten erwartet');
+       return original.apply(this,args);
+      };
+     }
+    }
     if(mode==='withoutShare'){
      const original=ShadowRoot.prototype.replaceChildren;
      ShadowRoot.prototype.replaceChildren=function(...args){
@@ -123,6 +133,24 @@ const engine=process.argv[2]||'webkit';
     assert.equal(await l('#profiles button[aria-pressed=true]').textContent(),'Klima');
     await capture('interactive');
     assert.equal(scripts,1);
+    if(mode==='nodesOnly'){
+     await visit('alltag-kochbuch.html');
+     await l('#altDock').waitFor();
+     assert.equal(await p.locator('.startCode').count(),0);
+     const citations=await p.locator('.ref[id]').evaluateAll(refs=>refs.map(ref=>{
+      const usage=ref.querySelector('p.small:last-child');
+      return {text:usage.textContent,titles:Array.from(usage.querySelectorAll('a[data-route]'),a=>a.textContent)};
+     }));
+     assert.equal(citations.length,14);
+     assert(citations.some(ref=>ref.titles.length>1));
+     for(const {text,titles} of citations){
+      assert(titles.length);
+      assert.equal(text,'Verwendet in '+titles.join(' · '));
+     }
+     await l('a[data-recipe="sesam"]').tap();
+     await l('#kb-directions li').waitFor();
+     await capture('recipe');
+    }
     if(mode==='restricted'){
      await l('#altDock a[href*="alltag-kochbuch"]').tap();
      await l('a[data-recipe="sesam"]').tap();
@@ -145,6 +173,6 @@ const engine=process.argv[2]||'webkit';
   }finally{await ctx.close()}
  }
  try{
-  for(const [mode,width] of [['blocked',375],['noscript',320],['storage',390],['withoutShare',390],['restricted',390],['interrupted',375]])await test(mode,width);
+  for(const [mode,width] of [['nodesOnly',390],['blocked',375],['noscript',320],['storage',390],['withoutShare',390],['restricted',390],['interrupted',375]])await test(mode,width);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

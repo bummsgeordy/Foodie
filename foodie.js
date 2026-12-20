@@ -4881,7 +4881,7 @@ for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
    original.textContent=({'in Studien':'Lebensmitteltausch und Herz-Kreislauf-Risiko · Metaanalyse','schont meist Klima und Böden':'DGE · Pflanzliche Ernährung und Umwelt'})[text]||text;
    source.append(original);urls.add(a.href)
   }
-  a.replaceWith(a.textContent);
+  a.replaceWith(document.createTextNode(a.textContent));
  }
 }
 const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
@@ -8791,15 +8791,16 @@ for(const ref of shadow.querySelectorAll('.ref[id]')){
  if(!links.size)continue;
  const usage=document.createElement('p');
  usage.className='small';
- usage.append('Verwendet in ');
+ // Manche Safari-Erweiterungen erwarten bei append() ausschließlich DOM-Knoten.
+ usage.textContent='Verwendet in ';
  for(const [href,title] of links){
   const a=document.createElement('a');
   a.href=href;
   a.textContent=title;
-  if(usage.childElementCount)usage.append(' · ');
-  usage.append(a);
+  if(usage.childElementCount)usage.appendChild(document.createTextNode(' · '));
+  usage.appendChild(a);
  }
- ref.append(usage);
+ ref.appendChild(usage);
 }
 // Interne HTTPS-Ziele bleiben im selben Tab, damit Verlauf und Eingaben erhalten bleiben.
 for(const a of shadow.querySelectorAll('a[href^="https://"]')){

@@ -388,15 +388,16 @@ for(const ref of shadow.querySelectorAll('.ref[id]')){
  if(!links.size)continue;
  const usage=document.createElement('p');
  usage.className='small';
- usage.append('Verwendet in ');
+ // Manche Safari-Erweiterungen erwarten bei append() ausschließlich DOM-Knoten.
+ usage.textContent='Verwendet in ';
  for(const [href,title] of links){
   const a=document.createElement('a');
   a.href=href;
   a.textContent=title;
-  if(usage.childElementCount)usage.append(' · ');
-  usage.append(a);
+  if(usage.childElementCount)usage.appendChild(document.createTextNode(' · '));
+  usage.appendChild(a);
  }
- ref.append(usage);
+ ref.appendChild(usage);
 }
 // Interne HTTPS-Ziele bleiben im selben Tab, damit Verlauf und Eingaben erhalten bleiben.
 for(const a of shadow.querySelectorAll('a[href^="https://"]')){
