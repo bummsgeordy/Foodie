@@ -89,7 +89,7 @@ const pageFx=(id,title,answer,content,src,next,draw)=>{
 };
 const outFx=id=>`<div id="${id}" class="fxOut" aria-live="polite"></div>`;
 const directions=[['alltag','Was kann ich jetzt schnell essen?','Unterwegs, bei der Arbeit oder zu Hause'],['einstieg/kapitel/ernaehrung','Grundlagen der Ernährung','Grundlagen für den Alltag'],['klein/bolognese','Wie esse ich weniger Fleisch?','Mit der halben Menge anfangen'],['abnehmen','Wie bleibe ich beim Abnehmen satt?','Mehr Volumen auf dem Teller'],['bedarf','Bekomme ich genug Eiweiß?','Orientierung für deine Situation'],['budget','Wie geht es günstiger?','Vom Kassenbon bis zum Rest'],['umwelt','Was entlastet die Umwelt?','Klima, Wasser und Fläche'],['wirkung','Was ist gut belegt?','Studien und ihre Aussagekraft']];
-$('fxEntry').innerHTML=`<h2>Was möchtest du heute verändern?</h2><div class="fxChoices">${directions.map(([id,label,desc],i)=>`<a href="#${id}" class="fxChoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${[sitePages[1][3],'M3 19h6v-6h6V7h6M16 3h5v5','M4 8h16l-4-4M20 16H4l4 4',sitePages[4][3],'M4 20V9m8 11V4m8 16v-7','M21 7H3v13h18ZM3 7l14-4v4M21 12h-6v4h6',sitePages[5][3],sitePages[2][3]][i]}"/></svg><strong>${label}</strong><small>${desc} →</small></a>`).join('')}</div><div class="fxQuick">${fxLink('start','Zutaten finden')}${fxLink('gerichte','Rezeptideen')}${fxLink('visualisierungen','Visualisierungen')}</div><p class="fine">Im Zutatenfinder startet „Balance“ mit mehreren Kriterien. Ein Schwerpunkt verändert die Reihenfolge. Was dir bei Gesundheit, Umwelt, Genuss und Preis wichtig ist, entscheidest du.</p>`;
+$('fxEntry').innerHTML=`<h2>Was möchtest du heute verändern?</h2><div class="fxChoices">${directions.map(([id,label,desc],i)=>`<a href="#${id}" class="fxChoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${[sitePages[1][3],'M3 19h6v-6h6V7h6M16 3h5v5','M4 8h16l-4-4M20 16H4l4 4',sitePages[4][3],'M4 20V9m8 11V4m8 16v-7','M21 7H3v13h18ZM3 7l14-4v4M21 12h-6v4h6',sitePages[5][3],sitePages[2][3]][i]}"/></svg><strong>${label}</strong><small>${desc} →</small></a>`).join('')}</div><div class="fxQuick">${fxLink('start','Zutaten finden')}${fxLink('gerichte','Fünf Gerichte in 15 Varianten')}${fxLink('visualisierungen','Visualisierungen')}</div><p class="fine">Im Zutatenfinder startet „Balance“ mit mehreren Kriterien. Ein Schwerpunkt verändert die Reihenfolge. Was dir bei Gesundheit, Umwelt, Genuss und Preis wichtig ist, entscheidest du.</p>`;
 const scenes=['Arbeit ohne Kühlschrank','Tankstelle','Bahnhof & Bäckerei','Supermarkt ohne Küche','Büro mit Kühlschrank','Kantine','Lieferdienst','Keine Lust zu kochen','Nur fünf Minuten'];
 const plate=[
  ['Brotzeit mit Erdnussmus',[[38110,120],[38559,30],[38147,150],[38211,100]],'Brot zu Hause mit Erdnussmus bestreichen und zusammenklappen. Apfel und Möhre gründlich waschen und im Ganzen mitnehmen. Beachte die Lagerhinweise zum Erdnussmus.',[0,2,3,7,8],true,true,5],
@@ -728,7 +728,7 @@ function dailyLinks(id){
  if(['kochbuch','gerichte','kochen','alltag','klein','budget','tage'].includes(id))links.push(['einstieg/kapitel/quellen/kueche','Zubereitung und Hygiene']);
  if(id==='etikett')links.push(['kochbuch','Rezepte mit Kochmodus']);
  if(['kochen','gerichte','alltag'].includes(id))links.push(['kochbuch','Alle Rezepte mit Kochmodus']);
- if(id==='kochen'||id==='alltag')links.push(['gerichte','Rezepte mit Mengen']);
+ if(id==='kochen'||id==='alltag')links.push(['gerichte','Fünf Gerichte in 15 Varianten']);
  if(section!=='einkaufen')links.push(['einstieg/kapitel/quellen/rezeptdaten','Nährwerte und Bezugsgrößen']);
  if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
  return '<p>Abgleich am 19.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
@@ -767,7 +767,7 @@ const shortcuts=[
  ['klein/bolognese','Spaghetti Bolognese','Weniger Fleisch · halb so viel Hack','Sojagranulat'],
  ['klein/brot','Brotbelag wechseln','Gouda und Hummus auf Vollkornbrot','Pausenbrot Käse'],
  ['klein/reis','Reis und Linsen','Eine Beilage schrittweise tauschen'],
- ...menus.map(d=>['gerichte/'+d.slug,d.title,'Rezeptideen · drei Varianten',d.name+' '+d.variants.map(v=>v[0]).join(' ')+' vegan vegetarisch ohne Fleisch']),
+ ...menus.map(d=>['gerichte/'+d.slug,d.title,'Gericht · drei Varianten',d.name+' '+d.variants.map(v=>v[0]).join(' ')+' vegan vegetarisch ohne Fleisch']),
  ['klein/curry','Tofu im Curry','Hähnchen schrittweise tauschen'],
  ['budget','Wochenbudget','Günstig einkaufen und Reste einplanen','günstiger preiswert günstig essen'],
  ['ersatz/hafer','Milch und Haferdrink','Calcium und Jod vergleichen','Hafermilch'],

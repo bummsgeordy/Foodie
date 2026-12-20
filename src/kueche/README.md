@@ -1,5 +1,8 @@
 # Kochbuch
 
+- [Zutatenfluss und Zeitplan](zeitfenster.md) zeigen dieselben Arbeitsschritte aus zwei Blickwinkeln. Jedes Rezept öffnet mit dem Zutatenfluss. Die farbige Markierung auf jeder Zeitleiste zeigt Beginn und Dauer im Verhältnis zur gesamten Zubereitungszeit. Der Zeitplan daneben zeigt parallele Arbeitsschritte im Detail. Die Dauer enthält Vorbereitung und Wartezeit. Der Kochmodus berücksichtigt weiterhin Abhängigkeiten und laufende Timer.
+- [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
+
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
 ## Finden, einkaufen und weiterkochen

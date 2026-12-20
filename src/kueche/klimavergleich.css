@@ -1,0 +1,21 @@
+#kitchen #kb-climate{grid-column:1/-1;min-width:0}
+#kitchen #kb-climate>button{font-size:.87rem;font-weight:600}
+#kitchen .kbCarbon{margin:0;padding:10px 0 0;border-top:1px solid #cadfd6;font-size:.88rem;line-height:1.28}
+#kitchen .kbCarbon figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 8px;margin:0;padding:0;color:var(--ink);font-size:.92rem;font-weight:650}
+#kitchen .kbCarbon figcaption span{color:var(--muted);font-size:.81rem;font-weight:480}
+#kitchen .kbCarbonRow{display:grid;grid-template-columns:30px minmax(0,1fr) max-content;gap:4px 8px;margin:10px 0 0;align-items:baseline}
+#kitchen .kbCarbonRow svg{grid-row:1/3;align-self:center;width:30px;height:30px}
+#kitchen .kbCarbonRow span{overflow-wrap:anywhere;hyphens:auto}
+#kitchen .kbCarbonRow:first-of-type{color:var(--green);font-weight:650}
+#kitchen .kbCarbonTrack{grid-column:2/-1;display:block;background:#dce7e4;border-radius:4px;overflow:hidden;height:7px}
+#kitchen .kbCarbonTrack i{display:block;height:100%;background:#68828d}
+#kitchen .kbCarbonRow:first-of-type i{background:var(--green)}
+#kitchen .kbCarbonPart .kbCarbonTrack i{background:repeating-linear-gradient(120deg,#1d675b 0 3px,#c3ddd7 3px 6px)}
+#kitchen .kbCarbon small{display:block;margin:10px 0 0;font-size:.82rem;line-height:1.36}
+#kitchen .kbCarbonMethod{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 28px}
+#kitchen .kbCarbonMethod p:first-child{margin-top:0}
+#kitchen #kb-climateProof{padding-top:2px}
+@media(min-width:800px){
+ #kitchen .kbCarbonMethod{grid-template-columns:minmax(300px,.8fr) minmax(0,1.3fr)}
+}
+@media print{#kitchen #kb-climate{display:none}}

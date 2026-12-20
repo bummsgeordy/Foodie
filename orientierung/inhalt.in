@@ -1,12 +1,30 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Themen</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
-<nav aria-label="Hauptnavigation"><a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a><div class="links"><a href="#start">Startseite</a><a href="#alltag" aria-label="Umsetzung im Alltag">Umsetzung im Alltag</a><a href="#themen">Themen</a><a data-live="kochbuch">Rezepte</a><a href="#rechner">Rechner</a><a href="#quellen">Quellen</a><a href="#sitemap">Sitemap</a></div></nav>
-<div class="chapterRow"><a class="previous" hidden aria-label="Zurück"></a><div class="chapters"><nav aria-label="Themen und Grafiken"><a href="#ernaehrung"><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="#gesundheit">Gesundheit</a><a href="#umwelt"><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a id="graphLink" href="#grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Grafiken</a></nav></div></div>
+<nav id="hybridTop" aria-label="Informationen und Grafiken">
+ <a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a>
+ <a href="#ernaehrung" aria-label="Grundlagen der Ernährung"><span>Grundlagen der Ernährung</span><span class="brief">Ernährung</span></a>
+ <a href="#gesundheit">Gesundheit</a>
+ <a href="#umwelt" aria-label="Umwelt und Gesellschaft"><span>Umwelt &amp; Gesellschaft</span><span class="brief">Umwelt</span></a>
+ <a id="graphLink" href="#grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Grafiken</a>
+</nav>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
-<button id="fold" type="button">Menü schließen ↑</button>
+<button id="fold" type="button">Themen schließen ↑</button>
 <nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div><button id="evidenceJump" type="button" hidden>Belege ↓</button></nav></header>
+<div id="altDock" role="navigation" aria-label="Direktzugriff">
+ <a href="#themen" aria-label="Informationen"><span>Informationen</span><span class="brief">Infos</span></a>
+ <a href="#alltag" aria-label="Umsetzung im Alltag">Alltag</a>
+ <a data-live="kochbuch">Rezepte</a>
+ <a href="#rechner">Rechner</a>
+ <a href="#quellen">Quellen</a>
+ <button type="button" aria-haspopup="dialog" aria-controls="panel" aria-expanded="false">Mehr</button>
+</div>
+<dialog id="panel" aria-labelledby="panelLabel">
+ <div><h2 id="panelLabel">Alle Bereiche</h2><button type="button" autofocus>Schließen ×</button></div>
+ <section class="tiles" aria-label="Hauptziele"></section>
+ <h3>Direkt zum Unterthema</h3>
+</dialog>
 <main id="main" tabindex="-1">
 
 <article data-view="start">
@@ -40,7 +58,7 @@
 <p>Ob als Reispfanne, belegtes Brot oder Nudelgericht – Getreide, Gemüse, eine Eiweißquelle und etwas pflanzliches Öl lassen sich vielseitig kombinieren. <a class="cite" href="#quellen/energie">[1]</a></p>
 <p>Bei <strong>Spaghetti Bolognese</strong> liefern die Nudeln vor allem Kohlenhydrate, das Rapsöl Fett und die Tomaten Vitamin C. Eiweiß und Eisen stecken zum Beispiel in Linsen, Sojagranulat und Rinderhack. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
 <p>Vollkornnudeln liefern mehr Ballaststoffe als helle Nudeln. Auch bei der Sauce hast du die Wahl. Ersetzt du die Hälfte des Hacks durch Sojagranulat, enthält unsere Portion rund 4 g mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. <a class="cite" href="#quellen/energie">[1]</a> <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
-<div class="related"><a href="#alltag/bolognese/halb">Die Hälfte ersetzen</a><a data-live="gerichte/spaghetti">Alle drei Rezepte vergleichen</a></div>
+<div class="related"><a href="#alltag/bolognese/halb">Die Hälfte ersetzen</a><a data-live="gerichte/spaghetti">Alle drei Varianten vergleichen</a></div>
 <h2 id="makro">Wie liefern Makronährstoffe Energie?</h2>
 <p id="makroPrinzip">Ein Gramm verwertbare Kohlenhydrate oder Eiweiß liefert rund 4 kcal, ein Gramm Fett rund 9 kcal. <a class="cite" href="#quellen/energie">[1]</a></p>
 <figure id="makrobild" aria-describedby="makroPrinzip" class="energyDemo">
@@ -170,14 +188,14 @@
 </article>
 <article data-view="alltag" hidden>
 <h1>Umsetzung im Alltag</h1>
-<p>Du kannst einen ganzen Tag planen oder erst einmal eine Zutat austauschen.</p>
+<p>Vergleiche Varianten eines Gerichts, tausche einzelne Zutaten aus oder plane einen ganzen Tag.</p>
 <div class="dailyPaths" aria-label="Direkt zum Angebot" role="navigation">
 <a data-live="kochbuch"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong>Alle <span data-book-count></span> Rezepte</strong><small>Mit Einkaufsliste und Kochmodus</small></span></a>
 <a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong>Zutaten tauschen</strong><small>Nährwerte, Preis und Klima vergleichen</small></span></a>
 <a href="#alltag/rezeptbilanz"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong>Mahlzeiten planen</strong><small>Eiweiß, Kalorien und Salz für einen Tag addieren</small></span></a>
 <a href="#alltag/einkaufen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg></span><span><strong>Einkauf</strong><small>Etiketten lesen und das Budget prüfen</small></span></a>
 </div>
-<h2 id="rezepte">Was koche ich heute und welche Varianten gibt es?</h2>
+<h2 id="rezepte">Wie unterscheiden sich die Varianten bei Nährwerten, Preis und Klimabilanz?</h2>
 <div data-tools="rezepte"></div>
 <h2 id="tauschen">Was ändert sich, wenn ich eine Zutat ersetze?</h2>
 <div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
@@ -278,7 +296,7 @@
 <p>Für Reisreste folgt Foodie der britischen <a href="https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker">Food Standards Agency</a>. Rasch in kleinen Portionen abkühlen, möglichst innerhalb einer Stunde. Im Kühlschrank aufbewahren, innerhalb von 24 Stunden essen und höchstens einmal wieder aufwärmen.</p>
 <p><b>Getrocknete Kidneybohnen</b> 6–12 Stunden einweichen, das Wasser wechseln und in frischem Wasser bei 100 °C mindestens 30 Minuten kochen, bis sie weich sind. Falls nötig länger kochen. <a href="https://www.efsa.europa.eu/en/news/lectins-food-undercooked-beans-pose-health-risk-says-efsa">EFSA zu Lektinen</a>.</p>
 <p>Bei getrockneten Hülsenfrüchten hängen Einweichzeit und Garzeit von der Sorte ab. Die Packungsangaben beachten und vollständig garen. Konserven sind bereits gegart. <a href="https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/huelsenfruechte/huelsenfruechte-vom-einkauf-in-die-kueche">Bundeszentrum für Ernährung</a>. Zeiten in den Rezepten sind Schätzungen für die Küche.</p>
-<div class="related"><a data-live="gerichte">Rezepte</a><a data-live="kochen">Tipps zur Zubereitung</a><a data-live="alltag">Unterwegs essen</a></div></section>
+<div class="related"><a data-live="kochbuch">Rezepte</a><a data-live="gerichte">Fünf Gerichte in 15 Varianten</a><a data-live="kochen">Tipps zur Zubereitung</a><a data-live="alltag">Unterwegs essen</a></div></section>
 </article></main>
 <slot name="fachseiten"></slot>
 <footer>

@@ -1,31 +1,26 @@
-/* Gemeinsame Kopfzeile. Die Hauptnavigation wird in karte.css an die Breite angepasst. */
-header.flat :is(.chapters,.subnav){display:none}
-header>nav:first-child{min-height:54px}
+/* Gemeinsame Kopfzeile. Die Hauptnavigation wird in navigation.css an die Breite angepasst. */
+header.flat .subnav{display:none}
+
 header .brand{font-size:1.28rem}
 header .brand svg{width:31px;height:31px}
-header .links a{min-height:44px;display:grid;align-content:center}
+
 .guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--food-wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
 .guideBack a{padding:7px 0;color:#425460;text-decoration:none}
 .guideBack a:last-child{font-weight:650;color:var(--green)}
 .guideBack a:hover{text-decoration:underline}
-@media(max-width:700px){
- header .links{gap:15px}
- header .links a{font-size:15px}
-}
+
 @media(max-width:590px){
- header>nav:first-child{min-height:48px;gap:12px;padding-inline:14px}
- header .links{flex:auto;justify-content:space-between;gap:6px}
- header .links a{font-size:clamp(12px,3.55vw,15px)}
+
  header .brand svg{width:25px;height:25px}
  .guideBack{width:calc(100% - 28px);font-size:clamp(12px,3.5vw,14px)}
 }
 @media(max-width:485px){header .brand span{display:none}}
 @media(max-width:365px){
- header>nav:first-child{padding-inline:7px;gap:6px}
+
  header .brand svg{width:21px}
  .guideBack{gap:0 5px}
 }
-@media(max-width:319px){header .links{flex-wrap:wrap}}
+
 #explore{max-width:none;line-height:1.45}
 #explore .tabs,#explore .tabs a,#explore .result,#explore .subject>a,.endlinks{display:flex;align-items:center}
 #explore .tabs{padding-inline:0;min-height:0;justify-content:flex-start}
@@ -83,14 +78,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #explore.compactList .copy small{font-size:12px}
 @media(min-width:741px){#explore.compactList .results{grid-template-columns:repeat(4,1fr)}}
 #explore.compactList .copy small{line-height:1.3}
-.chapters .short{display:none}
-@media(max-width:760px){
- .chapters nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
- .chapters a:nth-child(-n+2){border-bottom:0}
- .chapters a{font-size:clamp(.75rem,3.5vw,.94rem);padding:4px 1px}
- .chapters a span{display:none}
- .chapters a .short{display:block}
-}
+
 @media(max-width:550px){
  #explore .tabs{justify-content:stretch;grid-template-columns:.7fr 1.35fr 1.5fr 1fr .9fr}
 }
@@ -135,7 +123,6 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #main :is(.switch a,.pill){border-radius:8px}
 #main .ref.focused{background:var(--pale);box-shadow:0 0 0 8px var(--pale)}
 
-.chapterRow>.previous{display:none}
 .sourceChapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:16px}
 .sourceChapters a{display:flex;align-items:center;text-decoration:none;background:#f3f5f7;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;line-height:1.28}
 #main #portions{
@@ -153,12 +140,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #explore :is(input,#directory a){scroll-margin-top:65px}
 @media(max-width:760px),(max-height:520px) and (max-width:1024px){
  #full:not(.flat) #back{display:none}
- #full:not(.flat) .chapterRow{display:flex;align-items:stretch}
- .chapterRow .chapters{flex:1;min-width:0}
- #full:not(.flat) .chapterRow>.previous{display:grid;place-items:center;min-width:42px;border:1px solid var(--line);border-width:1px 1px 0 0;text-decoration:none;font-size:0}
- .chapterRow>.previous::before{content:'←';font-size:21px}
- .chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(4,auto);padding-inline:6px;min-height:40px}
- .chapterRow:has(.previous:not([hidden])) .chapters a{min-height:40px}
+
  #full.toolPage #trail a[data-short]{font-size:0;line-height:1.3}
  #full.toolPage #trail a[data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
  #full.toolPage #trail a[data-short]::before{content:attr(data-short)}

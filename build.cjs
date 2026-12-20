@@ -33,6 +33,7 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Karte */',()=>read('orientierung/karte.js'))
+ .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js'))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Alltagswerkzeuge */',()=>kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>guide);

@@ -60,6 +60,7 @@
 #main .dailyPaths strong{font-size:1.06rem}
 #main .dailyPaths small{margin-top:3px}
 #main .dailyPaths + h2{border:0;padding:0}
+#main [data-tools="rezepte"] b{text-wrap:balance;hyphens:manual}
 #dailyList,#dailyCook{margin-top:0}
 #main .recipe>div,#main .shop>div{min-width:0}
 #main #ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}

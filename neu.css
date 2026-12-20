@@ -275,3 +275,11 @@ body.hasGuide{background:#fff;color:#27323b}
  #detail{padding:16px}
  #detail .detailClimate{padding:10px}
 }
+
+/* Die feste Fußleiste lässt den letzten Link und Meldungen darüber frei. */
+html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
+.hasGuide #notice{bottom:calc(var(--food-dock,59px) + 12px);max-width:calc(100% - 24px)}
+.staticNav #hybridTop .brief{display:none}
+.staticNav #hybridTop a{display:flex;align-items:center;gap:6px}
+.staticNav #hybridTop a:not(.brand) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75}
+@media print{html:has(.hasGuide){scroll-padding:0}}

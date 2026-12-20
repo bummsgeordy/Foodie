@@ -96,7 +96,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.deepEqual(grams(entry.nodes.flatMap(x=>x.add)),grams([...dish.base,...variant[1]]),entry.id);
  }
  assert.equal(pageIndex.get('ernaehrung').page[1],'Grundlagen');
- assert.equal(pageIndex.get('gerichte').page[1],'Rezeptideen');
+ assert.equal(pageIndex.get('gerichte').page[1],'Fünf Gerichte in 15 Varianten');
  assert.equal(pageIndex.get('vergleich').group[0],'start');
  assert.equal(pageIndex.get('teller').group[0],'start');
  assert.equal(pageIndex.get('preise').group[0],'alltag');

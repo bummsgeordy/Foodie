@@ -31,6 +31,29 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
  for(const url of views){
   act(url);
   const title=sel('#kochbuch h1').textContent;
+  const [flow,clock]=el('views').children;
+  if(flow.dataset.clockView!=='flow'||clock.dataset.clockView!=='clock'||flow.getAttribute('aria-pressed')!=='true'||el('graph').hidden||!el('clock').hidden)bad.push([url,'Standardansicht']);
+  const slots=[...el('graph').querySelectorAll('.kbSlot')];
+  if(slots.length!==6||slots.some(s=>!s.offsetWidth||!s.offsetHeight))bad.push([url,'Zeitleisten']);
+  check('Zutatenfluss','#kb-graph .node,#kb-graph .when');
+  clock.click();
+  if(clock.getAttribute('aria-pressed')!=='true'||el('clock').hidden||!el('graph').hidden)bad.push([url,'Zeitplan öffnen']);
+  const tasks=[...el('work').querySelectorAll('[data-task]')];
+  if(tasks.length!==6||tasks.some(t=>!(+t.dataset.end>+t.dataset.start)))bad.push([url,'Zeitfenster']);
+  const time=parseInt(el('meta').textContent);
+  for(const t of tasks){
+   const slot=slots[+t.dataset.task];
+   const minute=key=>Math.round(time*parseFloat(slot.style.getPropertyValue(key))/100);
+   if(minute('--begin')!==+t.dataset.start||minute('--span')!==t.dataset.end-t.dataset.start)bad.push([url,'Zeitfenster stimmt nicht überein']);
+  }
+  const boxes=tasks.map(b=>b.getBoundingClientRect());
+  if(boxes.some((a,i)=>boxes.slice(i+1).some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)))bad.push([url,'Überlagerung']);
+  if(el('work').offsetHeight>940)bad.push([url,'Zu hoch',el('work').offsetHeight]);
+  check('Zeitplan','#kb-clock,#kb-work .kbTask,#kb-work .kbTaskHead');
+  for(const a of el('work').querySelectorAll('.kbTaskSpace small')){
+   if(a.offsetHeight>a.parentNode.offsetHeight+1)bad.push([url,'Text zu lang',a.innerText]);
+  }
+  flow.click();
   if(!title||title==='Rezepte'||el('edges').querySelectorAll('circle').length!==2)bad.push([url,title]);
   if(/NaN|undefined|\[object Object\]/.test(el('page').innerText))bad.push([url,'NaN']);
   if(sel('[data-k="price"]').textContent.includes('Teil'))bad.push([url,'Preis']);
@@ -40,6 +63,8 @@ const cycle=async w=>await p.evaluate(({views,w})=>{
    sel('#kb-modes [data-mode="'+mode+'"]').click();
    check(mode,'#kb-page .node,#kb-page .nodeFoot,#kb-goal');
   }
+  clock.click();
+  check('Klima','#kb-climate,.kbCarbonRow,.kbTask');
   el('cook').click();
   const at=n=>sel('#kb-timeline [data-index="'+n+'"]');
   if(!el('parallel').innerText||el('timeline').querySelectorAll('[data-state="later"],[data-state="ready"]').length<2)bad.push([url,'Kein Parallelstart']);
@@ -180,6 +205,8 @@ const options=await p.evaluate(views=>{
    bad(items!==el('ingredients').textContent&&!money().includes('Teil'),id+' Zutaten und Kosten');
    bad(document.documentElement.scrollWidth<=innerWidth+1,id+' Breite');
    bad(!/NaN|undefined|\[object Object\]/.test(el('page').innerText),id+' Daten');
+   const ends=Array.from(el('work').querySelectorAll('[data-task]'),n=>+n.dataset.end);
+   bad(ends.length===6&&Math.max(...ends)===parseInt(el('meta').textContent),id+' Zeitplan');
    el('cook').click();
    bad(el('stoveName').textContent===document.querySelector('#kochbuch h1').textContent,id+' Kochmodus');
    bad(el('stove').scrollWidth<=el('stove').clientWidth+1,id+' Kochmodusbreite');
@@ -200,6 +227,7 @@ const swap=async id=>{await tap('[data-choice="'+id+'"]');await tap('#kb-save')}
 await tap('#kb-metric [data-metric="protein"]');await tap('[data-choice="38867"]');
 await check('#kb-contents',/40,8 g/);await tap('#kb-save');
 assert.match(await p.locator('#trail span').textContent(),/Hähnchen/);await check('#kb-node-tofu',/Hähnchen/);await check('#kb-result',/40,8 g/);
+await tap('[data-clock-view=clock]');await check('#kb-work [data-task="1"]',/Hähnchen/);
 await tap('[data-mode="co2"]');await check('[data-choice="mix"]',/Vergleich offen/);
 await swap('mix');await check('#kb-ingredients',/Quinoa/);await check('#kb-result',/Teil|offen|fehlen/);
 await swap('brownrice');await check('#kb-ingredients',/Vollkornreis/);await check('#kb-meta',/50 Min/);

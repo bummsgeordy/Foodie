@@ -7,8 +7,8 @@ const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const foods={...Object.fromEntries(catalog.map(f=>[String(f.id),{name:f.n,unit:f.unit,protein:f.p,kcal:f.e,salt:f.s,fat:f.fat,carbs:f.kh,fiber:f.b,sat:f.f,sugar:f.sugar,co2:f.c,proxy:f.proxy,base:f.id}])),...more};
 for(const food of Object.values(foods))if(food.base)food.co2=find(food.base).c;
 const rules={
- salt:['Salz','g',1.5,'max'],protein:['Eiweiß','g',35,'min'],kcal:['Energie','kcal',550,'max'],carbs:['Kohlenhydrate','g',55,'max'],fat:['Fett','g',20,'max'],
- sat:['Gesättigte Fette','g',6,'max'],sugar:['Zucker','g',15,'max'],fiber:['Ballaststoffe','g',10,'min'],price:['Kosten','€',3,'max'],co2:['Klima','g CO₂e',600,'max']
+ kcal:['Energie','kcal',550,'max'],protein:['Eiweiß','g',35,'min'],carbs:['Kohlenhydrate','g',55,'max'],fat:['Fett','g',20,'max'],
+ sat:['Gesättigte Fette','g',6,'max'],salt:['Salz','g',1.5,'max'],sugar:['Zucker','g',15,'max'],fiber:['Ballaststoffe','g',10,'min'],price:['Kosten','€',3,'max'],co2:['Klima','g CO₂e',600,'max']
 };
 const fmt=(x,d=1)=>Number(x.toFixed(7)).toLocaleString('de-DE',{maximumFractionDigits:d});
 const label=(v,k=metric)=>{
@@ -223,6 +223,8 @@ window.cookVisit=(id,part)=>{
   sessions.set(addr,s);
  }
  session=sessions.get(addr);
+ // Nur beim Vor- oder Zurückblättern die Ansicht der Lesestelle übernehmen.
+ flowView=window.foodReturn?.cookFlow??true;
  ({recipe,serves,metric,overrides,step:chosenStep}=session);
  lastMetric=['co2','price'].includes(metric)?(session.lastMetric||dish.key):metric;
  $('links').innerHTML='<a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
@@ -275,15 +277,17 @@ function sameGaps(a,b,k){
  const missing=rec=>rec.flatMap(n=>n.add).filter(r=>contribution(r,k)==null).map(r=>[r[0],r[1]]);
  return JSON.stringify(missing(a))===JSON.stringify(missing(b));
 }
+/*Klima*/
 function drawGoal(){
  const sum=current(metric),g=goals[metric],v=sum.value;
  const nutrition=!['price','co2'].includes(metric);
  if(nutrition)lastMetric=metric;
+ $('jump').querySelector('[data-section=goal]').textContent=nutrition?'Nährwerte':rules[metric][0];
  for(const b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.mode===(nutrition?'nutrition':metric)));
  $('metric').hidden=!nutrition;
  for(const b of $('metric').children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
  $('reason').hidden=nutrition&&metric!=='sugar';
- $('reason').textContent=metric==='sugar'?'Hier zählt der gesamte Zucker, auch der aus Obst und Milch. Das Beispielziel ist frei gewählt. Die WHO-Empfehlung bezieht sich nur auf freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'Der Anbau und die Herstellung der Zutaten verursachen Treibhausgase. Vergleiche die Beiträge der Zutaten. Das Klimamodell erfasst nur einen Teil der Umweltwirkungen.';
+ $('reason').textContent=metric==='sugar'?'Hier zählt der gesamte Zucker, auch der aus Obst und Milch. Das Beispielziel ist frei gewählt. Die WHO-Empfehlung bezieht sich nur auf freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'CO₂e fasst die Klimawirkung verschiedener Treibhausgase zusammen.';
  $('edit').hidden=sum.incomplete;
  if(sum.incomplete){
   $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong></div><div class="ref">Je Portion · Es fehlen Werte für ${safe(sum.gaps.join(', '))}. Kein Zielvergleich möglich.</div>`;
@@ -295,6 +299,7 @@ function drawGoal(){
  <div class="status ${stat.met?'':'over'}">${stat.message}</div>
  ${g.day?`<p class="daily">Heute eingeplant · ${label(stat.base)} + ${label(v)} = <b>${label(stat.total)}</b></p>`:''}`;
  }
+ drawClimateContext();
  swapPlan=plan();
  $('try').hidden=!swapPlan;
  if(!swapPlan)return;
@@ -306,22 +311,24 @@ function drawGoal(){
 }
 /*Varianten*/
 const ingredientsText=n=>n.add.map(row=>displayQty(row)+' '+titleOf(row)).join(' · ');
+/*Zeitplan*/
 function renderFlow(){
+ workflow=cookPlan();
+ windows=recipeWindows(dish,recipe,workflow);
  const values=totals(recipe,metric),g=goals[metric];
  for(const n of recipe){
-  const button=$('node-'+n.key),sum=values[n.key];
+  const button=$('node-'+n.key),sum=values[n.key],period=windows[recipe.indexOf(n)];
   const pct=100*sum.value/g.limit;
   const share=(pct>0&&pct<1?'< 1':pct>999?'> 999':pct>100&&pct<100.5?'> 100':pct<100&&pct>=99.5?'< 100':fmt(pct,0))+' %';
   const text=ingredientsText(n)||n.short;
   const short=n.add.length>3?[displayQty(n.add[0])+' '+titleOf(n.add[0]),...n.add.slice(1).map(row=>(row[0]==='starch'?displayQty(row)+' ':'')+titleOf(row))].join(', '):text;
   button.innerHTML=`<span class="nodeArt">${art(n.icon)}</span>
-  <span class="nodeMain"><span class="when">${n.minute?'Min. '+n.minute:'Start'}</span><strong>${n.title}</strong></span>
+  <span class="nodeMain"><span class="when">${timeSlot(period)}${timeRange(period)}</span><strong>${n.title}</strong></span>
   <span class="nodeText"><span class="long">${safe(text)}</span><span class="short">${safe(short)}</span></span>
   <span class="nodeFoot"><b>${n.in.length?'Σ ':''}${sum.display}</b>${sum.incomplete||values.bowl.incomplete?'':`<span class="share${g.kind==='max'&&pct>100?' excess':''}">${share}</span>`}<span class="chev" aria-hidden="true">›</span></span>`;
-  button.setAttribute('aria-label',`Minute ${n.minute} · ${n.title}. ${n.in.length?'Mit '+n.in.map(i=>dishKey(recipe,i).title).join(' und ')+'. ':''}${text}. ${rules[metric][0]} je Portion bis hierhin ${sum.display}. Schritt öffnen`);
+  button.setAttribute('aria-label',`${timeRange(period)} · ${n.title}. ${n.in.length?'Mit '+n.in.map(i=>dishKey(recipe,i).title).join(' und ')+'. ':''}${text}. ${rules[metric][0]} je Portion bis hierhin ${sum.display}. Schritt öffnen`);
  }
- $('scope').innerHTML=`${rules[metric][0]} je Portion <span>·</span> ${values.bowl.incomplete?'Teilsummen':'% vom '+(g.day?'Tagesziel':'Ziel')}`;
- drawEdges();
+ drawClock(values);
 }
 function drawEdges(){
  const graph=$('graph');if(!graph?.offsetWidth||!recipe.length)return;const rect=graph.getBoundingClientRect();
@@ -447,7 +454,7 @@ function draw(){
  $('breakdown').innerHTML=rows.sort((a,b)=>(b.value??-1)-(a.value??-1))
  .map(n=>`<p><span>${safe(n.name)}<small>${n.step}</small></span><b>${label(n.value)}</b></p>`).join('')+
  '<small>Je Portion. Teil bedeutet, dass mindestens eine Angabe fehlt. * Näherung im Klimamodell.</small>';
- $('cook').textContent=session.done.length===recipe.length?'Kochmodus ✓':session.since!=null||session.done.length||recipe[chosenStep].minute>0||Object.keys(session.timers).length?'Weiterkochen':'Kochmodus starten';
+ $('cook').textContent=session.done.length===recipe.length?'Kochmodus ✓':session.since!=null||session.done.length||windows[chosenStep].start>0||Object.keys(session.timers).length?'Weiterkochen':'Kochmodus starten';
  sources();markSection();
 }
 let submit;
@@ -490,7 +497,7 @@ function editAmounts(key){
  const draft=clone(recipe),localPrices={...overrides};
  const list=item?[dishKey(draft,key)]:draft;
  const pop=item?`<div class="explain">${art(item.icon)}<p>${item.text}</p></div>`:'<p>Die Mengen gelten für alle Portionen zusammen. Eine Zutat kann in mehreren Schritten vorkommen.</p>';
- openSheet(item?.title||'Zutaten anpassen',(item?(item.minute?'Min. '+item.minute:'Start')+' · ':'')+'Mengen für '+portions(),pop+`
+ openSheet(item?.title||'Zutaten anpassen',(item?timeRange(windows[recipe.indexOf(item)])+' · ':'')+'Mengen für '+portions(),pop+`
  <div id="kb-quantities"></div><div id="kb-live" class="calculation"></div>
  <details id="kb-extra"><summary>Zutat hinzufügen</summary>
  <p class="hint">Nur die Rechnung ändert sich. Wähle eine passende Zutat und beachte ihre Zubereitung und mögliche Allergene.</p>
@@ -686,9 +693,9 @@ function schedule(i){
   if(delay>0)return {state:'later',label:'In '+delay+' Min.',rank:delay};
   return {state:'ready',label:'Jetzt',rank:0};
  }
- const delay=n.minute-minute();
+ const delay=windows[i].start-minute();
  if(delay>0&&workflow.later[i])
-  return {state:'later',label:session.since==null?'Ab Min. '+n.minute:'In '+delay+' Min.',rank:delay};
+  return {state:'later',label:session.since==null?'Ab Min. '+windows[i].start:'In '+delay+' Min.',rank:delay};
  return {state:'ready',label:'Jetzt',rank:0};
 }
 function write(el,value){if(el.textContent!==value)el.textContent=value}
@@ -716,7 +723,7 @@ function tick(){
  // Erst fällige Timer, dann freie Arbeiten, zuletzt schon laufende Schritte.
  const pending=waiting(chosenStep);
  const picks=states.map((s,i)=>i).filter(i=>i!==chosenStep&&Number.isFinite(states[i].rank));
- const next=picks.sort((a,b)=>states[a].rank-states[b].rank||recipe[a].minute-recipe[b].minute)[0];
+ const next=picks.sort((a,b)=>states[a].rank-states[b].rank||windows[a].start-windows[b].start)[0];
  const target=pending.find(i=>Number.isFinite(states[i].rank))??next;
  const nav=$('next'),s=states[target];
  nav.dataset.target=target??'';
@@ -741,7 +748,7 @@ function renderStep(){
  $('parallel').textContent=workflow.tip;
  const missing=pending.map(k=>(k===workflow.during[i]?'Beginnen':'Abschließen')+' · '+recipe[k].title);
  const countdown=done||pending.length||session.timers[i]?'':`<div class="kbCountdown"><label>${n.timer?'Minuten':'Eigene Min.'}<input id="kb-duration" type="number" step="0.5" min="0.5" max="300" inputmode="decimal" value="${n.timer||''}" placeholder="Min." required></label><button id="kb-start">Timer starten</button></div>`;
- $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${i+1} · ${portions()} · ${dish.id==='sesam'&&i===3?'Letzte 5–7 Min. Reiszeit':n.minute?'ab ca. Min. '+n.minute:'Start'}</small><h2>${safe(n.title)}</h2></div></div>
+ $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${i+1} · ${portions()} · ${dish.id==='sesam'&&i===3?'Letzte 5–7 Min. Reiszeit':timeRange(windows[i])}</small><h2>${safe(n.title)}</h2></div></div>
  ${pending.length?`<p class="kbWait">Vorher noch offen<br>${missing.map(safe).join('<br>')}</p>`:''}
  ${n.timer?countdown:''}
  ${n.add.length?`<ul>${n.add.map(row=>`<li><b>${displayQty(row)}</b> ${safe(titleOf(row))}</li>`).join('')}</ul>`:''}

@@ -146,11 +146,29 @@ $('kb-plus').click();assert.match($('kb-node-sauce').textContent,/30\s*ml/);
 assert.match($('kb-result').textContent,/1,09 g/);
 go('','einstieg');
 const guideBook=$('orientation').shadowRoot;
-const recipeLink=guideBook.querySelector('#full .links [data-live="kochbuch"]');
+const recipeLink=guideBook.querySelector('#altDock [data-live="kochbuch"]');
 assert.equal(recipeLink.href,root+paths.kochbuch);
-for(const a of ['.bookStart','.dailyPaths [data-live="kochbuch"]','.footerNav [data-live="kochbuch"]']){
+for(const a of ['.bookStart','.dailyPaths [data-live="kochbuch"]','.footerNav [data-live="kochbuch"]','#mapTree [data-page="kochbuch"]','#kueche [data-live="kochbuch"]']){
  assert.equal(guideBook.querySelector(a).href,recipeLink.href,a);
 }
+// Der alte Anker führt zum Vergleich. Die Rezeptliste hat überall dasselbe Ziel.
+go('#kapitel/alltag/rezepte','einstieg');
+const compareSection=guideBook.querySelector('[data-tools="rezepte"]');
+const [variations,allRecipes]=compareSection.querySelectorAll(':scope > .tools > a');
+assert.equal(guideBook.getElementById('rezepte').textContent,'Gerichte vergleichen');
+assert.equal(guideBook.querySelector('#trail span').textContent,'Gerichte vergleichen');
+assert.equal(variations.querySelector('b').textContent,'Fünf Gerichte in 15 Varianten');
+assert.equal(allRecipes.querySelector('b').textContent,'Rezepte');
+assert.equal(allRecipes.href,recipeLink.href);
+variations.click();
+assert.equal(current(),'gerichte');
+assert.equal(guideBook.querySelector('#trail a:last-of-type').hash,'#kapitel/alltag/rezepte');
+assert.equal(guideBook.querySelector('#trail a:last-of-type').textContent,'Gerichte vergleichen');
+guideBook.querySelector('#trail a:last-of-type').click();
+allRecipes.click();
+assert.equal(w.location.href,recipeLink.href);
+assert.equal(guideBook.querySelector('#back .previous').hash,'#kapitel/alltag/rezepte');
+go('','einstieg');
 recipeLink.click();
 assert.equal(current(),'kochbuch');
 assert.equal(recipeLink.getAttribute('aria-current'),'page');
@@ -169,7 +187,12 @@ let originals=0,foodCount=0;
 for(const a of dishes){
  go(a.href.slice(root.length),'kochbuch');
  assert.equal($('kb-graph').querySelectorAll('button').length,6);
- assert.equal(guideBook.querySelector('#full .links [aria-current]'),recipeLink);
+ const tasks=[...$('kb-work').querySelectorAll('[data-task]')];
+ assert.equal(tasks.length,6);
+ assert(tasks.every(t=>+t.dataset.end>+t.dataset.start));
+ assert.equal(+tasks.at(-1).dataset.end,parseInt($('kb-meta').textContent));
+ assert.equal($('kb-climateProof').querySelectorAll('.kbCarbonRow').length,4);
+ assert.equal(guideBook.querySelector('#altDock [aria-current]'),recipeLink);
  assert.equal(guideBook.querySelector('.footerNav [aria-current]').href,recipeLink.href);
  assert.deepEqual([...guideBook.querySelectorAll('#trail a')].map(e=>[e.textContent,e.href]),[['Rezepte',recipeLink.href]]);
  assert.equal(guideBook.querySelector('#trail span').textContent,$('kochbuch').querySelector('h1').textContent);
@@ -188,8 +211,22 @@ for(const a of dishes){
 assert.equal(originals,9);
 assert.equal(foodCount,302);
 go(paths.kochbuch+'#sesam','kochbuch');
+assert.deepEqual([...$('kb-work').querySelectorAll('[data-task]')].map(t=>[+t.dataset.start,+t.dataset.end]),[[0,20],[5,18],[10,14],[15,20],[18,20],[20,25]]);
+assert.equal($('kb-views').firstElementChild.dataset.clockView,'flow');
+assert.equal($('kb-views').firstElementChild.getAttribute('aria-pressed'),'true');
+assert($('kb-clock').hidden&&!$('kb-graph').hidden);
+$('kb-views').querySelector('[data-clock-view=clock]').click();
+assert(!$('kb-clock').hidden&&$('kb-graph').hidden);
+$('kb-modes').querySelector('[data-mode=co2]').click();
+assert(!$('kb-climate').hidden);
+const climateExamples=[...$('kb-climate').querySelectorAll('.kbCarbonRow')];
+assert(climateExamples[0].classList.contains('kbCarbonPart'));
+assert.deepEqual(climateExamples.slice(1).map(r=>r.querySelector('b').textContent),['255','419','1.363']);
+$('kb-modes').querySelector('[data-mode=nutrition]').click();
+assert($('kb-climate').hidden);
 const nutrients=[...$('kb-metric').querySelectorAll('button[data-metric]')];
-assert.deepEqual(nutrients.map(b=>b.textContent),['Salz','Eiweiß','Energie','Kohlenhydrate','Fett','Gesättigte Fette','Zucker','Ballaststoffe']);
+assert.deepEqual(nutrients.map(b=>b.textContent),['Energie','Eiweiß','Kohlenhydrate','Fett','Gesättigte Fette','Salz','Zucker','Ballaststoffe']);
+assert.deepEqual([...$('kb-allFacts').children].slice(0,8).map(b=>b.dataset.k),nutrients.map(b=>b.dataset.metric));
 for(const nutrient of nutrients){
  nutrient.click();
  assert.equal($('kb-metric').querySelector('[aria-pressed=true]'),nutrient);
@@ -263,15 +300,15 @@ for(const [id,path] of Object.entries(paths)){
  go(path,id);
  assert.equal(guide.querySelectorAll('footer').length,1,id);
  assert.equal(d.querySelectorAll('footer').length,0,id);
- assert.deepEqual(navLinks('footer .footerNav a'),navLinks('#full .links a,#graphLink'),id);
- assert.equal(guide.querySelectorAll('#full .links a[aria-current],#graphLink[aria-current]').length,1,id);
+ assert.deepEqual(navLinks('footer .footerNav a').sort(),navLinks('#panel .tiles a').sort(),id);
+ assert.equal(guide.querySelectorAll('#panel .tiles a[aria-current]').length,1,id);
  if(!d.body.classList.contains('onGuide'))assert(guide.querySelector('#back a[href]'),id);
 }
 for(const [key,tab] of [['wissen','alltag'],['ausprobieren','alltag']]){
  guide.querySelector('footer [data-live="einstieg/'+key+'"]').click();
  assert.equal(current(),'einstieg');
  assert.equal(w.location.hash,'#'+key);
- assert.equal(guide.querySelector('#full .links a[aria-current]').dataset.route,tab);
+ assert.equal(guide.querySelector('#altDock a[aria-current]').dataset.route,tab);
  go('#kapitel/themen','einstieg');
  assert([...guide.querySelectorAll('#directory [data-entry]')].some(a=>a.hash==='#'+key),key);
 }
@@ -306,7 +343,7 @@ for(const [chapter,names] of Object.entries({
  ernaehrung:['Makronährstoffe','Eiweiß','Mikronährstoffe','Ernährungsformen'],
  gesundheit:['Grundlagen','Wohlbefinden','Abnehmen','Typ-2-Diabetes','Herz & Gefäße'],
  umwelt:['Klima & Fläche','Wasser','Arbeit & Tierwohl','Kosten'],
- alltag:['Rezepte','Zutaten tauschen','Mahlzeiten planen','Einkauf']
+ alltag:['Gerichte vergleichen','Zutaten tauschen','Mahlzeiten planen','Einkauf']
 })){
  go('#kapitel/'+chapter,'einstieg');
  const article=guide.querySelector('article:not([hidden])');
@@ -385,9 +422,19 @@ assert.equal(guide.querySelector('#shortcuts [aria-current]').dataset.topic,'gew
 guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
 assert.equal(w.location.hash,'#kapitel/gesundheit/gewicht');
 go('#kapitel/themen/grafiken','einstieg');
-const menu=()=>[...guide.querySelectorAll('#full .links a')];
-assert.deepEqual(menu().map(a=>a.textContent),['Startseite','Umsetzung im Alltag','Themen','Rezepte','Rechner','Quellen','Sitemap']);
+const menu=()=>[...guide.querySelectorAll('#panel .tiles a')];
+assert.deepEqual(menu().map(a=>a.textContent),['Sitemap','Startseite','Quellen','Grafiken','Informationen','Umsetzung im Alltag','Rezepte','Rechner']);
+const dock=guide.querySelector('#altDock');
+assert.deepEqual([...dock.children].map(a=>a.dataset.route||a.dataset.live||a.textContent),['themen','alltag','kochbuch','rechner','quellen','Mehr']);
+assert.equal(guide.querySelectorAll('#panel .tree a').length,21);
+for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
+for(const key of ['themen','rechner','grafiken']){
+ go('#kapitel/'+key+'/alltag','einstieg');
+ const recipe=entries().find(a=>a.pathname===recipeLink.pathname);
+ assert.equal(recipe.href,recipeLink.href,key);
+}
+go('#kapitel/themen/grafiken','einstieg');
 for(const key of ['aa','swap','eco']){
  const presets=$(key+'Presets');
  const selected=()=>presets.querySelectorAll('[aria-pressed=true]');
@@ -427,9 +474,15 @@ for(const a of standalone){
  const url=new URL(a.getAttribute('href'),root);
  assert(graphics.some(key=>key.includes(paths.visualisierungen)&&key.replace('#abschnitt-','#').endsWith('#'+url.hash.split('/').pop().replace(/^#(abschnitt-)?/,''))),a.href);
 }
-menu()[0].click();
+const allAreas=guide.getElementById('panel');
+allAreas.showModal??=function(){this.open=true};
+allAreas.close??=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+dock.querySelector('button').click();
+assert(allAreas.open);
+menu()[1].click();
+assert(!allAreas.open);
 assert.equal(w.location.href,root);
-assert.equal(menu()[0].getAttribute('aria-current'),'page');
+assert.equal(menu()[1].getAttribute('aria-current'),'page');
 guide.querySelector('#graphLink').click();
 assert.deepEqual(itemKeys(),graphics);
 guide.querySelector('#mode').click();
@@ -468,7 +521,7 @@ assert.deepEqual(new Set([...guide.querySelectorAll('#mapMore a')].filter(a=>a.p
 assert.equal(guide.querySelectorAll('#mapTree details').length,17);
 menu().find(a=>a.dataset.route==='sitemap').click();
 assert.equal(guide.querySelector('article:not([hidden]) h1').textContent,'Sitemap');
-assert.equal(guide.querySelector('#full .links [aria-current]').dataset.route,'sitemap');
+assert.equal(guide.querySelector('#panel .tiles [aria-current]').dataset.route,'sitemap');
 guide.querySelector('#mapMore a[href$="#sesam"]').click();
 assert.equal(current(),'kochbuch');
 assert.equal(guide.querySelector('#trail a').href,recipeLink.href);

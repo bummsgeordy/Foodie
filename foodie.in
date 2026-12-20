@@ -2338,7 +2338,7 @@ const sitePages=[
    ["etikett","Nährwerte und Zutaten verstehen","Lebensmittel im Regal vergleichen"],
    [
     "gerichte",
-    "Rezeptideen",
+    "Fünf Gerichte in 15 Varianten",
     "5 Gerichte in 15 Varianten"
    ],
    [
@@ -4448,7 +4448,7 @@ function draw(n){
   const basis=n===7?select('basis','Bezugsgröße',{portion:'Eine Rezeptportion',600:'Je 600 kcal'},'portion'):
    picks('basis','Bezugsgröße',{portion:'Je Portion',600:'Je 600 kcal'},'portion','vxBasisTabs');
   hint=(n===7?'':d.title+' · ')+(basis==='600'?'Je 600 kcal':'Je Rezeptportion');
-  src=linkTo('gerichte'+(n===7?'':'/'+d.slug),'Rezepte & Mengen');
+  src=linkTo('gerichte'+(n===7?'':'/'+d.slug),'Varianten & Mengen');
   const get=j=>recipe(dish,j,basis);
   if(n===7){
    const extra=select('metric','Zusätzliche Zeile',{none:'Keine',...metrics('b s f co')},'none');

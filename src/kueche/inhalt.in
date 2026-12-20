@@ -40,8 +40,17 @@
 <div class="canvas">
  <section id="kb-steps" aria-label="Ablaufdiagramm">
  <div class="graphHead"><strong id="kb-scope"></strong><button id="kb-readout" type="button" aria-controls="kb-goal" aria-label="Wert wählen für Nährwerte, Kosten oder Klima">Wert wählen ↓</button><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
+ <div id="kb-views" role="group" aria-label="Ansicht des Ablaufs">
+  <button type="button" aria-controls="kb-graph" data-clock-view="flow" aria-pressed="true">Zutatenfluss</button>
+  <button type="button" aria-controls="kb-clock" data-clock-view="clock" aria-pressed="false">Zeitplan</button>
+ </div>
  <div id="kb-graph"><svg id="kb-edges" aria-hidden="true"></svg></div>
- <p class="legend">Tippe auf einen Schritt, um Anleitung und Zutaten zu sehen. Σ enthält die vorherigen Schritte entlang der Pfeile. Die Zutatenmengen gelten für alle Portionen, die Werte jeweils für eine.</p>
+ <p id="kb-flowNote" class="legend">Jede Zeitleiste reicht vom Start bis zum Servieren. Der farbige Abschnitt zeigt die geschätzte Dauer des Schritts. Tippe auf die Karte für Anleitung und Zutaten. Σ zählt die Zutaten entlang der Pfeile mit. Mengen gelten für alle Portionen, Nährwerte, Kosten und Klima jeweils für eine.</p>
+ <div id="kb-clock" hidden>
+  <p id="kb-whenHint"></p>
+  <div id="kb-work" aria-label="Vorgeschlagener Zeitplan in Minuten" role="group"></div>
+  <p class="legend" id="kb-scaleNote"></p>
+ </div>
  </section>
  <section id="kb-choices" aria-label="Varianten vergleichen"></section>
  <section id="kb-basket" class="kbShopping" aria-labelledby="kb-ingredientsTitle">
@@ -57,6 +66,7 @@
  <div id="kb-result" aria-live="polite" aria-atomic="true"></div>
  <button id="kb-edit" aria-haspopup="dialog">Ziel ändern ✎</button>
  <p id="kb-reason" class="hint" hidden></p>
+ <div id="kb-climate" hidden></div>
  <button id="kb-try" aria-haspopup="dialog"></button>
 </section>
 <aside>
@@ -78,6 +88,7 @@
  <p>Bei jedem Pfeil fließen die bisherigen Werte einmal in die Summe ein. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
  <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
  <p>Klima zeigt die Treibhausgase der Zutaten bis zum Einkauf nach dem <a href="https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichten-in-deutschland/">ifeu-Modell für Deutschland</a>. Küchenenergie und Einkaufsfahrt sind ausgenommen. Bei fehlenden Werten steht eine Teilsumme, ohne Hochrechnung. Ein Stern kennzeichnet Näherungen. <a href="#umwelt">Weitere Umweltwirkungen</a></p>
+ <div id="kb-climateProof"></div>
  <p>Eigene Ziele sind Vergleichswerte. Die Startwerte sind frei gewählte Beispiele. Beim Tagesziel zeigt die Grafik den Anteil einer Portion am Tagesziel. Die übrigen Mahlzeiten zählen nur bei der Tagesbilanz mit. Deine Änderungen bleiben bis zum Neuladen im Tab.</p>
  <p>Foodie-Rezeptvarianten, noch nicht in der Küche überprüft. Nährwerte aus dem Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ergänzt durch Produktangaben. Namen gekürzt und Portionswerte berechnet. <a href="#atlas">Datenbank und Belege</a></p>
  <p>Stand der Rezept- und Produktdaten vom 19.12.2026. Preise und Rezepturen können sich ändern. Prüfe bei Bedarf das aktuelle Etikett.</p><div id="kb-sources"></div>

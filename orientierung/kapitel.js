@@ -346,18 +346,18 @@ const gruppen={
  "alltag": [
   [
    "rezepte",
-   "Rezepte",
-   "Kochmodus & Zutaten",
+   "Gerichte vergleichen",
+   "Varianten & Einkaufsliste",
    [
+    [
+     "gerichte",
+     "Fünf Gerichte in 15 Varianten",
+     "Burger mit Rindfleisch oder Soja? Vergleiche die Varianten und passe die Einkaufsliste an."
+    ],
     [
      "kochbuch",
      "Rezepte",
-     "Nach Zeit oder Küchengerät auswählen. Beim Kochen helfen dir der Ablauf und die Timer."
-    ],
-    [
-     "gerichte",
-     "Rezepte und Einkaufsliste",
-     "Fünf Gerichte in jeweils drei Varianten. Zutaten abhaken und die Einkaufskosten berechnen."
+     "Wähle ein Rezept nach Zeit oder Küchengerät und starte den Kochmodus."
     ],
     [
      "@mahlzeiten",

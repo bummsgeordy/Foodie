@@ -1,29 +1,66 @@
-/* Drei Wissenszweige und der grafische Einstieg bleiben auf jeder Seite am selben Ort. */
-#full .chapterRow,#full .chapters{display:block}
-#full .chapters nav{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(8rem, .68fr);
- gap:0;align-items:stretch;min-height:44px
+/* Aktuelles Kapitel oben, direkte Zugänge am unteren Bildschirmrand. */
+
+#altDock a,#altDock button{background:white;border:0;border-top:3px solid transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;line-height:1.3;text-decoration:none;color:#40505c;padding:5px 0}
+#altDock svg{width:23px;height:23px}
+#altDock [aria-current],#panel [aria-current]{background:#edf6f1;color:#075546;border-color:#0a6653}
+#panel{position:fixed;inset:0 0 0 auto;margin:0;padding:0 17px calc(24px + env(safe-area-inset-bottom));color:var(--ink);background:#fff;max-height:100%;height:100%;max-width:100%;width:min(98%,405px);border:0;overscroll-behavior:contain}
+#panel::backdrop{background:#102e36a1}
+#panel>div{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;padding:13px 0;z-index:1}
+#panel h2,#panel h3{margin:0;font-size:1.2rem}
+#panel h3{margin-top:22px;font-size:1rem}
+#panel a{min-height:43px;display:flex;align-items:center;padding:7px 8px;font-size:.91rem;line-height:1.23;text-decoration:none;border-radius:5px;font-weight:520;overflow-wrap:anywhere}
+#panel a:hover,#altDock :is(a,button):hover{background:#eef4f3}
+#panel .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#panel .tiles a{background:#f2f5f6;border:1px solid transparent}
+#panel .tiles a[aria-current]{border-color:#297264;background:#ecf5f1}
+#panel .tree{margin:12px 0;padding-top:6px;border-top:1px solid var(--line)}
+#panel .tree a:first-child{font-weight:690;font-size:1rem}
+#panel .tree a:not(:first-child){color:#344750;margin-left:12px;border-left:2px solid #c2d6d1;border-radius:0;padding-left:17px}
+
+#panel button{min-height:44px;background:white;border:1px solid #c9d8d6;border-radius:8px;font-size:.95rem;font-weight:600;padding:6px 12px}
+#hybridTop{display:flex;gap:6px;min-height:56px;justify-content:space-between;align-items:stretch}
+#hybridTop a{display:flex;gap:7px;align-items:center;justify-content:center;text-decoration:none;line-height:1.15;min-width:0;color:#304351;font-size:.95rem;font-weight:600;padding:4px 8px}
+#hybridTop svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hybridTop a:nth-child(3) svg{stroke:#9b4024}
+#hybridTop a:nth-child(5) svg{stroke:#406082}
+#hybridTop a:first-child{color:#0e5849;font-weight:730;font-size:1.3rem;letter-spacing:-.04em}
+#hybridTop a:first-child svg{width:31px;height:31px;stroke:none;fill:revert}
+#hybridTop a:is(:hover,[aria-current]){background:#edf6f1;box-shadow:inset 0 -3px #10594d;color:#10594d}
+#hybridTop .brief,#altDock .brief{display:none}
+#altDock{position:fixed;inset:auto 0 0;z-index:35;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-height:59px;
+ background:#fff;box-shadow:0 -1px 0 #dce5e2,0 -2px 8px #18394a08;padding:0 max(2px,calc((100vw - 920px)/2)) env(safe-area-inset-bottom)}
+#altDock a,#altDock button{border-radius:0;font:600 clamp(.7rem,3.3vw,.9rem)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#altDock svg{flex-shrink:0}
+footer{padding-bottom:calc(35px + var(--food-dock,59px))}
+#compact #expand{font-size:.82rem}
+@media(min-width:850px){#altDock a,#altDock button{flex-direction:row;gap:8px}}
+@media(max-width:890px){
+ #hybridTop{min-height:51px;gap:1px;padding-inline:5px}
+ #hybridTop a{flex:auto;flex-direction:column;gap:3px;padding:6px 0;font-size:clamp(.71rem,3.35vw,.92rem)}
+ #hybridTop a:first-child{flex:0 0 33px}
+ #hybridTop a:first-child svg{width:26px;height:26px}
+ #hybridTop a span,#altDock a span{display:none}
+ #hybridTop a .brief,#altDock a .brief{display:block}
+ #hybridTop svg{width:19px;height:19px}
 }
-#full .chapters a{
- position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;
- line-height:1.2;font-size:clamp(.86rem,1.42vw,.98rem);padding:5px 3px;min-height:44px;
- color:#354856;text-decoration:none;box-shadow:none;background:transparent
+@media(max-width:365px){
+ #hybridTop a:first-child{flex-basis:25px}
+ #altDock a,#altDock button{font-size:.69rem}
 }
-#full .chapters svg{
- flex:none;display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;
- stroke-linecap:round;stroke-linejoin:round;color:#226451
+@media print{#altDock,#hybridTop{display:none}}
+#altDock :focus-visible,#hybridTop :focus-visible{outline-offset:-3px}
+#panel a{scroll-margin-block:74px 12px}
+#panel button{cursor:pointer}
+@media(max-height:520px) and (max-width:1024px){
+ #hybridTop{min-height:40px}
+ #hybridTop a{flex-direction:row;min-height:40px}
+ #hybridTop a:not(.brand) svg{display:none}
+ #altDock{min-height:42px}
+ #altDock :is(a,button){flex-direction:row}
+ #altDock svg{width:18px;height:18px}
 }
-#full .chapters a:nth-child(2) svg{color:#a44930}
-#full .chapters a:nth-child(3) svg{color:#216862}
-#full .chapters #graphLink svg{color:#3f6284}
-#full .chapters a:is(:hover,[aria-current]){
- background:#f0f6f4;color:#104e43;box-shadow:inset 0 -3px var(--green)
-}
-#full .chapters #graphLink{border-left:1px solid var(--line);font-weight:655}
-#full .chapters a:not(:first-child,:last-child)::before{
- content:"";width:20px;height:1px;position:absolute;inset:auto auto auto -10px;background:#c4d4d0
-}
-#full .chapters a[aria-current]::before,#full .chapters [aria-current]+a::before{visibility:hidden}
+@media(max-width:520px) and (max-height:520px){#altDock svg{display:none}}
+@media(max-width:300px){#altDock{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #compact[data-path] #shortcuts{display:none}
 #compact .line #miniProof::before{display:none}
 #compact .line #miniProof{color:var(--green);font-size:.84rem;margin:0}
@@ -32,22 +69,7 @@
 #compact[data-path] .line{gap:7px;padding:0 10px}
 #compact[data-path] .line .previous{font-size:0;min-width:30px}
 #compact[data-path] .line .previous::before{content:'←';font-size:1.2rem}
-@media(min-width:761px) and (max-width:970px){
- #full .chapters nav{grid-template-columns:1.3fr .87fr 1.3fr .8fr}
- #full .chapters a{font-size:.83rem}
-}
 @media(max-width:760px){
- #full>nav:first-child{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 6px}
- #full .brand{grid-column:1;grid-row:1}
- #full .brand svg{width:26px;height:26px}
- #full .chapters nav,#full .chapterRow:has(.previous:not([hidden])) .chapters nav{
-  grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:6px;max-width:none;min-height:0}
- #full .chapters a{flex-direction:column;gap:3px;min-height:51px;font-size:clamp(.71rem,3.18vw,.87rem);padding:5px 0}
- #full .chapters svg{width:18px;height:18px}
- #full .chapters a:not(:first-child,:last-child)::before{width:15px;left:-7px;top:15px}
- #full .chapters a span{display:none}
- #full .chapters a .short{display:block}
- #full:not(.flat) .chapterRow>.previous{display:none}
  #full:not(.flat):not(.practical) #back:has(.previous:not([hidden])){display:flex}
  #full:not(.flat) #back{min-height:0;padding:0 12px}
  #full:not(.flat) #back .previous{min-height:34px}
@@ -58,17 +80,11 @@
  #full .subnav a{min-height:37px;padding-block:4px}
  #full .subnav [data-topic=grundlagen]{min-height:35px}
  #full .subnav b{font-size:clamp(.78rem,3.52vw,.88rem)}
- #full .links a{min-width:0}
  #compact[data-book] .line #context{display:none}
 }
 @media(max-width:360px){
  #compact[data-path] .line{gap:4px;padding-inline:6px}
  #compact[data-path] .line :is(#miniProof,#expand){font-size:.77rem}
- #full .links a:not([aria-label]){font-size:.77rem}
-}
-@media(max-height:520px) and (max-width:1024px){
- #full .chapters a{flex-direction:row;min-height:35px}
- #full .chapters svg{display:none}
 }
 @media print{#full{display:none!important}}
 

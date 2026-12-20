@@ -319,7 +319,7 @@ const introTerms={
  'ernaehrung/formen':'vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost',
  'ernaehrung/protein':'Eiweißquellen pflanzliches Eiweiß pflanzlich tierisch',
  'gesundheit/grundlagen':'gesunde Ernährung Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln',
- 'alltag/rezepte':'schnell kochen pflanzlich günstig Kochbuch',
+ 'alltag/rezepte':'Hauptgerichte vergleichen günstig pflanzlich Varianten Einkaufsliste',
  'alltag/planen':'Rezeptbilanz Eiweiß Kalorien Kochsalz Mahlzeiten planen Tagesbilanz',
  'alltag/einkaufen':'Geld sparen preiswert einkaufen Einkauf planen'
 };

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=01f8f27bc0"><script defer src="foodie.js?v=01f8f27bc0"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=110e99ae9f"><script defer src="foodie.js?v=110e99ae9f"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -8,12 +8,11 @@ a:hover{text-decoration:underline;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #a25429;outline-offset:3px}
 main:focus,[tabindex="-1"]:focus{outline:none}
 header{position:sticky;top:0;background:#fff;z-index:30;border-bottom:1px solid var(--line)}
-nav,.brand,.links{display:flex;align-items:center}
+nav,.brand{display:flex;align-items:center}
 nav,main,footer{max-width:var(--food-frame);margin:auto;padding-inline:24px}
 nav{justify-content:space-between;gap:12px;min-height:var(--head)}
 .brand{gap:7px;letter-spacing:-.055em;font-size:1.42rem;font-weight:740;text-decoration:none}
-.links{gap:24px}.links a{text-decoration:none;padding:10px 0 7px;border-bottom:3px solid transparent;color:#36424f;font-weight:570;font-size:.96rem}
-.links a[aria-current]{color:var(--green);border-color:var(--green)}
+
 main{padding-top:27px;padding-bottom:38px;min-height:70vh}
 article{margin:auto}
 article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"]){max-width:68rem}
@@ -95,21 +94,15 @@ input[type=search]{width:100%;max-width:480px;margin:6px 0}
 @media(max-width:760px){.recipe,.shop{grid-template-columns:1fr;gap:15px}dl>div{grid-template-columns:1fr;gap:4px}.shop h3{margin-top:14px}}
 @media(max-width:570px){
 body{--head:55px}body{font-size:1rem;line-height:1.44}nav,main,footer{padding-inline:17px}main{padding-top:18px}
-.brand{font-size:1.15rem;gap:4px}.brand svg{width:28px;height:28px}.links{gap:14px}.links a{font-size:.88rem}
+.brand{font-size:1.15rem;gap:4px}.brand svg{width:28px;height:28px}
 .welcome h1{font-size:1.56rem}
 .door{grid-template-columns:35px 1fr 17px;gap:10px;padding:14px 0}
 .door strong{font-size:1.08rem}.door small{font-size:.94rem;line-height:1.38}.symbol{width:35px;height:35px}.symbol svg{width:21px;height:21px}
 h1{font-size:1.66rem}h2{font-size:1.26rem;margin-top:24px}.toc{gap:6px 14px}.switch{gap:5px}.switch a,.recipe .switch a{flex:auto;font-size:.9rem;padding-inline:9px}
 figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.9rem)}tr>*{padding:8px 4px}
 }
-@media(max-width:360px){nav{padding-inline:12px}.links{gap:10px}.links a{font-size:.81rem}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.symbol{display:none}main,footer{padding-inline:14px}}
+@media(max-width:360px){nav{padding-inline:12px}.brand svg{width:23px}.welcome h1{font-size:1.34rem}.symbol{display:none}main,footer{padding-inline:14px}}
 
-.chapters{background:#fff;border-top:1px solid #e8ebee}
-.chapters nav{min-height:0;gap:0;justify-content:space-between}
-.chapters a{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 12px;min-height:44px;line-height:1.25;color:#363f49;font-size:.96rem;font-weight:540;text-decoration:none;text-wrap:balance}
-.chapters a:hover{background:#f4f6f7}
-.chapters a[aria-current]{background:#f5f7f8;box-shadow:inset 0 -3px var(--green);font-weight:690;color:#114b35}
-.chapters a:focus-visible{outline-offset:-3px}
 .welcome{display:grid;grid-template-columns:1.18fr 1fr;gap:40px;align-items:center;margin:10px 0 28px}
 .landscape{display:block;width:100%;height:auto;mix-blend-mode:multiply;margin-bottom:12px;border-radius:11px}
 .welcome a{font-weight:600}
@@ -129,25 +122,22 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 #dishes span{display:block;padding:9px 0}
 #dishes a:hover{box-shadow:0 0 0 2px var(--green)}
 #dishes a[aria-current]{box-shadow:0 0 0 1px var(--green)}
-@media(max-width:850px){.chapters a{font-size:.89rem;padding-inline:7px}.welcome{gap:26px}}
+@media(max-width:850px){.welcome{gap:26px}}
 @media(max-width:760px){
- .chapters nav{display:grid;grid-template-columns:1fr 1fr;padding-inline:8px}
- .chapters a{padding:5px 3px;min-height:40px;align-self:stretch}
- .chapters a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+
  .welcome{display:block;margin:0 0 21px}
  .welcome p{max-width:none}
  .welcome .landscape{max-width:450px;width:100%;margin:12px auto}
  .lead{gap:13px}
 }
 @media(max-width:570px){
- .chapters a{font-size:.86rem}
  .lead{display:block}
  .lead img{object-fit:cover;aspect-ratio:2.6;margin:13px 0 0}
  #dishes{gap:7px;margin:13px 0 18px}
  #dishes a{font-size:.88rem}
  #dishes span{padding:7px 0}
 }
-@media(max-width:380px){.chapters a{font-size:.8rem}#dishes a{font-size:.8rem}}
+@media(max-width:380px){#dishes a{font-size:.8rem}}
 
 .subnav{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:4px}
 .subnav[data-kapitel="gesundheit"]{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -166,7 +156,7 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
  .subnav span{font-size:.755rem;margin-top:1px}
 }
 @media(max-width:370px){.subnav span{font-size:.69rem}.subnav b{font-size:.79rem}}
-@media(max-height:620px){.subnav span{display:none}.subnav a{min-height:34px}.subnav{gap:0}.chapters a{min-height:33px;padding-block:3px}body{--head:46px}}
+@media(max-height:620px){.subnav span{display:none}.subnav a{min-height:34px}.subnav{gap:0}body{--head:46px}}
 
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:17px}
 .tools a{border-top:1px solid var(--line);display:grid;align-items:center;grid-template-columns:64px 1fr 14px;gap:11px;padding:13px 0;text-decoration:none}
@@ -189,7 +179,7 @@ h2[id]{border-top:1px solid var(--line);padding-top:18px}
 
 body{display:contents;letter-spacing:normal}
 header{box-shadow:0 2px 6px #17304706}
-.chapters a[aria-current]{background:white}
+
 .door strong{color:var(--ink)}
 .door:hover strong{color:var(--green)}
 .subnav a[aria-current] b{color:var(--green)}
@@ -228,7 +218,7 @@ button{font:inherit;color:var(--green);cursor:pointer}
 @media print{header,#compact,.guideBack{display:none!important}}
 
 footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
-@media(hover:hover){.links a:hover{color:var(--green);border-color:var(--green)}}
+
 @media(max-width:350px){#context{font-size:.87rem!important}}
 
 .footerNav,.footerInfo{display:flex;flex-wrap:wrap;column-gap:18px}
@@ -271,34 +261,29 @@ article[data-view] :is(.lead>div,.tools a>span){min-width:0}
 #pastaWasser{margin-top:20px}
 #pastaWasser td i{display:block}
 #pastaWasser .reading{display:block}
-/* Gemeinsame Kopfzeile. Die Hauptnavigation wird in karte.css an die Breite angepasst. */
-header.flat :is(.chapters,.subnav){display:none}
-header>nav:first-child{min-height:54px}
+/* Gemeinsame Kopfzeile. Die Hauptnavigation wird in navigation.css an die Breite angepasst. */
+header.flat .subnav{display:none}
+
 header .brand{font-size:1.28rem}
 header .brand svg{width:31px;height:31px}
-header .links a{min-height:44px;display:grid;align-content:center}
+
 .guideBack{margin:0 auto;width:min(calc(100% - 48px),var(--food-wide));padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;font-size:14px}
 .guideBack a{padding:7px 0;color:#425460;text-decoration:none}
 .guideBack a:last-child{font-weight:650;color:var(--green)}
 .guideBack a:hover{text-decoration:underline}
-@media(max-width:700px){
- header .links{gap:15px}
- header .links a{font-size:15px}
-}
+
 @media(max-width:590px){
- header>nav:first-child{min-height:48px;gap:12px;padding-inline:14px}
- header .links{flex:auto;justify-content:space-between;gap:6px}
- header .links a{font-size:clamp(12px,3.55vw,15px)}
+
  header .brand svg{width:25px;height:25px}
  .guideBack{width:calc(100% - 28px);font-size:clamp(12px,3.5vw,14px)}
 }
 @media(max-width:485px){header .brand span{display:none}}
 @media(max-width:365px){
- header>nav:first-child{padding-inline:7px;gap:6px}
+
  header .brand svg{width:21px}
  .guideBack{gap:0 5px}
 }
-@media(max-width:319px){header .links{flex-wrap:wrap}}
+
 #explore{max-width:none;line-height:1.45}
 #explore .tabs,#explore .tabs a,#explore .result,#explore .subject>a,.endlinks{display:flex;align-items:center}
 #explore .tabs{padding-inline:0;min-height:0;justify-content:flex-start}
@@ -356,14 +341,7 @@ header .links a{min-height:44px;display:grid;align-content:center}
 #explore.compactList .copy small{font-size:12px}
 @media(min-width:741px){#explore.compactList .results{grid-template-columns:repeat(4,1fr)}}
 #explore.compactList .copy small{line-height:1.3}
-.chapters .short{display:none}
-@media(max-width:760px){
- .chapters nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
- .chapters a:nth-child(-n+2){border-bottom:0}
- .chapters a{font-size:clamp(.75rem,3.5vw,.94rem);padding:4px 1px}
- .chapters a span{display:none}
- .chapters a .short{display:block}
-}
+
 @media(max-width:550px){
  #explore .tabs{justify-content:stretch;grid-template-columns:.7fr 1.35fr 1.5fr 1fr .9fr}
 }
@@ -408,7 +386,6 @@ body :is(button,input,select){font-family:var(--food-font)}
 #main :is(.switch a,.pill){border-radius:8px}
 #main .ref.focused{background:var(--pale);box-shadow:0 0 0 8px var(--pale)}
 
-.chapterRow>.previous{display:none}
 .sourceChapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-block:16px}
 .sourceChapters a{display:flex;align-items:center;text-decoration:none;background:#f3f5f7;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;line-height:1.28}
 #main #portions{
@@ -426,12 +403,7 @@ body :is(button,input,select){font-family:var(--food-font)}
 #explore :is(input,#directory a){scroll-margin-top:65px}
 @media(max-width:760px),(max-height:520px) and (max-width:1024px){
  #full:not(.flat) #back{display:none}
- #full:not(.flat) .chapterRow{display:flex;align-items:stretch}
- .chapterRow .chapters{flex:1;min-width:0}
- #full:not(.flat) .chapterRow>.previous{display:grid;place-items:center;min-width:42px;border:1px solid var(--line);border-width:1px 1px 0 0;text-decoration:none;font-size:0}
- .chapterRow>.previous::before{content:'←';font-size:21px}
- .chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(4,auto);padding-inline:6px;min-height:40px}
- .chapterRow:has(.previous:not([hidden])) .chapters a{min-height:40px}
+
  #full.toolPage #trail a[data-short]{font-size:0;line-height:1.3}
  #full.toolPage #trail a[data-short]::before,#full.toolPage #trail a::after{font-size:clamp(12px,3.3vw,14px)}
  #full.toolPage #trail a[data-short]::before{content:attr(data-short)}
@@ -561,38 +533,17 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 #main .dataRoutes+.small{margin-top:12px}
 #main .refIndex+.small{margin:8px 0 16px}
 #main .ref.focused{padding-inline:6px}
-/* Hauptziele und Fußnavigation */
-header .links{gap:clamp(12px,1.9vw,28px)}
-header .links a{line-height:1.22;text-align:center}
-@media(min-width:761px) and (max-width:1020px){
- header .brand span{display:none}
- header .links{flex:auto;justify-content:space-between}
- header .links a{font-size:.875rem}
-}
+/* Zusätzliche Wege am Seitenende */
 @media(max-width:760px){
- header>nav:first-child{display:grid;grid-template-columns:auto repeat(4,auto);gap:0 6px;padding:0 12px;justify-content:space-between}
- header .brand{grid-row:span 2;justify-self:center;gap:4px;font-size:1.15rem;min-height:42px}
- header .brand span{display:none}
- header .links a[aria-label="Umsetzung im Alltag"],.footerNav a[aria-label="Umsetzung im Alltag"]{font-size:0}
- header .links a[aria-label="Umsetzung im Alltag"]::after,.footerNav a[aria-label="Umsetzung im Alltag"]::after{content:"Alltag";font-size:clamp(.8rem,3.55vw,.94rem)}
- header .links{display:contents}
- header .links a,.footerNav a{min-height:42px;padding:5px 0 2px;font-size:clamp(13px,3.55vw,15px);font-weight:600;justify-content:center;text-align:center}
- .footerNav{display:grid;grid-template-columns:repeat(4,auto);gap:0 6px;justify-content:space-between}
- @media(min-width:590px){header .brand span{display:block}}
- .chapters nav,.chapterRow:has(.previous:not([hidden])) .chapters nav{grid-template-columns:repeat(3,1fr)}
+ .footerNav a{min-height:42px;padding:5px 0 2px;font-size:clamp(13px,3.55vw,15px);font-weight:600;justify-content:center;text-align:center}
+ .footerNav a[aria-label="Umsetzung im Alltag"]{font-size:0}
+ .footerNav a[aria-label="Umsetzung im Alltag"]::after{content:"Alltag";font-size:clamp(.8rem,3.55vw,.94rem)}
+ .footerNav{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:flex-start}
  #full.practical #back{display:flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:first-child{display:inline-flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) span{flex-basis:100%;padding-bottom:4px;line-height:1.2}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a{min-height:30px}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:last-of-type::after{display:none}
-}
-@media(max-width:365px){
- header>nav:first-child{padding-inline:7px;column-gap:4px}
- header .links a,.footerNav a{font-size:.775rem}
-}
-@media(max-width:319px){
- header>nav:first-child,.footerNav{grid-template-columns:repeat(2,minmax(0,1fr))}
- header .brand{grid-column:1/-1;grid-row:auto}
 }
 .startKitchen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;margin-top:20px}
 .startKitchen a{display:flex;align-items:center;text-decoration:none;background:var(--pale);border-radius:12px;gap:16px;padding:14px;margin:0;line-height:1.35}
@@ -748,6 +699,7 @@ header .links a{line-height:1.22;text-align:center}
 #main .dailyPaths strong{font-size:1.06rem}
 #main .dailyPaths small{margin-top:3px}
 #main .dailyPaths + h2{border:0;padding:0}
+#main [data-tools="rezepte"] b{text-wrap:balance;hyphens:manual}
 #dailyList,#dailyCook{margin-top:0}
 #main .recipe>div,#main .shop>div{min-width:0}
 #main #ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
@@ -775,32 +727,69 @@ header .links a{line-height:1.22;text-align:center}
  #main .swapJumps{display:flex;gap:0 16px}
  .planGrid #planKinds button{font-size:.9rem}
 }
-/* Drei Wissenszweige und der grafische Einstieg bleiben auf jeder Seite am selben Ort. */
-#full .chapterRow,#full .chapters{display:block}
-#full .chapters nav{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(8rem, .68fr);
- gap:0;align-items:stretch;min-height:44px
+/* Aktuelles Kapitel oben, direkte Zugänge am unteren Bildschirmrand. */
+
+#altDock a,#altDock button{background:white;border:0;border-top:3px solid transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;line-height:1.3;text-decoration:none;color:#40505c;padding:5px 0}
+#altDock svg{width:23px;height:23px}
+#altDock [aria-current],#panel [aria-current]{background:#edf6f1;color:#075546;border-color:#0a6653}
+#panel{position:fixed;inset:0 0 0 auto;margin:0;padding:0 17px calc(24px + env(safe-area-inset-bottom));color:var(--ink);background:#fff;max-height:100%;height:100%;max-width:100%;width:min(98%,405px);border:0;overscroll-behavior:contain}
+#panel::backdrop{background:#102e36a1}
+#panel>div{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;padding:13px 0;z-index:1}
+#panel h2,#panel h3{margin:0;font-size:1.2rem}
+#panel h3{margin-top:22px;font-size:1rem}
+#panel a{min-height:43px;display:flex;align-items:center;padding:7px 8px;font-size:.91rem;line-height:1.23;text-decoration:none;border-radius:5px;font-weight:520;overflow-wrap:anywhere}
+#panel a:hover,#altDock :is(a,button):hover{background:#eef4f3}
+#panel .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#panel .tiles a{background:#f2f5f6;border:1px solid transparent}
+#panel .tiles a[aria-current]{border-color:#297264;background:#ecf5f1}
+#panel .tree{margin:12px 0;padding-top:6px;border-top:1px solid var(--line)}
+#panel .tree a:first-child{font-weight:690;font-size:1rem}
+#panel .tree a:not(:first-child){color:#344750;margin-left:12px;border-left:2px solid #c2d6d1;border-radius:0;padding-left:17px}
+
+#panel button{min-height:44px;background:white;border:1px solid #c9d8d6;border-radius:8px;font-size:.95rem;font-weight:600;padding:6px 12px}
+#hybridTop{display:flex;gap:6px;min-height:56px;justify-content:space-between;align-items:stretch}
+#hybridTop a{display:flex;gap:7px;align-items:center;justify-content:center;text-decoration:none;line-height:1.15;min-width:0;color:#304351;font-size:.95rem;font-weight:600;padding:4px 8px}
+#hybridTop svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hybridTop a:nth-child(3) svg{stroke:#9b4024}
+#hybridTop a:nth-child(5) svg{stroke:#406082}
+#hybridTop a:first-child{color:#0e5849;font-weight:730;font-size:1.3rem;letter-spacing:-.04em}
+#hybridTop a:first-child svg{width:31px;height:31px;stroke:none;fill:revert}
+#hybridTop a:is(:hover,[aria-current]){background:#edf6f1;box-shadow:inset 0 -3px #10594d;color:#10594d}
+#hybridTop .brief,#altDock .brief{display:none}
+#altDock{position:fixed;inset:auto 0 0;z-index:35;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));min-height:59px;
+ background:#fff;box-shadow:0 -1px 0 #dce5e2,0 -2px 8px #18394a08;padding:0 max(2px,calc((100vw - 920px)/2)) env(safe-area-inset-bottom)}
+#altDock a,#altDock button{border-radius:0;font:600 clamp(.7rem,3.3vw,.9rem)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#altDock svg{flex-shrink:0}
+footer{padding-bottom:calc(35px + var(--food-dock,59px))}
+#compact #expand{font-size:.82rem}
+@media(min-width:850px){#altDock a,#altDock button{flex-direction:row;gap:8px}}
+@media(max-width:890px){
+ #hybridTop{min-height:51px;gap:1px;padding-inline:5px}
+ #hybridTop a{flex:auto;flex-direction:column;gap:3px;padding:6px 0;font-size:clamp(.71rem,3.35vw,.92rem)}
+ #hybridTop a:first-child{flex:0 0 33px}
+ #hybridTop a:first-child svg{width:26px;height:26px}
+ #hybridTop a span,#altDock a span{display:none}
+ #hybridTop a .brief,#altDock a .brief{display:block}
+ #hybridTop svg{width:19px;height:19px}
 }
-#full .chapters a{
- position:relative;display:flex;align-items:center;justify-content:center;gap:.45rem;
- line-height:1.2;font-size:clamp(.86rem,1.42vw,.98rem);padding:5px 3px;min-height:44px;
- color:#354856;text-decoration:none;box-shadow:none;background:transparent
+@media(max-width:365px){
+ #hybridTop a:first-child{flex-basis:25px}
+ #altDock a,#altDock button{font-size:.69rem}
 }
-#full .chapters svg{
- flex:none;display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;
- stroke-linecap:round;stroke-linejoin:round;color:#226451
+@media print{#altDock,#hybridTop{display:none}}
+#altDock :focus-visible,#hybridTop :focus-visible{outline-offset:-3px}
+#panel a{scroll-margin-block:74px 12px}
+#panel button{cursor:pointer}
+@media(max-height:520px) and (max-width:1024px){
+ #hybridTop{min-height:40px}
+ #hybridTop a{flex-direction:row;min-height:40px}
+ #hybridTop a:not(.brand) svg{display:none}
+ #altDock{min-height:42px}
+ #altDock :is(a,button){flex-direction:row}
+ #altDock svg{width:18px;height:18px}
 }
-#full .chapters a:nth-child(2) svg{color:#a44930}
-#full .chapters a:nth-child(3) svg{color:#216862}
-#full .chapters #graphLink svg{color:#3f6284}
-#full .chapters a:is(:hover,[aria-current]){
- background:#f0f6f4;color:#104e43;box-shadow:inset 0 -3px var(--green)
-}
-#full .chapters #graphLink{border-left:1px solid var(--line);font-weight:655}
-#full .chapters a:not(:first-child,:last-child)::before{
- content:"";width:20px;height:1px;position:absolute;inset:auto auto auto -10px;background:#c4d4d0
-}
-#full .chapters a[aria-current]::before,#full .chapters [aria-current]+a::before{visibility:hidden}
+@media(max-width:520px) and (max-height:520px){#altDock svg{display:none}}
+@media(max-width:300px){#altDock{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #compact[data-path] #shortcuts{display:none}
 #compact .line #miniProof::before{display:none}
 #compact .line #miniProof{color:var(--green);font-size:.84rem;margin:0}
@@ -809,22 +798,7 @@ header .links a{line-height:1.22;text-align:center}
 #compact[data-path] .line{gap:7px;padding:0 10px}
 #compact[data-path] .line .previous{font-size:0;min-width:30px}
 #compact[data-path] .line .previous::before{content:'←';font-size:1.2rem}
-@media(min-width:761px) and (max-width:970px){
- #full .chapters nav{grid-template-columns:1.3fr .87fr 1.3fr .8fr}
- #full .chapters a{font-size:.83rem}
-}
 @media(max-width:760px){
- #full>nav:first-child{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0 6px}
- #full .brand{grid-column:1;grid-row:1}
- #full .brand svg{width:26px;height:26px}
- #full .chapters nav,#full .chapterRow:has(.previous:not([hidden])) .chapters nav{
-  grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:6px;max-width:none;min-height:0}
- #full .chapters a{flex-direction:column;gap:3px;min-height:51px;font-size:clamp(.71rem,3.18vw,.87rem);padding:5px 0}
- #full .chapters svg{width:18px;height:18px}
- #full .chapters a:not(:first-child,:last-child)::before{width:15px;left:-7px;top:15px}
- #full .chapters a span{display:none}
- #full .chapters a .short{display:block}
- #full:not(.flat) .chapterRow>.previous{display:none}
  #full:not(.flat):not(.practical) #back:has(.previous:not([hidden])){display:flex}
  #full:not(.flat) #back{min-height:0;padding:0 12px}
  #full:not(.flat) #back .previous{min-height:34px}
@@ -835,17 +809,11 @@ header .links a{line-height:1.22;text-align:center}
  #full .subnav a{min-height:37px;padding-block:4px}
  #full .subnav [data-topic=grundlagen]{min-height:35px}
  #full .subnav b{font-size:clamp(.78rem,3.52vw,.88rem)}
- #full .links a{min-width:0}
  #compact[data-book] .line #context{display:none}
 }
 @media(max-width:360px){
  #compact[data-path] .line{gap:4px;padding-inline:6px}
  #compact[data-path] .line :is(#miniProof,#expand){font-size:.77rem}
- #full .links a:not([aria-label]){font-size:.77rem}
-}
-@media(max-height:520px) and (max-width:1024px){
- #full .chapters a{flex-direction:row;min-height:35px}
- #full .chapters svg{display:none}
 }
 @media print{#full{display:none!important}}
 
@@ -866,8 +834,13 @@ header .links a{line-height:1.22;text-align:center}
  .sourceDoor strong::after{content:" →"}
 }
 body{display:block}</style></head><body><header id="full" data-section="start">
-<nav aria-label="Hauptnavigation"><a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a><div class="links"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a></div></nav>
-<div class="chapterRow"><a class="previous" hidden="" aria-label="Zurück"></a><div class="chapters"><nav aria-label="Themen und Grafiken"><a href="./#kapitel/ernaehrung" data-route="ernaehrung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg><span>Grundlagen der Ernährung</span><span class="short">Ernährung</span></a><a href="./#kapitel/gesundheit" data-route="gesundheit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg>Gesundheit</a><a href="./#kapitel/umwelt" data-route="umwelt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg><span>Umwelt &amp; Gesellschaft</span><span class="short">Umwelt</span></a><a id="graphLink" href="./#kapitel/grafiken" data-route="grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"></path></svg>Grafiken</a></nav></div></div>
+<nav id="hybridTop" aria-label="Informationen und Grafiken">
+ <a class="brand" href="./" aria-label="Foodie – Startseite" data-route="start" aria-current="page"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"></rect><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"></path><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"></path><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"></path></svg><span>Foodie</span></a>
+ <a href="./#kapitel/ernaehrung" aria-label="Grundlagen der Ernährung" data-route="ernaehrung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"></path></svg><span>Grundlagen der Ernährung</span><span class="brief">Ernährung</span></a>
+ <a href="./#kapitel/gesundheit" data-route="gesundheit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"></path></svg>Gesundheit</a>
+ <a href="./#kapitel/umwelt" aria-label="Umwelt und Gesellschaft" data-route="umwelt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"></path></svg><span>Umwelt &amp; Gesellschaft</span><span class="brief">Umwelt</span></a>
+ <a id="graphLink" href="./#kapitel/grafiken" data-route="grafiken"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"></path></svg>Grafiken</a>
+</nav>
 
 
 </header><main id="main"><article data-view="start">
@@ -890,7 +863,7 @@ body{display:block}</style></head><body><header id="full" data-section="start">
 <a data-live="atlas" href="./daten.html"><strong>Lebensmitteldaten</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
 <p class="projectLinks"><a data-live="autor" href="./ueber.html">Über Foodie</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a data-live="quellen" href="./quellen.html">Daten und Rechenwege</a></p>
 </article></main><footer>
-<div class="footerNav" role="navigation" aria-label="Seitennavigation"><a href="./" data-route="start" aria-current="page">Startseite</a><a href="./#kapitel/alltag" aria-label="Umsetzung im Alltag" data-route="alltag">Umsetzung im Alltag</a><a href="./#kapitel/themen" data-route="themen">Themen</a><a data-live="kochbuch" href="./alltag-kochbuch.html">Rezepte</a><a href="./#kapitel/rechner" data-route="rechner">Rechner</a><a href="./#kapitel/quellen" data-route="quellen">Quellen</a><a href="./#kapitel/sitemap" data-route="sitemap">Sitemap</a><a href="./#kapitel/grafiken" data-route="grafiken">Grafiken</a></div>
+<div class="footerNav" role="navigation" aria-label="Seitennavigation"><a data-route="start" href="./" aria-current="page">Startseite</a><a data-route="themen" href="./#kapitel/themen">Informationen</a><a data-route="alltag" href="./#kapitel/alltag" aria-label="Umsetzung im Alltag">Umsetzung im Alltag</a><a href="./alltag-kochbuch.html" data-live="kochbuch">Rezepte</a><a data-route="rechner" href="./#kapitel/rechner">Rechner</a><a data-route="quellen" href="./#kapitel/quellen">Quellen</a><a data-route="sitemap" href="./#kapitel/sitemap">Sitemap</a><a data-route="grafiken" href="./#kapitel/grafiken">Grafiken</a></div>
 <div class="footerInfo"><div>
 <strong>Direkt zum Beispiel</strong>
 <a href="./#kapitel/alltag/planen" data-route="alltag/planen">Mahlzeiten planen</a>

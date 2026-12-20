@@ -1441,6 +1441,14 @@ body.hasGuide{background:#fff;color:#27323b}
  #detail{padding:16px}
  #detail .detailClimate{padding:10px}
 }
+
+/* Die feste Fußleiste lässt den letzten Link und Meldungen darüber frei. */
+html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
+.hasGuide #notice{bottom:calc(var(--food-dock,59px) + 12px);max-width:calc(100% - 24px)}
+.staticNav #hybridTop .brief{display:none}
+.staticNav #hybridTop a{display:flex;align-items:center;gap:6px}
+.staticNav #hybridTop a:not(.brand) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75}
+@media print{html:has(.hasGuide){scroll-padding:0}}
 /* Diagramme, Rechenbeispiele und Rückwege */
 #vxTopic,#vxTitle{display:none}
 #visualisierungen .vxbox{border:none;margin-top:0;padding:0;gap:16px 30px}
@@ -2675,6 +2683,90 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media print{
  #kitchen #kb-choices{display:none}
 }
+/* Zeit und Zutaten sind zwei Ansichten desselben Ablaufs. */
+#kitchen .kbSlot{display:block;position:relative;width:min(7.5rem,100%);height:4px;
+ background:var(--stroke,#d2dedb);border-radius:8px;overflow:hidden;margin-bottom:5px}
+#kitchen .kbSlot::after{content:'';position:absolute;inset:0 auto 0 var(--begin);width:var(--span);
+ background:currentColor;border-radius:inherit}
+#kitchen #kb-views{display:flex;gap:4px;padding:3px;border-radius:10px;background:#edf2f2;margin:5px 0 12px}
+#kitchen #kb-views button{flex:1;min-height:39px;border-radius:7px;color:#415661;font-size:.94rem}
+#kitchen #kb-views [aria-pressed=true]{color:var(--green);box-shadow:0 1px 5px #20404321;background:white}
+#kitchen #kb-whenHint{font-size:.95rem;line-height:1.42;color:#344a55}
+#kitchen #kb-clock{container-type:inline-size}
+#kitchen #kb-work{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));position:relative;
+ margin:22px 0 18px 38px;column-gap:12px;isolation:isolate}
+#kitchen .kbTick{position:relative;grid-column:1/-1;border-top:1px dashed #d4dfde;pointer-events:none}
+#kitchen .kbTick b{position:absolute;left:-42px;width:26px;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
+#kitchen .kbTick:before{content:'';position:absolute;left:-9px;top:0;bottom:-1px;width:2px;background:#adc9c0}
+#kitchen .kbTick:after{content:'';width:6px;height:6px;background:#48796d;position:absolute;left:-11px;top:-4px;border-radius:50%}
+#kitchen .kbTick.kbCut:before{background:linear-gradient(#adc9c0 0 calc(50% - 15px),transparent calc(50% - 15px) calc(50% + 15px),#adc9c0 calc(50% + 15px)) center /2px 100% no-repeat,
+ radial-gradient(circle at 50% calc(50% - 8px),#236453 1.8px,transparent 2.2px),radial-gradient(circle,#236453 1.8px,transparent 2.2px),radial-gradient(circle at 50% calc(50% + 8px),#236453 1.8px,transparent 2.2px);
+ width:6px;left:-11px}
+#kitchen .kbTask{--tone:#245f4c;--paper:#f4f9f4;--outline:#cfe2d7;
+ position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
+ min-height:max(71px,var(--minTime));margin-bottom:6px;border:1px solid var(--outline);border-left:4px solid var(--tone);
+ border-radius:11px;padding:10px 12px 8px;background:var(--paper);color:var(--tone);text-align:left;
+ line-height:1.2;font-size:.96rem;gap:7px;overflow-wrap:anywhere;hyphens:auto}
+#kitchen .kbTask:is(.task-tofu,.task-pan){--tone:#8c5711;--paper:#fffbf1;--outline:#ecdfc3}
+#kitchen .kbTask.task-sauce{--tone:#923e21;--paper:#fff8f4;--outline:#f0d7ca}
+#kitchen .kbTask:is(:hover,:focus-visible){border-color:var(--tone);text-decoration:none}
+#kitchen .kbTaskHead{display:flex;align-items:center;gap:9px}
+#kitchen .kbTaskHead>span{display:block;min-width:0}
+#kitchen .kbTaskHead .art{flex:none;width:clamp(35px,8cqw,63px)}
+#kitchen .kbTaskHead small{display:block;color:var(--tone);font-weight:655;line-height:1.2}
+#kitchen .kbTaskHead strong{display:block;font-size:1.04rem;line-height:1.15;hyphens:manual;margin-top:3px}
+#kitchen .kbTaskSpace{container-type:size;display:block;flex:1;align-self:stretch}
+#kitchen .kbTaskSpace small{display:none;line-height:1.33;color:var(--copy);overflow-wrap:anywhere}
+@container (min-height:225px) or ((min-height:92px) and (min-width:200px)){
+ #kitchen .kbTaskSpace small{display:block;font-size:.88rem}
+}
+#kitchen .kbTaskSum{display:flex;align-items:center;gap:4px;justify-content:space-between;line-height:1.17}
+#kitchen .kbTaskSum:after{content:"›";font-size:1.2em;line-height:.7}
+#kitchen .kbServe{flex-direction:row;align-items:center;gap:8px;--paper:#e7f4ed;margin-bottom:0}
+#kitchen .kbServe .kbTaskSum{flex:none;max-width:45%;font-size:1.12rem}
+@container(max-width:540px){
+ #kitchen #kb-work{column-gap:6px;margin-left:28px}
+ #kitchen .kbTick b{left:-32px;width:18px;font-size:.77rem}
+ #kitchen .kbTask{border-radius:8px;border-left-width:3px;padding:6px 6px 7px;font-size:.84rem}
+ #kitchen .kbTask:not(.kbServe) .kbTaskHead{flex-direction:column;align-items:start;gap:5px}
+ #kitchen .kbTask.kbBrief:not(.kbServe) .kbTaskHead .art{display:none}
+ #kitchen .kbTaskSpace small{font-size:.81rem}
+ #kitchen .kbTaskHead strong{font-size:.9rem}
+ #kitchen .kbTaskHead small{font-size:.79rem}
+ #kitchen .kbTaskHead .art{width:37px}
+ #kitchen .kbTaskSum{font-size:.83rem}
+ #kitchen .kbServe .kbTaskSum{font-size:.95rem}
+ #kitchen #kb-whenHint{font-size:.9rem}
+}
+@container(max-width:336px){
+ #kitchen .kbTask{padding:5px 4px;gap:6px}
+ #kitchen .kbTaskHead .art{width:30px}
+ #kitchen .kbTaskHead strong{font-size:.82rem}
+ #kitchen .kbTaskSum{font-size:.77rem}
+ #kitchen .kbTask:not(.kbServe) .kbTaskSum:after{display:none}
+}
+@media print{#kitchen #kb-views{display:none}#kitchen #kb-work{break-inside:avoid}#kitchen .kbTask{print-color-adjust:exact}}
+#kitchen #kb-climate{grid-column:1/-1;min-width:0}
+#kitchen #kb-climate>button{font-size:.87rem;font-weight:600}
+#kitchen .kbCarbon{margin:0;padding:10px 0 0;border-top:1px solid #cadfd6;font-size:.88rem;line-height:1.28}
+#kitchen .kbCarbon figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:3px 8px;margin:0;padding:0;color:var(--ink);font-size:.92rem;font-weight:650}
+#kitchen .kbCarbon figcaption span{color:var(--muted);font-size:.81rem;font-weight:480}
+#kitchen .kbCarbonRow{display:grid;grid-template-columns:30px minmax(0,1fr) max-content;gap:4px 8px;margin:10px 0 0;align-items:baseline}
+#kitchen .kbCarbonRow svg{grid-row:1/3;align-self:center;width:30px;height:30px}
+#kitchen .kbCarbonRow span{overflow-wrap:anywhere;hyphens:auto}
+#kitchen .kbCarbonRow:first-of-type{color:var(--green);font-weight:650}
+#kitchen .kbCarbonTrack{grid-column:2/-1;display:block;background:#dce7e4;border-radius:4px;overflow:hidden;height:7px}
+#kitchen .kbCarbonTrack i{display:block;height:100%;background:#68828d}
+#kitchen .kbCarbonRow:first-of-type i{background:var(--green)}
+#kitchen .kbCarbonPart .kbCarbonTrack i{background:repeating-linear-gradient(120deg,#1d675b 0 3px,#c3ddd7 3px 6px)}
+#kitchen .kbCarbon small{display:block;margin:10px 0 0;font-size:.82rem;line-height:1.36}
+#kitchen .kbCarbonMethod{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 28px}
+#kitchen .kbCarbonMethod p:first-child{margin-top:0}
+#kitchen #kb-climateProof{padding-top:2px}
+@media(min-width:800px){
+ #kitchen .kbCarbonMethod{grid-template-columns:minmax(300px,.8fr) minmax(0,1.3fr)}
+}
+@media print{#kitchen #kb-climate{display:none}}
 /* Kochmodus: alle Zweige bleiben anwählbar, auch als Vorschau. */
 #kitchen #kb-stove{max-width:860px;width:min(860px,96vw);overscroll-behavior:contain}
 #kitchen .kbStoveHead{position:sticky;top:0;z-index:6;background:white}

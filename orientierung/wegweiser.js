@@ -10,16 +10,16 @@ shadow.innerHTML=/* Vorlage */;
 const frame=document.getElementById('pageFrame');
 frame.slot='fachseiten';
 host.append(frame);
-for(const a of shadow.querySelectorAll('.chapters a:not(#graphLink)')){
+for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
  const icon=shadow.querySelector('.door[href="'+a.getAttribute('href')+'"] svg').cloneNode(true);
  icon.setAttribute('aria-hidden','true');
  a.prepend(icon);
 }
-shadow.querySelector('.footerNav').innerHTML=shadow.querySelector('#full .links').innerHTML+'<a href="#grafiken">Grafiken</a>';
 const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
- if(from)url.searchParams.set('von',from);
+ // Die Rezeptliste ist ein Hauptziel. Der Rückweg steht im Verlauf.
+ if(from&&key!=='kochbuch')url.searchParams.set('von',from);
  else url.searchParams.delete('von');
  return url.href;
 }
@@ -33,7 +33,7 @@ function linkGuide(root){
 const site=toolURL;
 /* Kapitel */
 const $=id=>shadow.getElementById(id);
-const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Themen',sitemap:'Sitemap'};
+const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Informationen',sitemap:'Sitemap'};
 const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start').replace(/^protein$/,'ernaehrung/protein');
 const foods=Object.fromEntries([0,1,3].flatMap(i=>{
  const [,base,a,b]=little[i];
@@ -306,7 +306,7 @@ for(const [chapter,groups] of Object.entries(gruppen)){
   heading.textContent=label;
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
   const all=katalog.toolsFor(id,items);
-  const related={rezepte:'Rezeptvarianten und Küchentipps',tauschen:'Weitere Vergleiche zu Nährwerten und Umwelt',planen:'Zutatensuche und Fragen aus dem Alltag'};
+  const related={rezepte:'Weitere Vergleiche und Küchentipps',tauschen:'Weitere Vergleiche zu Nährwerten und Umwelt',planen:'Zutatensuche und Fragen aus dem Alltag'};
   if(related[id]){
    const first=id==='tauschen'?4:2;
    mount.innerHTML=tools(chapter,id,all.slice(0,first))+
@@ -402,12 +402,7 @@ window.cookHeading=name=>{
  document.title=name+' · Foodie';
  sizeHeader();
 };
-function markPrimary(view){
- header.dataset.section=view;
- for(const a of shadow.querySelectorAll('.links a,#graphLink,.footerNav a')){
-  if((a.dataset.live||a.dataset.route)===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }
-}
+/* Direktzugriff */
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
 function paintPath(links,title,section){
  const trail=$('trail');
@@ -512,7 +507,7 @@ function chapterPage(key){
  header.classList.remove('toolPage');
  header.classList.toggle('flat',browse||id==='quellen'||id==='sitemap');
  const chapter=id;
- for(const link of shadow.querySelectorAll('.chapters a:not(#graphLink)')){
+ for(const link of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
   if(link.dataset.route===chapter)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  }
@@ -631,7 +626,7 @@ function detailPage(id,part){
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
  markPrimary(view);
- for(const a of shadow.querySelectorAll('.chapters a:not(#graphLink)')){
+ for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
   if(a.dataset.route===chapter)a.setAttribute('aria-current','true');
   else a.removeAttribute('aria-current');
  }
@@ -703,6 +698,7 @@ window.foodReading=hash=>{
  const root=readingRoot(id);
  const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
  if(!root)return state;
+ if(id==='kochbuch'&&part)state.cookFlow=document.getElementById('kb-clock').hidden;
  state.details=[...root.querySelectorAll('details')].map(e=>e.open);
  state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
  state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);
@@ -769,8 +765,10 @@ basics();
 initPlanung();
 drawSiteMap();
 linkGuide(shadow);
+initNavigation();
 document.body.classList.add('hasGuide');
 window.showFoodie=(id,part)=>{
+ if(panel.open)panel.close();
  fold();
  resetProof();
  evidence.hidden=true;
