@@ -1,0 +1,41 @@
+<section id="naehrstoffquellen" class="guideExample" hidden>
+<h1>Gute Nährstoffquellen</h1>
+<p class="oneLine">Vollkornnudeln liefern neben Kohlenhydraten auch Ballaststoffe. Linsen bringen Eiweiß und Eisen dazu. Wie viel davon auf deinem Teller landet, hängt von der Menge und der Zubereitung ab.</p>
+<div id="foodFamilies" class="pickRow" role="group" aria-label="Nährstoffgruppe"></div>
+<div id="foodAdvice"></div>
+<div id="foodMetrics" class="pickRow" role="group" aria-label="Nährstoff auswählen"></div>
+<div class="measureHeading"><h3 id="foodHeading"></h3><div id="foodScales" class="pickRow" role="group" aria-label="Bezugsmenge"></div></div>
+<p class="fine">Über die Namen findest du das Produkt, seine Datenquelle und weitere Werte. Ein Strich steht für fehlende Angaben. Vergleiche trockene und gegarte Lebensmittel am besten in den Mengen, die du tatsächlich verwendest.</p>
+<div id="foodExamples" aria-live="polite"></div>
+<button type="button" class="link" id="foodShow" aria-expanded="false" aria-controls="foodExamples"></button>
+<div class="guideLinks"><a href="#ernaehrung">Nährstoffe vergleichen</a><a href="#atlas">Lebensmitteldaten</a><a href="#etikett">Etikett prüfen</a><a href="#einstieg/kapitel/gesundheit/grundlagen">Grundlagen der Gesundheit</a></div>
+<h2>Wie viel brauche ich?</h2>
+<p>Die Lebensmittelwerte sind Durchschnittswerte aus dem Bundeslebensmittelschlüssel oder Angaben zum jeweiligen Produkt. Die Auswahl ist keine Rangliste. Bei den Balken steht die volle Länge für den höchsten Wert in dieser Auswahl.</p>
+<p>Der Bedarf hängt zum Beispiel vom Alter und der Lebenssituation ab. Die <a href="https://www.dge.de/wissenschaft/referenzwerte/">Referenzwerte der DGE</a> helfen dir, Mengen über längere Zeit einzuordnen. Eine einzelne Mahlzeit muss nicht alles abdecken.</p>
+<p class="fine">Zum Nachlesen bei der <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">DGE zu Lebensmittelgruppen</a>, der <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO zur Qualität von Fetten und Kohlenhydraten</a> und der <a href="https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/vitamine-und-mineralstoffe-von-az-5949">Verbraucherzentrale zu Vitaminen und Mineralstoffen</a>.</p>
+</section>
+<section id="preiswert" class="guideExample" hidden>
+<h1>Ausgewogen und günstig planen</h1>
+<p class="oneLine">Was kosten drei Mahlzeiten, die dir schmecken und in deinen Alltag passen? Probier zuerst eine Basis aus Vollkorn oder Kartoffeln, dazu Gemüse, eine Eiweißquelle und etwas pflanzliches Öl. Dann schau, wo du Geld und Treibhausgase sparen kannst.</p>
+<div class="daySettings">
+<label>Budget in € pro Person und Tag<input id="dayMoney" type="number" step="0.1" min="0" inputmode="decimal" value="6"></label>
+<label>Personen<input id="dayPersons" type="number" min="1" step="1" max="30" inputmode="numeric" value="1"></label>
+<label>Tage mit dieser Auswahl<input id="dayCount" type="number" min="1" step="1" max="31" inputmode="numeric" value="1"></label>
+</div>
+<div id="dayFeedback" role="status"></div>
+<div id="dayOptions"></div>
+<p id="daySummary"></p>
+<h2 id="dayBasketTitle">Deine Einkaufsliste</h2>
+<div id="dayBasket"></div>
+<p class="fine">Die Rechnung nutzt die verbrauchten Mengen und Foodies Schätzpreise oder <a href="#preise">deine eigenen Preise</a>. Erst die Summe wird auf Cent gerundet. Ganze Packungen können an der Kasse mehr kosten. Getränke, Gewürze, Kochenergie und weitere Mahlzeiten kommen gegebenenfalls dazu.</p>
+<h2>Woran kannst du beim Einkauf drehen?</h2>
+<div class="foodTips">
+<p><strong>Den Grundpreis prüfen.</strong> Vergleiche Preise je Kilo. Bei Hülsenfrüchten aus der Dose zählt das Abtropfgewicht. Trockene Linsen nehmen beim Kochen Wasser auf. Vergleiche daher auch die Kosten einer fertigen Portion. <a href="#budget">Portionen fürs Budget</a></p>
+<p><strong>Gemüse passend einkaufen.</strong> Saisonale Ware und ungewürztes Tiefkühlgemüse vergleichen. Was du portionieren kannst, bleibt seltener übrig. Plane Reste für die nächste Mahlzeit ein. <a href="#umwelt/kalender">Zum Saisonkalender</a></p>
+<p><strong>Bei der Eiweißquelle anfangen.</strong> Linsen und Bohnen liefern auch Ballaststoffe. Probiere einen Teil des Hacks in der Sauce durch Linsen oder Sojagranulat zu ersetzen. <a href="#einstieg/ausprobieren">Zutaten tauschen</a></p>
+<p><strong>Abwechseln.</strong> Obst, Gemüse, Vollkorn, Hülsenfrüchte, Nüsse und pflanzliche Öle lassen sich vielfältig kombinieren. Trinke Wasser dazu. Bei veganer Ernährung braucht es unter anderem ein Vitamin-B₁₂-Präparat. <a href="#naehrstoffquellen">Gute Nährstoffquellen</a></p>
+</div>
+<p>Die drei Mahlzeiten sind Rechenbeispiele. Wie viel Energie und welche Nährstoffe du brauchst, ist individuell. Die Klimawerte in CO₂-Äquivalenten erfassen Treibhausgase. Über Wasserknappheit, Arbeitsbedingungen oder Tierwohl sagen sie allein nichts aus.</p>
+<div class="guideLinks"><a href="#kochbuch">Rezepte</a><a href="#einstieg/kapitel/umwelt/kosten">Weitere Kostenvergleiche</a><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a></div>
+<p class="fine">Grundlagen der Auswahl sind die <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">Empfehlungen der DGE</a> und die <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">Hinweise zu veganer Ernährung</a>. Die einzelnen Lebensmittel führen zu ihren Nährwerten und Klimafaktoren. Ein Stern kennzeichnet einen angenäherten Klimawert.</p>
+</section>

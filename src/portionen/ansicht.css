@@ -1,0 +1,125 @@
+/* Gleiche Bedienung für direkt sichtbare Beispiele und deren Varianten. */
+#contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button{
+ display:block;min-width:0;min-height:44px;padding:7px 8px;margin:0;
+ background:white;color:var(--food-link);border:1px solid #c7d5d6;border-radius:8px;
+ line-height:1.28;font-size:.94rem;font-weight:600;white-space:normal;
+ hyphens:auto;overflow-wrap:anywhere;letter-spacing:normal
+}
+#contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices) button[aria-pressed=true]{
+ background:#ebf4f1;border-color:var(--food-link);box-shadow:inset 0 0 0 1px var(--food-link)
+}
+@media (hover:hover) {
+ #contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button:hover,
+ #contentStart #vxResult button[data-vsalt]:hover{border-color:var(--food-link);background:#eef5f3}
+}
+#contentStart :is(.vxChoices,.vxSaltBoard,#wdMeals,#wdOtherPairs,#wdFiberSize) button:focus-visible{outline-offset:-3px}
+#contentStart #abnehmen [data-example=faser] select[hidden]{display:none}
+#wdMeals,#wdOtherPairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+#contentStart #wdMeals button{display:flex;align-items:center;text-align:left;gap:12px;padding:12px;font-size:1.04rem}
+#wdMeals svg{width:clamp(50px,6.6vw,88px);height:auto;flex:none}
+#wdMeals small,#wdOtherPairs small,#wdQuality small{display:block;color:var(--food-muted);font-size:.87rem;font-weight:500;line-height:1.35;letter-spacing:normal;margin-top:3px}
+#wdOtherPairs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#contentStart #wdOtherPairs button{text-align:left;padding:9px 12px}
+#wdOtherPairs small{margin-top:5px}
+#wdFiberDetail{scroll-margin-top:var(--bar,60px)}
+#wdFiberDetail:focus{outline:none}
+#wdPairInfo{text-wrap:balance}
+#wdFiberSize,.wdFiberTools{display:flex;align-items:center;gap:8px}
+.wdFiberTools{justify-content:space-between;flex-wrap:wrap}
+#wdFiberSize{font-size:.91rem;gap:5px}
+#contentStart #wdFiberSize button{min-width:44px;padding-inline:5px}
+#wdFiberSize span{margin-left:4px}
+#contentStart #wdQuality .wdPair{margin:12px 0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#contentStart #wdQuality h3{margin:0;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
+#wdQuality h3 small{margin:0 0 4px}
+#wdQuality .wdTrack{margin:6px 0}
+#contentStart #wdQuality .wdAnswer{padding:10px 12px}
+#wdQuality .wdFiberRefs{margin-top:12px;font-size:.9rem}
+@media(max-width:850px){
+ #wdOtherPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contentStart #wdMeals button{font-size:.96rem;flex-direction:column;text-align:center;padding:8px 4px;gap:6px}
+}
+@media(max-width:520px){
+ #wdMeals{gap:5px}
+ #contentStart #wdMeals button{font-size:clamp(.77rem,3.55vw,.92rem);padding:7px 3px}
+ #wdMeals svg{width:46px}
+ #wdMeals small{font-size:.78rem}
+ #contentStart #wdQuality h3{font-size:1rem}
+ #contentStart #wdOtherPairs button{padding:8px;font-size:.86rem}
+ #wdOtherPairs{gap:6px}
+ #contentStart #wdQuality .wdMeal{font-size:.86rem;hyphens:auto;overflow-wrap:anywhere}
+}
+
+/* Gerichte und Ernährungsformen */
+#contentStart #visualisierungen #vxFilters:has(.vxChoices){row-gap:12px}
+#contentStart #vxFilters .vxChoices{grid-column:1/-1;min-width:0}
+#vxFilters .vxChoices>strong{display:block;font-size:.9rem;margin-bottom:5px}
+#vxFilters .vxChoices>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#vxFilters :is(.vxDietTabs,.vxDietPick)>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vxFilters .vxFoodTabs{container-type:inline-size}
+#vxFilters .vxFoodTabs>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (max-width:455px){
+ #vxFilters .vxFoodTabs>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #vxFilters .vxFoodTabs button{grid-column:span 2}
+ #vxFilters .vxFoodTabs button:nth-last-child(-n+2){grid-column:span 3}
+}
+#contentStart #vxFilters .vxChoices button{font-size:.86rem;padding-inline:4px}
+#contentStart #vxFilters .vxFoodTabs button{padding:4px;font-size:.8rem}
+#vxFilters .vxFoodTabs img{display:block;width:100%;height:44px;object-fit:cover;border-radius:5px;margin-bottom:4px}
+#contentStart #vxFilters .vxDietTabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+#vxFilters .vxDietTabs span{font-size:.8rem;font-weight:500;color:var(--food-body)}
+#contentStart #visualisierungen #vxLead:has(.vxSwapNames){border:0;padding:0;background:transparent}
+.vxSwapNames,.vxSwapValues{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
+.vxSwapNames>div{align-self:stretch;border-radius:8px;padding:10px 12px;background:var(--food-pale);border-top:3px solid var(--diet-color);overflow-wrap:anywhere;hyphens:auto;line-height:1.35}
+.vxSwapNames strong{display:block;font-size:1.23rem;color:var(--diet-color);margin:2px 0}
+.vxSwapNames>span{font-size:1.4rem}
+.vxSwapNames small{font-size:.84rem}
+#contentStart .vxSwapTitle{font-size:1.13rem;margin:10px 0}
+.vxSwapLine{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px 12px;border-top:1px solid var(--food-line);padding:13px 0;line-height:1.3}
+.vxSwapAmount{justify-self:end;text-align:right;font-size:.92rem;font-weight:600}
+.vxSwapValues,.vxSwapScale{grid-column:1/-1}
+.vxSwapValues span:last-child{text-align:right}
+.vxSwapValues small{color:var(--diet-color);font-size:.88rem;margin-right:3px}
+.vxSwapScale{height:12px;position:relative;background:linear-gradient(90deg,#f3f5f6 49.8%,#40594f 49.8%,#40594f 50.2%,#f3f5f6 50.2%);border-radius:3px}
+.vxSwapScale i{position:absolute;height:100%;border-radius:3px}
+@media(max-width:520px){
+ .vxSwapNames,.vxSwapValues{gap:6px}
+ .vxSwapNames>div{padding:8px}
+ .vxSwapNames>span{font-size:1rem}
+ .vxSwapNames strong{font-size:1.04rem}
+ .vxSwapLine,.vxSwapAmount{font-size:.9rem}
+ .vxSwapLine{gap:6px;padding:10px 0}
+ .vxSwapValues small{display:block;margin:0;font-size:.83rem}
+ .vxSwapValues b{white-space:nowrap}
+}
+
+/* Salzgehalt je Zutat mit einer gemeinsamen Bezugsgröße. */
+.vxSaltSummary,.vxSaltKey{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:10px 8px}
+.vxSaltSummary{border-radius:8px;background:#eef5f3;line-height:1.3}
+.vxSaltSummary b{font-size:1.3rem;white-space:nowrap;color:var(--food-link)}
+.vxSaltSummary small,.vxSaltItem small{display:block;margin-top:2px;font-size:.86rem;font-weight:500;color:var(--food-muted)}
+.vxSaltKey{font-size:.85rem;color:var(--food-muted)}
+.vxSaltItem{border-top:1px solid var(--food-line)}
+#vxResult button[data-vsalt]{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5rem 1rem;align-items:center;gap:8px;padding:8px;
+ width:100%;min-height:52px;margin:0;text-align:left;border:1px solid transparent;border-radius:8px;
+ color:var(--food-ink);background:white;white-space:normal;font-size:.96rem;line-height:1.3;letter-spacing:normal;font-weight:600
+}
+#vxResult [data-vsalt] b{text-align:right;white-space:nowrap}
+#vxResult [data-vsalt] span:last-child{font-size:1.15rem;text-align:center;color:var(--food-link)}
+#vxResult button[data-vsalt][aria-pressed=true]{background:var(--food-pale);border-radius:8px 8px 0 0}
+.vxSaltTrack{display:block;width:100%;height:11px;background:#edf1f0;border-radius:3px;overflow:hidden}
+.vxSaltTrack i{display:block;height:100%}
+.vxSaltEdit{padding:0 8px 10px;background:var(--food-pale);border-radius:0 0 8px 8px}
+.vxSaltEdit>div{display:flex;align-items:center;gap:6px;max-width:440px;margin:auto}
+#contentStart .vxSaltEdit button{flex:auto;min-width:40px}
+#contentStart .vxSaltEdit button:disabled{opacity:.55}
+.vxSaltEdit small{margin-top:5px;text-align:center}
+.vxSaltEdit strong{font-size:.92rem;min-width:3.3rem;text-align:center}
+@media(max-width:520px){
+ #vxResult button[data-vsalt]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 4rem .8rem;gap:5px;padding:8px 4px;font-size:.86rem;hyphens:auto}
+ .vxSaltEdit{padding-inline:4px}
+ .vxSaltEdit>div{gap:4px}
+ #contentStart .vxSaltEdit button{padding:4px 5px;font-size:.83rem}
+ .vxSaltEdit strong{font-size:.85rem;min-width:2.7rem}
+}

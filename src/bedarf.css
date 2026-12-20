@@ -1,0 +1,84 @@
+/* Eiweiß und Energie im selben Beispiel. Beide Ergebnisse verwenden dieselben Eingaben. */
+#contentStart #bedarf .proteinCalc{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+#bedarf .prSettings label,#bedarf .prSettings select{min-width:0;max-width:100%}
+#bedarf .prSettings select{display:block;text-overflow:ellipsis}
+#bedarf .prPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bedarf .prPair .prAnswer{display:grid;grid-template-rows:auto 1fr auto;align-content:start;padding:clamp(12px,1.3vw,18px)}
+#bedarf .prAnswer span:first-child{font-weight:600}
+#bedarf .prPair .prAnswer strong{font-size:clamp(1.38rem,2.2vw,2rem);align-self:center;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#bedarf .prPair .prAnswer small{font-size:.875rem;line-height:1.4}
+#bedarf .prKcal{background:#f0f5f8}
+#bedarf .prKcal strong{color:#254d65}
+#contentStart #bedarf>p,#bedarf .prReadout p,#homeWhy p{max-width:none}
+#bedarf #fxProtein{display:contents}
+#bedarf .prReadout{min-width:0}
+#bedarf .prComparison{grid-column:1/-1;border-bottom:0;margin:0;padding:16px 0 0}
+#bedarf .prScales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+#bedarf .prScales .prLine{margin:0;display:grid;grid-template-rows:auto 1fr 18px;gap:3px;align-items:start}
+#bedarf .prLine>div>span{font-weight:650}
+#bedarf .proteinCalc>.fxCard{container-type:inline-size}
+@container (min-width:447px){
+ #bedarf .prSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:end}
+ #bedarf .prSettings label{margin:0}
+}
+@media(min-width:851px) and (max-width:1180px){
+ #contentStart #bedarf .proteinCalc{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+}
+@media(max-width:980px){
+ #bedarf .prScales{grid-template-columns:minmax(0,1fr);gap:0}
+ #bedarf .prComparison .prOpinion{margin-top:-11px;border-top-left-radius:0;border-top-right-radius:0}
+}
+#bedarf #prCompareTitle{font-size:1.21rem;line-height:1.3}
+#bedarf .prComparison .prLine{margin:0;padding:12px 14px 15px}
+#bedarf .prComparison .prPreferred{background:#edf5f2;border-radius:10px}
+#bedarf .prComparison .prOpinion{margin:0 0 10px;border-radius:10px;background:#edf5f2;padding:12px 14px;font-size:.95rem;line-height:1.48}
+#bedarf .prComparison a{display:inline;margin:0}
+#bedarf .prReadout>a{display:inline-block;margin-top:0}
+#bedarf .prMethods{margin-block:0 16px}
+#bedarf .prMethods p{max-width:none}
+#bedarf .proteinCalc .fxRisk{line-height:1.45}
+@media(max-width:850px){
+ #contentStart #bedarf .proteinCalc{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:end}
+ #bedarf .prSettings label{margin-block:0 4px}
+}
+@media(max-width:600px){
+ #bedarf .prSettings{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prSettings label{margin:0}
+ #bedarf .proteinCalc .prSettings select{padding-block:7px}
+ #bedarf .prPair{gap:7px}
+ #bedarf .prPair .prAnswer{padding:10px;font-size:.91rem}
+ #bedarf .prPair .prAnswer strong{font-size:clamp(1.07rem,5vw,1.35rem)}
+ #bedarf .prPair .prAnswer small{font-size:.8rem}
+ #bedarf .prComparison .prLine{padding-inline:10px}
+}
+@media(max-width:370px){
+ #bedarf .prPair{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prPair .prAnswer{grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center}
+ #bedarf .prPair .prAnswer small{grid-column:1/-1}
+}
+/* Das Studienkapitel ist auch ohne das Öffnen zusätzlicher Abschnitte lesbar. */
+#einstieg #homeWhy .whyFood,#einstieg #homeWhy .reasons{background:transparent}
+#einstieg #homeWhy .whyFood{margin:0 0 16px}
+#einstieg #homeWhy .reasons,#homeWhy .whyEvidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#einstieg #homeWhy .reasons>div{border-radius:12px;padding:clamp(14px,1.6vw,22px);display:flex;flex-direction:column}
+#homeWhy .reasons>div a{margin-top:auto;font-size:.95rem;font-weight:600}
+#einstieg #homeWhy .reasons h2{margin-top:0}
+#homeWhy .reasons p,#homeWhy article p{margin:6px 0 12px}
+#homeWhy .whyTry{padding-block:18px}
+#homeWhy .whyFood p+p,#homeWhy>p+p{margin-top:10px}
+#homeWhy>p+h3{margin-top:20px}
+#homeWhy .whyEvidence{gap:8px clamp(18px,3vw,40px);margin-bottom:20px}
+#homeWhy .whyEvidence article{border-top:1px solid #dfe4e7;padding:15px 0 10px;display:flex;flex-direction:column;min-width:0}
+#homeWhy h3{margin:0 0 8px;line-height:1.32;font-size:1.14rem}
+#homeWhy article .whyRef{font-size:.9rem;line-height:1.5;color:#465b65;margin:auto 0 0}
+#homeWhy .whyClimate{margin:4px 0 12px;line-height:1.35;font-size:.95rem;font-variant-numeric:tabular-nums}
+#homeWhy .whyClimate figcaption{font-weight:600}
+#homeWhy .whyClimate div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:8px}
+#homeWhy .whyClimate i{flex:0 0 100%;height:8px;background:#dde6e7;border-radius:5px}
+#homeWhy .whyClimate i::before{content:"";display:block;width:100%;height:100%;background:#46687b;border-radius:inherit}
+#homeWhy .whyClimate div+div i::before{width:52.44%;background:#10594d}
+@media(max-width:730px){
+ #einstieg #homeWhy .reasons,#homeWhy .whyEvidence{grid-template-columns:minmax(0,1fr);gap:10px}
+ #homeWhy article:last-child{padding-bottom:0}
+}

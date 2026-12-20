@@ -2,7 +2,16 @@
 
 [Zur Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 19. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 20. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+
+## Kapitel, Rechenbeispiele und Vertiefungen · 20. Dezember 2026
+
+- Die [DGE-Referenzwerte](https://www.dge.de/wissenschaft/referenzwerte/) und die [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) geben Orientierung für die Lebensmittelauswahl. Für die Beispiele zu den Vitaminen und Mineralstoffen dienen die [Übersicht der Verbraucherzentrale](https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/vitamine-und-mineralstoffe-von-az-5949) und die DGE zu [Biotin](https://www.dge.de/wissenschaft/referenzwerte/biotin/), [Eisen](https://www.dge.de/wissenschaft/referenzwerte/eisen/), [Selen](https://www.dge.de/gesunde-ernaehrung/faq/selen/) und [Fluorid](https://www.dge.de/wissenschaft/referenzwerte/fluorid/). Die Portionswerte selbst kommen aus den unten dokumentierten Lebensmitteldaten.
+- Die Gleichungen für Ruheenergie und die Beispiele zur Bewegung stehen in den [DGE-Fragen 6 bis 9](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/). Die Hervorhebung der US-Planungsspanne drückt eine persönliche Präferenz aus, keine Überlegenheit gegenüber DGE oder EFSA.
+- Die [Deutsche Diabetes-Hilfe](https://www.diabetesde.org/ernaehre-mich-diabetes) und [diabinfo](https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html) bieten vertiefende Informationen zur Ernährung bei Diabetes.
+- Der [IPCC-Synthesebericht](https://www.ipcc.ch/site/assets/uploads/2023/03/Doc4_Approved_AR6_SYR_SPM.pdf#page=5) behandelt Ursachen und Folgen der Erderwärmung. Der [Sonderbericht über Landnutzung, B.6.2](https://www.ipcc.ch/srccl/chapter/summary-for-policymakers/) erläutert den Beitrag der Ernährung. Die deutschen Phasenwerte und das DGE-Basisszenario stammen aus [UBA Texte 164/2026](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf) auf S. 112 und 5. Der Futteranteil des Pflanzenbaus wird dort in Tabelle 22 nicht separat ausgewiesen.
+- [Scarborough et al., Nature Food 2023](https://www.nature.com/articles/s43016-023-00795-w) verknüpften Angaben von 55.504 Personen im Vereinigten Königreich mit Umweltmodellen. Die Schätzung für vegane Ernährung lag bei 25,1 % der Treibhausgase der Gruppe ab 100 g Fleisch täglich (95-%-Unsicherheitsintervall 15,1–37,0 %). Die britischen Gruppen sind kein persönlicher Vorher-nachher-Vergleich.
+- Bei neuen DGE-, EFSA- oder US-Empfehlungen die Bezugsgruppen überprüfen. Bei Aktualisierungen von UBA, ifeu oder Lebensmitteldaten die Beispiele, Einheiten, Erfassungsgrenzen und Referenztests gemeinsam nachziehen. Getränkeangaben bei Rezeptur- oder Packungswechsel prüfen.
 
 ## Ernährungsgrundlagen und Rechner
 
@@ -508,6 +517,8 @@ Welche Aussagen tragen die jeweiligen Studien für Erwachsene mit Übergewicht, 
 |---|---:|---:|
 | [Coca-Cola Original Taste](https://www.coca-cola.com/de/de/brands/brand-coca-cola) | 42 | 330 ml |
 | [Vollmilch 3,5 % · Schwarzwaldmilch](https://www.schwarzwaldmilch.de/produkt/heimat-linie/haltbare-heimat-milch-35-1l-packung/) | 66 | 200 ml |
+| [Coca-Cola Zero Sugar](https://www.coca-cola.com/de/de/brands/coca-cola-zero-sugar) | 0,2 | 330 ml |
+| [Club-Mate Zero](https://www.club-mate.de/produkte/) | 1 | 500 ml |
 | [Club-Mate Original](https://www.club-mate.de/produkte/) | 20 | 500 ml |
 | [Orangensaft · Valensina](https://www.valensina.de/produkt?id=11) | 43 | 200 ml |
 | [Apfelsaft · Rauch Happy Day](https://www.rauch.cc/de/brands/happy-day/happy-day-100-apfel-68235) | 46 | 200 ml |

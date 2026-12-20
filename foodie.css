@@ -1725,7 +1725,7 @@ body.hasGuide #pageFrame,body:has(.staticNav) #contentStart{
 }
 body.hasGuide #contentStart{max-width:none}
 body.hasGuide #contentStart>section{padding-top:var(--food-top)}
-#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden])))){max-width:82ch;margin-inline:auto}
+#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden]),#homeWhy:not([hidden])))){max-width:82ch;margin-inline:auto}
 body #contentStart>section h1,body #contentStart #everydayTitle,body #contentStart #dIntro h1{
  font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
  color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px
@@ -2756,3 +2756,382 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #etikettenTool #etikettTabelle td:first-child{font-weight:640}
  #etikettenTool #etikettTabelle td:last-child:before{content:"Offen bleibt · ";font-weight:570}
 }
+/* Eiweiß und Energie im selben Beispiel. Beide Ergebnisse verwenden dieselben Eingaben. */
+#contentStart #bedarf .proteinCalc{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+#bedarf .prSettings label,#bedarf .prSettings select{min-width:0;max-width:100%}
+#bedarf .prSettings select{display:block;text-overflow:ellipsis}
+#bedarf .prPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bedarf .prPair .prAnswer{display:grid;grid-template-rows:auto 1fr auto;align-content:start;padding:clamp(12px,1.3vw,18px)}
+#bedarf .prAnswer span:first-child{font-weight:600}
+#bedarf .prPair .prAnswer strong{font-size:clamp(1.38rem,2.2vw,2rem);align-self:center;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#bedarf .prPair .prAnswer small{font-size:.875rem;line-height:1.4}
+#bedarf .prKcal{background:#f0f5f8}
+#bedarf .prKcal strong{color:#254d65}
+#contentStart #bedarf>p,#bedarf .prReadout p,#homeWhy p{max-width:none}
+#bedarf #fxProtein{display:contents}
+#bedarf .prReadout{min-width:0}
+#bedarf .prComparison{grid-column:1/-1;border-bottom:0;margin:0;padding:16px 0 0}
+#bedarf .prScales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+#bedarf .prScales .prLine{margin:0;display:grid;grid-template-rows:auto 1fr 18px;gap:3px;align-items:start}
+#bedarf .prLine>div>span{font-weight:650}
+#bedarf .proteinCalc>.fxCard{container-type:inline-size}
+@container (min-width:447px){
+ #bedarf .prSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:end}
+ #bedarf .prSettings label{margin:0}
+}
+@media(min-width:851px) and (max-width:1180px){
+ #contentStart #bedarf .proteinCalc{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+}
+@media(max-width:980px){
+ #bedarf .prScales{grid-template-columns:minmax(0,1fr);gap:0}
+ #bedarf .prComparison .prOpinion{margin-top:-11px;border-top-left-radius:0;border-top-right-radius:0}
+}
+#bedarf #prCompareTitle{font-size:1.21rem;line-height:1.3}
+#bedarf .prComparison .prLine{margin:0;padding:12px 14px 15px}
+#bedarf .prComparison .prPreferred{background:#edf5f2;border-radius:10px}
+#bedarf .prComparison .prOpinion{margin:0 0 10px;border-radius:10px;background:#edf5f2;padding:12px 14px;font-size:.95rem;line-height:1.48}
+#bedarf .prComparison a{display:inline;margin:0}
+#bedarf .prReadout>a{display:inline-block;margin-top:0}
+#bedarf .prMethods{margin-block:0 16px}
+#bedarf .prMethods p{max-width:none}
+#bedarf .proteinCalc .fxRisk{line-height:1.45}
+@media(max-width:850px){
+ #contentStart #bedarf .proteinCalc{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:end}
+ #bedarf .prSettings label{margin-block:0 4px}
+}
+@media(max-width:600px){
+ #bedarf .prSettings{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prSettings label{margin:0}
+ #bedarf .proteinCalc .prSettings select{padding-block:7px}
+ #bedarf .prPair{gap:7px}
+ #bedarf .prPair .prAnswer{padding:10px;font-size:.91rem}
+ #bedarf .prPair .prAnswer strong{font-size:clamp(1.07rem,5vw,1.35rem)}
+ #bedarf .prPair .prAnswer small{font-size:.8rem}
+ #bedarf .prComparison .prLine{padding-inline:10px}
+}
+@media(max-width:370px){
+ #bedarf .prPair{grid-template-columns:minmax(0,1fr)}
+ #bedarf .prPair .prAnswer{grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center}
+ #bedarf .prPair .prAnswer small{grid-column:1/-1}
+}
+/* Das Studienkapitel ist auch ohne das Öffnen zusätzlicher Abschnitte lesbar. */
+#einstieg #homeWhy .whyFood,#einstieg #homeWhy .reasons{background:transparent}
+#einstieg #homeWhy .whyFood{margin:0 0 16px}
+#einstieg #homeWhy .reasons,#homeWhy .whyEvidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#einstieg #homeWhy .reasons>div{border-radius:12px;padding:clamp(14px,1.6vw,22px);display:flex;flex-direction:column}
+#homeWhy .reasons>div a{margin-top:auto;font-size:.95rem;font-weight:600}
+#einstieg #homeWhy .reasons h2{margin-top:0}
+#homeWhy .reasons p,#homeWhy article p{margin:6px 0 12px}
+#homeWhy .whyTry{padding-block:18px}
+#homeWhy .whyFood p+p,#homeWhy>p+p{margin-top:10px}
+#homeWhy>p+h3{margin-top:20px}
+#homeWhy .whyEvidence{gap:8px clamp(18px,3vw,40px);margin-bottom:20px}
+#homeWhy .whyEvidence article{border-top:1px solid #dfe4e7;padding:15px 0 10px;display:flex;flex-direction:column;min-width:0}
+#homeWhy h3{margin:0 0 8px;line-height:1.32;font-size:1.14rem}
+#homeWhy article .whyRef{font-size:.9rem;line-height:1.5;color:#465b65;margin:auto 0 0}
+#homeWhy .whyClimate{margin:4px 0 12px;line-height:1.35;font-size:.95rem;font-variant-numeric:tabular-nums}
+#homeWhy .whyClimate figcaption{font-weight:600}
+#homeWhy .whyClimate div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:8px}
+#homeWhy .whyClimate i{flex:0 0 100%;height:8px;background:#dde6e7;border-radius:5px}
+#homeWhy .whyClimate i::before{content:"";display:block;width:100%;height:100%;background:#46687b;border-radius:inherit}
+#homeWhy .whyClimate div+div i::before{width:52.44%;background:#10594d}
+@media(max-width:730px){
+ #einstieg #homeWhy .reasons,#homeWhy .whyEvidence{grid-template-columns:minmax(0,1fr);gap:10px}
+ #homeWhy article:last-child{padding-bottom:0}
+}
+/* Gleiche Bedienung für direkt sichtbare Beispiele und deren Varianten. */
+#contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button{
+ display:block;min-width:0;min-height:44px;padding:7px 8px;margin:0;
+ background:white;color:var(--food-link);border:1px solid #c7d5d6;border-radius:8px;
+ line-height:1.28;font-size:.94rem;font-weight:600;white-space:normal;
+ hyphens:auto;overflow-wrap:anywhere;letter-spacing:normal
+}
+#contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices) button[aria-pressed=true]{
+ background:#ebf4f1;border-color:var(--food-link);box-shadow:inset 0 0 0 1px var(--food-link)
+}
+@media (hover:hover) {
+ #contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button:hover,
+ #contentStart #vxResult button[data-vsalt]:hover{border-color:var(--food-link);background:#eef5f3}
+}
+#contentStart :is(.vxChoices,.vxSaltBoard,#wdMeals,#wdOtherPairs,#wdFiberSize) button:focus-visible{outline-offset:-3px}
+#contentStart #abnehmen [data-example=faser] select[hidden]{display:none}
+#wdMeals,#wdOtherPairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+#contentStart #wdMeals button{display:flex;align-items:center;text-align:left;gap:12px;padding:12px;font-size:1.04rem}
+#wdMeals svg{width:clamp(50px,6.6vw,88px);height:auto;flex:none}
+#wdMeals small,#wdOtherPairs small,#wdQuality small{display:block;color:var(--food-muted);font-size:.87rem;font-weight:500;line-height:1.35;letter-spacing:normal;margin-top:3px}
+#wdOtherPairs{grid-template-columns:repeat(4,minmax(0,1fr))}
+#contentStart #wdOtherPairs button{text-align:left;padding:9px 12px}
+#wdOtherPairs small{margin-top:5px}
+#wdFiberDetail{scroll-margin-top:var(--bar,60px)}
+#wdFiberDetail:focus{outline:none}
+#wdPairInfo{text-wrap:balance}
+#wdFiberSize,.wdFiberTools{display:flex;align-items:center;gap:8px}
+.wdFiberTools{justify-content:space-between;flex-wrap:wrap}
+#wdFiberSize{font-size:.91rem;gap:5px}
+#contentStart #wdFiberSize button{min-width:44px;padding-inline:5px}
+#wdFiberSize span{margin-left:4px}
+#contentStart #wdQuality .wdPair{margin:12px 0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#contentStart #wdQuality h3{margin:0;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
+#wdQuality h3 small{margin:0 0 4px}
+#wdQuality .wdTrack{margin:6px 0}
+#contentStart #wdQuality .wdAnswer{padding:10px 12px}
+#wdQuality .wdFiberRefs{margin-top:12px;font-size:.9rem}
+@media(max-width:850px){
+ #wdOtherPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contentStart #wdMeals button{font-size:.96rem;flex-direction:column;text-align:center;padding:8px 4px;gap:6px}
+}
+@media(max-width:520px){
+ #wdMeals{gap:5px}
+ #contentStart #wdMeals button{font-size:clamp(.77rem,3.55vw,.92rem);padding:7px 3px}
+ #wdMeals svg{width:46px}
+ #wdMeals small{font-size:.78rem}
+ #contentStart #wdQuality h3{font-size:1rem}
+ #contentStart #wdOtherPairs button{padding:8px;font-size:.86rem}
+ #wdOtherPairs{gap:6px}
+ #contentStart #wdQuality .wdMeal{font-size:.86rem;hyphens:auto;overflow-wrap:anywhere}
+}
+
+/* Gerichte und Ernährungsformen */
+#contentStart #visualisierungen #vxFilters:has(.vxChoices){row-gap:12px}
+#contentStart #vxFilters .vxChoices{grid-column:1/-1;min-width:0}
+#vxFilters .vxChoices>strong{display:block;font-size:.9rem;margin-bottom:5px}
+#vxFilters .vxChoices>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#vxFilters :is(.vxDietTabs,.vxDietPick)>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vxFilters .vxFoodTabs{container-type:inline-size}
+#vxFilters .vxFoodTabs>div{grid-template-columns:repeat(5,minmax(0,1fr))}
+@container (max-width:455px){
+ #vxFilters .vxFoodTabs>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #vxFilters .vxFoodTabs button{grid-column:span 2}
+ #vxFilters .vxFoodTabs button:nth-last-child(-n+2){grid-column:span 3}
+}
+#contentStart #vxFilters .vxChoices button{font-size:.86rem;padding-inline:4px}
+#contentStart #vxFilters .vxFoodTabs button{padding:4px;font-size:.8rem}
+#vxFilters .vxFoodTabs img{display:block;width:100%;height:44px;object-fit:cover;border-radius:5px;margin-bottom:4px}
+#contentStart #vxFilters .vxDietTabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+#vxFilters .vxDietTabs span{font-size:.8rem;font-weight:500;color:var(--food-body)}
+#contentStart #visualisierungen #vxLead:has(.vxSwapNames){border:0;padding:0;background:transparent}
+.vxSwapNames,.vxSwapValues{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
+.vxSwapNames>div{align-self:stretch;border-radius:8px;padding:10px 12px;background:var(--food-pale);border-top:3px solid var(--diet-color);overflow-wrap:anywhere;hyphens:auto;line-height:1.35}
+.vxSwapNames strong{display:block;font-size:1.23rem;color:var(--diet-color);margin:2px 0}
+.vxSwapNames>span{font-size:1.4rem}
+.vxSwapNames small{font-size:.84rem}
+#contentStart .vxSwapTitle{font-size:1.13rem;margin:10px 0}
+.vxSwapLine{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px 12px;border-top:1px solid var(--food-line);padding:13px 0;line-height:1.3}
+.vxSwapAmount{justify-self:end;text-align:right;font-size:.92rem;font-weight:600}
+.vxSwapValues,.vxSwapScale{grid-column:1/-1}
+.vxSwapValues span:last-child{text-align:right}
+.vxSwapValues small{color:var(--diet-color);font-size:.88rem;margin-right:3px}
+.vxSwapScale{height:12px;position:relative;background:linear-gradient(90deg,#f3f5f6 49.8%,#40594f 49.8%,#40594f 50.2%,#f3f5f6 50.2%);border-radius:3px}
+.vxSwapScale i{position:absolute;height:100%;border-radius:3px}
+@media(max-width:520px){
+ .vxSwapNames,.vxSwapValues{gap:6px}
+ .vxSwapNames>div{padding:8px}
+ .vxSwapNames>span{font-size:1rem}
+ .vxSwapNames strong{font-size:1.04rem}
+ .vxSwapLine,.vxSwapAmount{font-size:.9rem}
+ .vxSwapLine{gap:6px;padding:10px 0}
+ .vxSwapValues small{display:block;margin:0;font-size:.83rem}
+ .vxSwapValues b{white-space:nowrap}
+}
+
+/* Salzgehalt je Zutat mit einer gemeinsamen Bezugsgröße. */
+.vxSaltSummary,.vxSaltKey{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:10px 8px}
+.vxSaltSummary{border-radius:8px;background:#eef5f3;line-height:1.3}
+.vxSaltSummary b{font-size:1.3rem;white-space:nowrap;color:var(--food-link)}
+.vxSaltSummary small,.vxSaltItem small{display:block;margin-top:2px;font-size:.86rem;font-weight:500;color:var(--food-muted)}
+.vxSaltKey{font-size:.85rem;color:var(--food-muted)}
+.vxSaltItem{border-top:1px solid var(--food-line)}
+#vxResult button[data-vsalt]{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5rem 1rem;align-items:center;gap:8px;padding:8px;
+ width:100%;min-height:52px;margin:0;text-align:left;border:1px solid transparent;border-radius:8px;
+ color:var(--food-ink);background:white;white-space:normal;font-size:.96rem;line-height:1.3;letter-spacing:normal;font-weight:600
+}
+#vxResult [data-vsalt] b{text-align:right;white-space:nowrap}
+#vxResult [data-vsalt] span:last-child{font-size:1.15rem;text-align:center;color:var(--food-link)}
+#vxResult button[data-vsalt][aria-pressed=true]{background:var(--food-pale);border-radius:8px 8px 0 0}
+.vxSaltTrack{display:block;width:100%;height:11px;background:#edf1f0;border-radius:3px;overflow:hidden}
+.vxSaltTrack i{display:block;height:100%}
+.vxSaltEdit{padding:0 8px 10px;background:var(--food-pale);border-radius:0 0 8px 8px}
+.vxSaltEdit>div{display:flex;align-items:center;gap:6px;max-width:440px;margin:auto}
+#contentStart .vxSaltEdit button{flex:auto;min-width:40px}
+#contentStart .vxSaltEdit button:disabled{opacity:.55}
+.vxSaltEdit small{margin-top:5px;text-align:center}
+.vxSaltEdit strong{font-size:.92rem;min-width:3.3rem;text-align:center}
+@media(max-width:520px){
+ #vxResult button[data-vsalt]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 4rem .8rem;gap:5px;padding:8px 4px;font-size:.86rem;hyphens:auto}
+ .vxSaltEdit{padding-inline:4px}
+ .vxSaltEdit>div{gap:4px}
+ #contentStart .vxSaltEdit button{padding:4px 5px;font-size:.83rem}
+ .vxSaltEdit strong{font-size:.85rem;min-width:2.7rem}
+}
+/* Wochenbilanz und Getränkerechner teilen sich die Eingaben. */
+.hasGuide #abnehmen .wdBudget{overflow-wrap:anywhere;line-height:1.45}
+.hasGuide #abnehmen .wdBudget .weekIntro p{max-width:none;font-size:1rem}
+.hasGuide #abnehmen .wdInner{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);align-items:start;gap:clamp(20px,4vw,60px)}
+.hasGuide #abnehmen .wdInner *{min-width:0}
+.hasGuide #abnehmen .wdMode{padding:4px;margin-bottom:8px}
+.hasGuide #abnehmen .wdMode button{font-weight:600;font-size:.96rem}
+.hasGuide #abnehmen .wdMode button[aria-pressed=true]{color:white;background:#10594d;box-shadow:none}
+.hasGuide #abnehmen #wdChecks label{border:0}
+.hasGuide #abnehmen #wdChecks label.fxOftenWd{grid-template-columns:minmax(0,1fr) 100px;padding-bottom:0}
+.hasGuide #abnehmen #wdChecks select{margin:0;width:100%;text-overflow:ellipsis}
+.hasGuide #abnehmen #wdChecks>small{margin:4px 0 16px}
+.hasGuide #abnehmen .wdChoicesHead{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:12px 0 4px;color:#40505c}
+.hasGuide #abnehmen .wdChoicesHead span:last-child{white-space:nowrap}
+.hasGuide #abnehmen .healthLinks :is(button,a){white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.35}
+.hasGuide #abnehmen .wdPick[hidden]{display:none}
+.hasGuide #abnehmen #wdChecks .wdCheck{font-size:1.05rem;grid-template-columns:22px minmax(0,1fr) auto;align-items:start;gap:10px;padding-block:12px;border-top:1px solid #d5dfe2;line-height:1.4;color:#172734}
+.hasGuide #abnehmen #wdChecks .wdCheck input{width:21px;height:21px;margin-top:1px;accent-color:#10594d}
+.hasGuide #abnehmen #wdChecks .wdCheck small{font-size:.92rem;color:#445561;font-weight:450}
+.hasGuide #abnehmen #wdChecks .wdCheck b{max-width:11ch;font-size:.94rem;color:#10594d;white-space:normal;line-height:1.3}
+.hasGuide #abnehmen #wdChecks .wdCheck:has(input:not(:checked)){opacity:1}
+.hasGuide #abnehmen #wdChecks .wdCheck:has(input:not(:checked)) b{color:#536471;font-weight:500}
+.hasGuide #abnehmen .wdEdit{display:grid;gap:10px;margin:10px 0;background:#f5f7f9;padding:clamp(12px,1.5vw,19px);border-radius:11px}
+.hasGuide #abnehmen #wdChecks .wdEdit label{display:block;font-size:.93rem;font-weight:550;padding:0;color:#233743}
+.hasGuide #abnehmen #wdChecks .wdEdit input{margin:3px 0 0;width:100%}
+.hasGuide #abnehmen #wdChecks .wdEdit label.wdDays{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,36%);align-items:center;gap:4px}
+.hasGuide #abnehmen #wdChecks .wdEdit .wdLine{font-size:.96rem;font-weight:640;color:#10594d;padding-top:10px;border-top:1px solid #cfdadd;margin:0;max-width:none}
+.hasGuide #abnehmen #wdBreadInline .wdTools{padding:0;margin:0;gap:8px 14px;align-items:end}
+.hasGuide #abnehmen #wdBreadInline #wdSwap{min-height:44px}
+.hasGuide #abnehmen #wdBreadInline #wdReset{min-height:44px;margin:0}
+.hasGuide #abnehmen .wdMore{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:600}
+.hasGuide #abnehmen .wdReport{font-size:1rem}
+.hasGuide #abnehmen #wdWeekly{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:720;letter-spacing:-.03em}
+.hasGuide #abnehmen #wdDaily{font-size:1rem;font-weight:500;letter-spacing:normal}
+.hasGuide #abnehmen .wdHead{font-size:1rem;margin:16px 0 7px}
+.hasGuide #abnehmen .wdLedger{padding:12px;font-size:1rem;gap:9px}
+.hasGuide #abnehmen .wdLedger span{font-size:.91rem}
+.hasGuide #abnehmen .wdReport :is(p,.wdFactor){font-size:.94rem;margin:12px 0 6px}
+.hasGuide #abnehmen .wdLedger+small{margin-top:7px;line-height:1.4}
+.hasGuide #abnehmen :is(#wdToModel,#wdDrinkModel,#wdJump){display:block;font-size:.93rem;font-weight:620;background:#10594d;color:white;border:0;border-radius:8px;padding:10px 12px;width:100%;min-height:44px;margin:12px 0;white-space:normal;line-height:1.33}
+.hasGuide #abnehmen :is(#wdToModel,#wdDrinkModel):disabled{background:#e8eef0;color:#45535d;opacity:1;cursor:default}
+.hasGuide #abnehmen #wdJump{display:none}
+.hasGuide #abnehmen .wdSceneTitle button{margin:5px 0;padding:4px 0;min-height:44px;font-weight:600;text-align:left;background:none;border:none;color:#10594d}
+@media(min-width:861px) and (min-height:820px){
+ .hasGuide #abnehmen .wdReport{position:sticky;top:125px}
+}
+@media(max-width:860px){
+ .hasGuide #abnehmen .wdInner{grid-template-columns:minmax(0,1fr);gap:10px}
+ .hasGuide #abnehmen #wdJump{display:block;background:#e6f4ee;color:#10594d}
+}
+
+/* Alle Getränke haben eine erkennbare Voreinstellung. Der Etikettwert bleibt änderbar. */
+.hasGuide.drinkExample #abnehmen .vxdrink{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin:0;line-height:1.5}
+.hasGuide.drinkExample #abnehmen .vxdrink>p{margin:0;max-width:none}
+.hasGuide.drinkExample #abnehmen #wdDrinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;order:0}
+.hasGuide.drinkExample #abnehmen #wdDrinks button,.hasGuide #abnehmen #wdSizes button{min-width:0;color:#10594d;background:white;border:1px solid #bcccd1;border-radius:9px;font-size:.94rem;font-weight:630;line-height:1.3;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+.hasGuide.drinkExample #abnehmen #wdDrinks button{display:flex;align-items:center;gap:7px;padding:11px 6px;text-align:left}
+.hasGuide.drinkExample #abnehmen #wdDrinks button svg{flex:0 0 36px;width:36px}
+.hasGuide.drinkExample #abnehmen #wdDrinks button span{min-width:0}
+.hasGuide.drinkExample #abnehmen #wdDrinks button small{color:#445561;font-size:.835rem;margin:4px 0 0;font-weight:460}
+.hasGuide.drinkExample #abnehmen #wdDrinks button[aria-pressed=true],.hasGuide #abnehmen #wdSizes button[aria-pressed=true]{background:#e8f4ef;border-color:#10594d;box-shadow:inset 0 0 0 1px #10594d}
+.hasGuide.drinkExample #abnehmen .wdGlassPlan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2.4vw,34px);padding:clamp(13px,2.4vw,22px);min-width:0;background:#f5f7f9}
+.hasGuide #abnehmen #wdDrinkSettings{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.hasGuide #abnehmen #wdDrinkSettings label{font-size:.93rem;font-weight:580;min-width:0}
+.hasGuide #abnehmen #wdDrinkSettings .wdFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hasGuide #abnehmen #wdDrinkSettings input{display:block;margin:4px 0 0;width:100%;min-width:0}
+.hasGuide #abnehmen #wdSizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.hasGuide #abnehmen #wdSizes button{font-size:.91rem;padding:5px 3px}
+.hasGuide #abnehmen #wdDrinkSource{font-size:.91rem;line-height:1.45;margin:0;color:#415261}
+.hasGuide #abnehmen #wdDrinkDetails .wdChooseDrink{display:none}
+.hasGuide #abnehmen #wdOutput{margin:0}
+.hasGuide #abnehmen #wdOutput :is(span,b,strong){display:block}
+.hasGuide #abnehmen #wdOutput strong{font-size:clamp(1.24rem,2vw,1.6rem);letter-spacing:-.03em}
+.hasGuide #abnehmen #wdOutput span{color:#415261;font-size:.94rem}
+.hasGuide #abnehmen #wdOutput b{font-size:1rem;margin-top:9px}
+@media(max-width:1020px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:759px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hasGuide.drinkExample #abnehmen .wdGlassPlan{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:575px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button{font-size:.885rem;gap:5px;padding:7px 4px}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button svg{flex-basis:28px;width:28px}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button small{font-size:.8rem}
+ .hasGuide #abnehmen #wdSizes button{font-size:.85rem}
+}
+@media(max-width:375px){
+ .hasGuide #abnehmen #wdChecks .wdCheck{grid-template-columns:22px minmax(0,1fr);gap:0 8px}
+ .hasGuide #abnehmen #wdChecks .wdCheck b{grid-column:2;max-width:none;text-align:left;margin-top:4px}
+ .hasGuide #abnehmen #wdChecks .wdEdit label.wdDays{grid-template-columns:minmax(0,1fr) 98px}
+ .hasGuide #abnehmen #wdSizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Quellen, Einkauf und Phasen folgen der gemeinsamen Lesebreite. */
+
+#contentStart .guideExample :is(.pickRow,.measureHeading,.guideLinks),.hJumps{
+ display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:1rem 0
+}
+#contentStart .guideExample .guideLinks{gap:.65rem 1.4rem}
+#contentStart .guideExample .measureHeading{justify-content:space-between;margin-bottom:0}
+#contentStart .guideExample .measureHeading>*{margin:0}
+#contentStart .guideExample .pickRow button,#contentStart .mealVariants button,#contentStart .phaseButton{
+ text-align:left;white-space:normal;line-height:1.35;min-width:0;min-height:44px;
+ font-size:.96rem;font-weight:600;background:white;color:var(--food-link);
+ padding:.55rem .8rem;border:1px solid #c7d5d6;border-radius:8px;
+}
+#contentStart .guideExample .pickRow button:hover,#contentStart .mealVariants button:hover,#contentStart .phaseButton:hover{border-color:var(--food-link)}
+#contentStart .guideExample :is(.pickRow,.mealVariants) button[aria-pressed=true]{
+ color:#fff;background:var(--food-link);border-color:var(--food-link)
+}
+.guideExample :is(.foodTips,.mealVariants,.daySettings){
+ display:grid;gap:.75rem 1.4rem;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+#contentStart .guideExample .foodTips p{margin:0;max-width:none}
+.guideExample :is(.mealVariants,.daySettings){grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#contentStart .guideExample .mealVariants button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.6rem}
+#contentStart .mealVariants button span{font-size:.92em;font-weight:500;line-height:1.45}
+.daySettings label{display:flex;flex-direction:column;justify-content:space-between;gap:.3rem}
+.daySettings input{width:100%;margin:0}
+#dayFeedback,.phaseView [role=status]{background:#eef6f2;border-radius:9px;padding:.9rem 1rem;margin:1rem 0}
+#contentStart #dayFeedback p{margin:0}
+#contentStart #dayFeedback p+p{margin-top:.35rem}
+#dayFeedback b{font-size:1.35rem;color:#09564b}
+#contentStart .foodLine{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max-content minmax(6em,max-content);
+ gap:.25rem .8rem;padding:.5rem 0;border-bottom:1px solid #d5dfe1;
+ font-variant-numeric:tabular-nums;line-height:1.35
+}
+#contentStart .foodLine b{text-align:right}
+#contentStart .foodLine .nameBtn{
+ justify-self:start;display:block;width:auto;max-width:100%;white-space:normal;text-align:left;
+ min-width:0;overflow-wrap:anywhere;line-height:1.25;color:var(--food-link);padding:.25rem 0
+}
+.foodLine>i,.phaseButton>i{background:#e5eceb;display:block;height:.5rem;border-radius:.3rem}
+.foodLine>i{grid-column:1/-1;height:.28rem}
+.foodLine>i>i,.phaseButton>i>i{display:block;height:100%;background:#437e72;border-radius:inherit}
+#contentStart .phaseButton{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;gap:.3rem .6rem;margin:.5rem 0;font-variant-numeric:tabular-nums}
+#contentStart .phaseButton[aria-pressed=true]{border-color:#0f5a4f;background:#eef6f2}
+#contentStart .phaseButton :is(b,small){text-align:right;color:inherit;font-weight:600}
+#contentStart .phaseButton{grid-template-columns:minmax(0,1fr) clamp(6.6rem,30%,9rem)}
+#contentStart .phaseButton span{overflow-wrap:anywhere;hyphens:auto}
+#contentStart .phaseButton small{font-size:.88rem}
+#contentStart #hComplete{white-space:normal;overflow-wrap:anywhere;height:auto;flex:0 1 auto;min-width:0}
+#contentStart #ernaehrung .readBar{flex-wrap:wrap}
+#nutrientTable.allNutrients{overflow:visible;max-height:none}
+#nutrientTable.allNutrients h3{margin-top:1.3rem}
+#nutrientTable.allNutrients .flow{max-width:100%;overflow:auto}
+#contentStart .hJumps{gap:.45rem 1.1rem}
+#contentStart .hJumps button{padding:.3rem 0;min-height:40px}
+@media(min-width:840px){
+ #foodExamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+}
+@media(max-width:720px){
+ .guideExample :is(.foodTips,.mealVariants){grid-template-columns:minmax(0,1fr)}
+ #contentStart .guideExample .mealVariants button{gap:.25rem}
+ .guideExample .daySettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .daySettings label:first-child{grid-column:1/-1}
+ #contentStart .guideExample .pickRow button{font-size:.91rem;padding:.45rem .55rem}
+}
+@media(max-width:520px){
+ #contentStart .foodLine{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem}
+ #contentStart .foodLine b{grid-column:2;grid-row:1/3}
+ #contentStart .foodLine>:nth-child(2){grid-column:1;font-size:.88rem}
+ #contentStart .phaseButton{padding:.55rem;font-size:.9rem}
+ #contentStart .phaseButton small{font-size:.8rem}
+}
+
+#daySummary:not(:empty){border-left:3px solid var(--food-link);padding:.5rem .85rem;font-weight:600;background:#eef6f2}

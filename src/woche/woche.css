@@ -1,0 +1,95 @@
+/* Wochenbilanz und Getränkerechner teilen sich die Eingaben. */
+.hasGuide #abnehmen .wdBudget{overflow-wrap:anywhere;line-height:1.45}
+.hasGuide #abnehmen .wdBudget .weekIntro p{max-width:none;font-size:1rem}
+.hasGuide #abnehmen .wdInner{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);align-items:start;gap:clamp(20px,4vw,60px)}
+.hasGuide #abnehmen .wdInner *{min-width:0}
+.hasGuide #abnehmen .wdMode{padding:4px;margin-bottom:8px}
+.hasGuide #abnehmen .wdMode button{font-weight:600;font-size:.96rem}
+.hasGuide #abnehmen .wdMode button[aria-pressed=true]{color:white;background:#10594d;box-shadow:none}
+.hasGuide #abnehmen #wdChecks label{border:0}
+.hasGuide #abnehmen #wdChecks label.fxOftenWd{grid-template-columns:minmax(0,1fr) 100px;padding-bottom:0}
+.hasGuide #abnehmen #wdChecks select{margin:0;width:100%;text-overflow:ellipsis}
+.hasGuide #abnehmen #wdChecks>small{margin:4px 0 16px}
+.hasGuide #abnehmen .wdChoicesHead{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:12px 0 4px;color:#40505c}
+.hasGuide #abnehmen .wdChoicesHead span:last-child{white-space:nowrap}
+.hasGuide #abnehmen .healthLinks :is(button,a){white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.35}
+.hasGuide #abnehmen .wdPick[hidden]{display:none}
+.hasGuide #abnehmen #wdChecks .wdCheck{font-size:1.05rem;grid-template-columns:22px minmax(0,1fr) auto;align-items:start;gap:10px;padding-block:12px;border-top:1px solid #d5dfe2;line-height:1.4;color:#172734}
+.hasGuide #abnehmen #wdChecks .wdCheck input{width:21px;height:21px;margin-top:1px;accent-color:#10594d}
+.hasGuide #abnehmen #wdChecks .wdCheck small{font-size:.92rem;color:#445561;font-weight:450}
+.hasGuide #abnehmen #wdChecks .wdCheck b{max-width:11ch;font-size:.94rem;color:#10594d;white-space:normal;line-height:1.3}
+.hasGuide #abnehmen #wdChecks .wdCheck:has(input:not(:checked)){opacity:1}
+.hasGuide #abnehmen #wdChecks .wdCheck:has(input:not(:checked)) b{color:#536471;font-weight:500}
+.hasGuide #abnehmen .wdEdit{display:grid;gap:10px;margin:10px 0;background:#f5f7f9;padding:clamp(12px,1.5vw,19px);border-radius:11px}
+.hasGuide #abnehmen #wdChecks .wdEdit label{display:block;font-size:.93rem;font-weight:550;padding:0;color:#233743}
+.hasGuide #abnehmen #wdChecks .wdEdit input{margin:3px 0 0;width:100%}
+.hasGuide #abnehmen #wdChecks .wdEdit label.wdDays{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,36%);align-items:center;gap:4px}
+.hasGuide #abnehmen #wdChecks .wdEdit .wdLine{font-size:.96rem;font-weight:640;color:#10594d;padding-top:10px;border-top:1px solid #cfdadd;margin:0;max-width:none}
+.hasGuide #abnehmen #wdBreadInline .wdTools{padding:0;margin:0;gap:8px 14px;align-items:end}
+.hasGuide #abnehmen #wdBreadInline #wdSwap{min-height:44px}
+.hasGuide #abnehmen #wdBreadInline #wdReset{min-height:44px;margin:0}
+.hasGuide #abnehmen .wdMore{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:600}
+.hasGuide #abnehmen .wdReport{font-size:1rem}
+.hasGuide #abnehmen #wdWeekly{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:720;letter-spacing:-.03em}
+.hasGuide #abnehmen #wdDaily{font-size:1rem;font-weight:500;letter-spacing:normal}
+.hasGuide #abnehmen .wdHead{font-size:1rem;margin:16px 0 7px}
+.hasGuide #abnehmen .wdLedger{padding:12px;font-size:1rem;gap:9px}
+.hasGuide #abnehmen .wdLedger span{font-size:.91rem}
+.hasGuide #abnehmen .wdReport :is(p,.wdFactor){font-size:.94rem;margin:12px 0 6px}
+.hasGuide #abnehmen .wdLedger+small{margin-top:7px;line-height:1.4}
+.hasGuide #abnehmen :is(#wdToModel,#wdDrinkModel,#wdJump){display:block;font-size:.93rem;font-weight:620;background:#10594d;color:white;border:0;border-radius:8px;padding:10px 12px;width:100%;min-height:44px;margin:12px 0;white-space:normal;line-height:1.33}
+.hasGuide #abnehmen :is(#wdToModel,#wdDrinkModel):disabled{background:#e8eef0;color:#45535d;opacity:1;cursor:default}
+.hasGuide #abnehmen #wdJump{display:none}
+.hasGuide #abnehmen .wdSceneTitle button{margin:5px 0;padding:4px 0;min-height:44px;font-weight:600;text-align:left;background:none;border:none;color:#10594d}
+@media(min-width:861px) and (min-height:820px){
+ .hasGuide #abnehmen .wdReport{position:sticky;top:125px}
+}
+@media(max-width:860px){
+ .hasGuide #abnehmen .wdInner{grid-template-columns:minmax(0,1fr);gap:10px}
+ .hasGuide #abnehmen #wdJump{display:block;background:#e6f4ee;color:#10594d}
+}
+
+/* Alle Getränke haben eine erkennbare Voreinstellung. Der Etikettwert bleibt änderbar. */
+.hasGuide.drinkExample #abnehmen .vxdrink{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;margin:0;line-height:1.5}
+.hasGuide.drinkExample #abnehmen .vxdrink>p{margin:0;max-width:none}
+.hasGuide.drinkExample #abnehmen #wdDrinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;order:0}
+.hasGuide.drinkExample #abnehmen #wdDrinks button,.hasGuide #abnehmen #wdSizes button{min-width:0;color:#10594d;background:white;border:1px solid #bcccd1;border-radius:9px;font-size:.94rem;font-weight:630;line-height:1.3;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+.hasGuide.drinkExample #abnehmen #wdDrinks button{display:flex;align-items:center;gap:7px;padding:11px 6px;text-align:left}
+.hasGuide.drinkExample #abnehmen #wdDrinks button svg{flex:0 0 36px;width:36px}
+.hasGuide.drinkExample #abnehmen #wdDrinks button span{min-width:0}
+.hasGuide.drinkExample #abnehmen #wdDrinks button small{color:#445561;font-size:.835rem;margin:4px 0 0;font-weight:460}
+.hasGuide.drinkExample #abnehmen #wdDrinks button[aria-pressed=true],.hasGuide #abnehmen #wdSizes button[aria-pressed=true]{background:#e8f4ef;border-color:#10594d;box-shadow:inset 0 0 0 1px #10594d}
+.hasGuide.drinkExample #abnehmen .wdGlassPlan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2.4vw,34px);padding:clamp(13px,2.4vw,22px);min-width:0;background:#f5f7f9}
+.hasGuide #abnehmen #wdDrinkSettings{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.hasGuide #abnehmen #wdDrinkSettings label{font-size:.93rem;font-weight:580;min-width:0}
+.hasGuide #abnehmen #wdDrinkSettings .wdFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hasGuide #abnehmen #wdDrinkSettings input{display:block;margin:4px 0 0;width:100%;min-width:0}
+.hasGuide #abnehmen #wdSizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.hasGuide #abnehmen #wdSizes button{font-size:.91rem;padding:5px 3px}
+.hasGuide #abnehmen #wdDrinkSource{font-size:.91rem;line-height:1.45;margin:0;color:#415261}
+.hasGuide #abnehmen #wdDrinkDetails .wdChooseDrink{display:none}
+.hasGuide #abnehmen #wdOutput{margin:0}
+.hasGuide #abnehmen #wdOutput :is(span,b,strong){display:block}
+.hasGuide #abnehmen #wdOutput strong{font-size:clamp(1.24rem,2vw,1.6rem);letter-spacing:-.03em}
+.hasGuide #abnehmen #wdOutput span{color:#415261;font-size:.94rem}
+.hasGuide #abnehmen #wdOutput b{font-size:1rem;margin-top:9px}
+@media(max-width:1020px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:759px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hasGuide.drinkExample #abnehmen .wdGlassPlan{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:575px){
+ .hasGuide.drinkExample #abnehmen #wdDrinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button{font-size:.885rem;gap:5px;padding:7px 4px}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button svg{flex-basis:28px;width:28px}
+ .hasGuide.drinkExample #abnehmen #wdDrinks button small{font-size:.8rem}
+ .hasGuide #abnehmen #wdSizes button{font-size:.85rem}
+}
+@media(max-width:375px){
+ .hasGuide #abnehmen #wdChecks .wdCheck{grid-template-columns:22px minmax(0,1fr);gap:0 8px}
+ .hasGuide #abnehmen #wdChecks .wdCheck b{grid-column:2;max-width:none;text-align:left;margin-top:4px}
+ .hasGuide #abnehmen #wdChecks .wdEdit label.wdDays{grid-template-columns:minmax(0,1fr) 98px}
+ .hasGuide #abnehmen #wdSizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

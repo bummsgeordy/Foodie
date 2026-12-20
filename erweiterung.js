@@ -19,6 +19,7 @@ const external={
  milk:['DGE · Pflanzliche Milchalternativen','https://www.dge.de/gesunde-ernaehrung/faq/pflanzliche-milchalternativen/'],
  vegan:['DGE · Vegane Ernährung und Nährstoffe','https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/'],
  hygiene:['BfR · Lebensmittel kühlen','https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/'],
+ energyPal:['DGE · Energiebedarf und Aktivitätsfaktoren, Fragen 6–9','https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/'],
  protein:['DGE · Protein, Fragen 5–7','https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/'],
  sport:['DGE · Protein im Sport','https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/'],
  us:['US-Ernährungsempfehlungen 2025–2030, S. 3','https://www.realfood.gov/documents/DGA.pdf#page=3'],
@@ -420,26 +421,54 @@ pageFx('kochen','Wie wird das richtig lecker?','Magst du es eher knusprig oder c
 
 
 const proteinRefs={
- 'Empfehlungen und Essensplanung':'protein efsa dri us nordic',
+ 'Empfehlungen und Energiebedarf':'protein efsa dri us nordic energyPal',
  'Wie DGE und USA die Forschung bewerten':'position usreview usbase heartreview',
  'Wie der Bedarf geschätzt wird':'ahrq methods isotope',
  'Sättigung, Muskelmasse und Training':'hunger muscle lifting sport study',
  'Besondere Situationen und Lebensmitteldaten':'glp espen kidney mri'
 };
-function proteinBoard(w,age,strength){
+// PAL für Beruf und Alltag getrennt von Sport erfassen. Der DGE-Zuschlag
+// gilt nur für das beschriebene Wochenbeispiel, nicht pauschal für alle Trainings.
+const prActivities=[
+ ['Meist im Sitzen',1.4],['Sitzen und Gehen',1.6],
+ ['Viel auf den Beinen',1.8],['Schwere Arbeit',2.1]
+];
+function dailyEnergy(w,age,sport){
+ const male=ix('fxSex')===0;
+ const rest=(.047*w+(male?1.009:0)-.01452*age+3.21)*239;
+ const base=prActivities[ix('fxActivity')][1],pal=base+(sport===2 ? .3 : 0);
+ const total=Math.round(rest*pal/10)*10;
+ return `<div class="prAnswer prKcal"><span>${sport===1?'Alltag ohne Training':'Energie pro Tag'}</span>
+ <strong id="prDaily">ca. ${F(total,0)} kcal</strong>
+ <small>In Ruhe ${F(rest,0)} kcal × <span id="prPal">PAL ${F(pal,1)}</span></small></div>`;
+}
+function compareProtein(w,age){
  const older=age>=65;
- const scale=(name,caption,from,to=from)=>{
+ const scale=(name,caption,from,to=from,prefer=false)=>{
   const left=from/1.8*100,width=(to-from)/1.8*100;
-  const grams=F(w*from,0)+(from===to?'':'–'+F(w*to,0))+' g';
-  return `<div class="prLine"><div><b>${name}</b> <b>${grams}</b></div><small>${caption}</small><div class="prTrack" aria-hidden="true"><i style="left:${left}%;width:${width}%"></i></div></div>`;
+  const grams=w?`<b>${F(w*from,0)}${from===to?'':'–'+F(w*to,0)} g</b>`:'';
+  return `<div class="prLine${prefer?' prPreferred':''}"><div><span>${name}</span>${grams}</div><small>${caption}</small><div class="prTrack" aria-hidden="true"><i style="left:${left}%;width:${width}%"></i></div></div>`;
  };
- const insight=strength?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':older?'Im höheren Alter zählen auch Kraft, Appetit und eine ausreichende Energiezufuhr. Bei nachlassender Kraft lohnt eine individuelle Beratung.':'Der Referenzwert enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
- return `<div class="fxCard prBoard"><div class="prAnswer"><span>Eiweiß pro Tag bei ${fmt(w)} kg</span><strong>${F(w*(older?1:.8),0)} g</strong><small>${older?'DGE-Schätzwert ab 65 Jahren · 1,0':'DGE-Empfehlung · 0,8'} g/kg × ${fmt(w)} kg</small></div><p>${insight}</p>
-  <details class="prComparison" ${$('fxProtein').querySelector('.prComparison[open]')?'open':''}><summary>Deutschland, Europa und USA vergleichen</summary><p>Die EFSA gibt einen Referenzwert für fast alle gesunden Erwachsenen an. Ab 65 Jahren arbeitet die DGE wegen begrenzter Daten mit einem Schätzwert. Das US-Planungsziel hat einen anderen Zweck. Ein höherer Wert bedeutet hier keinen nachgewiesenen Mehrbedarf.</p>`+
+ return `<section class="prComparison" aria-labelledby="prCompareTitle"><h2 id="prCompareTitle">Empfehlungen aus Deutschland, Europa und USA vergleichen</h2>
+  <p>${w?`Für ${fmt(w)} kg Körpergewicht, jeweils pro Tag.`:'Allgemeine Werte pro Kilogramm und Tag. Bei Übergewicht hängt die passende Bezugsgröße von der individuellen Situation ab.'} Deutschland und Europa nennen Referenzwerte. Die USA geben eine Spanne für die Planung der Ernährung an.</p>
+  <div class="prScales">`+
   scale('Deutschland · DGE',older?'Schätzwert ab 65 Jahren · 1,0 g/kg':'Empfohlene Zufuhr · 0,8 g/kg',older?1:.8)+
   scale('Europa · EFSA','Referenzwert für Erwachsene · 0,83 g/kg',.83)+
-  scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,1.6)+
-  `<small>Alle Zeilen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die US-Spanne richtet sich auch nach dem Energiebedarf. Das obere Ende ist kein Pflichtziel.</small><p class="fine">${link(external.protein[1],'DGE')} · ${link(external.efsa[1],'EFSA')} · ${link(external.us[1],'USA, S. 3')}</p></details>${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
+  scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,1.6,true)+
+  `</div><p class="prOpinion"><b>Meine persönliche Orientierung</b><br>Ich bevorzuge für die Planung die US-Spanne. Was für dich passt, hängt unter anderem von deinem Energiebedarf, deinem Training und deiner Gesundheit ab. Das obere Ende ist kein Pflichtziel.</p>
+  <small>Alle Skalen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die DGE sieht für gesunde Erwachsene keinen belegten allgemeinen Zusatznutzen einer dauerhaft höheren Eiweißzufuhr.</small>
+  <p class="fine">${link(external.protein[1],'DGE')} · ${link(external.efsa[1],'EFSA')} · ${link(external.us[1],'USA, S. 3')} · ${link(external.position[1],'Einordnung der DGE')}</p></section>`;
+}
+function proteinBoard({w,age,sport,lo,hi,caption,insight,normal}){
+ const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
+  sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
+ return `<div class="prReadout"><div class="prPair">
+  <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
+  ${dailyEnergy(w,age,sport)}</div>
+  <p>${insight}</p>
+  <p class="fine">Der Aktivitätsfaktor (PAL) erfasst, wie viel du dich bewegst. ${sportHint} Die Schätzung beschreibt deinen Verbrauch und enthält keinen Abzug zum Abnehmen.</p>
+  ${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>
+  ${compareProtein(normal?w:null,age)}`;
 }
 function moreProtein(){
  const oat=find(38136),soy=find(38969);
@@ -461,16 +490,46 @@ function moreProtein(){
  ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß brauche ich?','Wie viel Eiweiß du am Tag brauchst, hängt unter anderem von Alter und Körpergewicht ab. Der Rechner zeigt, welche Menge dir als Orientierung dienen kann.',`<div class="fxSplit proteinCalc"><div class="fxCard"><h2>Deine Angaben</h2><p>Die Felder enthalten Beispielwerte. Deine Angaben bleiben im Browser und werden nicht gespeichert.</p><div class="fxFields">${inputFx('fxAge','Alter in Jahren',40,19,110)}${inputFx('fxHeight','Größe in cm',175,120,230)}${inputFx('fxMass','Gewicht in kg',70,30,300,0.1)}</div>${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Abnehmen mit Adipositasmedikation'])}${optsFx('fxTraining','Sport pro Woche',['Bis einschließlich 5 Stunden','Über 5 Stunden strukturiertes Training'])}<label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label></div>${outFx('fxProtein')}</div><p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
+pageFx('bedarf','Wie viel Eiweiß brauche ich?','Alter, Gewicht und Bewegung beeinflussen deinen Bedarf. Hier kannst du Eiweiß und Energie für einen Tag abschätzen.',`
+<div class="fxSplit proteinCalc">
+ <div class="fxCard">
+  <h2>Deine Angaben</h2>
+  <p>Ändere die Beispielwerte. Deine Angaben bleiben im Browser.</p>
+  <div class="fxFields">
+   ${inputFx('fxAge','Alter (J.)',40,19,110)}
+   ${inputFx('fxHeight','Größe (cm)',175,120,230)}
+   ${inputFx('fxMass','Gewicht (kg)',70,30,300,0.1)}
+  </div>
+  <div class="prSettings">
+   ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
+   ${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Adipositasmedikation'])}
+   <label>Sport pro Woche<select id="fxTraining">
+    <option value="0">0–5 Std. ohne Zuschlag</option>
+    <option value="2">4–5 × 30–60 Min.</option>
+    <option value="1">Über 5 Std. Training</option>
+   </select></label>
+   ${optsFx('fxActivity','Alltagsaktivität ohne Sport',prActivities.map(([title])=>title))}
+  </div>
+  <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
+ </div>
+ ${outFx('fxProtein')}
+</div>
+<details class="prMethods"><summary>Wie berechnet Foodie den Energiebedarf?</summary>
+ <p>Auch in Ruhe brauchst du Energie, etwa für Herzschlag und Atmung. Der <a href="${external.energyPal[1]}">Rechenweg der DGE</a> verwendet dafür Gewicht, Alter und Geschlecht. Die Größe hilft hier, das Gewicht für den Eiweißvergleich einzuordnen.</p>
+ <p>Für Frauen rechnet Foodie mit (0,047 × Gewicht in kg − 0,01452 × Alter in Jahren + 3,21) × 239. Bei Männern kommen innerhalb der Klammer 1,009 hinzu.</p>
+ <p>Für den Tag multipliziert Foodie den Ruheverbrauch mit dem Aktivitätsfaktor und rundet erst am Ende auf zehn Kilokalorien. Als Beispiele dienen Büroarbeit mit wenig Bewegung (1,4), zeitweises Stehen und Gehen (1,6), überwiegend gehende und stehende Tätigkeiten (1,8) und körperlich schwere Arbeit (2,1). Muskeln, Arbeitswege und Trainingsbelastung können den Verbrauch verändern. Der Wert ist eine grobe Orientierung.</p>
+ <small>Energieformel und Aktivitätsfaktoren geprüft am 20.12.2026 · ${link(external.energyPal[1],'DGE · Fragen 6 bis 9')}</small>
+</details>
+<p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
  const kcal=ix('proteinEnergyRange'),grams=kcal*.15/4;
  $('prEnergy').textContent=F(kcal,0)+' kcal';
  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
  const a=ix('fxAge'),h=ix('fxHeight')/100,w=ix('fxMass'),goal=ix('fxGoal'),sport=ix('fxTraining'),bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h),target=$('fxProtein');
  const msg=t=>target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p></div>`;
- if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich die passende Menge mit deinem Behandlungsteam.');
+ if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
  if(['fxAge','fxHeight','fxMass'].some(id=>!$(id).value||!$(id).validity.valid))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
  if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
- let ref=w,r=a>=65?1:.8,lo=r*w,hi=lo,how='DGE · '+(a>=65?'Schätzwert':'empfohlene Zufuhr')+' bei Normalgewicht',coef=F(r,1);
+ let ref=w,r=a>=65?1:.8,lo=r*w,hi=lo,how='',coef=F(r,1);
  if(goal===3){
  if(bmi<25)return msg('Diese Rechenhilfe ist für Erwachsene mit Übergewicht oder Adipositas unter ärztlich begleiteter Adipositastherapie ausgelegt.');
  ref=adj;lo=Math.max(60,ref);hi=Math.max(60,1.5*ref);coef='1,0–1,5';
@@ -479,13 +538,16 @@ pageFx('bedarf','Wie viel Eiweiß brauche ich?','Wie viel Eiweiß du am Tag brau
  if(bmi<25||a>=65)return msg('Eine beabsichtigte Abnahme bei Normalgewicht oder ab 65 Jahren zuerst individuell einordnen. Kraft, Funktion und ausreichende Versorgung sind besonders wichtig.');
  if(bmi>=30)return msg('Bei Adipositas kann das aktuelle Gewicht den Bedarf überschätzen. Lege mit einer Fachkraft fest, welches Bezugsgewicht und welche Spanne zu dir passen.');
  ref=w;coef='1,2–1,6';lo=1.2*ref;hi=1.6*ref;how='Beispiel für die aktive Abnahme mit dem aktuellen Gewicht. US-Fachgesellschaften diskutieren diesen Bereich. Eine allgemeingültige Bezugsgröße ist nicht gesichert. Dies ist kein individuelles Mindestziel. '+link(external.glp[1],'Fachgesellschaften · Eiweiß beim Abnehmen');
- }else if(sport){
+ }else if(sport===1){
  if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab. '+link(external.sport[1],'DGE · Protein im Sport');
  }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
  else if(bmi>=25){ref=22*h*h;hi=lo=r*ref;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
- else {target.innerHTML=proteinBoard(w,a,goal===2);return}
- target.innerHTML=`<div class="fxHighlight"><span>Orientierung pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><p>${coef} g/kg × ${F(ref,1)} kg</p><p>${how}</p>${goal===2&&!sport?'<p>Mehr Eiweiß kann den Muskelaufbau beim Krafttraining unterstützen. Ein höheres Ziel hängt auch von deiner Körperzusammensetzung ab.</p>':''}${goal===3||goal===1?'<p>Sportbereiche werden nicht dazuaddiert.</p>':''}${fxLink('muskeln','Kraft und Versorgung erhalten')}</div>`;
+ else how=goal===2?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
+ const basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
+ const caption=`${basis} · ${coef} g/kg × ${fmt(ref)} kg`;
+ const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
+ target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25});
 });
 pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann der Körper neben Fett auch Muskelmasse verlieren. Wie du deine Muskeln beanspruchst und wie viel Eiweiß du aufnimmst, spielt dabei eine Rolle.',grid([
  ['Was kann ich heute tun?','Plane zu einer Mahlzeit eine Eiweißquelle ein, etwa Bohnen, Tofu, Joghurt oder Fisch. Überlege, wann ein Krafttraining in deine Woche passt. Fällt dir das Aufstehen vom Stuhl mit der Zeit leichter?'],
@@ -671,7 +733,7 @@ function dailyLinks(id){
  if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
  return '<p>Abgleich am 19.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
 }
-const oldSources={etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene'};
+const oldSources={preiswert:'dge mri ifeu vegan',naehrstoffquellen:'dge mri vegan milk',etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene'};
 for(const [id] of pageIndex){
  if(id==='autor'){
   $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';
@@ -682,7 +744,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=['fragen','leben'].includes(id)?'<p>Die Belege stehen direkt bei der jeweiligen Antwort.</p>':id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]||['atlas','start','quellen'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){

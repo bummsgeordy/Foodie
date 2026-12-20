@@ -1,0 +1,75 @@
+/* Quellen, Einkauf und Phasen folgen der gemeinsamen Lesebreite. */
+
+#contentStart .guideExample :is(.pickRow,.measureHeading,.guideLinks),.hJumps{
+ display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:1rem 0
+}
+#contentStart .guideExample .guideLinks{gap:.65rem 1.4rem}
+#contentStart .guideExample .measureHeading{justify-content:space-between;margin-bottom:0}
+#contentStart .guideExample .measureHeading>*{margin:0}
+#contentStart .guideExample .pickRow button,#contentStart .mealVariants button,#contentStart .phaseButton{
+ text-align:left;white-space:normal;line-height:1.35;min-width:0;min-height:44px;
+ font-size:.96rem;font-weight:600;background:white;color:var(--food-link);
+ padding:.55rem .8rem;border:1px solid #c7d5d6;border-radius:8px;
+}
+#contentStart .guideExample .pickRow button:hover,#contentStart .mealVariants button:hover,#contentStart .phaseButton:hover{border-color:var(--food-link)}
+#contentStart .guideExample :is(.pickRow,.mealVariants) button[aria-pressed=true]{
+ color:#fff;background:var(--food-link);border-color:var(--food-link)
+}
+.guideExample :is(.foodTips,.mealVariants,.daySettings){
+ display:grid;gap:.75rem 1.4rem;grid-template-columns:repeat(2,minmax(0,1fr))
+}
+#contentStart .guideExample .foodTips p{margin:0;max-width:none}
+.guideExample :is(.mealVariants,.daySettings){grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#contentStart .guideExample .mealVariants button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.6rem}
+#contentStart .mealVariants button span{font-size:.92em;font-weight:500;line-height:1.45}
+.daySettings label{display:flex;flex-direction:column;justify-content:space-between;gap:.3rem}
+.daySettings input{width:100%;margin:0}
+#dayFeedback,.phaseView [role=status]{background:#eef6f2;border-radius:9px;padding:.9rem 1rem;margin:1rem 0}
+#contentStart #dayFeedback p{margin:0}
+#contentStart #dayFeedback p+p{margin-top:.35rem}
+#dayFeedback b{font-size:1.35rem;color:#09564b}
+#contentStart .foodLine{
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) max-content minmax(6em,max-content);
+ gap:.25rem .8rem;padding:.5rem 0;border-bottom:1px solid #d5dfe1;
+ font-variant-numeric:tabular-nums;line-height:1.35
+}
+#contentStart .foodLine b{text-align:right}
+#contentStart .foodLine .nameBtn{
+ justify-self:start;display:block;width:auto;max-width:100%;white-space:normal;text-align:left;
+ min-width:0;overflow-wrap:anywhere;line-height:1.25;color:var(--food-link);padding:.25rem 0
+}
+.foodLine>i,.phaseButton>i{background:#e5eceb;display:block;height:.5rem;border-radius:.3rem}
+.foodLine>i{grid-column:1/-1;height:.28rem}
+.foodLine>i>i,.phaseButton>i>i{display:block;height:100%;background:#437e72;border-radius:inherit}
+#contentStart .phaseButton{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;gap:.3rem .6rem;margin:.5rem 0;font-variant-numeric:tabular-nums}
+#contentStart .phaseButton[aria-pressed=true]{border-color:#0f5a4f;background:#eef6f2}
+#contentStart .phaseButton :is(b,small){text-align:right;color:inherit;font-weight:600}
+#contentStart .phaseButton{grid-template-columns:minmax(0,1fr) clamp(6.6rem,30%,9rem)}
+#contentStart .phaseButton span{overflow-wrap:anywhere;hyphens:auto}
+#contentStart .phaseButton small{font-size:.88rem}
+#contentStart #hComplete{white-space:normal;overflow-wrap:anywhere;height:auto;flex:0 1 auto;min-width:0}
+#contentStart #ernaehrung .readBar{flex-wrap:wrap}
+#nutrientTable.allNutrients{overflow:visible;max-height:none}
+#nutrientTable.allNutrients h3{margin-top:1.3rem}
+#nutrientTable.allNutrients .flow{max-width:100%;overflow:auto}
+#contentStart .hJumps{gap:.45rem 1.1rem}
+#contentStart .hJumps button{padding:.3rem 0;min-height:40px}
+@media(min-width:840px){
+ #foodExamples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+}
+@media(max-width:720px){
+ .guideExample :is(.foodTips,.mealVariants){grid-template-columns:minmax(0,1fr)}
+ #contentStart .guideExample .mealVariants button{gap:.25rem}
+ .guideExample .daySettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .daySettings label:first-child{grid-column:1/-1}
+ #contentStart .guideExample .pickRow button{font-size:.91rem;padding:.45rem .55rem}
+}
+@media(max-width:520px){
+ #contentStart .foodLine{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem}
+ #contentStart .foodLine b{grid-column:2;grid-row:1/3}
+ #contentStart .foodLine>:nth-child(2){grid-column:1;font-size:.88rem}
+ #contentStart .phaseButton{padding:.55rem;font-size:.9rem}
+ #contentStart .phaseButton small{font-size:.8rem}
+}
+
+#daySummary:not(:empty){border-left:3px solid var(--food-link);padding:.5rem .85rem;font-weight:600;background:#eef6f2}

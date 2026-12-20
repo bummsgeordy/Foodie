@@ -71,6 +71,54 @@ for(const [id,p] of Object.entries(paths)){go(p,id);check(id)}
 for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':'start','#umwelt/kalender':'umwelt','#gerichte/spaghetti':'gerichte','#teller/tagesziel':'teller','#visualisierungen/proteinmix':'visualisierungen','#atlas/preise':'atlas'})){
  go(hash,id);assert.equal(w.location.pathname,new URL(root+paths[id]).pathname)
 }
+// Orientierung, Nährstoffquellen und Budget nutzen die konkreten Daten der Website.
+{
+ const shadow=$('orientation').shadowRoot;
+ go('#kapitel/ernaehrung/mikro','einstieg');
+ shadow.querySelector('[data-live="naehrstoffquellen"][data-from="ernaehrung/mikro"]').click();
+ assert.equal(current(),'naehrstoffquellen');
+ assert.equal($('foodFamilies').querySelector('[aria-pressed=true]').textContent,'Vitamine');
+ $('foodMetrics').querySelector('[data-metric="b12"]').click();
+ assert.match($('foodHeading').textContent,/B₁₂/);
+ $('foodFamilies').querySelector('[data-family="4"]').click();
+ const calcium=()=>$('foodExamples').querySelector('[data-info="38969"]').parentNode;
+ assert.match(calcium().textContent,/300 mg/);
+ $('foodScales').querySelector('[data-uniform="1"]').click();
+ assert.match(calcium().textContent,/120 mg/);
+ $('foodShow').click();
+ assert.equal($('foodExamples').children.length,119);
+ assert($('foodExamples').querySelector('[aria-label="Keine Angabe"]'));
+ for(const family of [...$('foodFamilies').children].map(el=>el.dataset.family)){
+  $('foodFamilies').querySelector('[data-family="'+family+'"]').click();
+  for(const metric of [...$('foodMetrics').children].map(el=>el.dataset.metric)){
+   $('foodMetrics').querySelector('[data-metric="'+metric+'"]').click();
+   assert($('foodExamples').children.length>=9);
+   assert($('foodExamples').querySelector('i i'));
+   check('foodExamples');
+  }
+ }
+ go(paths.preiswert,'preiswert');
+ assert.equal($('dayOptions').querySelectorAll('button').length,9);
+ assert.equal($('dayOptions').querySelectorAll('[aria-pressed=true]').length,3);
+ assert.match($('dayFeedback').textContent,/4,62 €.*1,38 € übrig.*1,00 kg CO₂e/s);
+ const selectMeal=(slot,item)=>$('dayOptions').querySelector('[data-daymeal="'+slot+'"][data-option="'+item+'"]').click();
+ selectMeal(1,2);
+ input('dayPersons',4);input('dayCount',3);input('dayMoney',2);
+ assert.match($('dayFeedback').textContent,/5,85 €.*3,85 € über dem Budget.*1,96 kg CO₂e.*70,24 €/s);
+ assert.equal($('dayBasket').querySelector('[data-info="41981"]').dataset.portion,'1320');
+ assert.equal($('dayBasket').querySelectorAll('[data-info="38746"]').length,1);
+ assert.equal($('dayBasket').querySelector('[data-info="38746"]').dataset.portion,'300');
+ input('dayCount',0);
+ assert.equal($('dayBasket').children.length,0);
+ input('dayCount',1);input('dayMoney',6);input('dayPersons',1);
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+  selectMeal(0,i);selectMeal(1,j);selectMeal(2,k);
+  assert.doesNotMatch($('dayFeedback').textContent,/–|offen|undefined|NaN|Infinity/);
+ }
+ for(let i=0;i<3;i++)selectMeal(i,0);
+ go('#kapitel/umwelt/wasser','einstieg');
+ assert.match(shadow.getElementById('pastaWasser').textContent,/1\.650.*1\.350/s);
+}
 // Die Produktmenge bezieht sich auf eine Portion, auch wenn gemeinsam gekocht wird.
 go(paths.etikett,'etikett');
 input('etAmount','10');
@@ -279,13 +327,30 @@ assert.equal(current(),'gesundheit');
 assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/gesundheit/grundlagen');
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
-assert.equal(guide.querySelectorAll('[data-tools="gewicht"] a').length,10);
+// Die Kapitelauswahl ist kürzer als der Gesamtkatalog und behält ihre Reihenfolge.
+const chapterTargets=key=>[...guide.querySelectorAll('[data-tools="'+key+'"] a')].map(a=>a.pathname.slice(new URL(root).pathname.length)+a.hash);
+assert.deepEqual(chapterTargets('makro'),[paths.ernaehrung,paths.atlas]);
+assert.deepEqual(chapterTargets('mikro'),[paths.visualisierungen+'#calcium']);
+assert.deepEqual(chapterTargets('protein'),[paths.bedarf,paths.vergleich,paths.visualisierungen+'#proteinrang','#zutaten']);
+assert(!chapterTargets('formen').includes(paths.fleisch));
+assert.deepEqual(chapterTargets('gewicht'),[paths.abnehmen,paths.abnehmen+'#beispiele',paths.abnehmen+'#bilanz',paths.muskeln,paths.halten]);
+assert.deepEqual(chapterTargets('wohlbefinden'),[paths.abnehmen+'#volumen',paths.abnehmen+'#faser']);
+assert.deepEqual(chapterTargets('diabetes'),[paths.abnehmen+'#portion',paths.abnehmen+'#faser']);
+assert.deepEqual(chapterTargets('khk'),[paths.wirkung,paths.wirkung+'#blutdruck',paths.visualisierungen+'#salz']);
+assert.deepEqual(chapterTargets('klima').slice(0,2),[paths.umwelt+'#chain',paths.visualisierungen+'#phasen']);
+assert.deepEqual(chapterTargets('arbeit'),['#folgen',paths.gesellschaft,paths.onehealth]);
+assert(chapterTargets('kosten').includes(paths.preiswert));
 for(const a of guide.querySelectorAll('[data-tools] a')){
  assert.equal(a.origin,w.location.origin);
  assert.equal(a.target,'',a.href);
 }
 guide.querySelector('[data-tools="gewicht"] a').click();
 assert.equal(current(),'abnehmen');
+assert.equal($('abnehmen').querySelector('h1').textContent,'Satt essen mit weniger Energie');
+$('weightIndex').querySelector('a').click();
+assert.equal(w.location.hash,'#beispiele');
+assert.equal($('wdScenarios').querySelectorAll('[data-wd-example]').length,4);
+go(paths.abnehmen+'#getraenk','abnehmen');
 assert.equal(w.location.hash,'#getraenk');
 assert.equal($('abnehmen').querySelector('h1').textContent,'Getränkerechner');
 assert.equal(guide.querySelector('#trail span').textContent,'Getränkerechner');
@@ -358,9 +423,9 @@ $('vxReset').click();
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu()[2].click();
-assert.equal(entries().length,31);
+assert.equal(entries().length,32);
 checkPreviews();
-assert.equal(new Set(itemKeys()).size,31);
+assert.equal(new Set(itemKeys()).size,32);
 const calculators=itemKeys();
 guide.querySelector('#mode').click();
 assert(guide.querySelector('#explore.compactList'));
@@ -368,7 +433,7 @@ assert.deepEqual(itemKeys(),calculators);
 guide.querySelector('#mode').click();
 menu().find(a=>a.dataset.route==='themen').click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,96);
+assert.equal(topics.size,93);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 // Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
 const routeKey=a=>a.pathname+a.hash;
@@ -462,15 +527,15 @@ guide.querySelector('#full .brand').click();
 assert.equal(w.location.href,root);
 go(paths.abnehmen,'abnehmen');
 assert($('abnehmen').querySelector('.wdGoal').nextElementSibling===$('weightIndex'));
-assert.equal($('weightIndex').querySelectorAll('a').length,8);
+assert.equal($('weightIndex').querySelectorAll('a').length,2);
 go(paths.abnehmen+'#brotzeit','abnehmen');
 $('abnehmen').querySelector('.healthLinks button').click();
 assert.equal(w.location.hash,'#bilanz');
 assert.equal($('wdUseDrink').checked,false);
 assert.equal($('wdUseBread').checked,true);
 assert.match($('wdDaily').textContent,/103 kcal/);
-assert.equal($('wdFactor').value,'0');
-assert.doesNotMatch($('wdTotals').textContent,/ kg/);
+assert.equal($('wdFactor').value,'7700');
+assert.match($('wdTotals').textContent,/ kg/);
 go(paths.abnehmen+'#portion','abnehmen');
 assert.equal($('giSelect').value,'6');
 $('giSelect').value='0';$('giSelect').onchange();
@@ -489,6 +554,18 @@ assert.equal(w.location.hash,'#bilanz');
 assert.match($('wdDaily').textContent,/241 kcal/);
 $('fxWeek').value='3';$('fxWeek').onchange();
 assert.match($('wdTotals').textContent,/724/);
+assert($('wdDrinkInline').contains($('wdDrinkSettings')));
+assert($('wdBreadInline').contains($('wdControls')));
+assert(!$('wdEditDrink').hidden&&!$('wdEditBread').hidden&&$('wdEditFiber').hidden);
+$('wdDrinkDays').value='1';$('wdDrinkDays').onchange();
+assert.equal($('fxWeek').value,'');
+assert.match($('wdWeekly').textContent,/446 kcal weniger/); // 138,6 + 3 × 102,6
+assert.match($('wdTotals').textContent,/0,06.*Fettgewebe/s);
+$('wdToModel').click();
+assert.equal(w.location.hash,'#fxCurve');
+assert(Math.abs(+$('modelInput').value-446.4/7)<.00001);
+go(paths.abnehmen+'#bilanz','abnehmen');
+$('fxWeek').value='3';$('fxWeek').onchange();
 go(paths.abnehmen+'#fxCurve','abnehmen');
 $('useWeek').click();
 assert(Math.abs(+$('modelInput').value-241.2*3/7)<.005);
@@ -702,8 +779,23 @@ assert.equal($('journeyPanel').hidden,false);
 assert.equal($('budgetFields').closest('[data-impact]').hidden,true);
 for(const slug of ['belag','phasen','belag']){
  go(paths.visualisierungen+'#'+slug,'visualisierungen');
- assert.equal($('vxToggle').hidden,slug==='belag');
- assert.equal($('vxToggle').getAttribute('aria-expanded'),String(slug==='belag'));
+ assert($('vxToggle').hidden);
+ assert.equal($('vxToggle').getAttribute('aria-expanded'),'true');
+ if(slug==='phasen'){
+  assert.equal($('vxFilters').querySelectorAll('select').length,0);
+  const impacts=()=>$('vxFilters').querySelectorAll('[data-vpick]');
+  assert.equal(impacts().length,7);
+  assert.match($('vxResult').textContent,/2\.867 kg CO₂e.*32,6 %.*936 kg CO₂e/s);
+  impacts()[1].click();
+  assert.match($('vxResult').textContent,/Wasserknappheit/);
+  assert.equal(impacts()[1].getAttribute('aria-pressed'),'true');
+  const phase=$('vxResult').querySelector('[data-cell="1"]');
+  phase.click();
+  assert.equal(phase.getAttribute('aria-pressed'),'true');
+  assert.equal($('phaseNote1').hidden,false);
+  assert.equal($('phaseNote0').hidden,true);
+  $('vxReset').click();
+ }
  if(slug==='belag'){
   assert.equal($('vxFilters').querySelectorAll('select').length,4);
   $('vxReset').click();
@@ -798,6 +890,33 @@ assert.equal(current(),'visualisierungen');
 assert.equal($('vxFilters').querySelector('[data-v=dish]').value,'2');
 assert.equal($('vxFilters').querySelector('[data-v=variant]').value,'1');
 assert($('vxToggle').hidden);
+// Im veganen Curry getrennt Jodsalz und Tomaten verändern. Der Variantenwechsel beginnt wieder mit dem Rezept.
+const pickGraph=(key,value)=>$('vxFilters').querySelector('[data-vpick="'+key+'"][value="'+value+'"]').click();
+const saltAmount=()=>d.querySelector('.vxSaltSummary b').textContent;
+const saltChange=key=>d.querySelector('[data-vamount="'+key+'"]').click();
+assert.equal($('vxFilters').querySelectorAll('select').length,0);
+assert.equal($('vxFilters').querySelectorAll('[data-vpick=dish]').length,5);
+assert.equal($('vxFilters').querySelectorAll('[data-vpick=variant]').length,3);
+assert.equal(saltAmount(),'1,15 g');
+assert.match(d.querySelector('[data-vsalt="0"]').textContent,/Jodsalz.*0,57 g/s);
+saltChange('zero');assert.equal(saltAmount(),'0,58 g');
+assert(d.querySelector('[data-vamount=minus]').disabled);
+d.querySelector('[data-vsalt="1"]').click();
+assert.match(d.querySelector('[data-vsalt="1"]').textContent,/Tomaten/);
+saltChange('minus');assert.equal(saltAmount(),'0,57 g');
+saltChange('plus');assert.equal(saltAmount(),'0,58 g');
+saltChange('zero');assert.equal(saltAmount(),'0,28 g');
+d.querySelector('[data-vsalt="0"]').click();
+saltChange('base');assert.equal(saltAmount(),'0,85 g');
+pickGraph('variant',0);pickGraph('variant',1);
+assert.equal(saltAmount(),'1,15 g');
+go(paths.visualisierungen+'#rezeptwechsel','visualisierungen');
+$('vxReset').click();
+assert.match(d.querySelector('.vxSwapTitle').textContent,/Spaghetti.*Omnivor → Vegan/);
+assert.match($('vxResult').textContent,/Omnivor 711 kcal.*Vegan 622 kcal/s);
+pickGraph('a',1);
+assert.match(d.querySelector('.vxSwapTitle').textContent,/Vegan → Omnivor/);
+$('vxReset').click();
 for(const slug of ['burger','spaghetti','curry','grill','bowl']){
  go(paths.gerichte+'#'+slug,'gerichte');
  const pictures=[...$('dishTabs').querySelectorAll('a img')];
@@ -830,6 +949,22 @@ for(const [i,p] of handouts.entries()){
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
+assert.deepEqual(['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining'].map(k=>$(k).value),['40','175','70','0','0','0']);
+assert.equal($('prCompareTitle').textContent,'Empfehlungen aus Deutschland, Europa und USA vergleichen');
+assert(!$('prCompareTitle').closest('details,[hidden]'));
+assert.match($('fxProtein').querySelector('.prPreferred').textContent,/USA.*84–112 g/);
+assert.match($('fxProtein').querySelector('.prOpinion').textContent,/persönliche Orientierung/);
+const checkEnergy=(pal,kcal)=>{
+ assert.equal($('prPal').textContent,'PAL '+pal);
+ assert.equal($('prDaily').textContent,'ca. '+kcal+' kcal');
+ assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
+};
+checkEnergy('1,4','2.320');
+input('fxSex',1);checkEnergy('1,4','1.980');
+input('fxActivity',2);checkEnergy('1,8','2.550');
+input('fxTraining',2);checkEnergy('2,1','2.970'); // 1,8 + 0,3
+input('fxSex',0);checkEnergy('2,1','3.480');
+input('fxActivity',0);input('fxTraining',0);checkEnergy('1,4','2.320');
 assert.equal($('bedarf').querySelectorAll('.fxSources h3').length,5);
 const independent=$('prExample').textContent;
 assert.match($('prExample').closest('article').textContent,/Deine Angaben oben fließen nicht ein/);
@@ -846,7 +981,7 @@ input('fxGoal',2);assert.match($('fxProtein').textContent,/Krafttraining/);
 input('fxTraining',1);assert.match($('fxProtein').textContent,/96–160 g/);
 input('fxTraining',0);input('fxGoal',0);input('fxMass',90);assert.equal(proteinValues().length,0);
 input('fxMass',70);input('fxHeight',175);
-$('fxRisk').checked=true;input('fxRisk');assert.equal(proteinValues().length,0);
+$('fxRisk').checked=true;input('fxRisk');assert.equal(proteinValues().length,0);assert(!$('prDaily'));
 $('fxRisk').checked=false;input('fxRisk');
 input('fxAge',65);assert.match($('fxProtein').textContent,/70 g/);
 input('fxAge',40);input('fxHeight',170);input('fxMass',110);input('fxGoal',3);assert.match($('fxProtein').textContent,/82–123 g/);
@@ -854,6 +989,53 @@ $('fxRisk').checked=true;input('fxRisk');assert.doesNotMatch($('fxProtein').text
 go(paths.abnehmen,'abnehmen');$('wdManual').click();input('wdOwn',200);assert.match($('weightEstimate').textContent,/4,2 kg/);assert.match($('weightEstimate').textContent,/7,9 kg/);assert.match($('wdTotals').textContent,/9,5/);
 $('wdUseBread').checked=true;$('wdAuto').click();$('fxWeek').value='1';$('fxWeek').onchange();assert.match($('wdDaily').textContent,/34 kcal/);
 $('wdFactor').value='0';$('wdFactor').onchange();assert.doesNotMatch($('wdTotals').textContent,/ kg/);
+// Dieselben Eingaben gelten in der Einzelansicht und in der bearbeitbaren Wochenbilanz.
+go(paths.abnehmen+'#getraenk','abnehmen');
+for(const [drink,ml,kcal] of [['mateZero',500,'5'],['colaZero',330,'0,66'],['cola',330,'139'],['mate',500,'100']]){
+ const card=d.querySelector('[data-wd-drink="'+drink+'"]');
+ card.click();assert.equal(card.getAttribute('aria-pressed'),'true');
+ assert.equal(+$('wdMl').value,ml);
+ assert.equal($('wdOutput').querySelector('strong').textContent,kcal+' kcal weniger pro Tag');
+ assert($('wdDrinkSource').querySelector('a[href^="https:"]'));
+}
+d.querySelector('[data-wd-ml="330"]').click();
+assert.match($('wdOutput').textContent,/66 kcal weniger pro Tag/);
+$('wdDrinkModel').click();
+assert.equal(w.location.hash,'#fxCurve');assert.equal(+$('modelInput').value,66);
+go(paths.abnehmen+'#beispiele','abnehmen');
+d.querySelector('[data-wd-example="2"]').click();
+assert.equal(w.location.hash,'#bilanz');
+assert.equal($('wdDrink').value,'coffee');assert.equal(+$('wdMl').value,200);
+assert.match($('wdWeekly').textContent,/924 kcal weniger/);
+assert.equal($('wdUseBread').checked,false);
+$('wdUseDrink').click();$('wdUseBread').click();
+input('wdSwap',30);assert.match($('wdWeekly').textContent,/359 kcal weniger/);
+$('wdUseBread').click();
+assert($('wdToModel').disabled);
+d.querySelector('#abnehmen .healthLinks a[href$="#faser"]').click();
+assert.equal(w.location.hash,'#faser');
+assert.equal(d.querySelectorAll('[data-fiber-pair]').length,11);
+assert.equal($('wdMeals').querySelectorAll('button svg').length,3);
+d.querySelector('[data-fiber-pair="1"]').click();
+d.querySelector('#wdFiberSize [data-scale="2"]').click();
+assert.match($('wdQuality').textContent,/8,7 g mehr Ballaststoffe.*6 kcal mehr/);
+d.querySelector('#abnehmen .healthLinks button').click();
+assert.equal(w.location.hash,'#bilanz');
+assert(!$('wdEditFiber').hidden&&$('wdToModel').disabled);
+assert.equal($('wdFiberAmount').value,'1.5');
+assert.match($('wdFiberLabel').textContent,/112,5 g Reis/);
+assert.match($('wdWeekly').textContent,/39 kcal mehr/); // 7 × 5,625 kcal, erst am Ende runden.
+count('wdFiberAmount','0.5');
+assert.match($('wdWeekly').textContent,/13 kcal mehr/);
+go(paths.abnehmen+'#faser','abnehmen');
+assert.match($('wdPairInfo').textContent,/37,5 g/);
+go(paths.abnehmen+'#bilanz','abnehmen');
+count('wdFiberPick',0);
+assert.equal($('wdPairScale').value,'1');
+assert.match($('wdWeekly').textContent,/21 kcal mehr/);
+d.querySelector('#abnehmen .healthLinks a[href$="#volumen"]').click();
+assert.equal(w.location.hash,'#volumen');
+assert(d.querySelector('#abnehmen .healthLinks a[href$="#bilanz"]'));
 go(paths.start+'#plotAxis','start');
 for(const option of $('scatterAxis').options){
  $('scatterAxis').value=option.value;
@@ -903,12 +1085,42 @@ for(const tab of ['pfAll','pfEnvironment']){
  $('pfMore').click();assert.equal(columns(),3);
 }
 go(paths.ernaehrung+'#heat','ernaehrung');
-const rowCount=$('nutrientTable').querySelectorAll('tbody tr').length;
-const heatButton=d.querySelector('.heatPanel .moreValues');
+// Der alte #heat-Link öffnet denselben Vergleich. Auch bei einer vorigen Auswahl startet er im Überblick.
+const columnsOf=el=>[...el.querySelectorAll('th[data-nutrient]')].map(h=>h.dataset.nutrient);
+const overview=['kh','p','fat','e','b','s'];
+const heatButton=$('hComplete');
+assert.equal($('hSet').value,'base');
+assert.deepEqual(columnsOf($('nutrientTable')),overview);
+assert.equal(heatButton.textContent,'Alles anzeigen');
+const rowKeys=table=>[...table.querySelectorAll('tbody [data-info]')].map(b=>b.dataset.info);
+const rowIds=rowKeys($('nutrientTable'));
+assert(rowIds.length>1);
 heatButton.click();assert.equal(heatButton.getAttribute('aria-expanded'),'true');
-assert.equal($('nutrientTable').querySelectorAll('tbody tr').length,rowCount);
+const blocks=[...$('nutrientTable').querySelectorAll('table')];
+assert.equal(blocks.length,6);
+assert.deepEqual(columnsOf(blocks[0]),overview);
+for(const block of blocks)assert.deepEqual(rowKeys(block),rowIds);
+const complete=columnsOf($('nutrientTable'));
+assert.equal(new Set(complete).size,complete.length);
+for(const k of ['kh','p','fat','e','f','s','sugar','b','fe','b12','c','water','cost'])assert(complete.includes(k),k);
 count('hSet','vit');assert.match($('heatExample').textContent,/Vitamin/);
-heatButton.click();
+assert.equal(heatButton.getAttribute('aria-expanded'),'false');
+assert.deepEqual(columnsOf($('nutrientTable')),['vitc','b2','fol','b12','vd']);
+heatButton.click();heatButton.click();
+assert.deepEqual(columnsOf($('nutrientTable')),['vitc','b2','fol','b12','vd']);
+count('hSet','cardio');assert.deepEqual(columnsOf($('nutrientTable')),['s','f','b','ala','fat','chol','sugar']);
+count('hSet','energy');assert.deepEqual(columnsOf($('nutrientTable')),['p','kh','sugar','fat','b','e']);
+go(paths.atlas+'#abschnitt-preise','atlas');
+assert.equal($('scope').value,'price');
+go(paths.atlas,'atlas');
+assert.equal($('scope').value,'all');
+const atlasKeys=[...$('head').querySelectorAll('[data-sort]')].map(b=>b.dataset.sort);
+assert.equal(atlasKeys.length,56);
+assert.deepEqual(atlasKeys.slice(1,7),overview);
+assert(!d.querySelector('#atlas .moreValues'));
+go(paths.umwelt+'#tabelle','umwelt');
+assert.deepEqual(columnsOf($('envTable')),['c','water','land','prim','rock']);
+assert(!d.querySelector('#allEco .moreValues'));
 go(paths.klein+'#curry','klein');
 $('fxMix').querySelector('[data-values]').click();
 input('fxBlend',25);
@@ -937,7 +1149,12 @@ for(const a of targets){
  if(onGuide)continue;
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
  if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
- else if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
+ else if(a.pathname.endsWith(paths.abnehmen)&&['#volumen','#getraenk','#brotzeit'].includes(a.hash)){
+  const trail=[...nav.querySelectorAll('#trail a')];
+  assert.equal(trail.at(-2).hash,topic,a.href);
+  assert.equal(trail.at(-1).pathname,a.pathname,a.href);
+  assert.equal(trail.at(-1).hash,'#bilanz',a.href);
+ }else if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
 }
 firstVisit.close();
 // Echte Verlaufseinträge statt direkter Hashwechsel. Auch zwei Besuche
@@ -1031,6 +1248,17 @@ firstVisit.close();
  one('#content [data-close]').click();
  enter(paths.mix+'?mischung=37919,100,38575,0');
  assert.deepEqual(mix(),['37919','100','38575','0']);
+ // Ein neuer Besuch beginnt im Überblick. Zurück stellt dagegen die frühere Wertgruppe und alle Tabellen wieder her.
+ enter(paths.ernaehrung);
+ change('#hSet','vit');by('hComplete').click();
+ assert.equal(by('hComplete').getAttribute('aria-expanded'),'true');
+ enter(paths.atlas);enter(paths.ernaehrung);
+ assert.deepEqual(fields('hSet'),['base']);
+ assert.equal(by('hComplete').getAttribute('aria-expanded'),'false');
+ await travel('back');await travel('back');
+ assert.deepEqual(fields('hSet'),['vit']);
+ assert.equal(by('hComplete').getAttribute('aria-expanded'),'true');
+ assert.equal(by('nutrientTable').querySelectorAll('table').length,6);
  visit.close();
  const invalid=openSite(root+paths.mix+'?mischung=99999,70,38575,30');
  assert(invalid.document.querySelector('#mix .selectedResult').hidden);
@@ -1039,6 +1267,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · 36 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · 38 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

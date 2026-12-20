@@ -11,7 +11,7 @@ for(const id of ['diet','group']){
  assert.match(html, /data-impact="kalender"><div id="calendar"[^>]*><label>Monat<select id="month"/);
  assert.match(html, /data-impact="tabelle" id="allEco">[^]*?<div id="envTable"/);
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
-assert.match(html,/<select id="wdFactor">[^]*?<option value="0" selected>/);
+assert.match(html,/<select id="wdFactor">[^]*?<option value="7700" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
 for (const name of ['Wie entsteht die Reihenfolge?', 'Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
  'Was bedeuten die fünf Werte?',
@@ -44,7 +44,7 @@ assert.doesNotMatch(html,/Pareto-Auswahl|Alle Pareto-Optionen|Überboten von|Dun
 assert.match(html,/Lieber selten/);
 assert.match(html,/Wenn du Fisch isst/);
 assert.equal(fs.readFileSync(__dirname+'/eiweissquellen.webp').toString('ascii',8,12),'WEBP');
-const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:0,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'base',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
+const defaultValues={wdProtein:37935,wdVeg:38205,wdSwap:60,wdPair:0,wdPairScale:1,wdPortion:75,wdKcal:42,wdMl:330,wdOwn:200,wdFactor:7700,wdDrink:"cola",dishBasis:'portion',dishPeople:1,dishMetric:'c',cutFood:0,diet:'veg',journey:'1',role:'haupt',viewP:'short',scatterAxis:'c',chainPick:'climate',ecoAxis:'water',freq:3,hBase:'m',hSet:'base',hGroup:'start',scope:'all',dailyP:80,dailyK:2000,target:20,domain:60,limit:10,scale:'log'};
 const els={};
 function element(id){
  return {id,value:defaultValues[id]??'',validity:{valid:true},setAttribute(){},addEventListener(){},showModal(){},close(){},insertAdjacentHTML(){},querySelectorAll(){return []},querySelector(){return element('stub')},get innerHTML(){return this.str||''},set innerHTML(s){this.str=String(s);for(const [,newID] of this.str.matchAll(/\bid="([^"]+)"/g))els[newID]=element(newID)}}
@@ -86,7 +86,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','alltag','start','ernaehrung','gesundheit','umwelt']);
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
  assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(routeNames.sort()));
- assert.equal(pageIndex.size,36);
+ assert.equal(pageIndex.size,38);
  // Das Kochbuch muss unabhängig von der Aufteilung auf Kochschritte exakt dieselben Mengen enthalten.
  const grams=rows=>Object.entries(rows.reduce((acc,[i,m])=>{acc[i]=(acc[i]||0)+m;return acc},{}))
    .map(([i,m])=>[i,Math.round(m*10000)]).sort();
@@ -125,7 +125,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   location.hash='#'+id;route();
   if(group[4])for(const [child] of group[4])assert.ok($('pageLinks').innerHTML.includes('#'+child));
  }
- console.log('Navigation mit sechs Hauptthemen, 36 Zielen und Abschnittslinks geprüft');
+ console.log('Navigation mit sechs Hauptthemen, 38 Zielen und Abschnittslinks geprüft');
  location.hash='#start';route();assert.equal($('pageLinks').hidden,false);
  showHomeDish('spaghetti');
  const valid=(n,v)=>{for(const k of ['out','why','controls','hint','more'])assert.ok(v[k]&&!/NaN|undefined|Infinity|\\[object Object\\]/.test(v[k]),n+' '+k+' '+v[k].slice(0,120))};
@@ -230,10 +230,20 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
     e.choose(key,value);valid(n,e.draw(n));
    }
   }
+  // Gleiche Abdeckung für die Schaltflächen, die bisherige Auswahlfelder ersetzen.
+  for(const [,value,key] of controls.matchAll(/value="([^"]+)" data-vpick="([^"]+)"/g)){
+   e.choose(key,value);valid(n,e.draw(n));
+  }
   delete e.cfg[n];
  }
  for(const i of [0,1,2,3,4])for(const j of [0,1,2])for(const basis of ['600','portion']){
   e.cfg[11]={dish:i,variant:j,basis,factor:0};valid(11,e.draw(11));
+  // Zwei unabhängig geänderte Mengen, verglichen mit der Summe aller Rezeptzutaten.
+  e.cfg[11]={dish:i,variant:j,basis,levels:{0:50,1:150}};
+  const adjusted=e.draw(11);valid(11,adjusted);
+  const salts=e.recipe(i,j,basis).fs.map(f=>calc(f,'s')??0).sort((a,b)=>b-a);
+  const sum=salts.reduce((a,b)=>a+b,0)-salts[0]/2+salts[1]/2;
+  assert.ok(adjusted.out.split('vxSaltKey')[0].includes('<b>'+F(sum,2)+' g</b>'),[i,j,basis,sum].join(' · '));
   e.cfg[12]={dish:i,a:j,b:(j+1)%3,basis};valid(12,e.draw(12));
  }
  for(const first of portionGroups.beil.ids)for(const second of portionGroups.trocken.ids)for(const x of [0,44,100]){
@@ -284,8 +294,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.doesNotMatch(figure,/NaN|undefined|Infinity/);
  }
  assert.match($('wdDaily').innerHTML,/241 kcal weniger/);
- assert.doesNotMatch($('wdTotals').innerHTML,/ kg/);
- $('wdFactor').value=7700;$('wdFactor').onchange();
+ assert.match($('wdTotals').innerHTML,/ kg/);
  assert.ok($('wdTotals').innerHTML.includes(F(241.2*365,0)));
  assert.match($('wdTotals').innerHTML,/0,22/);
  assert.match($('wdTiny').innerHTML,/0,94 kg Fettgewebe/);
@@ -382,6 +391,15 @@ assert.ok(!pareto(listRole('brot'),w,true).valid.some(x=>x.f.proxy));
 assert.equal(pareto(v,[0,0,0,0,0,1],false).valid.length,0);
 for(const k of Object.keys(chainData)){$('chainPick').value=k;chain();assert.ok(!$('stages').innerHTML.includes('NaN'))}
 for(const s of Object.keys(hSets)){$('hSet').value=s;$('hGroup').value='all';heat();assert.ok(!/NaN|undefined/.test($('nutrientTable').innerHTML))}
+// Für alle 119 Lebensmittel alle Felder genau einmal, auch die Umweltwerte.
+$('hComplete').onclick();
+assert.equal(($('nutrientTable').innerHTML.match(/<tbody>/g)||[]).length,allGroups.length);
+assert.equal(($('nutrientTable').innerHTML.match(/<th scope="row">/g)||[]).length,119*allGroups.length);
+const allFields=allGroups.flatMap(([,ks])=>ks);
+assert.equal(new Set(allFields).size,allFields.length);
+for(const k of [...Object.values(hSets).flatMap(([,ks])=>ks),'cost',...ecoKeys])assert.ok(allFields.includes(k),k);
+assert.doesNotMatch($('nutrientTable').innerHTML,/NaN|undefined|Infinity/);
+$('hComplete').onclick();
 for(let k of ['b','c','e','s','cost']){$('scatterAxis').value=k;drawHome();assert.ok(!/NaN|undefined/.test($('bubble').innerHTML))}
 // Einheiten und persönliche Portionen über mehrere Ansichten hinweg.
 setW('Klima');assert.ok($('compactChoice').innerHTML.includes('Tempeh'));

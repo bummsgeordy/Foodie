@@ -32,12 +32,17 @@ const gruppen={
   [
    "protein",
    "Eiweiß",
-   "Bedarf & Proteinmix",
+   "Bedarf & Eiweißquellen",
    [
     [
      "bedarf",
      "Wie viel Eiweiß brauche ich?",
-     "Alter, Gewicht und Aktivität eingeben und die Berechnung nachvollziehen."
+     "Eiweiß und Energiebedarf abschätzen und die Empfehlungen aus Deutschland, Europa und den USA vergleichen."
+    ],
+    [
+     "vergleich",
+     "Gleich viel Eiweiß",
+     "Für ein Eiweißziel Portionsgröße und Kalorien vergleichen."
     ],
     [
      "@proteinmix",
@@ -55,11 +60,6 @@ const gruppen={
      "Die Bezugsgröße wechseln und die Reihenfolge vergleichen."
     ],
     [
-     "vergleich",
-     "Gleich viel Eiweiß",
-     "Für ein Eiweißziel Portionsgröße und Kalorien vergleichen."
-    ],
-    [
      "mix",
      "Eiweißqualität verstehen",
      "Nachlesen, wie sich verschiedene Eiweißquellen ergänzen."
@@ -75,11 +75,6 @@ const gruppen={
      "@calcium",
      "Milch und Pflanzendrinks",
      "Den Calciumgehalt für gleich große Gläser vergleichen."
-    ],
-    [
-     "ersatz/hafer",
-     "Was ändert sich mit Haferdrink?",
-     "Unter anderem Jod, Calcium und Vitamin B₁₂ nebeneinander ansehen."
     ],
     [
      "ersatz",
@@ -128,6 +123,11 @@ const gruppen={
      "Die Beispiele im Vergleich je 100 g. Wähle auch Vitamine oder Mineralstoffe."
     ],
     [
+     "naehrstoffquellen",
+     "Gute Nährstoffquellen",
+     "Was steckt in Vollkornbrot, Hülsenfrüchten oder Joghurt? Finde passende Lebensmittel und vergleiche konkrete Portionen."
+    ],
+    [
      "gesundheit",
      "Gesunde Ernährung im Alltag",
      "Empfehlungen für Herz, Knochen und Verdauung mit den zugehörigen Studien."
@@ -147,7 +147,7 @@ const gruppen={
     [
      "abnehmen/faser",
      "Ballaststoffe pro Portion",
-     "Zum Beispiel Reis und Vollkornnudeln bei gleicher Menge vergleichen."
+     "Frühstück, Mittagessen und Abendessen nach dem Ballaststoffgehalt vergleichen."
     ],
     [
      "beratung",
@@ -169,7 +169,7 @@ const gruppen={
     [
      "abnehmen/bilanz",
      "Wochenbilanz",
-     "Wähle die Änderungen und die Tage pro Woche. Vergleiche den Tagesdurchschnitt."
+     "Getränke, Brotzeit und Beilagen zusammenstellen und die Energieänderung für die Woche ablesen."
     ],
     [
      "abnehmen/brotzeit",
@@ -211,7 +211,7 @@ const gruppen={
     [
      "abnehmen/faser",
      "Ballaststoffe pro Portion",
-     "Den Ballaststoffgehalt verschiedener Beilagen gegenüberstellen."
+     "Frühstück, Mittagessen und Abendessen nach dem Ballaststoffgehalt vergleichen."
     ],
     [
      "beratung",
@@ -233,7 +233,7 @@ const gruppen={
     [
      "@salz",
      "Wo steckt das Salz?",
-     "Die Menge einer Zutat ändern und ihren Salzanteil am Gericht ablesen."
+     "Sieh auf einen Blick, wie viel Salz jede Zutat zum Gericht beiträgt."
     ],
     [
      "wirkung/blutdruck",
@@ -257,7 +257,7 @@ const gruppen={
     [
      "@phasen",
      "Wo entsteht die Belastung?",
-     "Die einzelnen Schritte vom Anbau bis zum Verzehr ansehen."
+     "Vom Pflanzenbau bis zur Küche. Wo fallen Emissionen an, wo zählt Wasser besonders?"
     ],
     [
      "@flaechen",
@@ -305,13 +305,13 @@ const gruppen={
    [
     [
      "gesellschaft",
-     "Wer steckt hinter dem Einkauf?",
-     "Welche Fragen helfen beim Blick auf Lieferketten und Tierwohl?"
+     "Herstellung und Tierwohl – worauf muss ich achten?",
+     "Welche Fragen und Siegel helfen beim Einkauf?"
     ],
     [
      "onehealth",
-     "Was verbindet unseren Teller mit One Health?",
-     "An Beispielen erfahren, was „One Health“ bedeutet."
+     "Gesundheit von Menschen, Tieren, Pflanzen und Lebensräumen",
+     "Wie alles zusammenhängt. Das Konzept One Health erklärt."
     ]
    ]
   ],
@@ -320,6 +320,11 @@ const gruppen={
    "Kosten",
    "Preise im Vergleich",
    [
+    [
+     "preiswert",
+     "Ausgewogen und günstig planen",
+     "Stelle Mahlzeiten zusammen und vergleiche Kosten, Nährwerte und Klimabilanz mit deinem Budget."
+    ],
     [
      "@preis-protein",
      "Eiweiß fürs Geld",
@@ -344,7 +349,11 @@ const gruppen={
    "Rezepte",
    "Kochmodus & Zutaten",
    [
-    ["kochbuch","Rezepte","Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."],
+    [
+     "kochbuch",
+     "Rezepte",
+     "Zutaten im Ablauf verfolgen, Nährwerte, Kosten und Klima pro Portion sehen und mit Timern kochen."
+    ],
     [
      "@mahlzeiten",
      "15 Rezeptvarianten",
@@ -363,7 +372,7 @@ const gruppen={
     [
      "@salz",
      "Salz je Zutat",
-     "Verändere die Menge einer Zutat und sieh, wie viel Salz die Portion enthält."
+     "Sieh auf einen Blick, wie viel Salz jede Zutat zum Gericht beiträgt."
     ],
     [
      "kochen",
@@ -441,7 +450,11 @@ const gruppen={
    "Einkauf",
    "Etiketten & Preise",
    [
-    ["etikett","Nährwerte und Zutaten verstehen","Packungen vergleichen und für deine Portion ausrechnen, was sie zu deiner Ernährung beiträgt."],
+    [
+     "etikett",
+     "Nährwerte und Zutaten verstehen",
+     "Packungen vergleichen und für deine Portion ausrechnen, was sie zu deiner Ernährung beiträgt."
+    ],
     [
      "budget",
      "Wochenbudget planen",

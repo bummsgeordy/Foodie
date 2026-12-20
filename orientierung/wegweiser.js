@@ -149,12 +149,14 @@ const amounts=(d,t)=>mixture(d.index,t).now;
 const total=(rows,key)=>rows.reduce((s,[id,m])=>s+foods[id][key]*m/100,0);
 const lab={b:'Ballaststoffe',p:'Eiweiß',f:'Gesättigte Fette',ca:'Calcium',c:'Treibhausgase',water:'Wasserknappheit'};
 function bars(d,active,keys=d.keys,short=false){
- const steps=short?[0,1]:[0,.5,1],words=short?['Gouda','Hummus']:['Bisher','Hälfte','Ganz'];
+ const pasta=d===dishes.bolognese;
+ const steps=short?[0,1]:[0,.5,1],words=short?(pasta?['Rinderhack','Sojagranulat']:['Gouda','Hummus']):['Bisher','Hälfte','Ganz'];
  const unit={ca:'mg',water:'l-Äq.',c:'g CO₂e'};
  const attr=j=>steps[j]===active?' class="active"':'';
- return '<table aria-label="Vergleich der ausgetauschten Zutaten"><thead><tr><th scope="col">'+(short?'Brotbelag':'Tausch')+'</th>'+words.map((w,j)=>'<th scope="col"'+attr(j)+'>'+w+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>{
+ return '<table aria-label="Vergleich der ausgetauschten Zutaten"><thead><tr><th scope="col">'+(short?(pasta?'Bolognese':'Brotbelag'):'Tausch')+'</th>'+words.map((w,j)=>'<th scope="col"'+attr(j)+'>'+w+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>{
   if([foods[d.a][k],foods[d.b][k]].some(n=>!Number.isFinite(n)))return '<tr><th scope="row">'+lab[k]+'</th><td colspan="'+steps.length+'">Keine vollständigen Vergleichsdaten</td></tr>';
-  const x=d.m*foods[d.a][k],y=d.n*foods[d.b][k],max=Math.max(x,y);
+  const factor=pasta&&k==='water'?1/1000:1; // ifeu pro kg, AGRIBALYSE in m³-Äq. pro kg
+  const x=d.m*foods[d.a][k]*factor,y=d.n*foods[d.b][k]*factor,max=Math.max(x,y);
   return '<tr class="'+(k==='c'?'eco boundary':k==='water'?'eco':'')+'"><th scope="row">'+lab[k]+'<span class="reading" aria-hidden="true">'+(unit[k]||'g')+'</span></th>'+steps.map((t,j)=>{
    const z=x*(1-t)+y*t;
    // kg CO₂e/kg und m³-Äq./kg ergeben bei Gramm direkt g CO₂e und Liter-Äq.
@@ -186,6 +188,7 @@ function basics(){
  }
  for(const button of $('makrobild').querySelectorAll('button'))button.onclick=()=>renderEnergy(button.dataset.basis);
  renderEnergy('energy');
+ $('pastaWasser').innerHTML='<h3>Welche Einlage kommt in die Spaghetti Bolognese?</h3>'+bars(dishes.bolognese,null,['c','water'],true)+'<figcaption>Pro Portion werden 110 g rohes Rinderhack mit 45 g trockenem Sojagranulat verglichen. Nur die beiden Einlagen zählen. Modell für Deutschland, ifeu.</figcaption>';
  $('belagbild').innerHTML='<h3>Wie unterscheiden sich zwei Brotbeläge?</h3>'+bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
 }
 let selected,ratio;
@@ -598,6 +601,7 @@ function detailPage(id,part){
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
  if(chapter&&id!=='kochbuch')parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
+ if(id==='abnehmen'&&['brotzeit','getraenk','volumen'].includes(part))parents.push(['abnehmen/bilanz','Wochenbilanz',true]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
  if(id==='abnehmen')katalog.weightView(part);
  if(id==='wirkung'){
@@ -672,6 +676,8 @@ window.foodReading=hash=>{
  if(id==='portionen')state.profile={pfEco,pfFull,pfSort,pfDirection};
  if(id==='vergleich')state.lines=curveOn.slice();
  if(id==='atlas')state.atlas={tab,sort,desc,page,spot};
+ if(id==='ernaehrung')state.heatExpanded=heatExpanded;
+ if(id==='preiswert'||id==='naehrstoffquellen')state.guideSelection=window.guideSelection(id);
  if(id==='preise')state.limit=priceLimit;
  if(id==='abnehmen')state.weight=weightPage.snapshot();
  if(id==='umwelt')state.point=selectedE;

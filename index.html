@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=1f37082477"><script defer src="foodie.js?v=1f37082477"></script><style id="staticStart">*{box-sizing:border-box}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foodie · Startseite</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><link rel="stylesheet" href="foodie.css?v=a69a07719a"><script defer src="foodie.js?v=a69a07719a"></script><style id="staticStart">*{box-sizing:border-box}
 body{--ink:#1c2731;--body:#28333c;--green:#10594d;--line:#e1e5e9;--muted:#53606b;--pale:#f5f7f9;--head:66px}
 body{margin:0;background:#fff;color:var(--body);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 [hidden]{display:none!important}
@@ -262,6 +262,15 @@ footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:
 .footerNav a[aria-current]{color:var(--green);text-decoration:underline}
 #listBack{width:fit-content;margin:0 0 12px;font-size:.92rem}
 #listBack a{text-decoration:none}
+
+/* Fließtext, Überschriften, Abbildungen und Werkzeuge teilen die Kapitelbreite. */
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"],[data-view="alltag"]){max-width:none;min-width:0}
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"],[data-view="alltag"]) :is(p,dl,dd,h2,h3){max-width:none;overflow-wrap:anywhere;hyphens:auto}
+article[data-view] :is(.lead>div,.tools a>span){min-width:0}
+.tools a{overflow-wrap:anywhere;hyphens:auto}
+#pastaWasser{margin-top:20px}
+#pastaWasser td i{display:block}
+#pastaWasser .reading{display:block}
 /* Gemeinsame Kopfzeile. Die Hauptnavigation wird in karte.css an die Breite angepasst. */
 header.flat :is(.chapters,.subnav){display:none}
 header>nav:first-child{min-height:54px}

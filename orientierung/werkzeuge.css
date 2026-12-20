@@ -282,7 +282,7 @@ body.hasGuide #pageFrame,body:has(.staticNav) #contentStart{
 }
 body.hasGuide #contentStart{max-width:none}
 body.hasGuide #contentStart>section{padding-top:var(--food-top)}
-#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden])))){max-width:82ch;margin-inline:auto}
+#contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden]),#homeWhy:not([hidden])))){max-width:82ch;margin-inline:auto}
 body #contentStart>section h1,body #contentStart #everydayTitle,body #contentStart #dIntro h1{
  font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
  color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px

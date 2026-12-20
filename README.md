@@ -17,7 +17,7 @@ Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Ge
 
 Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen) führt „Grundlagen“ zur Energiebilanz und zu Beispielen für gute Nährstoffquellen. Die zugehörige Tabelle öffnet mit zwölf Lebensmitteln je 100 g. Unter „Vitamine“ stehen Paprika und Linsen an erster Stelle, unter „Mineralstoffe“ zwei Sojadrinks mit und ohne Anreicherung.
 
-Die 36 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+Die 38 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
 ## Vom Etikett zum Rezept
 
@@ -41,7 +41,10 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 
 - [19 interaktive Grafiken im Grafikmodul](https://foodie.engert.me/vergleichen-grafiken.html) · Filtere die Vorschauen nach Thema und öffne eine Grafik per Klick auf Bild oder Titel. Auf dem Handy öffnet „Auswahl und Einstellungen“ die Einstellungen. Probiere den [Preis-Protein-Vergleich](https://foodie.engert.me/vergleichen-grafiken.html#preis-protein), die [15 Rezeptvarianten](https://foodie.engert.me/vergleichen-grafiken.html#mahlzeiten) oder den [Aminosäuren-Mix](https://foodie.engert.me/vergleichen-grafiken.html#proteinmix). [Was ist dir wichtig?](https://foodie.engert.me/vergleichen-grafiken.html#prioritaeten) startet bei den Hauptzutaten mit 100 g und zeigt zusätzlich Protein je 100 kcal. Einstellungen bleiben bis zum Neuladen im Tab. Der Link öffnet die gewählte Grafik mit ihren Startwerten.
 - [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit) · Sättigung, Abnehmen, Typ-2-Diabetes und Herzgesundheit. [Portionen vergleichen](https://foodie.engert.me/abnehmen.html#portion), [Tagesmenüs ansehen](https://foodie.engert.me/abnehmen.html#volumen) oder [Studien zu KHK und Blutdruck einordnen](https://foodie.engert.me/grundlagen-wirkung.html).
-- [Gewichtsabnahme](https://foodie.engert.me/abnehmen.html) · Die [Wochenbilanz](https://foodie.engert.me/abnehmen.html#bilanz) kombiniert Getränke, Brotzeit und Beilagen oder rechnet mit einem eigenen Tagesdurchschnitt. Die Anzeige startet in Kilokalorien. Das [Gewichtsmodell](https://foodie.engert.me/abnehmen.html#fxCurve) ist ein getrenntes Rechenbeispiel für Gruppen und erlaubt keine persönliche Vorhersage.
+- [Gute Nährstoffquellen](https://foodie.engert.me/gesundheit-naehrstoffquellen.html) · Kohlenhydrate, Eiweiß, Fette, Vitamine und Mineralstoffe anhand von Beispielportionen und gleichen Bezugsgrößen einordnen. Über die Namen kommst du zum Datenblatt des Lebensmittels.
+- [Eiweiß und Energiebedarf](https://foodie.engert.me/grundlagen-eiweiss.html) · Referenzwerte vergleichen und den Energieverbrauch abhängig von Alter, Gewicht, Geschlecht und Aktivität abschätzen.
+- [Ausgewogen und günstig planen](https://foodie.engert.me/umwelt-preiswert.html) · Drei Mahlzeiten zusammenstellen, Tagesbudget und Klimabilanz vergleichen und die Zutatenliste für mehrere Personen und Tage berechnen.
+- [Gewichtsabnahme](https://foodie.engert.me/abnehmen.html) · Die [Wochenbilanz](https://foodie.engert.me/abnehmen.html#bilanz) kombiniert Getränke, Brotzeit und Ballaststoffquellen mit je eigener Wochenhäufigkeit. Alternativ lässt sich ein eigener Tagesdurchschnitt eingeben. Die Anzeige startet mit Kilokalorien und dem Energieäquivalent in Fettgewebe. Das [Gewichtsmodell](https://foodie.engert.me/abnehmen.html#fxCurve) ist ein getrenntes Rechenbeispiel für Gruppen und erlaubt keine persönliche Vorhersage.
 
 ## Gleiche Portion oder gleiche Proteinmenge?
 

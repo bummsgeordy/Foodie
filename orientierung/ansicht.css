@@ -261,3 +261,12 @@ footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:
 .footerNav a[aria-current]{color:var(--green);text-decoration:underline}
 #listBack{width:fit-content;margin:0 0 12px;font-size:.92rem}
 #listBack a{text-decoration:none}
+
+/* Fließtext, Überschriften, Abbildungen und Werkzeuge teilen die Kapitelbreite. */
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"],[data-view="alltag"]){max-width:none;min-width:0}
+article:is([data-view="ernaehrung"],[data-view="gesundheit"],[data-view="umwelt"],[data-view="alltag"]) :is(p,dl,dd,h2,h3){max-width:none;overflow-wrap:anywhere;hyphens:auto}
+article[data-view] :is(.lead>div,.tools a>span){min-width:0}
+.tools a{overflow-wrap:anywhere;hyphens:auto}
+#pastaWasser{margin-top:20px}
+#pastaWasser td i{display:block}
+#pastaWasser .reading{display:block}
