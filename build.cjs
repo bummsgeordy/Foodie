@@ -1,6 +1,8 @@
 // npm ci && npm run build
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),qr=require('qrcode'),crypto=require('node:crypto');
 const paths=require('./wege.json');
+const recipePaths=require('./src/kueche/adressen.json');
+const recipeAssets=Object.values(recipePaths).map(dir=>dir+'gericht.svg');
 process.chdir(__dirname);
 const read=p=>fs.readFileSync(p,'utf8'),put=(p,s)=>fs.writeFileSync(p,s);
 const domain=read('CNAME').trim();
@@ -23,6 +25,7 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace("history.replaceState(null,'','#preise')","rememberURL(pageState(),urlOf('#preise'))")
  .replace("if(link.hash===hash)","if(hashOf(link)===hash)")
  .replace("function route(){","function route(){\n updateAddress();")
+ .replace("return 'bilder/'","return homeURL.href+'bilder/'")
  .replace("src='portionen-'","src=homeURL.href+'portionen-'")
  .replace('src="brotzeit.webp"', 'src="${homeURL.href}brotzeit.webp"')
  .replace('src="qr-', 'src="${homeURL.href}qr-')
@@ -47,7 +50,7 @@ const fallback=document.getElementById('foodieReading');
 const initialStyle=document.getElementById('staticStart');
 try{
  const paths=${JSON.stringify(paths)},publicURL=${JSON.stringify(publicURL)};
- ${read('router.js')}
+ ${read('router.js').replace('/* Rezeptadressen */',()=>JSON.stringify(recipePaths))}
 ${read('src/antwort/titel.js')}
  startupPhase=2;
  document.getElementById('foodieApp')?.remove();
@@ -77,17 +80,22 @@ put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
 const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
 const site='http://localhost:7123'+base.pathname;
 const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function sharePreview(title,desc,canonical){
+const integrity='sha384-'+crypto.createHash('sha384').update(bundle).digest('base64');
+function sharePreview(title,desc,canonical,recipe){
  const caption=canonical===publicURL?'Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title.replace(/^Foodie · | · Foodie$/g,'');
  const metadata={
   type:'website',locale:'de_DE',site_name:'Foodie',url:canonical,title:caption,description:desc,
   image:publicURL+'bilder/foodie-vorschau.jpg','image:type':'image/jpeg',
   'image:width':'1942','image:height':'810','image:alt':'Foodie: Bunter Schriftzug mit Blättern, Tomate, Orange und Kirsche.'
  };
+ if(recipe)Object.assign(metadata,{
+  image:canonical+'gericht.svg','image:type':'image/svg+xml','image:width':'1200','image:height':'900',
+  'image:alt':'Illustration · '+recipe.name
+ });
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
 }
-const head=(lead,title,desc,canonical,inline=false)=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical)+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+(inline?'':'<script defer src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+const head=(lead,title,desc,canonical,inline=false,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+(inline?'':'<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
 // Auf einem direkt aufgerufenen Werkzeug kann die externe Programmdatei fehlen.
 // In diesem Fall führt ein normaler Link zur vollständigen Einstiegsseite.
 // Es gibt keine automatische Weiterleitung und keine weiteren Ladeversuche.
@@ -96,7 +104,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const root=document.getElementById('foodieReading');
  if(!root)return;
  for(const link of root.querySelectorAll('a[data-open]')){
-  const target=new URL('./',location.href);
+  const target=new URL(root.dataset.home||'./',location.href);
   if(link.hidden){
    target.search=location.search;
    const part=location.hash.slice(1).replace(/^abschnitt-/,'');
@@ -108,6 +116,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>`;
 async function run(){
+ const pages=[...Object.entries(paths),...kitchen.recipes.map(r=>['kochbuch',recipePaths[r.id],r])];
 
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
  const {window}=dom,{document,history}=window;
@@ -131,11 +140,11 @@ async function run(){
  picker.selectedIndex=0;
  picker.dispatchEvent(new window.Event('input',{bubbles:true}));
  const page={evaluate:async(fn,props)=>{await Promise.resolve();return fn(props)}};
- for(const [id,p] of Object.entries(paths)){
+ for(const [id,p,recipe] of pages){
  if(errors.length)throw Error('Fehler beim Start');
  if(p)await page.evaluate(p=>{history.pushState(null,'',p);window.dispatchEvent(new window.PopStateEvent('popstate'))},site+p);
- const lead='';
- const {body,title,desc}=await page.evaluate(({id,site,lead})=>{
+ const lead=recipe?'../../':'';
+ const {body,title,desc,schema}=await page.evaluate(({id,site,lead})=>{
  const el=document.querySelector('main>section:not([hidden])');
  if(el?.id!==id||!el.querySelector('h1'))throw Error('Abschnitt fehlt: '+id+' / '+el?.id);
  const copy=el.cloneNode(true);
@@ -154,6 +163,7 @@ async function run(){
  }else{
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
+  if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
   copy.querySelectorAll('[hidden],.rememberBox,dialog,script').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
   for(const button of copy.querySelectorAll('#profiles button')){
@@ -165,22 +175,39 @@ async function run(){
   root.innerHTML='<div class="staticNav">'+nav.querySelector('nav').outerHTML+'</div><main id="contentStart">'+copy.outerHTML+'</main><div class="staticFooter">'+footer.outerHTML+'</div>';
  }
  require('./src/app/reading.cjs')({root,view,site,paths,id});
- const retry=id==='einstieg'?'':' <a hidden data-open="'+id+'">Interaktive Ansicht öffnen →</a>';
+ if(recipe){
+  root.dataset.home=lead;
+  // Auf tieferen Pfaden Links ausdrücklich auf das Projektverzeichnis beziehen.
+  // Ein globales <base> würde lokale SVG- und Sprungziele verändern.
+  for(const a of root.querySelectorAll('a[href]')){
+   const href=a.getAttribute('href');
+   if(!href.startsWith('#'))a.href=new URL(href,site);
+  }
+ }
+ const retry=id==='einstieg'?'':' <a hidden data-open="'+(recipe?'kochbuch/'+recipe.id:id)+'">Interaktive Ansicht öffnen →</a>';
  root.querySelector('main').insertAdjacentHTML('afterbegin','<aside class="readStatus"><strong>Leseansicht</strong> · <span>Rechner und Kochmodus sind noch nicht aktiv.</span>'+retry+'<noscript> JavaScript ist deaktiviert.</noscript></aside>');
- const body=root.outerHTML.replaceAll(site,'./').replace(/[ \t]+\n/g,"\n");
- return {body,title:document.title,desc:document.querySelector('meta[name=description]').content};
+ const body=root.outerHTML.replaceAll(site,lead||'./').replace(/[ \t]+\n/g,"\n");
+ const tag=document.getElementById('foodieSchema');
+ const schema=tag?.outerHTML||'';
+ if((id==='kochbuch')!==!!tag)throw Error('Strukturierte Daten fehlen oder sind falsch zugeordnet: '+p);
+ if(recipe&&JSON.parse(tag.textContent).url!==publicURL+p)throw Error('Rezeptadresse stimmt nicht: '+p);
+ return {body,schema,title:document.title,desc:document.querySelector('meta[name=description]').content};
  },{id,site,lead});
  if(/NaN|\[object Object\]|undefined|localhost:7123/.test(body))throw Error('Ungültiger Inhalt '+id+': '+body.match(/.{0,50}(NaN|\[object Object\]|undefined|localhost:7123).{0,55}/)?.[0]);
 
- const opening=head(lead,title,desc,publicURL+p,!p);
+ const opening=head(lead,title,desc,publicURL+p,!p,recipe,schema);
+ if(recipe){
+  fs.mkdirSync(p,{recursive:true});
+  put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
+ }
  const startCSS=guideStyle.replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
  const program=p?readingLinks:'<script id="foodieApp">'+bundle+'</script>';
- put(p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+program+'</body></html>\n');
+ put(recipe?p+'index.html':p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+program+'</body></html>\n');
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}
- put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.values(paths).map(p=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
+ put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(([,p])=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
  put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+publicURL+'sitemap.xml\n');
  // GitHub leitet alte Links bereits um. Auch versehentlich übernommene
  // Projektpfade auf der neuen Domain erreichen nur bekannte lokale Ziele.
@@ -202,7 +229,7 @@ if(oldPath){
 </script></head><body><main class="wrap"><h1>Seite nicht gefunden</h1>
 <p>Auf der Startseite kannst du unter „Alle Themen“ nach einem Stichwort suchen.</p>
 <a href="${publicURL}">Zur Foodie-Startseite</a></main></body></html>\n`);
- require('./src/app/build.cjs')(paths,rev);
- console.log(Object.keys(paths).length+' Seiten generiert.');
+ require('./src/app/build.cjs')(paths,rev,recipePaths,recipeAssets);
+ console.log(pages.length+' Seiten generiert, davon '+kitchen.recipes.length+' Rezepte.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -2702,6 +2702,18 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-template li+li{margin-top:.5rem}
 @media print{#kitchen #kb-readProof{display:none}}
 
+/* Die Abbildung des Grundrezepts steht neben dem Kurztext und auf seiner Karte. */
+#kitchen #kb-intro img.art{flex:none;width:clamp(72px,18vw,112px);height:auto;border-radius:12px}
+#kitchen .kbCard img.art{border-radius:8px}
+#kitchen #kb-intro{max-width:76ch}
+#kitchen #kb-intro span{min-width:0}
+#foodieReading #kitchen .readingFacts{display:grid;grid-template-columns:1fr auto;gap:6px;max-width:38rem}
+#foodieReading #kitchen .readingFacts dd{margin:0;text-align:right;font-weight:650}
+#foodieReading #kitchen .kbIngredientGroup li{display:flex;gap:8px;justify-content:space-between;padding:5px 0}
+#foodieReading #kitchen #kb-textInfo{font-weight:650}
+#foodieReading #kitchen #kb-intro{display:flex;align-items:center;gap:12px}
+#foodieReading #kitchen #kb-proof{overflow-wrap:anywhere}
+
 #kitchen #kb-choices{padding-bottom:1rem}
 #kitchen #kb-choices h2{font-size:1.04rem;line-height:1.35;margin:0 0 .6rem;letter-spacing:-.02em}
 #kitchen #kb-choices h2 span{color:var(--muted);font-size:.92em;font-weight:500;display:inline-block}

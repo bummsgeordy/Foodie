@@ -1,6 +1,14 @@
-// Als Einstieg funktionieren neue Verzeichnisse und frühere Hash-Links.
-// Alle Einstiege liegen im selben Verzeichnis, auch die Startseite mit eingebettetem Skript.
-const homeURL=new URL('.',location.href);
+// Interne Routen behalten ihre bisherigen Schlüssel. Öffentlich hat jedes
+// Grundrezept eine lesbare Adresse, auch unter einem Foodie-Unterverzeichnis.
+const recipePaths=/* Rezeptadressen */;
+const cleanPath=path=>path.replace(/index\.html$/,'');
+const recipeEntry=Object.values(recipePaths).some(p=>cleanPath(location.pathname).endsWith('/'+p));
+const homeURL=new URL(recipeEntry?'../../':'.',location.href);
+const recipeRoute=key=>Object.prototype.hasOwnProperty.call(recipePaths,key);
+function publicPath(hash){
+ const [id,key]=hash.slice(1).split('/');
+ return id==='kochbuch'&&recipeRoute(key)?recipePaths[key]:paths[id]||'';
+}
 let navigationReady=false;
 function pageState(){
  try{return history.state}catch{return null}
@@ -15,15 +23,21 @@ function describePage(text){
  if(element)element.content=text;
 }
 const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
+for(const [id,path] of Object.entries(recipePaths))byPath.set(new URL(path,homeURL).pathname,'kochbuch/'+id);
 function hashOf(url){
  const fragment=url.hash.slice(1);
+ const id=byPath.get(cleanPath(url.pathname));
+ if(id?.startsWith('kochbuch/')&&/^portionen\//.test(fragment))return '#'+id+'/'+fragment;
  if(Object.hasOwn(paths,fragment.split('/')[0]))return '#'+fragment;
- const id=byPath.get(url.pathname.replace(/index\.html$/,''));
  return id?'#'+id+(fragment?'/'+fragment.replace(/^abschnitt-/,''):''):'';
 }
 function urlOf(hash){
  const [id,...parts]=hash.replace(/^#/,'').split('/');
  if(location.protocol==='file:')return new URL(hash.startsWith('#')?hash:'#'+hash,location.href);
+ if(id==='kochbuch'&&recipeRoute(parts[0])){
+  const path=recipePaths[parts.shift()];
+  return new URL(path+(parts.length?'#'+parts.join('/'):''),homeURL);
+ }
  const prefix=Object.hasOwn(paths,parts[0])?'abschnitt-':'';
  return new URL((paths[id]||'')+(parts.length?'#'+prefix+parts.join('/'):'') ,homeURL);
 }
@@ -96,13 +110,15 @@ function visit(hash,replace=false){
 }
 function updateAddress(){
  const hash=foodLocation.hash;
- if(location.protocol!=='file:'&&location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0])){
+ const path=publicPath(hash);
+ const oldRecipe=hash.startsWith('#kochbuch/')&&path!==paths.kochbuch&&new URL(path,homeURL).pathname!==location.pathname;
+ if(location.protocol!=='file:'&&(oldRecipe||location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))){
   const destination=urlOf(hash);
   destination.search=location.search;
   rememberURL(pageState(),destination);
  }
  const canonical=document.querySelector('link[rel=canonical]');
- if(canonical)canonical.href=new URL(paths[hash.slice(1).split('/')[0]],publicURL);
+ if(canonical)canonical.href=new URL(path,publicURL);
 }
 function refreshHref(a){
  const href=a.getAttribute('href');
@@ -122,7 +138,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]');
  if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.target||a.hasAttribute('download'))return;
  const url=new URL(a.href);
- if(url.origin!==location.origin||(!byPath.has(url.pathname)&&location.protocol!=='file:'))return;
+ if(url.origin!==location.origin||(!byPath.has(cleanPath(url.pathname))&&location.protocol!=='file:'))return;
  const hash=hashOf(url);
  if(hash){
   e.preventDefault();

@@ -3,7 +3,12 @@ const root=(process.env.FOODIE_URL||'https://'+fs.readFileSync('CNAME','utf8').t
 const qr=require('qrcode'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 const errors=[], seen=new Set();
-const urls=Object.values(paths).map(p=>root+p);
+const recipePaths=require('./src/kueche/adressen.json');
+const recipeURLs=Object.values(recipePaths).map(p=>root+p);
+const pages=[...Object.values(paths),...Object.values(recipePaths)];
+const urls=pages.map(p=>root+p);
+assert.equal(recipeURLs.length,34);
+assert.equal(new Set(urls).size,urls.length);
 const sitemap=new JSDOM(read('sitemap.xml'),{contentType:'text/xml'});
 assert.deepEqual([...sitemap.window.document.querySelectorAll('loc')].map(e=>e.textContent),urls);
 sitemap.window.close();
@@ -29,7 +34,7 @@ for(const file of ['foodie.js','sitemap.xml','robots.txt','404.html','README.md'
 for(const file of ['README.md','QUELLEN.md','METHODIK.md','LEBENSMITTEL.md']){
  const primary='https://'+read('CNAME').trim()+'/';
  for(const match of read(file).matchAll(/https:\/\/[^\s)<>*]+/g)){
-  if(match[0].startsWith(primary))assert(Object.values(paths).includes(match[0].slice(primary.length).split('#')[0]),match[0]);
+  if(match[0].startsWith(primary))assert(pages.includes(match[0].slice(primary.length).split('#')[0]),match[0]);
  }
 }
 async function run(){
@@ -62,6 +67,10 @@ for(const [id,p] of Object.entries(paths)){
  }
  assert(!/undefined|NaN|localhost|\[object Object\]/.test(d.getElementById('foodieReading').innerHTML),id);
  const reading=d.getElementById('foodieReading');
+ if(id==='kochbuch'){
+  const links=new Set([...reading.querySelectorAll('a[href]')].map(a=>a.href));
+  for(const url of recipeURLs)assert(links.has(url),'Rezeptlink in der Leseansicht fehlt: '+url);
+ }
  assert(d.querySelector('[data-foodie-shell] template[shadowrootmode=open]'),id);
  assert.equal(reading.querySelectorAll('#readDock > a[href]').length,6,id);
  assert(reading.querySelector('#readDock [href="#readMore"]'),id);
@@ -75,7 +84,7 @@ for(const [id,p] of Object.entries(paths)){
  const url=a.href||a.src;
  if(!url?.startsWith(root))continue;
  const local=url.slice(root.length).split(/[?#]/)[0];
- assert(fs.existsSync(local||'index.html'),id+' → '+url);
+ assert(fs.existsSync(!local||local.endsWith('/')?local+'index.html':local),id+' → '+url);
  }
  w.close()
 }
@@ -91,7 +100,12 @@ function openSite(url){
 }
 const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);
 const current=()=>d.querySelector('main>section:not([hidden])').id;
-const go=(path,id)=>{w.history.pushState(null,'',root+path);w.dispatchEvent(new w.PopStateEvent('popstate'));assert.equal(current(),id,path);assert.equal(d.querySelector('link[rel=canonical]').href,root+paths[id])};
+const go=(path,id,canonical=paths[id])=>{
+ w.history.pushState(null,'',root+path);
+ w.dispatchEvent(new w.PopStateEvent('popstate'));
+ assert.equal(current(),id,path);
+ assert.equal(d.querySelector('link[rel=canonical]').href,root+canonical,path);
+};
 const input=(id,v)=>{if(v!==undefined)$(id).value=v;$(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
 const check=id=>assert(!/NaN|undefined|Infinity|\[object Object\]/.test($(id).innerHTML),id);
 assert.equal(current(),'einstieg');assert.equal(w.location.hash,'#abschnitt-gerichte');
@@ -166,8 +180,10 @@ for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':
 go(paths.etikett,'etikett');
 input('etAmount','10');
 await Promise.resolve();
-assert($('etCook').href.endsWith(paths.kochbuch+'#sesam/light/10'));
+assert.equal($('etCook').href,root+recipePaths.sesam+'#light/10');
 $('etCook').click();assert.equal(current(),'kochbuch');
+assert.equal(w.location.href,root+recipePaths.sesam+'#light/10');
+assert.equal(d.querySelector('link[rel=canonical]').href,root+recipePaths.sesam);
 assert.match($('kb-result').textContent,/kcal/);
 $('kb-metric').querySelector('[data-metric="salt"]').click();
 assert.match($('kb-result').textContent,/1,09 g/);
@@ -214,14 +230,19 @@ for(const card of $('kb-list').querySelectorAll('a.kbCard'))assert.equal(card.qu
 airFilter.click();
 await Promise.resolve();
 const dishes=[...$('kb-list').querySelectorAll('a.kbCard')];
-assert.equal(new Set(dishes.map(a=>a.href)).size,34);
+assert.equal(dishes.length,34);
+assert.deepEqual(new Set(dishes.map(a=>a.href)),new Set(recipeURLs));
 assert.equal($('kb-listHeading').textContent,'Alle 34 Rezepte');
 assert.equal(guideBook.querySelector('#context').textContent,'Rezepte');
 assert(dishes.every(card=>card.textContent.includes('kcal')));
 let originals=0,foodCount=0,ingredientParts=0;
 const ingredientMode=mode=>$('kb-ingredientMode').querySelector('[data-ingredients="'+mode+'"]').click();
 for(const a of dishes){
- go(a.href.slice(root.length),'kochbuch');
+ const path=recipePaths[a.dataset.recipe];
+ assert.equal(a.href,root+path);
+ go(path,'kochbuch',path);
+ assert.equal(w.location.href,a.href);
+ assert.equal($('kochbuch').querySelector('h1').textContent,a.querySelector('strong').textContent);
  assert.equal($('kb-views'),null);
  assert(!$('kb-clock').hidden);
  assert.equal($('kb-directions').children.length,6);
@@ -262,7 +283,7 @@ for(const a of dishes){
 assert.equal(originals,9);
 assert.equal(foodCount,302);
 assert.equal(ingredientParts,326);
-go(paths.kochbuch+'#sesam','kochbuch');
+go(paths.kochbuch+'#sesam','kochbuch',recipePaths.sesam);
 assert.deepEqual([...$('kb-work').querySelectorAll('[data-task]')].map(t=>[+t.dataset.start,+t.dataset.end]),[[0,20],[5,18],[10,14],[15,20],[18,20],[20,25]]);
 assert.match($('kb-node-tofu').textContent.replace(/\s+/g,' '),/Start nach 5 Min\. Dauer 13 Min\./);
 assert.match($('kb-node-sauce').textContent.replace(/\s+/g,' '),/Start nach 10 Min\. Dauer 4 Min\./);
@@ -322,10 +343,11 @@ planEl('planRows').querySelector('.planSteps button').click();
 assert.equal(planEl('planSalt').textContent,'0,93 g');
 planEl('planAdd').click();
 assert.equal(planEl('planSalt').textContent,'2,79 g');
-go(paths.kochbuch+'#sesam/light/10','kochbuch');
+go(paths.kochbuch+'#sesam/light/10','kochbuch',recipePaths.sesam);
+assert.equal(w.location.href,root+recipePaths.sesam+'#light/10');
 $('kb-addDay').click();
 assert.match(planEl('planRows').lastElementChild.textContent,/angepasst/);
-assert.equal(planEl('planRows').lastElementChild.querySelector('a').hash,'#sesam/light/10');
+assert.equal(planEl('planRows').lastElementChild.querySelector('a').href,root+recipePaths.sesam+'#light/10');
 assert(!planEl('planSaltIdea').hidden);
 planEl('planRows').querySelector('.planRemove').click();
 assert.equal(planEl('planSalt').textContent,'1,09 g');
@@ -341,11 +363,12 @@ assert.equal(planEl('planRows').children.length,1);
 planEl('planRows').querySelector('.planRemove').click();
 planFilter('all');
 assert.equal(planEl('planRecipe').options.length,34);
-go(paths.kochbuch+'#burger-rind','kochbuch');
+go(paths.kochbuch+'#burger-rind','kochbuch',recipePaths['burger-rind']);
+assert.equal(w.location.href,root+recipePaths['burger-rind']);
 $('kb-plus').click();$('kb-shop').click();
 assert.equal(current(),'gerichte');
 assert.equal($('dishPeople').value,'3');assert.equal($('dishPick').value,'2');
-go(paths.kochbuch+'#sesam','kochbuch');
+go(paths.kochbuch+'#sesam','kochbuch',recipePaths.sesam);
 $('kb-modes').querySelector('[data-mode="co2"]').click();
 assert.match($('kb-result').textContent,/Teil/);
 assert($('kb-edit').hidden);
@@ -355,6 +378,16 @@ assert($('etikettZutaten').open);
 go('','einstieg');
 let shared;
 w.navigator.share=async({url})=>{shared=url};
+// Auch alte Lesezeichen führen zum Gericht. Beim Teilen bleibt die Variante
+// erhalten, während der kanonische Link stets zum Grundrezept führt.
+for(const [id,path] of Object.entries(recipePaths)){
+ go(paths.kochbuch+'#'+id,'kochbuch',path);
+ assert.equal(w.location.href,root+path);
+ assert.equal($('kochbuch').querySelector('h1').textContent,dishes.find(a=>a.dataset.recipe===id).querySelector('strong').textContent);
+}
+go('#kochbuch/sesam/light/10','kochbuch',recipePaths.sesam);
+await $('share').onclick();
+assert.equal(shared,root+recipePaths.sesam+'#light/10');
 go(paths.visualisierungen+'?utm_source=old#salz','visualisierungen');
 await $('share').onclick();
 assert.equal(shared,root+paths.visualisierungen+'#salz');
@@ -524,7 +557,7 @@ function checkPreviews(){
   assert.equal(sample.querySelectorAll('svg,img').length,1,a.href);
   assert.doesNotMatch(sample.innerHTML,/NaN|Infinity|undefined/);
   const img=sample.querySelector('img');
-  if(img)assert(fs.existsSync(img.getAttribute('src')),img.src);
+  if(img)assert(img.src.startsWith(root)&&fs.existsSync(img.src.slice(root.length)),img.src);
   return sample.innerHTML;
  });
  assert.equal(new Set(samples).size,samples.length,'Eigene Vorschau je Eintrag im Verzeichnis');
@@ -597,12 +630,14 @@ for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 const routeKey=a=>a.pathname+a.hash;
 const mapPages=[...guide.querySelectorAll('#siteMap [data-page]')];
 assert.deepEqual(new Set(mapPages.map(routeKey)),topics);
-assert.deepEqual(new Set([...guide.querySelectorAll('#mapMore a')].filter(a=>a.pathname.endsWith(paths.kochbuch)&&a.hash).map(routeKey)),new Set(dishes.map(routeKey)));
+const recipeMap=[...guide.querySelectorAll('#mapMore a')].filter(a=>a.href.startsWith(root+'rezepte/'));
+assert.deepEqual(new Set(recipeMap.map(routeKey)),new Set(dishes.map(routeKey)));
 assert.equal(guide.querySelectorAll('#mapTree details').length,17);
 menu().find(a=>a.dataset.route==='sitemap').click();
 assert.equal(guide.querySelector('article:not([hidden]) h1').textContent,'Sitemap');
 assert.equal(guide.querySelector('#panel .tiles [aria-current]').dataset.route,'sitemap');
-guide.querySelector('#mapMore a[href$="#sesam"]').click();
+recipeMap.find(a=>a.href===root+recipePaths.sesam).click();
+assert.equal(w.location.href,root+recipePaths.sesam);
 assert.equal(current(),'kochbuch');
 assert.equal(guide.querySelector('#trail a').href,recipeLink.href);
 assert.equal(guide.querySelector('#back .previous').hash,'#kapitel/sitemap');
@@ -1079,7 +1114,7 @@ for(const slug of ['burger','spaghetti','curry','grill','bowl']){
  go(paths.gerichte+'#'+slug,'gerichte');
  const pictures=[...$('dishTabs').querySelectorAll('a img')];
  assert.equal(new Set(pictures.map(img=>img.src)).size,5);
- for(const img of pictures)assert(fs.existsSync(img.getAttribute('src')),img.src);
+ for(const img of pictures)assert(img.src.startsWith(root)&&fs.existsSync(img.src.slice(root.length)),img.src);
  assert($('dishTabs').querySelector('[aria-current=page] img').src.endsWith('/'+(slug==='spaghetti'?'bolognese':slug)+'.webp'));
  for(const basis of ['600','portion'])for(let i=0;i<3;i++){
   count('dishBasis',basis);count('dishPick',i);
@@ -1509,6 +1544,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · 38 Seiten, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · '+Object.keys(paths).length+' Seiten, '+recipeURLs.length+' eigene Rezeptadressen, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,19 +1,26 @@
 // Playwright. Auf einem lokalen HTTP-Server oder nach Veröffentlichung mit FOODIE_TEST_URL.
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
-let root=process.env.FOODIE_TEST_URL||'http://127.0.0.1:8481/';
+const fs=require('node:fs'),path=require('node:path');
+const recipes=require('../kueche/adressen.json');
+const release=JSON.parse(fs.readFileSync(path.join(__dirname,'../../sw.js'),'utf8').match(/^const release=(.+);$/m)[1]);
+const files=new Set(release.entries.map(([name])=>name));
+assert.equal(files.size,release.entries.length);
+for(const dir of Object.values(recipes)){
+ assert(files.has(dir+'index.html'),dir);
+ assert(files.has(dir+'gericht.svg'),dir);
+}
+let root=process.env.FOODIE_TEST_URL;
 const engine=process.argv[2]||'chromium';
 (async()=>{
  // Playwrights WebKit sperrt mit setOffline auch Anfragen an den Worker.
  // Für den Offline-Test daher einen eigenen HTTP-Server nach dem Laden abschalten.
  let fixture;
- if(engine==='webkit'&&!process.env.FOODIE_TEST_URL){
-  const fs=require('node:fs'),path=require('node:path');
-  const types={'.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json'};
-  const files=new Set([...Object.values(require('../../wege.json')),'sw.js','index.html','404.html','foodie.js','foodie.css','sitemap.xml','robots.txt','daten.csv','manifest.webmanifest']);
+ if(!root){
+  const types={'.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json'};
   fixture=require('node:http').createServer((req,res)=>{
-   const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
-   if(!files.has(name)&&!(/^(?:(?:bilder\/)?[a-z-]+\.webp|qr-\d+\.svg|icons\/foodie-[a-z0-9]+\.png)$/.test(name))){res.writeHead(404);res.end();return}
+   const name=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html').slice(1);
+   if(name!=='sw.js'&&!files.has(name)){res.writeHead(404);res.end();return}
    res.writeHead(200,{'Content-Type':types[path.extname(name)]||'text/plain','Cache-Control':'no-store'});
    res.end(fs.readFileSync(name));
   });
@@ -27,7 +34,8 @@ const engine=process.argv[2]||'chromium';
   const p=await context.newPage(),errors=[];
   p.on('pageerror',err=>{errors.push(err.message);console.error(err.message)});
   p.setDefaultTimeout(7500);
-  await p.goto(root,{timeout:35000});
+  // Auch wer über ein Rezept einsteigt, erhält eine App für die ganze Website.
+  await p.goto(new URL(recipes.sesam,root).href,{timeout:35000});
   const l=sel=>p.locator(sel);
   const capture=async name=>{if(process.env.FOODIE_CAPTURE)await p.screenshot({path:process.env.FOODIE_CAPTURE+engine+name+'.png'})};
   await l('#appOpen').waitFor();
@@ -45,7 +53,8 @@ const engine=process.argv[2]||'chromium';
    const key=(await caches.keys()).find(k=>k.startsWith('foodie-offline-'));
    return (await (await caches.open(key)).keys()).length;
   });
-  assert(count>60);
+  assert.equal(count,files.size);
+  assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),root);
   await l('#appClose').tap();
   await l('#altDock button').tap();await l('#appMenu').tap();await l('#appDialog').waitFor();
   await l('#appClose').tap();
@@ -53,19 +62,21 @@ const engine=process.argv[2]||'chromium';
   if(fixture){fixture.close();fixture.closeAllConnections()}
   if(engine==='chromium')await context.setOffline(true);
   await p.reload({timeout:15000});
+  await l('#kb-cook').waitFor();
   assert(!await l('#appOffer').isVisible());
+  await p.goto(root,{timeout:15000});
   assert(await l('img.landscape').first().evaluate(e=>e.naturalWidth>0));
-  const tests=['alltag-kochbuch.html?von=alltag#sesam','vergleichen.html','alltag-etikett.html','alltag-kochbuch.html#bowl-lachs','index.html#kapitel/alltag'];
+  const tests=['alltag-kochbuch.html?von=alltag#sesam','vergleichen.html','alltag-etikett.html','alltag-kochbuch.html#bowl-lachs',recipes.ramen+'index.html',recipes.rotkohl+'?von=alltag','index.html#kapitel/alltag'];
   for(const path of tests){
    const response=await p.goto(new URL(path,root).href,{timeout:20000});
    assert(response.ok()&&(engine==='webkit'||response.fromServiceWorker()),path);
    await l('#altDock').waitFor();
-   if(path.startsWith('alltag-kochbuch')){
+   if(path.startsWith('alltag-kochbuch')||path.startsWith('rezepte/')){
     assert.equal(await l('#kb-directions li').count(),6);
     await l('#kb-readProof').tap();
     assert(await l('#kb-template').isVisible());
     assert(await l('#kb-template a[href^="https://"]').count()>0);
-    await capture(path.endsWith('sesam')?'tofu':'bowl');
+    await capture(new URL(p.url()).pathname.split('/').filter(Boolean).pop());
     await l('#kb-proof summary').tap();
     await l('#kb-plus').tap();
     assert.match(await l('#kb-serves').textContent(),/3/);
@@ -73,16 +84,21 @@ const engine=process.argv[2]||'chromium';
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  const offline=await p.evaluate(async(paths)=>{
+  const offline=await p.evaluate(async({pages,recipes})=>{
    const missing=[];
-   for(const name of paths){
+   for(const name of [...pages,...recipes]){
     const res=await fetch(name||'./');
     if(!res.ok||!(await res.text()).includes(name?'foodie.js?v=':'<script id="foodieApp">'))missing.push(name);
    }
+   for(const dir of recipes){
+    const img=new Image();
+    img.src=dir+'gericht.svg';
+    try{await img.decode()}catch{missing.push(img.src)}
+   }
    return missing;
-  },Object.values(require('../../wege.json')));
+  },{pages:Object.values(require('../../wege.json')),recipes:Object.values(recipes)});
   assert.deepEqual(offline,[]);
   assert.deepEqual(errors,[]);
-  console.log(engine,count,'Dateien',fixture||engine==='chromium'?'offline':'live mit Worker','Installationshilfe, Bilder, Rezepte und Kochmodus OK');
+  console.log(engine,count,'Dateien',fixture||engine==='chromium'?'offline':'live mit Worker','Installationshilfe, Bilder,',Object.keys(recipes).length,'Rezepte und Kochmodus OK');
  }finally{if(fixture?.listening)fixture.close();await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

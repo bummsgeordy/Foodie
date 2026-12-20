@@ -9,6 +9,15 @@ sesam.nodes.forEach((n,i)=>n.timer=[20,9,0,5,2,0][i]);
 const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json')];
 const evidence={...require('./quellen-vorlagen.json'),...require('./quellen-gruppen.json'),...require('./quellen-alltag.json')};
 assert.deepEqual(Object.keys(evidence).sort(),recipes.map(r=>r.id).sort());
+const addresses=require('./adressen.json'),shortTexts=require('./kurztexte.json');
+assert.deepEqual(Object.keys(addresses).sort(),recipes.map(r=>r.id).sort());
+assert.deepEqual(Object.keys(shortTexts).sort(),Object.keys(addresses).sort());
+assert.equal(new Set(Object.values(addresses)).size,recipes.length);
+for(const r of recipes){
+ assert(/^rezepte\/[a-z0-9-]+\/$/.test(addresses[r.id]),r.id);
+ assert(shortTexts[r.id]?.trim(),r.id);
+ r.summary=shortTexts[r.id];
+}
 const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
  blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://datafood.ch/de/lebensmittel/tempeh-nature/',source:'BLV 7.1 über datafood · 28 mg Natrium je 100 g',base:6}};
@@ -54,4 +63,4 @@ for(const recipe of recipes){
  }
 }
 const data=JSON.stringify({recipes,more}).replaceAll('<','\\u003c');
-module.exports={html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};
+module.exports={recipes,html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Suche*/',()=>read('suche.js')).replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};

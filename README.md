@@ -19,7 +19,7 @@ Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen)
 
 Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verändern. Meine vier Empfehlungen sind farblich hervorgehoben. „Grafik + Rechner“ steht auch im [Grafikverzeichnis](https://foodie.engert.me/#kapitel/grafiken). Beim Wechsel zwischen den Verzeichnissen bleibt der Themenfilter erhalten.
 
-Die 38 Seiten haben eigene Adressen und eine statische Beispielansicht. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+Die XML-Sitemap enthält 72 Adressen. Zu den 38 bisherigen Seiten kommen 34 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
 ## Foodie als App
 

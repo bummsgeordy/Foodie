@@ -19,12 +19,14 @@ const label=(v,k=metric,estimate=true)=>{
 };
 const art=key=>`<svg class="art" viewBox="0 0 120 100" aria-hidden="true"><use href="#m-${key}"/></svg>`;
 const preset=()=>Object.fromEntries(Object.entries(rules).map(([k,[,,limit,kind]])=>[k,{limit,kind,day:false,other:0,example:true}]));
-let metric='kcal',serves=2,recipe=[],dish,goals=preset(),overrides={},session,chosenStep=0;
+const defaultServings=2;
+let metric='kcal',serves=defaultServings,recipe=[],dish,goals=preset(),overrides={},session,chosenStep=0;
 const sessions=new Map();
 const portions=()=>serves===1?'1 Portion':serves+' Portionen';
 const displayQty=([id,q])=>fmt(q*serves,3)+'\u00a0'+foods[id].unit;
 const names={soy:'Sojasauce',light:'Salzreduzierte Sojasauce',plain:'Sojadrink ohne Zucker',sweet:'Sojadrink Original',skyr:'Skyr Natur Cremig',cream:'Skyr Extra Cremig'};
 const titleOf=([id,,name])=>names[id]||name;
+/*Suche*/
 const dishKey=(rec,key)=>rec.find(n=>n.key===key);
 const defaultPrice=id=>foods[id].base?rateOf(foods[id].base):foods[id].price;
 const price=id=>overrides[id]??defaultPrice(id);
@@ -89,6 +91,7 @@ window.cookDirectory=recipes.map(r=>({
  id:r.id,title:r.name,time:r.time,icon:r.nodes.at(-1).icon,
  foodIds:[...new Set(r.nodes.flatMap(n=>n.add.map(([id])=>Number(foods[id].base??id))).filter(Number.isFinite))]
 }));
+window.recipeDescription=id=>recipes.find(r=>r.id===id)?.summary;
 window.cookTerms=recipes.map(r=>r.name).join(' ');
 for(const [id,heading,key] of [['type','Alle Mahlzeiten','type'],['focus','Alle Werte','focus']]){
  const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'de'));
@@ -170,9 +173,10 @@ function list(){
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  return `<a class="kbCard" data-recipe="${r.id}" href="#kochbuch/${r.id}"><span>${art(r.nodes[5].icon)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
+  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span>${dishPicture(r)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
   <small>${stats.join(' · ')} je Portion</small></span><i aria-hidden="true">›</i></a>`;
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
+ listMetadata();
 }
 for(const id of [...filters,'sort'])$(id).oninput=list;
 $('clear').onclick=()=>{device='';for(const id of filters)$(id).value='';list();$('query').focus({preventScroll:true})};
@@ -183,7 +187,7 @@ function showCooking(){
  trackTimers();
 }
 const sheet=$('sheet'),stove=$('stove');
-const initial=r=>({recipe:clone(r.nodes),serves:2,overrides:{},shopping:false,onlyOpen:false,checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
+const initial=r=>({recipe:clone(r.nodes),serves:defaultServings,overrides:{},shopping:false,onlyOpen:false,checked:new Map(),done:[],timers:{},started:{},since:null,transfer:'',step:0});
 function save(){
  if(session)Object.assign(session,{recipe,serves,overrides,step:chosenStep});
 }
@@ -237,7 +241,7 @@ window.cookVisit=(id,part)=>{
  if(sheet.open)sheet.close();
  if(stove.open)stove.close();
  session=null;window.cookTitle='';
- if(id!=='kochbuch')return;
+ if(id!=='kochbuch'){structured(null);return}
  dish=recipes.find(r=>r.id===part);
  $('index').hidden=!!dish;$('page').hidden=!dish;
  const saved=window.foodReturn?.book;
@@ -449,8 +453,10 @@ function draw(){
  session.heading=window.cookTitle;
  const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
  const intro=$('intro');
- intro.hidden=dish.id!=='sesam'||!original;
- intro.innerHTML=intro.hidden?'':art('bowl')+'<span>Knusprige Tofuwürfel mit Ingwer und Sesam glasieren. Dazu gibt es Reis und Brokkoli.</span>';
+ intro.hidden=!original;
+ intro.innerHTML=original?dishPicture(dish,'Illustration · '+dish.name)+'<span>'+safe(dish.summary)+'</span>':'';
+ if(original&&serves===defaultServings)recipeMetadata();
+ else structured(null);
  $('idea').textContent=original?dish.idea:'';
  $('idea').hidden=!$('idea').textContent;
  $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;

@@ -4,7 +4,9 @@ const prefix='foodie-offline-'+new URL(base).pathname+'-';
 const current=prefix+release.version;
 const files=new Map(release.entries.map(([path,hash])=>[new URL(path,base).href,hash]));
 async function download(key){
- const url=new URL(key===base+'index.html'?base:key);
+ // Verzeichnisse über dieselbe Adresse wie im Browser abrufen. Im Cache
+ // steht die Datei nur einmal, auch wenn ein Link explizit index.html nennt.
+ const url=new URL(key.replace(/\/index\.html$/,'/'));
  if(/\/foodie\.(css|js)$/.test(url.pathname))url.searchParams.set('v',release.rev);
  const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'});
  if(!response.ok)throw Error('Foodie · '+response.status+' '+url.pathname);
@@ -13,7 +15,7 @@ async function download(key){
 async function verified(key,response){
  const digest=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
  const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
- if(hash!==files.get(key))throw Error('Unvollständige Veröffentlichung · '+url.pathname);
+ if(hash!==files.get(key))throw Error('Unvollständige Veröffentlichung · '+new URL(key).pathname);
  return response;
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -64,9 +66,13 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(base)||req.headers.has('range'))return;
  const url=new URL(req.url);
+ // Neue Direkteinstiege aus dem Netz können bereits eine andere Version
+ // brauchen. In diesem Fall nie alte Skripte oder Stile unterschieben.
+ const rev=url.searchParams.get('v');
+ if(rev&&rev!==release.rev&&/\/foodie\.(css|js)$/.test(url.pathname))return;
  // Eingaben, Fragmente und Verweisparameter gehören niemals in den Cache.
  url.search='';url.hash='';
- if(url.href===base)url.pathname+='index.html';
+ if(url.pathname.endsWith('/'))url.pathname+='index.html';
  const key=url.href;
  if(!files.has(key))return;
  event.respondWith((async()=>{

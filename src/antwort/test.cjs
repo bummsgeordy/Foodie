@@ -1,6 +1,7 @@
 // Vom Suchtreffer über eine eigene Portion zum Rezept und zurück.
 const assert=require('node:assert/strict');
 const engines=require('playwright');
+const {sesam}=require('../kueche/adressen.json');
 const root=process.env.FOODIE_TEST_URL||'http://127.0.0.1:8476/';
 const engine=process.argv[2]||'webkit';
 const width=Number(process.argv[3]||390);
@@ -37,7 +38,7 @@ const width=Number(process.argv[3]||390);
   assert(!page.url().includes('80'));
   await tap('#res-vergleich .qaWays a');
   await loc('#kb-cook').waitFor();
-  assert.match(page.url(),/alltag-kochbuch\.html#sesam/);
+  assert.equal(page.url(),new URL(sesam,root).href);
   assert.match(await loc('#kb-retrace').innerText(),/Eiweißvergleich/);
   await tap('#kb-retrace');
   await target(21);

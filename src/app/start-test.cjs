@@ -1,6 +1,7 @@
 // Mobile Startbedingungen simulieren. Kein Ersatz für das eingebaute Safari mit Wipr.
 const {chromium,webkit,devices}=require('playwright');
 const assert=require('node:assert/strict');
+const tofu=require('../kueche/adressen.json').sesam;
 const root=process.env.FOODIE_TEST_URL||'http://127.0.0.1:8481/';
 const engine=process.argv[2]||'webkit';
 (async()=>{
@@ -160,14 +161,40 @@ const engine=process.argv[2]||'webkit';
      await visit('alltag-kochbuch.html?von=alltag#sesam');
      await l('.readStatus a').tap();
      await l('#kb-directions li').waitFor();
-     assert.equal(new URL(p.url()).hash,'#sesam');
+     assert.equal(new URL(p.url()).pathname,new URL(tofu,root).pathname);
      assert.equal(new URL(p.url()).search,'?von=alltag');
      await visit('alltag-kochbuch.html');
      await l('a[data-recipe="sesam"]').tap();
+     await l('.readStatus a').tap();
      await l('#kb-directions li').waitFor();
-     assert.equal(new URL(p.url()).hash,'#sesam');
+     assert.equal(p.url(),new URL(tofu,root).href);
     }
    }
+   await visit(tofu);
+   if(['noscript','interrupted','blocked'].includes(mode)){
+    await l('#readDock').waitFor();
+    assert.match(await l('#foodieReading h1').innerText(),/Sesam-Ingwer-Tofu/);
+    if(mode==='blocked'){
+     const retry=l('.readStatus a');
+     assert.equal(await retry.evaluate(a=>a.href),new URL('#kochbuch/sesam',root).href);
+     await retry.tap();
+     await l('#kb-cook').waitFor();
+     assert.equal(p.url(),new URL(tofu,root).href);
+    }
+    if(mode==='interrupted'){
+     // Bei einer DOMException steht je nach Browser kein Stack zur Verfügung.
+     assert.match(await l('.startCode').innerText(),/^Fehlercode D2-S(?:-\d+)?$/);
+     assert.equal(errors.length,1);
+     assert.match(errors[0],/Test: blockiert/);
+     errors.length=0;
+    }
+   }else{
+    await l('#altDock').waitFor();
+    await l('#kb-cook').waitFor();
+    assert.match(await l('#kochbuch h1').innerText(),/Sesam-Ingwer-Tofu/);
+    assert.equal(await p.locator('#kb-directions li').count(),6);
+   }
+   await capture('direct');
    assert.deepEqual(errors,[]);
    console.log(engine,mode,width,'OK');
   }finally{await ctx.close()}

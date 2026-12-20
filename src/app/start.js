@@ -7,7 +7,7 @@ function reportStartError(root,error){
  let kind='X',position='';
  try{
   kind=kinds.get(error?.name)||kind;
-  const source=embedded?location.href.split('#')[0]:new URL('foodie.js',location.href).href;
+  const source=embedded?location.href.split('#')[0]:document.querySelector('script[src*="foodie.js"]')?.src.split('?')[0];
   const own=String(error?.stack||'').split('\n').find(row=>row.includes(source+':')||(!embedded&&row.includes(source+'?')));
   const line=own?.match(/:(\d{1,6}):\d{1,7}\)?$/);
   if(line)position='-'+line[1];

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs",
-    "test": "python3 pruefen.py && node test.cjs && node test-web.cjs"
+    "test": "python3 pruefen.py && node test.cjs && node src/kueche/suche-test.cjs && node test-web.cjs"
   },
   "devDependencies": {
     "jsdom": "31.3.0",

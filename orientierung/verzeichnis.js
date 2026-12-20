@@ -243,7 +243,7 @@ const samples={
  priceQuery:glyph(tag+words(62,45,'€/kg',23))
 };
 const motifs={
- naehrstoffquellen:'<img alt="" src="eiweissquellen.webp">',
+ naehrstoffquellen:'<img alt="" src="'+homeURL.href+'eiweissquellen.webp">',
  ernaehrung:samples.heat,preiswert:glyph('<circle cx="40" cy="37" r="31" fill="#d9eae1"/><circle cx="40" cy="37" r="22" fill="#448371"/><path d="M40 15v22h22a22 22 0 0 0-22-22" fill="#ecb65c"/><circle cx="84" cy="46" r="22" fill="#f8eaca"/>'+words(84,54,'€',25)),
  kochbuch:glyph('<path d="M22 18v18h36m36-18v18H58v22" stroke="#296858" stroke-width="4" fill="none"/>'+rect(4,3,36,19,warm)+rect(76,3,36,19,ink)+rect(36,49,44,21,ink)),
  etikett:glyph(tag+words(67,44,'100 g',19)),
@@ -256,15 +256,15 @@ const motifs={
  'abnehmen/beispiele':glyph(words(58,28,'kcal',24)+[0,1,2,3].map(i=>rect(5+i*28,41,23,23,pale)+words(17+i*28,59,i+1,17)).join('')),
  budget:glyph(basket+words(58,58,'€',29)),
  tausch:glyph('<path d="M11 23h90l-14-14m18 42H15l14 14" stroke="#10594d" stroke-width="7" stroke-linejoin="round" fill="none"/>'),
- teller:'<img alt="" src="portionen-mittag.webp">',
- tage:'<img alt="" src="portionen-tag.webp">',
- gerichte:'<img alt="" src="bilder/burger.webp">'
+ teller:'<img alt="" src="'+homeURL.href+'portionen-mittag.webp">',
+ tage:'<img alt="" src="'+homeURL.href+'portionen-tag.webp">',
+ gerichte:'<img alt="" src="'+homeURL.href+'bilder/burger.webp">'
 };
 for(const [id,target] of Object.entries({mix:'aaChoices',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
 for(const r of rows){
  r.img=samples[r.target]||motifs[r.dest]||r.img||icon('lesen');
  if(r.dest===chapter('alltag')+'/rezeptbilanz')r.img=glyph(rect(8,8,98,58,'#def0e9')+rect(19,20,52,6,ink)+rect(19,33,76,6,warm)+rect(19,46,36,6,ink));
- else if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="bilder/'+r.dest.split('/')[3]+'.webp">';
+ else if(r.dest.startsWith(chapter('alltag')+'/'))r.img='<img alt="" src="'+homeURL.href+'bilder/'+r.dest.split('/')[3]+'.webp">';
 }
 
 const terms={

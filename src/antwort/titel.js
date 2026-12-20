@@ -3,7 +3,8 @@
 function describeTool(id,part){
  if(part){
   if(id==='kochbuch'&&window.cookTitle){
-   document.title=window.cookTitle+' – Rezept mit Nährwerten und Kochmodus · Foodie';
+   document.title=window.cookTitle+' – Rezept mit Nährwerten · Foodie';
+   describePage(window.recipeDescription(part));
   }
   return;
  }

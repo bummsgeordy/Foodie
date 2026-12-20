@@ -5,6 +5,13 @@
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
+## Rezeptadressen und Google
+
+- Jedes Grundrezept hat eine stabile Adresse aus [adressen.json](adressen.json), etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Die Rezept-ID bleibt für bisherige Links und den Kochmodus erhalten. Bei einem neuen Namen die Adresse beibehalten. Mengen oder Etikettenwerte können als Fragment hinter der Adresse stehen. Persönliche Änderungen erhalten keinen eigenen Sitemap-Eintrag.
+- Bei neuen Rezepten auch einen Eintrag in [kurztexte.json](kurztexte.json) und ein passendes Motiv in [rezeptbild.cjs](rezeptbild.cjs) ergänzen. Der Build erzeugt pro Adresse eine HTML-Seite und die eigenständige Illustration `gericht.svg`. Grundrezepte werden mit ihrer Standardmenge ausgegeben. Angaben zur Herkunft bleiben direkt beim Gericht sichtbar.
+- [suche.js](suche.js) erstellt die [strukturierten Daten für Rezepte](https://developers.google.com/search/docs/appearance/structured-data/recipe?hl=de) aus den sichtbaren Angaben. Die Reihenfolge der Schritte entspricht der klassischen Anleitung. Die Gesamtzeit berücksichtigt parallele Abläufe. Die aktive Zeit ist keine gesonderte Vorbereitungszeit. Nur vollständige Nährwerte je Portion werden übernommen. Salz wird nicht als Natrium gemeldet. Die Rezeptübersicht verlinkt alle Grundrezepte und enthält eine `ItemList`.
+- Mit `npm run build` und `npm test` die Website einschließlich XML-Sitemap und JSON-LD prüfen. Bei laufendem Testserver und verfügbarem Playwright prüft z. B. `FOODIE_TEST_URL=http://127.0.0.1:8481/ node src/kueche/adressen-test.cjs webkit 390` die einzelnen Adressen mit und ohne JavaScript.
+
 ## Was ist belegt?
 
 Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Unterschieden bei Mengen, Zubereitung oder Zeiten. Die Angaben betreffen das Grundrezept. Die Zeiten der Foodie-Fassungen sind Planwerte. Ein praktischer Kochtest steht aus.
