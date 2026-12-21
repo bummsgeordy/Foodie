@@ -21,6 +21,8 @@ Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verä
 
 Die XML-Sitemap enthält 72 Adressen. Zu den 38 bisherigen Seiten kommen 34 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
+Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbeschreibungen und HTML-Größe aller 72 Adressen. Für dieses Projekt gelten 60 Zeichen je Seitentitel und 125.000 Byte je HTML-Dokument als Obergrenzen. Die sichtbaren Rezeptnamen bleiben vollständig. Die Startseite und die Fachseiten nutzen dasselbe Programm.
+
 ## Foodie als App
 
 Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung. Du findest sie später unter „Mehr“. Öffne Foodie nach der Installation einmal online. Unter „Offline & Updates“ siehst du, wann die Seiten, Bilder, Rezepte und Rechner auf dem Gerät bereitliegen. Externe Links brauchen eine Internetverbindung. Während des Kochens kannst du ein Update verschieben und die Timer weiterlaufen lassen.

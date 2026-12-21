@@ -12,10 +12,10 @@ const engine=process.argv[2]||'webkit';
    const p=await ctx.newPage(),errors=[];
    p.setDefaultTimeout(7500);
    p.on('pageerror',err=>errors.push(err.message));
-   let scripts=0;
+   let scripts=0,block=mode==='blocked';
    await ctx.route('**/foodie.js*',r=>{
     scripts++;
-    return mode==='blocked'?r.abort('blockedbyclient'):r.continue();
+    return block?r.abort('blockedbyclient'):r.continue();
    });
    await p.addInitScript(mode=>{
     const denied=()=>{throw new DOMException('Test: blockiert','SecurityError')};
@@ -69,7 +69,33 @@ const engine=process.argv[2]||'webkit';
     if(process.env.FOODIE_CAPTURE)await p.screenshot({path:process.env.FOODIE_CAPTURE+engine+mode+name+'.png'});
    };
    await visit('');
-   assert.equal(scripts,0);
+   if(mode!=='noscript')assert.equal(scripts,1);
+   const retry=async()=>{
+    // Erst der bewusste Klick nach Ende des Ausfalls darf einen neuen
+    // Skriptabruf starten. Ein laufender Block darf keine Schleife erzeugen.
+    const action=l('[data-retry]');
+    await action.waitFor();
+    const before=scripts;
+    block=false;
+    await action.tap();
+    await l('#altDock').waitFor();
+    assert.equal(scripts,before+1);
+    block=true;
+   };
+   if(mode==='blocked'){
+    await l('#readDock').waitFor();
+    await capture('home-fallback');
+    await l('#readDock [data-route=rechner]').tap();
+    await l('[id="kapitel/rechner"]:target').waitFor();
+    await l('#readDock a[href*="alltag-kochbuch"]').tap();
+    await l('#kb-list a[data-recipe=sesam]').tap();
+    await l('#foodieReading #kb-directions').waitFor();
+    await retry();
+    await l('#kb-cook').waitFor();
+    assert.equal(p.url(),new URL(tofu,root).href);
+    await visit('');
+    await retry();
+   }
    if(mode==='noscript'||mode==='interrupted'){
     await l('#foodieReading .readStatus').waitFor();
     await capture('home');
@@ -123,17 +149,18 @@ const engine=process.argv[2]||'webkit';
     await l('[data-view=ernaehrung] h1').waitFor();
     await p.goBack();
     await l('.doors').waitFor();
+    const beforeFinder=scripts;
     if(mode==='blocked'){
      await visit('vergleichen.html');
      await l('.readStatus').waitFor();
      await capture('finder');
-     await l('.readStatus a').tap();
+     await retry();
     }else await visit('vergleichen.html');
     await l('#profiles button').waitFor();
     await p.locator('#profiles button').filter({hasText:/^Klima$/}).tap();
     assert.equal(await l('#profiles button[aria-pressed=true]').textContent(),'Klima');
     await capture('interactive');
-    assert.equal(scripts,1);
+    assert.equal(scripts,beforeFinder+(mode==='blocked'?2:1));
     if(mode==='nodesOnly'){
      await visit('alltag-kochbuch.html');
      await l('#altDock').waitFor();
@@ -159,13 +186,13 @@ const engine=process.argv[2]||'webkit';
     }
     if(mode==='blocked'){
      await visit('alltag-kochbuch.html?von=alltag#sesam');
-     await l('.readStatus a').tap();
+     await retry();
      await l('#kb-directions li').waitFor();
      assert.equal(new URL(p.url()).pathname,new URL(tofu,root).pathname);
      assert.equal(new URL(p.url()).search,'?von=alltag');
      await visit('alltag-kochbuch.html');
      await l('a[data-recipe="sesam"]').tap();
-     await l('.readStatus a').tap();
+     await retry();
      await l('#kb-directions li').waitFor();
      assert.equal(p.url(),new URL(tofu,root).href);
     }
@@ -175,9 +202,7 @@ const engine=process.argv[2]||'webkit';
     await l('#readDock').waitFor();
     assert.match(await l('#foodieReading h1').innerText(),/Sesam-Ingwer-Tofu/);
     if(mode==='blocked'){
-     const retry=l('.readStatus a');
-     assert.equal(await retry.evaluate(a=>a.href),new URL('#kochbuch/sesam',root).href);
-     await retry.tap();
+     await retry();
      await l('#kb-cook').waitFor();
      assert.equal(p.url(),new URL(tofu,root).href);
     }

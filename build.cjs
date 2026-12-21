@@ -53,7 +53,6 @@ try{
  ${read('router.js').replace('/* Rezeptadressen */',()=>JSON.stringify(recipePaths))}
 ${read('src/antwort/titel.js')}
  startupPhase=2;
- document.getElementById('foodieApp')?.remove();
  const frameTemplate=document.createElement('template');
  frameTemplate.innerHTML=${JSON.stringify(shell)};
  if(fallback)fallback.replaceWith(frameTemplate.content);
@@ -95,23 +94,20 @@ function sharePreview(title,desc,canonical,recipe){
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
 }
-const head=(lead,title,desc,canonical,inline=false,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+(inline?'':'<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
-// Auf einem direkt aufgerufenen Werkzeug kann die externe Programmdatei fehlen.
-// In diesem Fall führt ein normaler Link zur vollständigen Einstiegsseite.
-// Es gibt keine automatische Weiterleitung und keine weiteren Ladeversuche.
+const head=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+// Die Leseansicht bleibt bei einem blockierten oder fehlgeschlagenen Abruf
+// erreichbar. Erneut laden nur auf Wunsch, an derselben Stelle inkl. Parametern.
 const readingLinks=`<script>
 document.addEventListener('DOMContentLoaded',()=>{
  const root=document.getElementById('foodieReading');
  if(!root)return;
+ const retry=root.querySelector('[data-retry]');
+ retry.hidden=false;
+ retry.onclick=()=>location.reload();
  for(const link of root.querySelectorAll('a[data-open]')){
   const target=new URL(root.dataset.home||'./',location.href);
-  if(link.hidden){
-   target.search=location.search;
-   const part=location.hash.slice(1).replace(/^abschnitt-/,'');
-   target.hash=link.dataset.open+(part?'/'+part:'');
-  }else target.hash=link.dataset.open;
+  target.hash=link.dataset.open;
   link.href=target.href;
-  link.hidden=false;
  }
 });
 </script>`;
@@ -184,8 +180,7 @@ async function run(){
    if(!href.startsWith('#'))a.href=new URL(href,site);
   }
  }
- const retry=id==='einstieg'?'':' <a hidden data-open="'+(recipe?'kochbuch/'+recipe.id:id)+'">Interaktive Ansicht öffnen →</a>';
- root.querySelector('main').insertAdjacentHTML('afterbegin','<aside class="readStatus"><strong>Leseansicht</strong> · <span>Rechner und Kochmodus sind noch nicht aktiv.</span>'+retry+'<noscript> JavaScript ist deaktiviert.</noscript></aside>');
+ root.querySelector('main').insertAdjacentHTML('afterbegin','<aside class="readStatus"><strong>Leseansicht</strong> · <span>Rechner und Kochmodus sind noch nicht aktiv.</span> <button class="link" hidden type="button" data-retry>Erneut laden</button><noscript> JavaScript ist deaktiviert.</noscript></aside>');
  const body=root.outerHTML.replaceAll(site,lead||'./').replace(/[ \t]+\n/g,"\n");
  const tag=document.getElementById('foodieSchema');
  const schema=tag?.outerHTML||'';
@@ -195,15 +190,14 @@ async function run(){
  },{id,site,lead});
  if(/NaN|\[object Object\]|undefined|localhost:7123/.test(body))throw Error('Ungültiger Inhalt '+id+': '+body.match(/.{0,50}(NaN|\[object Object\]|undefined|localhost:7123).{0,55}/)?.[0]);
 
- const opening=head(lead,title,desc,publicURL+p,!p,recipe,schema);
+ const opening=head(lead,title,desc,publicURL+p,recipe,schema);
  if(recipe){
   fs.mkdirSync(p,{recursive:true});
   put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
  }
  const startCSS=guideStyle.replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
- const program=p?readingLinks:'<script id="foodieApp">'+bundle+'</script>';
- put(recipe?p+'index.html':p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+program+'</body></html>\n');
+ put(recipe?p+'index.html':p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+readingLinks+'</body></html>\n');
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}

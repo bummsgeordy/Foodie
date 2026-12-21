@@ -1,7 +1,7 @@
 // Dieselben Daten für die statische Leseansicht und für Navigation im Tab.
 // Einträge nur zum sichtbaren Grundrezept, ohne persönliche Änderungen.
 const recipeUrl=id=>new URL(recipePaths[id],publicURL).href;
-const dishPicture=(r,alt='')=>`<img class="art" src="${safe(new URL(recipePaths[r.id]+'gericht.svg',homeURL).href)}" width="1200" height="900" alt="${safe(alt)}" loading="lazy">`;
+const dishPicture=r=>`<img class="art" src="${safe(new URL(recipePaths[r.id]+'gericht.svg',homeURL).href)}" width="1200" height="900" alt="Illustration · ${safe(r.name)}" loading="lazy">`;
 function structured(data){
  let script=document.getElementById('foodieSchema');
  if(!data){script?.remove();return}

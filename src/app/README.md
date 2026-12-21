@@ -1,9 +1,9 @@
 
 ## Startseite und Leseansicht
 
-Die Startseite enthält das Programm direkt nach dem lesbaren HTML. So hängt ihr Start von keinem weiteren Skriptabruf ab. Für direkte Einstiege in die Fachseiten gibt es dieselben Bytes als gemeinsame Datei `foodie.js`. Fehlt sie, führt „Interaktive Ansicht öffnen“ zum passenden Ziel über die Startseite. Ein solcher Wechsel erfolgt erst auf Wunsch. Bei ganz abgeschaltetem JavaScript bleiben über `reading.cjs` kurze Kapiteleinführungen, Links zu weiteren Seiten und Quellen erreichbar. In der Leseansicht sind die Werte statische Beispiele.
+Alle Seiten laden `foodie.js` über dieselbe versionierte Adresse mit `defer`. Die Startseite enthält weiterhin lesbares HTML, die Navigation, Kapiteleinführungen und Quellen. Bei deaktiviertem JavaScript oder blockiertem Programm bleiben die Leseansichten und das Menü nutzbar. Die Werte in dieser Ansicht sind statische Beispiele. Sobald die Programmdatei wieder verfügbar ist, lädt „Erneut laden“ die aktuelle Seite auf Wunsch mit derselben Adresse, den Parametern und dem gewählten Abschnitt. Es gibt keine automatische Wiederholung.
 
-Der Offline-Installer speichert das Programm aus der schon geprüften Startseite zusätzlich unter der gemeinsamen Skriptadresse. `src/app/build.cjs` ermittelt die Bytepositionen. Vor dem Speichern muss auch die separate Prüfsumme stimmen. Die Anwendung wird beim Aufruf nur einmal gestartet. Manuelle Änderungen an den generierten Dateien würden die Übereinstimmung aufheben.
+Der Offline-Installer speichert `foodie.js` wie die übrigen App-Dateien. Für die versionierten Programm- und Stildateien kann er den HTTP-Cache nutzen. Er vergleicht jede Datei mit der erwarteten Prüfsumme, bevor er eine neue Version freigibt. Die Absicherung der Navigation für Browsererweiterungen greift auf allen Einstiegsseiten.
 
 Die komplette App wird auch beim ersten Einstieg über ein einzelnes Rezept gespeichert. Jedes Verzeichnis aus `src/kueche/adressen.json` hat einen gemeinsamen Cache-Eintrag für die Kurzadresse und `index.html`. Die zugehörigen Illustrationen gehören ebenfalls zum geprüften Paket. Beim Wechsel der Version bleiben Anfragen nach ausdrücklich anders versioniertem JavaScript und CSS dem Netzwerk überlassen.
 

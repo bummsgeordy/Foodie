@@ -37,6 +37,19 @@ for(const file of ['README.md','QUELLEN.md','METHODIK.md','LEBENSMITTEL.md']){
   if(match[0].startsWith(primary))assert(pages.includes(match[0].slice(primary.length).split('#')[0]),match[0]);
  }
 }
+// Eigene Obergrenzen für die vollständig ausgelieferten Dokumente. Die
+// Rezepte zählen genauso wie die Fachseiten, auch wenn ein Scan sie auslässt.
+for(const path of pages){
+ const file=!path||path.endsWith('/')?path+'index.html':path;
+ const raw=read(file);
+ assert(Buffer.byteLength(raw,'utf8')<=125000,file+' · HTML zu groß');
+ const w=new JSDOM(raw,{url:root+path}).window;
+ const d=w.document;
+ assert(Array.from(d.title).length<=60&&d.title.trim(),file+' · '+d.title);
+ assert.equal(d.querySelectorAll('title:not(svg title)').length,1,file);
+ for(const img of d.images)assert(img.alt.trim(),file+' · Bildbeschreibung fehlt für '+img.src);
+ w.close();
+}
 async function run(){
 const readingIds=new Map(),readingLinks=[];
 for(const [id,p] of Object.entries(paths)){
@@ -59,12 +72,11 @@ for(const [id,p] of Object.entries(paths)){
  assert.match(d.querySelector('meta[name=description]').content,/[.!?…]$/,id+' · vollständige Beschreibung');
  assert(!seen.has(d.title),id);seen.add(d.title);
  assert(d.querySelector('.fxSources'),id);
- const embedded=d.getElementById('foodieApp');
- if(p)assert.equal(embedded,null);
- else{
-  assert.equal(embedded.textContent,read('foodie.js'));
-  assert.equal(d.querySelector('script[src]'),null);
- }
+ assert.equal(d.querySelectorAll('script[src]').length,1,id);
+ const app=d.querySelector('script[src]');
+ assert.equal(app.defer,true,id);
+ assert.equal(new URL(app.src).pathname,new URL('foodie.js',root).pathname,id);
+ assert(new URL(app.src).searchParams.has('v'),id);
  assert(!/undefined|NaN|localhost|\[object Object\]/.test(d.getElementById('foodieReading').innerHTML),id);
  const reading=d.getElementById('foodieReading');
  if(id==='kochbuch'){

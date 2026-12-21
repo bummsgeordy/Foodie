@@ -3626,6 +3626,25 @@ markup('society',`<div class="panel padded" data-impact="overview"><h2>Was die Z
 function dishImage(slug){
  return 'bilder/'+(slug==='spaghetti'?'bolognese':slug)+'.webp';
 }
+// Vorschaubilder stehen neben einem beschrifteten Link oder Schalter.
+// Bei fehlenden Bildern bleibt der Bildinhalt lesbar. Ein Screenreader liest
+// die unmittelbar benachbarte Beschriftung nur einmal vor.
+const previewAlt={
+ 'bolognese.webp':'Spaghetti mit Tomatensauce, Pilzen und Basilikum',
+ 'brot.webp':'Zwei Gurkenbrote mit Käse und Hummus',
+ 'burger.webp':'Burger mit Käse, Salat und Kartoffelspalten',
+ 'curry.webp':'Tomaten-Spinat-Curry mit Reis',
+ 'grill.webp':'Grillkäse mit Kartoffeln, Champignons und Brokkoli',
+ 'bowl.webp':'Reisschüssel mit Tofu, Möhren, Mais, Gurke und Erbsen',
+ 'eiweissquellen.webp':'Rote Linsen, Tofu, Tempeh und Seitan',
+ 'portionen-fruehstueck.webp':'Käsebrot und Haferflocken mit Banane im Vergleich',
+ 'portionen-mittag.webp':'Pestonudeln und Kartoffeln mit Bohnen im Vergleich',
+ 'portionen-tag.webp':'Zwei Tagespläne mit unterschiedlich großen Portionen'
+};
+function previewImage(src,attrs=''){
+ const alt=previewAlt[src.split('/').pop()]??'';
+ return `<img src="${src}" alt="${alt}" aria-hidden="true"${attrs}>`;
+}
 const menus=[
 {
  slug:'burger',name:'Burger',title:'Burger mit Kartoffelspalten',time:'35–40 Min.',
@@ -3948,7 +3967,7 @@ function ongoingDish(){
  markup('dishTabs',menus.map((v,i)=>{
   const short=({spaghetti:'Pasta',grill:'Grill',bowl:'Bowl'})[v.slug];
   const label=short?`<span class="dishFull">${v.name}</span><span class="dishShort">${short}</span>`:v.name;
-  return `<a href="#gerichte/${v.slug}" aria-label="${short==='Pasta'?'Pasta · ':''}${v.title}" ${i===dishIndex?'aria-current="page"':''}><img alt="" src="${dishImage(v.slug)}">${label}</a>`;
+  return `<a href="#gerichte/${v.slug}" aria-label="${short==='Pasta'?'Pasta · ':''}${v.title}" ${i===dishIndex?'aria-current="page"':''}>${previewImage(dishImage(v.slug))}${label}</a>`;
  }).join(''));
  $('dishTitle').textContent=d.title;
  $('dishTaste').textContent=d.taste;
@@ -4581,7 +4600,7 @@ function draw(n){
  }
  else if([7,11,12].includes(n)){
   // Die Gerichte und Ernährungsformen stehen zum direkten Vergleich nebeneinander.
-  const dish=n===7?0:+picks('dish','Gericht',opts(menus.map((d,i)=>[i,`<img src="${dishImage(d.slug)}" width="48" height="32" alt="">${d.name}`])),n===11?3:1,'vxFoodTabs'),d=menus[dish];
+  const dish=n===7?0:+picks('dish','Gericht',opts(menus.map((d,i)=>[i,`${previewImage(dishImage(d.slug),' width="48" height="32"')}${d.name}`])),n===11?3:1,'vxFoodTabs'),d=menus[dish];
   const basis=n===7?select('basis','Bezugsgröße',{portion:'Eine Rezeptportion',600:'Je 600 kcal'},'portion'):
    picks('basis','Bezugsgröße',{portion:'Je Portion',600:'Je 600 kcal'},'portion','vxBasisTabs');
   hint=(n===7?'':d.title+' · ')+(basis==='600'?'Je 600 kcal':'Je Rezeptportion');

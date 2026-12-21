@@ -239,7 +239,7 @@ function cook(id,level){
  selected=id;ratio=level;
  const d=dishes[id],t=levels[level];
  const opt=(key,label,state)=>'<a href="#alltag/'+key+'"'+(state?' aria-current="true"':'')+'>'+label+'</a>';
- $('dishes').innerHTML=Object.entries(dishes).map(([k,item])=>opt(k+'/'+level,'<img alt="" width="960" height="640" src="'+homeURL.href+'bilder/'+k+'.webp"><span>'+item.name+'</span>',k===id)).join('');
+ $('dishes').innerHTML=Object.entries(dishes).map(([k,item])=>opt(k+'/'+level,previewImage(homeURL.href+'bilder/'+k+'.webp',' width="960" height="640"')+'<span>'+item.name+'</span>',k===id)).join('');
  $('ratios').innerHTML=Object.entries(names).map(([k,label])=>opt(id+'/'+k,label,k===level)).join('');
  $('recipeName').textContent=d.title;
  $('recipeLead').textContent=d.lead;
@@ -270,7 +270,7 @@ const skizzen={
 function icon(key){
  if(key.startsWith('@'))return grafiken[key.slice(1)];
  const bild={'abnehmen/brotzeit':'bilder/brot.webp','abnehmen/faser':'eiweissquellen.webp','abnehmen/volumen':'portionen-fruehstueck.webp','gerichte':'bilder/bolognese.webp','kochen':'bilder/curry.webp','klein':'bilder/brot.webp'}[key];
- if(bild)return '<img src="'+homeURL.href+bild+'" alt="" width="90" height="60" style="aspect-ratio:1.5;object-fit:cover">';
+ if(bild)return previewImage(homeURL.href+bild,' width="90" height="60" style="aspect-ratio:1.5;object-fit:cover"');
  const typ={'wirkung':'herz','wirkung/blutdruck':'druck','abnehmen/fxCurve':'verlauf','abnehmen/getraenk':'glas','abnehmen/bilanz':'bilanz','abnehmen/portion':'regler','umwelt/kalender':'kalender',tage:'kalender',budget:'kalender',bedarf:'regler',tausch:'regler',preise:'bilanz',atlas:'bilanz',ersatz:'regler','ersatz/hafer':'glas',teller:'teller',portionen:'teller',vergleich:'teller',start:'regler'}[key]||'lesen';
  return '<svg aria-hidden="true" viewBox="0 0 116 74">'+skizzen[typ]+'</svg>';
 }

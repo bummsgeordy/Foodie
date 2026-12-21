@@ -7,8 +7,11 @@ async function download(key){
  // Verzeichnisse über dieselbe Adresse wie im Browser abrufen. Im Cache
  // steht die Datei nur einmal, auch wenn ein Link explizit index.html nennt.
  const url=new URL(key.replace(/\/index\.html$/,'/'));
- if(/\/foodie\.(css|js)$/.test(url.pathname))url.searchParams.set('v',release.rev);
- const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error'});
+ // Eine bereits geladene, versionierte Datei kann aus dem HTTP-Cache kommen.
+ // Auch dann muss ihr Inhalt exakt zu dieser Veröffentlichung passen.
+ const versioned=/\/foodie\.(css|js)$/.test(url.pathname);
+ if(versioned)url.searchParams.set('v',release.rev);
+ const response=await fetch(url,{cache:versioned?'default':'no-store',credentials:'omit',redirect:'error'});
  if(!response.ok)throw Error('Foodie · '+response.status+' '+url.pathname);
  return verified(key,response);
 }
@@ -24,14 +27,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const queue=files.keys();
  const worker=async()=>{
   for(const key of queue){
-   if(key===base+'foodie.js')continue;
    const response=await download(key);
-   if(key===base+'index.html'){
-    // Die Fachseiten nutzen das in der Startseite enthaltene Programm auch separat.
-    const bytes=await response.clone().arrayBuffer();
-    const program=new Response(bytes.slice(...release.program),{headers:{'Content-Type':'text/javascript; charset=utf-8'}});
-    await store.put(base+'foodie.js',await verified(base+'foodie.js',program));
-   }
    await store.put(key,response);
   }
  };

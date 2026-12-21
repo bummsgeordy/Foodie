@@ -173,7 +173,7 @@ function list(){
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span>${dishPicture(r)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
+  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
   <small>${stats.join(' · ')} je Portion</small></span><i aria-hidden="true">›</i></a>`;
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
  listMetadata();
@@ -454,7 +454,7 @@ function draw(){
  const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
  const intro=$('intro');
  intro.hidden=!original;
- intro.innerHTML=original?dishPicture(dish,'Illustration · '+dish.name)+'<span>'+safe(dish.summary)+'</span>':'';
+ intro.innerHTML=original?dishPicture(dish)+'<span>'+safe(dish.summary)+'</span>':'';
  if(original&&serves===defaultServings)recipeMetadata();
  else structured(null);
  $('idea').textContent=original?dish.idea:'';

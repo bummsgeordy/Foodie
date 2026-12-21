@@ -41,8 +41,8 @@
 <a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Welche Rezepte gibt es und wie plane ich meine Mahlzeiten?</small></span><span aria-hidden="true">→</span></a>
 </div>
 <div class="startKitchen">
-<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt=""><span><strong>Rezepte</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
-<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt=""><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a></div>
+<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt="Tomaten-Spinat-Curry mit Reis" aria-hidden="true"><span><strong>Rezepte</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
+<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt="Spaghetti mit Tomatensauce, Pilzen und Basilikum" aria-hidden="true"><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a></div>
 <div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
 <a data-live="portionen"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
 <a data-live="vergleich"><strong>Gleich viel Eiweiß</strong><span>Wie viel Tofu oder Hack liefert 19 g Eiweiß?</span></a>
@@ -125,7 +125,7 @@
 <p>Für ein stabiles Gewicht zählt die <strong>Energiebilanz</strong>. Sie ist ausgeglichen, wenn du auf Dauer etwa so viel Energie aufnimmst, wie du verbrauchst. <a class="cite" href="#quellen/gewichtbeleg">[6]</a></p>
 </div><img width="1536" height="1024" src="portionen-fruehstueck.webp" alt="Zwei Frühstücksideen mit Käsebrot und Müsli mit Banane."></div>
 <h3>Woran erkenne ich gute Nährstoffquellen?</h3>
-<a class="sourceDoor" data-live="naehrstoffquellen" data-from="gesundheit/grundlagen"><img src="eiweissquellen.webp" alt="" width="128" height="84"><span><small>Bei Foodie vertiefen</small><strong>Gute Nährstoffquellen</strong>Welche Kohlenhydrate und Eiweißquellen passen zu mir? Vergleiche Lebensmittel nach Zusammensetzung und Portion.</span><b aria-hidden="true">→</b></a>
+<a class="sourceDoor" data-live="naehrstoffquellen" data-from="gesundheit/grundlagen"><img src="eiweissquellen.webp" alt="Rote Linsen, Tofu, Tempeh und Seitan" aria-hidden="true" width="128" height="84"><span><small>Bei Foodie vertiefen</small><strong>Gute Nährstoffquellen</strong>Welche Kohlenhydrate und Eiweißquellen passen zu mir? Vergleiche Lebensmittel nach Zusammensetzung und Portion.</span><b aria-hidden="true">→</b></a>
 <dl>
 <div><dt>Kohlenhydrate</dt><dd>Achte auf die Ballaststoffe. Haferflocken, Vollkornbrot und Bohnen liefern reichlich davon, Weißbrot wenig und Limonade praktisch keine. <a class="cite" href="#quellen/energie">[1]</a></dd></div>
 <div><dt>Eiweiß</dt><dd>Bei Eiweiß zählen die Verdaulichkeit und die Bausteine, die dein Körper nicht selbst herstellen kann. Diese Aminosäuren stecken in günstigen Anteilen in Eiern oder Milch. Bei pflanzlichen Quellen ergänzen sich etwa Reis und Bohnen. <a class="cite" href="#quellen/eiweissquellen">[2]</a></dd></div>

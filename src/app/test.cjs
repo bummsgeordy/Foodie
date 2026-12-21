@@ -88,7 +88,7 @@ const engine=process.argv[2]||'chromium';
    const missing=[];
    for(const name of [...pages,...recipes]){
     const res=await fetch(name||'./');
-    if(!res.ok||!(await res.text()).includes(name?'foodie.js?v=':'<script id="foodieApp">'))missing.push(name);
+    if(!res.ok||!(await res.text()).includes('foodie.js?v='))missing.push(name);
    }
    for(const dir of recipes){
     const img=new Image();
