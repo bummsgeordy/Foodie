@@ -365,6 +365,7 @@ const planEl=id=>guideBook.getElementById(id);
 assert.equal(w.location.hash,'#kapitel/alltag/rezeptbilanz');
 assert.equal(planEl('planRecipe').options.length,dishes.length);
 assert.equal(planEl('planSalt').textContent,'1,86 g');
+assert.match(planEl('planSalt').parentNode.textContent,/Begrenzen.+31 %.+nicht ausschöpfen/s);
 assert.equal(planEl('planKcal').textContent,'571 kcal');
 assert.equal(planEl('planProtein').textContent,'31,6 g');
 planEl('planRows').querySelector('.planSteps button').click();

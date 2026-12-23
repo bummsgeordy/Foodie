@@ -318,8 +318,8 @@ const goalStatus=(v,k)=>{
  const g=goals[k],base=g.day?g.other:0,total=base+v;
  if(isNutrient(k)){
   const pct=ratio(total,g);
-  const scope=g.day?'Tageswert':'Portionsziel';
-  return {total,base,met:true,message:pct?pct+' vom '+scope:scope+' offen'};
+  const scope=referenceScope(k,g);
+  return {total,base,met:true,message:pct?pct+' '+scope:'Tageswert offen'};
  }
  const diff=Number((total-g.limit).toFixed(8));
  const met=g.kind==='min'?diff>=0:diff<=0;
@@ -330,6 +330,7 @@ const goalStatus=(v,k)=>{
 const goalText=k=>{
  const g=goals[k];
  if(isNutrient(k)){
+  if(sugarReference(k,g))return 'Gesamtzucker · EU-Referenz '+referenceText(k,g)+' zum Vergleich';
   const source=g.example?g.source:'Eigene Einstellung';
   return hasRef(g)?referenceText(k,g)+(g.day?' am Tag':' je Portion')+' · '+safe(source):'Tageswert offen';
  }
@@ -421,11 +422,11 @@ function drawGoal(){
  $('dayBasis').innerHTML=nutrition?dayBasis(showDay||metric==='protein'):'';
  if(nutrition&&!$('dayLinks').childElementCount)$('dayLinks').innerHTML=day.sources();
  $('edit').hidden=showDay||sum.incomplete||(nutrition&&!hasRef(g));
- $('edit').textContent=nutrition&&g.example?'Eigenes Ziel setzen':'Ziel ändern ✎';
+ $('edit').textContent=metric==='sugar'?'Vergleich ändern':nutrition&&g.kind==='max'?'Grenze ändern':nutrition&&g.example?'Eigenes Ziel setzen':'Ziel ändern ✎';
  $('resetGoal').hidden=showDay||!nutrition||g.example;
  $('resetGoal').textContent=['kcal','protein','sat'].includes(metric)?'Wert aus dem Rechner übernehmen':'Standardwert übernehmen';
- $('reason').hidden=showDay||(nutrition&&metric!=='sugar');
- $('reason').textContent=metric==='sugar'?'Hier zählt auch Zucker aus Obst und Milch. Der EU-Vergleichswert für Gesamtzucker ist kein persönliches Ziel für freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'CO₂e fasst die Klimawirkung verschiedener Treibhausgase zusammen.';
+ $('reason').hidden=nutrition;
+ $('reason').textContent=nutrition?'':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'CO₂e fasst die Klimawirkung verschiedener Treibhausgase zusammen.';
  if(showDay){
   $('dayRows').innerHTML=allDayRows();
  }else if(sum.incomplete){
@@ -439,6 +440,10 @@ function drawGoal(){
   ${nutrition?targetBar(metric,stat.total,g):bar(v,metric)}
   ${nutrition&&!hasRef(g)?'':`<div class="status ${stat.met?'':'over'}">${safe(stat.message)}</div>`}
   ${metric==='protein'?proteinComparison(stat.total,g):''}`;
+ }
+ if(nutrition&&!showDay){
+  const hint=guidance(metric,g);
+  if(hint)$('result').insertAdjacentHTML('beforeend',`<p class="kbGuidance">${safe(hint)}</p>`);
  }
  drawClimateContext();
  swapPlan=showDay?null:plan();
@@ -594,14 +599,18 @@ $('form').onsubmit=e=>{
 };
 function editGoal(){
  const g=goals[metric],u=rules[metric][1],nutrition=isNutrient(metric);
- openSheet('Mein Ziel für '+rules[metric][0],'Eigene Nährwertziele',`
+ const sugar=metric==='sugar';
+ const ceiling=nutrition&&g.kind==='max';
+ const title=sugar?'Vergleich für Gesamtzucker':(ceiling?'Meine Grenze für ':'Mein Ziel für ')+rules[metric][0];
+ openSheet(title,'Eigene Nährwertziele',`
+ ${sugar?'<p>Hier vergleichst du Gesamtzucker. Für freie Zucker lässt sich aus den Rezeptdaten keine Menge ableiten.</p>':''}
  <p>Wähle einen Vergleichswert für alle Rezepte. ${nutrition?'Damit ersetzt du für diesen Nährwert die Tagesvorgabe.':'Die Startwerte sind frei gewählte Beispiele.'} Deine Einstellungen bleiben bis zum Neuladen im Tab.</p>
  <label for="kb-period">Zeitraum</label><select id="kb-period" data-choice="Zeitraum"><option value="meal">Je Portion</option><option value="day" ${g.day?'selected':''}>Für den ganzen Tag</option></select>
  <div class="two"><div><label for="kb-kind">Richtung</label><select id="kb-kind" data-choice="Richtung">${nutrition?'<option value="ref" '+(g.kind==='ref'?'selected':'')+'>Vergleichswert</option>':''}<option value="max" ${g.kind==='max'?'selected':''}>Höchstens</option><option value="min" ${g.kind==='min'?'selected':''}>Mindestens</option></select></div>
- <label>Ziel in ${u}<input id="kb-limit" type="number" step="any" min="0.01" max="100000" required inputmode="decimal" value="${g.limit??''}"></label></div>
+ <label>Wert in ${u}<input id="kb-limit" type="number" step="any" min="0.01" max="100000" required inputmode="decimal" value="${g.limit??''}"></label></div>
  ${nutrition&&g.example&&g.lo!==g.hi?'<p class="hint">Der Rechner zeigt einen Bereich von '+referenceText(metric,g)+'. Für dein eigenes Ziel gib einen einzelnen Wert an.</p>':''}
  <label id="kb-otherField" ${g.day?'':'hidden'}>Übrige Mahlzeiten heute in ${u}<input id="kb-other" type="number" step="any" min="0" max="100000" required inputmode="decimal" value="${g.other}" ${g.day?'':'disabled'}></label>
- <p class="hint">Eine Portion zählt einmal. Die Anzahl der gekochten Portionen verändert dein Ziel nicht.</p>`,'Ziel übernehmen',()=>{
+ <p class="hint">Eine Portion zählt einmal. Die Anzahl der gekochten Portionen verändert den Vergleichswert nicht.</p>`,sugar?'Vergleich übernehmen':ceiling?'Grenze übernehmen':'Ziel übernehmen',()=>{
  const limit=+$('limit').value;
  goals[metric]={day:$('period').value==='day',limit,lo:limit,hi:limit,other:+$('other').value,kind:$('kind').value,example:false};
  });

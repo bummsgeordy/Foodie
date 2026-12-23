@@ -2772,7 +2772,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-dayRows button:hover{background:#ffffff73;text-decoration:none}
 #kitchen .kbDayAmounts{font-size:.91rem;gap:2px 6px}
 #kitchen .kbDayAmounts:not(:first-child){font-size:.81rem;font-weight:450;color:#475953}
-#kitchen .kbDayAmounts b{margin-left:auto;color:var(--green)}
+#kitchen .kbDayAmounts b{margin-left:auto;color:var(--copy)}
 #kitchen .kbDayBar{background:#d4e4dd;display:block;position:relative;height:7px;overflow:hidden;border-radius:5px;margin:5px 0}
 #kitchen .kbDayBar>*{display:block;position:absolute;inset:0 auto 0 0;background:#398372}
 #kitchen .kbDayBar i{background:#96b9ac}
@@ -2806,16 +2806,39 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbPortionShare a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 #kitchen .kbProteinCompare{display:block;width:100%;margin-top:7px;text-align:left}
-#kitchen .kbDayBar.kbAuthorBar{background:#e8dfd3}
-#kitchen .kbDayBar.kbAuthorBar>*{background:#995729}
-#kitchen .kbProteinCompare .kbDayAmounts{line-height:1.35;color:var(--green)}
+#kitchen .kbDayBar.kbAuthorBar{background:var(--food-author-track)}
+#kitchen .kbDayBar.kbAuthorBar>*{background:var(--food-author-bar)}
+#kitchen .kbProteinCompare .kbDayAmounts{line-height:1.35}
+#kitchen .kbDGE .kbDayAmounts,#kitchen .kbDGE .kbDayAmounts b,
+#kitchen [data-day-key=protein] > .kbDayAmounts b{color:var(--green)}
 #kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b,
 #kitchen .kbAuthorBar + .kbDayAmounts b,#kitchen .kbAuthorBar + .status,
-#kitchen .kbListShare:has(>.kbAuthorBar)>b{color:#7a431d}
+#kitchen .kbListShare:has(>.kbAuthorBar)>b{color:var(--food-author-text)}
 #kitchen .kbProteinCompare .kbDayBar,#kitchen #kb-goal #kb-result .kbProteinCompare .kbDayBar{height:5px}
 #kitchen .kbAuthorNote{display:block;margin-top:4px}
 #kitchen .kbListShare .kbProteinCompare{margin-top:0}
 #kitchen .kbListShare .kbProteinCompare .kbDayBar{margin-top:2px}
+
+/* Referenz, Mindestmenge und Grenze bleiben auch ohne Farbe unterscheidbar. */
+#kitchen .kbReferenceBar{background:#dce5e8}
+#kitchen .kbReferenceBar b{background:#607786}
+#kitchen .kbReferenceBar i{background:#a2b3be}
+#kitchen .kbReferenceBar + .kbDayAmounts b,#kitchen .kbReferenceBar + .status,
+#kitchen [data-day-key=sugar] .kbDayAmounts b{color:#405460}
+#kitchen .kbLimitBar{border-radius:4px 0 0 4px;background:var(--food-limit-track);border-right:3px solid var(--food-limit-text)}
+#kitchen .kbLimitBar b{background:var(--food-limit-bar)}
+#kitchen .kbLimitBar + .kbDayAmounts b,#kitchen .kbLimitBar + .status,
+#kitchen .kbSugarHint b,#kitchen .kbLess{color:var(--food-limit-text)}
+#kitchen .kbLess{font-size:.79rem;line-height:1.35;white-space:nowrap;font-weight:650}
+#kitchen .kbSugarHint{display:block;margin-top:3px;font-size:.81rem;font-weight:450;line-height:1.36;color:#475953}
+#kitchen .kbGuidance{margin:6px 0 0;line-height:1.4;font-size:.86rem;color:var(--copy)}
+#kitchen #kb-result:has(>.kbAuthorBar) .big strong,
+#kitchen .kbListShare:has(>.kbAuthorBar),
+#kitchen [data-day-key=protein]:has(>.kbAuthorBar) > .kbDayAmounts b,
+#kitchen .kbAuthorBar + .kbDayAmounts{color:var(--food-author-text)}
+#kitchen #kb-result:has(>.kbLimitBar) .big strong{color:var(--food-limit-text)}
+#kitchen #kb-result:has(>.kbGuidance):not(:has(.kbDayBar)){grid-column:1/-1}
+#kitchen #kb-result:has(>.kbGuidance):not(:has(.kbDayBar)) :is(.status,.big strong){color:var(--copy)}
 
 #kitchen #kb-choices{padding-bottom:1rem}
 #kitchen #kb-choices h2{font-size:1.04rem;line-height:1.35;margin:0 0 .6rem;letter-spacing:-.02em}
@@ -3183,6 +3206,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #etikettenTool #etikettTabelle td:first-child{font-weight:640}
  #etikettenTool #etikettTabelle td:last-child:before{content:"Offen bleibt · ";font-weight:570}
 }
+/* Dieselbe Kennzeichnung für den Autorenrichtwert in Rechner, Rezept und Tagesplan. */
+:root{--food-limit-text:#794704;--food-limit-bar:#b47717;--food-limit-track:#ede4cf;--food-author-text:#17558a;--food-author-bar:#28699e;--food-author-track:#d9e8f5;--food-author-bg:#eff6fd}
 /* Eiweiß und Energie im selben Beispiel. Beide Ergebnisse verwenden dieselben Eingaben. */
 #contentStart #bedarf .proteinCalc{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:clamp(16px,2.4vw,36px);align-items:start}
 #bedarf .prSettings label,#bedarf .prSettings select{min-width:0;max-width:100%}
@@ -3194,6 +3219,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #bedarf .prPair .prAnswer small{font-size:.875rem;line-height:1.4}
 #bedarf .prKcal{background:#f0f5f8}
 #bedarf .prKcal strong{color:#254d65}
+#bedarf .prAuthorChosen .prAnswer:first-child{background:var(--food-author-bg)}
+#bedarf .prAuthorChosen .prAnswer:first-child strong{color:var(--food-author-text)}
 #contentStart #bedarf>p,#bedarf .prReadout p,#homeWhy p{max-width:none}
 #bedarf #fxProtein{display:contents}
 #bedarf .prReadout{min-width:0}
@@ -3215,8 +3242,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 }
 #bedarf #prCompareTitle{font-size:1.21rem;line-height:1.3}
 #bedarf .prComparison .prLine{margin:0;padding:12px 14px 15px}
-#bedarf .prComparison .prPreferred{background:#edf5f2;border-radius:10px}
-#bedarf .prComparison .prOpinion{margin:0 0 10px;border-radius:10px;background:#edf5f2;padding:12px 14px;font-size:.95rem;line-height:1.48}
+#bedarf .prComparison .prPreferred{background:var(--food-author-bg);border-radius:10px}
+#bedarf .prPreferred b,#bedarf .prOpinion b{color:var(--food-author-text)}
+#bedarf .prPreferred .prTrack{background:var(--food-author-track)}
+#bedarf .prPreferred .prTrack i{background:var(--food-author-bar)}
+#bedarf .prComparison .prOpinion{margin:0 0 10px;border-radius:10px;background:var(--food-author-bg);padding:12px 14px;font-size:.95rem;line-height:1.48}
 #bedarf .prComparison a{display:inline;margin:0}
 #bedarf .prReadout>a{display:inline-block;margin-top:0}
 #bedarf .prMethods{margin-block:0 16px}
@@ -3307,22 +3337,28 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #bedarf .prScaleRow b{font-variant-numeric:tabular-nums;font-size:1.05rem}
 #bedarf .prScaleRow i{grid-column:1/-1;background:#e2ece9;height:8px;border-radius:8px}
 #bedarf .prScaleRow i span{display:block;background:currentColor;height:100%;border-radius:8px}
-#bedarf .prAuthor{color:#884c1e}
-#bedarf .prAuthor i{background:#f6eadf}
+#bedarf .prAuthor{color:var(--food-author-text)}
+#bedarf .prAuthor i{background:var(--food-author-track)}
+#bedarf .prAuthor i span{background:var(--food-author-bar)}
 #bedarf .prDailyCompare a{display:inline-block;font-weight:600;padding-block:4px}
-#contentStart #bedarf .prMeal button.link.prOtherMeal{background:#fffaf4;border:1px solid #be9572;color:#784316}
-#contentStart #bedarf .prMeal button.link.prOtherMeal:is(:hover,:focus-visible){background:#f6eadf}
+#contentStart #bedarf .prMeal button.link.prOtherMeal{background:var(--food-author-bg);border:1px solid var(--food-author-bar);color:var(--food-author-text)}
+#contentStart #bedarf .prMeal button.link.prOtherMeal:is(:hover,:focus-visible){background:var(--food-author-track)}
+#contentStart #bedarf .prAuthorChosen .prMeal button.link:not(.prOtherMeal){background:var(--food-author-bar)}
+#contentStart #bedarf .prAuthorChosen .prMeal button.link:not(.prOtherMeal):is(:hover,:focus-visible){background:var(--food-author-text)}
+#contentStart #bedarf .prAuthorChosen .prMeal button.link.prOtherMeal{background:#f0f8f5;border-color:#398372;color:#11594e}
+#contentStart #bedarf .prAuthorChosen .prMeal button.link.prOtherMeal:is(:hover,:focus-visible){background:#e2ece9}
 @media(max-width:380px){#contentStart #bedarf .prMeal button.link{width:100%}}
-#dayTarget .mealAuthor{border-left:3px solid #995729;padding-left:.8rem;color:#76421b;font-size:.95rem}
+#dayTarget .mealAuthor{border-left:3px solid var(--food-author-bar);padding-left:.8rem;color:var(--food-author-text);font-size:.95rem}
+#dayTarget .dayPair:has(+.mealDge) strong:last-child{color:var(--food-author-text)}
 
 #dayTarget .mealAuthor.mealDge{border-color:#398372;color:#11594e}
 #bedarf #prChoiceTitle{display:block;color:#193e37;font-size:1rem;margin-bottom:8px}
 #contentStart #bedarf button.prScaleRow{display:grid;grid-template-columns:16px minmax(0,1fr) max-content;align-items:center;width:100%;margin:0 0 8px;padding:9px 10px;gap:6px 9px;border:1px solid #bfceca;border-radius:10px;color:#11594e;background:#fff;white-space:normal;text-align:left;line-height:1.35;font-size:.95rem;font-weight:600;cursor:pointer}
-#contentStart #bedarf button.prScaleRow.prAuthor{color:#804417}
+#contentStart #bedarf button.prScaleRow.prAuthor{color:var(--food-author-text)}
 #contentStart #bedarf button.prScaleRow::before{content:'';box-sizing:border-box;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;background:white}
 #contentStart #bedarf button.prScaleRow i{grid-column:2/-1}
 #contentStart #bedarf button.prScaleRow[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:#f0f8f5}
-#contentStart #bedarf button.prAuthor[aria-pressed=true]{background:#fff8ef}
+#contentStart #bedarf button.prAuthor[aria-pressed=true]{background:var(--food-author-bg)}
 #contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 3px #fff}
 #contentStart #bedarf button.prScaleRow:hover{border-color:currentColor}
 #contentStart #bedarf button.prScaleRow:focus-visible{outline:3px solid #2369a2;outline-offset:2px}

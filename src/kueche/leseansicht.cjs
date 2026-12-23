@@ -19,7 +19,7 @@ module.exports=function recipeReading(copy,paths){
  const caption=doc.createElement('h2');
  caption.textContent='Geschätzte Werte je Portion';
  const hint=doc.createElement('p');
- hint.textContent='„Teil“ kennzeichnet unvollständige Angaben. Ein Stern steht für einen Näherungswert.';
+ hint.textContent='Salz und gesättigte Fettsäuren sparsam verwenden. Begrenze vor allem freie Zucker. Der Gesamtzucker enthält auch Zucker aus ganzem Obst und Milch. „Teil“ kennzeichnet unvollständige Angaben. Ein Stern steht für einen Näherungswert.';
  const ingredients=take('ingredients');
  for(const label of ingredients.querySelectorAll('label')){
   label.replaceWith(...label.childNodes);

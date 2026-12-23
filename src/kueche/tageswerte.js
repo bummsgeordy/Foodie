@@ -19,6 +19,23 @@ function dayTarget(k){
 function ratio(v,g){
  return hasRef(g)&&Number.isFinite(v)?day.percent(v,g):'';
 }
+// Gesamtzucker lässt keinen Rückschluss auf die Menge freier Zucker zu.
+// Die EU-Referenz bleibt als Zahl verfügbar, ohne Füllstand oder Obergrenze.
+const sugarReference=(k,g)=>k==='sugar'&&g.example;
+function referenceScope(k,g){
+ if(!hasRef(g))return 'Tageswert offen';
+ if(sugarReference(k,g))return 'der EU-Referenz';
+ if(g.kind==='max')return g.day?'der Tagesgrenze':'der Portionsgrenze';
+ if(g.kind==='min')return g.day?'der Mindestmenge pro Tag':'der Mindestmenge pro Portion';
+ return g.day?(g.example?'vom Tageswert':'vom eigenen Tagesziel'):'vom Portionsziel';
+}
+function guidance(k,g){
+ if(k==='sugar')return 'Begrenze freie Zucker, etwa aus Honig, Sirup und Saft. Ihre Menge lässt sich hier nicht berechnen. Der Gesamtwert enthält auch Zucker aus ganzem Obst und Milch.';
+ if(!g.example)return '';
+ if(k==='salt')return 'Salz sparsam verwenden. Die Tagesgrenze musst du nicht ausschöpfen. Auch Salz aus Brot, Käse und Soßen zählt mit.';
+ if(k==='sat')return 'Gesättigte Fettsäuren möglichst durch ungesättigte ersetzen, etwa mit Rapsöl statt Butter. Die Grenze musst du nicht ausschöpfen.';
+ return '';
+}
 function referenceText(k,g){
  if(!hasRef(g))return 'Tageswert offen';
  const unit=rules[k][1];
@@ -26,13 +43,14 @@ function referenceText(k,g){
  return prefix+(g.lo===g.hi?label(g.lo,k,false):fmt(g.lo)+'–'+fmt(g.hi)+' '+unit);
 }
 function dayBar(value,g,basis){
- const tone=basis==='author'?' kbAuthorBar':'';
+ const tone=basis==='author'?' kbAuthorBar':g.kind==='max'?' kbLimitBar':basis==='dge'||g.kind==='min'?'':' kbReferenceBar';
  // Das hellere Ende zeigt die Spanne bei einem Referenzbereich.
  const width=n=>Math.min(100,Math.max(0,100*value/n));
  if(!hasRef(g)||!Number.isFinite(value))return '';
  return `<span class="kbDayBar${tone}" aria-hidden="true"><i style="width:${width(g.lo)}%"></i><b style="width:${width(g.hi)}%"></b></span>`;
 }
 function targetBar(k,value,g){
+ if(sugarReference(k,g))return '';
  const basis=k==='protein'&&g.example!==false?day.get().choice:null;
  return dayBar(value,g,basis);
 }
@@ -76,18 +94,23 @@ function allDayRows(){
   const sum=current(k),g=dayTarget(k);
   const pct=sum.incomplete?'':ratio(sum.value,g);
   const source=g.example===false?'Eigenes Ziel':g.source;
-  const detail=['protein','carbs','fat','sugar','salt','fiber'].includes(k)||g.example===false?' · '+source:'';
-  const note=sum.incomplete?'Angaben fehlen':hasRef(g)?referenceText(k,g)+detail:'Tageswert offen';
+  const sugar=sugarReference(k,g);
+  const detail=['protein','carbs','fat','salt','fiber'].includes(k)||!g.example?' · '+source:'';
+  const note=sum.incomplete?'Angaben fehlen':!hasRef(g)?'Tageswert offen':
+   sugar?'EU-Etikett · '+referenceText(k,g)+' zum Vergleich':referenceText(k,g)+detail;
+  const badge=g.kind==='max'&&k!=='sugar'?'<span class="kbLess"><span aria-hidden="true">↓ </span>Begrenzen</span>':'';
+  const sugarHint=k==='sugar'?'<span class="kbSugarHint"><b><span aria-hidden="true">↓ </span>Freie Zucker begrenzen.</b> Hier zählt auch Zucker aus ganzem Obst und Milch mit.</span>':'';
   return `<button type="button" data-day-key="${k}">
-   <span class="kbDayAmounts"><strong>${rules[k][0]}</strong><b>${safe(sum.display)}</b></span>
+   <span class="kbDayAmounts"><strong>${rules[k][0]}</strong>${badge}<b>${safe(sum.display)}</b></span>
    ${pct?targetBar(k,sum.value,g):''}
    <span class="kbDayAmounts"><span>${safe(note)}</span><b>${safe(pct)}</b></span>
+   ${sugarHint}
    ${k==='protein'&&pct?proteinComparison(sum.value,g):''}
   </button>`;
  }).join('');
  const personal=nutrients.some(k=>!goals[k].day||goals[k].other>0);
  return `<p><b>Eine Portion</b> · Anteil am Tageswert</p>
-  ${rows}<p class="hint">Wähle eine Zeile für den Einzelwert. Die Balken enden bei 100 %.${personal?' Eigene Portionsziele und weitere Mahlzeiten zählen nur im Einzelwert.':''}</p>`;
+  ${rows}<p class="hint">Eiweiß, Kohlenhydrate und Fett dienen zum Vergleich. Die markierten Grenzen musst du nicht ausschöpfen. Tippe auf eine Zeile für Details.${personal?' Eigene Portionsziele und weitere Mahlzeiten zählen nur im Einzelwert.':''}</p>`;
 }
 function refreshDay(){
  const next=preset();

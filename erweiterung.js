@@ -506,7 +506,7 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
  const authorChosen=choice==='author';
  const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
   sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
- return `<div class="prReadout"><div class="prPair">
+ return `<div class="prReadout${authorChosen?' prAuthorChosen':''}"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
   ${energyAnswer(energy)}</div>
   <div class="prCarry">

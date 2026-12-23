@@ -149,7 +149,7 @@ function drawPlan(){
    </button>`;
  });
  work.innerHTML=ticks.join('')+boxes.join('')+'<svg id="kb-edges" aria-hidden="true"></svg>';
- const scope=isNutrient(metric)?!hasRef(goal)?'Tageswert offen':goal.day?goal.example?'% vom Tageswert':'% vom eigenen Tagesziel':'% vom Portionsziel':goal.day?'% vom Tagesziel':'% vom Ziel';
+ const scope=isNutrient(metric)?(hasRef(goal)?'% ':'')+referenceScope(metric,goal):goal.day?'% vom Tagesziel':'% vom Ziel';
  $('scope').innerHTML=rules[metric][0]+' je Portion <span>·</span> '+(values.bowl.incomplete?'Teilsummen':scope);
  $('readout').textContent=$('scope').textContent;
  $('readout').setAttribute('aria-label',$('scope').textContent+' · Wert im Zeitplan wählen');

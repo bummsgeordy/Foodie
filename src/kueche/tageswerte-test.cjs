@@ -61,6 +61,16 @@ const engine=process.argv[2]||'webkit';
   assert.equal(await el('#kb-dayRows button').count(),8);
   assert.equal(await el('#kb-dayRows [data-day-key=kcal] .kbDayBar').count(),1);
   assert.equal(await el('#kb-dayRows [data-day-key=fiber] .kbDayBar').count(),0);
+  const dayRow=key=>all+' [data-day-key='+key+']';
+  const blue=async selector=>assert.equal(await el(selector).evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 105, 158)');
+  await blue(protein+' .kbAuthorBar b');
+  for(const key of ['protein','kcal','fat','carbs'])assert.equal(await el(dayRow(key)+' .kbLimitBar').count(),0);
+  for(const key of ['sat','salt']){
+   assert.match(await text(dayRow(key)),/Begrenzen/);
+   assert.equal(await el(dayRow(key)+' .kbLimitBar').count(),1);
+  }
+  assert.equal(await el(dayRow('sugar')+' .kbDayBar').count(),0);
+  assert.match(await text(dayRow('sugar')),/EU-Etikett.+90 g.+Freie Zucker begrenzen/s);
   await measure();await snap('#kb-goal','alle');
   if(width<500){
    await snap('#kb-valueBar','kopf');
@@ -76,6 +86,28 @@ const engine=process.argv[2]||'webkit';
   assert.match(await text(single),/% vom Tageswert/);
   await snap('#kb-goal','einzel');
   await act(switcher);await state(true);
+  for(const key of ['salt','sat','sugar']){
+   await act(dayRow(key));await state(false);
+   if(key==='sugar'){
+    assert.match(await text(single),/Gesamtzucker.+EU-Referenz.+freie Zucker.+Obst und Milch/s);
+    assert.equal(await el(single+' .kbDayBar').count(),0);
+    assert.match(await text('#kb-scope'),/EU-Referenz/);
+   }else{
+    assert.match(await text(single),/% der Tagesgrenze.+nicht ausschöpfen/s);
+    assert.match(await text('#kb-scope'),/Tagesgrenze/);
+    assert.equal(await el(single+' .kbLimitBar').count(),1);
+   }
+   await measure();await snap('#kb-goal',key);
+   if(key==='salt'){
+    await act('#kb-edit');
+    assert.equal(await el('#kb-kind').inputValue(),'max');
+    await el('#kb-limit').fill('1');await act('#kb-save');
+    assert.match(await text(single),/186 % der Tagesgrenze/);
+    await act('#kb-resetGoal');
+    assert.match(await text(single),/31 % der Tagesgrenze/);
+   }
+   await act(switcher);await state(true);
+  }
   await act('#kb-dayRows [data-day-key=protein]');
   await state(false);
   await act('#kb-modes [data-mode=price]');await act(switcher);await state(false);
@@ -126,6 +158,7 @@ const engine=process.argv[2]||'webkit';
   assert.match(await text(protein),/84 g.+Richtwert des Autors.+38 %/s);
   assert.match(await text('#kb-overview'),/38 % Eiweiß.+1,2 g/s);
   assert.equal(await el(protein+' > .kbAuthorBar').count(),1);
+  await blue(protein+' > .kbAuthorBar b');
   await measure();await snap('#kb-goal','autor');
   await act(protein);await state(false);
   assert.match(await text(single+' .status'),/38 % vom Tageswert/);

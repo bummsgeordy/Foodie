@@ -91,7 +91,7 @@ function initPlanung(){
   track.style.setProperty('--planHigh',fill(lo));
   const basis=(key==='salt'?'bis ':'von ')+(lo===hi?display(hi,key):display(lo,key)+' bis '+display(hi,key));
   const scope=key==='kcal'&&day.scope==='Alltag ohne Training'?day.scope:'';
-  label.textContent=[basis,source,scope].filter(Boolean).join(' · ');
+  label.textContent=[basis,source,scope,key==='salt'?'Du musst die Grenze nicht ausschöpfen.':''].filter(Boolean).join(' · ');
  }
  function totals(){
   const day=window.foodieDay?.get();
