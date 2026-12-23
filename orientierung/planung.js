@@ -64,6 +64,15 @@ function initPlanung(){
   const {lo,hi,source}=ref||{};
   const complete=plan.size&&Number.isFinite(sum)&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo>0&&hi>=lo;
   const percent=complete?window.foodieDay.percent(sum,ref):'';
+  if(key==='protein'){
+   const alternative=window.foodieDay.proteinPlan(),panel=$('planAuthor');
+   panel.hidden=!complete||!alternative;
+   if(!panel.hidden){
+    panel.querySelector('strong').textContent=window.foodieDay.percent(sum,alternative);
+    panel.querySelector('i').style.setProperty('--authorShare',Math.min(100,100*sum/alternative.lo)+'%');
+    panel.querySelector('small').textContent='von '+display(alternative.lo,key)+' · 1,2 g/kg nach US-Leitlinien';
+   }
+  }
   share.textContent=percent;
   track.hidden=!percent;
   label.hidden=!percent;

@@ -16,7 +16,11 @@ async function open(url,stored,check,blocked=false){
  const dom=new JSDOM(read(url.endsWith('.html')?url:url+'index.html'),
   {url:base+url,runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window,$=id=>w.document.getElementById(id);
- const store=w.localStorage,errors=[],writes=[];
+ const store=w.localStorage,errors=[],writes=[],requests=[];
+ // Die Eingaben dürfen das Gerät auch bei der Dateiauswahl nicht verlassen.
+ w.fetch=()=>requests.push('fetch');
+ w.XMLHttpRequest.prototype.send=()=>requests.push('XMLHttpRequest');
+ w.navigator.sendBeacon=()=>requests.push('sendBeacon');
  if(stored!=null)store.setItem(key,stored);
  store.setItem('test.einkauf','bleibt');
  const proto=w.Storage.prototype,set=proto.setItem;
@@ -41,10 +45,18 @@ async function open(url,stored,check,blocked=false){
   assert($('daySave')&&$('dayStorageStatus'),'Bedarfsrechner muss auch ohne Speicher starten');
   assert.deepEqual(writes,[],'Beim Start nichts speichern');
   assert.equal($('fxRisk').checked,false);
-  await check({w,$,store,writes,fields,input});
+  const sendFile=async raw=>{
+   const file=typeof raw==='string'?new w.File([raw],'test.json',{type:'application/json'}):raw;
+   const picker=$('dayFile');
+   Object.defineProperty(picker,'files',{value:[file],configurable:true});
+   for(const name of ['input','change'])picker.dispatchEvent(new w.Event(name,{bubbles:true}));
+   await settle();
+  };
+  await check({w,$,store,writes,fields,input,sendFile});
   await settle();
   assert.equal(store.getItem('test.einkauf'),'bleibt');
   assert.equal(w.location.href,base+url,'Persönliche Angaben gehören in keine URL');
+  assert.deepEqual(requests,[],'Profilaktionen dürfen keine Netzwerkaufrufe auslösen');
   assert.deepEqual(errors,[]);
   return store.getItem(key);
  }finally{w.close()}
@@ -121,5 +133,105 @@ async function open(url,stored,check,blocked=false){
   assert.equal(w.foodieDay.get().lo,60);
   assert.match($('dayStorageStatus').textContent,/nicht|fehl|voll|gesperrt/i);
  });
- console.log('OK · Profil speichern, ändern, wiederherstellen, löschen, gesperrte Daten und Speicherfehler');
+ // Einen gespeicherten Stand ohne Neuladen übernehmen, auch nach einer
+ // Änderung im anderen Tab. Das laufende Beispiel erst auf Klick ersetzen.
+ await open(paths.bedarf,saved,async({w,$,fields,input,writes,store})=>{
+  assert(!$('dayRestore').hidden&&$('dayRestore').disabled);
+  input('fxMass',75);
+  assert(!$('dayRestore').disabled);
+  $('dayRestore').click();
+  assert.deepEqual(fields(),first);
+  assert.equal(w.foodieDay.get().lo,64);
+  assert.deepEqual(writes,[]);
+  store.setItem(key,changed);
+  w.dispatchEvent(new w.StorageEvent('storage',{key,newValue:changed}));
+  assert.deepEqual(fields(),first);
+  $('dayRestore').click();
+  await settle();
+  assert.deepEqual(fields(),training);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert.equal($('fxGoal').closest('.choiceField').querySelector('[aria-pressed=true]').dataset.option,training.fxGoal);
+  $('dayForget').click();
+  assert($('dayRestore').hidden);
+ });
+ // Exportiert werden die aktuellen sieben Eingaben, auch wenn im Browser
+ // etwas anderes gespeichert ist. Datei und Browserkopie bleiben getrennt.
+ let exported;
+ await open(paths.bedarf,saved,async({w,$,fields,sendFile,store,writes,input})=>{
+  let blob,download;
+  w.URL.createObjectURL=value=>{blob=value;return 'blob:lokal'};
+  w.URL.revokeObjectURL=()=>{};
+  w.HTMLAnchorElement.prototype.click=function(){download=this};
+  for(const [id,value] of Object.entries(training))input(id,value);
+  $('dayExport').click();
+  assert.equal(download.download,'foodie-bedarf.json');
+  assert.equal(download.href,'blob:lokal');
+  assert.equal(blob.type,'application/json');
+  exported=await blob.text();
+  assert.deepEqual(JSON.parse(exported),training);
+  $('dayReset').click();
+  assert.deepEqual(fields(),example);
+  let asked=false;
+  $('dayFile').click=()=>{asked=true};
+  $('dayImport').click();
+  assert(asked);
+  await sendFile(exported);
+  assert.match($('dayFileStatus').textContent,/Datei übernommen/);
+  assert.deepEqual(fields(),training);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert.equal($('dailyP').placeholder,'96–160');
+  for(const id of ['fxSex','fxActivity','fxTraining','fxGoal']){
+   const active=$(id).closest('.choiceField').querySelector('[aria-pressed=true]');
+   assert.equal(active.dataset.option,training[id]);
+  }
+  assert.equal(store.getItem(key),saved);
+  assert.deepEqual(writes,[]);
+  $('dayRestore').click();
+  assert.deepEqual(fields(),first);
+  input('fxRisk',true);
+  assert($('dayExport').disabled&&$('dayRestore').disabled&&$('dayImport').disabled);
+  await sendFile(exported);
+  assert($('fxRisk').checked);
+  assert.deepEqual(fields(),first);
+  assert(!w.foodieDay.get().valid);
+  assert.deepEqual(writes,[]);
+ });
+ await open(paths.bedarf,null,async({w,$,sendFile,fields,writes})=>{
+  assert($('dayRestore').hidden);
+  assert(!$('dayImport').disabled);
+  await sendFile(exported);
+  assert.deepEqual(fields(),training);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert($('daySave').disabled);
+  assert.deepEqual(writes,[]);
+ },true);
+ await open(paths.bedarf,saved,async({w,$,input,sendFile,fields,store,writes})=>{
+  input('dailyP',88);
+  const old=w.foodieDay.revision();
+  for(const raw of ['','{','[]','null',exported.repeat(50),...[
+   {...training,fxAge:undefined},{...training,fxAge:42},{...training,fxRisk:false},
+   {...training,fxMass:'80.12'},{...training,fxAge:'12'},{...training,fxGoal:'99'},
+   {...first,fxMass:'40'},{...first,fxGoal:'3'}
+  ].map(v=>JSON.stringify(v))]){
+   await sendFile(raw);
+   assert.match($('dayFileStatus').textContent,/gültige Foodie/);
+   assert.deepEqual(fields(),first);
+   assert.equal(w.foodieDay.revision(),old);
+   assert.equal($('dailyP').value,'88');
+   assert.equal(store.getItem(key),saved);
+  }
+  // Ein später eintreffendes Ergebnis darf Eingaben nicht überschreiben.
+  let finish;
+  await sendFile({size:200,text:()=>new Promise(resolve=>{finish=resolve})});
+  input('fxMass',75);
+  finish(exported);
+  await settle();
+  assert.equal($('fxMass').value,'75');
+  assert.equal(w.foodieDay.get().lo,60);
+  await sendFile({size:20,text:()=>Promise.reject(new Error('Datei fehlt'))});
+  assert.match($('dayFileStatus').textContent,/nicht lesen/);
+  assert.equal($('fxMass').value,'75');
+  assert.deepEqual(writes,[]);
+ });
+ console.log('OK · Profil, Browserkopie, Datei lokal speichern und laden, Eingabeschutz und Speicherfehler');
 })().catch(err=>{console.error(err);process.exitCode=1});

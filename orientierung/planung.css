@@ -111,3 +111,9 @@
 #main .directAmounts button{flex:1;min-width:34px;min-height:44px;background:white;color:#1b3d42;border:1px solid #becfcf;border-radius:9px;font-size:.95rem;padding:6px}
 #main #shortRecipes button{flex-basis:100%;text-align:left;padding:9px}
 #main .directAmounts button[aria-pressed=true]{color:white;background:#10594d;font-weight:650}
+
+.planAuthor[hidden]{display:none}
+.planAuthor:not([hidden]){margin-top:-3px}
+.planAuthor span,.planAuthor strong{color:#7a431d}
+.planAuthor i{background:linear-gradient(to right,#995729 var(--authorShare),#e8dfd3 var(--authorShare))}
+.planAuthor a{font-size:.875rem;line-height:1.4;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em}

@@ -31,6 +31,10 @@
    <div class="planFigures" id="planFigures" hidden>
     <div class="planMetric"><span>Energie</span><b id="planKcal">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
     <div class="planMetric"><span>Eiweiß</span><b id="planProtein">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planAuthor" id="planAuthor" hidden>
+     <span>Eiweiß · Richtwert des Autors</span><strong></strong><i aria-hidden="true"></i><small></small>
+     <a href="https://naehrstoffatlas.engert.me/#vergleich-protein" target="_blank" rel="noopener noreferrer">Einordnung im Nährstoffatlas ↗</a>
+    </div>
     <div class="planMetric"><span>Salz</span><b id="planSalt">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
    </div>
    <p class="small" id="planGaps" hidden>Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.</p>

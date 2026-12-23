@@ -194,7 +194,7 @@ function list(){
  });
  $('listDay').setAttribute('aria-pressed',String(listDay));
  $('listBasis').hidden=!listDay;
- $('listBasis').innerHTML=listDay?'Eine Portion als Anteil am Tageswert. '+dayBasis():'';
+ $('listBasis').innerHTML=listDay?'Eine Portion als Anteil am Tageswert. '+dayBasis(true):'';
  $('list').innerHTML=rows.map(({r,sum,k,price,items})=>{
   const energy=k==='kcal'?sum.display:summarize(items,'kcal').display;
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
@@ -418,7 +418,7 @@ function drawGoal(){
  const inactive=showDay?$('result'):$('dayRows');
  if(inactive.childElementCount)inactive.replaceChildren();
  $('dayInfo').hidden=!nutrition;
- $('dayBasis').innerHTML=nutrition?dayBasis():'';
+ $('dayBasis').innerHTML=nutrition?dayBasis(showDay||metric==='protein'):'';
  if(nutrition&&!$('dayLinks').childElementCount)$('dayLinks').innerHTML=day.sources();
  $('edit').hidden=showDay||sum.incomplete||(nutrition&&!hasRef(g));
  $('edit').textContent=nutrition&&g.example?'Eigenes Ziel setzen':'Ziel ändern ✎';
@@ -437,7 +437,8 @@ function drawGoal(){
   ${daily?`<p class="daily">Heute eingeplant · ${metric==='co2'?label(stat.base,metric,false)+' plus diese Portion · ':label(stat.base)+' + '+label(v)+' = '}<b>${label(stat.total)}</b></p>`:''}
   <div class="ref">${goalText(metric)}</div>
   ${nutrition?dayBar(stat.total,g):bar(v,metric)}
-  ${nutrition&&!hasRef(g)?'':`<div class="status ${stat.met?'':'over'}">${safe(stat.message)}</div>`}`;
+  ${nutrition&&!hasRef(g)?'':`<div class="status ${stat.met?'':'over'}">${safe(stat.message)}</div>`}
+  ${metric==='protein'?authorShare(stat.total,g):''}`;
  }
  drawClimateContext();
  swapPlan=showDay?null:plan();
@@ -549,7 +550,8 @@ function draw(){
  $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;
  const shares=['kcal','protein'].map(k=>{
   const s=current(k),value=s.incomplete?'':ratio(s.value,dayTarget(k));
-  return value?value+' '+rules[k][0]:'';
+  const source=k==='protein'&&dayTarget(k).example!==false?' ('+day.get().basis+')':'';
+  return value?value+' '+rules[k][0]+source:'';
  }).filter(Boolean);
  const own=['kcal','protein'].some(k=>dayTarget(k).example===false);
  const context=own?'Eigener Tageswert':!day.get().valid?'Tageswerte offen':day.get().example?'Beispieltag':'Dein Tag';

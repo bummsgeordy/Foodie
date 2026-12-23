@@ -603,7 +603,9 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 - [ifeu · Umweltbilanz, Deutschland (2020)](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland)
 - [ADEME · AGRIBALYSE, Frankreich](https://agribalyse.ademe.fr/)
 
-## Eiweiß im Alltag · 13. Dezember 2026
+## Eiweiß im Alltag · ergänzend geprüft am 23. Dezember 2026
+
+Die [DGE-Tabelle mit Fußnoten](https://www.dge.de/wissenschaft/referenzwerte/protein/) nennt für gesunde, normalgewichtige Erwachsene von 19 bis 64 Jahren 0,8 g/kg täglich und ab 65 Jahren einen Schätzwert von 1,0 g/kg. Der zusätzliche Balken bei 1,2 g/kg zeigt die [persönliche Einordnung des Autors](https://naehrstoffatlas.engert.me/#vergleich-protein) am unteren Rand der US-Planungsspanne von 1,2 bis 1,6 g/kg. Die nordamerikanische RDA für Erwachsene liegt weiterhin bei 0,8 g/kg. Laut [Einordnung der DGE](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/) ist ein allgemeiner zusätzlicher Gesundheitsnutzen einer dauerhaft höheren Zufuhr nicht belegt. Bei einer Änderung der Referenzwerte oder Ernährungsleitlinien erneut prüfen.
 
 Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DGA.pdf#page=3) nennen ein Planungsziel. Der [deutsche Referenzwert](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) enthält bereits einen Zuschlag zum durchschnittlichen Bedarf.
 

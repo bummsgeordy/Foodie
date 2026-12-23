@@ -137,7 +137,8 @@
   const grams=one?String(d.lo):d.lo+'–'+d.hi;
   $('qaDayHeading').textContent=one&&n===example?'Warum starten wir mit '+n+' g?':'Wie passt die Menge zum Tag?';
   $('qaDayContext').textContent=!d.valid?'Für diese Angaben bleibt der Bedarf offen. Hier kannst du frei gewählte Mengen vergleichen.':
-   (d.example?'Beispielprofil':'Deine Berechnung')+' · '+grams+' g Eiweiß pro Tag. '+
+   d.author&&n===Math.round(d.author/3)?'Ein Drittel von '+d.author+' g am Tag, dem persönlichen Richtwert des Autors (1,2 g/kg). Die DGE empfiehlt im selben Beispiel '+grams+' g pro Tag.':
+   (d.example?'Beispielprofil':'Deine Berechnung')+' · '+grams+' g Eiweiß pro Tag ('+d.basis+'). '+
    (one?'Bei drei gleich großen Anteilen wären das rund '+example+' g pro Mahlzeit. Die Aufteilung ist frei wählbar.':
    'Der Rechner gibt eine Spanne an. Wähle die Menge für den Vergleich selbst.');
  }

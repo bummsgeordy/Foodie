@@ -13,7 +13,7 @@
 #kitchen #kb-dayRows button{display:block;border-radius:0;width:100%;text-align:left;color:var(--copy);padding:8px 0;line-height:1.3;border-bottom:1px solid #d5e5dd}
 #kitchen #kb-dayRows button:hover{background:#ffffff73;text-decoration:none}
 #kitchen .kbDayAmounts{font-size:.91rem;gap:2px 6px}
-#kitchen .kbDayAmounts:last-child{font-size:.81rem;font-weight:450;color:#475953}
+#kitchen .kbDayAmounts:not(:first-child){font-size:.81rem;font-weight:450;color:#475953}
 #kitchen .kbDayAmounts b{margin-left:auto;color:var(--green)}
 #kitchen .kbDayBar{background:#d4e4dd;display:block;position:relative;height:7px;overflow:hidden;border-radius:5px;margin:5px 0}
 #kitchen .kbDayBar>*{display:block;position:absolute;inset:0 auto 0 0;background:#398372}
@@ -46,3 +46,11 @@
 #kitchen #kb-overview{display:flex;flex-wrap:wrap;column-gap:22px;align-items:baseline}
 #kitchen .kbPortionShare{display:block;color:#365853;font-weight:450;font-size:.92rem;line-height:1.55}
 #kitchen .kbPortionShare a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+#kitchen .kbAuthor{display:block;width:100%;margin-top:7px;text-align:left}
+#kitchen .kbAuthor .kbDayBar{background:#e8dfd3}
+#kitchen .kbAuthor .kbDayBar>*{background:#995729}
+#kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b{color:#7a431d;line-height:1.35}
+#kitchen .kbAuthorNote{display:block;margin-top:4px}
+#kitchen .kbListShare .kbAuthor{margin-top:0}
+#kitchen .kbListShare .kbAuthor .kbDayBar{margin-top:2px}

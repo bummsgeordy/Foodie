@@ -1,15 +1,22 @@
-// Vom Einkaufsprofil unabhängig. Nur der Knopf im Rechner schreibt Eingaben.
-// Eine neue App-Version berechnet beim Öffnen alle Ergebnisse erneut.
+// Vom Einkaufsprofil unabhängig. Nur der Speicherknopf schreibt in den Browser.
+// Browser und Datei enthalten dieselben sieben Eingaben, keine Ergebnisse und
+// keine medizinische Kontrollfrage. Die Berechnung verwendet die aktuellen Regeln.
 function initProfileMemory(recalculate){
- const key='foodie.bedarf.v1';
+ const key='foodie.bedarf.v1',maxSize=4096;
  const fields=['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining','fxGoal'].map(id=>$(id));
- const save=$('daySave'),forget=$('dayForget'),status=$('dayStorageStatus');
+ const save=$('daySave'),restore=$('dayRestore'),forget=$('dayForget'),status=$('dayStorageStatus');
+ const download=$('dayExport'),choose=$('dayImport'),picker=$('dayFile'),feedback=$('dayFileStatus');
+ const risk=$('fxRisk');
  const snapshot=()=>Object.fromEntries(fields.map(f=>[f.id,f.value]));
- let saved=null,hasCopy=false,blocked=false,notice='';
+ const apply=values=>{for(const f of fields)f.value=values[f.id]};
+ let saved=null,hasCopy=false,blocked=false,notice='',request=0;
  function parse(raw){
-  const values=JSON.parse(raw);
+  if(!raw||raw.length>maxSize)return null;
+  let values;
+  try{values=JSON.parse(raw)}catch{return null}
   if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==fields.length)return null;
   for(const field of fields){
+   if(!Object.hasOwn(values,field.id))return null;
    const value=values[field.id];
    if(typeof value!=='string'||value===''||value.length>20)return null;
    // Erst die komplette Kopie prüfen, bevor das Formular etwas übernimmt.
@@ -20,37 +27,63 @@ function initProfileMemory(recalculate){
   return values;
  }
  function update(){
-  const same=saved&&fields.every(f=>f.value===saved[f.id])&&!$('fxRisk').checked;
+  const same=saved&&fields.every(f=>f.value===saved[f.id])&&!risk.checked;
   const valid=window.foodieDay.get().valid;
-  const message=blocked?'Der Browserspeicher ist gesperrt. Änderungen gelten nur bis zum Neuladen.':
+  const message=risk.checked?'Mit aktivem Sicherheitshinweis sind Speichern und Laden gesperrt.':
+   blocked?'Der Browserspeicher ist gesperrt. Dateien kannst du weiterhin lokal speichern und laden.':
    notice||(same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
    saved?'Beim nächsten Öffnen gelten wieder die gespeicherten Angaben.':
    valid?'Ohne Speichern gelten deine Angaben bis zum Neuladen.':'Für diese Angaben lässt sich kein Profil speichern.');
   if(status.textContent!==message)status.textContent=message;
   save.disabled=blocked||!valid||!!same;
   save.textContent=same?'Gespeichert ✓':saved?'Änderungen speichern':'Auf diesem Gerät speichern';
+  restore.hidden=!saved;
+  restore.disabled=risk.checked||!!same;
+  download.disabled=!valid;
+  choose.disabled=risk.checked;
   forget.hidden=!hasCopy;
   $('daySaved').hidden=!same;
  }
- function read(restore){
+ function read(restoreOnStart){
   let raw;
   saved=null;
+  hasCopy=false;
   blocked=false;
   notice='';
   try{raw=window.localStorage.getItem(key)}
   catch{blocked=true;return}
   hasCopy=raw!==null;
   if(!hasCopy)return;
-  try{saved=parse(raw)}catch{saved=null}
+  saved=parse(raw);
   if(!saved)damaged();
-  else if(restore)for(const f of fields)f.value=saved[f.id];
+  else if(restoreOnStart)apply(saved);
  }
  function damaged(){
   saved=null;
   notice='Gespeicherte Angaben ungültig. Bitte neu speichern oder löschen.';
  }
+ // Erst die Kombination mit den Schutzregeln des Rechners prüfen. Bei einem
+ // Fehler bleiben auch individuell geänderte Ziele in anderen Rechnern erhalten.
+ function load(values){
+  if(!values||risk.checked)return false;
+  const previous=snapshot();
+  apply(values);
+  let valid=false;
+  try{valid=recalculate(true)}
+  finally{if(!valid)apply(previous)}
+  if(!valid)return false;
+  recalculate();
+  return true;
+ }
+ function edited(){
+  // Eine noch nicht fertig gelesene Datei darf keine neuere Eingabe ersetzen.
+  request++;
+  notice='';
+  feedback.textContent='';
+ }
  save.onclick=()=>{
   // Erneut prüfen, auch bei vom Browser ausgefüllten Feldern.
+  edited();
   recalculate();
   if(save.disabled)return;
   const values=snapshot();
@@ -61,24 +94,83 @@ function initProfileMemory(recalculate){
   }catch{notice='Speichern fehlgeschlagen. Prüfe den freien Speicher und die Browsereinstellungen.'}
   update();
  };
+ restore.onclick=()=>{
+  edited();
+  read(false);
+  if(saved){
+   if(load(saved))notice='Gespeicherte Angaben übernommen. Dein Tagesbedarf wurde neu berechnet.';
+   else if(!risk.checked)damaged();
+  }else if(!notice)notice='Keine gespeicherten Angaben gefunden.';
+  update();
+  status.tabIndex=-1;
+  status.focus({preventScroll:true});
+ };
  forget.onclick=()=>{
+  edited();
   try{
    window.localStorage.removeItem(key);
    saved=null;hasCopy=false;
-   notice='Gespeicherte Angaben gelöscht. Deine Eingaben bleiben bis zum Neuladen in diesem Tab.';
+   notice='Im Browser gelöscht. Deine Eingaben bleiben bis zum Neuladen in diesem Tab. Gespeicherte Dateien löschst du selbst.';
   }catch{notice='Löschen fehlgeschlagen. Prüfe die Website-Daten in deinem Browser.'}
   update();
   (save.disabled?$('fxAge'):save).focus({preventScroll:true});
+ };
+ // Die Datei entsteht direkt aus dem aktuellen Formular, auch bei gesperrtem
+ // Browserspeicher. Fester Name ohne Angaben zur Person.
+ download.onclick=()=>{
+  edited();
+  recalculate();
+  if(download.disabled)return;
+  try{
+   const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement('a');
+   link.download='foodie-bedarf.json';
+   link.href=url;
+   document.body.append(link);
+   try{link.click()}finally{
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+   }
+   feedback.textContent='Mit „Datei laden“ kannst du die gespeicherten Angaben wieder übernehmen.';
+  }catch{feedback.textContent='Datei konnte nicht erstellt werden. Prüfe die Download-Einstellungen deines Browsers.'}
+ };
+ choose.onclick=()=>picker.click();
+ picker.oninput=event=>event.stopPropagation();
+ picker.onchange=async event=>{
+  event.stopPropagation();
+  const file=picker.files[0];
+  picker.value='';
+  if(!file||risk.checked)return;
+  const id=++request;
+  feedback.textContent='';
+  let values;
+  // Ein Profil umfasst weniger als 300 Bytes. Große und fremde Dateien
+  // werden verworfen. Dateinamen und Inhalte nie in der Meldung ausgeben.
+  if(file.size>0&&file.size<=maxSize){
+   try{values=parse(await file.text())}
+   catch{
+    if(id===request)feedback.textContent='Die Datei ließ sich nicht lesen. Bitte wähle sie erneut aus.';
+    return;
+   }
+  }
+  if(id!==request||risk.checked)return;
+  if(!load(values)){
+   feedback.textContent='Die Angaben passen nicht zum Bedarfsrechner. Wähle eine gültige Foodie-Profildatei (.json). Deine Eingaben bleiben erhalten.';
+   return;
+  }
+  notice='';
+  update();
+  feedback.textContent='Datei übernommen. Dein Tagesbedarf wurde neu berechnet.';
  };
  // Andere Tabs dürfen das laufende Beispiel oder einen Kochvorgang nicht ändern.
  window.addEventListener('storage',e=>{
   if(e.key!==key&&e.key!==null)return;
   read(false);
-  if(!notice)notice=hasCopy?'In einem anderen Tab gespeichert. Zum Übernehmen neu laden.':'Die gespeicherten Angaben wurden gelöscht.';
+  if(!notice)notice=hasCopy?'In einem anderen Tab gespeichert. Mit „Gespeicherte Angaben laden“ übernehmen.':'Die gespeicherten Angaben wurden gelöscht.';
   update();
  });
- function edited(){notice=''}
- for(const f of [...fields,$('fxRisk')]){
+ for(const f of [...fields,risk]){
   f.autocomplete='off';
   f.addEventListener('input',edited);
  }

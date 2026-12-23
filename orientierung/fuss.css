@@ -47,3 +47,9 @@ footer p.fxSources{margin:.65rem 0 0;padding:0;border:0;background:transparent;f
  footer .footerNav a{overflow-wrap:anywhere}
 }
 @media print{footer{display:none}}
+footer .footProjects a small{display:block;color:var(--project-link);font-size:.875rem;letter-spacing:normal;font-weight:500;line-height:1.4}
+footer .footProjects a{max-width:100%;overflow-wrap:anywhere}
+footer .footProjects{row-gap:.3rem}
+footer .fxSources .footImages{display:block;margin-top:.35em}
+@media(max-width:44rem){footer .fxSources span{display:block}}
+@media(max-width:22rem){footer .footProjects{column-gap:.7rem}footer .footProjects a{font-size:.9rem;gap:.35rem}}

@@ -36,20 +36,30 @@ function calculatorLink(){
  const source=!state.valid?'Eingaben prüfen':state.example?'Beispiel ändern':'Eingaben ändern';
  return `<a href="${safe(urlOf('#bedarf').href)}">Bedarfsrechner · ${source}</a>`;
 }
-function dayBasis(){
+// Derselbe Eiweißgehalt, einmal nach DGE und einmal nach Einordnung des Autors.
+// Diese Alternative verändert weder die Rezeptziele noch deren Status.
+function authorShare(value,goal){
+ const ref=day.proteinPlan();
+ if(!ref||!goal.example||!goal.day||!Number.isFinite(value))return '';
+ return `<span class="kbAuthor">${dayBar(value,ref)}<span class="kbDayAmounts"><span>Autor · ${ref.lo} g bei 1,2 g/kg</span><b>${safe(ratio(value,ref))}</b></span></span>`;
+}
+function dayBasis(proteinVisible=false){
  const state=day.get();
  const base=state.example?'das Beispielprofil':'deine Angaben';
  const own=['kcal','protein','sat'].some(k=>!goals[k].example);
  const source=own?'Eigene Ziele haben Vorrang. Neue Eingaben im Rechner aktualisieren Energie, Eiweiß und gesättigte Fette. ':
   state.valid?'Energie und Eiweiß beziehen sich auf '+base+'. ':'Energie und Eiweiß bleiben offen. ';
  const scope=state.scope==='Alltag ohne Training'?'Die Energieschätzung gilt für den Alltag ohne Training. ':'';
- return source+scope+calculatorLink();
+ const showAuthor=proteinVisible&&day.proteinPlan()&&goals.protein.example;
+ const note=showAuthor?'Der zweite Eiweißbalken zeigt meinen persönlichen Richtwert als Autor. Er entspricht dem unteren Wert der US-Leitlinien. '+day.atlasLink:'';
+ return source+scope+calculatorLink()+(note?'<span class="kbAuthorNote">'+note+'</span>':'');
 }
 function catalogPortion(items){
  return ['kcal','protein'].map(k=>{
   const s=summarize(items,k),g=dayTarget(k);
   const pct=s.incomplete?'':ratio(s.value,g);
-  return `<span class="kbListShare">${rules[k][0]}${g.example===false?' · eigenes Ziel':''} <b>${safe(pct||'offen')}</b>${pct?dayBar(s.value,g):''}</span>`;
+  const source=g.example===false?' · eigenes Ziel':k==='protein'&&pct?' · '+g.source:'';
+  return `<span class="kbListShare">${rules[k][0]}${safe(source)} <b>${safe(pct||'offen')}</b>${pct?dayBar(s.value,g):''}${k==='protein'&&pct?authorShare(s.value,g):''}</span>`;
  }).join('');
 }
 function allDayRows(){
@@ -57,12 +67,13 @@ function allDayRows(){
   const sum=current(k),g=dayTarget(k);
   const pct=sum.incomplete?'':ratio(sum.value,g);
   const source=g.example===false?'Eigenes Ziel':g.source;
-  const detail=['carbs','fat','sugar','salt','fiber'].includes(k)||g.example===false?' · '+source:'';
+  const detail=['protein','carbs','fat','sugar','salt','fiber'].includes(k)||g.example===false?' · '+source:'';
   const note=sum.incomplete?'Angaben fehlen':hasRef(g)?referenceText(k,g)+detail:'Tageswert offen';
   return `<button type="button" data-day-key="${k}">
    <span class="kbDayAmounts"><strong>${rules[k][0]}</strong><b>${safe(sum.display)}</b></span>
    ${pct?dayBar(sum.value,g):''}
    <span class="kbDayAmounts"><span>${safe(note)}</span><b>${safe(pct)}</b></span>
+   ${k==='protein'&&pct?authorShare(sum.value,g):''}
   </button>`;
  }).join('');
  const personal=nutrients.some(k=>!goals[k].day||goals[k].other>0);

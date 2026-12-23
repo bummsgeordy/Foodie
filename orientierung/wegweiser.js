@@ -804,7 +804,7 @@ function showDailyPreview(){
  const d=window.foodieDay.get(),one=d.valid&&d.lo===d.hi;
  $('dayCaption').textContent=!d.valid?'Tageswerte offen':(d.example?'Beispiel pro Tag':'Dein Tag')+
   (d.scope==='Alltag ohne Training'?' · ohne Training':'');
- $('dayNumbers').textContent=d.valid?num(d.kcal,0)+' kcal · '+num(d.lo,0)+(one?'':'–'+num(d.hi,0))+' g Eiweiß':'Angaben prüfen';
+ $('dayNumbers').textContent=d.valid?num(d.kcal,0)+' kcal · '+num(d.lo,0)+(one?'':'–'+num(d.hi,0))+' g Eiweiß ('+d.basis+')':'Angaben prüfen';
  $('dayGo').textContent=!d.valid?'Zum Rechner →':d.example?'Bedarf berechnen →':'Angaben ändern →';
  $('dayExample').textContent=one?'Wie viel Tofu oder Hack liefert '+Math.round(d.lo/3)+' g Eiweiß?':'Wie viel Tofu oder Hack liefert die gleiche Menge Eiweiß?';
 }

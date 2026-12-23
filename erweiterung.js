@@ -481,25 +481,41 @@ function compareProtein(w,age){
   scale('Deutschland · DGE',(rates.type==='est'?'Schätzwert ab 65 Jahren':'Empfohlene Zufuhr')+' · '+F(rates.dge,1)+' g/kg',rates.dge,amounts?.dge)+
   scale('Europa · EFSA','Referenzwert für Erwachsene · '+F(rates.efsa,2)+' g/kg',rates.efsa,amounts?.efsa)+
   scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,w*1.2,1.6,true)+
-  `</div><p class="prOpinion"><b>Meine persönliche Orientierung</b><br>Ich bevorzuge für die Planung die US-Spanne. Was für dich passt, hängt unter anderem von deinem Energiebedarf, deinem Training und deiner Gesundheit ab. Das obere Ende ist kein Pflichtziel.</p>
+  `</div><p class="prOpinion"><b>Meine persönliche Orientierung</b><br>Ich plane für mich mit 1,2 g Eiweiß pro kg Körpergewicht am Tag. Das ist der untere Wert der US-Leitlinien. Für gesunde, normalgewichtige Erwachsene von 19 bis 64 Jahren halte ich ihn für eine sinnvolle Alternative. Was für dich passt, hängt auch von deiner Gesundheit, deinem Energiebedarf und deinem Training ab. ${window.foodieDay.atlasLink}</p>
   <small>Alle Skalen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die DGE sieht für gesunde Erwachsene keinen belegten allgemeinen Zusatznutzen einer dauerhaft höheren Eiweißzufuhr.</small>
   <p class="fine">${link(external.protein[1],'DGE')} · ${link(external.efsa[1],'EFSA')} · ${link(external.us[1],'USA, S. 3')} · ${link(external.position[1],'Einordnung der DGE')}</p></section>`;
 }
+function proteinComparison(){
+ const {lo,author}=window.foodieDay.get();
+ if(!author)return '';
+ // Ein gemeinsamer Nullpunkt und Maßstab für Gramm pro Tag.
+ const row=(name,total,cls)=>`<div class="prScaleRow ${cls}">
+   <span>${name}</span><b>${total} g</b>
+   <i aria-hidden="true"><span style="width:${100*total/author}%"></span></i></div>`;
+ return `<div class="prDailyCompare" role="group" aria-label="Eiweiß in Gramm pro Tag">
+  ${row('DGE-Empfehlung · 0,8 g/kg',lo,'')}
+  ${row('Richtwert des Autors · 1,2 g/kg',author,'prAuthor')}
+  <small>Ich plane für mich mit dem unteren Wert der US-Leitlinien. ${window.foodieDay.atlasLink}</small>
+ </div>`;
+}
 function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
+ const {author}=window.foodieDay.get();
  const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
   sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
  return `<div class="prReadout"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
   ${energyAnswer(energy)}</div>
   <div class="prCarry">
-   <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · Diese Werte gelten automatisch für <a href="#kochbuch">Rezepte</a>, deinen <a href="#einstieg/kapitel/alltag/planen">Tagesplan</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
+   ${proteinComparison()}
+   <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · ${author?'Die DGE-Empfehlung und der Energiewert':'Diese Werte'} gelten automatisch für <a href="#kochbuch">Rezepte</a>, deinen <a href="#einstieg/kapitel/alltag/planen">Tagesplan</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
    <small>${energy.scope==='Alltag ohne Training'?'Der Energieverbrauch fürs Training ist hier noch offen. ':''}Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
    ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
   </div>
 
   ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
-   <span>Auf drei Mahlzeiten verteilt wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>. Du kannst die Mengen auch anders verteilen.</span>
+   <span>Bei drei gleichen Anteilen wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>${author?' nach DGE und <b>'+Math.round(author/3)+' g</b> nach meinem Richtwert':''}. Du kannst die Mengen auch anders verteilen.</span>
    <button type="button" class="link" data-meal-protein="${Math.round(lo/3)}">Was liefert ${Math.round(lo/3)} g Eiweiß? →</button>
+   ${author?`<button type="button" class="link prOtherMeal" data-meal-protein="${Math.round(author/3)}">Und ${Math.round(author/3)} g? →</button>`:''}
   </div>`:''}
   <div class="prInterpret"><p>${insight}</p>
   <p class="fine">Der Aktivitätsfaktor (PAL) erfasst, wie viel du dich bewegst. ${sportHint} Die Schätzung beschreibt deinen Verbrauch und enthält keinen Abzug zum Abnehmen.</p>
@@ -550,11 +566,22 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   <div class="prStorage">
    <div class="prActions">
     <button type="button" id="daySave" aria-describedby="dayStorageNote">Auf diesem Gerät speichern</button>
+    <button type="button" class="link" id="dayRestore" hidden>Gespeicherte Angaben laden</button>
     <button type="button" class="link" id="dayForget" hidden>Gespeicherte Angaben löschen</button>
    </div>
    <small id="dayStorageStatus" role="status"></small>
    <small id="dayStorageNote">Wer diesen Browser mit dir nutzt, kann die gespeicherten Angaben und dein Ziel sehen.</small>
    <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
+   <div class="prFiles">
+    <strong>Profil als Datei sichern oder laden</strong>
+    <small id="dayFileNote">Foodie verarbeitet deine Angaben nur auf deinem Gerät. Die Datei ist unverschlüsselt. Wähle vor dem Speichern einen lokalen Downloadordner ohne Cloud-Synchronisierung.</small>
+    <div class="prActions">
+     <button type="button" class="link" id="dayExport" aria-describedby="dayFileNote">Datei speichern</button>
+     <button type="button" class="link" id="dayImport" aria-describedby="dayFileNote">Datei laden</button>
+     <input id="dayFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <small id="dayFileStatus" role="status"></small>
+   </div>
   </div>
  </div>
 </div>
@@ -564,15 +591,18 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  <p>Für den Tag multipliziert Foodie den Ruheverbrauch mit dem Aktivitätsfaktor und rundet erst am Ende auf zehn Kilokalorien. Als Beispiele dienen Büroarbeit mit wenig Bewegung (1,4), zeitweises Stehen und Gehen (1,6), überwiegend gehende und stehende Tätigkeiten (1,8) und körperlich schwere Arbeit (2,1). Muskeln, Arbeitswege und Trainingsbelastung können den Verbrauch verändern. Der Wert ist eine grobe Orientierung.</p>
  <small>Energieformel und Aktivitätsfaktoren geprüft am 23.12.2026 · ${link(external.energyPal[1],'DGE · Fragen 6 bis 9')}</small>
 </details>
-<p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
- const kcal=ix('proteinEnergyRange'),grams=kcal*.15/4;
- $('prEnergy').textContent=F(kcal,0)+' kcal';
- $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
+<p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],(validate=false)=>{
+ if(validate!==true){
+  const kcal=ix('proteinEnergyRange'),grams=kcal*.15/4;
+  $('prEnergy').textContent=F(kcal,0)+' kcal';
+  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
+ }
  const target=$('fxProtein');
  const example=profileInputs.every(field=>field.type==='checkbox'?!field.checked:
   field.tagName==='SELECT'?field.selectedIndex===0:field.valueAsNumber===Number(field.defaultValue));
- $('dayReset').hidden=example;
+ if(validate!==true)$('dayReset').hidden=example;
  const msg=t=>{
+  if(validate===true)return false;
   window.foodieDay.set(null);
   profileMemory.update();
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
@@ -606,15 +636,18 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   lo=hi=Materia.protein(ref,a).dge;
   coef=F(Materia.protein(1,a).dge,1);
  }
+ if(validate===true)return true;
  const basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
- const caption=`${basis} · ${coef} g/kg × ${fmt(ref)} kg`;
+ const caption=`${basis==='DGE'?'DGE-Empfehlung':basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
  // Dieselben gerundeten Tageswerte, die auf dem Rechner stehen. Bereiche bleiben Bereiche.
- window.foodieDay.set({example,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
+ // Dieselbe Zielgruppe wie im Nährstoffatlas, keine Übertragung auf Sonderfälle.
+ const author=basis==='DGE'&&bmi<25?Math.round(1.2*w):null;
+ window.foodieDay.set({example,author,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
  profileMemory.update();
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
-const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input,.proteinCalc select')];
+const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input:not([type="file"]),.proteinCalc select')];
 const profileMemory=initProfileMemory(renderers.bedarf);
 function resetProfile(){
  for(const field of profileInputs){
@@ -828,7 +861,7 @@ pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, 
  <p>Ich nutze Empfehlungen von Fachgesellschaften, systematische Übersichten und Originaldaten. Dabei unterscheide ich zwischen Referenzwerten, Studienergebnissen und Rechenbeispielen. Nährwerte können schwanken, Preise sind Momentaufnahmen. Foodie ersetzt keine medizinische Beratung.</p>
  <p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex. Die KI-Bilder dienen der Veranschaulichung. Fürs Kochen gelten die Mengen im Rezept.</p>
  <h2>Was auf deinem Gerät bleibt</h2>
- <p>Die Rechner arbeiten in deinem Browser. Mengen und Preise speichert Foodie nur auf Wunsch. Im <a href="#bedarf">Bedarfsrechner</a> kannst du deine Angaben separat speichern und löschen. Wer dasselbe Browserprofil nutzt, kann sie sehen.</p>
+ <p>Die Rechner arbeiten in deinem Browser. Mengen und Preise speichert Foodie nur auf Wunsch. Im <a href="#bedarf">Bedarfsrechner</a> kannst du deine Angaben in diesem Browser speichern, wieder laden oder löschen. Wer dasselbe Browserprofil nutzt, kann sie sehen. Du kannst dein Profil auch als Datei sichern und wieder öffnen. Foodie liest sie nur auf deinem Gerät. Speichere sie außerhalb von Cloud-Ordnern. Wenn du das Profil im Browser löschst, bleibt die Datei erhalten.</p>
 </div>
 <div class="aboutFeedback">
  <h2>Hast du eine Frage oder einen Fehler entdeckt?</h2>

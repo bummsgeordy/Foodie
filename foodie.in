@@ -2966,7 +2966,7 @@ function renderMealDay(valid){
  $('dayFollow').hidden=!own;
  $('mealCompare').hidden=$('mealCustom').hidden=!d.valid;
  $('mealBasis').textContent=!d.valid?'Für deine Angaben ist kein Tagesvergleich verfügbar.':
-   own?'Du vergleichst mit eigenen Vorgaben.':(d.example?'Beispielprofil':'Deine Angaben')+' aus dem Bedarfsrechner.'+
+   own?'Du vergleichst mit eigenen Vorgaben.':(d.example?'Beispielprofil':'Deine Angaben')+' aus dem Bedarfsrechner. Eiweiß · '+api.references().protein.source+'. '+
    (d.scope==='Alltag ohne Training'?' Der Trainingsverbrauch fehlt in dieser Schätzung.':'');
  if(!d.valid){$('daily').replaceChildren();return}
  const lo=proteinOwn?+protein.value:d.lo,hi=proteinOwn?+protein.value:d.hi,e=energyOwn?+energy.value:d.kcal;
@@ -2977,7 +2977,10 @@ function renderMealDay(valid){
  const interval=f=>f(lo)+(lo===hi?'':'–'+f(hi));
  const text=(amount,ref)=>api.percent(amount,ref).replaceAll('<','&lt;');
  const share=valid?`<p class="dayPair">Die Mahlzeit liefert <strong>${text(sum('e'),{lo:e,hi:e})} der Energie</strong> und <strong>${text(sum('p'),{lo,hi})} des Eiweißes</strong> für den Tag.</p>`:'';
- $('daily').innerHTML=share+`<p>Bei ${F(e,0)} kcal und ${interval(n=>F(n,0))} g Eiweiß am Tag sind das im Mittel <b>${interval(n=>F(100*n/e))} g Eiweiß pro 100 kcal</b> oder ${interval(n=>F(400*n/e))} % der Energie.</p>`+
+ const plan=api.proteinPlan();
+ const comparison=valid&&plan&&!own&&Number.isFinite(sum('p'))?
+  `<p class="mealAuthor">Beim persönlichen Richtwert des Autors von ${plan.lo} g (1,2 g/kg) wären es <strong>${text(sum('p'),plan)}</strong> des Tageswerts. ${api.atlasLink}</p>`:'';
+ $('daily').innerHTML=share+comparison+`<p>Bei ${F(e,0)} kcal und ${interval(n=>F(n,0))} g Eiweiß am Tag sind das im Mittel <b>${interval(n=>F(100*n/e))} g Eiweiß pro 100 kcal</b> oder ${interval(n=>F(400*n/e))} % der Energie.</p>`+
   (valid?'<p>Deine Mahlzeit enthält '+F(sum('e')?100*sum('p')/sum('e'):null)+' g Eiweiß pro 100 kcal.</p>':'');
 }
 function followMealDay(){
