@@ -43,3 +43,52 @@
  #explore:not(.compactList) .result .sample{max-width:17%}
  #explore .result .copy span{font-size:.92rem;line-height:1.38}
 }
+
+/* Ein Weg pro Aufgabe. Die Abschnittsübersicht bleibt beim Wechsel kurz. */
+#main [data-task] .tools{margin:0}
+#main [data-task] .tools a:first-child{background:var(--food-sky);border:1px solid var(--food-edge);padding:12px;border-radius:.75rem}
+#main [data-task] .tools a:first-child b{color:var(--food-navy)}
+#main .dishRoutes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#main .dishRoutes a{display:grid;align-content:start;gap:7px;line-height:1.28;text-decoration:none;font-weight:600}
+#main .dishRoutes img{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:.7rem}
+#main .dishRoutes a:hover span{text-decoration:underline}
+#main .swapJumps a{font-size:.95rem;font-weight:600}
+#main [data-task] .next{margin-top:20px}
+#main #explore .intro a{text-decoration:underline;text-underline-offset:.18em;color:var(--green);font-weight:620}
+#explore .onlyGraphs,#explore .listOptions{display:flex;align-items:center;gap:10px;font-size:.92rem;line-height:1.3}
+#explore .onlyGraphs{margin-top:5px;min-height:44px;color:var(--green);font-weight:600;cursor:pointer}
+#explore .onlyGraphs input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--green)}
+#explore .listOptions{margin-top:10px;color:var(--muted)}
+#explore .listOptions #mode{float:none;min-height:44px;display:flex;gap:7px;align-items:center}
+#explore #mode::before{content:"";width:13px;height:13px;background:linear-gradient(currentColor 0 0) 0 0/5px 5px,linear-gradient(currentColor 0 0) 100% 0/5px 5px,linear-gradient(currentColor 0 0) 0 100%/5px 5px,linear-gradient(currentColor 0 0) 100% 100%/5px 5px;background-repeat:no-repeat}
+#explore #mode[aria-pressed=true]{color:white;background:var(--food-navy);border-color:var(--food-navy)}
+#explore .copy{min-width:0;overflow-wrap:anywhere}
+#explore .copy small{font-weight:620;line-height:1.32}
+#explore.compactList .copy{display:flex;flex-direction:column;gap:4px}
+#explore.compactList .copy small{order:1}
+@media(max-width:740px){
+ #main .dishRoutes{grid-template-columns:1fr;gap:8px}
+ #main .dishRoutes a{grid-template-columns:74px 1fr;align-items:center;gap:12px}
+ #main .dishRoutes img{aspect-ratio:1.45}
+ #full .subnav[data-kapitel=alltag] b,#compact #shortcuts[data-chapter=alltag] a{
+  overflow-wrap:anywhere;hyphens:manual;text-wrap:balance
+ }
+ #full.practical #trail a[data-short="Alltag"]{font-size:0}
+ #full.practical #trail a[data-short="Alltag"]::before{content:attr(data-short);font-size:.8rem}
+ #full.practical #trail a[data-short="Alltag"]::after{font-size:.8rem}
+ #full.practical #trail span,#full.toolPage #trail span{flex:1 1 9rem;text-wrap:pretty;hyphens:manual}
+ #full.practical #trail:has(a+a){padding-block:3px}
+ #full.practical #trail:has(a+a) span{flex-basis:100%}
+ #full.practical #trail:has(a+a) a:last-of-type::after{display:none}
+ #main [data-task] .tools :is(b,small){hyphens:manual}
+ #main [data-task] .tools a:first-child{margin-bottom:6px}
+ #main [data-task] .tools a:nth-child(2){border:0}
+ #explore .listOptions{font-size:.84rem;margin-top:8px}
+ #explore .onlyGraphs{font-size:.91rem}
+ #explore .listOptions + #directory section:first-child h2{margin-top:12px}
+}
+
+@media(max-width:370px){
+ #full.practical #back .previous{font-size:0;min-width:32px}
+ #full.practical #back .previous::before{content:'←';font-size:20px}
+}

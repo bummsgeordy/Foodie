@@ -18,9 +18,9 @@
   const group=valid&&groupOf(ids);
   const canProtein=valid&&ids.every(id=>find(id).p>0);
   const message=!valid?'Wähle zwei verschiedene Lebensmittel.':
-   !group?'Für den Portionsvergleich brauchst du zwei Zutaten derselben Gruppe. Mit eigenen Mengen kannst du beide frei wählen.':
-   key==='vergleich'&&curveOn.filter(Boolean).length>2?'Die ersten beiden sichtbaren Zutaten wechseln mit.':'';
-  view.hint.textContent=message+(valid&&!canProtein?' Für gleich viel Eiweiß brauchen beide Zutaten einen Eiweißwert über null.':'');
+   !group?'Für den Portionsvergleich brauchst du zwei Nahrungsmittel derselben Gruppe. Mit eigenen Mengen kannst du beide frei wählen.':
+   key==='vergleich'&&curveOn.filter(Boolean).length>2?'Die ersten beiden sichtbaren Nahrungsmittel wechseln mit.':'';
+  view.hint.textContent=message+(valid&&!canProtein?' Für gleich viel Eiweiß brauchen beide Nahrungsmittel einen Eiweißwert über null.':'');
   view.hint.hidden=!view.hint.textContent;
   for(const button of view.bar.children){
    const dest=button.dataset.basis;

@@ -345,6 +345,28 @@ const gruppen={
  ],
  "alltag": [
   [
+   "planen",
+   "Mahlzeiten planen",
+   "Mahlzeitenplaner & Tagesbilanz",
+   [
+    [
+     "tagesplanung",
+     "Meinen Tag planen",
+     "Starte mit einem leeren Plan oder einer Vorlage. Eigene Mahlzeiten kannst du auf diesem Gerät speichern."
+    ],
+    [
+     "teller",
+     "Eigene Mahlzeit zusammenstellen",
+     "Prüfe Aminosäuren und Kosten, bevor du die Mahlzeit in deinen Tag übernimmst."
+    ],
+    [
+     "tage",
+     "Zwei Beispieltage vergleichen",
+     "Nachvollziehen, wie sich einzelne Mahlzeiten über den Tag summieren."
+    ]
+   ]
+  ],
+  [
    "rezepte",
    "Gerichte vergleichen",
    "Varianten & Einkaufsliste",
@@ -388,13 +410,18 @@ const gruppen={
   ],
   [
    "tauschen",
-   "Zutaten tauschen",
+   "Nahrungsmittel vergleichen",
    "Nährwerte, Preis & Klima",
    [
     [
+     "start",
+     "Nahrungsmittel finden",
+     "Sortiere nach deinen Schwerpunkten, etwa Eiweiß, Preis oder Klima."
+    ],
+    [
      "tausch",
      "Eigene Mengen vergleichen",
-     "Zwei Zutaten in deinen Portionsgrößen gegenüberstellen."
+     "Vergleiche Nährwerte und Kosten zweier Nahrungsmittel in deinen Portionsgrößen."
     ],
     [
      "@tausch",
@@ -414,7 +441,7 @@ const gruppen={
     [
      "portionen",
      "Gleiche Portion",
-     "Vergleiche Nährwerte, Preis und Umweltwirkung. Du kannst zu gleicher Eiweißmenge oder eigenen Mengen wechseln."
+     "Wähle zwei Nahrungsmittel und vergleiche Nährwerte, Kosten und Umweltwirkung."
     ],
     [
      "@prioritaeten",
@@ -424,36 +451,9 @@ const gruppen={
    ]
   ],
   [
-   "planen",
-   "Mahlzeiten planen",
-   "Rezepte, Lebensmittel und eigene Mahlzeiten",
-   [
-    [
-     "tagesplanung",
-     "Meinen Tag planen",
-     "Plane einzelne Lebensmittel und Rezepte ein oder passe eine Vorlage an. Du siehst den Preis pro Portion und kannst eigene Mahlzeiten speichern."
-    ],
-    [
-     "teller",
-     "Eigene Mahlzeit zusammenstellen",
-     "Zur Detailanalyse mit Aminosäuren und Preisen. Du kannst die Mahlzeit anschließend in den Tagesplan übernehmen."
-    ],
-    [
-     "tage",
-     "Zwei Beispieltage vergleichen",
-     "Nachvollziehen, wie sich einzelne Mahlzeiten über den Tag summieren."
-    ],
-    [
-     "start",
-     "Zutaten finden",
-     "Sortiere Zutaten nach deinen Schwerpunkten. Im Diagramm siehst du, wie die Werte zusammenhängen."
-    ]
-   ]
-  ],
-  [
    "einkaufen",
-   "Einkauf",
-   "Etiketten & Preise",
+   "Preise schätzen",
+   "Portion, Packung & Einkauf",
    [
     [
      "etikett",

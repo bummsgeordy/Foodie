@@ -8,11 +8,11 @@ module.exports = function reading({root,view,site,paths,id}){
   ernaehrung:['ernaehrung','bedarf','mix'],
   gesundheit:['naehrstoffquellen','gesundheit','abnehmen'],
   umwelt:['gesellschaft','onehealth','preiswert'],
-  alltag:['tagesplanung','kochbuch','etikett','klein','teller']
+  alltag:['tagesplanung','gerichte','portionen','budget','kochbuch','etikett','klein','teller']
  };
  const direct={
   wissen:'fragen',ausprobieren:'portionen','kapitel/grafiken':'visualisierungen',
-  'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'tagesplanung','kapitel/alltag/rezeptbilanz':'tagesplanung',
+  'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'tagesplanung','kapitel/alltag/rezepte':'gerichte','kapitel/alltag/tauschen':'portionen','kapitel/alltag/einkaufen':'budget','kapitel/alltag/rezeptbilanz':'tagesplanung',
   'kapitel/umwelt/kosten':'preiswert'
  };
  const element=(tag,text)=>{
@@ -37,7 +37,7 @@ module.exports = function reading({root,view,site,paths,id}){
    main.append(el);
    return el;
   };
-  const names={start:'Zutaten finden',klein:'Schrittweise tauschen',teller:'Eigene Mahlzeit zusammenstellen',mix:'Eiweißqualität verstehen'};
+  const names={start:'Nahrungsmittel finden',klein:'Schrittweise tauschen',teller:'Eigene Mahlzeit zusammenstellen',mix:'Eiweißqualität verstehen'};
   const links=(el,keys)=>{
    const ul=element('ul');
    ul.className='readLinks';

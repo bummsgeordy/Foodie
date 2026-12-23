@@ -36,7 +36,7 @@
   panel.innerHTML=`<div class="qaTop">
     <div class="qaAsk"></div>
     <div class="qaCtrl">
-     <label for="${protein?'qaGrams':'pfMass'}">${protein?'Eiweiß pro Mahlzeit':'Je Zutat'}</label>
+     <label for="${protein?'qaGrams':'pfMass'}">${protein?'Eiweiß pro Mahlzeit':'Je Nahrungsmittel'}</label>
      <div class="qaQty"><button type="button" data-shift="-1" aria-label="${protein?'Ein Gramm weniger Eiweiß':'Kleinere Portion'}">−</button>
      ${protein?'<input id="qaGrams" type="number" inputmode="numeric" min="1" step="1" aria-label="Eiweißziel pro Mahlzeit in Gramm"><span>g</span>':''}
      <button type="button" data-shift="1" aria-label="${protein?'Ein Gramm mehr Eiweiß':'Größere Portion'}">+</button></div>
@@ -158,14 +158,14 @@
   protein.ask.textContent=`Wie viel brauche ich für ${t} g Eiweiß?`;
   protein.answer.innerHTML=table(['Lebensmittel','Menge','Energie'],shown.map(f=>
     row(f,f.n,[`<strong>${amount(100*t/f.p,0)} ${f.unit}</strong>`,amount(t*f.e/f.p,0)+' kcal'])))+
-    '<small>So viel bräuchtest du von einer Zutat allein. In der Mahlzeit zählt das Eiweiß aller Zutaten. <a href="#mix">Eiweißqualität verstehen</a></small>';
+    '<small>So viel bräuchtest du von einem Nahrungsmittel allein. In der Mahlzeit zählt das Eiweiß aller Zutaten. <a href="#mix">Eiweißqualität verstehen</a></small>';
   upgradeLinks(protein.answer);
  };
  window.answerPortion=(a,b,env)=>{
   portion.update([a.id,b.id]);
   $('pfDelta').hidden=a.id===b.id;
   if(a.id===b.id){
-   portion.answer.innerHTML='<div class="qaDelta">Wähle zwei verschiedene Zutaten für deinen Vergleich.</div>';
+   portion.answer.innerHTML='<div class="qaDelta">Wähle zwei verschiedene Nahrungsmittel für deinen Vergleich.</div>';
    return;
   }
   const kilos=env&&Math.max(a.carbon,b.carbon)>999;
@@ -182,7 +182,7 @@
     (a.a.dqr>=3||b.a.dqr>=3?' Erhöhte Modellunsicherheit.':'')+(a.carbon==null||b.carbon==null?' Ein Strich bedeutet fehlende Angaben.':''):
     (personal(a.id)||personal(b.id)?'Mit eigenen Preisangaben.':'Geschätzte Preise.')+' Differenz vor dem Runden berechnet.';
   portion.answer.innerHTML=`<div class="qaDelta"><b>${b.name}</b> statt ${a.name} · je ${a.m} g<div>${changes.join('')}</div></div>`+
-   table(['Zutat',...fields.map(f=>f[1])],[a,b].map(r=>row(r.f,r.name,fields.map(([key,,unit,d])=>format(value(r,key),unit,d)))))+
+   table(['Nahrungsmittel',...fields.map(f=>f[1])],[a,b].map(r=>row(r.f,r.name,fields.map(([key,,unit,d])=>format(value(r,key),unit,d)))))+
    '<small>'+result+'</small>';
  };
 })();

@@ -230,11 +230,11 @@ for(const a of ['.bookStart','.dailyBook[data-live="kochbuch"]','.footerNav [dat
 }
 // Der alte Anker führt zum Vergleich. Die Rezeptliste hat überall dasselbe Ziel.
 go('#kapitel/alltag/rezepte','einstieg');
-assert.match(guideBook.querySelector('.dailyBook[data-live="gerichte"]').textContent,/Varianten vergleichen/);
-assert.match(guideBook.getElementById('freeShare').href,/kleine-veraenderungen/);
+assert.equal(guideBook.querySelector('article:not([hidden])').dataset.task,'rezepte');
+
 const dailyTasks=[...guideBook.querySelectorAll('.dailyPaths a')];
 assert.deepEqual(dailyTasks.map(a=>a.href),[...guideBook.querySelectorAll('.subnav [data-topic]')].map(a=>a.href));
-assert.deepEqual(dailyTasks.map(a=>a.querySelector('strong').textContent),['Gerichte vergleichen','Zutaten tauschen','Mahlzeiten planen','Einkauf']);
+assert.deepEqual(dailyTasks.map(a=>a.querySelector('strong').textContent),['Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']);
 const compareSection=guideBook.querySelector('[data-tools="rezepte"]');
 const [variations,allRecipes]=compareSection.querySelectorAll(':scope > .tools > a');
 assert.equal(guideBook.getElementById('rezepte').textContent,'Gerichte vergleichen');
@@ -518,13 +518,16 @@ for(const [chapter,names] of Object.entries({
  ernaehrung:['Makronährstoffe','Eiweiß','Mikronährstoffe','Ernährungsformen'],
  gesundheit:['Grundlagen','Wohlbefinden','Abnehmen','Typ-2-Diabetes','Herz & Gefäße'],
  umwelt:['Klima & Fläche','Wasser','Arbeit & Tierwohl','Kosten'],
- alltag:['Gerichte vergleichen','Zutaten tauschen','Mahlzeiten planen','Einkauf']
+ alltag:['Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']
 })){
  go('#kapitel/'+chapter,'einstieg');
  const article=guide.querySelector('article:not([hidden])');
  const title=guide.querySelector('.door[data-route="'+chapter+'"] strong').textContent;
  assert.equal(article.querySelector('h1').textContent,title);
- assert.deepEqual([...article.querySelectorAll('h2')].map(h=>h.textContent),names);
+ if(chapter==='alltag'){
+  assert(!article.querySelector('[data-tools],.recipe,.shop'));
+  assert.equal(article.querySelectorAll('.dailyPaths a').length,4);
+ }else assert.deepEqual([...article.querySelectorAll('h2')].map(h=>h.textContent),names);
  const options=[...guide.querySelectorAll('.subnav [data-topic]')];
  assert.deepEqual(options.map(a=>a.querySelector('b').textContent),names);
  for(const [i,link] of options.entries()){
@@ -535,6 +538,15 @@ for(const [chapter,names] of Object.entries({
   (i%2?quick:link).click();
   assert.equal(w.location.hash,'#kapitel/'+chapter+'/'+id);
   assert.equal(guide.getElementById(id).textContent,names[i]);
+  if(chapter==='alltag'){
+   const shown=guide.querySelectorAll('article:not([hidden])');
+   assert.equal(shown.length,1);
+   assert.equal(shown[0].dataset.task,id);
+   assert.equal(shown[0].querySelector('h1').textContent,names[i]);
+   assert.equal(shown[0].querySelector('[data-tools]').dataset.tools,id);
+   assert(!shown[0].querySelector('#dishes'));
+   assert.equal(shown[0].querySelector('.next').hash,'#kapitel/alltag');
+  }
   assert.equal(guide.querySelector('#trail a:last-of-type').textContent,title);
   assert.equal(guide.querySelector('#trail span').textContent,names[i]);
   for(const a of [link,quick])assert.equal(a.getAttribute('aria-current'),'location');
@@ -643,6 +655,15 @@ assert.equal(entries().length,44);
 checkPreviews();
 assert.equal(new Set(itemKeys()).size,44);
 const graphics=itemKeys();
+const actionsOf=()=>new Map(entries().map(a=>[a.href,a.dataset.action]));
+const graphicActions=actionsOf();
+assert(entries().every(a=>a.dataset.action&&!a.textContent.includes('undefined')));
+const onlyGraphs=entries().filter(a=>!a.hasAttribute('data-shared')).map(a=>a.pathname+a.hash);
+assert.equal(onlyGraphs.length,30);
+guide.getElementById('extraGraphs').click();
+assert.deepEqual(itemKeys(),onlyGraphs);
+guide.getElementById('extraGraphs').click();
+assert.deepEqual(itemKeys(),graphics);
 go(paths.visualisierungen,'visualisierungen');
 assert.deepEqual(itemKeys(),graphics);
 const standalone=[...$('vxAll').querySelectorAll('a')];
@@ -685,7 +706,11 @@ const calculators=itemKeys();
 assert(!guide.querySelector('#directory [href*="pfFrom"],#directory [href*="tagesziel"],#directory [href*="vergleichen-mahlzeit"],#directory [href*="vergleichen-austausch"]'));
 const recommended=()=>[...guide.querySelectorAll('#directory .picked [data-entry]')];
 assert.deepEqual(recommended().map(a=>a.querySelector('b').textContent),['Wie viel Eiweiß/Energie brauche ich?','Meinen Tag planen','Nährstoffe vergleichen','Energie durch Tausch pro Woche','Rezepte']);
-assert.equal(recommended()[0].querySelector('small').textContent,'Eiweiß/kcal · Rechner');
+assert.equal(recommended()[0].querySelector('small').textContent,'Tagesbedarf berechnen');
+assert(entries().every(a=>a.dataset.action&&!a.textContent.includes('undefined')));
+assert.equal(entries().filter(a=>a.hasAttribute('data-shared')).length,14);
+for(const a of entries())if(a.hasAttribute('data-shared'))assert.equal(a.dataset.action,graphicActions.get(a.href),a.href);
+assert(!onlyGraphs.some(key=>calculators.includes(key)));
 assert.match(guide.querySelector('#explore .intro a').hash,/kapitel\/grafiken$/);
 guide.querySelector('#explore .tabs [href$="/gesundheit"]').click();
 assert(recommended().some(a=>a.textContent.includes('Energie durch Tausch pro Woche')));

@@ -13,14 +13,14 @@ function describeTool(id,part){
  }
  const titles={
   einstieg:'Gesunde Ernährung und Lebensmittel im Vergleich',
-  start:'Lebensmittel finden – Nährwerte, Preis und Klima',
+  start:'Nahrungsmittel finden – Nährwerte, Preis und Klima',
   vergleich:'Gleich viel Eiweiß – wie viel Tofu oder Hack?',
   portionen:'Gleiche Portion – Eiweiß, Preis und Umwelt',
   ernaehrung:'Nährstoffe vergleichen – pro Portion oder pro 100 g',
   bedarf:'Eiweiß und Kalorien – wie viel brauche ich am Tag?',
   mix:'Eiweißqualität – Getreide und Hülsenfrüchte',
   ersatz:'Fleisch, Fisch oder Milch ersetzen – Nährwerte',
-  tausch:'Zutaten tauschen – Nährwerte, Kosten und Klima',
+  tausch:'Nahrungsmittel tauschen – Werte, Preis und Klima',
   klein:'Hackfleisch und weitere Zutaten ersetzen',
   gerichte:'Gerichte mit Fleisch, vegetarisch und vegan',
   budget:'Wochenbudget – was kostet mein Einkauf?',

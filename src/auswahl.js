@@ -21,7 +21,7 @@
   input.type='search';input.autocomplete='off';input.spellcheck=false;
   input.setAttribute('aria-label',name+' suchen');
   input.enterKeyHint='search';
-  input.placeholder='Zutat suchen';
+  input.placeholder=['ingredient','kb-food'].includes(select.id)?'Zutat suchen':'Nahrungsmittel suchen';
   const add=select.id==='ingredient'?select.form.querySelector('button.primary'):
    select.id==='kb-food'?document.getElementById('kb-add'):null;
   const cancel=document.createElement('button');

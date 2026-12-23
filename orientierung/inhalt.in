@@ -61,7 +61,7 @@
    <p><a data-live="tagesplanung">In der Tagesplanung</a> siehst du, wie deine Mahlzeiten zusammenpassen.</p>
   </li>
  </ol>
- <div class="practiceDoors"><a class="door" href="#alltag"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was kann ich heute kochen?</small></span><span aria-hidden="true">→</span></a>
+ <div class="practiceDoors"><a class="door" href="#alltag"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Wie plane ich Mahlzeiten und meinen Einkauf?</small></span><span aria-hidden="true">→</span></a>
  <a class="graphDoor" href="#rechner"><span><strong>Rechner</strong><small>Wie ändern sich die Werte mit der Menge?</small></span><span aria-hidden="true">→</span></a></div>
  <p class="homeExplore">Erkunde Foodie gern auf eigene Faust. Die <a href="#sitemap">Sitemap</a> zeigt dir alle Angebote auf einen Blick. Unter <a href="#quellen">Quellen</a> kannst du die Belege nachlesen.</p>
 </section>
@@ -253,24 +253,46 @@
 <article data-view="alltag" hidden>
 <div class="chapterIntro">
 <h1>Umsetzung im Alltag</h1>
-<div class="dailyIntro">
-<p>Plane deine Mahlzeiten mit Blick auf Nährwerte, Umwelt und Budget.</p>
+<div class="dailyIntro"><p>Was schmeckt dir, wie viel Zeit hast du und was ist noch im Haus? Mit Foodie kannst du eine vertraute Mahlzeit anpassen und sehen, was sich bei Nährwerten, Kosten und Klima ändert.</p></div>
+</div>
+<nav class="dailyPaths" aria-label="Aufgaben im Alltag">
+<a href="#alltag/planen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong></strong><small>Im Mahlzeitenplaner siehst du, wie dein Müsli oder ein Apfel zur Tagesbilanz beiträgt.</small></span></a>
+<a href="#alltag/rezepte"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong></strong><small>Vergleiche etwa Bolognese mit Hack oder Soja und passe die Einkaufsliste an.</small></span></a>
+<a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong></strong><small>Was liefern Tofu und Rinderhack bei gleicher Portion oder gleicher Eiweißmenge?</small></span></a>
+<a href="#alltag/einkaufen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg></span><span><strong></strong><small>Was kostet deine Portion und was zahlst du für die ganze Packung?</small></span></a>
+</nav>
 <a class="dailyBook" data-live="kochbuch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14M5 9h4M5 12h3M15 9h4M15 12h3"/></svg><span>Rezept kochen · <span data-book-count></span> Rezepte mit Zeitplan</span><span aria-hidden="true">→</span></a>
-<a class="dailyBook" data-live="gerichte"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg><span>Varianten vergleichen · Preis und Nährwerte</span><span aria-hidden="true">→</span></a>
-</div>
-</div>
-<div class="dailyPaths" aria-label="Aufgaben im Alltag" role="navigation">
-<a href="#alltag/rezepte"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong>Gerichte vergleichen</strong><small>Fünf Gerichte in je drei Varianten</small></span></a>
-<a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong>Zutaten tauschen</strong><small>Nährwerte, Preis und Klima vergleichen</small></span></a>
-<a href="#alltag/planen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong>Mahlzeiten planen</strong><small>Rezepte, Lebensmittel und eigene Mahlzeiten</small></span></a>
-<a href="#alltag/einkaufen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg></span><span><strong>Einkauf</strong><small>Etiketten lesen und das Budget prüfen</small></span></a>
-</div>
-<h2 id="rezepte">Wie unterscheiden sich die Varianten bei Nährwerten, Preis und Klimabilanz?</h2>
+<a class="next" href="#ernaehrung"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>
+</article>
+<article data-view="alltag" data-task="planen" hidden>
+<div class="chapterIntro"><h1 id="planen"></h1><p>Im Mahlzeitenplaner kannst du einzelne Nahrungsmittel, Rezepte und eigene Mahlzeiten kombinieren und mit deinen Tageswerten vergleichen.</p></div>
+<div data-tools="planen"></div>
+<a class="next" href="#alltag">← Alle Werkzeuge im Alltag</a>
+</article>
+<article data-view="alltag" data-task="rezepte" hidden>
+<div class="chapterIntro"><h1 id="rezepte"></h1><p>Vergleiche zuerst die Varianten pro Portion. Wenn du dich entschieden hast, passe die Einkaufsliste an die Zahl der Gäste an.</p></div>
 <div data-tools="rezepte"></div>
-<h2 id="tauschen">Was ändert sich, wenn ich eine Zutat ersetze?</h2>
+<a class="next" href="#alltag">← Alle Werkzeuge im Alltag</a>
+</article>
+<article data-view="alltag" data-task="tauschen" hidden>
+<div class="chapterIntro"><h1 id="tauschen"></h1><p>Zwei Portionen können gleich viel wiegen und unterschiedlich viel Eiweiß liefern. Probiere aus, welche Menge du für gleich viel Eiweiß brauchst.</p></div>
+<div data-tools="tauschen"></div>
+<h2>Ein Nahrungsmittel im Gericht ersetzen</h2>
+<p>Wähle ein Beispiel und tausche die Hälfte oder die ganze Menge. Du siehst den Unterschied pro Portion und bekommst eine Einkaufsliste.</p>
+<nav class="dishRoutes" aria-label="Gericht auswählen"></nav>
+<a class="next" href="#alltag">← Alle Werkzeuge im Alltag</a>
+</article>
+<article data-view="alltag" data-task="einkaufen" hidden>
+<div class="chapterIntro"><h1 id="einkaufen"></h1><p>Für einen Löffel Öl kaufst du oft eine ganze Flasche. Vergleiche den Preis der verwendeten Menge mit den Kosten für die Packungen.</p></div>
+<div data-tools="einkaufen"></div>
+<p>Du möchtest mit einem festen Tagesbudget planen? <a data-live="preiswert">Drei Mahlzeiten für ein Budget zusammenstellen</a> · <a class="cite" href="#quellen/preisbeleg">Schätzpreise [12]</a></p>
+<a class="next" href="#alltag">← Alle Werkzeuge im Alltag</a>
+</article>
+<article data-view="alltag" data-task="gericht" hidden>
+<h1 id="recipeName"></h1>
 <div class="switch" id="dishes" role="group" aria-label="Gericht auswählen"></div>
 <div class="recipe">
-<div><h3 id="recipeName"></h3>
+<div>
 <p id="recipeLead"></p>
 <div id="ratios" role="group" aria-label="Anteil ersetzen" class="switch"></div>
 <a class="small" id="freeShare">Anteil frei wählen →</a>
@@ -280,7 +302,7 @@
 <figure id="swapFigure"><div class="figureTitle"><strong>Je Portion</strong><button type="button" class="pill" id="showAmounts" aria-pressed="false" aria-controls="chart">Werte anzeigen</button></div><div id="chart"></div><figcaption id="caption"></figcaption></figure>
 </div>
 <div class="swapJumps" role="group" aria-label="Weiter zum gewählten Gericht">
-<button type="button" data-swap-go="dailyList">Einkaufsliste ↓</button><button type="button" data-swap-go="dailyCook">Zubereitung ↓</button><button type="button" data-swap-go="dailyOwn">Eigene Zutaten ↓</button>
+<button type="button" data-swap-go="dailyList">Einkaufsliste ↓</button><button type="button" data-swap-go="dailyCook">Zubereitung ↓</button><a data-live="tausch">Eigene Mengen vergleichen →</a>
 </div>
 <div class="shop box"><div>
 <h3 id="dailyList">Einkaufsliste</h3>
@@ -294,17 +316,7 @@
 <p class="note" id="flavour"></p><p class="small"><span id="care"></span> <a class="cite" href="#quellen/kueche">Küchenhinweise [14]</a></p><div id="moreMeals" class="related"></div>
 <h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
 </div></div>
-<h3 class="box" id="dailyOwn">Eigene Zutaten und Mengen vergleichen</h3>
-<p>Wähle zwei Lebensmittel. Vergleiche sie bei gleicher Portion, bei gleicher Eiweißmenge oder mit eigenen Mengen.</p><div data-tools="tauschen"></div>
-<h2 id="planen">Wie passen meine Mahlzeiten und Snacks zusammen?</h2>
-<p>Ein Apfel als Snack, dein eigenes Müsli oder eine Portion aus dem Kochbuch? Wähle in der <a data-live="tagesplanung">Tagesplanung</a> „Eigene Mahlzeit“. Dort kannst du mit einer Vorlage starten und siehst pro Portion den Preis und den Anteil an deinen Tageswerten.</p>
-<div data-tools="planen"></div>
-<h2 id="einkaufen">Was kostet mein Einkauf?</h2>
-<p>Für ein Tagesbudget kannst du <a data-live="preiswert">drei Mahlzeiten auswählen und die Zutatenliste berechnen</a>.</p>
-<p>Du brauchst einen Löffel Öl, kaufst aber eine Flasche. Im Wochenbudget siehst du den Kassenpreis und den Wert der Reste getrennt. <a class="cite" href="#quellen/preisbeleg">[12]</a></p><div data-tools="einkaufen"></div>
-
-
-<a class="next" href="#ernaehrung"><small>Zurück zu den Grundlagen</small>Welche Nährstoffe stecken in einer Mahlzeit? →</a>
+<a class="next" href="#alltag/tauschen">← Nahrungsmittel vergleichen</a>
 </article>
 <article data-view="themen" id="explore" hidden></article>
 <article data-view="sitemap" id="siteMap" hidden>

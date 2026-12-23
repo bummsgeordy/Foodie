@@ -43,7 +43,7 @@ function drawSiteMap(){
    const links=entries.filter(r=>r.topics.includes(id));
    const node=branch(col,title,links.length);
    node.dataset.branch=id;
-   addLink(node,guideURL(chapter+'/'+id),'Zum Abschnitt „'+title+'“');
+   addLink(node,guideURL(chapter+'/'+id),(chapter==='alltag'?'Zur Seite „':'Zum Abschnitt „')+title+'“');
    for(const r of links){
     const a=addLink(node,site(r.dest,chapter+'/'+id),r.purpose?r.title+' · '+r.purpose:r.title);
     a.dataset.page=r.dest;
