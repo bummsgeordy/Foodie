@@ -10,6 +10,7 @@ for(const dir of Object.values(recipes)){
  assert(files.has(dir+'index.html'),dir);
  assert(files.has(dir+'gericht.svg'),dir);
 }
+assert(files.has('bilder/kueche.svg'));
 let root=process.env.FOODIE_TEST_URL;
 const engine=process.argv[2]||'chromium';
 (async()=>{

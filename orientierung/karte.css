@@ -6,12 +6,6 @@
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a{min-height:30px}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:last-of-type::after{display:none}
 }
-.startKitchen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;margin-top:20px}
-.startKitchen a{display:flex;align-items:center;text-decoration:none;background:var(--pale);border-radius:12px;gap:16px;padding:14px;margin:0;line-height:1.35}
-.startKitchen img{width:clamp(75px,9vw,126px);height:auto;aspect-ratio:1.25;object-fit:cover;border-radius:8px}
-.startKitchen a strong{display:block;color:var(--ink);font-weight:650;margin-bottom:5px}
-.startKitchen a span span{font-size:.93rem;font-weight:580}
-.startKitchen a:hover strong{text-decoration:underline}
 .dailyPaths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
 .dailyPaths a{display:block;padding:18px 34px 18px 16px;position:relative;background:var(--pale);border-radius:10px;text-decoration:none;line-height:1.24}
 .dailyPaths a:first-child{background:#edf5ee}
@@ -20,11 +14,6 @@
 .dailyPaths small{display:block;margin-top:5px;line-height:1.37}
 .dailyPaths strong{font-size:1rem}
 @media(max-width:960px){.dailyPaths{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:780px){
- .startKitchen{grid-template-columns:1fr;gap:10px}
- .startKitchen a{padding:10px;gap:13px;font-size:.95rem}
- .startKitchen img{width:22%;max-width:88px;aspect-ratio:1}
-}
 @media(max-width:540px){
  .dailyPaths{grid-template-columns:1fr;gap:0;margin:13px 0}
  .dailyPaths a{padding:10px 24px 10px 4px;border-radius:0;background:white;border-bottom:1px solid var(--line)}

@@ -1,9 +1,9 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@LOGO</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Themen</button></div>
+<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@BOOK_foodie</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Themen</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
 <nav id="hybridTop" aria-label="Informationen und Grafiken">
- <a class="brand" href="#start" aria-label="Foodie – Startseite">@@LOGO<span>Foodie</span></a>
+ <a class="brand" href="#start" aria-label="Foodie – Startseite">@@BOOK_foodie<span>Foodie</span></a>
  <a href="#ernaehrung" aria-label="Grundlagen der Ernährung"><span>Grundlagen der Ernährung</span><span class="brief">Ernährung</span></a>
  <a href="#gesundheit">Gesundheit</a>
  <a href="#umwelt" aria-label="Umwelt und Gesellschaft"><span>Umwelt &amp; Gesellschaft</span><span class="brief">Umwelt</span></a>
@@ -29,31 +29,73 @@
 @@APP
 <main id="main" tabindex="-1">
 
-<article data-view="start">
-<div class="welcome"><div><h1>Wie kann ich mich gesund ernähren und die Umwelt schonen?</h1>
-<p>Aus dieser Frage ist Foodie entstanden, mein unabhängiges Projekt zur Ernährung. Hier kannst du nachlesen, was dein Körper braucht, Lebensmittel vergleichen und Rezepte anpassen.</p></div>
-<img class="landscape" width="1600" height="533" src="bilder/umwelt.webp" alt="Eine Frau bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss.">
-</div>
-<a class="dayStart" data-live="bedarf">
- <span class="dayIntro"><strong>Wie viel Energie und Eiweiß brauche ich?</strong>
- <span>Mit deinen Angaben siehst du in jedem Rezept, wie viel eine Portion zu deinem Tag beiträgt.</span></span>
- <span class="dayPreview"><small id="dayCaption"></small><span id="dayNumbers"></span></span>
- <span class="dayGo" id="dayGo">Bedarf berechnen →</span>
-</a>
-<div class="doors">
-<a class="door" href="#ernaehrung"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper und wo steckt es drin?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#gesundheit"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was macht eine gesunde Ernährung aus?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#umwelt"><span class="symbol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Was bedeutet unsere Ernährung für Menschen, Tiere und Umwelt?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#alltag"><span class="symbol"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Welche Rezepte gibt es und wie plane ich meine Mahlzeiten?</small></span><span aria-hidden="true">→</span></a>
-</div>
-<div class="startKitchen">
-<a class="bookStart" data-live="kochbuch"><img src="bilder/curry.webp" width="960" height="640" alt="Tomaten-Spinat-Curry mit Reis" aria-hidden="true"><span><strong>Rezepte</strong><span>Alle <span data-book-count></span> Rezepte ansehen →</span></span></a>
-<a class="kitchenStart" href="#alltag/bolognese/halb"><img width="960" height="640" src="bilder/bolognese.webp" alt="Spaghetti mit Tomatensauce, Pilzen und Basilikum" aria-hidden="true"><span><strong>Was ändert sich, wenn ich in der Bolognese die Hälfte des Hacks durch Soja ersetze?</strong><span>Nährwerte, Kosten und Klima vergleichen →</span></span></a></div>
+<article data-view="start" class="home">
+<section class="homeIntro" aria-labelledby="homeQuestion">
+ <div>
+  <h1 id="homeQuestion">Wie kann ich mich gesund ernähren <span>und die Umwelt schonen?</span></h1>
+  <p><strong>Foodie</strong> ist mein unabhängiges Hobbyprojekt. Mit Rezepten, Rechnern und wissenschaftlichen Quellen zeige ich dir, wie du dich ausgewogen ernähren und dabei auf die Umwelt achten kannst.</p>
+ </div>
+ <img class="landscape" width="400" height="340" src="bilder/kueche.svg" alt="Beim Kochen kommen frisches Gemüse, Kräuter und Hülsenfrüchte in eine Schüssel.">
+ <div class="doors" role="group" aria-label="Die vier Themen von Foodie">
+<a class="door" href="#ernaehrung"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#gesundheit"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was ist bei Typ-2-Diabetes wichtig?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#umwelt"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie beeinflusst mein Einkauf das Klima?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#alltag"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was kann ich heute kochen?</small></span><span aria-hidden="true">→</span></a>
+ </div>
+</section>
+<section class="homeSteps" aria-labelledby="homeStepsTitle">
+ <h2 id="homeStepsTitle">So nutzt du Foodie</h2>
+ <ol>
+  <li>
+   <a class="dayStart" data-live="bedarf"><span aria-hidden="true">1</span><strong id="dayGo">Bedarf berechnen</strong></a>
+   <p>Ich empfehle dir, zuerst zu schätzen, wie viel Energie und Eiweiß du am Tag brauchst. Jedes Rezept zeigt dir, wie viel davon eine Portion liefert.</p>
+   <p class="homePreview"><span id="dayCaption"></span> <strong id="dayNumbers"></strong></p>
+  </li>
+  <li>
+   <a class="bookStart" data-live="kochbuch"><span aria-hidden="true">2</span><strong>Rezepte entdecken</strong></a>
+   <p>Wähle eines von <span data-book-count></span> Rezepten. Tausche Zutaten aus und vergleiche, wie sich Nährwerte, Kosten und Klimabilanz verändern.</p>
+   <p><a data-live="tagesplanung">In der Tagesplanung</a> siehst du, wie deine Mahlzeiten zusammenpassen.</p>
+  </li>
+ </ol>
+</section>
+<section class="homePair" aria-labelledby="homePairTitle">
+ <h2 id="homePairTitle">Vom Nährstoff zum Rezept</h2>
+ <div class="homeProjects">
+  <div>
+   <h3><a href="https://naehrstoffatlas.engert.me/" target="_blank" rel="noopener noreferrer">@@BOOK_atlas Nährstoffatlas <span aria-hidden="true">↗</span></a></h3>
+   <p>Welche Nährstoffe brauchst du? Schau nach, welche Lebensmittel zu deiner Versorgung beitragen.</p>
+   <a href="https://naehrstoffatlas.engert.me/#vitamin-c" target="_blank" rel="noopener noreferrer">Beispiel · Vitamin C in Paprika ↗</a>
+  </div>
+  <div>
+   <h3><a href="#start">@@BOOK_foodie Foodie <span aria-hidden="true">↑</span></a></h3>
+   <p>Was passt zu deinem Alltag? Finde Rezepte nach deinem Geschmack und vergleiche Zutaten, Preise und Umweltwirkungen.</p>
+   <div class="homeLinks"><a data-live="kochbuch">Rezepte entdecken</a><a data-live="naehrstoffquellen">Nährstoffquellen vergleichen</a></div>
+  </div>
+ </div>
+ <p class="homeShared">@@BOOK_materia<span>Beide Projekte rechnen mit <a href="https://naehrstoffatlas.engert.me/#materia" target="_blank" rel="noopener noreferrer">Materia</a>, der gemeinsamen Datenbasis für Lebensmittel und Nährwerte.</span></p>
+</section>
+<section class="homeGuideLinks" aria-labelledby="homeFind">
+ <h2 id="homeFind">Wo finde ich was?</h2>
+ <div class="homeRoutes">
+  <div><h3>Oben in der Themenleiste</h3>
+   <p>Die <a href="#ernaehrung">Grundlagen der Ernährung</a> erklären, was dein Körper braucht. Unter <a href="#gesundheit">Gesundheit</a> geht es etwa um Sättigung und Herzgesundheit, unter <a href="#umwelt">Umwelt &amp; Gesellschaft</a> um Klima, Arbeitsbedingungen und Tierwohl.</p>
+   <p>Die <a href="#grafiken">Grafiken</a> zeigen dir Zusammenhänge, etwa wo vom Acker bis zur Küche Treibhausgase entstehen.</p>
+  </div>
+  <div><h3>Unten in der Menüleiste</h3>
+   <p>Unter <a href="#alltag">Alltag</a> kannst du Zutaten austauschen und deinen Einkauf planen. Wähle <a data-live="kochbuch">Rezepte</a> nach Zeit und Küchengerät und lass dich beim Kochen Schritt für Schritt begleiten.</p>
+   <p>Mit den <a href="#rechner">Rechnern</a> kannst du Mengen verändern und die Ergebnisse direkt vergleichen. Unter <a href="#quellen">Quellen</a> findest du die Belege.</p>
+  </div>
+ </div>
+ <div class="homeExamples">
+  <a data-live="kochbuch/sesam"><img width="80" height="65" src="rezepte/sesam-ingwer-tofu/gericht.svg" alt="Schüssel mit glasiertem Sesam-Ingwer-Tofu"><span><strong>Sesam-Ingwer-Tofu</strong>Wie viel Eiweiß liefert eine Portion?</span></a>
+  <a class="kitchenStart" href="#alltag/bolognese/halb"><img width="80" height="65" src="bilder/bolognese.webp" alt="Spaghetti mit Bolognese und Basilikum"><span><strong>Spaghetti Bolognese</strong>Was ändert sich, wenn ich die Hälfte des Hacks durch Soja ersetze?</span></a>
+ </div>
+</section>
 <div class="comparePaths"><h2>Was möchtest du vergleichen?</h2>
 <a data-live="portionen"><strong>Gleiche Portion</strong><span>Was steckt in je 120 g Tofu und Hack?</span></a>
 <a data-live="vergleich"><strong>Gleich viel Eiweiß</strong><span id="dayExample">Wie viel Tofu oder Hack liefert 19 g Eiweiß?</span></a>
 <a data-live="atlas"><strong>Lebensmitteldaten</strong><span>Nährwerte, Preise und Umweltwerte für 119 Lebensmittel nachschlagen.</span></a></div>
-<p class="projectLinks"><a data-live="autor">Über Foodie</a><a href="#quellen">Quellen</a><a data-live="quellen">Daten und Rechenwege</a></p>
+<p class="projectLinks"><a data-live="autor">Über Foodie</a><a href="https://engert.me/" target="_blank" rel="noopener noreferrer">engert.me ↗</a><a data-live="quellen">Daten und Rechenwege</a><a href="#sitemap">Sitemap</a></p>
 </article>
 <article data-view="ernaehrung" hidden>
 <h1>Grundlagen der Ernährung</h1>
