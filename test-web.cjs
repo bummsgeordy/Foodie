@@ -820,7 +820,7 @@ assert.match($('quickText').textContent,/Hälfte des Rinderhacks.*Sojagranulat/)
 assert.match($('quickMetrics').textContent,/0,48 kg CO₂e weniger/);
 const bars=key=>[...$('quickVisual').querySelectorAll(`[data-metric="${key}"] b`)].map(el=>parseFloat(el.style.width));
 assert.deepEqual(bars('b'),[0,50,100]);
-assert(!$('quickRecipe').open&&!$('quickDetails').open);
+assert($('quickRecipe').open&&$('quickDetails').open);
 const count=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
 count('quickCount',2);
 assert.match($('quickBasket').textContent,/110\s*g/);assert.match($('quickBasket').textContent,/45\s*g/);
@@ -906,10 +906,10 @@ for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
 input('fxRecipe',1);input('fxBlend',50);input('fxOften',2);
 assert.match($('fxMix').textContent,/0,24 kg CO₂e weniger/);
 go(paths.tausch,'tausch');
-// Die Zutaten sind auch bei geschlossener Beispielauswahl sofort bedienbar.
+// Beispiele starten offen und die Eingaben bleiben davon unabhängig.
 for(const key of ['aa','swap','eco']){
  const choices=$(key+'Choices');
- assert(!choices.open);
+ assert(choices.open);
  assert(!choices.contains($(key+'Sel0')));
  assert($(key+'Choice').textContent);
 }
@@ -1342,11 +1342,11 @@ count('pfMass',120);
 for(const tab of ['pfAll','pfEnvironment']){
  $(tab).click();
  const columns=()=>$('pfMatrix').querySelectorAll('tr:first-child th[scope="col"]').length;
- assert.equal(columns(),3);
+ assert.equal(columns(),6);
  const old=$('pfDelta').textContent;
- $('pfMore').click();assert.equal(columns(),6);
- assert.equal($('pfDelta').textContent,old);
  $('pfMore').click();assert.equal(columns(),3);
+ assert.equal($('pfDelta').textContent,old);
+ $('pfMore').click();assert.equal(columns(),6);
 }
 go(paths.gesundheit,'gesundheit');
 $('healthView').querySelector('a[href$="#vit"]').click();
@@ -1411,9 +1411,10 @@ go(paths.umwelt+'#tabelle','umwelt');
 assert.deepEqual(columnsOf($('envTable')),['c','water','land','prim','rock']);
 assert(!d.querySelector('#allEco .moreValues'));
 go(paths.klein+'#curry','klein');
+assert.equal($('fxMix').querySelector('[data-values]').getAttribute('aria-expanded'),'true');
 $('fxMix').querySelector('[data-values]').click();
 input('fxBlend',25);
-assert.equal($('fxMix').querySelector('[data-values]').getAttribute('aria-expanded'),'true');
+assert.equal($('fxMix').querySelector('[data-values]').getAttribute('aria-expanded'),'false');
 assert.equal($('mixValues').children.length,7);
 go(paths.teller,'teller');
 d.querySelector('[data-meal="brot"]').click();
@@ -1474,12 +1475,12 @@ firstVisit.close();
  await travel('back');
  assert.deepEqual(fields('fxReplace','fxEqual'),['1','150']);
  assert.equal(by('fxAmount').textContent,'300 g');
- assert.equal(one('#fxNutrients [data-values]').getAttribute('aria-expanded'),'true');
+ assert.equal(one('#fxNutrients [data-values]').getAttribute('aria-expanded'),'false');
  assert.match(jump.textContent,/Zum Text/);
  assert(!('form' in visit.history.state));
  enter(paths.portionen);
  change('#pfMass',180);change('#portionFirst',38867);change('#pfTo',37935);
- by('pfEnvironment').click();by('pfMore').click();one('#pfMatrix [data-pfsort=water]').click();
+ by('pfEnvironment').click();one('#pfMatrix [data-pfsort=water]').click();
  const sortBefore=by('pfStatus').textContent;
  change('#pfGroup','brot');change('#pfMass',50);change('#portionFirst',38277);change('#pfTo',43318);
  by('pfAll').click();
@@ -1501,7 +1502,7 @@ firstVisit.close();
  by('pfAmounts').click();
  assert.deepEqual(fields('swapSel0','swapM0','swapSel1','swapM1'),['38277','50','43318','50']);
  enter(paths.visualisierungen+'#proteinmix');
- by('vxToggle').click();
+ assert.equal(by('vxToggle').getAttribute('aria-expanded'),'true');
  change('#vxFilters [data-v=first]',37919);change('#vxFilters [data-v=x]',70,'input');
  assert.equal(by('vxContinue').href,one('#vxMore a[href*="proteinqualitaet"]').href);
  by('vxContinue').click();
@@ -1520,7 +1521,7 @@ firstVisit.close();
  by('vxContinue').click();
  assert.deepEqual(mix(),['37919','70','38575','30']);
  enter(paths.visualisierungen+'#umweltwert');
- by('vxToggle').click();
+ assert.equal(by('vxToggle').getAttribute('aria-expanded'),'true');
  change('#vxFilters [data-v=m]',100);
  by('detail').showModal??=function(){this.open=true};
  by('detail').close??=function(){this.open=false};

@@ -1,7 +1,8 @@
 // Rechentests für die mitgelieferte Website. Kein Netzwerk und keine externen Pakete.
 // Der kleine DOM-Ersatz prüft Initialisierung und Rechenwege, nicht das Layout.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
-const html=fs.readFileSync(__dirname+'/foodie.in','utf8');
+const materia=require('./src/materia/daten.cjs');
+const html=materia.anwenden(fs.readFileSync(__dirname+'/foodie.in','utf8'));
 assert.match(html,/<h1 id="everydayTitle">Fragen aus dem Alltag<[/]h1>[^]*?<h2>Was spricht für eine pflanzenbetonte Ernährung[?]<[/]h2>/);
 for(const id of ['diet','group']){
  const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
@@ -19,12 +20,12 @@ for (const name of ['Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte'
  'Was bedeuten die fünf Werte?',
  'Weitere Nährwerte und Umweltwirkungen', 'Was steckt in den Zahlen?', 'Übliche Mengen und Proteinqualität',
  'Umweltgesamtwert und vier Einzelwirkungen', 'Weitere Nährstoffe der Mahlzeit', 'Aminosäuremuster der Mahlzeit',
- 'Gewichte und Annahmen', 'Weitere Nährstoffe und Aminosäuren', 'Formeln und Tagesziel',
+ 'Gewichte und Annahmen','Hinweise zu Zutaten und Hygiene','Filter, Preise &amp; Portionen','Einkaufsliste und Zubereitung', 'Weitere Nährstoffe und Aminosäuren', 'Formeln und Tagesziel',
  'Was steckt in den fünf Phasen?', 'Wie viel macht der Transport bei Tomaten und Linsen aus?',
  'Woran erkenne ich belastbare Nachweise?', 'Was verraten Eiercode und Zutatenliste?']) {
  assert.match(summaries.find(m=>m[2]===name)?.[1]||'',/\bopen\b/,name);
 }
-for (const name of ['Alle Produktquellen','Hinweise zu Zutaten und Hygiene','Teilen und Datenschutz']){
+for (const name of ['Alle Produktquellen','Teilen und Datenschutz','Einzelbelege und Datenqualität der aktuellen Gruppe']){
  const item=summaries.find(m=>m[2]===name);
  assert.ok(item&&!item[1].includes('open'),name);
 }
@@ -709,7 +710,7 @@ console.log('Tagesbezug, Farbskalen, Zielkonflikte und freiwillige Speicherung g
 console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
 
 })();`);
-vm.runInNewContext(parts.join('\n')+`
+vm.runInNewContext(materia.quelle().rechner+';\n'+parts.join('\n')+`
 assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,37);
 for(let f of foods){assert.ok((f.e>0||f.id===38763&&f.e===0&&f.p===0)&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
 for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}

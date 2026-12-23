@@ -21,6 +21,7 @@ function initPlanung(){
  const matches=(r,key)=>key==='all'||r.type.some(t=>types[key].includes(t));
  function preview(){
   const r=recipes.find(item=>item.id===picker.value);
+  for(const b of $('shortRecipes').children)b.setAttribute('aria-pressed',String(b.value===r.id));
   $('planName').textContent=r.title;
   $('planOpen').href=site('kochbuch/'+r.id);
   $('planTime').textContent=r.time+' Min.';
@@ -32,6 +33,17 @@ function initPlanung(){
   for(const button of $('planKinds').children)button.setAttribute('aria-pressed',String(button.value===key));
   picker.replaceChildren(...results.map(r=>new Option(r.title,r.id)));
   if(results.some(r=>r.id===previous))picker.value=previous;
+  const choices=$('shortRecipes');
+  const short=results.length<=6;
+  picker.parentNode.hidden=short;
+  choices.hidden=!short;
+  choices.replaceChildren();
+  if(short)for(const recipe of results){
+   const b=document.createElement('button');
+   b.type='button';b.value=recipe.id;b.textContent=recipe.title;
+   b.onclick=()=>{picker.value=b.value;preview()};
+   choices.append(b);
+  }
   $('planMatches').textContent=results.length+(results.length===1?' Rezept':' Rezepte');
   preview();
  }
@@ -62,7 +74,13 @@ function initPlanung(){
    }
    $('plan'+key[0].toUpperCase()+key.slice(1)).textContent=plan.size?display(sum,key):'–';
   }
-  $('planGaps').hidden=!gap;
+  const gaps=$('planGaps');
+  gaps.hidden=!gap;
+  if(gap){
+   const parts=entries.map(({recipe,count})=>amount(recipe,'salt',count)??amount(recipe,'saltPart',count)).filter(Number.isFinite);
+   const notes=[...new Set(entries.map(({recipe})=>recipe.saltNote).filter(Boolean))];
+   gaps.textContent=notes.length?notes.join(' ')+(parts.length?' Teilsumme der bekannten Salzbeiträge · '+display(parts.reduce((a,b)=>a+b,0),'salt')+'.':''):'Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.';
+  }
   const tip=$('planSaltIdea');
   tip.hidden=true;
   if(plan.size>1&&entries.every(r=>Number.isFinite(r.recipe.salt))){

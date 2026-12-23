@@ -9,6 +9,7 @@
    <button type="button" value="snack" aria-pressed="false">Snack</button>
   </div>
   <div class="planHint"><label for="planRecipe">Grundrezept auswählen</label><small id="planMatches"></small></div>
+  <div id="shortRecipes" class="directAmounts" role="group" aria-label="Grundrezept auswählen" hidden></div>
   <div class="planSelect">
    <span id="planName" aria-hidden="true"></span>
    <select id="planRecipe" aria-describedby="planPreview"></select>
@@ -38,7 +39,7 @@
  </div>
  <ul id="planRows" aria-label="Gewählte Rezepte" hidden></ul>
  <div class="planTips">
-  <details>
+  <details open>
    <summary>Wie plane ich Eiweiß, Kalorien und Salz?</summary>
    <p><b>Eiweiß.</b> Schau beim Planen auf den ganzen Tag. Kombiniere zum Beispiel Linsen mit Reis. Hülsenfrüchte und Getreide ergänzen sich bei den Aminosäuren. <a data-live="bedarf">Eiweißbedarf einordnen</a></p>
    <p><b>Kalorien.</b> Wie viel Energie du brauchst, hängt unter anderem davon ab, wie aktiv du bist. Denk beim Überschlagen auch an Getränke, Snacks und extra Öl.</p>

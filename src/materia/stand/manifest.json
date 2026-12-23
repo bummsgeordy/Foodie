@@ -1,0 +1,25 @@
+{
+  "name": "Materia",
+  "version": "0.8.0-local",
+  "release": false,
+  "review": "ausstehend",
+  "data": "BLS 4.0",
+  "source": "https://blsdb.de/download",
+  "licenseData": "https://creativecommons.org/licenses/by/4.0/",
+  "rules": "2026-12-23-prototyp-r6",
+  "dataVersion": "BLS 4.0 · MRI 2025",
+  "tests": "node test.cjs",
+  "sha256": {
+    "referenzen.js": "0c3ffea26eaa916e8d85fd7f9b20460e2e6d59afbbfd33eb34c4e7da417d758c",
+    "vergleich.js": "3936fadf8f51c3f02586166a185ff3c423404691ad5012e958cd7561056b1276",
+    "README.md": "08aa2e5084fa138161e2ea431fee81aab51e142af3ebc478d8badf458d189f37",
+    "auswahl.js": "2f33e612979aaa7d9f3c5083aecd4f8d433d7fa58fd7e6d92c03c81ccc33f55b",
+    "beispiel.html": "658c0ede41929f7724a56c65e43dcebb89dbf5f5098f7cc5be1aaac135242163",
+    "bls.js": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
+    "lebensmittel.js": "9fd7de9794f39e2789c6d1f7c0c8985a7ccd50556e112bd84d37cd685b9b2a3c",
+    "rechner.css": "d1cef9b07e4ac081c579f4222ec9fcba4d5dcab707c57d7987cacff7505a83ad",
+    "rechner.js": "a56cada9994a0dc7336033227e35c59693910a8fdfa39fe7c358199ff911a059",
+    "regeln.js": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf",
+    "test.cjs": "6b12e97d94037f77c90822e1071865bf0b95b32f2876cf51cbbe0c916023819d"
+  }
+}

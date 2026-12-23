@@ -1194,11 +1194,11 @@ body:has(#siteSheet[open]){overflow:hidden}
    </div>
    <aside id="quickVisual" aria-label="Zutaten im Vergleich"></aside>
    <div class="quickExtras">
-    <details id="quickRecipe"><summary>Einkaufsliste und Zubereitung</summary>
+    <details id="quickRecipe" open><summary>Einkaufsliste und Zubereitung</summary>
      <div id="quickBasket"></div>
      <h3>So geht’s · <span id="quickTime"></span></h3><p id="quickCook"></p>
     </details>
-    <details id="quickDetails"><summary>Mengen, Nährwerte und Quellen</summary><div id="quickMetrics"></div></details>
+    <details id="quickDetails" open><summary>Mengen, Nährwerte und Quellen</summary><div id="quickMetrics"></div></details>
     <div class="homeLinks" id="quickNext"></div>
    </div>
   </div>
@@ -1210,15 +1210,15 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
 <p><b>Ein Versuch für morgen</b> · Lass deinen Lieblingsbelag gleich und probier dazu Vollkornbrot. Wann bekommst du wieder Hunger?</p>
 <button class="toDish" data-quick-meal="1">Eine Brotzeit ansehen →</button></details>
-<details><summary>Woher bekomme ich Eiweiß?</summary><p>Linsen, Bohnen, Soja, Milchprodukte und Fisch sind mögliche Quellen. Wie viel Eiweiß eine Mahlzeit liefert, hängt auch von der Menge ab.</p>
+<details open><summary>Woher bekomme ich Eiweiß?</summary><p>Linsen, Bohnen, Soja, Milchprodukte und Fisch sind mögliche Quellen. Wie viel Eiweiß eine Mahlzeit liefert, hängt auch von der Menge ab.</p>
 <p><b>Zum Vergleichen</b> · Beim halben Tausch in der Bolognese bleibt die Eiweißmenge fast gleich. Beim Curry sinkt sie. Schau dir beide Portionen an.</p>
 <button class="toDish" data-quick-meal="0">Zur Bolognese →</button> <button class="toDish" data-quick-meal="3">Zum Curry →</button></details>
-<details><summary>Welches Fett passt in meine Küche?</summary><p>Die Fettsäuren unterscheiden sich je nach Öl. Rapsöl liefert lebensnotwendige Fettsäuren und lässt sich vielseitig einsetzen. Für Salat kannst du zum Beispiel Rapsöl mit Senf und Essig verrühren.</p>
+<details open><summary>Welches Fett passt in meine Küche?</summary><p>Die Fettsäuren unterscheiden sich je nach Öl. Rapsöl liefert lebensnotwendige Fettsäuren und lässt sich vielseitig einsetzen. Für Salat kannst du zum Beispiel Rapsöl mit Senf und Essig verrühren.</p>
 <button class="toDish" data-quick-meal="3">Ein Curry mit Rapsöl ansehen →</button></details>
-<details><summary>Wie viel trinke ich an einem normalen Tag?</summary><p>Für gesunde Erwachsene nennt die DGE als Orientierung rund 1,5 Liter Getränke am Tag. Wasser und ungesüßter Tee sind einfache Möglichkeiten.</p><p><b>Eine Idee</b> · Fülle morgens eine Flasche mit 750 ml Wasser und mittags noch einmal. Das macht die Menge anschaulich.</p><a href="#abnehmen">Getränke und Energiebilanz ansehen →</a></details>
-<details><summary>Kann ein Haferdrink Milch ersetzen?</summary><p>Im Müsli kann dir beides schmecken. Milch liefert unter anderem Calcium und Jod. Bei Pflanzendrinks hängt der Gehalt auch davon ab, ob der Hersteller diese Nährstoffe zusetzt.</p>
+<details open><summary>Wie viel trinke ich an einem normalen Tag?</summary><p>Für gesunde Erwachsene nennt die DGE als Orientierung rund 1,5 Liter Getränke am Tag. Wasser und ungesüßter Tee sind einfache Möglichkeiten.</p><p><b>Eine Idee</b> · Fülle morgens eine Flasche mit 750 ml Wasser und mittags noch einmal. Das macht die Menge anschaulich.</p><a href="#abnehmen">Getränke und Energiebilanz ansehen →</a></details>
+<details open><summary>Kann ein Haferdrink Milch ersetzen?</summary><p>Im Müsli kann dir beides schmecken. Milch liefert unter anderem Calcium und Jod. Bei Pflanzendrinks hängt der Gehalt auch davon ab, ob der Hersteller diese Nährstoffe zusetzt.</p>
 <p><b>Beim Einkauf</b> · Vergleiche Calcium und Jod je 100 ml und sieh in der Zutatenliste nach. Bei regelmäßigem Ersatz sind auch die Vitamine B₂ und B₁₂ wichtig. Eine fehlende Angabe lässt den Gehalt offen.</p><a href="#ersatz/hafer">Milch und Haferdrink vergleichen →</a></details>
-<details><summary>Wie vermeide ich Lebensmittelabfälle?</summary><p>Schau vor dem Einkauf nach, was bald aufgebraucht werden sollte. Eine halbe Paprika lässt sich zum Beispiel im Curry verwenden. Foodies Einkaufsliste zeigt, wie viel du für deine Portionen brauchst. Weitere Zutaten verändern die berechneten Werte.</p>
+<details open><summary>Wie vermeide ich Lebensmittelabfälle?</summary><p>Schau vor dem Einkauf nach, was bald aufgebraucht werden sollte. Eine halbe Paprika lässt sich zum Beispiel im Curry verwenden. Foodies Einkaufsliste zeigt, wie viel du für deine Portionen brauchst. Weitere Zutaten verändern die berechneten Werte.</p>
 <button class="toDish" data-quick-meal="3">Mengen fürs Curry auswählen →</button></details>
 <small>Die Beispiele orientieren sich an den <a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/">DGE-Empfehlungen für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost</a>. Die praktischen Versuche sind Vorschläge von Foodie. Stand 16.12.2026.</small>
 </div>
@@ -1351,9 +1351,9 @@ body:has(#siteSheet[open]){overflow:hidden}
 <h2 id="focusTitle">Schwerpunkte</h2>
 <p class="fine" id="focusHint">„Balance“ ist meine Voreinstellung. Je nach Ziel kannst du einen anderen Schwerpunkt wählen oder die Gewichtung selbst anpassen.</p>
 <div class="pills" id="profiles" role="group" aria-labelledby="focusTitle" aria-describedby="focusHint"></div>
-<button id="weightToggle" aria-expanded="false" aria-controls="weights">Gewichte anpassen</button><div id="weights"></div>
+<button id="weightToggle" aria-expanded="true" aria-controls="weights">Gewichte anpassen</button><div id="weights"></div>
 <button type="button" id="compactChoice" aria-controls="picks"></button>
-<details class="fold"><summary>Filter, Preise &amp; Portionen</summary>
+<details open class="fold"><summary>Filter, Preise &amp; Portionen</summary>
 <label class="tick" id="directOption"><input id="direct" type="checkbox"> Nur passende Klimakategorien</label>
 <p class="fine">Passe Mengen und Grundpreise an. <a href="#preise">Schätzpreise und Quellen</a></p>
 <div id="costWeight"></div><div id="portions"></div><button id="resetM">Mengen und alle Preise zurücksetzen</button></details>
@@ -1366,7 +1366,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <button type="button" id="changeFocus" class="link">↑ Auswahl ändern</button>
 <div class="fine" id="gaps"></div>
 <button type="button" id="showPortionHeat">Alle Nährwerte meiner Auswahl vergleichen →</button>
-<details class="fold"><summary>Wie entsteht die Reihenfolge?</summary>
+<details open class="fold"><summary>Wie entsteht die Reihenfolge?</summary>
 <p>Ein guter Kompromiss lässt sich in einem Punkt nur verbessern, wenn du dafür bei einem anderen etwas aufgibst. Die Kurzliste zeigt bis zu drei solcher Portionen.</p>
 <p>Die Regler gewichten die Unterschiede zwischen der niedrigsten und der höchsten Ausprägung im Vergleich. Null schaltet das Ziel aus. Selbst kleine Abstände können dadurch viel zählen. Nimmst du eine Zutat hinzu, kann sich die Reihenfolge der anderen ändern. Die Rangfolge ist eine persönliche Abwägung und keine Gesundheitsnote.</p>
 <p>„Am wenigsten Salz“ und ähnliche Hinweise beziehen sich auf alle gewerteten Portionen. Gleichstände sind möglich.</p>
@@ -1393,7 +1393,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="vxtop"><a class="vxHome" href="#visualisierungen">← Alle Grafiken</a><div class="vxnav"><a id="vxBack" aria-label="Vorige Grafik">←</a><select id="vxPick" aria-label="Grafik auswählen"></select><a id="vxNext" aria-label="Nächste Grafik">→</a></div></div>
 <div class="vxbox">
  <div class="vxintro"><div class="eyebrow" id="vxTopic"></div><h2 id="vxTitle"></h2><p id="vxHint"></p><div id="vxLead" class="readAnswer" role="status"></div><button type="button" class="link" id="toGraph">Zur Grafik ↓</button></div>
- <aside class="vxcontrols"><button id="vxToggle" aria-expanded="false" aria-controls="vxFilters">Auswahl und Einstellungen ＋</button><div id="vxFilters"></div><a id="vxContinue" hidden></a><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
+ <aside class="vxcontrols"><button id="vxToggle" aria-expanded="true" aria-controls="vxFilters">Einstellungen ausblenden −</button><div id="vxFilters"></div><a id="vxContinue" hidden></a><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
  <div class="vxmain"><div class="vxanswer" id="vxWhy"></div><div id="vxResult" tabindex="-1"></div><p id="vxReading"></p><p class="fine" id="vxMore"></p><button id="graphTop" type="button" class="link">Auswahl ändern ↑</button></div>
 </div>
 </div></section>
@@ -1404,7 +1404,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="lead">Ob eine Gewichtsabnahme für dich sinnvoll ist, hängt auch von deiner Gesundheit und deinem Wohlbefinden ab. Die Zahl auf der Waage allein sagt darüber wenig aus.</p>
 <div class="wdLayout">
 <aside class="wdBudget" aria-label="Wochenbilanz der ausgewählten Änderungen">
- <button id="wdFold" type="button" aria-expanded="false" aria-controls="wdBudgetBody"><span id="wdTinyTitle">Deine Bilanz</span> <b id="wdTiny"></b><span id="wdChevron" aria-hidden="true">＋</span></button>
+ <button id="wdFold" type="button" aria-expanded="true" aria-controls="wdBudgetBody"><span id="wdTinyTitle">Deine Bilanz</span> <b id="wdTiny"></b><span id="wdChevron" aria-hidden="true">−</span></button>
  <div id="wdBudgetBody">
  <div class="wdInner">
   <div class="wdPlan">
@@ -1577,7 +1577,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  </div>
   <p>Für den <b>glykämischen Index</b> wird die Blutzuckerreaktion über zwei Stunden bei gleicher Menge verwertbarer Kohlenhydrate verglichen. Glukose hat den Vergleichswert 100.</p>
   <p class="wdAnswer"><b>Was bedeutet das bei Diabetes?</b> Ein Speiseplan mit niedrigerem GI oder niedrigerer GL kann den Langzeitblutzucker (HbA1c) etwas senken. Für eine einzelne Mahlzeit lässt sich dieser Effekt nicht angeben.</p>
- <details class="vxdet"><summary>Wie groß war der Effekt auf den HbA1c?</summary><p>In 22 randomisierten Vergleichen mit insgesamt 1.502 Menschen mit Diabetes, überwiegend Typ 2, lag der HbA1c im Mittel um 0,31 Prozentpunkte niedriger als bei höherem GI oder höherer GL. Das 95-%-Konfidenzintervall reichte von 0,19 bis 0,42 Prozentpunkten weniger. Die Ergebnisse unterschieden sich deutlich. Die Studien der Übersicht liefen typischerweise nur zwölf Wochen.</p>
+ <details class="vxdet" open><summary>Wie groß war der Effekt auf den HbA1c?</summary><p>In 22 randomisierten Vergleichen mit insgesamt 1.502 Menschen mit Diabetes, überwiegend Typ 2, lag der HbA1c im Mittel um 0,31 Prozentpunkte niedriger als bei höherem GI oder höherer GL. Das 95-%-Konfidenzintervall reichte von 0,19 bis 0,42 Prozentpunkten weniger. Die Ergebnisse unterschieden sich deutlich. Die Studien der Übersicht liefen typischerweise nur zwölf Wochen.</p>
  <p>Für die Auswahl zählen auch Ballaststoffe, Fettqualität und die gesamte Mahlzeit. Größere Änderungen bei Insulin oder Medikamenten mit Unterzuckerungsrisiko vorher mit dem Behandlungsteam besprechen.</p>
  <p><a href="https://www.bmj.com/content/374/bmj.n1651">Chiavaroli und Team · HbA1c, 2021</a> · <a href="https://doi.org/10.1007/s00125-023-05894-8">EASD · Ernährung bei Diabetes, 2023</a></p></details>
  <p><b>Und beim Abnehmen?</b> Ein niedriger GI sagt wenig über die Kalorien aus. Bei Übergewicht oder Adipositas führt eine Kost mit niedrigem GI oder niedriger GL im Vergleich zu anderen Ernährungsweisen wahrscheinlich zu wenig oder keinem zusätzlichen Gewichtsverlust.</p>
@@ -1656,13 +1656,13 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
 <section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Getreide und Hülsenfrüchte können sich beim Eiweiß ergänzen. Der kürzeste Balken zeigt die knappste Aminosäuregruppe.</p>
-<div class="panel padded"><div id="aaQuick" class="readAnswer" role="status"></div><details class="pairExamples" id="aaChoices"><summary>Beispiel wechseln <span id="aaChoice"></span></summary><div id="aaPresets" class="pills"></div></details>
+<div class="panel padded"><div id="aaQuick" class="readAnswer" role="status"></div><details open class="pairExamples" id="aaChoices"><summary>Beispiel wechseln <span id="aaChoice"></span></summary><div id="aaPresets" class="pills"></div></details>
 <div id="aaInputs" class="two"></div><div id="aaResult" aria-live="polite"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
 <section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine">Wähle die Mengen, die du tatsächlich verwendest. Wiege rohe oder trockene Zutaten vor dem Garen.</p>
 <div class="panel padded">
 <div id="swapBrief" class="readAnswer" role="status"></div>
-<details class="pairExamples" id="swapChoices"><summary>Beispiel wechseln <span id="swapChoice"></span></summary><div id="swapPresets" class="pills"></div></details>
+<details open class="pairExamples" id="swapChoices"><summary>Beispiel wechseln <span id="swapChoice"></span></summary><div id="swapPresets" class="pills"></div></details>
 <div class="two" id="swapInputs"></div><button id="turnSwap">⇄ Richtung wechseln</button>
 
 <div id="swapAnnual"><h2>Wenn du regelmäßig tauschst</h2>
@@ -1672,7 +1672,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p><a href="#teller">Die ganze Mahlzeit berechnen</a> · <a href="#vergleich">Bei gleicher Proteinmenge vergleichen</a></p></div></section>
 <section id="umwelt" hidden><h1>Mehr als der CO₂-Fußabdruck</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Auch bei einem kleinen CO₂-Fußabdruck kann Bewässerung in trockenen Regionen die Umwelt stark belasten.</p>
 <div class="panel padded" data-impact="ecoInputs">
-<div id="ecoQuick" class="readAnswer" role="status"></div><details class="pairExamples" id="ecoChoices"><summary>Beispiel wechseln <span id="ecoChoice"></span></summary><div id="ecoPresets" class="pills"></div></details><div class="two" id="ecoFields"></div><div id="ecoPair" aria-live="polite"></div>
+<div id="ecoQuick" class="readAnswer" role="status"></div><details open class="pairExamples" id="ecoChoices"><summary>Beispiel wechseln <span id="ecoChoice"></span></summary><div id="ecoPresets" class="pills"></div></details><div class="two" id="ecoFields"></div><div id="ecoPair" aria-live="polite"></div>
 <details open class="fold"><summary>Was bedeuten die fünf Werte?</summary><div id="ecoInfo"></div></details>
 </div>
 <div class="panel padded" data-impact="envAxis"><div class="row stretch"><label>Senkrechte Achse<select id="ecoAxis"><option value="water">Wasserknappheit</option><option value="land">Fläche</option><option value="prim">Energiebedarf</option><option value="rock">Phosphat</option></select></label></div><p class="muted">Weiter rechts steigen die Treibhausgase, weiter oben der zweite Wert. Die Kreisfläche zeigt die Kalorien der jeweiligen Beispielportion.</p><div id="ecoPlot"></div></div>
@@ -1717,12 +1717,12 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="dishWork">
 <div><h3>Einkaufsliste</h3><p class="fine"><b>Schon zu Hause?</b> Hake ab, wovon du genug hast. Die Häkchen gelten für alle Rezeptlisten bis zum Neuladen. Tippe auf die Zutat für ihre Nährwerte.</p><div id="dishList"></div>
 <div id="dishCash" role="status"></div>
-<details class="fold"><summary>Packungen, Preise und Reste</summary><div id="dishPacks"></div></details>
+<details open class="fold"><summary>Packungen, Preise und Reste</summary><div id="dishPacks"></div></details>
 </div>
 <div><h3 id="dishMethod">So geht’s</h3><ol id="dishCook"></ol><p id="dishSafety" class="fine"></p><div id="dishAdjust"></div></div>
 </div>
-<details class="fold"><summary>Grundpreise anpassen und Belege ansehen</summary><p class="fine">Alle Werte in €/kg für den verwendeten Anteil. Bei Eiern ohne Schale, bei Mais und Kichererbsen abgetropft. Änderungen gelten auf der ganzen Website.</p><div id="dishPrices"></div><button id="dishReset">Alle Schätzpreise wiederherstellen</button><p class="fine" id="dishEvidence"></p></details>
-<details class="fold"><summary>Hinweise zu Zutaten und Hygiene</summary><p id="dishHygiene"></p></details>
+<details open class="fold"><summary>Grundpreise anpassen und Belege ansehen</summary><p class="fine">Alle Werte in €/kg für den verwendeten Anteil. Bei Eiern ohne Schale, bei Mais und Kichererbsen abgetropft. Änderungen gelten auf der ganzen Website.</p><div id="dishPrices"></div><button id="dishReset">Alle Schätzpreise wiederherstellen</button><p class="fine" id="dishEvidence"></p></details>
+<details open class="fold"><summary>Hinweise zu Zutaten und Hygiene</summary><p id="dishHygiene"></p></details>
 </div>
 
 <div class="panel padded dishPanel">
@@ -1748,13 +1748,13 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="cutStats" aria-live="polite"></div>
 <p class="fine" id="cutHint"></p>
 <div id="cutLinks"></div></div>
-<div class="panel padded limitValues"><div class="readBar"><h2>Zubereitungen je 100 g</h2><button type="button" class="moreValues" data-values aria-controls="cutCompare" aria-expanded="false">Alle Werte</button></div><div id="cutCompare"></div></div>
+<div class="panel padded limitValues"><div class="readBar"><h2>Zubereitungen je 100 g</h2><button type="button" class="moreValues" data-values aria-controls="cutCompare" aria-expanded="true">Weniger Werte</button></div><div id="cutCompare"></div></div>
 <div class="panel padded" id="cutRisk">
 <h2>Fleisch und Darmkrebsrisiko</h2>
 <p><strong>Verarbeitetes Fleisch</strong> wie Salami oder geräucherter Schinken erhöht das Darmkrebsrisiko. Die Krebsforschungsagentur der WHO (IARC) stuft es als krebserregend ein (Gruppe 1). Dazu zählt auch Geflügelsalami.</p>
 <p><strong>Unverarbeitetes rotes Fleisch</strong> wie Schweinefilet oder pures Rinderhack gilt als wahrscheinlich krebserregend (Gruppe 2A). Unverarbeitetes Geflügel hat die IARC hier nicht bewertet.</p>
 <p>Die Gruppen zeigen, wie sicher der Zusammenhang belegt ist. Wie groß das Risiko ist, sagen sie nicht aus. <a href="#einstieg/kapitel/quellen/tauschstudie">Quellen zur Einordnung</a></p>
-<details class="fold"><summary>Was bedeuten 18 % mehr Risiko?</summary>
+<details open class="fold"><summary>Was bedeuten 18 % mehr Risiko?</summary>
 <p>Wer täglich 50 g mehr verarbeitetes Fleisch verzehrte, hatte in Beobachtungsstudien ein rund 18 % höheres <strong>relatives</strong> Darmkrebsrisiko.</p>
 <p><strong>Rechenbeispiel</strong> · Angenommen, in einem bestimmten Zeitraum erkranken 50 von 1.000 Menschen. Ein um 18 % höheres Risiko entspräche im gleichen Zeitraum 59 von 1.000. Das wäre ein Anstieg von 5 % auf 5,9 %, also um 0,9 Prozentpunkte. Das Ausgangsrisiko ist frei gewählt. Dein persönliches Risiko lässt sich daraus nicht ableiten.</p>
 </details></div>
@@ -1821,7 +1821,7 @@ body:has(#siteSheet[open]){overflow:hidden}
  <p class="fine"><a id="pfAmounts" href="#tausch">Unterschiedliche Mengen wählen</a></p>
 </div>
 <div class="panel profilePanel">
- <div class="readBar"><h2>Alle Zutaten der Gruppe</h2><button type="button" class="moreValues" id="pfMore" aria-controls="pfMatrix" aria-expanded="false">Alle Werte</button></div>
+ <div class="readBar"><h2>Alle Zutaten der Gruppe</h2><button type="button" class="moreValues" id="pfMore" aria-controls="pfMatrix" aria-expanded="true">Weniger Werte</button></div>
  <div class="pfReading"><span id="pfHelp"></span><span id="pfStatus" role="status"></span></div>
  <div id="pfMatrix"></div>
  <div class="pfLegend" id="pfLegend"></div>
@@ -2345,7 +2345,7 @@ function updatePriceInput(el,id){
 
 const metrics={n:['Lebensmittel',''],p:['Protein','g / 100 g',1],e:['Energie','kcal / 100 g',0],d:['Proteindichte','g / 100 kcal',1],cp:['CO₂e','kg / 100 g Protein',2],c:['CO₂e','kg / kg',1],ce:['CO₂e','kg / 1.000 kcal',2],s:['Salz','g / 100 g',2],f:['Gesättigte Fette','g / 100 g',1],b:['Ballaststoffe','g / 100 g',1],ca:['Calcium','mg / 100 g',0],fe:['Eisen','mg / 100 g',2],land:['Fläche','m²·a-Äq. / kg',1],water:['Wasser','l Äq. / kg',0],m:['Portion','g bzw. ml',0],pm:['Protein','g / Portion',1],em:['Energie','kcal / Portion',0],cm:['CO₂e','g / Portion',0],bm:['Ballaststoffe','g / Portion',1],sm:['Salz','g / Portion',2]};
 const cols={base:['n','p','e','d','cp','c'],portion:['n','m','pm','em','cm','bm','sm'],nutri:['n','s','f','b','ca','fe'],earth:['n','c','cp','ce','land','water']};
-for(const f of foods)Object.assign(f,{d:f.e?100*f.p/f.e:null,cp:f.c&&f.p?10*f.c/f.p:null,ce:f.c==null||!f.e?null:100*f.c/f.e,pm:f.m*f.p/100,em:f.m*f.e/100,cm:f.c==null?null:f.m*f.c,bm:f.b==null?null:f.m*f.b/100,sm:f.s==null?null:f.m*f.s/100});
+for(const f of foods)Object.assign(f,{d:f.e?100*f.p/f.e:null,cp:f.c&&f.p?10*f.c/f.p:null,ce:f.c==null||!f.e?null:100*f.c/f.e,pm:Materia.contribution(f.m,f.p),em:Materia.contribution(f.m,f.e),cm:f.c==null?null:f.m*f.c,bm:Materia.contribution(f.m,f.b),sm:Materia.contribution(f.m,f.s)});
 
 const nutrients={fat:['Fett','g',2],kh:['Verfügbare Kohlenhydrate','g',1],sugar:['Zucker gesamt','g',1],vd:['Vitamin D','µg',2],b2:['Vitamin B₂','mg',2],fol:['Folat-Äquiv.','µg',1],b12:['Vitamin B₁₂','µg',2],na:['Natrium','mg',0],kal:['Kalium','mg',0],mg:['Magnesium','mg',0],ph:['Phosphor','mg',0],zn:['Zink','mg',2],iod:['Iodid','µg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],vitc:['Vitamin C','mg',1],mono:['Einfach ungesättigt','g',2],poly:['Mehrfach ungesättigt','g',2],ala:['α-Linolensäure','g',3],chol:['Cholesterin','mg',1]};
 const aminos={cys:'Cystein',his:'Histidin',ile:'Isoleucin',leu:'Leucin',lys:'Lysin',met:'Methionin',phe:'Phenylalanin',thr:'Threonin',trp:'Tryptophan',tyr:'Tyrosin',vln:'Valin'};
@@ -2885,7 +2885,33 @@ $('items').onchange=e=>{
   updatePriceInput(el,item.id);item.price=rateOf(item.id);totals()
  }
 };
-function sum(k){if(meal.some(x=>k==='price'?x.price==='':find(x.id)[k]==null))return null;return meal.reduce((v,x)=>v+x.m*(k==='price'?x.price/1000:k==='c'?find(x.id).c:find(x.id)[k]/100),0)}
+function mealValue(f,k,m){
+ if(k==='c')return f.c==null?null:m*f.c;
+ return Materia.contribution(m,f[k]);
+}
+function sum(k){
+ const parts=meal.filter(x=>+x.m>0).map(x=>k==='price'?(x.price===''?null:x.m*x.price/1000):mealValue(find(x.id),k,+x.m));
+ return parts.includes(null)?null:parts.reduce((a,b)=>a+b,0);
+}
+function mineralNote(f,k){
+ if(k==='s'&&f.flags?.s==='unquantified-sodium')return 'Salz offen, weil Natrium unter der '+(f.flags.na==='<LOD'?'Nachweis':'Bestimmungs')+'grenze liegt.';
+ if(f.flags?.[k]==='<LOD')return 'Unter der Nachweisgrenze.';
+ if(f.flags?.[k]==='<LOQ')return 'Unter der Bestimmungsgrenze.';
+ return '';
+}
+function partialMeal(){
+ const messages=[];
+ for(const [k,name,u,d] of [['s','Salz','g',2],['b','Ballaststoffe','g',1],['fe','Eisen','mg',1],['ca','Calcium','mg',0],['f','Gesättigte Fette','g',1]]){
+  const missing=[],known=[];
+  for(const x of meal.filter(r=>+r.m>0)){
+   const f=find(x.id),v=mealValue(f,k,+x.m);
+   if(v==null)missing.push(f.n+' · '+(mineralNote(f,k)||'Angabe fehlt.'));
+   else known.push(v);
+  }
+  if(missing.length)messages.push('<p class="fine"><strong>'+name+(known.length?' · Teilsumme '+amount(known.reduce((a,b)=>a+b,0),d)+' '+u:' · offen')+'</strong><br>'+missing.join('<br>')+'</p>');
+ }
+ return messages.join('');
+}
 // Für gesättigte Fettsäuren hängt die Vergleichsmenge von der Tagesenergie ab.
 function dayEnergy(){
  const n=+$('dailyK').value;
@@ -2908,7 +2934,7 @@ function fishTag(f){
  return f.g==='Fisch'?`<small class="fishTag">EPA und DHA · ${F(f.epa+f.dha,0)} mg / 100 g</small>`:''
 }
 function totals(){const valid=meal.length&&[...$('items').querySelectorAll('input')].every(x=>x.validity.valid);let el=$('sum');if(!valid)el.innerHTML='<p class="fine">'+(meal.length?'Prüfe Mengen (0,1 bis 20.000) und Preise (0 bis 9.999).':'Füge eine Zutat hinzu.')+'</p>';else{
-const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klima · ifeu','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':(k==='c'?climateText(sum(k)):amount(sum(k),d))+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+nutrientContext(['fe','p'])+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission im deutschen Modell berechenbar. Ohne ifeu-Wert · '+missing.join(', ')+'. '+(meal.some(x=>x.id===43318)?'Hummus separat nach AGRIBALYSE (Frankreich) · '+F(meal.filter(x=>x.id===43318).reduce((v,x)=>v+x.m*footprintFR[x.id].c,0),1)+' g CO₂e. ':'')+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
+const missing=meal.filter(x=>find(x.id).c==null).map(x=>find(x.id).n),proxy=meal.filter(x=>find(x.id).proxy).map(x=>find(x.id).n);el.innerHTML='<div class="summary">'+[['p','Protein','g',1],['e','Energie','kcal',0],['c','Klima · ifeu','g CO₂e',0],['b','Ballaststoffe','g',1],['s','Salz','g',2],['f','Gesättigte Fette','g',1],['ca','Calcium','mg',0],['fe','Eisen','mg',1],['price','Kosten','€',2]].map(([k,name,u,d])=>`<div><small>${name}</small><b>${sum(k)==null?'–':(k==='c'?climateText(sum(k)):amount(sum(k),d))+' '+u+(k==='c'&&proxy.length?'*':'')}</b>${dailyPart(k,sum(k))}</div>`).join('')+'</div>'+partialMeal()+nutrientContext(['fe','p'])+dayKey()+'<p class="fine">– bedeutet, dass mindestens eine Angabe fehlt.</p>'+(missing.length?'<p class="warn">Keine Gesamtemission im deutschen Modell berechenbar. Ohne ifeu-Wert · '+missing.join(', ')+'. '+(meal.some(x=>x.id===43318)?'Hummus separat nach AGRIBALYSE (Frankreich) · '+F(meal.filter(x=>x.id===43318).reduce((v,x)=>v+x.m*footprintFR[x.id].c,0),1)+' g CO₂e. ':'')+(meal.some(x=>find(x.id).c!=null)?'Teilsumme der erfassten Zutaten · '+F(meal.filter(x=>find(x.id).c!=null).reduce((s,x)=>s+x.m*find(x.id).c,0),0)+' g CO₂e.':'')+'</p>':'')+(proxy.length?'<p class="fine">* Ersatzwerte für '+proxy.join(', ')+'.</p>':'')}
 $('toMeal').hidden=!valid;
 for(const b of document.querySelectorAll('#teller [data-meal]')){
  const example=examples[b.dataset.meal];
@@ -2962,7 +2988,7 @@ function detail(f,portion,origin){
  let per='100 '+f.unit,cl=spread?link(frenchURL(spread.code),'AGRIBALYSE 3.2 · Frankreich')+' · '+F(spread.c,2)+' kg CO₂e/kg. Separat vom deutschen ifeu-Modell ausgewiesen.':f.c==null?'Keine passende ifeu-Kategorie.':(f.proxy?'Näherung über „'+f.proxy+'“. ':'Passende Lebensmittelgruppe. ')+link(pdf(f.page),'ifeu S. '+f.page);let note=({4:'Mischung mit 33 % Ackerbohnen, Mandeln und Kichererbsen.',8:'Salz unter 0,01 g pro 100 g.',11:'KoRo nennt China als Herkunft und die Niederlande als Verarbeitungsland.',10:'KoRo nennt die USA als Herkunft und Spanien als Verarbeitungsland.',38002:'Ballaststoffgehalt unter der Nachweisgrenze.',12:'Der Aufstrich enthält 23 % weiße Bohnen.',38969:'Calcium und Vitamine zugesetzt. Prüfe die Anreicherung auf der Packung.'})[f.id]||'';
 $('content').innerHTML=`<div class="row"><strong>${f.g}</strong><button class="square" aria-label="Schließen" data-close>${icon('close')}</button></div><h2>${f.n}</h2>${climate?.html||''}<p class="muted">${f.orig||'Produktbeispiel'} · Nährwerte je ${per}${f.n.includes('Dose')?', abgetropft':''}</p>
 ${fishTag(f)}${foodHint(f.id)?'<p class="fine">'+foodHint(f.id)+'</p>':''}${window.pfNote?.(f,selected)||''}${priceDetails(f,selected)}
-${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]}${isC(k)?' · ifeu':''} <small>${metrics[k][1].replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
+${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]}${isC(k)?' · ifeu':''} <small>${metrics[k][1].replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${mineralNote(f,k)||val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
 ${nutrientContext(f.fe==null?['p']:['fe','p'],true)}${dayKey(undefined,true)}${f.cut!=null?`<a href="#fleisch/${f.id}" onclick="$('detail').close()">Portionsgrößen und Zubereitungen ansehen →</a><p class="fine">${cuts[f.cut].sizes} ${cuts[f.cut].ids[0]!==f.id?'Umweltwerte beziehen sich auf das Einkaufsgewicht.':''}</p>`:''}${extrasDetail(f)}<p class="fine">${note} ${[4,5,38570].includes(f.id)?'<b>Bei G6PD-Mangel Ackerbohnen meiden.</b>':''}</p><p class="fine">${link(src(f),f.id===6?'USDA · SR Legacy, ID 174272':f.code?'BLS 4.0 · '+f.code:'Produktangaben')} · ${cl} ${f.land?link(pdf(f.id===37935||f.id===40199||f.id===38236||f.id===37919||f.id===38232||f.id===38205||[38746,41981,39213,43597].includes(f.id)?20:19),'Weitere Umweltwerte'):''}</p>
 <div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal<br>${climateSummary}</div>
 <div class="flex"><button class="primary" data-add="${f.id}" data-portion="${selected}">${location.hash.split('/')[0]==='#teller'&&meal.some(x=>x.id===f.id)?'Menge erneut hinzufügen':'Zur Mahlzeit'}</button>${f.p?'<button data-compare="'+f.id+'">Vergleichen</button>':''}</div>`;$('detail').showModal();$('detail').scrollTop=0}
@@ -3010,8 +3036,8 @@ $('quellen').innerHTML=`<h1>Daten und Rechenwege</h1><p class="oneLine"><b>Das W
 <div class="summary"><div><b>25</b><small>passende Klimakategorien</small></div><div><b>37</b><small>Klima-Ersatzwerte *</small></div><div><b>57</b><small>ohne ifeu-Klimawert</small></div></div>
 <details open><summary>Nährwerte und Bezugsmenge</summary><p>Max Rubner-Institut (2025), ${link('https://blsdb.de/download','Bundeslebensmittelschlüssel (BLS), Version 4.0')}, Deutsche Nährstoffdatenbank, Karlsruhe. ${link('https://doi.org/10.25826/Data20251217-134202-0','DOI')}. ${link('https://creativecommons.org/licenses/by/4.0/deed.de','CC BY 4.0')}. Auswahl, Kurzbezeichnungen, Rundung, Verknüpfungen und abgeleitete Kennzahlen wurden für diese Seite erstellt. Falls ein Direktlink ausfällt, suche im BLS nach dem angegebenen Code. Bei Produkten gelten die Angaben der jeweiligen Packung. Die Rezeptur kann sich ändern.</p>
 <p>Für Tempeh verwenden wir durchgehend ein allgemeines Profil aus Sojabohnen. Nährwerte und Aminosäuren nach <a href="https://fdc.nal.usda.gov/download-datasets/">USDA · SR Legacy, ID 174272</a>, Ballaststoffe ergänzend nach <a href="https://datafood.ch/de/lebensmittel/tempeh-nature/">Schweizer Nährwertdatenbank 7.1</a>. Der USDA-Gesamtwert für Kohlenhydrate enthält Ballaststoffe. Verfügbare Kohlenhydrate bleiben deshalb offen. Tempeh ist keine verlässliche B₁₂-Quelle. Beim Tofu hängt der Calciumgehalt unter anderem vom Gerinnungsmittel ab. <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">DGE · vegane Ernährung</a></p><p>Bezugsmenge sind 100 g essbarer Anteil, auch bei BLS-Getränken. Nur vly ist je 100 ml angegeben und hat keinen CO₂e-Wert. Obst und Gemüse sind roh, sofern nichts anderes angegeben ist. Mais und Hülsenfrüchte aus der Dose werden abgetropft gewogen, Tomaten mit Saft. Bei Konserven ist die Bezugsmasse im Klimamodell unsicher. Bei Ei, Schalen, Strünken und anderen nicht verzehrten Anteilen kann das Einkaufsgewicht höher liegen. Packungsangaben haben bei konkreten Produkten Vorrang.</p>
-<p>Werte unter der Nachweisgrenze und fehlende Angaben bleiben offen. Bei Wheaty ergänzt ${link('https://www.gruener-bote.de/Produkte/?showProduct=WHE13','der Händler')} die Ballaststoffangabe. Bei der Linsenpasta nennt dm weniger als 0,01 g Salz. Kleine Rundungsunterschiede sind möglich.</p></details>
-<details><summary>Warum gibt es für Hummus einen französischen Klimawert?</summary><p>In der deutschen Tabelle hat Hummus keine passende Kategorie. Für den Vergleich der Brotbeläge nutzen wir daher zwei Datensätze von ADEME aus AGRIBALYSE 3.2. ${link('https://agribalyse.ademe.fr/app/aliments/25621','Hummus')} kommt auf ${F(footprintFR[43318].c,2)} kg CO₂e/kg, ${link('https://agribalyse.ademe.fr/app/aliments/12736','Gouda')} auf ${F(footprintFR[38277].c,2)} kg CO₂e/kg. Beides sind französische Durchschnittswerte. Sie bleiben von den deutschen Summen getrennt.</p></details>
+<p>Liegt Natrium unter der Nachweis- oder Bestimmungsgrenze, bleibt auch der daraus berechnete Salzgehalt offen. Eine Teilsumme enthält nur die bekannten Beiträge. Bei Wheaty ergänzt ${link('https://www.gruener-bote.de/Produkte/?showProduct=WHE13','der Händler')} die Ballaststoffangabe. Bei der Linsenpasta nennt dm weniger als 0,01 g Salz. Kleine Rundungsunterschiede sind möglich.</p></details>
+<details open><summary>Warum gibt es für Hummus einen französischen Klimawert?</summary><p>In der deutschen Tabelle hat Hummus keine passende Kategorie. Für den Vergleich der Brotbeläge nutzen wir daher zwei Datensätze von ADEME aus AGRIBALYSE 3.2. ${link('https://agribalyse.ademe.fr/app/aliments/25621','Hummus')} kommt auf ${F(footprintFR[43318].c,2)} kg CO₂e/kg, ${link('https://agribalyse.ademe.fr/app/aliments/12736','Gouda')} auf ${F(footprintFR[38277].c,2)} kg CO₂e/kg. Beides sind französische Durchschnittswerte. Sie bleiben von den deutschen Summen getrennt.</p></details>
 <details open><summary>Klimabilanz bis zur deutschen Supermarktkasse</summary><p>Reinhardt, Gärtner und Wagner (ifeu, 2020), ${link(pdf(1),'Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland')}. Bezugsjahr 2019. Tabellen 1 bis 4, Seiten 8–16. <b>Von 119 Lebensmitteln haben 25 eine passende Klimakategorie, 37 einen Ersatzwert und 57 keinen ifeu-Klimawert.</b> Für Pute übernehmen wir den Hähnchenwert. Das ist besonders unsicher. Bei berechneten Portionen zeigt ≈ die gerundete Schätzung und * eine Näherung aus einer ähnlichen Kategorie. CO₂e fasst die Klimawirkung verschiedener Treibhausgase als CO₂-Äquivalente zusammen.</p><p>Das Modell umfasst landwirtschaftliche Vorleistungen, Produktion, Verarbeitung, Verpackung einschließlich ihrer Entsorgung und Vertrieb bis zum Verkauf. Die Durchschnittswerte berücksichtigen unter anderem Importmix, Anbauverfahren und Transporte. Einkaufsfahrt, häusliche Kühlung, Zubereitung, Spülen und persönliche Verluste bleiben außen vor. Eine Mahlzeit hier summiert nur die Einkaufswerte der Zutaten.</p><p>* markiert eine angenäherte Kategorie, etwa Hartkäse wie Emmentaler für Cheddar, Mischbrot für Dinkelvollkornbrot oder Tofu für Räuchertofu. Auch eine passende Kategorie ist ein Modellwert. Es gibt keine chargenspezifischen Produktbilanzen. Kleine Unterschiede sind kein verlässlicher Rangabstand. Der Filter „Ohne Ersatzwerte“ zeigt nur Einträge mit passender Klimakategorie.</p></details>
 <details open><summary>Wasser, Flächen und soziale Bedingungen</summary><p>Die ${link(pdf(19),'ifeu-Tabelle 7, S. 19–20')} enthält für eine Teilmenge zusätzliche Indikatoren. Liter Wasser-Äquivalente gewichten den Verbrauch nach der Wasserknappheit im jeweiligen Land. Sie entsprechen keiner am Wasserzähler ablesbaren Menge. Fläche bezeichnet hier Quadratmeter-Jahre an Naturflächenbelegung, umgerechnet auf eine vollständig versiegelte Referenzfläche. Die Werte bilden Biodiversität, Tierwohl, Arbeitsrechte und Einkommen nicht umfassend ab. Unter <a href="#einkauf">Einkauf</a> findest du dazu konkrete Prüffragen und Belege. Ein Gesamtscore würde eine subjektive Gewichtung voraussetzen.</p></details>
 <details open><summary>Formeln und Tagesziel</summary><p>P steht für Gramm Protein, E für kcal je 100 g, C für kg CO₂e pro kg, T für Gramm Zielprotein und M für Gramm Lebensmittel.</p>
@@ -3043,7 +3069,12 @@ const showResult=(el,html)=>{
 const use=(k,n)=>link(L[k]||refs[k],n);
 const specs={p:['Protein','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',2],e:['Energie','kcal',0],c:['Klima','g CO₂e',0],ca:['Calcium','mg',0],fe:['Eisen','mg',2],land:['Fläche','m²·a Äq.',3],water:['Wasserknappheit','l Äq.',1],prim:['Primärenergie','kWh Äq.',2],rock:['Phosphatgestein','g Äq.',2],cost:['Preis','€',2],...nutrients};
 const ecoKeys=['c','water','land','prim','rock'];
-const calc=(f,k,m=f.m)=>k==='cost'?(f.cost??null):f[k]==null?null:f[k]*m/(k==='c'?1:ecoKeys.includes(k)?1000:100);
+const calc=(f,k,m=f.m)=>{
+ if(k==='cost')return f.cost??null;
+ if(m===0)return 0;
+ if(k==='c'||ecoKeys.includes(k))return f[k]==null?null:f[k]*m/(k==='c'?1:1000);
+ return Materia.contribution(+m,f[k]);
+};
 const num=(v,k)=>v==null?'–':k==='rock'&&v!==0?'≈ '+F(v,Math.max(0,1-Math.floor(Math.log10(Math.abs(v))))):amount(v,specs[k][2]);
 const value=(f,k,m=f.m,unit=true)=>calc(f,k,m)==null?'–':(k==='c'&&!f.isFrench?climateText(calc(f,k,m)):num(calc(f,k,m),k))+(unit?' '+specs[k][1]:'')+(ecoKeys.includes(k)&&f.proxy?'*':'');
 const qty=f=>f.m+' '+f.unit;
@@ -3372,8 +3403,7 @@ function makePair(key,rows,labels,presets,cb){
  markup(key+(key==='eco'?'Fields':'Inputs'),labels.map((n,i)=>`<div class="portionBlock"><label>${n}<select id="${key}Sel${i}">${options(rows)}</select></label><label><span id="${key}U${i}">Gramm</span><input id="${key}M${i}" type="number" step="1" inputmode="numeric" min="${key==='aa'?0:1}" max="1000" required></label></div>`).join(''));
  choose('#'+key+'Presets button',e=>{
   loadPair(key,...presets[e.currentTarget.textContent]);
-  $(key+'Choices').open=false;
-  $(key+'Choices').querySelector('summary').focus();
+  // Die Beispiele bleiben für den nächsten direkten Vergleich sichtbar.
  },'click');
  for(let i=0;i<2;i++){
   const sel=$(key+'Sel'+i),m=$(key+'M'+i);
@@ -3410,7 +3440,7 @@ const extraGroups=[
 ];
 function nutrientLine(fs,k){
  const total=totalOf(fs,k);
- const missing=total==null?fs.filter(f=>f.m>0&&f[k]==null).map(short):[];
+ const missing=total==null?fs.filter(f=>f.m>0&&f[k]==null).map(f=>short(f)+(mineralNote(f,k)?' · '+mineralNote(f,k):'')):[];
  return `<div><dt>${specs[k][0]}</dt><dd>${total==null?'–':num(total,k)+' '+specs[k][1]}</dd>${missing.length?`<dd class="absent">Fehlt für ${missing.join(' · ')}</dd>`:''}</div>`
 }
 function mealProfile(fs){
@@ -4186,7 +4216,7 @@ const pfPrep={'Pas de préparation':'ohne weitere Zubereitung','Micro-onde':'Mik
 function pfData(id,m){
  const f=find(id),a=footprintFR[id],aa=amino([{...f,m:100}]);
  const q=a.code!=null;
- return {id,f,m,a,name:a.name,lim:aa?.lim,quality:aa?.score??null,p:f.p,d:f.d,protein:f.p*m/100,cost:rateOf(id)*m/1000,
+ return {id,f,m,a,name:a.name,lim:aa?.lim,quality:aa?.score??null,p:f.p,d:f.d,protein:Materia.contribution(m,f.p),cost:rateOf(id)*m/1000,
   ef:q?a.ef*m:null,carbon:q?a.c*m:null,water:q?a.water*m:null,mj:q?a.mj*m/1000:null,eut:q?a.eut*m*1000:null}
 }
 function pfFormat(v,key){
@@ -4196,7 +4226,7 @@ function pfFormat(v,key){
  return amount(v,Math.abs(v)>=100&&n===1?0:n)
 }
 const pfGroup=()=>portionGroups[$('pfGroup').value],pfWeight=()=>+$('pfMass').value;
-let pfEco=false,pfFull=false,pfSort='protein',pfDirection=-1;
+let pfEco=false,pfFull=true,pfSort='protein',pfDirection=-1;
 const pfColumns=()=>pfFull?(pfEco?pfImpacts:pfOverview):pfEco?['carbon','water']:['protein','cost'];
 function pfOrder(rows,k,direction){
  return [...rows].sort((a,b)=>{
@@ -4232,7 +4262,7 @@ function renderProfile(){
  const what=pfSort==='name'?'Name':pfFields[pfSort][0]+(pfSort==='p'?' / 100 g':pfSort==='d'?' / 100 kcal':'');
  $('pfStatus').textContent=what+(pfDirection===1?' ↑':' ↓')+' · '+g.ids.length+' Lebensmittel';
  $('pfHelp').textContent='Je '+m+' g'+(pfEco||pfFull?' · Umweltwerte aus AGRIBALYSE 3.2, Frankreich':'')+' · Spaltentitel zum Sortieren antippen.';
- $('pfMore').textContent=pfFull?'Kurzvergleich':'Alle Werte';
+ $('pfMore').textContent=pfFull?'Weniger Werte':'Alle Werte';
  $('pfMore').setAttribute('aria-expanded',String(pfFull));
  markup('pfMatrix',`<table class="pfTable ${pfFull?'isFull':'isBrief'} ${pfEco?'isEnv':''}" aria-label="${g.label}, jeweils ${m} g, ${pfEco?'Umweltwirkungen':'Protein, Preise und Umwelt'}">
  <thead><tr>${['name',...fields].map(pfHead).join('')}</tr></thead>
@@ -4293,7 +4323,7 @@ function renderPfPair(){
  const basis=pfEco?'AGRIBALYSE 3.2, Frankreich · Wasser nach regionaler Knappheit gewichtet.':'Zutatenpreise je Portion, geschätzt oder selbst eingetragen.';
  markup('pfDelta',`<p><b>${b.name}</b> statt ${a.name} · je ${m} g</p><div class="pfChanges">${changes}</div>
  <p class="fine">${basis}${pfEco&&caution?' Die Umweltdaten sind hier besonders unsicher.':''}</p>
- <details class="fold"><summary>${pfEco?'Weitere Umweltwerte':'Eiweißqualität und Umweltwert'}</summary>
+ <details open class="fold"><summary>${pfEco?'Weitere Umweltwerte':'Eiweißqualität und Umweltwert'}</summary>
  <div class="pfChanges">${deltas(more)}</div><p>${message}${hasEF?' Der Vergleich gilt nur für die gewichtete Summe aus 16 Wirkungen. Klima und Wasser können einzeln anders abschneiden.':''}${caution&&!pfEco?' † Die Umweltdaten sind hier besonders unsicher.':''}</p>
  <p class="fine">Änderung gegenüber „Bisher“. ${pfEco?'':'AAS vergleicht das Aminosäuremuster mit einem Referenzmuster. <a href="#mix">Was ist mit der Verdaulichkeit?</a> '}AGRIBALYSE 3.2 · Frankreich${differentPrep}</p></details>`)
 }
@@ -4332,7 +4362,7 @@ $('pfReverse').onclick=()=>{
 function changePfView(env){
  pfEco=env;
  if(!pfColumns().includes(pfSort)){
-  pfSort=pfFull?'ef':env?'carbon':'protein';pfDirection=pfSort==='protein'?-1:1;
+  pfSort=env?(pfFull?'ef':'carbon'):(pfFull?'p':'protein');pfDirection=pfSort==='protein'?-1:1;
  }
  renderProfile()
 }
@@ -4393,7 +4423,7 @@ function applyTransfer(id){
  else if(id==='tausch')loadPair('swap',a,m,b,m,false);
  else if(id==='portionen'){
   $('portionFirst').value=a;$('pfTo').value=b;$('pfMass').value=m;
-  pfFull=false;pfEco=mode==='umwelt';pfSort=pfEco?'carbon':'protein';pfDirection=pfEco?1:-1;
+  pfFull=true;pfEco=mode==='umwelt';pfSort=pfEco?'carbon':'protein';pfDirection=pfEco?1:-1;
   renderProfile();
  }else if(id==='vergleich'){
   const group=Object.values(portionGroups).find(g=>g.ids.includes(a));
@@ -4830,12 +4860,13 @@ function draw(n){
    [a,b].filter(r=>r.c!=null&&find(r.id).proxy).map(r=>r.name+' als Näherung über '+find(r.id).proxy+'.').join(' ')+'</p>'+twoCols(a,b,['c']),false);
  }else if(n===40){
   const k=select('key','Je Handvoll',metrics('protein b cost e s ef'),'protein');
-  const a=rows.slice().sort((a,b)=>['cost','e','s','ef'].includes(k)?a[k]-b[k]:b[k]-a[k]);
+  const a=pfOrder(rows,k,['cost','e','s','ef'].includes(k)?1:-1);
   q.pins??=[];a.sort((a,b)=>Number(q.pins.includes(b.id))-Number(q.pins.includes(a.id)));
   portions(a[0],a[1],k==='ef','Beide Portionen vergleichen');
   answer=brief([a[0],a[1]],[k]);
   out=grid(cells(a,r=>stat(point(r),value(r[k],k),`<button data-vpin="${r.id}" aria-pressed="${q.pins.includes(r.id)}">${q.pins.includes(r.id)?'✓ Lösen':'+ Fixieren'}</button>`)));
   why='Die nicht fixierten Sorten sind nach '+dims[k][0]+(['cost','e','s','ef'].includes(k)?' aufsteigend':' absteigend')+' sortiert.';
+  if(k==='s'&&a.some(r=>r.s==null))why+=' „k. A.“ steht hier für Natrium unter der Messgrenze. Diese Sorten erhalten keinen Salzrang.';
   more+=' Erdnüsse sind botanisch Hülsenfrüchte. '+(k==='ef'?env:k==='cost'?price:'');
  }else if(n===42){
   const goals={protein:'Viel Protein',cost:'Kleiner Preis',ef:'Niedriger EF-Wert',e:'Wenig Energie',d:'Viel Protein je 100 kcal'};
@@ -5020,7 +5051,7 @@ function open(){
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
  const visible=[5,6,7,11,12,21,33,42].includes(n);
  $('vxToggle').hidden=visible;
- toggle(visible||!!saved?.expanded);
+ toggle(visible||saved?.n!==n||saved.expanded!==false);
  display()
 }
 
@@ -5028,7 +5059,7 @@ markup('vxPick',cells(topics,([t,arr])=>`<optgroup label="${t}">${cells(arr,n=>`
 $('vxPick').onchange=e=>location.hash=url(+e.target.value);
 $('vxReset').onclick=()=>{delete cfg[active];if(active===33)window.foodBread?.(cfg,true);display()};
 $('graphTop').onclick=()=>{
- const first=$('vxFilters').querySelector('.vxPrimary select,.vxPrimary input')||$('vxFilters').querySelector('select,input,[data-vpick][aria-pressed=true]');
+ const first=$('vxFilters').querySelector('.vxPrimary :is(select:not(.foodProxy),input,button[aria-pressed=true])')||$('vxFilters').querySelector('select:not(.foodProxy),input,button[aria-pressed=true]');
  (first||$('vxToggle')).focus({preventScroll:true});
  window.scrollTo(0,0);
 };
@@ -5093,7 +5124,7 @@ $('vxResult').onclick=e=>{
 };
 function toggle(open){
  $('vxToggle').setAttribute('aria-expanded',String(open));
- $('vxToggle').textContent=open?'Einstellungen schließen −':'Auswahl und Einstellungen ＋';
+ $('vxToggle').textContent=open?'Einstellungen ausblenden −':'Auswahl und Einstellungen ＋';
 }
 $('vxToggle').onclick=()=>toggle($('vxToggle').getAttribute('aria-expanded')!=='true');
 
@@ -5158,7 +5189,7 @@ const weightPage=(()=>{
   [150,38205,38192,'Tomaten und Brokkoli · roh']
  ];
  const measures=['Drink','Snack','Bread','Side','Fiber'],savings={};
- let manual=false,expanded=false;
+ let manual=false,expanded=true;
  const factor=()=>+$('wdFactor').value;
  const readNumber=el=>el.value===''||!el.validity.valid||!Number.isFinite(+el.value*3650)||+el.value<0?null:+el.value;
  const kcalText=n=>n===0?'0':Math.abs(n)<.5?'&lt; 1':F(Math.abs(n),0);

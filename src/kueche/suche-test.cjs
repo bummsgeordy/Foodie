@@ -61,6 +61,10 @@ for(const r of recipes){
  assert.equal(recipe.isBasedOn,r.evidence.url);
  if(recipe.isBasedOn)assert(all('a').some(a=>a.href===recipe.isBasedOn),r.id);
  const facts=Object.fromEntries(all('.readingFacts dt').map(dt=>[text(dt),text(dt.nextElementSibling)]));
+ if(['hafer','linsenpaprika'].includes(r.id)){
+  assert.match(facts.Salz,/^Teil/);
+  assert.match(text(d.querySelector('#kb-saltNote')),/Natrium.+Bestimmungsgrenze/);
+ }
  const expected={'@type':'NutritionInformation'};
  for(const [name,key] of Object.entries({Energie:'calories',Eiweiß:'proteinContent',Kohlenhydrate:'carbohydrateContent',Fett:'fatContent',
   'Gesättigte Fette':'saturatedFatContent',Zucker:'sugarContent',Ballaststoffe:'fiberContent'})){

@@ -12,10 +12,11 @@ if(!['http:','https:'].includes(base.protocol)||base.username||base.password||ba
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
-const raw=read('foodie.in').replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
+const materia=require('./src/materia/daten.cjs');
+const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
 const answers=['einstieg','vergleich','grafiken','gesundheit'];
 const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join('\n');
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css');
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
@@ -58,7 +59,9 @@ ${read('src/antwort/titel.js')}
  if(fallback)fallback.replaceWith(frameTemplate.content);
  else document.body.replaceChildren(frameTemplate.content);
  startupPhase=3;
+${materia.quelle().rechner}
 ${script}
+${read('src/auswahl.js')}
  startupPhase=8;
  upgradeLinks(document.body);
  navigationReady=true;
@@ -160,7 +163,7 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
-  copy.querySelectorAll('[hidden],.rememberBox,dialog,script').forEach(n=>n.remove());
+  copy.querySelectorAll('[hidden],.rememberBox,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
   for(const button of copy.querySelectorAll('#profiles button')){
    const tag=document.createElement('span');

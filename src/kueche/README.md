@@ -5,6 +5,10 @@
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
+## Lokale Berechnung mit Materia
+
+Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Bezugsmenge je 100 g oder je 100 ml. Die Stammdaten der zusätzlichen Produkte und Rezepte bleiben in Foodie. Kosten und Klimafaktoren folgen weiter ihren eigenen Einheiten. Bei Natrium unter der Messgrenze bleibt der Salzbeitrag dieser Zutat offen. Die Bilanz zeigt die Teilsumme mit Grund. Die Sortierung ordnet unvollständige Werte am Ende ein und der Tagesplan erhält keinen scheinbar vollständigen Wert.
+
 ## Rezeptadressen und Google
 
 - Jedes Grundrezept hat eine stabile Adresse aus [adressen.json](adressen.json), etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Die Rezept-ID bleibt für bisherige Links und den Kochmodus erhalten. Bei einem neuen Namen die Adresse beibehalten. Mengen oder Etikettenwerte können als Fragment hinter der Adresse stehen. Persönliche Änderungen erhalten keinen eigenen Sitemap-Eintrag.
@@ -22,8 +26,8 @@ Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Un
 
 ## Finden, einkaufen und weiterkochen
 
-- Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Auf kleinen Bildschirmen können häufige Filter direkt über der Liste zu- und abgeschaltet werden. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende. „Alle Rezepte“ stellt beim Rückweg aus einem Rezept Filter, Sortierung und Leseposition wieder her.
-- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Zeitplan, Varianten, Zutaten, Bilanz und Anleitung. Über dem Zeitplan kannst du die Anzeige zwischen Nährwerten, Kosten und Klima wechseln. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
+- Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Alle Filter und die Sortierung sind direkt sichtbar. Die Trefferzahl führt zur Liste. Wer die Filter einklappt, behält auf kleinen Bildschirmen eine Schnellauswahl. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende. „Alle Rezepte“ stellt beim Rückweg aus einem Rezept Filter, Sortierung und Leseposition wieder her.
+- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Zeitplan, Varianten, Zutaten, Bilanz und Anleitung. Über dem Zeitplan kannst du direkt zwischen acht Nährwerten, Kosten und Klima wechseln. Die kompakte Auswahl bleibt auch beim Scrollen erreichbar. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
 - Der Kochmodus zeigt zuerst Zutaten und Anleitung. Ein Schritt kann auch ohne Timer beginnen. Der Timer zählt nur die dafür vorgesehene Zeit. Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
 
 ### Zutaten nach Zubereitung und Einkauf

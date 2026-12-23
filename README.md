@@ -148,16 +148,21 @@ Für 97 BLS-Lebensmittel werden 38 Nährwertfelder je Zeile geprüft, darunter e
 | Dokument | Inhalt |
 |---|---|
 | [Lebensmittel und Einzelnachweise](LEBENSMITTEL.md) | Alle 119 Positionen nach Gruppen, mit BLS-Code oder Produktlink, ifeu-Tabelle und Zeilennummer |
+| [Gemeinsame Rechenbasis](src/materia/DATEN.md) | Materia-Version, Auswahl der 97 BLS-Lebensmittel, Messgrenzen, Abgleich und Aktualisierung |
 | [Methodik und Annahmen](METHODIK.md) | Formeln, Einheiten, vollständige Rechenbeispiele, Ersatzwerte, fehlende Daten, Grenzen |
 | [Quellen und Belege](QUELLEN.md) | Welche Quelle stützt welche Aussage? Was bleibt bei Ernährung, Lieferketten und Sozialstandards offen? |
 | [Daten im CSV-Format](daten.csv) · [Direktdownload](https://raw.githubusercontent.com/bummsgeordy/Foodie/main/daten.csv) | Ausgangswerte, Quellen, Zuordnung und Beispielportionen für eigene Auswertungen |
 | [Prüfung und Pflege](METHODIK.md#pflege) | Daten aktualisieren, Änderungen prüfen und veröffentlichen |
 
-**Prüfen** · Im Projektverzeichnis kontrolliert `python3 pruefen.py` Daten und Register. `node test.cjs` führt zusätzlich die JavaScript-Rechentests aus. Beide Prüfungen laufen ohne Pakete oder Netzzugriff.
+**Prüfen** · Im Projektverzeichnis kontrolliert `python3 pruefen.py` Daten und Register. `node test.cjs` führt zusätzlich die JavaScript-Rechentests aus. Beide Prüfungen verwenden Node ab Version 24 und laufen ohne zusätzliche Pakete oder Netzzugriff.
 
 ## Website neu erzeugen
 
 Die gemeinsame Vorlage liegt unter `foodie.in`. Im Ordner `orientierung/` liegen Einführungen, Kapitelzuordnung, Navigation und Gestaltung. Die Rezeptbeispiele verwenden die bestehenden Daten und Preise. Die Bilddateien liegen unter `bilder/`. Inhalte und Rechner stehen auch in `erweiterung.js`, die Wege in `wege.json`. Zum Bauen mit Node 24 oder neuer `npm ci`, dann `npm run build` und `npm test` ausführen. Die Produktionsadresse kommt aus [CNAME](CNAME). Bei einem Domainwechsel auch die Links in der Dokumentation aktualisieren, das Register mit `python3 pruefen.py --schreiben` erneuern und die Website neu bauen. Für separate Testversionen kann `FOODIE_URL` eine abweichende Basisadresse vorgeben. GitHub Pages veröffentlicht die fertigen Dateien aus main ohne Serverlogik. Das Paket enthält keine Laufzeitbibliothek von Drittanbietern.
+
+Die Rechenbasis [Materia](src/materia/DATEN.md) liegt als geprüfter Auszug im Projekt. Der normale Build funktioniert unabhängig vom Nährstoffatlas. Ein neuer Stand erfordert einen bewussten Import und einen Abgleich von Daten, Einheiten und Rechenregeln. Die fachliche Prüfung der gemeinsamen Fassung steht noch aus.
+
+Für die Bedienung gilt auch bei Erweiterungen, dass Standardtexte, Voreinstellungen und kurze Vergleiche sofort zugänglich sind. Längere Zutatenlisten lassen sich durchsuchen. Ergänzende Belege und Rechendetails können eingeklappt bleiben. Die [Auswahlhilfen](src/auswahl.js) verwenden die vorhandenen Formularwerte.
 
 ## Zugriff und Datenschutz
 

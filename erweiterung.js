@@ -80,7 +80,7 @@ const inputFx=(id,title,v,min,max,step=1)=>`<label>${title}<input type="number" 
 const ix=id=>+$(id).value;
 const money=x=>F(x,2)+' €', fmt=x=>F(x,Number.isInteger(x)?0:1);
 const nameFx=([id,m])=>`${fmt(m)} ${find(id).unit} ${find(id).n}`;
-const totalFx=(list,k)=>list.some(([id])=>find(id)[k]==null&&k!=='cost')?null:list.reduce((s,[id,m])=>s+m*(k==='cost'?rateOf(id)/1000:find(id)[k]/100),0);
+const totalFx=(list,k)=>list.some(([id,m])=>m>0&&find(id)[k]==null&&k!=='cost')?null:list.reduce((s,[id,m])=>s+(m===0?0:k==='cost'?m*rateOf(id)/1000:Materia.contribution(m,find(id)[k])),0);
 const foodLine=l=>l.map(nameFx).join(' · ');
 const stats=l=>['e','p','b','cost'].map((k,i)=>{let v=totalFx(l,k);return v==null?'offen':F(v,[0,1,1,2][i])+[' kcal',' g Eiweiß',' g Ballaststoffe',' €'][i]}).join(' · ');
 const matrix=(headers,rows)=>`<div class="fxScroll" tabindex="0" role="region" aria-label="Vergleichstabelle"><table class="fxTable"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((x,i)=>i?`<td data-label="${headers[i]}">${x}</td>`:`<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -130,7 +130,7 @@ ${outFx('fxPlates')}
  $('sceneArt').hidden=!chosen.includes(plate[0]);
  const cards=items=>grid(items.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<strong class="fxResult">${stats(l)} · Schätzpreis</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`]));
  if(chosen.length){
-  $('fxPlates').innerHTML=cards(chosen.slice(0,3))+(chosen.length>3?`<details><summary>Weitere Ideen (${chosen.length-3})</summary>${cards(chosen.slice(3))}</details>`:'');
+  $('fxPlates').innerHTML=cards(chosen.slice(0,3))+(chosen.length>3?`<details open><summary>Weitere Ideen (${chosen.length-3})</summary>${cards(chosen.slice(3))}</details>`:'');
  }else{
   const blocked=conditions.map((name,i)=>({name,i})).filter(({i})=>checked[i]&&available.every(row=>!supports(row)[i]));
   $('fxPlates').innerHTML=`<div class="fxNotice"><p>Für „${scenes[s]}“ fehlt eine Idee mit ${blocked.map(o=>'„'+o.name+'“').join(' und ')}. Ändere einen Filter oder wähle eine andere Situation.</p><div class="fxControls">${blocked.map(({name,i})=>`<button data-remove-filter="${i}">„${name}“ entfernen</button>`).join('')}</div></div>`;
@@ -144,14 +144,14 @@ $('fxPlates').onclick=e=>{
 $('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
 const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
 // Der kurze Blick und die vollständige Tabelle greifen auf dieselben Zellen zu.
-const expandedComparisons=new Set();
+const expandedComparisons=new Set(['mixValues','quickValues','exchangeValues','dayValues']);
 document.addEventListener('click',event=>{
  const button=event.target.closest('button[data-values]');
  if(!button)return;
  const box=button.closest('.limitValues');
  const expanded=button.getAttribute('aria-expanded')!=='true';
  button.setAttribute('aria-expanded',String(expanded));
- button.textContent=expanded?'Kurzvergleich':'Alle Werte';
+ button.textContent=expanded?'Weniger Werte':'Alle Werte';
  const key=button.dataset.values;
  if(key)expanded?expandedComparisons.add(key):expandedComparisons.delete(key);
  const scroller=box.querySelector('.flow,.scroll');
@@ -164,7 +164,7 @@ function fxCompare(a,b,keys,id,basis="Je Portion",focus=['p','b','cost']){
  const expanded=expandedComparisons.has(id);
  const visible=keys.filter(k=>focus.includes(k));
  const quick=visible.length>=2?visible:keys.slice(0,3);
- return `<div class="limitValues"><div class="readBar"><strong>${basis}</strong><button type="button" class="moreValues" data-values="${id}" aria-controls="${id}" aria-expanded="${expanded}">${expanded?'Kurzvergleich':'Alle Werte'}</button></div><div class="fxRows" id="${id}"><div><b>Wert</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
+ return `<div class="limitValues"><div class="readBar"><strong>${basis}</strong><button type="button" class="moreValues" data-values="${id}" aria-controls="${id}" aria-expanded="${expanded}">${expanded?'Weniger Werte':'Alle Werte'}</button></div><div class="fxRows" id="${id}"><div><b>Wert</b><b>Bisher</b><b>Variante</b><b>Änderung</b></div>${keys.map(k=>{
  const [title,u,d]=unitFx[k], x=a[k],y=b[k], valid=x!=null&&y!=null,delta=valid?+(y-x).toFixed(d):0;
  const tone=delta?'fxDifference':'';
  const cell=n=>n==null?'offen':n>0&&n<.5*10**-d?'&lt; '+F(10**-d,d):F(n,d);
@@ -366,8 +366,7 @@ function quickDraw(){
 }
 function chooseQuick(i){
  quickIndex=i;
- $('quickDetails').open=false;
- $('quickRecipe').open=false;
+ // Beim Wechsel des Beispiels die vom Leser gewählte Ansicht beibehalten.
  quickDraw();
 }
 $('mealChoices').onclick=e=>{if(e.target.dataset.choice!=null)chooseQuick(+e.target.dataset.choice)};
@@ -450,38 +449,49 @@ const prActivities=[
  ['Meist im Sitzen',1.4],['Sitzen und Gehen',1.6],
  ['Viel auf den Beinen',1.8],['Schwere Arbeit',2.1]
 ];
-function dailyEnergy(w,age,sport){
- const male=ix('fxSex')===0;
- const rest=(.047*w+(male?1.009:0)-.01452*age+3.21)*239;
- const base=prActivities[ix('fxActivity')][1],pal=base+(sport===2 ? .3 : 0);
- const total=Math.round(rest*pal/10)*10;
- return `<div class="prAnswer prKcal"><span>${sport===1?'Alltag ohne Training':'Energie pro Tag'}</span>
- <strong id="prDaily">ca. ${F(total,0)} kcal</strong>
- <small>In Ruhe ${F(rest,0)} kcal × <span id="prPal">PAL ${F(pal,1)}</span></small></div>`;
+const prBounds={age:[19,110],cm:[120,230],kg:[30,300]};
+function dailyEnergy(profile){
+ const {age,cm,kg,sex,activity,training}=profile;
+ if(!Object.entries(prBounds).every(([key,[lo,hi]])=>Number.isFinite(profile[key])&&profile[key]>=lo&&profile[key]<=hi))return null;
+ if(!Number.isInteger(age)||![0,1].includes(sex)||!Number.isInteger(activity)||!prActivities[activity]||![0,1,2].includes(training))return null;
+ const result=Materia.calculate(Materia.normalized(profile,'foodie'));
+ if(result.ok)return result;
+ // Materia 0.8.0 unterstützt einen kleineren technischen Eingabebereich.
+ // Nur für bisher gültige Randfälle bleibt der alte Foodie-Rechenweg erhalten.
+ if(age<=95&&cm>=130&&cm<=220&&kg>=35&&kg<=220)return null;
+ const rest=(.047*kg+(sex===0?1.009:0)-.01452*age+3.21)*239;
+ const raw=rest*(prActivities[activity][1]+(training===2 ? .3 : 0));
+ return {rest,raw,kcal:Math.round(raw/10)*10,scope:training===1?'Alltag ohne Training':'Tagesmodell',foodie:true};
+}
+function energyAnswer({rest,raw,kcal,scope}){
+ return `<div class="prAnswer prKcal"><span>${scope==='Tagesmodell'?'Energie pro Tag':scope}</span>
+ <strong id="prDaily">ca. ${F(kcal,0)} kcal</strong>
+ <small>In Ruhe ${F(rest,0)} kcal × <span id="prPal">PAL ${F(raw/rest,1)}</span></small></div>`;
 }
 function compareProtein(w,age){
- const older=age>=65;
- const scale=(name,caption,from,to=from,prefer=false)=>{
+ const rates=Materia.protein(1,age),amounts=w?Materia.protein(w,age):null;
+ const scale=(name,caption,from,amount,to=from,prefer=false)=>{
   const left=from/1.8*100,width=(to-from)/1.8*100;
-  const grams=w?`<b>${F(w*from,0)}${from===to?'':'–'+F(w*to,0)} g</b>`:'';
+  const grams=w?`<b>${F(amount,0)}${from===to?'':'–'+F(w*to,0)} g</b>`:'';
   return `<div class="prLine${prefer?' prPreferred':''}"><div><span>${name}</span>${grams}</div><small>${caption}</small><div class="prTrack" aria-hidden="true"><i style="left:${left}%;width:${width}%"></i></div></div>`;
  };
  return `<section class="prComparison" aria-labelledby="prCompareTitle"><h2 id="prCompareTitle">Empfehlungen aus Deutschland, Europa und USA vergleichen</h2>
   <p>${w?`Für ${fmt(w)} kg Körpergewicht, jeweils pro Tag.`:'Allgemeine Werte pro Kilogramm und Tag. Bei Übergewicht hängt die passende Bezugsgröße von der individuellen Situation ab.'} Deutschland und Europa nennen Referenzwerte. Die USA geben eine Spanne für die Planung der Ernährung an.</p>
   <div class="prScales">`+
-  scale('Deutschland · DGE',older?'Schätzwert ab 65 Jahren · 1,0 g/kg':'Empfohlene Zufuhr · 0,8 g/kg',older?1:.8)+
-  scale('Europa · EFSA','Referenzwert für Erwachsene · 0,83 g/kg',.83)+
-  scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,1.6,true)+
+  scale('Deutschland · DGE',(rates.type==='est'?'Schätzwert ab 65 Jahren':'Empfohlene Zufuhr')+' · '+F(rates.dge,1)+' g/kg',rates.dge,amounts?.dge)+
+  scale('Europa · EFSA','Referenzwert für Erwachsene · '+F(rates.efsa,2)+' g/kg',rates.efsa,amounts?.efsa)+
+  scale('USA · Ernährungsleitlinien','Planungsziel 2025–2030 · 1,2–1,6 g/kg',1.2,w*1.2,1.6,true)+
   `</div><p class="prOpinion"><b>Meine persönliche Orientierung</b><br>Ich bevorzuge für die Planung die US-Spanne. Was für dich passt, hängt unter anderem von deinem Energiebedarf, deinem Training und deiner Gesundheit ab. Das obere Ende ist kein Pflichtziel.</p>
   <small>Alle Skalen beginnen bei null. Der Punkt zeigt einen Einzelwert, die Linie einen Bereich. Die DGE sieht für gesunde Erwachsene keinen belegten allgemeinen Zusatznutzen einer dauerhaft höheren Eiweißzufuhr.</small>
   <p class="fine">${link(external.protein[1],'DGE')} · ${link(external.efsa[1],'EFSA')} · ${link(external.us[1],'USA, S. 3')} · ${link(external.position[1],'Einordnung der DGE')}</p></section>`;
 }
-function proteinBoard({w,age,sport,lo,hi,caption,insight,normal}){
+function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
  const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
   sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
  return `<div class="prReadout"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
-  ${dailyEnergy(w,age,sport)}</div>
+  ${energyAnswer(energy)}</div>
+  ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
   ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
    <span>Auf drei Mahlzeiten verteilt wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>. Du kannst die Mengen auch anders verteilen.</span>
    <button type="button" class="link" data-meal-protein="${Math.round(lo/3)}">Was liefert ${Math.round(lo/3)} g Eiweiß? →</button>
@@ -518,9 +528,9 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   <h2>Deine Angaben</h2>
   <p>Ändere die Beispielwerte. Deine Angaben bleiben im Browser.</p>
   <div class="fxFields">
-   ${inputFx('fxAge','Alter (J.)',40,19,110)}
-   ${inputFx('fxHeight','Größe (cm)',175,120,230)}
-   ${inputFx('fxMass','Gewicht (kg)',70,30,300,0.1)}
+   ${inputFx('fxAge','Alter (J.)',40,...prBounds.age)}
+   ${inputFx('fxHeight','Größe (cm)',175,...prBounds.cm)}
+   ${inputFx('fxMass','Gewicht (kg)',70,...prBounds.kg,0.1)}
   </div>
   <div class="prSettings">
    ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
@@ -539,18 +549,23 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  <p>Auch in Ruhe brauchst du Energie, etwa für Herzschlag und Atmung. Der <a href="${external.energyPal[1]}">Rechenweg der DGE</a> verwendet dafür Gewicht, Alter und Geschlecht. Die Größe hilft hier, das Gewicht für den Eiweißvergleich einzuordnen.</p>
  <p>Für Frauen rechnet Foodie mit (0,047 × Gewicht in kg − 0,01452 × Alter in Jahren + 3,21) × 239. Bei Männern kommen innerhalb der Klammer 1,009 hinzu.</p>
  <p>Für den Tag multipliziert Foodie den Ruheverbrauch mit dem Aktivitätsfaktor und rundet erst am Ende auf zehn Kilokalorien. Als Beispiele dienen Büroarbeit mit wenig Bewegung (1,4), zeitweises Stehen und Gehen (1,6), überwiegend gehende und stehende Tätigkeiten (1,8) und körperlich schwere Arbeit (2,1). Muskeln, Arbeitswege und Trainingsbelastung können den Verbrauch verändern. Der Wert ist eine grobe Orientierung.</p>
- <small>Energieformel und Aktivitätsfaktoren geprüft am 20.12.2026 · ${link(external.energyPal[1],'DGE · Fragen 6 bis 9')}</small>
+ <small>Energieformel und Aktivitätsfaktoren geprüft am 23.12.2026 · ${link(external.energyPal[1],'DGE · Fragen 6 bis 9')}</small>
 </details>
 <p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],()=>{
  const kcal=ix('proteinEnergyRange'),grams=kcal*.15/4;
  $('prEnergy').textContent=F(kcal,0)+' kcal';
  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
- const a=ix('fxAge'),h=ix('fxHeight')/100,w=ix('fxMass'),goal=ix('fxGoal'),sport=ix('fxTraining'),bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h),target=$('fxProtein');
+ const target=$('fxProtein');
  const msg=t=>target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p></div>`;
  if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
- if(['fxAge','fxHeight','fxMass'].some(id=>!$(id).value||!$(id).validity.valid))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
+ const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
+ if(![a,cm,w].every(Number.isFinite))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
+ // Den Optionswert lesen. Beim Training lautet die Reihenfolge 0, 2, 1.
+ const [sex,activity,sport,goal]=['fxSex','fxActivity','fxTraining','fxGoal'].map(id=>$(id).value.trim()?ix(id):NaN);
+ if(![0,1].includes(sex)||!prActivities[activity]||![0,1,2].includes(sport)||![0,1,2,3].includes(goal))return msg('Wähle Geschlecht, Alltagsaktivität, Sport und Ziel aus.');
+ const h=cm/100,bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h);
  if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
- let ref=w,r=a>=65?1:.8,lo=r*w,hi=lo,how='',coef=F(r,1);
+ let ref=w,lo,hi,how='',coef;
  if(goal===3){
  if(bmi<25)return msg('Diese Rechenhilfe ist für Erwachsene mit Übergewicht oder Adipositas unter ärztlich begleiteter Adipositastherapie ausgelegt.');
  ref=adj;lo=Math.max(60,ref);hi=Math.max(60,1.5*ref);coef='1,0–1,5';
@@ -563,12 +578,18 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab. '+link(external.sport[1],'DGE · Protein im Sport');
  }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
- else if(bmi>=25){ref=22*h*h;hi=lo=r*ref;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
+ else if(bmi>=25){ref=22*h*h;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
  else how=goal===2?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
+ const energy=dailyEnergy({age:a,cm,kg:w,sex,activity,training:sport});
+ if(!energy)return msg('Für diese Angaben konnte der Energiebedarf nicht berechnet werden. Prüfe bitte die Auswahl.');
+ if(lo===undefined){
+  lo=hi=Materia.protein(ref,a).dge;
+  coef=F(Materia.protein(1,a).dge,1);
+ }
  const basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
  const caption=`${basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
- target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25});
+ target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
 // Nur beim bewussten Übernehmen fließt der gerundete Wert in den laufenden
 // Vergleich. Weder der Wert noch persönliche Angaben gehören in den Link.
@@ -646,7 +667,15 @@ pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche Energie, Nährstoffe u
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
  $('fxDays').innerHTML=fxCompare(...sums,keys,'dayValues','Je Tag',['e','p','cost'])+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
- days.map(d=>{const missing=d.slice(1).flat().filter(([id])=>keys.some(k=>k!=='cost'&&find(id)[k]==null));return missing.length?`<p class="fine">${d[0]} · Lücken bei ${[...new Set(missing.map(([id])=>find(id).n))].join(', ')}. Nur vollständige Nährstoffsummen werden gezeigt.</p>`:''}).join('');
+ days.map(d=>{
+  const items=d.slice(1).flat().filter(([,m])=>m>0);
+  const missing=items.filter(([id])=>keys.some(k=>k!=='cost'&&find(id)[k]==null));
+  if(!missing.length)return '';
+  const limited=items.some(([id])=>find(id).flags?.s==='unquantified-sodium');
+  const salt=items.filter(([id])=>find(id).s!=null);
+  const note=limited?' Bei Natrium unter der Messgrenze bleibt der Salzbeitrag offen.'+(salt.length?' Teilsumme der bekannten Salzwerte · '+F(totalFx(salt,'s'),2)+' g.':''):'';
+  return `<p class="fine">${d[0]} · Lücken bei ${[...new Set(missing.map(([id])=>find(id).n))].join(', ')}.${note} Die Tabelle vergleicht nur vollständige Summen.</p>`;
+ }).join('');
 });
 const weekSets=[
  [['Haferbrei mit Apfel',[[37914,70],[38581,200],[38147,150],[38559,20]]],['Linsenreis',[[37919,90],[38575,70],[38211,120],[46102,150],[38746,10]]],['Pellkartoffeln und Erbsen',[[38587,320],[38557,120],[38285,135],[38746,10]]],['Brot mit Erdnussmus',[[38110,70],[38559,15]]]],
@@ -677,7 +706,7 @@ pageFx('wirkung','Was bringt eine mediterrane Ernährung bei KHK?','Zur mediterr
 <figure id="heartStudy"><h2>Wie viele Menschen waren in sieben Jahren betroffen?</h2>${heartBars}
 <figcaption>Jeder Balken steht für eine Gruppe. Der farbige Teil zeigt den Anteil der Menschen mit mindestens einem Ereignis.</figcaption></figure>
 <p>In der mediterranen Gruppe waren rund fünf Menschen weniger je 100 betroffen. Gezählt wurden beispielsweise Herzinfarkte und Schlaganfälle durch einen Gefäßverschluss.</p>
-<details><summary>Was wurde untersucht und wie sicher ist das Ergebnis?</summary>
+<details open><summary>Was wurde untersucht und wie sicher ist das Ergebnis?</summary>
 <p>Der Zufall entschied, welche Ernährung die 1.002 Teilnehmenden empfohlen bekamen. Beide Gruppen erhielten Ernährungsberatung. Zum Studienergebnis zählten Herzinfarkt, ischämischer Schlaganfall, eine periphere arterielle Verschlusskrankheit, ein Eingriff zur Wiederherstellung der Durchblutung oder Tod durch eine Herz-Kreislauf-Erkrankung.</p>
 <p>Die beobachteten Anteile unterscheiden sich um 4,9 Prozentpunkte. Bezogen auf die fettarme Gruppe sind das rund 22 % weniger. Beide Zahlen beschreiben denselben Unterschied. Die Studie verglich außerdem, wie häufig ein erstes Ereignis im Zeitverlauf bei den bis dahin nicht Betroffenen eintrat. Je nach statistischer Anpassung lag dieses Verhältnis (Hazard Ratio) zwischen 0,719 (95-%-Konfidenzintervall 0,541 bis 0,957) und 0,753 (0,568 bis 0,998).</p>
 <p>Die <a href="${external.cordio[1]}">CORDIOPREV-Studie</a> stammt aus einem Zentrum in Spanien. Rund 83 % waren Männer. Sie verglich ganze Ernährungsweisen bei bestehender KHK. Der Vorteil lässt sich weder einer Zutat zuordnen noch als persönliches Risiko vorhersagen. Zu den Geldgebern gehörten öffentliche Stellen und Stiftungen aus dem Olivenölbereich.</p></details>
@@ -690,7 +719,7 @@ pageFx('wirkung','Was bringt eine mediterrane Ernährung bei KHK?','Zur mediterr
 <div class="ci" aria-hidden="true"><i></i></div><div class="ticks" aria-hidden="true"><span>−6</span><span>−4</span><span>−2</span><span>0</span></div>
 <figcaption>Die Linie zeigt das 95-%-Konfidenzintervall von −5,2 bis −3,2 mmHg. Es beschreibt die Unsicherheit des Mittelwerts. Bei einzelnen Menschen kann die Wirkung anders ausfallen.</figcaption></figure>
 <p>Die 34 randomisierten Studien mit 3.230 Teilnehmenden dauerten mindestens vier Wochen. Der Unterschied zwischen den Gruppen entsprach im Mittel etwa 4,4 g Salz pro Tag, geschätzt aus der Natriumausscheidung im Urin. Diese Menge ist kein Tagesziel.</p>
-<details><summary>Welche Rolle spielt der Ausgangsblutdruck?</summary>
+<details open><summary>Welche Rolle spielt der Ausgangsblutdruck?</summary>
 <p>In der <a href="${external.salt[1]}">Cochrane-Übersicht</a> lag der obere Wert mit weniger Salz im Mittel um folgende Beträge niedriger als mit der üblichen Menge.</p>
 <ul><li>Bei Bluthochdruck um 5,4 mmHg (95-%-Konfidenzintervall 4,2 bis 6,6)</li><li>Bei normalem Blutdruck um 2,4 mmHg (1,3 bis 3,6)</li></ul>
 <p>Das sind Mittelwerte aus verschiedenen Studiengruppen. Die tatsächliche Salzreduktion war nicht überall gleich. Untersucht wurde hier der Blutdruck. Wie viele Herzinfarkte vermieden wurden, lässt sich daraus nicht ablesen.</p></details>

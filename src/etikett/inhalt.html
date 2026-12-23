@@ -17,26 +17,29 @@
    </div>
    <div id="etResult" role="status" aria-atomic="true"></div>
    <div class="et-controls">
-    <label>Nährwert<select id="etKey"></select></label>
     <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
+    <button id="etBasis" type="button" aria-pressed="false"></button>
    </div>
    <div id="etCustom" hidden>
-    <div class="et-basis"><label>Auf der Packung<select id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></label>
+    <div class="et-basis"><div><label for="etCustomUnit">Auf der Packung</label><select data-choice="Auf der Packung" id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></div>
     <button type="button" id="etClear">Eingaben löschen</button></div>
+    <label for="etKey">Nährwert eingeben</label><select data-choice="Nährwert eingeben" id="etKey"></select>
     <p id="etPrompt"></p>
     <div id="etEntries"></div>
     <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
    </div>
-   <button id="etBasis" type="button" aria-pressed="false"></button>
-
    <p id="etHint"></p>
    <div id="etFollow"></div>
-   <details id="etFull"><summary>Nährwerttabelle und Rechenweg</summary><div id="etTable"></div></details>
-   <details id="etProof"><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
+   <div id="etFull">
+    <h3>Nährwerte im Vergleich</h3>
+    <p class="et-quiet" id="etTableHint">Wähle einen Nährwert in der Tabelle, um den Unterschied oben zu sehen.</p>
+    <div id="etTable"></div>
+   </div>
    <div id="etTransfer">
-    <label><span id="etDish"></span><select id="etVariant"></select></label>
+    <label for="etVariant" id="etDish"></label><select id="etVariant" data-choice="Produkt für das Rezept"></select>
     <a id="etCook" class="et-action"></a>
    </div>
+   <details id="etProof" open><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
   </div>
   <div class="et-guide" id="etikettLesen">
    <h2>So lese ich die Packung</h2>
@@ -48,7 +51,7 @@
     <li><strong>Auf die eigene Portion umrechnen</strong>
     <p>Gebt ihr 30&nbsp;ml Sauce in die Pfanne und teilt das Gericht zu zweit, rechne mit 15&nbsp;ml pro Person.</p></li>
    </ol>
-   <details class="et-mix"><summary>Gleiche Zutatenliste, anderes Müsli?</summary>
+   <details class="et-mix" open><summary>Gleiche Zutatenliste, anderes Müsli?</summary>
     <p>In beiden Müslis stehen Haferflocken, Sonnenblumenkerne und Rosinen in derselben Reihenfolge. Die Haferflocken könnten dabei 70 oder nur 40&nbsp;% ausmachen.</p>
     <figure>
      <div class="et-mixbar"><span style="flex:70">70</span><span style="flex:20">20</span><span style="flex:10">10</span></div>

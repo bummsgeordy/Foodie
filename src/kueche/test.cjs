@@ -121,13 +121,15 @@ for(let w of [320,375,390,720,768,981,1280]){
  const result=await cycle(w);console.log(w,JSON.stringify(result));assert.deepEqual(result.bad,[]);assert.deepEqual(result.clipped,[]);
 }
 const tap=async sel=>{await p.locator(sel).first().tap();await pause(45)};
+const choose=(sel,value)=>tap(sel+' + .foodChoices [data-option="'+value+'"]');
 const check=async(sel,re)=>assert.match(await p.locator(sel).first().innerText(),re,sel);
 const width=async sel=>assert(await p.locator(sel).evaluate(e=>e.scrollWidth<=e.clientWidth+1),sel);
 for(const w of [320,390,1024]){
  await size(w,w<360?735:844);
  await go('alltag-etikett.html');
  await tap('a[href$="#etikettVergleich"]');
- await check('#etResult',/2,54 g/);await p.fill('#etAmount','10');await check('#etResult',/0,92 g/);
+ await check('#etResult',/2,54 g/);await tap('#etTable [data-et-key=sodium]');await check('#etResult',/Natrium/);
+ await tap('#etTable [data-et-key=salt]');await p.fill('#etAmount','10');await check('#etResult',/0,92 g/);
  await tap('#etCook');
  assert.equal(p.url(),recipeURL('sesam')+'#light/10');
  await check('#kochbuch h1',/Sesam/);await check('#kb-result',/kcal/);
@@ -137,11 +139,17 @@ for(const w of [320,390,1024]){
  await check('#kb-result',/1,86 g/);
  await tap('#kb-node-tofu');await width('#kb-sheet');await p.fill('[data-q="tofu-0"]','480');await tap('#kb-save');
  await tap('#kb-metric [data-metric="protein"]');await check('#kb-result',/37,8 g/);
- await tap('#kb-edit');await p.selectOption('#kb-period','day');await p.fill('#kb-limit','80');await p.fill('#kb-other','42');await tap('#kb-save');
+ await tap('#kb-edit');await choose('#kb-period','day');await p.fill('#kb-limit','80');await p.fill('#kb-other','42');await tap('#kb-save');
  await check('#kb-result',/79,8 g/);
  await tap('[data-mode="price"]');
  await check('#kb-result',/€/);
- await tap('#kb-all');await width('#kb-sheet');await tap('#kb-extra summary');await p.selectOption('#kb-food','37935');await tap('#kb-add');await check('#kb-quantities',/Zutat entfernen/);await tap('#kb-quantities [data-remove]');await tap('#kb-pricesHost summary');
+ await tap('#kb-all');await width('#kb-sheet');assert(await p.locator('#kb-food').isVisible());
+ await p.fill('#kb-extra .foodLookup input','Tofu');
+ assert(await p.locator('#kb-add').isDisabled());
+ await tap('#kb-extra .foodHits [data-hit="37935"]');
+ assert.equal(await p.locator('#kb-food').inputValue(),'37935');
+ assert(await p.locator('#kb-add').isEnabled());
+ await tap('#kb-add');await check('#kb-quantities',/Zutat entfernen/);await tap('#kb-quantities [data-remove]');assert(await p.locator('#kb-pricesHost').evaluate(e=>e.open));
  await p.fill('[data-kbprice="37935"]','20');await check('#kb-delta',/€/);await tap('#kb-save');
  await tap('[data-mode="co2"]');await check('#kb-result',/Teil/);await tap('#kb-try');await check('#kb-contents',/Unterschied/);await tap('#kb-cancel');
  const step=n=>'#kb-timeline [data-index="'+n+'"]';
@@ -174,19 +182,23 @@ for(const w of [320,390,1024]){
 }
 // Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
 await size(320,800);await go('alltag-kochbuch.html');
+assert(await p.locator('#kb-filters').isVisible());
+await choose('#kb-time','20');await choose('#kb-type','Frühstück');
+assert.equal(await p.inputValue('#kb-type'),'Frühstück');
+await tap('#kb-clear');await tap('#kb-filterToggle');
 for(const key of ['time','type'])await tap('#kb-quick [data-choice-filter="'+key+'"]');
-await p.selectOption('#kb-sort','time');
+await choose('#kb-sort','time');
 const times=await p.locator('.kbCard small:first-child').evaluateAll(all=>all.map(e=>parseInt(e.textContent,10)));
 assert(times.length>1&&times.every(t=>t<=20));
 assert.deepEqual(times,times.slice().sort((a,b)=>a-b));
 assert.equal(await p.inputValue('#kb-type'),'Frühstück');
 await tap('#kb-filterToggle');await tap('#kb-clear');await tap('#kb-filterToggle');
-await p.selectOption('#kb-sort','price');
+await choose('#kb-sort','price');
 const prices=await p.locator('.kbCard small:last-child').evaluateAll(all=>all.map(e=>parseFloat(e.textContent.replace(',','.'))));
 assert.equal(prices.length,34);assert(prices.every(Number.isFinite));
 assert.deepEqual(prices,prices.slice().sort((a,b)=>a-b));
 // Auch eine andere Sortierung ändert die Vorgabe im Rezept nicht.
-await p.selectOption('#kb-sort','protein');
+await choose('#kb-sort','protein');
 const topOf=locator=>locator.evaluate(el=>el.getBoundingClientRect().top);
 const listCard=p.locator('#kb-list .kbCard').nth(10);
 await listCard.evaluate(el=>el.scrollIntoView({block:'center'}));await pause();
@@ -198,6 +210,8 @@ assert.equal(await p.inputValue('#kb-sort'),'protein');
 assert(Math.abs(await topOf(listCard)-listTop)<4,'Leseposition beim Zurückkehren');
 await go('alltag-kochbuch.html#sesam');
 assert.equal(p.url(),recipeURL('sesam'));
+assert.equal(await p.locator('#kb-fastMetrics [data-metric]').count(),8);
+await tap('#kb-fastMetrics [data-metric="protein"]');await check('#kb-scope',/Eiweiß/);
 const sauceCard=p.locator('#kb-node-sauce');
 await sauceCard.evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-203));await pause();
 const sauceTop=await topOf(sauceCard);
@@ -270,9 +284,13 @@ const options=await p.evaluate(views=>{
 },views);
 console.log('Varianten',options.tested);assert.deepEqual(options.errors,[]);
 await go('alltag-kochbuch.html');
-await tap('#kb-filterToggle');await tap('[data-device="Airfryer"]');
+await tap('[data-device="Airfryer"]');
 assert.equal(await p.locator('.kbCard').count(),4);assert.equal(await p.locator('.kbCard .kbDevice').count(),4);
 await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),34);
+await go(recipePaths.hafer);
+await tap('#kb-fastMetrics [data-metric="salt"]');
+await check('#kb-result',/Teil/);await check('#kb-result',/Natrium/);
+assert.equal(await p.locator('#kb-edit').isVisible(),false);
 await go('alltag-kochbuch.html#sesam');
 const swap=async id=>{await tap('[data-choice="'+id+'"]');await tap('#kb-save')};
 await tap('#kb-metric [data-metric="protein"]');await tap('[data-choice="38867"]');

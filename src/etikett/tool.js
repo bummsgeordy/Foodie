@@ -150,7 +150,9 @@
   const cells=rows.map(key=>{
    const entries=result(key,q);
    if(custom()&&k!==key&&!entries.some(Boolean))return '';
-   return `<tr${key===k?' class="et-chosen"':''}><th scope="row">${names[key]||keys[key][0]}</th>${entries.map(v=>'<td>'+show(v,key)+'</td>').join('')}</tr>`;
+   const name=names[key]||desc(key);
+   const title=custom()?name:`<button type="button" data-et-key="${key}" aria-pressed="${key===k}" aria-controls="etResult etFollow">${name}</button>`;
+   return `<tr${key===k?' class="et-chosen"':''}><th scope="row">${title}</th>${entries.map(v=>'<td>'+show(v,key)+'</td>').join('')}</tr>`;
   }).join('');
   $('etTable').innerHTML=`<table><thead><tr><th scope="col">Je ${basis}</th>${labels.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${cells}</tbody></table>
   <p>Wert je 100&nbsp;${s.unit} × ${fmt(q)} ÷ 100. Erst am Ende gerundet. „Offen“ bedeutet, dass hier keine Angabe vorliegt.</p>
@@ -196,6 +198,7 @@
   $('etAmount').value=s.amount;
   $('etKey').value=s.key;
   $('etCustom').hidden=!custom();
+  $('etTableHint').hidden=custom();
   $('etProof').hidden=custom();
   if(custom())manual();
   else{
@@ -208,7 +211,14 @@
   }
   drawResult();
  }
- if(window.matchMedia?.('(min-width:861px)').matches)root.querySelector('.et-mix').open=true;
+ // Die Tabelle zeigt gleichzeitig die Auswahl und die beiden Werte.
+ $('etTable').onclick=e=>{
+  const button=e.target.closest('[data-et-key]');
+  if(!button)return;
+  state().key=button.dataset.etKey;
+  choose();
+  $('etTable').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ };
  $('etKey').innerHTML=Object.keys(keys).map(k=>`<option value="${k}">${desc(k)}</option>`).join('');
  root.querySelectorAll('[data-et]').forEach(button=>button.onclick=()=>{
   active=Number(button.dataset.et);

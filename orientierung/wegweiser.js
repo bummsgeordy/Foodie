@@ -212,7 +212,18 @@ $('showAmounts').onclick=()=>{
  $('showAmounts').setAttribute('aria-pressed',String(enabled));
  $('showAmounts').textContent=enabled?'Werte ausblenden':'Werte anzeigen';
 };
+// Die Mengen sind im Alltag direkt vergleichbar. Rezepte und Verlauf
+// verwenden weiterhin dieselben Werte wie die übrigen Einkaufslisten.
+const peopleButtons=$('servingChoice');
+for(const option of $('portions').options){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=button.value=option.value;
+ button.onclick=()=>{$('portions').value=option.value;shopping()};
+ peopleButtons.append(button);
+}
 function shopping(){
+ for(const b of peopleButtons.children)b.setAttribute('aria-pressed',String(b.value===$('portions').value));
  const count=Number($('portions').value);
  const rows=amounts(dishes[selected],levels[ratio]);
  const t=levels[ratio],links=$('moreMeals').children;

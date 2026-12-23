@@ -2,24 +2,24 @@
 <div id="kb-preview" hidden aria-hidden="true"></div>
 @@ART
 <div id="kb-index">
-<p class="kbLead">Passe Zutaten an und koche Schritt für Schritt. Nährwerte und Preise sind Schätzungen pro Portion.</p>
+<p class="kbLead">Passe Zutaten an und koche Schritt für Schritt. Nährwerte und Preise sind Schätzungen pro Portion. <button type="button" class="link" id="kb-skip" aria-controls="kb-list">Zur Rezeptliste ↓</button></p>
 <div id="kb-resume" hidden></div>
-<div class="kbSearch"><input type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" id="kb-query" enterkeyhint="search"><button type="button" id="kb-filterToggle" aria-expanded="false" aria-controls="kb-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> <span>Filter</span></button></div>
+<div class="kbSearch"><input type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" id="kb-query" enterkeyhint="search"><button type="button" id="kb-filterToggle" aria-expanded="true" aria-controls="kb-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> <span>Filter</span></button></div>
 <div id="kb-quick" role="group" aria-label="Schnellauswahl">
  <button type="button" data-choice-filter="time" value="20">Bis 20 Min.</button>
  <button type="button" data-choice-filter="type" value="Frühstück">Frühstück</button>
  <button type="button" data-choice-filter="device" value="Airfryer">Airfryer</button>
 </div>
-<div class="kbFilter" id="kb-filters">
-<label>Mahlzeit<select id="kb-type"></select></label>
-<label>Gesamtzeit<select id="kb-time"><option value="">Beliebig</option><option value="10">Bis 10 Min.</option><option value="20">Bis 20 Min.</option><option value="30">Bis 30 Min.</option><option value="45">Bis 45 Min.</option><option value="60">Bis 60 Min.</option></select></label>
-<label>Schwerpunkt<select id="kb-focus"></select></label>
+<div class="kbFilter expanded" id="kb-filters">
+<div><label for="kb-type">Mahlzeit</label><select data-choice="Mahlzeit" id="kb-type"></select></div>
+<div><label for="kb-time">Maximale Dauer in Minuten</label><select data-choice="Maximale Dauer in Minuten" id="kb-time"><option value="">Alle</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="45">45</option><option value="60">60</option></select></div>
+<div><label for="kb-focus">Schwerpunkt</label><select data-choice="Schwerpunkt" id="kb-focus"></select></div>
 <div class="kbDeviceFilter"><span id="kb-deviceLabel">Rezepte mit diesem Küchengerät</span><div id="kb-device" role="group" aria-labelledby="kb-deviceLabel"></div></div>
 </div>
 <div id="kb-match" hidden><div id="kb-active" aria-label="Gewählte Filter"></div><button id="kb-clear" type="button">Alle löschen</button></div>
 <div class="kbOrder">
- <h2 id="kb-listHeading" aria-live="polite"></h2>
- <label><span>Reihenfolge</span><select id="kb-sort" aria-label="Rezepte sortieren"><option value="">Sortieren</option><option value="time">Kürzeste Zeit</option><option value="price">Günstig zuerst</option><option value="protein">Viel Eiweiß</option><option value="salt">Wenig Salz</option><option value="name">Name A–Z</option></select></label>
+ <h2 id="kb-listHeading" tabindex="-1" aria-live="polite"></h2>
+ <div><label for="kb-sort">Reihenfolge</label><select id="kb-sort" data-choice="Rezepte sortieren" aria-label="Rezepte sortieren"><option value="">Standard</option><option value="time">Kürzeste Zeit</option><option value="price">Günstig zuerst</option><option value="protein">Viel Eiweiß</option><option value="salt">Wenig Salz</option><option value="name">Name A–Z</option></select></div>
 </div>
 <div id="kb-list" role="region" aria-labelledby="kb-listHeading"></div>
 <div class="kbLinks"><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
@@ -50,6 +50,7 @@
    <button type="button" data-direct="co2">Klima</button>
   </div>
   <strong id="kb-scope"></strong><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
+ <div id="kb-fastMetrics" role="group" aria-label="Nährwert im Zeitplan"></div>
  <div id="kb-clock">
   <div class="kbPlanTitle"><h2 id="kb-planTitle" tabindex="-1">Zeitplan</h2><span id="kb-planUnit"></span><button id="kb-toText" type="button" aria-controls="kb-classic">Anleitung ↓</button></div>
   <p id="kb-whenHint"></p>
@@ -81,6 +82,7 @@
 <aside>
  <h2>Pro Portion <small>geschätzt</small></h2>
  <div id="kb-allFacts"></div>
+ <p id="kb-saltNote" class="hint" hidden></p>
  <p class="hint">„Teil“ bedeutet, dass Angaben fehlen. Ein Stern kennzeichnet Näherungen. Wähle einen Wert für die Aufschlüsselung.</p>
  <button type="button" id="kb-addDay">1 Portion zum Tagesplan hinzufügen →</button>
  <details id="kb-parts"><summary id="kb-breakTitle"></summary><div id="kb-breakdown"></div></details>

@@ -2,7 +2,7 @@
 
 [Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Dokumentationsstand 20. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
+Dokumentationsstand 23. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
 
 ## Vier verschiedene Fragen
 
@@ -188,6 +188,12 @@ Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen könn
 
 Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erstellt [build.cjs](build.cjs) aus der gemeinsamen Vorlage. Die Website benötigt keine Datenbank. Die Quellen der Rechner liegen in [erweiterung.js](erweiterung.js).
 
+### Gemeinsame Rechenbasis vom 23. Dezember 2026
+
+Foodie bindet Materia `0.8.0-local` mit dem Regelstand `2026-12-23-prototyp-r6` lokal ein. Die technische Prüfung umfasst den Abgleich von Formular und Lebensmitteldaten. Die fachliche Freigabe der gemeinsamen Fassung steht aus. Die [Dokumentation zum Import](src/materia/DATEN.md) nennt die Prüfsummen, 97 Lebensmittel aus dem [BLS 4.0 des MRI](https://blsdb.de/download) und die sieben übernommenen Werte. Alle übrigen Angaben, darunter Preise, Klima und die 22 Lebensmittel aus anderen Quellen, bleiben bei Foodie.
+
+Bei Haselnüssen, gekochten Kidneybohnen, Sonnenblumenkernen und Walnusskernen liegt Natrium unter der Nachweis- oder Bestimmungsgrenze. Der daraus berechnete Salzgehalt bleibt offen. Bei einer tatsächlich verwendeten Menge wird die Summe der bekannten Beiträge als Teilsumme ausgewiesen. Eine Zutat mit 0 g trägt nichts bei.
+
 ### Datenfelder
 
 | Feld in `foods` | Bedeutung |
@@ -204,11 +210,11 @@ Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erst
 
 ### Änderung prüfen
 
-1. Originalbeleg mit Version, Lebensmittelzustand, Packungsvariante und Einheit abgleichen. Im JSON-Array `const foods` die Zeile bearbeiten. IDs bestehender Lebensmittel erhalten, damit die Beispiele gültig bleiben. Produktquellen neu prüfen, wenn sich die Rezeptur ändert.
+1. Originalbeleg mit Version, Lebensmittelzustand, Packungsvariante und Einheit abgleichen. In `foodie.in` die Zuordnung im JSON-Array `const foods` prüfen. Die sieben gemeinsamen Werte stammen beim Erstellen aus dem versionierten [BLS-Auszug](src/materia/DATEN.md). Andere Angaben direkt in der Vorlage pflegen. IDs bestehender Lebensmittel erhalten, damit die Beispiele gültig bleiben. Produktquellen neu prüfen, wenn sich die Rezeptur ändert.
 2. Für Klimawerte in [pruefen.py](pruefen.py) die genaue Tabellenposition unter `FUNDSTELLEN` und die Referenzwerte unter `BELEGE` prüfen. Neue Annahmen unter `HINWEISE` und im Quellenverzeichnis ergänzen. Umweltstudien mit anderen Bilanzgrenzen oder Bezugsjahren getrennt ausweisen.
 3. Im Projektordner mit Python 3.9 oder neuer `python3 pruefen.py --schreiben` ausführen. Das erzeugt [LEBENSMITTEL.md](LEBENSMITTEL.md) und [daten.csv](daten.csv) neu. Die CSV nutzt UTF-8 mit BOM, Semikolon als Feldtrenner und Dezimalkomma. Diese beiden Dateien nicht von Hand pflegen.
-4. Mit `python3 pruefen.py` prüfen. Das Skript liest nur Text und JSON, führt kein JavaScript aus und benötigt keinen Internetzugang. Es prüft IDs, Basiswerte, BLS-Codes, Klimafaktoren, Tabellenzuordnung und Übereinstimmung von CSV und Register. Es rechnet die vier Rezepte separat nach. Es kontrolliert weder die Erreichbarkeit externer Seiten noch die inhaltliche Richtigkeit neuer Eingaben gegen die Originalquellen.
-5. Mit `node test.cjs` die eingebettete JavaScript-Logik prüfen. Die Tests verwenden einen vereinfachten DOM-Ersatz, kontrollieren u. a. Pareto-Gleichstände, fehlende Werte, alle Profile, Aminosäuremuster und Umrechnungen. Zusätzlich in einem Browser blättern und die Diagramme testen.
+4. Mit `python3 pruefen.py` prüfen. Das Skript liest die aufbereiteten Daten über `node src/materia/daten.cjs` und benötigt keinen Internetzugang. Es prüft IDs, Basiswerte, BLS-Codes, Klimafaktoren, Tabellenzuordnung und Übereinstimmung von CSV und Register. Es rechnet die vier Rezepte separat nach. Es kontrolliert weder die Erreichbarkeit externer Seiten noch die inhaltliche Richtigkeit neuer Eingaben gegen die Originalquellen.
+5. Mit `npm run build` neu bauen und mit `npm test` die Berechnung, die Oberfläche und die erzeugten Dateien prüfen. Die Tests verwenden einen vereinfachten DOM-Ersatz, kontrollieren u. a. Pareto-Gleichstände, fehlende Werte, alle Profile, Aminosäuremuster und Umrechnungen. Zusätzlich in einem Browser blättern und die Diagramme testen.
 6. Zusammenfassungen in README und Website, Standdatum, Produkttexte und Rechenbeispiele mitprüfen. Im Browser die Suche nach Cheddar, einen Vergleich bei 20 g Protein, eine Mahlzeit mit und ohne vollständige Klimadaten und den CSV-Export testen. Gemeinsam veröffentlichen und anschließend die [Live-Seite](https://foodie.engert.me/) öffnen.
 
 ### Kontrollwerte für die vier Beispiele
@@ -371,7 +377,13 @@ Die Tagesplanung kombiniert je drei Vorschläge für Frühstück, Mittag- und Ab
 
 Nach der [DGE](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) berechnet sich der Ruheenergieverbrauch für Frauen aus (0,047 × Gewicht in kg − 0,01452 × Alter in Jahren + 3,21) × 239 in kcal pro Tag. Für Männer kommen in der Klammer 1,009 dazu. Der Ruhewert wird vor dem Runden mit dem Aktivitätsfaktor 1,4, 1,6, 1,8 oder 2,1 multipliziert. Nur vier bis fünf Trainingseinheiten von 30 bis 60 Minuten pro Woche erhalten den DGE-Beispielzuschlag von 0,3. Über fünf Trainingsstunden wird der Alltagsverbrauch ohne Sport separat gekennzeichnet. Die voreingestellten 40 Jahre, 70 kg, 175 cm, männlich und überwiegend sitzend sind ein Rechenbeispiel. Die Größe dient der Gewichtseinordnung. Die Tagesenergie wird auf zehn kcal gerundet.
 
+Die Zuordnung der Eingaben in [erweiterung.js](erweiterung.js) berücksichtigt, dass Foodie und Atlas die Geschlechter unterschiedlich codieren. Das Trainingsbeispiel erhöht den Aktivitätsfaktor in Foodie einmal um 0,3. „Alltag ohne Training“ rechnet ohne Zuschlag. Der Atlas berücksichtigt Bewegung bereits in der Auswahl des Aktivitätsfaktors.
+
+Materia verarbeitet 19 bis 95 Jahre, 130 bis 220 cm und 35 bis 220 kg. Im bisherigen Foodie-Bereich von 19 bis 110 Jahren, 120 bis 230 cm und 30 bis 300 kg bleibt außerhalb dieser technischen Grenzen die bisherige Energieschätzung mit Hinweis am Ergebnis erhalten. Die Eingaben werden dabei unverändert verwendet. Die Schutzregeln von Foodie haben in beiden Fällen Vorrang. Die Grenzen des Formulars beschreiben den technischen Bereich der Eingabe. Über die Genauigkeit einer Schätzung im Einzelfall sagen sie nichts aus.
+
 ## Internationale Eiweißorientierung
+
+Die gemeinsame Funktion liefert die Vergleichswerte der [DGE/ÖGE](https://www.dge.de/wissenschaft/referenzwerte/protein/) und der [EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/2557). Die Auswahl des Bezugsgewichts, Ausschlüsse, die persönliche Orientierung, US-Vergleich und Einordnung bei Gewichtsabnahme, Sport oder Medikamenten liegen weiter bei Foodie.
 
 Für gesunde normalgewichtige Erwachsene im Alltag rechnet Foodie auf derselben Skala von 0 bis 1,8 g/kg täglich. Die Punkte stehen für DGE (0,8 g/kg von 19 bis 64, Schätzwert 1,0 ab 65) und EFSA (0,83). Das Band zeigt das US-Planungsziel (1,2 bis 1,6). Nur die Anzeige rundet auf ganze Gramm. Die Grafik stellt keine Schwellen für einen Mangel oder ein individuelles Optimum dar. Für besondere Situationen gelten die getrennten Rechenwege der Seite.
 

@@ -1,5 +1,6 @@
 """Prüft die Daten aus foodie.in und erzeugt das Register. Python 3.9+, offline."""
 import argparse
+import subprocess
 import csv
 import io
 import json
@@ -315,7 +316,8 @@ def preisdaten(html, foods):
 
 def lesen():
     html = (ROOT / "foodie.in").read_text(encoding="utf-8")
-    foods, _ = json.JSONDecoder().raw_decode(html.split("const foods = ", 1)[1])
+    # Dieselben statusgeprüften Werte wie in der Web-App und im Kochbuch.
+    foods = json.loads(subprocess.check_output(["node", "src/materia/daten.cjs"], cwd=ROOT))
     ids = {x["id"] for x in foods}
     pruefe(len(foods) == len(ids), "Doppelte Lebensmittel-ID")
     pruefe({x["id"] for x in foods if x["c"] is not None} == set(FUNDSTELLEN), "CO₂-Zuordnung fehlt oder ist veraltet")
@@ -403,6 +405,8 @@ def erzeugen(foods):
         if nr:
             counts["umwelt"] += 1
         notiz = "Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein" if i==6 else HINWEISE.get(i,"")
+        if x.get("flags", {}).get("s") == "unquantified-sodium":
+            notiz = (notiz + " Salz offen, da Natrium unter der Messgrenze liegt.").strip()
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,

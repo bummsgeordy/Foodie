@@ -2,6 +2,8 @@
 
 Der Seitenbau verwendet `build.cjs`. Leitfaden und Erklärungen stehen in `inhalt.html` und `hintergrund.html`. Styles und Bedienung sind auf `#etikettenTool` beschränkt. Der Einstieg `window.foodieEtikett(part)` öffnet beim direkten Aufruf einer Detailfrage den zugehörigen Text. Die Navigation und die Bildlaufposition verwaltet Foodie.
 
+Die Produkttabelle ist sofort sichtbar. Ihre Zeilenüberschriften wechseln den Nährwert für den Vergleich. Für eigene Angaben bleiben alle Eingabemöglichkeiten zur Auswahl. Die Erläuterung zur Zutatenreihenfolge und die verwendeten Zutaten sind auch auf kleinen Bildschirmen von Anfang an lesbar. Die ausführlichen Regeltexte stehen im Abschnitt „Regeln und Quellen“.
+
 ## Daten und Rechenweg
 
 In `paare.json` stehen die sechs Herstellerbeispiele je 100 g oder 100 ml. Das Kochbuch liest dieselbe Datei. Die Reihenfolge der Paare und Produkte bestimmt die Zuordnung zu den Rezepten und Kennungen in `tool.js` und `../kueche/build.cjs`. Bei einem Wechsel auch die erklärenden Texte und das Tofu-Beispiel abgleichen.

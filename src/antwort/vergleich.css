@@ -80,12 +80,11 @@
 #contentStart #portionen .qa .pfSwitch button{border:0;background:transparent;box-shadow:none;color:var(--muted);height:44px;border-radius:9px;border-bottom:3px solid transparent;padding:8px 13px;outline-offset:0;font-size:15px;white-space:nowrap;flex:auto;width:auto}
 #contentStart #portionen .qa .pfSwitch [aria-pressed=true]{color:var(--accent);border-color:var(--accent);box-shadow:none}
 #contentStart #portionen .qa .pfSwitch button:hover{background:#eff7f4}
-#contentStart .qaSheet{padding:0;margin:auto;max-height:92vh;max-height:92dvh;background:white;color:#1b2b34;width:min(470px,calc(100% - 24px));border:0;border-radius:17px;box-shadow:0 6px 26px #162c3826;overscroll-behavior:contain;overflow:auto}
-#contentStart .qaSheet::backdrop{background:#162b37a3}
-#contentStart .qaSheet form{margin:0;padding:16px;display:grid;grid-template-columns:100%;gap:13px}
-#contentStart .qaSheet form>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:17px;gap:6px;letter-spacing:-.02em}
-#contentStart .qaSheet form>div:first-child button{min-width:44px;min-height:44px;padding:0;font:400 25px/1 system-ui;background:white;color:#134c41}
-#contentStart .qaSheet .qaFields :is(.pickTop,.pfConfig){display:grid;grid-template-columns:100%;gap:12px;background:white;padding:2px 0 12px;margin:0 0 10px}
+#contentStart .qaSheet{margin:12px 0;padding:0 12px;border-radius:12px;background:#f4f7f8;min-width:0}
+#contentStart .qaSheet summary{cursor:pointer;min-height:44px;padding:12px 0;color:#15574f;font-weight:650}
+#contentStart .qaSheet[open]{padding-bottom:10px}
+#contentStart .qaAnswer{scroll-margin-top:calc(var(--top,110px) + 32px)}
+#contentStart .qaSheet .qaFields :is(.pickTop,.pfConfig){display:grid;grid-template-columns:100%;gap:12px;background:transparent;padding:2px 0 4px;margin:0 0 10px}
 #contentStart .qaSheet .pickTop label{display:block}
 #contentStart .qaSheet label{font-size:14px}
 #contentStart .qaSheet select{display:block;width:100%;max-width:100%;font-size:16px;min-height:44px;text-overflow:ellipsis}
@@ -108,7 +107,6 @@
  #contentStart .qa .pfSwitch{gap:6px}
  #contentStart .qa .pfSwitch button{flex:1}
  #contentStart .qaAsk{width:100%}
- #contentStart .qaSheet{margin:auto auto 0;border-radius:19px 19px 0 0;width:100%;max-width:100%;max-height:96dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media(max-width:371px){
  #contentStart .qa table{font-size:14px}
@@ -139,3 +137,11 @@
 }
 #foodieReading :is(.qaCtrl,.qaLinks,.qaWays .qaWay>span,.qa .pfSwitch){display:none}
 @media print{.qaLinks,.qaCtrl,.qaWays,.qaMore,.qaPairNote{display:none!important}}
+
+#contentStart .qa .qaLinks{display:flex;justify-content:flex-start}
+#contentStart .qaSheet .qaDone{background:transparent;color:#0b594a;border:0;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){
+ #contentStart .qaSheet .qaFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+ #contentStart .qaSheet .pfPair{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end}
+ #contentStart .qaSheet .pfPair label,#contentStart .qaSheet #pfReverse{grid-area:auto;transform:none;align-self:end}
+}

@@ -4,7 +4,7 @@ const {recipes,more}=/*DATEN*/;
 const $=id=>document.getElementById('kb-'+id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const foods={...Object.fromEntries(catalog.map(f=>[String(f.id),{name:f.n,unit:f.unit,protein:f.p,kcal:f.e,salt:f.s,fat:f.fat,carbs:f.kh,fiber:f.b,sat:f.f,sugar:f.sugar,co2:f.c,proxy:f.proxy,base:f.id}])),...more};
+const foods={...Object.fromEntries(catalog.map(f=>[String(f.id),{name:f.n,unit:f.unit,protein:f.p,kcal:f.e,salt:f.s,sodiumLimit:f.flags?.s==='unquantified-sodium',fat:f.fat,carbs:f.kh,fiber:f.b,sat:f.f,sugar:f.sugar,co2:f.c,proxy:f.proxy,base:f.id}])),...more};
 for(const food of Object.values(foods))if(food.base)food.co2=find(food.base).c;
 const rules={
  kcal:['Energie','kcal',550,'max'],protein:['Eiweiß','g',35,'min'],carbs:['Kohlenhydrate','g',55,'max'],fat:['Fett','g',20,'max'],
@@ -31,23 +31,31 @@ const dishKey=(rec,key)=>rec.find(n=>n.key===key);
 const defaultPrice=id=>foods[id].base?rateOf(foods[id].base):foods[id].price;
 const price=id=>overrides[id]??defaultPrice(id);
 const contribution=([id,m],k)=>{
+ if(m===0)return 0;
+ if(k==='salt'&&foods[id].sodiumLimit)return null;
  const value=k==='price'?price(id):foods[id][k];
  if(!Number.isFinite(value))return null;
- return value*m/(k==='price'?1000:k==='co2'?1:100);
+ if(k==='price')return value*m/1000;
+ if(k==='co2')return value*m;
+ return Materia.contribution(m,value);
 };
 function summarize(rows,k){
  let v=0,known=0,proxy=false;
- const gaps=new Set();
+ const gaps=new Set(),limits=new Set();
  for(const row of rows){
   const n=contribution(row,k);
-  if(n==null){gaps.add(titleOf(row));continue}
+  if(n==null){
+   gaps.add(titleOf(row));
+   if(k==='salt'&&foods[row[0]].sodiumLimit)limits.add(titleOf(row));
+   continue;
+  }
   v+=n;known++;
-  if(k==='co2'&&foods[row[0]].proxy)proxy=true;
+  if(k==='co2'&&row[1]>0&&foods[row[0]].proxy)proxy=true;
  }
  const incomplete=gaps.size>0;
  const value=known?v:null;
  const display=(incomplete&&known?'Teil · ':'')+label(value,k)+(proxy?'*':'');
- return {value,display,incomplete,gaps:[...gaps],proxy};
+ return {value,display,incomplete,gaps:[...gaps],proxy,limits:[...limits]};
 }
 function totals(rec,k){
  const rows={},results={};
@@ -58,12 +66,21 @@ function totals(rec,k){
  return results;
 }
 const current=k=>totals(recipe,k).bowl;
+const saltNote=sum=>sum.limits.length?'Der Salzbeitrag für '+sum.limits.join(', ')+' bleibt offen. Natrium liegt unter der Nachweis- oder Bestimmungsgrenze.':'';
+function explainGaps(sum){
+ const gaps=sum.gaps.filter(name=>!sum.limits.includes(name));
+ return [saltNote(sum),gaps.length?'Es fehlen Werte für '+gaps.join(', ')+'.':''].filter(Boolean).join(' ');
+}
 // Grundrezepte und geänderte Varianten immer pro Person rechnen. Lücken sind keine Nullwerte.
 function balancePortion(r){
  const portion={id:r.id,title:r.name,type:r.type,time:r.time};
  for(const k of ['protein','kcal','salt']){
   const sum=totals(r.nodes,k).bowl;
   portion[k]=sum.incomplete?null:sum.value;
+  if(k==='salt'&&sum.incomplete){
+   portion.saltPart=sum.value;
+   portion.saltNote=explainGaps(sum);
+  }
  }
  return portion;
 }
@@ -93,23 +110,27 @@ window.cookDirectory=recipes.map(r=>({
 }));
 window.recipeDescription=id=>recipes.find(r=>r.id===id)?.summary;
 window.cookTerms=recipes.map(r=>r.name).join(' ');
-for(const [id,heading,key] of [['type','Alle Mahlzeiten','type'],['focus','Alle Werte','focus']]){
+for(const [id,heading,key] of [['type','Alle','type'],['focus','Alle','focus']]){
  const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'de'));
  $(id).innerHTML=`<option value="">${heading}</option>`+choices.map(c=>`<option>${c}</option>`).join('');
 }
 let device='';
 const devices=[...new Set(recipes.flatMap(r=>r.devices))].sort((a,b)=>a.localeCompare(b,'de'));
-$('device').innerHTML=devices.map(name=>`<button type="button" data-device="${safe(name)}">${deviceIcon(name)}${name==='Airfryer'?'Airfryer (Heißluftfritteuse)':safe(name)}</button>`).join(' ');
+$('device').innerHTML=devices.map(name=>`<button type="button" data-device="${safe(name)}" ${name==='Airfryer'?'aria-label="Airfryer (Heißluftfritteuse)"':''}>${deviceIcon(name)}${safe(name)}</button>`).join(' ');
 $('device').onclick=e=>{
  const b=e.target.closest('button');
  if(!b)return;
  device=b.dataset.device===device?'':b.dataset.device;
  list();
 };
+$('skip').onclick=()=>window.foodReveal($('listHeading'));
 const filterToggle=$('filterToggle');
+function setFilters(open){
+ filterToggle.setAttribute('aria-expanded',String(open));
+ $('filters').classList.toggle('expanded',open);
+}
 filterToggle.onclick=()=>{
- const open=filterToggle.getAttribute('aria-expanded')!=='true';
- filterToggle.setAttribute('aria-expanded',String(open));$('filters').classList.toggle('expanded',open);
+ setFilters(filterToggle.getAttribute('aria-expanded')!=='true');
 };
 // Suchbegriffe, Schnellfilter und die vollständige Auswahl verwenden denselben Zustand.
 const filters=['query','type','focus','time'];
@@ -150,6 +171,7 @@ function list(){
   return `<button type="button" data-remove-filter="${key}" data-quick="${quick.has(key)}" aria-label="Filter entfernen · ${safe(label)}">${safe(label)} <span aria-hidden="true">×</span></button>`;
  }).join('');
  $('listHeading').textContent=$('match').hidden?'Alle '+recipes.length+' Rezepte':found.length===1?'1 Rezept':found.length+' Rezepte';
+ $('skip').textContent=$('listHeading').textContent+' ↓';
  const sort=$('sort').value;
  // Vergleichbare Grundrezepte. Preisänderungen in einem Einzelrezept bleiben dort.
  const rows=found.map(r=>{
@@ -249,8 +271,7 @@ window.cookVisit=(id,part)=>{
   if(saved?.fields){
    device=saved.device;
    for(const [key,value] of Object.entries(saved.fields))$(key).value=value;
-   filterToggle.setAttribute('aria-expanded',String(saved.expanded));
-   $('filters').classList.toggle('expanded',saved.expanded);
+   setFilters(saved.expanded!==false);
   }
   showCooking();list();return;
  }
@@ -342,12 +363,14 @@ function drawGoal(){
  for(const b of $('direct').querySelectorAll('[data-direct]'))b.setAttribute('aria-pressed',String(b.dataset.direct===metric));
  for(const b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.mode===(nutrition?'nutrition':metric)));
  $('metric').hidden=!nutrition;
- for(const b of $('metric').children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+ for(const group of [$('metric'),$('fastMetrics')]){
+  for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+ }
  $('reason').hidden=nutrition&&metric!=='sugar';
  $('reason').textContent=metric==='sugar'?'Hier zählt der gesamte Zucker, auch der aus Obst und Milch. Das Beispielziel ist frei gewählt. Die WHO-Empfehlung bezieht sich nur auf freie Zucker.':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'CO₂e fasst die Klimawirkung verschiedener Treibhausgase zusammen.';
  $('edit').hidden=sum.incomplete;
  if(sum.incomplete){
-  $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong></div><div class="ref">Je Portion · Es fehlen Werte für ${safe(sum.gaps.join(', '))}. Kein Zielvergleich möglich.</div>`;
+  $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong></div><div class="ref">Je Portion · ${safe(explainGaps(sum))} Kein Zielvergleich möglich.</div>`;
  }else{
  const stat=goalStatus(v,metric);
  $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong> je Portion</div>
@@ -461,6 +484,8 @@ function draw(){
  $('idea').hidden=!$('idea').textContent;
  $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
+ $('saltNote').textContent=saltNote(current('salt'));
+ $('saltNote').hidden=!$('saltNote').textContent;
  $('breakTitle').textContent=rules[metric][0]+' nach Zutat';
  const rows=recipe.flatMap(n=>n.add.map(row=>({name:titleOf(row),value:contribution(row,metric),step:n.title})));
  $('breakdown').innerHTML=rows.sort((a,b)=>(b.value??-1)-(a.value??-1))
@@ -488,8 +513,8 @@ function editGoal(){
  const g=goals[metric],u=rules[metric][1];
  openSheet('Mein Ziel für '+rules[metric][0],'Eigene Nährwertziele',`
  <p>Wähle einen Vergleichswert für alle Rezepte. Die Startwerte sind frei gewählte Beispiele. Deine Einstellungen bleiben bis zum Neuladen im Tab.</p>
- <label>Zeitraum<select id="kb-period"><option value="meal">Je Portion</option><option value="day" ${g.day?'selected':''}>Für den ganzen Tag</option></select></label>
- <div class="two"><label>Richtung<select id="kb-kind"><option value="max">Höchstens</option><option value="min" ${g.kind==='min'?'selected':''}>Mindestens</option></select></label>
+ <label for="kb-period">Zeitraum</label><select id="kb-period" data-choice="Zeitraum"><option value="meal">Je Portion</option><option value="day" ${g.day?'selected':''}>Für den ganzen Tag</option></select>
+ <div class="two"><div><label for="kb-kind">Richtung</label><select id="kb-kind" data-choice="Richtung"><option value="max">Höchstens</option><option value="min" ${g.kind==='min'?'selected':''}>Mindestens</option></select></div>
  <label>Ziel in ${u}<input id="kb-limit" type="number" step="any" min="0.01" max="100000" required inputmode="decimal" value="${g.limit}"></label></div>
  <label id="kb-otherField" ${g.day?'':'hidden'}>Übrige Mahlzeiten heute in ${u}<input id="kb-other" type="number" step="any" min="0" max="100000" required inputmode="decimal" value="${g.other}" ${g.day?'':'disabled'}></label>
  <p class="hint">Eine Portion zählt einmal. Die Anzahl der gekochten Portionen verändert dein Ziel nicht.</p>`,'Ziel übernehmen',()=>{
@@ -511,12 +536,12 @@ function editAmounts(key){
  const pop=item?`<div class="explain">${art(item.icon)}<p>${item.text}</p></div>`:'<p>Die Mengen gelten für alle Portionen zusammen. Eine Zutat kann in mehreren Schritten vorkommen.</p>';
  openSheet(item?.title||'Zutaten anpassen',(item?timeRange(windows[recipe.indexOf(item)])+' · ':'')+'Mengen für '+portions(),pop+`
  <div id="kb-quantities"></div><div id="kb-live" class="calculation"></div>
- <details id="kb-extra"><summary>Zutat hinzufügen</summary>
+ <details id="kb-extra" open><summary>Zutat hinzufügen</summary>
  <p class="hint">Nur die Rechnung ändert sich. Wähle eine passende Zutat und beachte ihre Zubereitung und mögliche Allergene.</p>
- <label>Im Schritt<select id="kb-where">${list.map(n=>`<option value="${n.key}" ${n.key===stage.key?'selected':''}>${n.title}</option>`).join('')}</select></label>
+ <div ${item?'hidden':''}><label for="kb-where">Im Schritt</label><select id="kb-where" ${item?'':'data-choice="Im Schritt"'}>${list.map(n=>`<option value="${n.key}" ${n.key===stage.key?'selected':''}>${n.title}</option>`).join('')}</select></div>
  <label>Zutat<select id="kb-food">${Object.keys(foods).sort((a,b)=>foods[a].name.localeCompare(foods[b].name,'de')).map(id=>`<option value="${id}">${safe(foods[id].name)} (${foods[id].unit})</option>`).join('')}</select></label>
  <button type="button" id="kb-add">Zur Zutatenliste hinzufügen</button></details>
- <details id="kb-pricesHost"><summary>Grundpreise im Rezept anpassen</summary><p class="hint">In Euro pro kg oder Liter. Das Feld leer lassen, um die Vorgabe zu verwenden.</p><div id="kb-prices"></div></details>
+ <details id="kb-pricesHost" ${metric==='price'?'open':''}><summary>Grundpreise im Rezept anpassen</summary><p class="hint">In Euro pro kg oder Liter. Das Feld leer lassen, um die Vorgabe zu verwenden.</p><div id="kb-prices"></div></details>
  <small>Veränderte Mengen können die Garzeit und die Konsistenz beeinflussen.</small>`,'Übernehmen',()=>{
   recipe=draft;overrides=localPrices;session.transfer='';return true;
  });
@@ -527,7 +552,7 @@ function editAmounts(key){
    ${n.add.map((row,j)=>{
     const [id,m,name,opts]=row,token=n.key+'-'+j,orig=dishKey(dish.nodes,n.key).add[j];
     const options=opts?.length?[orig[0],...opts]:[];
-    const choice=options.length?`<select aria-label="Variante für ${safe(name)}" data-alt="${token}">${options.map(o=>`<option value="${o}" ${o===id?'selected':''}>${safe(names[o]||foods[o].name)}</option>`).join('')}</select>`:'';
+    const choice=options.length?`<select id="kb-alt-${token}" aria-label="Variante für ${safe(name)}" data-choice="Variante für ${safe(name)}" data-alt="${token}">${options.map(o=>`<option value="${o}" ${o===id?'selected':''}>${safe(names[o]||foods[o].name)}</option>`).join('')}</select>`:'';
     const remove=row[4]?`<button type="button" data-remove="${token}">Zutat entfernen</button>`:'';
     return `${choice}<label class="quantity"><span>${safe(titleOf(row))}<small data-portionvalue="${token}"></small></span><input data-q="${token}" type="number" step="any" inputmode="decimal" min="0.001" max="60000" value="${+(m*serves).toFixed(6)}" required><span>${foods[id].unit}</span></label>${remove}`;
    }).join('')}`).join('');
@@ -542,7 +567,9 @@ function editAmounts(key){
   for(const sel of root.querySelectorAll('[data-alt]'))sel.onchange=()=>{
    const [a,i]=at(sel.dataset.alt);
    a[i][0]=sel.value;a[i][2]=names[sel.value]||foods[sel.value].name;
-   sel.nextElementSibling.firstElementChild.textContent=titleOf(a[i]);pricesForm();update();
+   const label=root.querySelector('[data-q="'+sel.dataset.alt+'"]').closest('label');
+   label.firstElementChild.firstChild.textContent=titleOf(a[i]);
+   pricesForm();update();
   };
   for(const btn of root.querySelectorAll('[data-remove]'))btn.onclick=()=>{
    const [a,i]=at(btn.dataset.remove);a.splice(i,1);rows();
@@ -574,14 +601,14 @@ function editAmounts(key){
   <p>${rules[metric][0]} der fertigen Portion <b>${v.display}</b></p>
   ${metric!=='price'?`<p>Kosten <b>${cost.display}</b></p>`:''}
   ${metric!=='co2'?`<p>Klima <b>${carbon.display}</b></p>`:''}
-  <small>${stat?goalText(metric):'Es fehlen Werte für '+safe(v.gaps.join(', '))}</small>`;
+  <small>${stat?goalText(metric):safe(explainGaps(v))}</small>`;
   for(const el of $('quantities').querySelectorAll('[data-from]'))el.textContent=vals[el.dataset.from].display;
  }
  $('add').onclick=()=>{
   const id=$('food').value,n=dishKey(draft,$('where').value);
   if(!list.includes(n))return;
   n.add.push([id,10/serves,foods[id].name,null,true]);
-  rows();$('extra').open=false;
+  rows();
   const field=$('quantities').querySelector('[data-q="'+n.key+'-'+(n.add.length-1)+'"]');
   field.focus();field.select();
  };
@@ -600,6 +627,9 @@ function switchFood(){
 $('minus').onclick=()=>{serves=Math.max(1,serves-1);draw()};
 $('plus').onclick=()=>{serves=Math.min(6,serves+1);draw()};
 $('metric').innerHTML=Object.entries(rules).filter(([k])=>!['co2','price'].includes(k)).map(([k,[name]])=>`<button type="button" data-metric="${k}">${name}</button>`).join('');
+// Am Anfang des Zeitplans direkt wählbar. Beim Scrollen bleibt die kompakte Auswahl oben.
+$('fastMetrics').innerHTML=$('metric').innerHTML;
+$('fastMetrics').onclick=e=>{if(e.target.dataset.metric)chooseValue(e.target.dataset.metric)};
 $('metric').onclick=e=>{if(e.target.dataset.metric){metric=e.target.dataset.metric;draw()}};
 $('allFacts').onclick=e=>{
  const b=e.target.closest('button');

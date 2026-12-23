@@ -99,3 +99,9 @@
  #main .swapJumps{display:flex;gap:0 16px}
  .planGrid #planKinds button{font-size:.9rem}
 }
+
+#main .directAmounts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+#main .directAmounts[hidden],#main .planSelect[hidden],#main #portions[hidden]{display:none}
+#main .directAmounts button{flex:1;min-width:34px;min-height:44px;background:white;color:#1b3d42;border:1px solid #becfcf;border-radius:9px;font-size:.95rem;padding:6px}
+#main #shortRecipes button{flex-basis:100%;text-align:left;padding:9px}
+#main .directAmounts button[aria-pressed=true]{color:white;background:#10594d;font-weight:650}

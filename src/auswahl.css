@@ -1,0 +1,91 @@
+/* Direkte Vergleiche. Die Beschriftung bleibt über der gesamten Auswahl. */
+body #contentStart select.foodProxy,
+body #contentStart .choiceField:has(>label[hidden]),
+body #contentStart .foodChoices[hidden]{display:none!important}
+#contentStart .choiceField{min-width:0;max-width:100%}
+#contentStart .choiceField>label{display:block;margin:0 0 5px}
+#contentStart .foodChoices{display:flex;flex-wrap:wrap;gap:5px;max-width:100%;min-width:0;align-items:stretch;margin:4px 0}
+#contentStart .foodChoices button[data-option]{
+ flex:1 1 auto;min-width:0;width:auto;max-width:100%;height:auto;min-height:42px;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:7px 10px;margin:0;border:1px solid #becfcf;border-radius:9px;
+ background:#fff;color:#294650;box-shadow:none;
+ font-family:inherit;font-size:.9rem;font-weight:500;line-height:1.26;
+ white-space:normal;overflow-wrap:anywhere;hyphens:auto;cursor:pointer
+}
+@media(hover:hover){
+ #contentStart .foodChoices button[data-option]:hover{border-color:#17685e;background:#f2f8f6}
+}
+#contentStart .foodChoices button[data-option][aria-pressed=true]{
+ color:#fff;background:#10594d;border-color:#10594d;font-weight:650
+}
+#contentStart .foodChoices button[data-option]:disabled{opacity:.55;cursor:default}
+#contentStart .foodChoices button[data-option]:focus-visible{outline:3px solid #2862ae;outline-offset:2px}
+#contentStart .foodChoices.foodNumbers button[data-option]{padding-inline:4px;min-width:30px;font-variant-numeric:tabular-nums}
+#contentStart .foodChoices.foodNumbers{gap:4px}
+#contentStart #bedarf .prSettings{grid-template-columns:100%;gap:9px;align-items:start}
+#contentStart #bedarf .prSettings .foodChoices button{flex-basis:40%}
+#contentStart #bedarf .prSettings .foodChoices:has(>button:nth-child(3):last-child) button{flex-basis:27%}
+#contentStart #vxFilters .choiceField:has([data-v="a"],[data-v="b"]){grid-column:1/-1}
+#contentStart #vxFilters .choiceField:has([data-v="m"]) button{padding-inline:7px}
+#contentStart .vxcontrols:has(#vxToggle[aria-expanded=false]) #vxFilters .choiceField:not(.vxPrimary){display:none}
+#contentStart #wdChecks .wdEdit .choiceField label.wdDays{display:block}
+#contentStart #fxProtein .choiceField,#contentStart .choiceField:has(#fxWeek){min-width:0}
+#contentStart .choiceField:has(#fxReplace),#contentStart .choiceField:has(#fxScene){grid-column:1/-1}
+#contentStart .choiceField:has(#fxReplace) button{flex:1 1 14em}
+#contentStart .choiceField:has(#giSelect) button{flex:1 1 11em}
+#contentStart .choiceField:has(#fxDay0,#fxDay1) button{flex:1 1 40%}
+@media(max-width:720px){
+ #contentStart .foodChoices button[data-option]{min-height:44px;padding-inline:8px;font-size:.875rem}
+ #contentStart #bedarf .choiceField:has(#fxTraining) button{font-size:.84rem;padding-inline:4px}
+ #contentStart .choiceField:has(#fxReplace) button{flex:1 1 44%}
+}
+#contentStart .qa .curveSwitch[aria-pressed=true]{background:var(--series);border-color:var(--series);color:white}
+#contentStart .qa .curveSwitch[aria-pressed=false]{border:1px dashed var(--series);color:var(--series)}
+#contentStart .qa .curveSwitch{padding:0;width:44px;flex-shrink:0}
+#contentStart #vergleich .targetControls{grid-template-columns:auto minmax(0,1fr);gap:10px}
+#contentStart #vergleich .targetControls #target{grid-column:2;grid-row:1;width:100%;margin:0}
+#contentStart #vergleich .targetControls .choiceField{grid-column:1/-1}
+#contentStart #vergleich .targetControls .domainLabel{font-size:.875rem}
+#contentStart #gerichte .dishSelectors{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#contentStart #gerichte .dishSelectors .choiceField:first-child{grid-column:1/-1}
+#contentStart #gerichte .dishSelectors .choiceField:first-child button{flex-basis:26%}
+@media(max-width:720px){
+ #contentStart #gerichte .dishSelectors{grid-template-columns:minmax(0,1fr)}
+ #contentStart #gerichte .dishSelectors .choiceField:first-child button{flex-basis:100%}
+ #contentStart #vergleich .targetControls .foodChoices button{flex-basis:44%}
+}
+#contentStart .foodEntry{min-width:0;max-width:100%;flex:1}
+#contentStart .foodEntry>label{margin-bottom:5px}
+#contentStart .foodLookup{display:grid;grid-template-columns:minmax(0,1fr) 44px;background:white;border-radius:10px;border:1px solid #becfcf;align-items:stretch}
+#contentStart .foodLookup:focus-within{outline:2px solid #2862ae;outline-offset:1px}
+#contentStart .foodLookup::after{content:'⌄';grid-column:2;grid-row:1;align-self:stretch;display:grid;place-items:center;pointer-events:none;border-left:1px solid #d5dfe0;color:#15574f;font-weight:650;font-size:19px;padding-bottom:7px}
+body #contentStart .foodLookup select,body #contentStart .foodLookup input[type=search]{
+ min-width:0;width:100%;max-width:100%;height:auto;min-height:44px;margin:0;
+ color:#152d39;border:0;border-radius:10px;padding:8px;font-size:16px;text-overflow:ellipsis;background:white;box-shadow:none
+}
+body #contentStart .foodLookup input[type=search]{grid-area:1/1}
+body #contentStart .foodLookup select{grid-area:1/2;opacity:0;cursor:pointer}
+#contentStart .foodLookup:has(select:focus-visible)::after{outline:2px solid #2862ae}
+#contentStart .foodHits{display:grid;gap:4px;padding-top:4px}
+#contentStart .foodHits[hidden]{display:none}
+#contentStart .foodHits button{white-space:normal;overflow-wrap:anywhere;min-height:44px;text-align:left;justify-content:flex-start;background:white;color:#16564b;padding:6px 9px;border:1px solid #c3d4d4;line-height:1.26}
+#contentStart #triplet .curveChoice:has(.foodHits:not([hidden])){align-items:flex-start}
+#contentStart .foodEntry label:empty{display:none}
+#contentStart .portionBlock:has(.foodEntry){align-items:start}
+@media(max-width:730px){#contentStart .portionBlock>.foodEntry{flex-basis:100%}}
+/* WebKit bezieht sonst die Länge der nativen Option in die Seitenbreite ein. */
+#contentStart .foodLookup{overflow:hidden}
+#contentStart #swapInputs .portionBlock .foodLookup input[type=search]{width:100%}
+#contentStart .foodLookup input[type=search]:not(:focus)::-webkit-search-cancel-button{display:none}
+@media(max-width:600px){
+ #contentStart #addMeal .foodEntry{flex:1 1 100%}
+ #contentStart #addMeal button.primary{width:100%}
+}
+
+body #contentStart .foodLookup input[type=search]{
+ padding-inline-start:31px;
+ background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23456165' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 8px center / 17px
+}
+#contentStart .foodHits .foodCancel{justify-content:center;text-align:center;border-color:transparent;text-decoration:underline}
+#contentStart #kb-add:disabled,#contentStart #addMeal button.primary:disabled{opacity:.55;cursor:default}

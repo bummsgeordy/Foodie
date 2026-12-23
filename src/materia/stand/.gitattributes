@@ -1,0 +1,4 @@
+# Prüfsummen gelten für die unveränderten Quellbytes mit LF.
+* text eol=lf
+# Die beiden originalen Module schließen mit einer Leerzeile ab.
+*.js whitespace=-blank-at-eof

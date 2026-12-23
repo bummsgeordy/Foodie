@@ -37,13 +37,14 @@ const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta
    await page.evaluate(()=>scrollTo(0,0));await shot(w+'-start');
    await page.locator('#etikettVergleich').evaluate(el=>el.scrollIntoView());
    await shot(w+'-tool');
+   assert(await visible('#etTable [data-et-key=salt]'));assert(await visible('#etLabels'));assert(await visible('.et-mix figure'));
    await check('#etResult',/2,54 g/);await check('#etResult',/1,38 g/);await check('#etResult',/1,16 g/);
    await check('#etFollow',/1\.014 mg/);assert.equal(await link(),'#kochbuch/sesam/light/15');
    await tap('#etBasis');await check('#etResult',/16,9 g/);assert(!(await visible('#etTransfer')));
    await page.fill('#etAmount','10,5');assert.equal(await link(),'#kochbuch/sesam/light/10.5');
    await page.selectOption('#etVariant','0');assert.equal(await link(),'#kochbuch/sesam/soy/10.5');
    await page.fill('#etAmount','-3');assert(!(await visible('#etTransfer')));
-   await tap('[data-et="1"]');await check('#etResult',/5 g/);await key('calcium');await check('#etResult',/240 mg/);assert.equal(await link(),'#kochbuch/hafer/plain/200');
+   await tap('[data-et="1"]');await check('#etResult',/5 g/);await tap('[data-et-key=calcium]');await check('#etResult',/240 mg/);assert.equal(await link(),'#kochbuch/hafer/plain/200');
    await tap('[data-et="2"]');await check('#etResult',/6,4 g/);assert.equal(await link(),'#kochbuch/snack/cream/200');
    await tap('[data-et="3"]');await key('sodium');await page.fill('#etRaw0','320');await key('salt');await check('#etResult',/0,8 g/);
    await page.fill('#etRaw1','0,5');await tap('[data-et-less="1"]');await page.fill('#etAmount','80');await check('#etResult',/< 0,4 g/);await check('#etResult',/0,64 g/);

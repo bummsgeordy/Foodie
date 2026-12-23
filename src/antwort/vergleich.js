@@ -1,5 +1,5 @@
 // Vom Ergebnis zu den Zutaten, zum zweiten Vergleich und zum Kochen.
-// Auch im Dialog bleiben die bisherigen Felder die einzige Quelle der Auswahl.
+// Auch in der offenen Auswahl bleiben die bisherigen Felder die einzige Quelle der Auswahl.
 // Damit gelten Zurück, Preisänderungen und direkte Links für beide Ansichten.
 (()=>{
  const glyph={
@@ -43,14 +43,14 @@
    </div>
    ${protein?`<div class="qaPlan">
      <a href="#bedarf">Eigenen Eiweißbedarf berechnen →</a>
-     <details><summary>Warum starten wir mit 19 g?</summary>
+     <details open><summary>Warum starten wir mit 19 g?</summary>
        Beispiel für einen gesunden Mann (40 Jahre, 70 kg, Normalgewicht).
        Der <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener noreferrer">DGE-Tageswert</a> von 0,8 g pro kg ergibt 56 g am Tag.
        Gleichmäßig auf drei Mahlzeiten verteilt wären das rund 19 g je Mahlzeit. Die Aufteilung ist frei wählbar.
      </details>
     </div>`:''}
    <div class="qaMain"><div class="qaAnswer" aria-live="polite"></div><div class="qaWays"></div></div>
-   <div class="qaLinks"><button type="button" data-setup aria-haspopup="dialog" aria-controls="qaSheet-${id}">Auswahl ändern</button></div>
+   <div class="qaLinks"></div>
    <small class="qaPairNote" hidden></small>`;
   root.querySelector('h1').after(panel);
   const pivot=root.querySelector('.otherBasis a');
@@ -74,18 +74,22 @@
    more.before(choice);
    container.remove();
   }
-  const sheet=document.createElement('dialog');
+  const sheet=document.createElement('details');
+  sheet.open=true;
   sheet.className='qaSheet';sheet.id='qaSheet-'+id;
-  sheet.setAttribute('aria-labelledby',sheet.id+'Title');
-  sheet.innerHTML=`<form method="dialog"><div><strong id="${sheet.id}Title">Lebensmittel auswählen</strong><button aria-label="Schließen">×</button></div><div class="qaFields"></div><button class="qaDone">Zum Ergebnis</button></form>`;
-  root.append(sheet);
+  sheet.innerHTML='<summary>Lebensmittel auswählen</summary><div class="qaFields"></div><button type="button" class="qaDone">Zum Ergebnis ↑</button>';
+  panel.querySelector('.qaMain').after(sheet);
   for(const sel of protein?['.pickTop','#triplet']:['.pfConfig','.pfPair']){
    const field=root.querySelector(sel);
    field.querySelectorAll('button').forEach(button=>button.type='button');
    sheet.querySelector('.qaFields').append(field);
   }
-  panel.querySelector('[data-setup]').onclick=()=>{sheet.showModal();sheet.scrollTop=0};
-  window.addEventListener('popstate',()=>{if(sheet.open)sheet.close()});
+  const result=panel.querySelector('.qaAnswer');
+  result.tabIndex=-1;
+  sheet.querySelector('.qaDone').onclick=()=>{
+   result.focus({preventScroll:true});
+   result.scrollIntoView({block:'start'});
+  };
   const related=document.createElement('div');
   related.className='qaMore';
   related.innerHTML='<h2>Weiter bei Foodie</h2>'+further;

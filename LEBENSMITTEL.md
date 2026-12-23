@@ -114,7 +114,7 @@
 | Kichererbsen, gekocht | [G770432](https://blsdb.de/food?foodId=42409) | 8,4 / 151 | – | – | Offen |
 | Kichererbsen, trocken | [G770400](https://blsdb.de/food?foodId=38579) | 18,6 / 317 | – | – | Offen |
 | Kidneybohnen, Dose | [H742902](https://blsdb.de/food?foodId=45370) | 8,5 / 128 | – | – | Offen. Nährwerte abgetropft |
-| Kidneybohnen, gekocht | [H742132](https://blsdb.de/food?foodId=40096) | 8,6 / 129 | – | – | Offen |
+| Kidneybohnen, gekocht | [H742132](https://blsdb.de/food?foodId=40096) | 8,6 / 129 | – | – | Offen. Salz offen, da Natrium unter der Messgrenze liegt. |
 | Kidneybohnen, trocken | [H742100](https://blsdb.de/food?foodId=38571) | 22,8 / 316 | – | – | Offen |
 | Linsen, Dose | [H730902](https://blsdb.de/food?foodId=46106) | 9,0 / 119 | [1-48](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,7 | – | Abtropfgewicht unklar. Nährwerte abgetropft |
 | Linsen, trocken | [H725100](https://blsdb.de/food?foodId=38575) | 23,4 / 323 | [1-46](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Passend |
@@ -150,13 +150,13 @@
 |---|---|---:|---|---|---|
 | Erdnussmus | [H110800](https://blsdb.de/food?foodId=38559) | 29,0 / 620 | [4-7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 2 | – | Erdnussbutter |
 | Erdnüsse, geröstet | [H110600](https://blsdb.de/food?foodId=38437) | 29,0 / 620 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier geröstete Kerne |
-| Haselnüsse | [H130100](https://blsdb.de/food?foodId=38221) | 16,2 / 667 | – | – | Offen |
+| Haselnüsse | [H130100](https://blsdb.de/food?foodId=38221) | 16,2 / 667 | – | – | Offen. Salz offen, da Natrium unter der Messgrenze liegt. |
 | Leinsamen | [H410100](https://blsdb.de/food?foodId=38230) | 22,3 / 470 | [1-45](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,4 | – | Passend |
 | Mandeln | [H210100](https://blsdb.de/food?foodId=38563) | 22,3 / 544 | – | – | Offen |
 | Pistazien | [H250100](https://blsdb.de/food?foodId=38565) | 20,8 / 599 | – | – | Offen |
 | Rapsöl | [Q180000](https://blsdb.de/food?foodId=38746) | 0,0 / 900 | [4-21](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 3,3 | [7-23](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Einwegglas |
-| Sonnenblumenkerne | [H430100](https://blsdb.de/food?foodId=38232) | 26,1 / 564 | [4-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 1,5 | [7-30](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
-| Walnusskerne | [H120100](https://blsdb.de/food?foodId=38435) | 16,1 / 721 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier nur Kerne |
+| Sonnenblumenkerne | [H430100](https://blsdb.de/food?foodId=38232) | 26,1 / 564 | [4-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 1,5 | [7-30](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend. Salz offen, da Natrium unter der Messgrenze liegt. |
+| Walnusskerne | [H120100](https://blsdb.de/food?foodId=38435) | 16,1 / 721 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier nur Kerne Salz offen, da Natrium unter der Messgrenze liegt. |
 
 <a name="gruppe-9"></a>
 

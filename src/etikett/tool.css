@@ -26,7 +26,14 @@
 #etikettenTool .et-tabs button{font-size:.89rem}
 #etikettenTool button[aria-pressed=true]:not(#etBasis){background:var(--food-link);border-color:var(--food-link);color:white}
 #etikettenTool button:hover{border-color:var(--food-link)}
-#etikettenTool :is(.et-controls,.et-values,#etEntries){display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+#etikettenTool :is(.et-controls,.et-values,#etEntries){display:grid;gap:10px}
+#etikettenTool .et-controls{grid-template-columns:minmax(0,8rem) minmax(0,1fr);align-items:end}
+#etikettenTool #etCustom .et-basis{flex-wrap:wrap}
+#etikettenTool #etPrompt{margin:12px 0 6px}
+#etikettenTool #etHint{margin-top:10px}
+#etikettenTool #etTable [data-et-key]{display:block;width:100%;padding:5px;text-align:left;border:0;background:transparent;overflow-wrap:anywhere;hyphens:auto;font-size:inherit;color:var(--food-link);text-decoration:underline;text-underline-offset:.18em}
+#etikettenTool #etTable [data-et-key][aria-pressed=true]{background:var(--food-link);color:white;text-decoration:none}
+#etikettenTool #etTable th:has(button){padding:2px 0}
 #etikettenTool :is(.et-controls,#etTransfer){margin-top:12px;min-width:0}
 #etikettenTool label{display:block;font-size:.93rem;line-height:1.4;margin:0;color:var(--food-ink);font-weight:590;min-width:0}
 #etikettenTool :is(input,select){display:block;font-size:1rem;width:100%;max-width:none;min-width:0;height:44px;padding:8px 10px;margin:5px 0 0;font-weight:450;line-height:1.35;color:var(--food-ink);border:1px solid var(--food-control);border-radius:8px;background-color:white}
@@ -86,7 +93,7 @@
  #etikettenTool #etResult{padding:10px 12px}
  #etikettenTool table{font-size:.86rem}
  #etikettenTool :is(th,td){padding:8px 4px}
- #etikettenTool .et-controls{grid-template-columns:minmax(0,1fr) 112px}
+
  #etikettenTool #etikettTabelle thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #etikettenTool #etikettTabelle :is(tr,td,tbody){display:block}
  #etikettenTool #etikettTabelle tr{margin-bottom:10px}
