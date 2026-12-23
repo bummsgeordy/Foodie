@@ -45,6 +45,14 @@ for(const path of pages){
  assert(Buffer.byteLength(raw,'utf8')<=125000,file+' · HTML zu groß');
  const w=new JSDOM(raw,{url:root+path}).window;
  const d=w.document;
+ const footer=d.querySelector('footer');
+ assert.equal(footer.querySelector('.footProjects a[data-live="autor"]').href,new URL(paths.autor,root).href,file);
+ assert.equal(footer.querySelectorAll('.footProjects a svg[aria-hidden="true"]').length,2,file);
+ assert(footer.querySelector('.footProjects a[href="https://engert.me/"]'),file);
+ assert(footer.querySelector('.footContact a[href="https://github.com/bummsgeordy/Foodie/issues"]'),file);
+ if(path===paths.autor)assert(d.querySelector('#autor h1 svg[aria-hidden="true"]'),file);
+ assert(!raw.includes('@@BOOK_'),file);
+ assert.doesNotMatch(footer.textContent,/@bummsgeordy|Konzept und Redaktion/,file);
  assert(Array.from(d.title).length<=60&&d.title.trim(),file+' · '+d.title);
  assert.equal(d.querySelectorAll('title:not(svg title)').length,1,file);
  for(const img of d.images)assert(img.alt.trim(),file+' · Bildbeschreibung fehlt für '+img.src);
@@ -443,6 +451,10 @@ assert.equal(guide.querySelectorAll('.door').length,4);
 for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
 assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
 assert.match($('autor').textContent,/Böden, Wasser und Klima/);
+assert($('autor').querySelector('.aboutHome[href="https://engert.me/"]'));
+assert($('autor').querySelector('.aboutFeedback a[href="https://github.com/bummsgeordy/Foodie/issues"]'));
+assert.match($('autor').textContent,/Codex/);
+assert.doesNotMatch($('autor').textContent,/@bummsgeordy/);
 // Auch ein direkter Link aus der Galerie beginnt mit der Erklärung zur Grafik.
 for(const [chapter,figure,section] of [['ernaehrung','makrobild','makro'],['umwelt','belagbild','wasser']]){
  go('#kapitel/'+chapter+'/'+figure,'einstieg');

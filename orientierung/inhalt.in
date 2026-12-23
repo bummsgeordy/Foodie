@@ -318,22 +318,29 @@
 <slot name="fachseiten"></slot>
 <footer>
 <div class="footerNav" role="navigation" aria-label="Seitennavigation"></div>
-<div class="footerInfo"><div>
-<strong>Direkt zum Beispiel</strong>
-<a href="#alltag/planen">Mahlzeiten planen</a>
-<a data-live="einstieg/wissen">Fragen aus dem Alltag</a>
-<a data-live="einstieg/ausprobieren">Schneller Vergleich</a>
-<a data-live="atlas">Lebensmitteldaten</a>
-</div><div>
-<strong>Hintergrund</strong>
-<a data-live="autor">Über Foodie</a>
-<a data-live="quellen">Daten und Rechenwege</a>
-<button type="button" class="sharePage">Seite teilen</button>
-</div><div>
-<strong>Mitwirken</strong>
-<a href="https://github.com/bummsgeordy/Foodie/issues">Fehler oder Vorschläge melden ↗</a>
-<a href="https://github.com/bummsgeordy/Foodie#readme">Dokumentation auf GitHub ↗</a>
-</div></div>
-<p class="fxSources">Konzept und Redaktion von <a href="https://github.com/bummsgeordy">@bummsgeordy</a> · Mit Codex programmiert. Allgemeine Informationen, keine individuelle medizinische Beratung.</p>
-<p>Illustrationen und Rezeptbilder wurden mit KI erstellt. Maßgeblich sind die Mengen im Rezept.</p>
+<div class="footerInfo">
+ <div>
+  <strong>Ausprobieren</strong>
+  <a href="#alltag/planen">Mahlzeiten planen</a>
+  <a data-live="einstieg/ausprobieren">Schneller Vergleich</a>
+  <a data-live="einstieg/wissen">Fragen aus dem Alltag</a>
+ </div>
+ <div>
+  <strong>Nachschlagen</strong>
+  <a data-live="atlas">Lebensmitteldaten</a>
+  <a data-live="quellen">Daten und Rechenwege</a>
+  <a href="https://github.com/bummsgeordy/Foodie#readme">Dokumentation auf GitHub ↗</a>
+ </div>
+ <div class="footContact">
+  <strong>Fragen, Fehler oder Probleme?</strong>
+  <a href="https://github.com/bummsgeordy/Foodie/issues">Auf GitHub melden ↗</a>
+  <small>Beiträge sind öffentlich. Bitte teile dort keine persönlichen Gesundheitsdaten.</small>
+ </div>
+</div>
+<div class="footProjects">
+ <a data-live="autor">@@BOOK_foodie<span>Über Foodie</span></a>
+ <a href="https://engert.me/">@@BOOK_engert<span>engert.me ↗</span></a>
+ <button type="button" class="sharePage">Seite teilen</button>
+</div>
+<p class="fxSources">Foodie ersetzt keine medizinische Beratung. Die Illustrationen und Rezeptbilder wurden mit KI erstellt. Für die Zubereitung gelten die Mengen im Rezept.</p>
 </footer>

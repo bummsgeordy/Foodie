@@ -259,10 +259,8 @@ body.hasGuide{background:#fff;color:#27323b}
 .hasGuide :is(.wdSum .eyebrow,#wdTiny){color:white}
 .hasGuide .sharePage{background:transparent;color:var(--green);text-decoration:underline;border:0;padding:0;font:inherit}
 
-.staticNav nav,.staticNav .links,.staticNav .brand,.staticFooter .footerNav,.staticFooter .footerInfo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.staticNav nav,.staticNav .links,.staticNav .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
-.staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
-.staticFooter .footerInfo a{display:block;padding-block:5px}
 
 /* Im Datenfenster passen Modell, Land und Klimawert auch in schmale Zeilen. */
 #detail .detailClimate{margin:12px 0;padding:12px 14px;background:var(--food-pale);border-radius:12px;line-height:1.35}

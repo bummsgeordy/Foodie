@@ -55,8 +55,6 @@ dt{font-weight:650;color:var(--ink)}dd a{font-size:.94rem}
 .ref:target,.ref.focused{background:#eaf2df;box-shadow:0 0 0 8px #eaf2df}
 .ref a{display:inline-block;padding:3px 0}
 footer{padding-block:17px 30px;border-top:1px solid var(--line)}
-footer>a{margin-right:16px;display:inline-block;padding:6px 0}
-footer p{margin-top:5px;font-size:.84rem}
 .switch{gap:8px;margin:17px 0}
 .switch a,.pill{min-height:43px;padding:10px 18px;line-height:1.2;font-family:inherit;font-weight:610;font-size:.96rem;text-align:center;border-radius:24px;border:1px solid #a7bdac;color:var(--green);background:#fff;text-decoration:none;cursor:pointer}
 .switch a[aria-current],.pill[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
@@ -216,23 +214,8 @@ button{font:inherit;color:var(--green);cursor:pointer}
 }
 @media print{header,#compact,.guideBack{display:none!important}}
 
-footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:underline;text-underline-offset:.2em}
-
 @media(max-width:350px){#context{font-size:.87rem!important}}
 
-.footerNav,.footerInfo{display:flex;flex-wrap:wrap;column-gap:18px}
-.footerNav a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
-.footerNav a:hover,.footerInfo a:hover{text-decoration:underline}
-.footerInfo{padding-block:12px;border-block:1px solid var(--line);margin:8px 0 16px;justify-content:space-between;row-gap:12px}
-.footerInfo strong,.footerInfo a{display:block}
-.footerInfo a{padding:5px 0;text-decoration:none}
-.footerInfo strong{margin-bottom:3px;color:var(--ink)}
-@media(max-width:600px){
- .footerNav{font-size:clamp(12px,3.55vw,15px);column-gap:6px;justify-content:space-between}
- .footerInfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;gap:14px}
- .footerInfo div:last-child{grid-column:1/-1}
- .footerInfo a{padding-block:8px}
-}
 @media print{footer{display:none}}
 
 .energyDemo{margin-top:16px;padding:clamp(12px,2vw,20px)}
@@ -248,7 +231,6 @@ footer .sharePage{border:0;background:transparent;padding:6px 0;text-decoration:
 .energyDemo .small{margin-top:16px;color:var(--ink)}
 .energyDemo figcaption{font-size:.87rem}
 
-.footerNav a[aria-current]{color:var(--green);text-decoration:underline}
 #listBack{width:fit-content;margin:0 0 12px;font-size:.92rem}
 #listBack a{text-decoration:none}
 

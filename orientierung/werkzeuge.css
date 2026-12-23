@@ -679,3 +679,30 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #contentStart #tausch .swapT :is(td,th){white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:.87rem}
  #contentStart #tausch .swapT tr>:last-child{width:27%}
 }
+
+/* Die Buchzeichen verknüpfen die App-Info mit der Übersicht auf engert.me. */
+body #contentStart #autor{
+ --food-body:#253536;--food-ink:#253536;--food-muted:#526362;--food-link:#205d4b;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:74ch;line-height:1.57
+}
+body #contentStart #autor>.eyebrow{display:none}
+body #contentStart #autor h1{display:flex;gap:.45em;align-items:center;font-weight:600!important}
+#autor h1 svg{width:1.32em;height:1.32em;flex:none}
+body #contentStart #autor h2{font-weight:600}
+body #contentStart #autor p{line-height:1.57;max-width:none}
+#autor .aboutHome{
+ display:inline-flex;align-items:center;gap:.8rem;margin:.35rem 0;padding:.58rem 1rem;
+ font-size:.95rem;line-height:1.43;text-decoration:none;background:#fff;
+ color:#205d4b;border:1px solid #78a99b;border-radius:.55rem
+}
+#autor .aboutHome:hover{background:#f2f7f5}
+#autor .aboutHome:hover span{text-decoration:underline}
+#autor .aboutHome strong{display:block;color:#253536;font-weight:600;font-size:1.06rem}
+#autor .aboutHome svg{flex:none;width:2.6rem;height:2.6rem}
+#autor a:focus-visible{outline:3px solid #2f795f;outline-offset:4px}
+#autor .aboutFeedback{margin-top:1.7rem;background:#f2f7f5;padding:clamp(1rem,3vw,1.65rem);border-radius:.55rem}
+body #contentStart #autor .aboutFeedback h2{margin:0 0 .6rem}
+body #contentStart #autor .aboutFeedback p{margin-bottom:0}
+#autor .aboutFeedback a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0}
+#autor .aboutFeedback small{display:block}

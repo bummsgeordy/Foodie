@@ -1425,10 +1425,8 @@ body.hasGuide{background:#fff;color:#27323b}
 .hasGuide :is(.wdSum .eyebrow,#wdTiny){color:white}
 .hasGuide .sharePage{background:transparent;color:var(--green);text-decoration:underline;border:0;padding:0;font:inherit}
 
-.staticNav nav,.staticNav .links,.staticNav .brand,.staticFooter .footerNav,.staticFooter .footerInfo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.staticNav nav,.staticNav .links,.staticNav .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .staticNav nav,.staticFooter footer{margin:auto;max-width:var(--food-frame);padding:12px var(--food-gutter);justify-content:space-between}
-.staticFooter .footerInfo{align-items:flex-start;justify-content:space-between}
-.staticFooter .footerInfo a{display:block;padding-block:5px}
 
 /* Im Datenfenster passen Modell, Land und Klimawert auch in schmale Zeilen. */
 #detail .detailClimate{margin:12px 0;padding:12px 14px;background:var(--food-pale);border-radius:12px;line-height:1.35}
@@ -2212,6 +2210,33 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
  #contentStart #tausch .swapT :is(td,th){white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:.87rem}
  #contentStart #tausch .swapT tr>:last-child{width:27%}
 }
+
+/* Die Buchzeichen verknüpfen die App-Info mit der Übersicht auf engert.me. */
+body #contentStart #autor{
+ --food-body:#253536;--food-ink:#253536;--food-muted:#526362;--food-link:#205d4b;
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ max-width:74ch;line-height:1.57
+}
+body #contentStart #autor>.eyebrow{display:none}
+body #contentStart #autor h1{display:flex;gap:.45em;align-items:center;font-weight:600!important}
+#autor h1 svg{width:1.32em;height:1.32em;flex:none}
+body #contentStart #autor h2{font-weight:600}
+body #contentStart #autor p{line-height:1.57;max-width:none}
+#autor .aboutHome{
+ display:inline-flex;align-items:center;gap:.8rem;margin:.35rem 0;padding:.58rem 1rem;
+ font-size:.95rem;line-height:1.43;text-decoration:none;background:#fff;
+ color:#205d4b;border:1px solid #78a99b;border-radius:.55rem
+}
+#autor .aboutHome:hover{background:#f2f7f5}
+#autor .aboutHome:hover span{text-decoration:underline}
+#autor .aboutHome strong{display:block;color:#253536;font-weight:600;font-size:1.06rem}
+#autor .aboutHome svg{flex:none;width:2.6rem;height:2.6rem}
+#autor a:focus-visible{outline:3px solid #2f795f;outline-offset:4px}
+#autor .aboutFeedback{margin-top:1.7rem;background:#f2f7f5;padding:clamp(1rem,3vw,1.65rem);border-radius:.55rem}
+body #contentStart #autor .aboutFeedback h2{margin:0 0 .6rem}
+body #contentStart #autor .aboutFeedback p{margin-bottom:0}
+#autor .aboutFeedback a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0}
+#autor .aboutFeedback small{display:block}
 #kitchen *{box-sizing:border-box}
 #kitchen{--ink:#1c2731;--copy:#32414a;--green:#10594d;--line:#dce4e5;--muted:#52636e;--pale:#f4f7f8;--soft:#eef6f2;--rust:#994121;--mint:#b6dfce;scroll-padding-top:12px}
 #kitchen{color:var(--copy);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
@@ -4110,3 +4135,52 @@ body #contentStart .foodLookup input[type=search]{
 }
 #contentStart .foodHits .foodCancel{justify-content:center;text-align:center;border-color:transparent;text-decoration:underline}
 #contentStart #kb-add:disabled,#contentStart #addMeal button.primary:disabled{opacity:.55;cursor:default}
+/* Gemeinsamer Abschluss in der App und in der statischen Leseansicht. */
+footer{
+ --project-ink:#253536;--project-link:#205d4b;--project-line:#d7e1df;
+ color:#526362;font:400 .94rem/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+footer .footerNav,footer .footProjects{display:flex;align-items:center;gap:0 1.25rem;flex-wrap:wrap}
+footer a,footer .sharePage{
+ display:inline-flex;align-items:center;min-height:44px;color:var(--project-link);
+ text-decoration:none;text-underline-offset:.2em;line-height:1.4
+}
+footer a:hover,footer .sharePage:hover,footer :is(a,button):focus-visible{text-decoration:underline}
+footer :is(a,button):focus-visible{outline:3px solid #2f795f;outline-offset:3px}
+footer .footerNav a,footer strong{color:var(--project-ink);font-weight:600}
+footer .footerNav a[aria-current]{color:var(--project-link);text-decoration:underline}
+footer .footerInfo{
+ display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:1rem clamp(1rem,3vw,3rem);
+ border-block:1px solid var(--project-line);margin:.5rem 0 .75rem;padding:1.2rem 0 .9rem
+}
+footer .footerInfo>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+footer .footerInfo small{font-size:.875rem;line-height:1.48;max-width:40ch}
+footer .footContact a{text-decoration:underline;text-decoration-thickness:1px}
+footer .footProjects{column-gap:1.7rem}
+footer .footProjects a{gap:.5rem;color:var(--project-ink);font-size:1.05rem;font-weight:600;letter-spacing:-.015em}
+footer .footProjects svg{flex:none}
+footer .footProjects .sharePage{
+ background:transparent;border:0;padding:0;cursor:pointer;margin-left:auto;
+ font:inherit;text-decoration:underline;text-underline-offset:.2em
+}
+footer p.fxSources{margin:.65rem 0 0;padding:0;border:0;background:transparent;font-size:.875rem;line-height:1.5;color:#526362;max-width:none;text-wrap:pretty}
+@media(max-width:760px){
+ footer .footerNav a{font-size:clamp(13px,3.55vw,15px);justify-content:center;text-align:center}
+ footer .footerNav a[aria-label="Umsetzung im Alltag"]{font-size:0}
+ footer .footerNav a[aria-label="Umsetzung im Alltag"]::after{content:"Alltag";font-size:clamp(.8rem,3.55vw,.94rem)}
+}
+@media(max-width:44rem){
+ footer .footerNav{font-size:.875rem;column-gap:1rem}
+ footer .footerInfo{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.9rem}
+ footer .footContact{grid-column:1/-1;border-top:1px solid var(--project-line);padding-block:.9rem .25rem;width:100%}
+ footer .footContact small{max-width:none}
+ footer .footProjects{column-gap:1rem}
+ footer .footProjects a{font-size:.97rem}
+ footer .footProjects svg{width:28px;height:28px}
+}
+@media(max-width:27rem){
+ footer .footProjects .sharePage{margin-left:0}
+ footer .footerNav{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0 .55rem}
+ footer .footerNav a{overflow-wrap:anywhere}
+}
+@media print{footer{display:none}}

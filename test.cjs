@@ -34,7 +34,8 @@ for(const meal of ['tag','fruehstueck','mittag','snack','abend']){
  assert.equal(image.toString('ascii',8,12),'WEBP');
 }
 const foot=fs.readFileSync(__dirname+'/orientierung/inhalt.in','utf8').split('<footer>')[1].split('</footer>')[0];
-for (const term of ['https://github.com/bummsgeordy"', 'https://github.com/bummsgeordy/Foodie/issues', 'Codex','medizinische Beratung']) assert.ok(foot.includes(term));
+for (const term of ['data-live="autor"', 'https://engert.me/', 'https://github.com/bummsgeordy/Foodie/issues', 'medizinische Beratung', 'Gesundheitsdaten']) assert.ok(foot.includes(term),term);
+assert.doesNotMatch(foot,/@bummsgeordy|Konzept und Redaktion/);
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
 const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

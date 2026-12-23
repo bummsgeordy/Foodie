@@ -1,9 +1,5 @@
 /* Zusätzliche Wege am Seitenende */
 @media(max-width:760px){
- .footerNav a{min-height:42px;padding:5px 0 2px;font-size:clamp(13px,3.55vw,15px);font-weight:600;justify-content:center;text-align:center}
- .footerNav a[aria-label="Umsetzung im Alltag"]{font-size:0}
- .footerNav a[aria-label="Umsetzung im Alltag"]::after{content:"Alltag";font-size:clamp(.8rem,3.55vw,.94rem)}
- .footerNav{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:flex-start}
  #full.practical #back{display:flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:first-child{display:inline-flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) span{flex-basis:100%;padding-bottom:4px;line-height:1.2}

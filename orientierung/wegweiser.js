@@ -591,7 +591,8 @@ function toolTitle(heading,title,question){
  if(!originalTitles.has(heading))originalTitles.set(heading,heading.textContent);
  const lead=question||originalTitles.get(heading);
  if(heading.nextElementSibling?.matches('.toolQuestion'))heading.nextElementSibling.remove();
- heading.textContent=title;
+ // Bei gleichem Titel bleibt eine Illustration in der Überschrift erhalten.
+ if(heading.textContent!==title)heading.textContent=title;
  if(lead!==title&&lead.endsWith('?')&&!title.endsWith('?')){
   const text=document.createElement('p');
   text.className='toolQuestion';

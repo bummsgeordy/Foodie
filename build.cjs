@@ -16,10 +16,13 @@ const materia=require('./src/materia/daten.cjs');
 const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
 const answers=['einstieg','vergleich','grafiken','gesundheit'];
 const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join('\n');
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css');
+// Die beiden Buchzeichen von engert.me sind Teil der statischen Seite und
+// der App. Auch offline und in Rezept-Unterordnern ist kein Abruf nötig.
+const withBooks=markup=>markup.replace(/@@BOOK_(foodie|engert)/g,(_,name)=>read('src/zeichen/'+name+'.svg').trim());
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css')+read('orientierung/fuss.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
- .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+read('erweiterung.js'))
+ .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js')))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
@@ -33,8 +36,8 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
-const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/navigation.css');
-const guideTemplate='<style>'+guideStyle+'</style>'+read('orientierung/inhalt.in').replace('@@APP',()=>read('src/app/app.in')).replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
+const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css');
+const guideTemplate='<style>'+guideStyle+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in')).replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))

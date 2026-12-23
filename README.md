@@ -177,7 +177,9 @@ Für die Bedienung gilt auch bei Erweiterungen, dass Standardtexte, Voreinstellu
 
 ## Fehler melden
 
-Konzept und Redaktion von [@bummsgeordy](https://github.com/bummsgeordy), programmiert mit Codex.
+[Über Foodie](https://foodie.engert.me/ueber.html) · [Gesundheit und gutes Leben auf engert.me](https://engert.me/)
+
+Fragen, Fehler, technische Probleme und Ideen kannst du [auf GitHub melden](https://github.com/bummsgeordy/Foodie/issues). Beiträge sind öffentlich.
 
 [Neuen Hinweis auf GitHub anlegen](https://github.com/bummsgeordy/Foodie/issues/new). Hilfreich sind Lebensmittelname, BLS-Code oder Produktvariante, die betroffene Zahl mit Einheit, der richtige Wert und eine datierte Quelle. Bitte keine persönlichen Gesundheitsdaten oder privaten Belege hochladen.
 
