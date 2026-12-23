@@ -736,7 +736,10 @@ window.foodReading=hash=>{
  if(id==='visualisierungen'&&part)state.chart=explorer.snapshot();
  if(id==='gerichte')state.recipe={variant:+field('dishPick'),people:+field('dishPeople'),basis:field('dishBasis')};
  if(id==='portionen')state.profile={pfEco,pfFull,pfSort,pfDirection};
- if(id==='vergleich')state.lines=curveOn.slice();
+ if(id==='vergleich'){
+  state.lines=curveOn.slice();
+  state.dayRevision=window.foodieDay.revision();
+ }
  if(id==='atlas')state.atlas={tab,sort,desc,page,spot};
  if(id==='ernaehrung')state.heatExpanded=heatExpanded;
  if(id==='preiswert'||id==='naehrstoffquellen')state.guideSelection=window.guideSelection(id);
@@ -746,7 +749,7 @@ window.foodReading=hash=>{
  if(id==='einstieg'&&part==='ausprobieren')state.quick={quickIndex,quickRatio};
  if(id==='ersatz'||id==='beratung')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
  if(root.id===id&&!['visualisierungen','kochbuch','etikett'].includes(id)){
-  state.form=Object.fromEntries([...root.querySelectorAll(controls)].filter(e=>!['eur0','eur1'].includes(e.id))
+  state.form=Object.fromEntries([...root.querySelectorAll(controls)].filter(e=>!['eur0','eur1','dailyK','dailyP'].includes(e.id)&&!e.closest('.proteinCalc'))
    .map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
  }
  return state;
@@ -755,6 +758,8 @@ window.foodReading=hash=>{
 // laden, Benutzervorgaben speichern oder einen neuen Verlaufseintrag anlegen.
 window.prepareReading=state=>{
  for(const [id,value] of Object.entries(state.form||{})){
+  // Zurück darf keine Angaben oder Tageswerte einer älteren Rechnung herstellen.
+  if(state.id==='vergleich'&&state.dayRevision!==window.foodieDay.revision()&&['target','qaGrams','domain'].includes(id))continue;
   const input=document.getElementById(id);
   if(!input)continue;
   if(input.type==='checkbox')input.checked=value;
@@ -794,6 +799,16 @@ if(sharePage){
  else sharePage.remove();
 }
 
+function showDailyPreview(){
+ const d=window.foodieDay.get(),one=d.valid&&d.lo===d.hi;
+ $('dayCaption').textContent=!d.valid?'Tageswerte offen':(d.example?'Beispiel pro Tag':'Dein Tag')+
+  (d.scope==='Alltag ohne Training'?' · ohne Training':'');
+ $('dayNumbers').textContent=d.valid?num(d.kcal,0)+' kcal · '+num(d.lo,0)+(one?'':'–'+num(d.hi,0))+' g Eiweiß':'Angaben prüfen';
+ $('dayGo').textContent=!d.valid?'Zum Rechner →':d.example?'Bedarf berechnen →':'Angaben ändern →';
+ $('dayExample').textContent=one?'Wie viel Tofu oder Hack liefert '+Math.round(d.lo/3)+' g Eiweiß?':'Wie viel Tofu oder Hack liefert die gleiche Menge Eiweiß?';
+}
+window.addEventListener('foodie-day',showDailyPreview);
+showDailyPreview();
 basics();
 initPlanung();
 drawSiteMap();

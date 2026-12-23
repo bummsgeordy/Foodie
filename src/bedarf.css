@@ -82,3 +82,13 @@
  #einstieg #homeWhy .reasons,#homeWhy .whyEvidence{grid-template-columns:minmax(0,1fr);gap:10px}
  #homeWhy article:last-child{padding-bottom:0}
 }
+
+#bedarf .prCarry{padding:12px 0 6px;line-height:1.45}
+#bedarf .prCarry p{margin:0 0 4px}
+#bedarf .prCarry small,#bedarf .fxNotice small{display:block;color:#465c63;font-size:.88rem;line-height:1.45}
+#bedarf #dayReset{min-height:44px;margin-top:8px}
+#bedarf #dayReset[hidden]{display:none}
+#dayTarget .dayPair{margin:10px 0}
+#dayTarget .dayPair strong{font-size:1.12rem}
+#dayTarget #dayFollow{min-height:44px}
+#dayTarget [hidden]{display:none}

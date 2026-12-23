@@ -128,8 +128,8 @@ function drawPlan(){
  const ticks=times.map((t,i)=>`<span aria-hidden="true" class="kbTick${breaks.has(t)?' kbCut':''}" style="grid-row:${i+1}"><b>${t}</b></span>`);
  const boxes=tasks.map(t=>{
   const n=recipe[t.i],sum=values[n.key],total=n.in.length?'Σ ':'';
-  const pct=100*sum.value/goal.limit;
-  const share=(pct>0&&pct<1?'&lt; 1':pct>999?'&gt; 999':pct>100&&pct<100.5?'&gt; 100':pct<100&&pct>=99.5?'&lt; 100':fmt(pct,0))+' %';
+  const pct=goal.limit?100*sum.value/goal.limit:null;
+  const share=isNutrient(metric)?safe(ratio(sum.value,goal)):(pct>0&&pct<1?'&lt; 1':pct>999?'&gt; 999':pct>100&&pct<100.5?'&gt; 100':pct<100&&pct>=99.5?'&lt; 100':fmt(pct,0))+' %';
   const req=workflow.needs[t.i].map(i=>recipe[i].title);
   const during=workflow.during[t.i];
   const prerequisites=(req.length?' Zuerst abschließen · '+req.join(' und ')+'.':'')+
@@ -145,11 +145,12 @@ function drawPlan(){
     <span class="kbTaskCopy">${safe(n.short||n.text)}</span>
     <span class="kbTaskFoods">${safe(ingredientsText(n))}</span>
    </span>
-   <span class="kbTaskSum"><b>${total}${sum.display}</b>${values.bowl.incomplete?'':`<span class="share${goal.kind==='max'&&pct>100?' excess':''}">${share}</span>`}</span>
+   <span class="kbTaskSum"><b>${total}${sum.display}</b>${values.bowl.incomplete||!share?'':`<span class="share${!isNutrient(metric)&&goal.kind==='max'&&pct>100?' excess':''}">${share}</span>`}</span>
    </button>`;
  });
  work.innerHTML=ticks.join('')+boxes.join('')+'<svg id="kb-edges" aria-hidden="true"></svg>';
- $('scope').innerHTML=rules[metric][0]+' je Portion <span>·</span> '+(values.bowl.incomplete?'Teilsummen':'% vom '+(goal.day?'Tagesziel':'Ziel'));
+ const scope=isNutrient(metric)?!hasRef(goal)?'Tageswert offen':goal.day?goal.example?'% vom Tageswert':'% vom eigenen Tagesziel':'% vom Portionsziel':goal.day?'% vom Tagesziel':'% vom Ziel';
+ $('scope').innerHTML=rules[metric][0]+' je Portion <span>·</span> '+(values.bowl.incomplete?'Teilsummen':scope);
  $('planTitle').textContent='Zeitplan · ca. '+workflow.time+' Min.';
  $('whenHint').textContent=workflow.tip;
  $('planUnit').textContent='Minuten ab Start';

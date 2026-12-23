@@ -1,5 +1,5 @@
 <h3 id="rezeptbilanz">Rezeptbilanz</h3>
-<p>Wähle deine Portionen für einen Tag. Angepasste Rezepte kannst du aus dem <a data-live="kochbuch">Kochbuch</a> übernehmen.</p>
+<p>Stelle deine Mahlzeiten zusammen und sieh, welchen Anteil sie an deinen Tageswerten haben. Angepasste Rezepte kannst du aus dem <a data-live="kochbuch">Kochbuch</a> übernehmen.</p>
 <div class="planGrid">
  <div class="planChoice">
   <div id="planKinds" role="group" aria-label="Grundrezepte nach Mahlzeit filtern">
@@ -24,13 +24,14 @@
   </div>
  </div>
  <div class="planSum">
+  <p class="small planBasis"><span id="planSource"></span> <a data-live="bedarf" id="planNeed">Bedarfsrechner öffnen →</a></p>
   <div role="status" aria-atomic="true">
    <strong id="planCount">Dein Plan ist leer</strong>
    <p class="small" id="planEmpty">Füge eine Portion hinzu, um hier Eiweiß, Energie und Salz für deinen Tag zu sehen.</p>
    <div class="planFigures" id="planFigures" hidden>
-    <span>Eiweiß<b id="planProtein">–</b></span>
-    <span>Energie<b id="planKcal">–</b></span>
-    <span>Salz<b id="planSalt">–</b></span>
+    <div class="planMetric"><span>Energie</span><b id="planKcal">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric"><span>Eiweiß</span><b id="planProtein">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric"><span>Salz</span><b id="planSalt">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
    </div>
    <p class="small" id="planGaps" hidden>Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.</p>
   </div>

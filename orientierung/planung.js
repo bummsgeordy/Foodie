@@ -1,7 +1,7 @@
 function initPlanung(){
  const recipes=window.cookBalance().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
- const metrics=['protein','kcal','salt'];
+ const metrics=['kcal','protein','salt'];
  const display=(value,key)=>{
   if(!Number.isFinite(value))return 'offen';
   const places={protein:1,kcal:0,salt:2}[key];
@@ -57,7 +57,34 @@ function initPlanung(){
   button.onclick=()=>reveal($(button.dataset.swapGo));
  }
 
+ function showMetric(key,sum,ref,day){
+  const field=$('plan'+key[0].toUpperCase()+key.slice(1));
+  const row=field.parentNode,share=row.querySelector('strong'),track=row.querySelector('i'),label=row.querySelector('small');
+  field.textContent=plan.size?display(sum,key):'–';
+  const {lo,hi,source}=ref||{};
+  const complete=plan.size&&Number.isFinite(sum)&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo>0&&hi>=lo;
+  const percent=complete?window.foodieDay.percent(sum,ref):'';
+  share.textContent=percent;
+  track.hidden=!percent;
+  label.hidden=!percent;
+  if(!percent){
+   track.removeAttribute('style');
+   label.textContent='';
+   return;
+  }
+  // Bei einer Spanne gehört der kleinere Prozentwert zum höheren Bezugswert.
+  const fill=n=>Math.min(100,100*sum/n)+'%';
+  track.style.setProperty('--planLow',fill(hi));
+  track.style.setProperty('--planHigh',fill(lo));
+  const basis=(key==='salt'?'bis ':'von ')+(lo===hi?display(hi,key):display(lo,key)+' bis '+display(hi,key));
+  const scope=key==='kcal'&&day.scope==='Alltag ohne Training'?day.scope:'';
+  label.textContent=[basis,source,scope].filter(Boolean).join(' · ');
+ }
  function totals(){
+  const day=window.foodieDay?.get();
+  const refs=day?.valid?window.foodieDay.references():null;
+  $('planSource').textContent=!day?.valid?'Für diese Angaben bleibt der Tagesvergleich offen.':
+   day.example?'Vergleich mit dem Beispielprofil':'Vergleich mit deinen Tageswerten';
   list.hidden=!plan.size;
   $('planEmpty').hidden=!!plan.size;
   $('planFigures').hidden=$('planEstimate').hidden=!plan.size;
@@ -72,7 +99,7 @@ function initPlanung(){
     if(part===null){gap=true;sum=null;break}
     sum+=part;
    }
-   $('plan'+key[0].toUpperCase()+key.slice(1)).textContent=plan.size?display(sum,key):'–';
+   showMetric(key,sum,refs?.[key],day);
   }
   const gaps=$('planGaps');
   gaps.hidden=!gap;
@@ -131,7 +158,7 @@ function initPlanung(){
    plan.delete(key);
    row.remove();
    totals();
-   (next?.querySelector('a')||picker).focus();
+   (next?.querySelector('a')||$('shortRecipes').querySelector('[aria-pressed=true]')||picker).focus();
   };
   list.append(row);
   plan.set(key,entry);
@@ -140,5 +167,7 @@ function initPlanung(){
  }
  $('planHalf').onclick=()=>add(picker.value,null,.5);
  $('planAdd').onclick=()=>add(picker.value);
+ window.addEventListener('foodie-day',totals);
+ totals();
  window.addPlanRecipe=add;
 }

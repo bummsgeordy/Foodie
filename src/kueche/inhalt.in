@@ -18,9 +18,11 @@
 </div>
 <div id="kb-match" hidden><div id="kb-active" aria-label="Gewählte Filter"></div><button id="kb-clear" type="button">Alle löschen</button></div>
 <div class="kbOrder">
- <h2 id="kb-listHeading" tabindex="-1" aria-live="polite"></h2>
+ <div class="kbListTop"><h2 id="kb-listHeading" tabindex="-1" aria-live="polite"></h2>
+  <button type="button" class="kbDaySwitch" id="kb-listDay" aria-pressed="false" aria-controls="kb-list">Tagesanteile</button></div>
  <div><label for="kb-sort">Reihenfolge</label><select id="kb-sort" data-choice="Rezepte sortieren" aria-label="Rezepte sortieren"><option value="">Standard</option><option value="time">Kürzeste Zeit</option><option value="price">Günstig zuerst</option><option value="protein">Viel Eiweiß</option><option value="salt">Wenig Salz</option><option value="name">Name A–Z</option></select></div>
 </div>
+<p class="hint" id="kb-listBasis" hidden></p>
 <div id="kb-list" role="region" aria-labelledby="kb-listHeading"></div>
 <div class="kbLinks"><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
 </div>
@@ -48,6 +50,7 @@
    <button id="kb-readout" type="button" aria-haspopup="dialog" aria-controls="kb-picker">Nährwerte <span aria-hidden="true">⌄</span></button>
    <button type="button" data-direct="price">Kosten</button>
    <button type="button" data-direct="co2">Klima</button>
+   <button type="button" class="kbDaySwitch" id="kb-quickDay" aria-controls="kb-dayRows">Alle Nährwerte</button>
   </div>
   <strong id="kb-scope"></strong><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
  <div id="kb-fastMetrics" role="group" aria-label="Nährwert im Zeitplan"></div>
@@ -71,10 +74,17 @@
  </section>
 </div>
 <section id="kb-goal" aria-label="Wert und Ziel">
- <div id="kb-modes" role="group" aria-label="Was möchtest du im Ablauf sehen?"><button data-mode="nutrition">Nährwerte</button><button data-mode="price">Kosten</button><button data-mode="co2">Klima</button></div>
+ <div class="kbGoalHead"><div id="kb-modes" role="group" aria-label="Was möchtest du im Ablauf sehen?"><button data-mode="nutrition">Nährwerte</button><button data-mode="price">Kosten</button><button data-mode="co2">Klima</button></div>
+  <button type="button" class="kbDaySwitch" id="kb-toggleDay" aria-controls="kb-dayRows">Alle Nährwerte</button></div>
  <div id="kb-metric" role="group" aria-label="Nährwert im Ablaufdiagramm"></div>
+ <div id="kb-dayRows" hidden></div>
  <div id="kb-result" aria-live="polite" aria-atomic="true"></div>
  <button id="kb-edit" aria-haspopup="dialog">Ziel ändern ✎</button>
+ <button id="kb-resetGoal" type="button" class="link" hidden>Tageswert wiederherstellen</button>
+ <div id="kb-dayInfo">
+  <p class="hint" id="kb-dayBasis"></p>
+  <div id="kb-dayLinks"></div>
+ </div>
  <p id="kb-reason" class="hint" hidden></p>
  <div id="kb-climate" hidden></div>
  <button id="kb-try" aria-haspopup="dialog"></button>

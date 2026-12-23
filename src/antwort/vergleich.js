@@ -43,10 +43,8 @@
    </div>
    ${protein?`<div class="qaPlan">
      <a href="#bedarf">Eigenen Eiweißbedarf berechnen →</a>
-     <details open><summary>Warum starten wir mit 19 g?</summary>
-       Beispiel für einen gesunden Mann (40 Jahre, 70 kg, Normalgewicht).
-       Der <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener noreferrer">DGE-Tageswert</a> von 0,8 g pro kg ergibt 56 g am Tag.
-       Gleichmäßig auf drei Mahlzeiten verteilt wären das rund 19 g je Mahlzeit. Die Aufteilung ist frei wählbar.
+     <details open><summary id="qaDayHeading">Wie hängt die Menge mit dem Tagesbedarf zusammen?</summary>
+       <span id="qaDayContext"></span>
      </details>
     </div>`:''}
    <div class="qaMain"><div class="qaAnswer" aria-live="polite"></div><div class="qaWays"></div></div>
@@ -133,11 +131,32 @@
   };
  }
  const protein=mount('vergleich'),portion=mount('portionen');
+ function explainDay(){
+  const d=window.foodieDay.get(),one=d.valid&&d.lo===d.hi,n=+controlTarget.value;
+  const example=one?Math.round(d.lo/3):null;
+  const grams=one?String(d.lo):d.lo+'–'+d.hi;
+  $('qaDayHeading').textContent=one&&n===example?'Warum starten wir mit '+n+' g?':'Wie passt die Menge zum Tag?';
+  $('qaDayContext').textContent=!d.valid?'Für diese Angaben bleibt der Bedarf offen. Hier kannst du frei gewählte Mengen vergleichen.':
+   (d.example?'Beispielprofil':'Deine Berechnung')+' · '+grams+' g Eiweiß pro Tag. '+
+   (one?'Bei drei gleich großen Anteilen wären das rund '+example+' g pro Mahlzeit. Die Aufteilung ist frei wählbar.':
+   'Der Rechner gibt eine Spanne an. Wähle die Menge für den Vergleich selbst.');
+ }
+ const controlTarget=$('target');
+ window.addEventListener('foodie-day',()=>{
+  const d=window.foodieDay.get();
+  // Ein Vergleich ist auch ohne Einzelziel möglich. Für unklare Profile
+  // wird die alte persönliche Menge durch das neutrale Beispiel ersetzt.
+  $('domain').value='auto';
+  controlTarget.max=140;
+  controlTarget.value=d.valid&&d.lo===d.hi?Math.round(d.lo/3):19;
+  compare();
+ });
  const row=(food,name,cells)=>`<tr><th scope="row"><span>${thumb(food)}${name}</span></th>${cells.map(text=>'<td>'+text+'</td>').join('')}</tr>`;
  const table=(labels,rows)=>`<table><thead><tr>${labels.map(name=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
  window.answerProtein=(shown,t)=>{
   const ids=[...new Set(shown.map(f=>f.id))];
   protein.update(ids);
+  explainDay();
   protein.ask.textContent=`Wie viel brauche ich für ${t} g Eiweiß?`;
   protein.answer.innerHTML=table(['Lebensmittel','Menge','Energie'],shown.map(f=>
     row(f,f.n,[`<strong>${amount(100*t/f.p,0)} ${f.unit}</strong>`,amount(t*f.e/f.p,0)+' kcal'])))+

@@ -63,4 +63,4 @@ for(const recipe of recipes){
  }
 }
 const data=JSON.stringify({recipes,more}).replaceAll('<','\\u003c');
-module.exports={recipes,html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Suche*/',()=>read('suche.js')).replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};
+module.exports={recipes,html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*Tageswerte*/',()=>read('tageswerte.js')).replace('/*Suche*/',()=>read('suche.js')).replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('tageswerte.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};

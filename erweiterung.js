@@ -491,7 +491,12 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
  return `<div class="prReadout"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
   ${energyAnswer(energy)}</div>
-  ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
+  <div class="prCarry">
+   <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · Diese Werte gelten automatisch für <a href="#kochbuch">Rezepte</a>, deinen <a href="#einstieg/kapitel/alltag/planen">Tagesplan</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
+   <small>${energy.scope==='Alltag ohne Training'?'Der Energieverbrauch fürs Training ist hier noch offen. ':''}Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
+   ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
+  </div>
+
   ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
    <span>Auf drei Mahlzeiten verteilt wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>. Du kannst die Mengen auch anders verteilen.</span>
    <button type="button" class="link" data-meal-protein="${Math.round(lo/3)}">Was liefert ${Math.round(lo/3)} g Eiweiß? →</button>
@@ -526,7 +531,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  ${outFx('fxProtein')}
  <div class="fxCard">
   <h2>Deine Angaben</h2>
-  <p>Ändere die Beispielwerte. Deine Angaben bleiben im Browser.</p>
+  <p>Deine Änderungen gelten in diesem Tab bis zum Neuladen.</p>
   <div class="fxFields">
    ${inputFx('fxAge','Alter (J.)',40,...prBounds.age)}
    ${inputFx('fxHeight','Größe (cm)',175,...prBounds.cm)}
@@ -543,6 +548,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
    ${optsFx('fxActivity','Alltagsaktivität ohne Sport',prActivities.map(([title])=>title))}
   </div>
   <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
+  <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
  </div>
 </div>
 <details class="prMethods"><summary>Wie berechnet Foodie den Energiebedarf?</summary>
@@ -556,7 +562,13 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  $('prEnergy').textContent=F(kcal,0)+' kcal';
  $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
  const target=$('fxProtein');
- const msg=t=>target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p></div>`;
+ const example=profileInputs.every(field=>field.type==='checkbox'?!field.checked:
+  field.tagName==='SELECT'?field.selectedIndex===0:field.valueAsNumber===Number(field.defaultValue));
+ $('dayReset').hidden=example;
+ const msg=t=>{
+  window.foodieDay.set(null);
+  target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
+ };
  if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
  const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
  if(![a,cm,w].every(Number.isFinite))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
@@ -589,10 +601,24 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  const basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
  const caption=`${basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
+ // Dieselben gerundeten Tageswerte, die auf dem Rechner stehen. Bereiche bleiben Bereiche.
+ window.foodieDay.set({example,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
-// Nur beim bewussten Übernehmen fließt der gerundete Wert in den laufenden
-// Vergleich. Weder der Wert noch persönliche Angaben gehören in den Link.
+const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input,.proteinCalc select')];
+$('dayReset').onclick=()=>{
+ for(const field of profileInputs){
+  if(field.type==='checkbox')field.checked=false;
+  else if(field.tagName==='SELECT')field.selectedIndex=0;
+  else field.value=field.defaultValue;
+ }
+ renderers.bedarf();
+ $('fxAge').focus({preventScroll:true});
+};
+// Auch bei einem Direkteinstieg in ein Rezept kommt das Beispiel aus diesem Formular.
+renderers.bedarf();
+// Der Vergleich bleibt für frei gewählte Beispielmengen nutzbar.
+// Weder das Tagesergebnis noch die Eingaben gehören in den Link.
 $('fxProtein').addEventListener('click',event=>{
  const button=event.target.closest('[data-meal-protein]');
  if(!button)return;

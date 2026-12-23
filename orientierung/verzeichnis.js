@@ -153,7 +153,7 @@ const extra=[
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
  ['planen',chapter('alltag')+'/rezeptbilanz','Rezeptbilanz','Mehrere Rezepte für einen Tag zusammenstellen und Eiweiß, Kalorien und Salz addieren.','r'],
- ['planen','teller/tagesziel','Wie viel vom Tagesziel ist erreicht?','Passe die Zielwerte für deinen Beispielteller an.','r','dayTarget'],
+ ['planen','teller/tagesziel','Welchen Teil des Tages deckt die Mahlzeit ab?','Vergleiche Eiweiß und Energie mit den Tageswerten aus dem Bedarfsrechner.','r','dayTarget'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],

@@ -1854,7 +1854,18 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p class="fine">Der Strich im Balken entspricht 100 % des FAO-Referenzmusters pro Gramm Protein. Die Werte berücksichtigen die Verdaulichkeit nicht und geben keinen Tagesbedarf an. <a href="#mix">Rechenweg und Unterschied zum DIAAS</a></p></details>
 </div>
 <p class="fine">Roh- und Trockengewichte gelten vor dem Garen. Rechne nur einmal, entweder trocken oder gekocht. Gewürze und Öl zählen mit, wenn du sie in der Zutatenliste siehst. Kochwasser, Abfälle, Energie im Haushalt und Einkaufsfahrt bleiben außen vor. Nutze bei Mais und Hülsenfrüchten aus der Dose den Preis nach Abtropfgewicht, bei Dosentomaten den Preis mit Saft.</p></div>
-<div class="panel padded" id="dayTarget" tabindex="-1"><h2>Wie viel vom Tagesziel ist erreicht?</h2><p>Der Prozentwert vergleicht den Beitrag deiner Mahlzeit mit einem Ziel für den ganzen Tag. Du kannst die Werte anpassen. Die Vorgaben sind Rechenbeispiele und keine persönlichen Empfehlungen.</p><p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p><div class="flex"><label>Protein pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="80"></label><label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2000"></label></div><div id="daily"></div></div></section>
+<div class="panel padded" id="dayTarget" tabindex="-1">
+ <h2>Welchen Teil des Tages deckt die Mahlzeit ab?</h2>
+ <p><span id="mealBasis"></span> <a href="#bedarf">Bedarfsrechner öffnen →</a></p>
+ <div id="daily"></div>
+ <div class="flex" id="mealCompare">
+  <label>Eiweiß pro Tag (g)<input id="dailyP" type="number" min="1" max="400" value="56" autocomplete="off"></label>
+  <label>Energie pro Tag (kcal)<input id="dailyK" type="number" min="500" max="8000" value="2320" autocomplete="off"></label>
+ </div>
+ <p id="mealCustom" class="fine">Änderungen in diesen beiden Feldern gelten nur für diesen Mahlzeitenvergleich.</p>
+ <button type="button" class="link" id="dayFollow" hidden>Wieder die Werte aus dem Rechner verwenden</button>
+ <p><a href="#teller">Zur Zutatenliste der Mahlzeit</a></p>
+</div></section>
 <section id="preise" hidden>
 <div class="eyebrow">Preisbeispiele · Recherche vom <time datetime="2026-12-12">12. Dezember 2026</time> · Tempeh vom 13. Dezember 2026</div>
 <h1>Was kosten deine Zutaten?</h1>
@@ -2914,8 +2925,10 @@ function partialMeal(){
 }
 // Für gesättigte Fettsäuren hängt die Vergleichsmenge von der Tagesenergie ab.
 function dayEnergy(){
- const n=+$('dailyK').value;
- return Number.isFinite(n)&&n>=500&&n<=8000&&$('dailyK').validity.valid?n:2000
+ // Die Vergleichstabellen verwenden den Rechner. Lokale Testwerte der
+ // Mahlzeit beeinflussen keine anderen Gerichte oder Tagesanteile.
+ if(window.foodieDay)return window.foodieDay.get().kcal;
+ return Number($('dailyK').value)||null;
 }
 function dailyPart(k,v,partial=false){
  const base={b:30,s:6,f:dayEnergy()/90}[k];
@@ -2927,8 +2940,8 @@ function dailyPart(k,v,partial=false){
 function dayKey(keys=['b','s','f'],dialog=false){
  const n=dayEnergy();
  const labels={b:'Ballaststoffe mind. 30 g',s:'Salz bis 6 g',f:`gesättigte Fette bis ${F(n/90)} g (10 % von ${F(n,0)} kcal)`};
- const list=Object.keys(labels).filter(k=>keys.includes(k));
- return list.length?`<p class="dailyKey"><b>% pro Tag</b> · ${list.map(k=>labels[k]).join(' · ')}${list.includes('f')?` · <a href="#teller/tagesziel"${dialog?` onclick="$('detail').close()"`:''}>Tagesenergie ändern</a>`:''}</p>`:''
+ const list=Object.keys(labels).filter(k=>keys.includes(k)&&(k!=='f'||n>0));
+ return list.length?`<p class="dailyKey"><b>% pro Tag</b> · ${list.map(k=>labels[k]).join(' · ')}${list.includes('f')?` · <a href="#bedarf"${dialog?` onclick="$('detail').close()"`:''}>Tagesenergie im Rechner ändern</a>`:''}</p>`:''
 }
 function fishTag(f){
  return f.g==='Fisch'?`<small class="fishTag">EPA und DHA · ${F(f.epa+f.dha,0)} mg / 100 g</small>`:''
@@ -2943,12 +2956,48 @@ for(const b of document.querySelectorAll('#teller [data-meal]')){
 $('mealTotal').innerHTML=valid?'<strong>Ganze Mahlzeit</strong><span>'+[['price','€',2],['p','g Eiweiß',1],['e','kcal',0]].map(([k,unit,precision])=>sum(k)==null?'keine Angabe ('+unit+')':amount(sum(k),precision)+' '+unit).join(' · ')+'</span>':el.textContent;
 if(valid||!meal.length)persist();
 if(window.reportMeal)window.reportMeal(valid);
-let p=+$('dailyP').value,e=+$('dailyK').value;$('daily').innerHTML=p>0&&e>0&&4*p<=e&&$('dailyP').validity.valid&&$('dailyK').validity.valid?`<p>Im Tagesmittel brauchst du dafür <b>${F(100*p/e)} g Protein pro 100 kcal</b>. Das entspricht etwa ${F(400*p/e)} % der Energie.</p>${valid?'<p>Die Mahlzeit liefert '+F(100*sum('p')/p,0)+' % des Proteinziels und '+F(100*sum('e')/e,0)+' % des Energieziels. Ihre Proteindichte beträgt '+F(sum('e')?100*sum('p')/sum('e'):null)+' g pro 100 kcal.</p>':''}`:'Bitte prüfe die Zielwerte. Protein allein liefert rund 4 kcal je Gramm.'}
+renderMealDay(valid);
+}
+function renderMealDay(valid){
+ const api=window.foodieDay;
+ if(!api)return;
+ const d=api.get(),protein=$('dailyP'),energy=$('dailyK');
+ const proteinOwn=protein.dataset.own==='true',energyOwn=energy.dataset.own==='true',own=proteinOwn||energyOwn;
+ $('dayFollow').hidden=!own;
+ $('mealCompare').hidden=$('mealCustom').hidden=!d.valid;
+ $('mealBasis').textContent=!d.valid?'Für deine Angaben ist kein Tagesvergleich verfügbar.':
+   own?'Du vergleichst mit eigenen Vorgaben.':(d.example?'Beispielprofil':'Deine Angaben')+' aus dem Bedarfsrechner.'+
+   (d.scope==='Alltag ohne Training'?' Der Trainingsverbrauch fehlt in dieser Schätzung.':'');
+ if(!d.valid){$('daily').replaceChildren();return}
+ const lo=proteinOwn?+protein.value:d.lo,hi=proteinOwn?+protein.value:d.hi,e=energyOwn?+energy.value:d.kcal;
+ if(!(lo>0&&hi>=lo&&e>0&&(!own||4*hi<=e)&&(!proteinOwn||protein.validity.valid)&&(!energyOwn||energy.validity.valid))){
+  $('daily').textContent='Prüfe die Tageswerte. Ein Gramm Eiweiß liefert rund 4 kcal.';
+  return;
+ }
+ const interval=f=>f(lo)+(lo===hi?'':'–'+f(hi));
+ const text=(amount,ref)=>api.percent(amount,ref).replaceAll('<','&lt;');
+ const share=valid?`<p class="dayPair">Die Mahlzeit liefert <strong>${text(sum('e'),{lo:e,hi:e})} der Energie</strong> und <strong>${text(sum('p'),{lo,hi})} des Eiweißes</strong> für den Tag.</p>`:'';
+ $('daily').innerHTML=share+`<p>Bei ${F(e,0)} kcal und ${interval(n=>F(n,0))} g Eiweiß am Tag sind das im Mittel <b>${interval(n=>F(100*n/e))} g Eiweiß pro 100 kcal</b> oder ${interval(n=>F(400*n/e))} % der Energie.</p>`+
+  (valid?'<p>Deine Mahlzeit enthält '+F(sum('e')?100*sum('p')/sum('e'):null)+' g Eiweiß pro 100 kcal.</p>':'');
+}
+function followMealDay(){
+ const d=window.foodieDay.get();
+ const p=$('dailyP'),e=$('dailyK');
+ delete p.dataset.own;delete e.dataset.own;
+ p.value=d.valid&&d.lo===d.hi?d.lo:'';
+ p.placeholder=d.valid&&d.lo!==d.hi?d.lo+'–'+d.hi:'';
+ e.value=d.valid?d.kcal:'';
+ totals();
+}
 $('toMeal').onclick=()=>{
  $('sum').focus({preventScroll:true});
  $('sum').scrollIntoView({block:'start'});
 };
-$('dailyP').oninput=$('dailyK').oninput=totals;
+$('dailyP').oninput=$('dailyK').oninput=event=>{
+ event.currentTarget.dataset.own='true';totals();
+};
+$('dayFollow').onclick=followMealDay;
+window.addEventListener('foodie-day',followMealDay);
 const tempehHint='Tempeh ist keine verlässliche B₁₂-Quelle.';
 const tofuHint='Bei Tofu variiert der Calciumgehalt je nach Gerinnungsmittel.';
 const foodHint=id=>id===6?tempehHint+' Bei veganer Ernährung ist ein B₁₂-Präparat nötig.':[1,7,37935].includes(id)?tofuHint+(id===37935?' Mit Calciumsulfat kann er höher sein.':' Für dieses Produkt fehlt die Angabe.'):[39114,42372].includes(id)?'Der deutsche ifeu-Klimawert für Pute ist besonders unsicher. Er stammt von Hähnchen.':'';
@@ -3041,7 +3090,7 @@ $('quellen').innerHTML=`<h1>Daten und Rechenwege</h1><p class="oneLine"><b>Das W
 <details open><summary>Klimabilanz bis zur deutschen Supermarktkasse</summary><p>Reinhardt, Gärtner und Wagner (ifeu, 2020), ${link(pdf(1),'Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland')}. Bezugsjahr 2019. Tabellen 1 bis 4, Seiten 8–16. <b>Von 119 Lebensmitteln haben 25 eine passende Klimakategorie, 37 einen Ersatzwert und 57 keinen ifeu-Klimawert.</b> Für Pute übernehmen wir den Hähnchenwert. Das ist besonders unsicher. Bei berechneten Portionen zeigt ≈ die gerundete Schätzung und * eine Näherung aus einer ähnlichen Kategorie. CO₂e fasst die Klimawirkung verschiedener Treibhausgase als CO₂-Äquivalente zusammen.</p><p>Das Modell umfasst landwirtschaftliche Vorleistungen, Produktion, Verarbeitung, Verpackung einschließlich ihrer Entsorgung und Vertrieb bis zum Verkauf. Die Durchschnittswerte berücksichtigen unter anderem Importmix, Anbauverfahren und Transporte. Einkaufsfahrt, häusliche Kühlung, Zubereitung, Spülen und persönliche Verluste bleiben außen vor. Eine Mahlzeit hier summiert nur die Einkaufswerte der Zutaten.</p><p>* markiert eine angenäherte Kategorie, etwa Hartkäse wie Emmentaler für Cheddar, Mischbrot für Dinkelvollkornbrot oder Tofu für Räuchertofu. Auch eine passende Kategorie ist ein Modellwert. Es gibt keine chargenspezifischen Produktbilanzen. Kleine Unterschiede sind kein verlässlicher Rangabstand. Der Filter „Ohne Ersatzwerte“ zeigt nur Einträge mit passender Klimakategorie.</p></details>
 <details open><summary>Wasser, Flächen und soziale Bedingungen</summary><p>Die ${link(pdf(19),'ifeu-Tabelle 7, S. 19–20')} enthält für eine Teilmenge zusätzliche Indikatoren. Liter Wasser-Äquivalente gewichten den Verbrauch nach der Wasserknappheit im jeweiligen Land. Sie entsprechen keiner am Wasserzähler ablesbaren Menge. Fläche bezeichnet hier Quadratmeter-Jahre an Naturflächenbelegung, umgerechnet auf eine vollständig versiegelte Referenzfläche. Die Werte bilden Biodiversität, Tierwohl, Arbeitsrechte und Einkommen nicht umfassend ab. Unter <a href="#einkauf">Einkauf</a> findest du dazu konkrete Prüffragen und Belege. Ein Gesamtscore würde eine subjektive Gewichtung voraussetzen.</p></details>
 <details open><summary>Formeln und Tagesziel</summary><p>P steht für Gramm Protein, E für kcal je 100 g, C für kg CO₂e pro kg, T für Gramm Zielprotein und M für Gramm Lebensmittel.</p>
-<ul><li>Protein je 100 kcal = 100 × P / E</li><li>kg CO₂e je 100 g Protein = 10 × C / P</li><li>kg CO₂e je 1.000 kcal = 100 × C / E</li><li>Menge für T = 100 × T / P</li><li>kcal für T = T × E / P</li><li>g CO₂e für T = 100 × T × C / P</li><li>g CO₂e je Portion = M × C. Preis je Portion = M × Grundpreis / 1.000.</li></ul><p>Bei vly gilt die Volumenbasis in ml und der Preis pro Liter. Ohne Protein entfällt der Vergleich bei gleicher Proteinmenge. Der Tagesanteil verwendet rund 4 kcal je Gramm Protein. Die App bestimmt keinen persönlichen Bedarf. ${ref('protein2','DGE-Referenzwerte')} und ${ref('protein','Hinweise zur Proteinqualität')} geben Kontext. Die Berechnung gewichtet weder Verdaulichkeit noch Aminosäurenprofil.</p></details>
+<ul><li>Protein je 100 kcal = 100 × P / E</li><li>kg CO₂e je 100 g Protein = 10 × C / P</li><li>kg CO₂e je 1.000 kcal = 100 × C / E</li><li>Menge für T = 100 × T / P</li><li>kcal für T = T × E / P</li><li>g CO₂e für T = 100 × T × C / P</li><li>g CO₂e je Portion = M × C. Preis je Portion = M × Grundpreis / 1.000.</li></ul><p>Bei vly gilt die Volumenbasis in ml und der Preis pro Liter. Ohne Protein entfällt der Vergleich bei gleicher Proteinmenge. Der Tagesanteil verwendet rund 4 kcal je Gramm Protein. Der <a href="#bedarf">Bedarfsrechner</a> liefert die Tageswerte für Energie und Eiweiß. Du kannst im Mahlzeitenvergleich auch eigene Beispiele wählen. ${ref('protein2','DGE-Referenzwerte')} und ${ref('protein','Hinweise zur Proteinqualität')} geben Kontext. Die Berechnung gewichtet weder Verdaulichkeit noch Aminosäurenprofil.</p></details>
 <details><summary>Alle Produktquellen</summary><ul>${foods.filter(f=>f.url).sort(alpha).map(f=>'<li>'+link(src(f),f.n)+'</li>').join('')}</ul></details>
 <details><summary>Teilen und Datenschutz</summary><p>Die Seite rechnet lokal im Browser. Nur auf Wunsch merkt sich dieser Browser eigene Grundpreise, Portionsgrößen im Finder, deine Mahlzeit und die Zutatenpaare mit Mengen in Proteinqualität, Austausch und Umwelt. Ausschalten löscht die gespeicherte Kopie. Auf gemeinsam genutzten Geräten können andere Personen im selben Browserprofil diese Daten sehen. Tagesziele und Angaben zum Abnehmen werden nicht gespeichert. Geteilte Links enthalten keine eigenen Eingaben. Der CSV-Export enthält auch deine angepassten Preise. Beim Seitenaufruf verarbeitet der Hostingdienst Verbindungsdaten. Externe Quellen öffnen sich erst beim Anklicken. Der CSV-Export enthält die gefilterte Lebensmittelliste mit Quellen.</p></details></div></div>`;
 groupTrio("haupt");let mealTouched=savedMeal!==null;

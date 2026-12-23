@@ -9,6 +9,12 @@ Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte 
 
 Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Bezugsmenge je 100 g oder je 100 ml. Die Stammdaten der zusätzlichen Produkte und Rezepte bleiben in Foodie. Kosten und Klimafaktoren folgen weiter ihren eigenen Einheiten. Bei Natrium unter der Messgrenze bleibt der Salzbeitrag dieser Zutat offen. Die Bilanz zeigt die Teilsumme mit Grund. Die Sortierung ordnet unvollständige Werte am Ende ein und der Tagesplan erhält keinen scheinbar vollständigen Wert.
 
+## Eine Portion im Tagesvergleich
+
+- Die acht Nährwerte beziehen sich standardmäßig auf die Tageswerte aus [Foodies Tagesmodell](../tageswerte.js). Der Bedarfsrechner stellt Energie und Eiweiß bereit. Bei Spannen zeigt der hellere Balkenabschnitt den Bereich zwischen den zwei möglichen Anteilen. Fehlende Angaben ergeben keine Prozentzahl.
+- Die Rezeptliste kann Energie- und Eiweißanteile pro Portion zeigen. Im Rezept selbst schaltet „Alle Nährwerte“ zur Übersicht um. Eine Zeile führt zum Einzelwert. Die Tagesanteile bleiben beim Ändern der Portionszahl gleich.
+- Eigene Tagesziele bleiben im aktuellen Tab. Eigene Portionsziele und Beiträge anderer Mahlzeiten gelten nur im Einzelvergleich. Neue Rechnerwerte ersetzen eigene Vorgaben für Energie, Eiweiß und gesättigte Fette. Zum Testen mit laufendem lokalen Server `FOODIE_TEST_URL=http://127.0.0.1:8476/ node src/kueche/tageswerte-test.cjs webkit` oder `chromium` ausführen.
+
 ## Rezeptadressen und Google
 
 - Jedes Grundrezept hat eine stabile Adresse aus [adressen.json](adressen.json), etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Die Rezept-ID bleibt für bisherige Links und den Kochmodus erhalten. Bei einem neuen Namen die Adresse beibehalten. Mengen oder Etikettenwerte können als Fragment hinter der Adresse stehen. Persönliche Änderungen erhalten keinen eigenen Sitemap-Eintrag.

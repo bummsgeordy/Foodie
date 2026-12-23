@@ -47,9 +47,10 @@
  #contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/1}
  #contentStart #bedarf .prReadout{display:contents}
  #contentStart #bedarf .prPair{grid-area:1/1}
- #contentStart #bedarf .prMeal{grid-area:2/1;margin:0}
- #contentStart #bedarf .prInterpret{grid-area:4/1}
- #contentStart #bedarf .prComparison{grid-area:5/1}
+ #contentStart #bedarf .prCarry{grid-area:2/1;padding:0}
+ #contentStart #bedarf .prMeal{grid-area:4/1;margin:0}
+ #contentStart #bedarf .prInterpret{grid-area:5/1}
+ #contentStart #bedarf .prComparison{grid-area:6/1}
  #contentStart #bedarf .proteinCalc>.fxCard p{margin-top:0}
  #contentStart #bedarf .prInterpret:empty{display:none}
  #contentStart #etResult{font-size:.95rem}

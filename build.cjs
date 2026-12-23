@@ -60,6 +60,7 @@ ${read('src/antwort/titel.js')}
  else document.body.replaceChildren(frameTemplate.content);
  startupPhase=3;
 ${materia.quelle().rechner}
+${read('src/tageswerte.js')}
 ${script}
 ${read('src/auswahl.js')}
  startupPhase=8;
@@ -163,7 +164,7 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
-  copy.querySelectorAll('[hidden],.rememberBox,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip').forEach(n=>n.remove());
+  copy.querySelectorAll('[hidden],.rememberBox,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip,#kb-listDay').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
   for(const button of copy.querySelectorAll('#profiles button')){
    const tag=document.createElement('span');
