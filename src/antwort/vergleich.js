@@ -142,15 +142,17 @@
    'Der Rechner gibt eine Spanne an. Wähle die Menge für den Vergleich selbst.');
  }
  const controlTarget=$('target');
- window.addEventListener('foodie-day',()=>{
+ function useDayTarget(){
   const d=window.foodieDay.get();
   // Ein Vergleich ist auch ohne Einzelziel möglich. Für unklare Profile
   // wird die alte persönliche Menge durch das neutrale Beispiel ersetzt.
   $('domain').value='auto';
   controlTarget.max=140;
   controlTarget.value=d.valid&&d.lo===d.hi?Math.round(d.lo/3):19;
-  compare();
- });
+ }
+ window.addEventListener('foodie-day',()=>{useDayTarget();compare()});
+ // Die Eingaben wurden vor dem Aufbau des Vergleichs wiederhergestellt.
+ if(!window.foodieDay.get().example)useDayTarget();
  const row=(food,name,cells)=>`<tr><th scope="row"><span>${thumb(food)}${name}</span></th>${cells.map(text=>'<td>'+text+'</td>').join('')}</tr>`;
  const table=(labels,rows)=>`<table><thead><tr>${labels.map(name=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
  window.answerProtein=(shown,t)=>{

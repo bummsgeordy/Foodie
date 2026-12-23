@@ -19,7 +19,7 @@ const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join
 const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
- .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('erweiterung.js'))
+ .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+read('erweiterung.js'))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
@@ -164,7 +164,7 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
-  copy.querySelectorAll('[hidden],.rememberBox,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip,#kb-listDay').forEach(n=>n.remove());
+  copy.querySelectorAll('[hidden],.rememberBox,.prStorage,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip,#kb-listDay').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
   for(const button of copy.querySelectorAll('#profiles button')){
    const tag=document.createElement('span');

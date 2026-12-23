@@ -246,7 +246,7 @@ function showOrigin(){
 // Die Listenposition wird relativ zur ersten sichtbaren Karte gespeichert.
 // So verschiebt eine neue „Weiterkochen“-Zeile die Auswahl nicht.
 window.cookReading=()=>{
- if(session)return {metric,lastMetric,showDay};
+ if(session)return {metric,lastMetric,allNutrients};
  const card=[...$('list').querySelectorAll('[data-recipe]')].find(a=>a.getBoundingClientRect().bottom>48);
  return {
   fields:Object.fromEntries([...filters,'sort'].map(id=>[id,$(id).value])),
@@ -306,7 +306,7 @@ window.cookVisit=(id,part)=>{
  // Nur beim Vor- oder Zurückblättern die Ansicht der Lesestelle übernehmen.
  ({recipe,serves,overrides,step:chosenStep}=session);
  metric=saved?.metric??'kcal';
- lastMetric=saved?.lastMetric??'kcal';showDay=!!saved?.showDay;
+ lastMetric=saved?.lastMetric??'kcal';allNutrients=saved?.allNutrients??true;
  $('links').innerHTML='<a href="#vergleich">Gleich viel Eiweiß vergleichen</a> <a href="#bedarf">Eiweißbedarf berechnen</a> <a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
  (dish.family?`<a id="kb-shop">Einkaufsliste für das Grundrezept</a>`:'<a href="#teller">Eigene Mahlzeit berechnen</a>');
  showOrigin();
@@ -342,12 +342,44 @@ const bar=(v,k)=>{
 };
 
 let swapPlan,lastMetric='kcal';
-$('modes').onclick=e=>{
- const mode=e.target.dataset.mode;
- if(!mode)return;
- showDay=false;metric=mode==='nutrition'?lastMetric:mode;
+// Die Bilanz und die kompakte Zeile am Zeitplan teilen eine Auswahl.
+// Kosten und Klima lassen die letzte Nährwertansicht unverändert.
+function selectMode(key){
+ if(key==='nutrition'){
+  if(isNutrient(metric))allNutrients=!allNutrients;
+  metric=lastMetric;
+ }else{
+  if(isNutrient(key))allNutrients=false;
+  metric=key;
+ }
  draw();
+}
+$('modes').onclick=e=>{
+ const mode=e.target.closest('[data-mode]')?.dataset.mode;
+ if(mode)selectMode(mode);
 };
+const switches=[$('modes').querySelector('[data-mode=nutrition]'),$('direct').querySelector('[data-direct=nutrition]')];
+for(const button of switches){
+ button.innerHTML='Nährwerte <small aria-hidden="true"><span>Alle Werte</span> ⇄ <span>Einzelwert</span></small>';
+}
+function drawMode(nutrition,showDay,sum){
+ const currentView=allNutrients?'Alle Werte':'Einzelwert';
+ const nextView=allNutrients?'Einzelwert':'Alle Werte';
+ const label=nutrition?'Nährwerte · '+currentView+' · Zu „'+nextView+'“ wechseln':'Nährwerte · '+currentView+' anzeigen';
+ for(const button of switches){
+  button.dataset.nutritionView=allNutrients?'all':'single';
+  button.setAttribute('aria-label',label);
+  button.title=label;
+ }
+ $('fastMetrics').hidden=!showDay;
+ $('planSingle').hidden=showDay;
+ if(showDay){
+  for(const button of $('fastMetrics').children)button.querySelector('b').textContent=current(button.dataset.metric).display;
+ }else{
+  const pct=nutrition&&!sum.incomplete?ratio(sum.value,goals[metric]):'';
+  $('planSingle').querySelector('b').textContent=sum.display+(pct?' · '+pct:'');
+ }
+}
 function plan(){
  const candidate=clone(recipe),goal=goals[metric];
  if(isNutrient(metric)&&(!hasRef(goal)||goal.kind==='ref'))return null;
@@ -373,17 +405,12 @@ function drawGoal(){
  const sum=current(metric),g=goals[metric],v=sum.value;
  const nutrition=isNutrient(metric);
  if(nutrition)lastMetric=metric;
- $('readout').setAttribute('aria-pressed',String(nutrition));
- $('readout').setAttribute('aria-label','Nährwert ändern'+(nutrition?' · '+rules[metric][0]:''));
- for(const b of $('direct').querySelectorAll('[data-direct]'))b.setAttribute('aria-pressed',String(b.dataset.direct===metric));
+ const showDay=nutrition&&allNutrients;
+ drawMode(nutrition,showDay,sum);
+ for(const b of $('direct').children)b.setAttribute('aria-pressed',String(b.dataset.direct===(nutrition?'nutrition':metric)));
  for(const b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.mode===(nutrition?'nutrition':metric)));
  for(const group of [$('metric'),$('fastMetrics')]){
   for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
- }
- for(const button of [$('toggleDay'),$('quickDay')]){
-  const title=showDay?'Einzelwert':'Alle Nährwerte';
-  if(button.textContent!==title)button.textContent=title;
-  button.setAttribute('aria-expanded',String(showDay));
  }
  $('metric').hidden=!nutrition||showDay;
  $('dayRows').hidden=!showDay;
@@ -453,10 +480,10 @@ function chooseValue(key){
  const cards=()=>[...$('work').querySelectorAll('[data-task]')];
  const anchor=cards().findIndex(el=>el.getBoundingClientRect().bottom>edge+8);
  const top=()=>cards()[anchor]?.getBoundingClientRect().top;
- const before=top();
+ const before=top(),fromQuick=$('fastMetrics').contains(document.activeElement);
  if(picker.open)picker.close();
- metric=key;showDay=false;
- draw();
+ selectMode(key);
+ if(fromQuick&&$('fastMetrics').hidden)$('readout').focus({preventScroll:true});
  if(before!=null&&before<innerHeight){
   const shift=top()-before;
   if(Math.abs(shift)>1)window.scrollBy(0,shift);
@@ -481,6 +508,10 @@ picker.onclick=e=>{
 $('direct').onclick=e=>{
  const key=e.target.closest('[data-direct]')?.dataset.direct;
  if(key)chooseValue(key);
+};
+$('planSingle').onclick=()=>{
+ jumpTo('goal');
+ $('modes').querySelector('[aria-pressed=true]').focus({preventScroll:true});
 };
 $('showVariants').onclick=()=>jumpTo('choices');
 $('showIngredients').onclick=()=>jumpTo('basket');
@@ -680,21 +711,16 @@ $('minus').onclick=()=>{serves=Math.max(1,serves-1);draw()};
 $('plus').onclick=()=>{serves=Math.min(6,serves+1);draw()};
 $('metric').innerHTML=Object.entries(rules).filter(([k])=>!['co2','price'].includes(k)).map(([k,[name]])=>`<button type="button" data-metric="${k}">${name}</button>`).join('');
 // Am Anfang des Zeitplans direkt wählbar. Beim Scrollen bleibt die kompakte Auswahl oben.
-$('fastMetrics').innerHTML=$('metric').innerHTML;
-$('fastMetrics').onclick=e=>{if(e.target.dataset.metric)chooseValue(e.target.dataset.metric)};
-$('metric').onclick=e=>{if(e.target.dataset.metric){showDay=false;metric=e.target.dataset.metric;draw()}};
-function toggleDay(fromPlan){
- if(!isNutrient(metric))metric=lastMetric;
- showDay=!showDay;
- draw();
- if(fromPlan)jumpTo('goal');
-}
-$('toggleDay').onclick=()=>toggleDay(false);
-$('quickDay').onclick=()=>toggleDay(true);
+$('fastMetrics').innerHTML=nutrients.map(k=>`<button type="button" data-metric="${k}">${rules[k][0]}<b></b></button>`).join('');
+$('fastMetrics').onclick=e=>{
+ const key=e.target.closest('[data-metric]')?.dataset.metric;
+ if(key)chooseValue(key);
+};
+$('metric').onclick=e=>{if(e.target.dataset.metric)selectMode(e.target.dataset.metric)};
 $('dayRows').onclick=e=>{
  const b=e.target.closest('button[data-day-key]');
  if(!b)return;
- showDay=false;metric=b.dataset.dayKey;draw();
+ selectMode(b.dataset.dayKey);
  const selected=$('metric').querySelector('[aria-pressed=true]');
  if($('jump').offsetHeight)jumpTo('goal');
  else $('goal').scrollIntoView({block:'nearest'});
@@ -707,7 +733,7 @@ $('resetGoal').onclick=()=>{
 $('allFacts').onclick=e=>{
  const b=e.target.closest('button');
  if(!b)return;
- metric=b.dataset.k;showDay=false;draw();
+ selectMode(b.dataset.k);
  ($('metric').hidden?$('modes'):$('metric')).querySelector('[aria-pressed=true]').focus({preventScroll:true});
  if($('jump').offsetHeight)jumpTo('goal');else $('goal').scrollIntoView({block:'nearest'});
 };
@@ -715,7 +741,7 @@ $('try').onclick=switchFood;
 $('edit').onclick=editGoal;
 $('all').onclick=()=>editAmounts();
 $('restart').onclick=()=>openSheet('Zurück zum Grundrezept?','Zurücksetzen','<p>Damit setzt du die Mengen, Haken auf der Zutatenliste, eigenen Rezeptpreise, den Kochfortschritt und die Timer dieses Rezepts sowie alle Vergleichsziele zurück.</p>','Zurücksetzen',()=>{
- Object.assign(session,initial(dish));({recipe,serves,overrides,step:chosenStep}=session);metric=lastMetric='kcal';showDay=false;goals=preset();
+ Object.assign(session,initial(dish));({recipe,serves,overrides,step:chosenStep}=session);metric=lastMetric='kcal';allNutrients=true;goals=preset();
 });
 $('print').onclick=()=>window.print();
 function cookPlan(){

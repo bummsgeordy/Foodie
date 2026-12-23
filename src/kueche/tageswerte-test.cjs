@@ -21,7 +21,7 @@ const engine=process.argv[2]||'webkit';
    }
   };
   const measure=async()=>{
-   const clipped=await p.evaluate(()=>[...document.querySelectorAll('#kb-goal,#kb-goal button,#kb-direct,#kb-direct button,#kb-dayRows,#kb-dayRows span,#kb-dayLinks,.kbListShare,.kbTaskSum,.kbTask')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>[e.id,e.className,e.clientWidth,e.scrollWidth,e.innerText.slice(0,40)]));
+   const clipped=await p.evaluate(()=>[...document.querySelectorAll('#kb-goal,#kb-goal button,#kb-direct,#kb-direct button,#kb-fastMetrics,#kb-fastMetrics button,#kb-modes,#kb-readout,#kb-planSingle,#kb-dayRows,#kb-dayRows span,#kb-dayLinks,.kbListShare,.kbTaskSum,.kbTask')].filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>[e.id,e.className,e.clientWidth,e.scrollWidth,e.innerText.slice(0,40)]));
    assert.deepEqual(clipped,[],width+'px '+JSON.stringify(clipped));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   };
@@ -29,20 +29,51 @@ const engine=process.argv[2]||'webkit';
   await el('#kb-goal').waitFor();
   await measure();
   assert.match(await text('#kb-scope'),/Energie je Portion.+Tageswert/);
-  assert.match(await text('#kb-result'),/% vom Tageswert/);
+  const all='#kb-dayRows',single='#kb-result';
+  const switcher='#kb-modes [data-mode=nutrition]',direct='#kb-direct [data-direct=nutrition]';
+  const state=async multi=>{
+   assert.equal(await el(all).isVisible(),multi);
+   assert.equal(await el(single).isVisible(),!multi);
+   assert.equal(await el('#kb-metric').isVisible(),!multi);
+   for(const selector of [switcher,direct]){
+    assert.equal(await el(selector).getAttribute('aria-pressed'),'true');
+    assert.equal(await el(selector).getAttribute('data-nutrition-view'),multi?'all':'single');
+    assert.match(await el(selector).getAttribute('aria-label'),multi?/Alle Werte.+Einzelwert/:/Einzelwert.+Alle Werte/);
+   }
+   if(width<500){
+    assert.equal(await el('#kb-fastMetrics').isVisible(),multi);
+    assert.equal(await el('#kb-planSingle').isVisible(),!multi);
+   }
+  };
+  assert.equal(await el('#kb-modes button').count(),3);
+  assert.equal(await el('#kb-direct button').count(),3);
+  await state(true);
   assert(!(await el('#kb-try').isVisible()));
   assert.equal(await el('#kb-dayBasis a').evaluate(e=>e.pathname),new URL('grundlagen-eiweiss.html',root).pathname);
-  const portion=await text('#kb-result');
-  await act('#kb-plus');assert.equal(await text('#kb-result'),portion);
+  const portion=await text('#kb-dayRows [data-day-key=kcal]');
+  await act('#kb-plus');assert.equal(await text('#kb-dayRows [data-day-key=kcal]'),portion);
   await act('#kb-minus');
-  await snap('#kb-goal','einzel');
-  if(width<500)await snap('#kb-valueBar','kopf');
-  await act(width<500?'#kb-quickDay':'#kb-toggleDay');
   assert.equal(await el('#kb-dayRows button').count(),8);
   assert.equal(await el('#kb-dayRows [data-day-key=kcal] .kbDayBar').count(),1);
   assert.equal(await el('#kb-dayRows [data-day-key=fiber] .kbDayBar').count(),0);
   await measure();await snap('#kb-goal','alle');
+  if(width<500){
+   await snap('#kb-valueBar','kopf');
+   await snap('#kb-fastMetrics','kurz');
+   await act(direct);await state(false);
+   assert.match(await text('#kb-planSingle'),/kcal.+%/);
+   await act('#kb-direct [data-direct=price]');await act(direct);await state(false);
+   await act(direct);await state(true);
+   await act('#kb-direct [data-direct=co2]');await act(direct);await state(true);
+  }
+  await act('#kb-modes [data-mode=co2]');await act(switcher);await state(true);
+  await act(switcher);await state(false);
+  assert.match(await text(single),/% vom Tageswert/);
+  await snap('#kb-goal','einzel');
+  await act(switcher);await state(true);
   await act('#kb-dayRows [data-day-key=protein]');
+  await state(false);
+  await act('#kb-modes [data-mode=price]');await act(switcher);await state(false);
   assert.match(await text('#kb-scope'),/Eiweiß/);
   assert(!(await el('#kb-try').isVisible()));
   await act('#kb-edit');
@@ -71,7 +102,7 @@ const engine=process.argv[2]||'webkit';
   await act('#kb-dayBasis a');await el('#fxRisk').check();await p.goBack();
   await el('#kb-result').waitFor();
   assert.match(await text('#kb-result'),/Tageswert offen/);
-  await act('#kb-toggleDay');
+  await act(switcher);await state(true);
   for(const key of ['kcal','sat','protein'])assert.equal(await el('#kb-dayRows [data-day-key='+key+'] .kbDayBar').count(),0);
   assert.equal(await el('#kb-dayRows [data-day-key=salt] .kbDayBar').count(),1);
   await p.goto(new URL('alltag-kochbuch.html',root).href);

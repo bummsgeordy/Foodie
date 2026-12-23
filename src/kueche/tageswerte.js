@@ -11,7 +11,7 @@ const preset=()=>{
    :{limit,kind,day:false,other:0,example:true}];
  }));
 };
-let showDay=false,listDay=false;
+let allNutrients=true,listDay=false;
 function dayTarget(k){
  const g=goals[k];
  return g.day?g:day.references()[k];

@@ -36,6 +36,7 @@ const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
   const title=sel('#kochbuch h1').textContent;
   if(el('views')||el('graph')||el('clock').hidden||!title||title==='Rezepte')bad.push([url,'Zeitplan als einzige Ansicht']);
   if(el('metric').querySelector('[aria-pressed=true]').dataset.metric!=='kcal')bad.push([url,'Energie als Vorgabe']);
+  if(el('dayRows').hidden||el('dayRows').querySelectorAll('[data-day-key]').length!==8||el('fastMetrics').hidden)bad.push([url,'Gesamtansicht als Vorgabe']);
   const directions=[...el('directions').children];
   const tasks=[...el('work').querySelectorAll('[data-task]')];
   if(tasks.length!==6||tasks.some(t=>!(+t.dataset.end>+t.dataset.start)))bad.push([url,'Zeitfenster']);
@@ -81,7 +82,7 @@ const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
   if(/NaN|undefined|\[object Object\]/.test(el('page').innerText))bad.push([url,'NaN']);
   if(sel('[data-k="price"]').textContent.includes('Teil'))bad.push([url,'Preis']);
   if(el('allFacts').querySelector('[data-k="co2"]').textContent.includes('Teil'))incomplete++;
-  check('start','#kb-work .kbTask,#kb-work .kbTaskSum,#kb-goal,#kb-scope');
+  check('start','#kb-work .kbTask,#kb-work .kbTaskSum,#kb-goal,#kb-scope,#kb-readout,#kb-fastMetrics,#kb-fastMetrics button,#kb-direct,#kb-modes,#kb-dayRows button');
   for(const mode of ['price','co2']){
    sel('#kb-modes [data-mode="'+mode+'"]').click();
    check(mode,'#kb-work .kbTask,#kb-work .kbTaskSum,#kb-goal');
@@ -132,8 +133,8 @@ for(const w of [320,390,1024]){
  await tap('#etTable [data-et-key=salt]');await p.fill('#etAmount','10');await check('#etResult',/0,92 g/);
  await tap('#etCook');
  assert.equal(p.url(),recipeURL('sesam')+'#light/10');
- await check('#kochbuch h1',/Sesam/);await check('#kb-result',/kcal/);
- await tap('#kb-metric [data-metric="salt"]');await check('#kb-result',/1,09 g/);await check('#kb-transfer',/10 ml/);
+ await check('#kochbuch h1',/Sesam/);await check('#kb-dayRows [data-day-key=kcal]',/kcal/);
+ await tap('#kb-dayRows [data-day-key=salt]');await check('#kb-result',/1,09 g/);await check('#kb-transfer',/10 ml/);
  await tap('#kb-plus');await check('#kb-directions [data-step="2"]',/30\s*ml/);
  await tap('#kb-try');await width('#kb-sheet');await check('#kb-contents',/1,86 g/);await tap('#kb-save');
  await check('#kb-result',/1,86 g/);
@@ -234,7 +235,7 @@ assert.equal(await p.locator('#kb-ingredients li[hidden]').count(),1);
 await check('#kb-openCount',/12 von 13/);
 await tap('[data-ingredients="shopping"]');await check('#kb-openCount',/11 von 12/);
 await tap('[data-ingredients="steps"]');
-await jump('goal');await tap('#kb-metric [data-metric="protein"]');await jump('steps');await check('#kb-scope',/Eiweiß/);
+await jump('goal');await tap('#kb-dayRows [data-day-key=protein]');await jump('steps');await check('#kb-scope',/Eiweiß/);
 await jump('choices');await jump('basket');await tap('#kb-onlyOpen');await tap('#kb-ingredients input');
 await tap('#kb-cook');await tap('#kb-start');await tap('#kb-exit');await tap('#kb-page .kbTools a');
 await check('#kb-resume',/Sesam-Ingwer-Tofu/);await tap('#kb-resume a');await tap('#kb-cook');
@@ -293,7 +294,7 @@ await check('#kb-result',/Teil/);await check('#kb-result',/Natrium/);
 assert.equal(await p.locator('#kb-edit').isVisible(),false);
 await go('alltag-kochbuch.html#sesam');
 const swap=async id=>{await tap('[data-choice="'+id+'"]');await tap('#kb-save')};
-await tap('#kb-metric [data-metric="protein"]');await tap('[data-choice="38867"]');
+await tap('#kb-dayRows [data-day-key=protein]');await tap('[data-choice="38867"]');
 await check('#kb-contents',/40,8 g/);await tap('#kb-save');
 assert.match(await p.locator('#trail span').textContent(),/Hähnchen/);await check('#kb-node-tofu',/Hähnchen/);await check('#kb-result',/40,8 g/);
 await check('#kb-directions',/Hähnchen/);await check('#kb-work [data-task="1"]',/Hähnchen/);
@@ -316,7 +317,7 @@ await openFromList('linsenreis');await swap('brownrice');await tap('#kb-cook');
 await check('#kb-detail',/Vollkornreis garen/);assert.equal(await p.inputValue('#kb-duration'),'40');await tap('#kb-exit');
 // Beim Wiederöffnen im selben Tab bleibt der zuvor gewählte Vollkornreis erhalten.
 await openFromList('sesam');await check('#kb-ingredients',/Vollkornreis/);await swap('38867');
-await check('#kb-allFacts [data-k="protein"]',/41,1 g/);await tap('#kb-addDay');
+await check('#kb-dayRows [data-day-key=protein]',/41,1 g/);await tap('#kb-addDay');
 await check('.planRowTitle',/Sesam-Ingwer-Hähnchen/);await check('#planProtein',/41,1 g/);
 await go('alltag-kochbuch.html#burger-rind');
 await tap('#kb-plus');await tap('[data-mode="price"]');await swap('burger-soja');

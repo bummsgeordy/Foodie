@@ -12,7 +12,7 @@ Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Be
 ## Eine Portion im Tagesvergleich
 
 - Die acht Nährwerte beziehen sich standardmäßig auf die Tageswerte aus [Foodies Tagesmodell](../tageswerte.js). Der Bedarfsrechner stellt Energie und Eiweiß bereit. Bei Spannen zeigt der hellere Balkenabschnitt den Bereich zwischen den zwei möglichen Anteilen. Fehlende Angaben ergeben keine Prozentzahl.
-- Die Rezeptliste kann Energie- und Eiweißanteile pro Portion zeigen. Im Rezept selbst schaltet „Alle Nährwerte“ zur Übersicht um. Eine Zeile führt zum Einzelwert. Die Tagesanteile bleiben beim Ändern der Portionszahl gleich.
+- Die Rezeptliste kann Energie- und Eiweißanteile pro Portion zeigen. Jedes neu geöffnete Rezept beginnt mit der Übersicht „Alle Werte“. Ein erneuter Druck auf „Nährwerte“ wechselt zwischen „Alle Werte“ und „Einzelwert“. Eine Zeile der Bilanz führt zum jeweiligen Einzelwert. Nach „Kosten“ oder „Klima“ stellt „Nährwerte“ die letzte Ansicht wieder her. Die Tagesanteile bleiben beim Ändern der Portionszahl gleich.
 - Eigene Tagesziele bleiben im aktuellen Tab. Eigene Portionsziele und Beiträge anderer Mahlzeiten gelten nur im Einzelvergleich. Neue Rechnerwerte ersetzen eigene Vorgaben für Energie, Eiweiß und gesättigte Fette. Zum Testen mit laufendem lokalen Server `FOODIE_TEST_URL=http://127.0.0.1:8476/ node src/kueche/tageswerte-test.cjs webkit` oder `chromium` ausführen.
 
 ## Rezeptadressen und Google
@@ -33,7 +33,7 @@ Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Un
 ## Finden, einkaufen und weiterkochen
 
 - Die Suche und die Mahlzeit-, Zeit-, Geräte- und Nährwertfilter bilden eine gemeinsame Auswahl. Alle Filter und die Sortierung sind direkt sichtbar. Die Trefferzahl führt zur Liste. Wer die Filter einklappt, behält auf kleinen Bildschirmen eine Schnellauswahl. Die Sortierung nutzt die Mengen und Beispielpreise der Grundrezepte je Portion. Fehlende Werte landen am Ende. „Alle Rezepte“ stellt beim Rückweg aus einem Rezept Filter, Sortierung und Leseposition wieder her.
-- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Zeitplan, Varianten, Zutaten, Bilanz und Anleitung. Über dem Zeitplan kannst du direkt zwischen acht Nährwerten, Kosten und Klima wechseln. Die kompakte Auswahl bleibt auch beim Scrollen erreichbar. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
+- Auf schmalen Bildschirmen wechselt die Sprungzeile zwischen Zeitplan, Varianten, Zutaten, Bilanz und Anleitung. Über dem Zeitplan siehst du die acht Mengen je Portion. „Nährwerte“ schaltet auch dort zur Einzelansicht und zurück. Die Zeile direkt darunter öffnet beim Scrollen die Auswahl des Werts im Zeitplan. „Bilanz“ führt zu den Tagesanteilen mit Balken. Im Rezept gelten die eingestellten Mengen und Preise. Die Einkaufsliste summiert gleiche Zutaten, zeigt auf Wunsch nur offene Positionen und entfernt einen Haken, sobald sich die benötigte Menge ändert.
 - Der Kochmodus zeigt zuerst Zutaten und Anleitung. Ein Schritt kann auch ohne Timer beginnen. Der Timer zählt nur die dafür vorgesehene Zeit. Laufende Zubereitungen erscheinen im selben Tab über der Rezeptsuche. Bei einem Wechsel auf eine andere Website oder beim Neuladen können Auswahl und Timer verloren gehen.
 
 ### Zutaten nach Zubereitung und Einkauf

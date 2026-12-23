@@ -47,13 +47,14 @@
  <section id="kb-steps" aria-label="Ablaufdiagramm">
  <div class="graphHead" id="kb-valueBar">
   <div id="kb-direct" role="group" aria-label="Wert für den Ablauf wählen">
-   <button id="kb-readout" type="button" aria-haspopup="dialog" aria-controls="kb-picker">Nährwerte <span aria-hidden="true">⌄</span></button>
+   <button type="button" data-direct="nutrition" aria-controls="kb-fastMetrics kb-planSingle">Nährwerte</button>
    <button type="button" data-direct="price">Kosten</button>
    <button type="button" data-direct="co2">Klima</button>
-   <button type="button" class="kbDaySwitch" id="kb-quickDay" aria-controls="kb-dayRows">Alle Nährwerte</button>
   </div>
+  <button id="kb-readout" type="button" aria-haspopup="dialog" aria-controls="kb-picker"></button>
   <strong id="kb-scope"></strong><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
- <div id="kb-fastMetrics" role="group" aria-label="Nährwert im Zeitplan"></div>
+ <div id="kb-fastMetrics" role="group" aria-label="Nährwerte je Portion, Einzelwert wählen"></div>
+ <button type="button" id="kb-planSingle" aria-controls="kb-goal" hidden><b></b> Zur Bilanz ↓</button>
  <div id="kb-clock">
   <div class="kbPlanTitle"><h2 id="kb-planTitle" tabindex="-1">Zeitplan</h2><span id="kb-planUnit"></span><button id="kb-toText" type="button" aria-controls="kb-classic">Anleitung ↓</button></div>
   <p id="kb-whenHint"></p>
@@ -74,8 +75,11 @@
  </section>
 </div>
 <section id="kb-goal" aria-label="Wert und Ziel">
- <div class="kbGoalHead"><div id="kb-modes" role="group" aria-label="Was möchtest du im Ablauf sehen?"><button data-mode="nutrition">Nährwerte</button><button data-mode="price">Kosten</button><button data-mode="co2">Klima</button></div>
-  <button type="button" class="kbDaySwitch" id="kb-toggleDay" aria-controls="kb-dayRows">Alle Nährwerte</button></div>
+ <div class="kbGoalHead"><div id="kb-modes" role="group" aria-label="Bilanz je Portion">
+  <button type="button" data-mode="nutrition" aria-controls="kb-dayRows kb-metric kb-result">Nährwerte</button>
+  <button type="button" data-mode="price">Kosten</button>
+  <button type="button" data-mode="co2">Klima</button>
+ </div></div>
  <div id="kb-metric" role="group" aria-label="Nährwert im Ablaufdiagramm"></div>
  <div id="kb-dayRows" hidden></div>
  <div id="kb-result" aria-live="polite" aria-atomic="true"></div>
@@ -117,7 +121,7 @@
  <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
  <p>Klima zeigt die Treibhausgase der Zutaten bis zum Einkauf nach dem <a href="https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichten-in-deutschland/">ifeu-Modell für Deutschland</a>. Küchenenergie und Einkaufsfahrt sind ausgenommen. Bei fehlenden Werten steht eine Teilsumme, ohne Hochrechnung. Ein Stern kennzeichnet Näherungen. <a href="#umwelt">Weitere Umweltwirkungen</a></p>
  <div id="kb-climateProof"></div>
- <p>Eigene Ziele sind Vergleichswerte. Die Startwerte sind frei gewählte Beispiele. Beim Tagesziel zeigt die Grafik den Anteil einer Portion am Tagesziel. Die übrigen Mahlzeiten zählen nur bei der Tagesbilanz mit. Deine Änderungen bleiben bis zum Neuladen im Tab.</p>
+ <p>Die Übersicht zeigt, wie viel eine Portion zum Tag beiträgt. Bei einem Einzelwert kannst du ein eigenes Ziel festlegen und weitere Mahlzeiten berücksichtigen. Diese Rezeptziele gelten bis zum Neuladen. Für Energie und Eiweiß übernimmt Foodie die Angaben aus dem Bedarfsrechner.</p>
  <p>Foodie-Rezeptvarianten, noch nicht in der Küche überprüft. Nährwerte aus dem Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ergänzt durch Produktangaben. Namen gekürzt und Portionswerte berechnet. <a href="#atlas">Datenbank und Belege</a></p>
  <p>Stand der Rezept- und Produktdaten vom 19.12.2026. Preise und Rezepturen können sich ändern. Prüfe bei Bedarf das aktuelle Etikett.</p><div id="kb-sources"></div>
  </details>

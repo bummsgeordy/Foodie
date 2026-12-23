@@ -1657,7 +1657,6 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
  #bedarf .proteinCalc>.fxCard{padding:12px}
  #bedarf .proteinCalc .fxFields{margin-block:7px}
  #bedarf .proteinCalc label{margin-top:5px}
- #bedarf .proteinCalc>.fxCard h2{display:none}
  #bedarf .proteinCalc .fxRisk{padding-block:6px}
  #mix #aaPresets{gap:5px}
  #mix #aaPresets button{font-size:13px;padding:6px 10px}
@@ -2622,7 +2621,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-steps .graphHead{border:0}
 #kitchen #kb-choices{margin-top:20px;border-top:1px solid var(--line);padding:16px 0 0}
 #kitchen #kb-overview{font-weight:550;margin:0 0 9px;color:var(--copy);font-size:.95rem}
-#kitchen #kb-readout,#kitchen #kb-jump{display:none}
+#kitchen #kb-readout,#kitchen #kb-jump,#kitchen #kb-planSingle{display:none}
 #kitchen .kbShoppingStatus{justify-content:space-between;margin-top:7px;gap:5px 10px}
 #kitchen #kb-openCount{font-size:.89rem;font-weight:600}
 #kitchen #kb-onlyOpen{padding-inline:7px}
@@ -2643,7 +2642,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-jump button{min-width:0;line-height:1.2;font-size:.94rem;padding:5px;color:var(--copy);
   font-weight:600;overflow-wrap:anywhere;border-radius:0}
  #kitchen #kb-jump button[aria-current]{color:var(--green);box-shadow:inset 0 -3px currentColor}
- #kitchen #kb-readout{display:block;flex:none}
+ #kitchen #kb-scope{display:none}
+ #kitchen #kb-readout{display:flex;align-items:center;justify-content:space-between;font-size:.88rem;min-height:36px;font-weight:600;line-height:1.2;white-space:normal;text-align:left;overflow-wrap:anywhere;letter-spacing:-.01em}
+ #kitchen #kb-readout:after{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;margin:0 6px 4px 0}
+ #kitchen #kb-planSingle{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;width:100%;margin-bottom:10px;padding:4px 9px;background:var(--pale);border-radius:8px;font-size:.89rem}
+ #kitchen #kb-planSingle b{font-size:.98rem;color:var(--ink)}
  #kitchen #kb-showVariants,#kitchen #kb-showIngredients{display:none}
  #kitchen #kb-goal{margin-top:10px}
  #kitchen .workspace :is(button,input,select,summary,a){scroll-margin-top:calc(var(--bar,0px) + 52px)}
@@ -2685,24 +2688,28 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media screen and (max-width:980px){
  #kitchen #kb-valueBar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;
   background:white;padding:5px 0 6px;position:sticky;top:calc(var(--bar,0px) + 46px);z-index:3}
- #kitchen #kb-fastMetrics{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 9px}
- #kitchen #kb-fastMetrics button{min-height:40px;line-height:1.2;font-size:.84rem;padding:4px 7px;border-radius:6px;
-  color:var(--copy);background:var(--pale);overflow-wrap:anywhere;scroll-margin-top:calc(var(--bar,0px) + 132px)}
+ #kitchen #kb-fastMetrics{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 10px}
+ #kitchen #kb-fastMetrics button{display:block;flex:1 0 auto;min-height:45px;line-height:1.2;font-size:.8rem;padding:6px 5px;border-radius:6px;
+  color:var(--copy);background:var(--pale);overflow-wrap:anywhere;scroll-margin-top:calc(var(--bar,0px) + 160px)}
+ #kitchen #kb-fastMetrics b{display:block;font-weight:480;margin-top:3px;font-size:.82rem}
  #kitchen #kb-fastMetrics button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -3px currentColor;background:var(--soft)}
- #kitchen #kb-direct{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;
+ #kitchen #kb-direct{display:grid;grid-template-columns:minmax(max-content,1.9fr) 1fr 1fr;gap:4px;
   padding:2px;background:#edf2f2;border-radius:9px}
  #kitchen #kb-direct button{display:block;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
   line-height:1.18;padding:4px 2px;border-radius:7px}
+ #kitchen #kb-direct [data-direct=nutrition]{padding-inline:9px}
  #kitchen #kb-direct [aria-pressed=true]{color:#fff;background:var(--green)}
- #kitchen #kb-direct span{display:inline-block;margin-left:2px;transform:translateY(-2px);font-size:1.1em}
- #kitchen #kb-scope{font-weight:620;font-size:.88rem;line-height:1.25;margin-top:3px}
  #kitchen #kb-steps .kbTask{scroll-margin-top:128px}
 }
 @media screen and (min-width:600px) and (max-width:980px){
  #kitchen #kb-valueBar{grid-template-columns:minmax(285px,1fr) minmax(0,1.1fr);gap:14px}
 }
+@media screen and (max-width:380px){
+ /* Nur „Gesättigte Fette“ braucht bei wenig Platz eine zweite Zeile. */
+ #kitchen #kb-fastMetrics button[data-metric=sat]{flex-basis:26%;min-width:min-content}
+}
 @media screen and (max-width:355px){
- #kitchen #kb-direct button,#kitchen #kb-scope{font-size:.81rem}
+ #kitchen #kb-direct button,#kitchen #kb-readout{font-size:.81rem}
  #kitchen #kb-pickValues button{font-size:.84rem;padding-inline:7px}
 }
 
@@ -2727,11 +2734,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbGoalHead,#kitchen .kbListTop,#kitchen .kbDayAmounts,#kitchen .kbListShare{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
 #kitchen .kbGoalHead{grid-column:1/-1;border-bottom:1px solid #cadfd6;padding:6px 0}
 #kitchen .kbListTop{gap:6px 12px}
-#kitchen .kbGoalHead #kb-modes{flex:1;gap:10px;border:none;margin:0}
-#kitchen .kbGoalHead #kb-modes button{flex:1 0 auto;min-width:max-content;min-height:40px;font-size:.88rem}
-#kitchen button.kbDaySwitch,#kitchen #kb-direct button.kbDaySwitch{padding:5px 8px;min-height:42px;border-radius:8px;line-height:1.16;font-size:.85rem;font-weight:650;color:var(--green);background:#fff;border:1px solid #8cab9f;white-space:normal}
+#kitchen .kbGoalHead #kb-modes{flex:1;gap:6px;border:none;margin:0}
+#kitchen .kbGoalHead #kb-modes button{display:block;flex:1 0 auto;min-width:max-content;min-height:46px;font-size:.88rem;line-height:1.22}
+#kitchen button.kbDaySwitch{padding:5px 8px;min-height:42px;border-radius:8px;line-height:1.16;font-size:.85rem;font-weight:650;color:var(--green);background:#fff;border:1px solid #8cab9f;white-space:normal}
 #kitchen #kb-listDay[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
-#kitchen #kb-toggleDay{max-width:6.25em}
+#kitchen button[data-nutrition-view] small{display:block;font-size:.76rem;line-height:1.5;margin:1px 0 2px;color:inherit;white-space:nowrap;letter-spacing:-.015em}
+#kitchen [data-nutrition-view=all] small span:first-child,#kitchen [data-nutrition-view=single] small span:last-child{font-weight:750;text-decoration:underline;text-underline-offset:2px}
+#kitchen button[data-nutrition-view]:hover{text-decoration:none}
 #kitchen #kb-dayRows,#kitchen #kb-dayInfo,#kitchen #kb-resetGoal{grid-column:1/-1;min-width:0}
 #kitchen #kb-dayRows>p:first-child{margin:8px 0;font-size:.95rem}
 #kitchen #kb-dayRows button{display:block;border-radius:0;width:100%;text-align:left;color:var(--copy);padding:8px 0;line-height:1.3;border-bottom:1px solid #d5e5dd}
@@ -2756,19 +2765,12 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-goal #kb-result .kbDayBar{height:9px;margin:10px 0 7px}
 #kitchen #kb-resetGoal{justify-self:start}
 @container(max-width:295px){
- #kitchen .kbGoalHead #kb-modes{gap:6px}
- #kitchen .kbGoalHead #kb-modes button,#kitchen #kb-toggleDay{font-size:.81rem}
+ #kitchen .kbGoalHead #kb-modes button{font-size:.83rem}
 }
 @media screen and (max-width:980px){
- #kitchen #kb-direct{grid-template-columns:1.3fr .9fr .8fr 1.15fr}
- #kitchen #kb-direct button.kbDaySwitch{padding:2px 3px;font-size:.81rem}
  #kitchen #kb-goal #kb-result{grid-column:1/-1}
  #kitchen #kb-edit{justify-self:start}
  #kitchen #kb-goal{grid-template-columns:minmax(0,1fr)}
-}
-@media screen and (max-width:365px){
- #kitchen #kb-direct span{display:none}
- #kitchen #kb-direct button.kbDaySwitch{font-size:.76rem}
 }
 @media print{
  #kitchen .kbDaySwitch,#kitchen #kb-resetGoal,#kitchen #kb-dayInfo summary{display:none}
@@ -3238,6 +3240,21 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #dayTarget .dayPair strong{font-size:1.12rem}
 #dayTarget #dayFollow{min-height:44px}
 #dayTarget [hidden]{display:none}
+
+/* Die persönliche Kopie ist unabhängig von der Speicherung der Einkaufsliste. */
+#bedarf .prStorage{margin-top:14px;padding-top:14px;border-top:1px solid #d5e0e0}
+#bedarf .prStorage [hidden],#bedarf #daySaved[hidden]{display:none}
+#bedarf .prActions{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:6px}
+#bedarf .prStorage button{min-height:44px;font-weight:650;font-size:.95rem;line-height:1.35;white-space:normal}
+#bedarf #daySave{background:#0d594d;color:white;border:1px solid #0d594d;border-radius:8px;padding:10px 15px}
+#bedarf #daySave:disabled{background:#edf3f2;color:#435c58;border-color:#cdded9;cursor:default;opacity:1}
+#bedarf .prStorage button.link{background:transparent;padding:5px 0;color:#095d50;border:0;text-align:left;text-decoration:underline;text-underline-offset:.18em}
+#bedarf .prStorage small{font-size:.875rem;line-height:1.42;color:#405461}
+#bedarf #dayStorageStatus{font-weight:600;margin-bottom:3px}
+#bedarf .proteinCalc>.fxCard h2{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px}
+#bedarf #daySaved{display:inline-block;font-size:.82rem;letter-spacing:normal;color:#07584d;margin-left:4px}
+@container(max-width:360px){#bedarf #daySave{width:100%}}
+@media print{#bedarf .prStorage,#bedarf #daySaved{display:none}}
 /* Gleiche Bedienung für direkt sichtbare Beispiele und deren Varianten. */
 #contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button{
  display:block;min-width:0;min-height:44px;padding:7px 8px;margin:0;

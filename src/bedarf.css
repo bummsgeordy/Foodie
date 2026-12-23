@@ -92,3 +92,18 @@
 #dayTarget .dayPair strong{font-size:1.12rem}
 #dayTarget #dayFollow{min-height:44px}
 #dayTarget [hidden]{display:none}
+
+/* Die persönliche Kopie ist unabhängig von der Speicherung der Einkaufsliste. */
+#bedarf .prStorage{margin-top:14px;padding-top:14px;border-top:1px solid #d5e0e0}
+#bedarf .prStorage [hidden],#bedarf #daySaved[hidden]{display:none}
+#bedarf .prActions{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:6px}
+#bedarf .prStorage button{min-height:44px;font-weight:650;font-size:.95rem;line-height:1.35;white-space:normal}
+#bedarf #daySave{background:#0d594d;color:white;border:1px solid #0d594d;border-radius:8px;padding:10px 15px}
+#bedarf #daySave:disabled{background:#edf3f2;color:#435c58;border-color:#cdded9;cursor:default;opacity:1}
+#bedarf .prStorage button.link{background:transparent;padding:5px 0;color:#095d50;border:0;text-align:left;text-decoration:underline;text-underline-offset:.18em}
+#bedarf .prStorage small{font-size:.875rem;line-height:1.42;color:#405461}
+#bedarf #dayStorageStatus{font-weight:600;margin-bottom:3px}
+#bedarf .proteinCalc>.fxCard h2{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px}
+#bedarf #daySaved{display:inline-block;font-size:.82rem;letter-spacing:normal;color:#07584d;margin-left:4px}
+@container(max-width:360px){#bedarf #daySave{width:100%}}
+@media print{#bedarf .prStorage,#bedarf #daySaved{display:none}}

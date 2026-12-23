@@ -526,12 +526,11 @@ function moreProtein(){
  ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbedarf. Die Beispielwerte kannst du anpassen.',`
+pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbedarf. Wenn du möchtest, merkt sich dieser Browser deine Angaben.',`
 <div class="fxSplit proteinCalc">
  ${outFx('fxProtein')}
  <div class="fxCard">
-  <h2>Deine Angaben</h2>
-  <p>Deine Änderungen gelten in diesem Tab bis zum Neuladen.</p>
+  <h2>Deine Angaben <span id="daySaved" hidden>Gespeichert ✓</span></h2>
   <div class="fxFields">
    ${inputFx('fxAge','Alter (J.)',40,...prBounds.age)}
    ${inputFx('fxHeight','Größe (cm)',175,...prBounds.cm)}
@@ -548,7 +547,15 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
    ${optsFx('fxActivity','Alltagsaktivität ohne Sport',prActivities.map(([title])=>title))}
   </div>
   <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
-  <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
+  <div class="prStorage">
+   <div class="prActions">
+    <button type="button" id="daySave" aria-describedby="dayStorageNote">Auf diesem Gerät speichern</button>
+    <button type="button" class="link" id="dayForget" hidden>Gespeicherte Angaben löschen</button>
+   </div>
+   <small id="dayStorageStatus" role="status"></small>
+   <small id="dayStorageNote">Wer diesen Browser mit dir nutzt, kann die gespeicherten Angaben und dein Ziel sehen.</small>
+   <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
+  </div>
  </div>
 </div>
 <details class="prMethods"><summary>Wie berechnet Foodie den Energiebedarf?</summary>
@@ -567,6 +574,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  $('dayReset').hidden=example;
  const msg=t=>{
   window.foodieDay.set(null);
+  profileMemory.update();
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
  };
  if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
@@ -603,20 +611,31 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
  // Dieselben gerundeten Tageswerte, die auf dem Rechner stehen. Bereiche bleiben Bereiche.
  window.foodieDay.set({example,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
+ profileMemory.update();
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
 const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input,.proteinCalc select')];
-$('dayReset').onclick=()=>{
+const profileMemory=initProfileMemory(renderers.bedarf);
+function resetProfile(){
  for(const field of profileInputs){
   if(field.type==='checkbox')field.checked=false;
   else if(field.tagName==='SELECT')field.selectedIndex=0;
   else field.value=field.defaultValue;
  }
  renderers.bedarf();
- $('fxAge').focus({preventScroll:true});
+}
+$('dayReset').onclick=()=>{
+ profileMemory.edited();
+ resetProfile();
+ $('fxAge').focus();
 };
-// Auch bei einem Direkteinstieg in ein Rezept kommt das Beispiel aus diesem Formular.
+// Auch beim Einstieg direkt ins Rezept die gespeicherten Angaben mit den
+// heutigen Regeln prüfen. Bei unzulässigen Kombinationen das Beispiel laden.
 renderers.bedarf();
+if(profileMemory.hasProfile()&&!window.foodieDay.get().valid){
+ profileMemory.damaged();
+ resetProfile();
+}
 // Der Vergleich bleibt für frei gewählte Beispielmengen nutzbar.
 // Weder das Tagesergebnis noch die Eingaben gehören in den Link.
 $('fxProtein').addEventListener('click',event=>{
@@ -797,7 +816,7 @@ pageFx('beratung','Was möchte ich beim nächsten Termin fragen?','Eine konkrete
 });
 $('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()};
 window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
-pageFx('autor','Über Foodie','Foodie ist mein unabhängiges Projekt rund um Ernährung. Hier kannst du nachlesen, was gesunde Ernährung ausmacht, und selbst vergleichen, wie sich deine Wahl auf Umwelt und Kosten auswirkt.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich mich gesund und umweltbewusst ernähren kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Zu einer guten Ernährung gehört für mich auch der Genuss. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p><p>Mit kurzen Erklärungen, Grafiken und Rechnern möchte ich diese Zusammenhänge verständlich machen. An einer <a href="#einstieg/kapitel/alltag/bolognese/halb">Bolognese</a> kannst du selbst ausprobieren, wie sich Nährwerte, Kosten und Klimabilanz ändern, wenn du einen Teil des Hacks durch Soja ersetzt.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Ich entwickle Foodie als <strong>privates Hobbyprojekt</strong> für mich und teile es öffentlich mit allen, die sich für Ernährung interessieren. Foodie ist weder ein kommerzielles Produkt noch ein journalistisches Angebot.</p><p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Ich unterscheide zwischen Referenzwerten, gemessenen Effekten und Rechenbeispielen. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Der Eiweißrechner speichert deine persönlichen Angaben nicht.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
+pageFx('autor','Über Foodie','Foodie ist mein unabhängiges Projekt rund um Ernährung. Hier kannst du nachlesen, was gesunde Ernährung ausmacht, und selbst vergleichen, wie sich deine Wahl auf Umwelt und Kosten auswirkt.',`<div class="fxSplit"><article class="fxCard"><h2>Wie die Idee entstand</h2><p>Ich wollte herausfinden, wie ich mich gesund und umweltbewusst ernähren kann. Besonders schwer fand ich es, verlässliche Angaben zur Menge und Qualität pflanzlicher Proteine mit Umweltdaten zu vergleichen. So entstand Foodie.</p><p>Zu einer guten Ernährung gehört für mich auch der Genuss. Ich möchte mich wohlfühlen und neue Gerichte entdecken. Mich interessiert auch, unter welchen Bedingungen Menschen unsere Lebensmittel herstellen. Wie wirkt sich das auf Tiere und andere Lebewesen aus? Was bedeutet es für Böden, Wasser und Klima?</p><p>Mit kurzen Erklärungen, Grafiken und Rechnern möchte ich diese Zusammenhänge verständlich machen. An einer <a href="#einstieg/kapitel/alltag/bolognese/halb">Bolognese</a> kannst du selbst ausprobieren, wie sich Nährwerte, Kosten und Klimabilanz ändern, wenn du einen Teil des Hacks durch Soja ersetzt.</p></article><article class="fxCard"><h2>Wer dahintersteht</h2><p>Ich bin Facharzt für Innere Medizin, Diabetologie und Endokrinologie. Ich entwickle Foodie als <strong>privates Hobbyprojekt</strong> für mich und teile es öffentlich mit allen, die sich für Ernährung interessieren. Foodie ist weder ein kommerzielles Produkt noch ein journalistisches Angebot.</p><p>Konzept und Inhalte stammen von mir. Bei der Programmierung und Aufbereitung unterstützt mich Codex.</p><p><a href="https://github.com/bummsgeordy">Mein GitHub-Profil ↗</a></p><p><a href="https://github.com/bummsgeordy/Foodie/issues">Fehler melden und Ideen einreichen ↗</a></p><small>GitHub-Beiträge sind öffentlich. Bitte keine persönlichen Gesundheitsdaten posten.</small></article></div><h2>Wie die Inhalte entstehen</h2><p>Die Auswahl orientiert sich an Fachgesellschaften, systematischen Übersichten und Originaldaten. Ich unterscheide zwischen Referenzwerten, gemessenen Effekten und Rechenbeispielen. Lebensmittelwerte schwanken. Preise sind Momentaufnahmen. KI-Bilder dienen der Illustration. Foodie bietet allgemeine Informationen und ersetzt keine medizinische Beratung.</p><p>Die Rechner arbeiten im Browser. Mengen und Preise werden nur auf Wunsch auf diesem Gerät gespeichert. Im <a href="#bedarf">Bedarfsrechner</a> kannst du deine Angaben separat in diesem Browser speichern und wieder löschen. Wer dasselbe Browserprofil nutzt, kann sie sehen.</p>`,'project mri',['quellen','Daten und Methoden prüfen']);
 ($('einkauf').querySelector('[data-meal="muesli"]')||$('einkauf').querySelector('.panel')).insertAdjacentHTML('afterend',` ${fxLink('ersatz/drinks','Drinks vergleichen')}<h3>Was bedeutet „davon Zucker“?</h3><p>Die Nährwerttabelle zählt auch natürlich enthaltenen Zucker mit. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen. Vergleiche bei Getränken die Werte je 100 ml und den Preis je Liter.</p>`);
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 

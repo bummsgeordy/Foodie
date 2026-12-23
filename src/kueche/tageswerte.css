@@ -1,11 +1,13 @@
 #kitchen .kbGoalHead,#kitchen .kbListTop,#kitchen .kbDayAmounts,#kitchen .kbListShare{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
 #kitchen .kbGoalHead{grid-column:1/-1;border-bottom:1px solid #cadfd6;padding:6px 0}
 #kitchen .kbListTop{gap:6px 12px}
-#kitchen .kbGoalHead #kb-modes{flex:1;gap:10px;border:none;margin:0}
-#kitchen .kbGoalHead #kb-modes button{flex:1 0 auto;min-width:max-content;min-height:40px;font-size:.88rem}
-#kitchen button.kbDaySwitch,#kitchen #kb-direct button.kbDaySwitch{padding:5px 8px;min-height:42px;border-radius:8px;line-height:1.16;font-size:.85rem;font-weight:650;color:var(--green);background:#fff;border:1px solid #8cab9f;white-space:normal}
+#kitchen .kbGoalHead #kb-modes{flex:1;gap:6px;border:none;margin:0}
+#kitchen .kbGoalHead #kb-modes button{display:block;flex:1 0 auto;min-width:max-content;min-height:46px;font-size:.88rem;line-height:1.22}
+#kitchen button.kbDaySwitch{padding:5px 8px;min-height:42px;border-radius:8px;line-height:1.16;font-size:.85rem;font-weight:650;color:var(--green);background:#fff;border:1px solid #8cab9f;white-space:normal}
 #kitchen #kb-listDay[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
-#kitchen #kb-toggleDay{max-width:6.25em}
+#kitchen button[data-nutrition-view] small{display:block;font-size:.76rem;line-height:1.5;margin:1px 0 2px;color:inherit;white-space:nowrap;letter-spacing:-.015em}
+#kitchen [data-nutrition-view=all] small span:first-child,#kitchen [data-nutrition-view=single] small span:last-child{font-weight:750;text-decoration:underline;text-underline-offset:2px}
+#kitchen button[data-nutrition-view]:hover{text-decoration:none}
 #kitchen #kb-dayRows,#kitchen #kb-dayInfo,#kitchen #kb-resetGoal{grid-column:1/-1;min-width:0}
 #kitchen #kb-dayRows>p:first-child{margin:8px 0;font-size:.95rem}
 #kitchen #kb-dayRows button{display:block;border-radius:0;width:100%;text-align:left;color:var(--copy);padding:8px 0;line-height:1.3;border-bottom:1px solid #d5e5dd}
@@ -30,19 +32,12 @@
 #kitchen #kb-goal #kb-result .kbDayBar{height:9px;margin:10px 0 7px}
 #kitchen #kb-resetGoal{justify-self:start}
 @container(max-width:295px){
- #kitchen .kbGoalHead #kb-modes{gap:6px}
- #kitchen .kbGoalHead #kb-modes button,#kitchen #kb-toggleDay{font-size:.81rem}
+ #kitchen .kbGoalHead #kb-modes button{font-size:.83rem}
 }
 @media screen and (max-width:980px){
- #kitchen #kb-direct{grid-template-columns:1.3fr .9fr .8fr 1.15fr}
- #kitchen #kb-direct button.kbDaySwitch{padding:2px 3px;font-size:.81rem}
  #kitchen #kb-goal #kb-result{grid-column:1/-1}
  #kitchen #kb-edit{justify-self:start}
  #kitchen #kb-goal{grid-template-columns:minmax(0,1fr)}
-}
-@media screen and (max-width:365px){
- #kitchen #kb-direct span{display:none}
- #kitchen #kb-direct button.kbDaySwitch{font-size:.76rem}
 }
 @media print{
  #kitchen .kbDaySwitch,#kitchen #kb-resetGoal,#kitchen #kb-dayInfo summary{display:none}

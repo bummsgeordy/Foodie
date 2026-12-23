@@ -407,7 +407,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-steps .graphHead{border:0}
 #kitchen #kb-choices{margin-top:20px;border-top:1px solid var(--line);padding:16px 0 0}
 #kitchen #kb-overview{font-weight:550;margin:0 0 9px;color:var(--copy);font-size:.95rem}
-#kitchen #kb-readout,#kitchen #kb-jump{display:none}
+#kitchen #kb-readout,#kitchen #kb-jump,#kitchen #kb-planSingle{display:none}
 #kitchen .kbShoppingStatus{justify-content:space-between;margin-top:7px;gap:5px 10px}
 #kitchen #kb-openCount{font-size:.89rem;font-weight:600}
 #kitchen #kb-onlyOpen{padding-inline:7px}
@@ -428,7 +428,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-jump button{min-width:0;line-height:1.2;font-size:.94rem;padding:5px;color:var(--copy);
   font-weight:600;overflow-wrap:anywhere;border-radius:0}
  #kitchen #kb-jump button[aria-current]{color:var(--green);box-shadow:inset 0 -3px currentColor}
- #kitchen #kb-readout{display:block;flex:none}
+ #kitchen #kb-scope{display:none}
+ #kitchen #kb-readout{display:flex;align-items:center;justify-content:space-between;font-size:.88rem;min-height:36px;font-weight:600;line-height:1.2;white-space:normal;text-align:left;overflow-wrap:anywhere;letter-spacing:-.01em}
+ #kitchen #kb-readout:after{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid;margin:0 6px 4px 0}
+ #kitchen #kb-planSingle{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;width:100%;margin-bottom:10px;padding:4px 9px;background:var(--pale);border-radius:8px;font-size:.89rem}
+ #kitchen #kb-planSingle b{font-size:.98rem;color:var(--ink)}
  #kitchen #kb-showVariants,#kitchen #kb-showIngredients{display:none}
  #kitchen #kb-goal{margin-top:10px}
  #kitchen .workspace :is(button,input,select,summary,a){scroll-margin-top:calc(var(--bar,0px) + 52px)}
@@ -470,24 +474,28 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media screen and (max-width:980px){
  #kitchen #kb-valueBar{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;
   background:white;padding:5px 0 6px;position:sticky;top:calc(var(--bar,0px) + 46px);z-index:3}
- #kitchen #kb-fastMetrics{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 9px}
- #kitchen #kb-fastMetrics button{min-height:40px;line-height:1.2;font-size:.84rem;padding:4px 7px;border-radius:6px;
-  color:var(--copy);background:var(--pale);overflow-wrap:anywhere;scroll-margin-top:calc(var(--bar,0px) + 132px)}
+ #kitchen #kb-fastMetrics{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 10px}
+ #kitchen #kb-fastMetrics button{display:block;flex:1 0 auto;min-height:45px;line-height:1.2;font-size:.8rem;padding:6px 5px;border-radius:6px;
+  color:var(--copy);background:var(--pale);overflow-wrap:anywhere;scroll-margin-top:calc(var(--bar,0px) + 160px)}
+ #kitchen #kb-fastMetrics b{display:block;font-weight:480;margin-top:3px;font-size:.82rem}
  #kitchen #kb-fastMetrics button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -3px currentColor;background:var(--soft)}
- #kitchen #kb-direct{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;
+ #kitchen #kb-direct{display:grid;grid-template-columns:minmax(max-content,1.9fr) 1fr 1fr;gap:4px;
   padding:2px;background:#edf2f2;border-radius:9px}
  #kitchen #kb-direct button{display:block;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
   line-height:1.18;padding:4px 2px;border-radius:7px}
+ #kitchen #kb-direct [data-direct=nutrition]{padding-inline:9px}
  #kitchen #kb-direct [aria-pressed=true]{color:#fff;background:var(--green)}
- #kitchen #kb-direct span{display:inline-block;margin-left:2px;transform:translateY(-2px);font-size:1.1em}
- #kitchen #kb-scope{font-weight:620;font-size:.88rem;line-height:1.25;margin-top:3px}
  #kitchen #kb-steps .kbTask{scroll-margin-top:128px}
 }
 @media screen and (min-width:600px) and (max-width:980px){
  #kitchen #kb-valueBar{grid-template-columns:minmax(285px,1fr) minmax(0,1.1fr);gap:14px}
 }
+@media screen and (max-width:380px){
+ /* Nur „Gesättigte Fette“ braucht bei wenig Platz eine zweite Zeile. */
+ #kitchen #kb-fastMetrics button[data-metric=sat]{flex-basis:26%;min-width:min-content}
+}
 @media screen and (max-width:355px){
- #kitchen #kb-direct button,#kitchen #kb-scope{font-size:.81rem}
+ #kitchen #kb-direct button,#kitchen #kb-readout{font-size:.81rem}
  #kitchen #kb-pickValues button{font-size:.84rem;padding-inline:7px}
 }
 
