@@ -92,7 +92,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.deepEqual([...sitePages.map(([id])=>id)],['einstieg','alltag','start','ernaehrung','gesundheit','umwelt']);
  const mapLinks=[...$('siteLinks').innerHTML.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]);
  assert.equal(JSON.stringify(mapLinks.sort()),JSON.stringify(routeNames.sort()));
- assert.equal(pageIndex.size,38);
+ assert.equal(pageIndex.size,39);
  // Das Kochbuch muss unabhängig von der Aufteilung auf Kochschritte exakt dieselben Mengen enthalten.
  const grams=rows=>Object.entries(rows.reduce((acc,[i,m])=>{acc[i]=(acc[i]||0)+m;return acc},{}))
    .map(([i,m])=>[i,Math.round(m*10000)]).sort();

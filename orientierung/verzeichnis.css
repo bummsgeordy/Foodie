@@ -283,7 +283,10 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 #explore .picked .copy{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 #explore .picked .copy small{color:#18584b}
 #explore.compactList .picked .sample{width:100%;background:white}
-@media(min-width:741px){#explore.compactList .picked .results{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:741px){
+ #explore:not(.compactList) .picked .result:last-child:nth-child(odd){grid-column:1/-1}
+ #explore.compactList .picked .results{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+}
 @media(max-width:740px){
  #explore:not(.compactList) .picked .results{grid-template-columns:minmax(0,1fr)}
  #explore .picked .result{padding:10px 9px;gap:9px}

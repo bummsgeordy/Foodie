@@ -98,7 +98,7 @@ async function open(url,stored,check,blocked=false){
   assert.deepEqual(JSON.parse(store.getItem(key)),first);
  });
  await open(paths.einstieg,saved,({w,$,fields})=>{
-  const ui=id=>$('orientation').shadowRoot.getElementById(id);
+  const ui=id=>$(id)||$('orientation').shadowRoot.getElementById(id);
   assert.deepEqual(fields(),first);
   assert.match(ui('dayNumbers').textContent,/2\.?480 kcal · 64 g/);
   assert.deepEqual([$('dailyK').value,$('dailyP').value,$('target').value],['2480','64','21']);
@@ -146,7 +146,7 @@ async function open(url,stored,check,blocked=false){
   assert.equal($('dailyP').value,'96');
   assert(w.addPlanRecipe('sesam'));
   const ui=$('orientation').shadowRoot;
-  assert.equal(ui.getElementById('planProtein').parentNode.querySelector('strong').textContent,'33 %');
+  assert.equal($('planProtein').parentNode.querySelector('strong').textContent,'33 %');
  });
  await open(paths.bedarf,preferred,async({w,$,fields,writes,store,sendFile,exportFile})=>{
   const file=await exportFile();

@@ -95,7 +95,7 @@ window.cookBalance=()=>recipes.map(balancePortion);
 $('addDay').onclick=()=>{
  const changed=JSON.stringify(recipe)!==JSON.stringify(dish.nodes);
  const copy=changed?{...balancePortion({...dish,nodes:recipe,name:window.cookTitle}),href:urlOf(foodLocation.hash).href}:null;
- if(window.addPlanRecipe(dish.id,copy))visit('#einstieg/kapitel/alltag/rezeptbilanz');
+ if(window.addPlanRecipe(dish.id,copy))window.openDayPlan();
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
 const ingredients=r=>r.nodes.flatMap(n=>n.add.map(titleOf)).join(' ');

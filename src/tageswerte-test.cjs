@@ -28,7 +28,7 @@ function input(id,n){
  try{
   w.eval(read('foodie.js'));
   await settle();
-  const ui=id=>$('orientation').shadowRoot.getElementById(id);
+  const ui=id=>$(id)||$('orientation').shadowRoot.getElementById(id);
   const portion=id=>ui('plan'+id).parentNode.querySelector('strong').textContent;
   const shares=()=>[portion('Kcal'),portion('Protein')];
   const fields=()=>[$('dailyK').value,$('dailyP').value];

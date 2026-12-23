@@ -23,8 +23,8 @@ for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
 const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
- // Die Rezeptliste ist ein Hauptziel. Der Rückweg steht im Verlauf.
- if(from&&key!=='kochbuch')url.searchParams.set('von',from);
+ // Rezeptliste und Tagesplanung haben feste Adressen. Der Rückweg steht im Verlauf.
+ if(from&&key!=='kochbuch'&&key!=='tagesplanung')url.searchParams.set('von',from);
  else url.searchParams.delete('von');
  return url.href;
 }
@@ -645,7 +645,7 @@ function detailPage(id,part){
  const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
  const chapter=katalog.groups[g]?.k;
  const list=pageState()?.list;
- const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':chapter==='alltag'?'alltag':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
+ const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='tagesplanung'?'rechner':chapter==='alltag'?'alltag':list||(id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
  markPrimary(view);

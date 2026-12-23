@@ -13,13 +13,13 @@ if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
 const materia=require('./src/materia/daten.cjs');
-const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
+const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Tagesplanung -->',()=>read('orientierung/planung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
 const answers=['einstieg','vergleich','grafiken','gesundheit'];
 const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join('\n');
 // Die beiden Buchzeichen von engert.me sind Teil der statischen Seite und
 // der App. Auch offline und in Rezept-Unterordnern ist kein Abruf nötig.
 const withBooks=markup=>markup.replace(/@@BOOK_(foodie|engert|atlas)/g,(_,name)=>read('src/zeichen/'+name+'.svg').trim());
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css')+read('orientierung/fuss.css');
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css')+read('src/tagesplanung.css')+read('orientierung/fuss.css');
 const shell=raw.split('<body>')[1].split('<script>')[0];
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js')))
@@ -37,13 +37,13 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const logo=raw.match(/class="brand"[^>]*>(<svg.*?<\/svg>)/)[1];
 const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css');
-const guideTemplate='<style>'+guideStyle+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in')).replace('@@PLANUNG',()=>read('orientierung/planung.in')).replaceAll('@@LOGO',logo);
+const guideTemplate='<style>'+guideStyle+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in')).replaceAll('@@LOGO',logo);
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Karte */',()=>read('orientierung/karte.js'))
  .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
- .replace('/* Planung */',()=>read('orientierung/planung.js'))
+ .replace('/* Planung */',()=>read('orientierung/planung.js').replace('/* Eigene Mahlzeiten */',()=>read('orientierung/mahlzeiten.js')))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
 script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;\n'+answerFiles('js'));
 // Die Startseite und die einzelnen Fachseiten verwenden exakt dieselbe Anwendung.
@@ -167,6 +167,11 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
+  if(id==='tagesplanung'){
+   // Die Leseansicht erklärt den Weg auch ohne laufenden Rechner.
+   const grid=copy.querySelector('.planGrid');
+   grid.replaceWith(grid.querySelector('.planBasis'),grid.querySelector('.planTips'));
+  }
   copy.querySelectorAll('[hidden],.rememberBox,.prStorage,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip,#kb-listDay').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
   // Die Tageswerte samt Balken sind auch ohne die Auswahlfunktion lesbar.

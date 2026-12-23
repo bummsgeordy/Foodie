@@ -66,6 +66,25 @@ const engine=process.argv[2]||'chromium';
   assert(!await l('#appOffer').isVisible());
   await p.goto(root,{timeout:15000});
   assert(await l('img.landscape').first().evaluate(e=>e.naturalWidth>0));
+  // Auch ohne Server eine Mahlzeit speichern und nach einem Neustart einplanen.
+  await p.goto(new URL(require('../../wege.json').tagesplanung,root).href,{timeout:15000});
+  await l('#planModes [value=meal]').tap();
+  await l('#planMealName').fill('Apfel mit Haferflocken');
+  await l('#planYield').fill('2');
+  for(const [name,id,m] of [['Apfel',38147,100],['Haferflocken',37914,50]]){
+   await l('#planSearch').fill(name);
+   await l('#planHits [data-food="'+id+'"]').tap();
+   await l('#planDraft input').last().fill(String(m));
+  }
+  await l('#planRemember').tap();
+  await l('#planSaved button').first().tap();
+  assert.equal(await l('#planKcal').innerText(),'116 kcal');
+  await p.reload({timeout:15000});
+  await l('#planSavedGo').tap();
+  assert.equal(await l('#planRows li').count(),0);
+  assert.equal(await l('#planSaved h3').innerText(),'Apfel mit Haferflocken');
+  await l('#planSaved button').first().tap();
+  assert.equal(await l('#planKcal').innerText(),'116 kcal');
   const tests=['alltag-kochbuch.html?von=alltag#sesam','vergleichen.html','alltag-etikett.html','alltag-kochbuch.html#bowl-lachs',recipes.ramen+'index.html',recipes.rotkohl+'?von=alltag','index.html#kapitel/alltag'];
   for(const path of tests){
    const response=await p.goto(new URL(path,root).href,{timeout:20000});
@@ -99,6 +118,6 @@ const engine=process.argv[2]||'chromium';
   },{pages:Object.values(require('../../wege.json')),recipes:Object.values(recipes)});
   assert.deepEqual(offline,[]);
   assert.deepEqual(errors,[]);
-  console.log(engine,count,'Dateien',fixture||engine==='chromium'?'offline':'live mit Worker','Installationshilfe, Bilder,',Object.keys(recipes).length,'Rezepte und Kochmodus OK');
+  console.log(engine,count,'Dateien',fixture||engine==='chromium'?'offline':'live mit Worker','Installationshilfe, Bilder,',Object.keys(recipes).length,'Rezepte, Kochmodus und gespeicherte Mahlzeiten OK');
  }finally{if(fixture?.listening)fixture.close();await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

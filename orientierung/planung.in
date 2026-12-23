@@ -1,13 +1,16 @@
-<h3 id="rezeptbilanz">Tagesplanung</h3>
-<p>Kombiniere Rezepte, einzelne Lebensmittel und eigene Mahlzeiten. Die Bilanz zeigt, wie viel sie zu deinen acht Tageswerten beitragen.</p>
+<section id="tagesplanung" hidden>
+<h1>Tagesplanung</h1>
+<p class="oneLine">Vom Apfel bis zum ganzen Rezept zählt hier alles für einen Tag. Die Tagesbilanz zeigt dir, wie deine Auswahl zu deinem Bedarf passt.</p>
 <div class="planGrid">
  <div class="planChoice">
+  <button type="button" id="planSavedGo" hidden aria-controls="planLibrary"></button>
   <div id="planModes" role="group" aria-label="Was möchtest du einplanen?">
-   <button type="button" value="recipe" aria-pressed="true" aria-controls="planBook">Rezept</button>
-   <button type="button" value="food" aria-pressed="false" aria-controls="planCustom">Lebensmittel</button>
+   <button type="button" value="food" aria-pressed="true" aria-controls="planCustom">Lebensmittel</button>
    <button type="button" value="meal" aria-pressed="false" aria-controls="planCustom">Eigene Mahlzeit</button>
+   <button type="button" value="recipe" aria-pressed="false" aria-controls="planBook">Rezepte</button>
   </div>
-  <div id="planBook">
+  <p class="small" id="planHow"></p>
+  <div id="planBook" hidden>
   <div id="planKinds" role="group" aria-label="Grundrezepte nach Mahlzeit filtern">
    <button type="button" value="all" aria-pressed="true">Alle</button>
    <button type="button" value="breakfast" aria-pressed="false">Frühstück</button>
@@ -31,8 +34,9 @@
   </div>
   <div id="planCustom" hidden>
    <div id="planNaming">
-    <label for="planMealName">Name der Mahlzeit <small>(optional)</small></label>
+    <label for="planMealName">Name <small>(optional)</small></label>
     <input id="planMealName" maxlength="60" autocomplete="off" placeholder="z. B. Mein Frühstück">
+    <label class="planYield">Zutaten für <input id="planYield" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required autocomplete="off"> <span>Portion</span></label>
    </div>
    <div id="planFoodPicker">
     <label for="planSearch" id="planSearchLabel">Lebensmittel suchen</label>
@@ -43,23 +47,43 @@
    <div id="planDraft"></div>
    <p class="small" id="planUnits" hidden>Passe die Beispielmengen an. Beachte, ob du roh oder gegart abwiegst.</p>
    <p class="small" id="planPreviewOwn" role="status"></p>
+   <label id="planMethodBox" hidden>Zubereitung <small>(optional)</small>
+    <textarea id="planMethod" rows="2" maxlength="4000" autocomplete="off" placeholder="So bereitest du dein Rezept zu …"></textarea>
+   </label>
    <div class="planCommit">
     <button type="button" id="planSave" disabled>Zum Tagesplan hinzufügen</button>
+    <button type="button" id="planRemember" hidden>Auf diesem Gerät speichern</button>
     <button type="button" id="planCancel" hidden>Abbrechen</button>
    </div>
+  </div>
+  <div id="planLibrary" hidden>
+   <h2 tabindex="-1">Meine Mahlzeiten</h2>
+   <p class="small">Gespeichert in diesem Browser. Wenn du die Websitedaten löschst, gehen auch diese Rezepte verloren.</p>
+   <div id="planSaved"></div>
   </div>
   <p class="small" id="planNotice" role="status"></p>
   <div id="planJumps" hidden>
    <button type="button" id="planNext">Weiter planen ↑</button>
    <button type="button" id="planToFigures">Zur Tagesbilanz ↓</button>
   </div>
+  <h2 id="planListTitle" hidden>Im Tagesplan</h2>
+  <div id="planBundle" hidden>
+   <button type="button" id="planGroup" aria-controls="planSelection" aria-expanded="false">Lebensmittel zusammenfassen</button>
+   <div id="planSelection" hidden>
+    <fieldset><legend>Was gehört zu einer Mahlzeit?</legend><div id="planChecks"></div></fieldset>
+    <label>Name <input id="planGroupName" maxlength="60" placeholder="z. B. Mein Frühstück" autocomplete="off"></label>
+    <p class="small">Wähle mindestens zwei Einträge. Die Mengen bleiben gleich und zählen nur einmal.</p>
+    <button type="button" id="planJoin">Als eine Mahlzeit übernehmen</button>
+   </div>
+  </div>
   <ul id="planRows" aria-label="Im Tagesplan" hidden></ul>
  </div>
  <div class="planSum">
-  <p class="small planBasis"><span id="planSource"></span> <a data-live="bedarf" id="planNeed">Bedarfsrechner öffnen →</a></p>
+  <h2>Tagesbilanz</h2>
+  <p class="small planBasis"><span id="planSource"></span> <a href="#bedarf" id="planNeed">Bedarfsrechner öffnen →</a></p>
   <div>
    <strong id="planCount" role="status" tabindex="-1">Dein Plan ist leer</strong>
-   <p class="small" id="planEmpty">Füge deinen ersten Eintrag hinzu, um die Tagesbilanz zu sehen.</p>
+   <p class="small" id="planEmpty">Mit dem ersten Eintrag siehst du die Summe für Energie und sieben Nährwerte. Dein Tagesplan bleibt bis zum Neuladen in diesem Tab.</p>
    <div class="planFigures" id="planFigures" hidden>
     <div class="planMetric planNeutral"><span>Energie</span><b id="planKcal">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
     <div class="planMetric"><span>Eiweiß</span><b id="planProtein">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
@@ -80,7 +104,7 @@
    </div>
    <p class="small" id="planGaps" hidden>Bei „offen“ fehlt eine Angabe in mindestens einer Zutat.</p>
   </div>
-  <p class="small" id="planEstimate" hidden>Schätzwerte, erst die Summe wird gerundet. Nachsalzen zählt extra. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
+  <p class="small" id="planEstimate" hidden>Schätzwerte, erst die Summe wird gerundet. Nachsalzen zählt extra. <a class="cite" href="#einstieg/kapitel/quellen/rezeptdaten">[11]</a></p>
   <p class="small" id="planSaltIdea" hidden></p>
  </div>
  <div class="planTips">
@@ -89,13 +113,14 @@
    <p><b>Ballaststoffe.</b> Für Erwachsene sind mindestens 30 g am Tag die Orientierung. Haferflocken, Vollkornbrot und Linsen tragen dazu bei.</p>
    <p><b>Freie Zucker.</b> Dazu gehören zugesetzter Zucker sowie Zucker aus Honig, Sirup, Fruchtsaft und Saftkonzentrat. Sie sollten weniger als 10 % der Tagesenergie liefern. Der Gesamtzucker umfasst auch Zucker aus ganzem Obst und Milch.</p>
    <p><b>Fett und Kohlenhydrate.</b> Die Mengen zum Vergleich stammen vom EU-Etikett für 2.000 kcal. Gesättigte Fettsäuren sollten höchstens 10 % der Tagesenergie liefern.</p>
-   <p><b>Eiweiß.</b> Schau beim Planen auf den ganzen Tag. Kombiniere zum Beispiel Linsen mit Reis. Hülsenfrüchte und Getreide ergänzen sich bei den Aminosäuren. <a data-live="bedarf">Eiweißbedarf einordnen</a></p>
+   <p><b>Eiweiß.</b> Schau beim Planen auf den ganzen Tag. Kombiniere zum Beispiel Linsen mit Reis. Hülsenfrüchte und Getreide ergänzen sich bei den Aminosäuren. <a href="#bedarf">Eiweißbedarf einordnen</a></p>
    <p><b>Kalorien.</b> Wie viel Energie du brauchst, hängt unter anderem davon ab, wie aktiv du bist. Denk beim Überschlagen auch an Getränke, Snacks und extra Öl.</p>
-   <p><b>Kochsalz.</b> Für gesunde Erwachsene nennt die DGE bis zu 6&nbsp;g am ganzen Tag als Orientierung. Salz aus Brot, Käse und Soßen zählt dazu. <a data-live="etikett">Vergleiche etwa zwei Sojasoßen.</a></p>
+   <p><b>Kochsalz.</b> Für gesunde Erwachsene nennt die DGE bis zu 6&nbsp;g am ganzen Tag als Orientierung. Salz aus Brot, Käse und Soßen zählt dazu. <a href="#etikett">Vergleiche etwa zwei Sojasoßen.</a></p>
    <p class="small">Deutsche Gesellschaft für Ernährung (DGE) · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/" target="_blank" rel="noopener">Ballaststoffe</a>, <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/ernaehrungsempfehlung/10-regeln/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf#page=5" target="_blank" rel="noopener">freie Zucker</a>, <a href="https://www.dge.de/gesunde-ernaehrung/faq/fettleitline/" target="_blank" rel="noopener">Fettsäuren</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener">Protein</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/energie/" target="_blank" rel="noopener">Energie</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/" target="_blank" rel="noopener">Speisesalz</a> · <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?from=EN&amp;uri=CELEX%3A32011R1169#page=44" target="_blank" rel="noopener">EU-Referenzmengen</a></p>
   </details>
-  <p class="small">Dein Tagesplan bleibt bis zum Neuladen in diesem Tab. Spätere Änderungen im Kochbuch oder im Mahlzeitenrechner wirken sich erst aus, wenn du die neue Variante hinzufügst.</p>
+  <p class="small">Dein Tagesplan bleibt bis zum Neuladen in diesem Tab. Nur ausdrücklich gespeicherte Mahlzeiten bleiben auf dem Gerät. Wenn du ein gespeichertes Rezept änderst, bleiben bereits eingeplante Portionen unverändert.</p>
  </div>
 </div>
-<h3>Eigene Mahlzeiten und Tagesziele</h3>
-<p>Im <a data-live="teller">Mahlzeitenrechner</a> kannst du auch Preise und Mikronährstoffe vergleichen. Über „Zum Tagesplan hinzufügen“ übernimmst du alle Zutaten auf einmal.</p>
+<h2>Was kostet eine Mahlzeit?</h2>
+<p>Unter <a href="#teller">Eigene Mahlzeit zusammenstellen</a> kannst du auch Preise und Mikronährstoffe vergleichen. Über „Zum Tagesplan hinzufügen“ übernimmst du alle Zutaten auf einmal.</p>
+</section>

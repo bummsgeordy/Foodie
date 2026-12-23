@@ -429,9 +429,14 @@ const gruppen={
    "Rezepte, Lebensmittel und eigene Mahlzeiten",
    [
     [
+     "tagesplanung",
+     "Tagesplanung",
+     "Plane einen Apfel, dein eigenes Frühstück oder ein Rezept ein. Die Tagesbilanz zeigt dir die Summe."
+    ],
+    [
      "teller",
      "Eigene Mahlzeit zusammenstellen",
-     "Zutaten und Mengen hinzufügen und den Beitrag zum Tagesziel sehen."
+     "Berechne Preis und Nährwerte einer Mahlzeit und übernimm sie bei Bedarf in die Tagesplanung."
     ],
     [
      "tage",

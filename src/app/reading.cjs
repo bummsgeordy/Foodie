@@ -8,11 +8,11 @@ module.exports = function reading({root,view,site,paths,id}){
   ernaehrung:['ernaehrung','bedarf','mix'],
   gesundheit:['naehrstoffquellen','gesundheit','abnehmen'],
   umwelt:['gesellschaft','onehealth','preiswert'],
-  alltag:['kochbuch','etikett','klein','teller']
+  alltag:['tagesplanung','kochbuch','etikett','klein','teller']
  };
  const direct={
   wissen:'fragen',ausprobieren:'portionen','kapitel/grafiken':'visualisierungen',
-  'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'teller',
+  'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'tagesplanung','kapitel/alltag/rezeptbilanz':'tagesplanung',
   'kapitel/umwelt/kosten':'preiswert'
  };
  const element=(tag,text)=>{
@@ -54,7 +54,7 @@ module.exports = function reading({root,view,site,paths,id}){
    for(const p of article.querySelectorAll('.lead > div > p, .dailyIntro > p'))el.append(p.cloneNode(true));
    links(el,tools);
   }
-  links(section('rechner','Rechner'),['bedarf','start','vergleich','tausch','teller','budget']);
+  links(section('rechner','Rechner'),['bedarf','tagesplanung','start','vergleich','tausch','teller','budget']);
   links(section('sitemap','Sitemap'),Object.keys(paths).filter(k=>paths[k]));
   const sources=section('quellen','Quellen');
   const list=element('ul');

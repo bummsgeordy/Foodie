@@ -26,6 +26,7 @@ const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeUR
 for(const [id,path] of Object.entries(recipePaths))byPath.set(new URL(path,homeURL).pathname,'kochbuch/'+id);
 function hashOf(url){
  const fragment=url.hash.slice(1);
+ if(/^(einstieg\/)?kapitel\/alltag\/rezeptbilanz$/.test(fragment))return '#tagesplanung';
  const id=byPath.get(cleanPath(url.pathname));
  if(id?.startsWith('kochbuch/')&&/^portionen\//.test(fragment))return '#'+id+'/'+fragment;
  if(Object.hasOwn(paths,fragment.split('/')[0]))return '#'+fragment;
@@ -112,7 +113,8 @@ function updateAddress(){
  const hash=foodLocation.hash;
  const path=publicPath(hash);
  const oldRecipe=hash.startsWith('#kochbuch/')&&path!==paths.kochbuch&&new URL(path,homeURL).pathname!==location.pathname;
- if(location.protocol!=='file:'&&(oldRecipe||location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))){
+ const oldPlan=hash==='#tagesplanung'&&new URL(path,homeURL).pathname!==location.pathname;
+ if(location.protocol!=='file:'&&(oldPlan||oldRecipe||location.hash&&Object.hasOwn(paths,location.hash.slice(1).split('/')[0]))){
   const destination=urlOf(hash);
   destination.search=location.search;
   rememberURL(pageState(),destination);

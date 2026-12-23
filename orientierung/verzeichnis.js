@@ -125,7 +125,7 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calculators=new Set('preiswert ernaehrung einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser kochbuch etikett gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
+const calculators=new Set('tagesplanung preiswert ernaehrung einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser kochbuch etikett gerichte budget preise klein ersatz tausch portionen teller tage'.split(' '));
 const graph=new Set('ernaehrung kochbuch einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
@@ -152,7 +152,6 @@ const extra=[
  ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
- ['planen',chapter('alltag')+'/rezeptbilanz','Tagesplanung','Rezepte, einzelne Lebensmittel und eigene Mahlzeiten kombinieren und alle acht Tageswerte vergleichen.','r'],
  ['planen','teller/tagesziel','Welchen Teil des Tages deckt die Mahlzeit ab?','Vergleiche Eiweiß und Energie mit den Tageswerten aus dem Bedarfsrechner.','r','dayTarget'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
@@ -263,7 +262,7 @@ const motifs={
 for(const [id,target] of Object.entries({mix:'aaChoices',vergleich:'pickPreset',preise:'priceQuery'}))entries.get(id).target=target;
 for(const r of rows){
  r.img=samples[r.target]||motifs[r.dest]||r.img||icon('lesen');
- if(r.dest===chapter('alltag')+'/rezeptbilanz')r.img=glyph(rect(8,8,98,58,'#def0e9')+rect(19,20,52,6,ink)+rect(19,33,76,6,warm)+rect(19,46,36,6,ink));
+ if(r.dest==='tagesplanung')r.img=glyph(rect(8,8,98,58,'#def0e9')+rect(19,20,52,6,ink)+rect(19,33,76,6,warm)+rect(19,46,36,6,ink));
  else if(r.dest.startsWith(chapter('alltag')+'/'))r.img=previewImage(homeURL.href+'bilder/'+r.dest.split('/')[3]+'.webp');
 }
 
@@ -307,6 +306,7 @@ const terms={
  "start": "Passende Zutaten finden Lebensmittel Filter Protein Eiweiß Klima Ziel Preis Gewichten Rangliste Balance Schwerpunkte",
  "vergleich": "Gleich viel Eiweiß vergleichen Proteinvergleich",
  "portionen": "Gleiche Portionen vergleichen Umweltwert",
+ "tagesplanung":"Tagesplan Mahlzeiten planen Apfel Frühstück Lebensmittel speichern eigenes Rezept Kalorien Tagesbilanz Nährwerte",
  "teller": "Eine Mahlzeit zusammenstellen Tagesziel",
  "tage": "Ganze Tage vergleichen Tagesplan",
  "visualisierungen": "Alle Grafiken entdecken Diagramme",
@@ -335,12 +335,14 @@ const introductions=[
 const examples={
  vergleich:'Wie viel Tofu, Rinderhack oder Hähnchen liefert gleich viel Eiweiß?',
  mix:'Bulgur und Linsen mischen und die Eiweißbausteine vergleichen.',
- bedarf:'Was muss berücksichtigt werden?',
+ bedarf:'Deine Angaben bestimmen die Tageswerte für Energie und Eiweiß in Rezepten und Tagesplanung.',
+ tagesplanung:'Plane einzelne Lebensmittel, eigene Mahlzeiten und Rezepte ein. Du siehst die Tagesbilanz und kannst Mahlzeiten speichern.',
+ kochbuch:'Wähle ein Rezept, starte den Kochmodus oder füge eine Portion zum Tagesplan hinzu.',
  ersatz:'Milch und Sojadrink bei gleicher Menge auf Calcium und Jod prüfen.',
  fleisch:'Hähnchenbrust vor und nach dem Braten vergleichen.',
- 'ernaehrung':'Was ist in Nahrungsmitteln enthalten?',
+ 'ernaehrung':'Vergleiche zwei Lebensmittel direkt, etwa Haferflocken und Müsli pro 100 g.',
  'abnehmen/portion':'Was passiert mit der glykämischen Last, wenn du die Reismenge halbierst?',
- 'abnehmen/bilanz':'Wie viel kcal kann ich durch Austausch von Nahrungsmitteln sparen?',
+ 'abnehmen/bilanz':'Tausche etwa Limo gegen Wasser. Sieh, wie viele Kalorien das in einer Woche ausmacht.',
  'abnehmen/beispiele':'Wasser statt Limo oder mehr Gemüse auf dem Brot?',
  'umwelt/ecoInputs':'Zwei Portionen bei Klima, Wasserknappheit und drei weiteren Umweltwerten vergleichen.',
  'umwelt/envAxis':'Wo liegen Tofu und Rindfleisch bei Klima und Wasserknappheit?',
@@ -378,7 +380,7 @@ function collection(view,filter){
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
  const intro=topic?'Die Kapitel führen in die Grundlagen ein. Darunter findest du einzelne Fragen, Grafiken und Rechner.':graphic?
  'Hier findest du Erklärungen in Bildern und interaktive Vergleiche. Die Einträge mit „Grafik + Rechner“ findest du auch unter '+A(chapter('rechner')+(filter?'/'+filter:''),'Rechner')+'.':
- 'Alle Rechner sind interaktiv. Manche findest du auch unter '+A(chapter('grafiken')+(filter?'/'+filter:''),'Grafiken')+'. Dort gibt es weitere Erklärungen und Einordnungen.';
+ 'Hier kannst du Mengen ändern und die Ergebnisse direkt sehen. Einige Rechner findest du auch unter '+A(chapter('grafiken')+(filter?'/'+filter:''),'Grafiken')+'. Dort gibt es weitere Erklärungen und Einordnungen.';
  function entry(r,g,content,attr=''){
   return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
@@ -411,7 +413,7 @@ function collection(view,filter){
   const projectLinks=topic&&!filter?rows.filter(r=>r.project&&match(r,'')).map(r=>'<a data-entry href="'+site(r.dest)+'">'+r.title+'</a>').join(''):'';
   const section=projectLinks?'<section class="projectIndex"><h2>'+A(chapter('quellen'),'Quellen und Projekt →')+'</h2><div class="subject">'+projectLinks+'</div></section>':'';
   // Empfehlungen innerhalb des aktiven Filters, jedes Ziel nur einmal.
-  const picks=view==='rechner'?['bedarf','ernaehrung','abnehmen/bilanz','kochbuch']
+  const picks=view==='rechner'?['bedarf','tagesplanung','ernaehrung','abnehmen/bilanz','kochbuch']
    .map(key=>entries.get(key)).filter(r=>r?.calc&&(!filter||r.topics.some(g=>groups[g].k===filter))):[];
   const featured=picks.length?'<section class="picked" aria-labelledby="pickTitle"><h2 id="pickTitle">Meine Empfehlungen</h2><div class="results">'+picks.map(item).join('')+'</div></section>':'';
   $('directory').innerHTML=start+featured+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{

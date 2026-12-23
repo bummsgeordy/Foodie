@@ -244,7 +244,7 @@
 <h3 class="box" id="dailyOwn">Eigene Zutaten und Mengen vergleichen</h3>
 <p>Du kannst den Anteil selbst einstellen oder zwei Lebensmittel mit eigenen Mengen vergleichen.</p><div data-tools="tauschen"></div>
 <h2 id="planen">Wie passen meine Mahlzeiten und Snacks zusammen?</h2>
-@@PLANUNG
+<p>Ein Apfel als Snack, dein eigenes Müsli oder eine Portion aus dem Kochbuch? Die <a data-live="tagesplanung">Tagesplanung</a> zählt alles zusammen. Für Preis und Nährstoffe einer einzelnen Mahlzeit wählst du „Eigene Mahlzeit zusammenstellen“.</p>
 <div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>
 <p>Für ein Tagesbudget kannst du <a data-live="preiswert">drei Mahlzeiten auswählen und die Zutatenliste berechnen</a>.</p>

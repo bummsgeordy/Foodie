@@ -1,4 +1,5 @@
 function initPlanung(catalog){
+ const $=id=>document.getElementById(id);
  const recipes=window.cookBalance().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
  const metrics=['kcal','protein','carbs','fat','sat','salt','fiber'];
@@ -54,7 +55,7 @@ function initPlanung(catalog){
  picker.onchange=preview;
  filter('all');
  for(const button of shadow.querySelectorAll('[data-swap-go]')){
-  button.onclick=()=>reveal($(button.dataset.swapGo));
+  button.onclick=()=>reveal(shadow.getElementById(button.dataset.swapGo));
  }
 
  // Teilsummen bleiben von vollständigen Werten getrennt, auch bei halben Portionen.
@@ -133,11 +134,13 @@ function initPlanung(catalog){
   const refs=window.foodieDay.references();
   $('planSource').textContent=!day?.valid?'Persönliche Tageswerte bleiben offen.':
    day.example?'Vergleich mit dem Beispielprofil':'Vergleich mit deinen Tageswerten';
-  list.hidden=!plan.size;
+  $('planListTitle').hidden=list.hidden=!plan.size;
   $('planJumps').hidden=!plan.size;
   $('planEmpty').hidden=!!plan.size;
   $('planFigures').hidden=$('planEstimate').hidden=!plan.size;
   const entries=[...plan.values()];
+  refreshBundle(entries.filter(e=>e.kind==='food'));
+  if(mode==='food'&&!editing)$('planHow').textContent=foodHelp();
   const count=entries.reduce((n,r)=>n+r.count,0);
   const mixed=entries.some(e=>e.items);
   const summary=mixed?plan.size+(plan.size===1?' Eintrag':' Einträge'):portions(count);
@@ -182,7 +185,11 @@ function initPlanung(catalog){
   const title=row.querySelector('.planRowTitle');
   title.textContent=entry.name;
   if(items){
-   row.querySelector('.planComponents').textContent=kind==='food'?'':describe(items,count);
+   row.querySelector('.planComponents').textContent=kind==='food'?'':describe(items,count/entry.recipe.servings);
+   if(kind==='meal'){
+    row.querySelector('.planStore').setAttribute('aria-label',entry.name+' auf diesem Gerät speichern');
+    row.querySelector('.planInstructions').textContent=entry.recipe.method;
+   }
    row.querySelector('.planEdit').setAttribute('aria-label',entry.name+' bearbeiten');
   }
   row.querySelector('.planRemove').setAttribute('aria-label',entry.name+' entfernen');
@@ -199,10 +206,12 @@ function initPlanung(catalog){
   }else{
    const row=document.createElement('li');
    row.innerHTML=`${items?'<strong class="planRowTitle"></strong><p class="planComponents small"></p>':'<a class="planRowTitle"></a>'}
+    ${kind==='meal'?'<p class="planInstructions small"></p>':''}
     <p class="planContribution small"></p>
     <div class="planControls"><div class="planSteps" ${kind==='food'?'hidden':''}>
      <button type="button">−½</button><span></span><button type="button">+½</button>
     </div>${items?'<button type="button" class="planEdit">Bearbeiten</button>':''}
+    ${kind==='meal'?'<button type="button" class="planStore">Speichern</button>':''}
     <button class="planRemove" type="button">Entfernen</button></div>`;
    if(!items)row.querySelector('a').href=recipe.href;
    const [minus,plus]=row.querySelectorAll('.planSteps button');
@@ -210,6 +219,11 @@ function initPlanung(catalog){
    minus.onclick=()=>change(entry,-.5);
    plus.onclick=()=>change(entry,.5);
    if(items)row.querySelector('.planEdit').onclick=()=>edit(entry);
+   if(kind==='meal')row.querySelector('.planStore').onclick=()=>{
+    if(storeMeal(snapshotOf(entry))){
+     showNotice('„'+entry.name+'“ ist unter „Meine Mahlzeiten“ auf diesem Gerät gespeichert.');
+    }
+   };
    row.querySelector('.planRemove').onclick=()=>{
     if(editing===entry){
      editing=edited=null;
@@ -221,7 +235,7 @@ function initPlanung(catalog){
     safetyNote();
     totals();
     $('planNotice').textContent=entry.name+' entfernt.';
-    (next?.querySelector('a,.planEdit')||$('planModes').querySelector('[aria-pressed=true]')).focus({preventScroll:true});
+    (next?.querySelector('a,.planEdit')||$('planModes').querySelector('[aria-pressed=true]')||$('planSavedGo')).focus({preventScroll:true});
    };
    list.append(row);
    plan.set(key,entry);
@@ -247,35 +261,63 @@ function initPlanung(catalog){
  $('planNext').onclick=()=>reveal($('planModes'));
  $('planToFigures').onclick=()=>{
   $('planCount').focus({preventScroll:true});
-  reveal($('planCount'));
+  reveal($('planCount').closest('.planSum'));
  };
  // Entwürfe der beiden Eingabearten und übernommene Einträge sind unabhängig.
- const emptyDraft=()=>({title:'',items:[],query:''});
+ const emptyDraft=()=>({title:'',items:[],query:'',servings:1,method:''});
  const drafts={food:emptyDraft(),meal:emptyDraft()};
- let mode='recipe',editing=null,edited=null;
+ let mode='food',editing=null,edited=null;
  const draft=()=>editing?.kind===mode?edited:drafts[mode];
+ const personal=()=>mode==='food'||mode==='meal';
  const search=$('planSearch'),hits=$('planHits'),nameField=$('planMealName'),save=$('planSave');
- const ordered=[...catalog].sort(alpha);
+ const yieldField=$('planYield'),methodField=$('planMethod'),remember=$('planRemember');
+ const examples=[38147,37914,13];
+ const order=f=>examples.includes(f.id)?examples.indexOf(f.id):examples.length;
+ const ordered=[...catalog].sort((a,b)=>order(a)-order(b)||alpha(a,b));
  const clean=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/\p{M}/gu,'');
  const activeItems=()=>draft().items;
  const valid=items=>items.length>0&&items.every(x=>inRange(Number(x.m),.1,20000));
- const copy=items=>items.map(({id,m})=>({id,m:Number(m)}));
+ const copy=items=>items.map(({id,m})=>({id:find(id).id,m:Number(m)}));
  const warn=items=>items.some(({id})=>[4,5,38570].includes(id));
  const safety=document.getElementById('mealSafety').cloneNode(true);
  safety.id='planSafety';
  safety.className='small';
  $('planNotice').before(safety);
  function safetyNote(){
-  safety.hidden=!(mode!=='recipe'&&warn(activeItems())||[...plan.values()].some(e=>e.items&&warn(e.items)));
+  safety.hidden=!(personal()&&warn(activeItems())||[...plan.values()].some(e=>e.items&&warn(e.items)));
+ }
+ // Bilanz der vollständigen Zutatenliste ermitteln, erst danach auf Portionen teilen.
+ function portionOf({items,servings,title,method}){
+  const values=balanceIngredients(items);
+  for(const key of [...metrics,'sugar','freeSugar','freeSugarMax']){
+   for(const k of [key,key+'Part'])if(Number.isFinite(values[k]))values[k]/=servings;
+  }
+  return {...values,servings,title,method};
+ }
+ function snapshotOf({recipe,items}){
+  const {title,servings,method}=recipe;
+  return {title,items:copy(items),servings,method};
+ }
+ const validYield=n=>Number.isInteger(n)&&n>=1&&n<=50;
+ function mealTitle(items){
+  const names=items.slice(0,2).map(x=>find(x.id).n);
+  return (names.join(' mit ')+(items.length>2?' und mehr':'')).slice(0,60);
+ }
+ function snapshotDraft(){
+  const {title,items,servings,method}=draft();
+  return {title:mode==='meal'?title.trim()||mealTitle(items):find(items[0].id).n,items:copy(items),servings,method:method.trim()};
  }
  function updateDraft(){
   const items=activeItems();
-  const ok=valid(items);
+  const {servings}=draft();
+  const ok=valid(items)&&validYield(servings);
   const pending=!!search.value.trim();
-  save.disabled=!ok||pending;
+  remember.disabled=save.disabled=!ok||pending;
+  yieldField.nextElementSibling.textContent=servings===1?'Portion':'Portionen';
   $('planUnits').hidden=!items.length;
-  $('planPreviewOwn').textContent=!items.length?'':pending?'Wähle einen Treffer oder leere das Suchfeld.':ok?
-   (mode==='meal'?'Für eine Portion · ':'')+contribution(balanceIngredients(items),1):
+  $('planPreviewOwn').textContent=!validYield(servings)?'Bitte gib eine ganze Zahl von 1 bis 50 Portionen ein.':
+   !items.length?'':pending?'Wähle einen Treffer oder leere das Suchfeld.':ok?
+   (mode==='meal'?'Für eine Portion · ':'')+contribution(portionOf(snapshotDraft()),1):
    'Bitte gib für jede Menge einen Wert von 0,1 bis 20.000 ein.';
   safetyNote();
  }
@@ -299,10 +341,25 @@ function initPlanung(catalog){
   }));
   hits.scrollTop=0;
  }
+ function foodHelp(){
+  return available.length?'Füge weitere Lebensmittel hinzu. Unten im Tagesplan kannst du sie zu einer Mahlzeit verbinden.':
+   'Wähle ein Lebensmittel aus und passe die Menge an.';
+ }
  function renderDraft(){
   const own=mode==='meal',items=activeItems();
   $('planNaming').hidden=!own;
   nameField.value=draft().title;
+  yieldField.value=draft().servings||'';
+  methodField.value=draft().method;
+  $('planMethodBox').hidden=!own;
+  const target=editing?.kind===mode?editing:null;
+  remember.hidden=!own||!!target?.row;
+  remember.textContent=target?.saved?'Änderungen speichern':'Auf diesem Gerät speichern';
+  save.hidden=!!target?.saved;
+  $('planHow').textContent=target?.saved?'Du bearbeitest das gespeicherte Rezept. Eingeplante Portionen bleiben gleich.':
+   target?.row?'Du änderst nur diesen Eintrag im Tagesplan.':
+   own?'Gib die Mengen für das ganze Rezept ein. Du kannst es speichern oder eine Portion einplanen.':
+   foodHelp();
   $('planFoodPicker').hidden=!own&&!!items.length;
   $('planSearchLabel').textContent=own?(items.length?'Weitere Zutat suchen':'Erste Zutat suchen'):'Lebensmittel suchen';
   search.value=draft().query;
@@ -336,7 +393,7 @@ function initPlanung(catalog){
    };
    box.append(line);
   }
-  save.textContent=editing?.kind===mode?'Änderungen übernehmen':own?'Mahlzeit zum Tagesplan hinzufügen':'Zum Tagesplan hinzufügen';
+  save.textContent=editing?.kind===mode?'Änderungen übernehmen':own?'1 Portion einplanen':'Zum Tagesplan hinzufügen';
   $('planCancel').hidden=editing?.kind!==mode&&!items.length;
   updateDraft();
  }
@@ -344,15 +401,20 @@ function initPlanung(catalog){
   mode=next;
   for(const b of $('planModes').children)b.setAttribute('aria-pressed',String(b.value===mode));
   $('planBook').hidden=mode!=='recipe';
-  $('planCustom').hidden=mode==='recipe';
+  $('planCustom').hidden=!personal();
+  $('planLibrary').hidden=mode!=='saved';
+  $('planSavedGo').setAttribute('aria-pressed',String(mode==='saved'));
+  $('planHow').textContent=mode==='recipe'?'Wähle ein Rezept aus dem Foodie-Kochbuch. Die Menge kannst du im Plan ändern.':'';
   $('planNotice').textContent='';
-  if(mode!=='recipe')renderDraft();
+  if(personal())renderDraft();
   else safetyNote();
  }
  $('planModes').onclick=e=>{
   const button=e.target.closest('button');
   if(button)switchMode(button.value);
  };
+ yieldField.oninput=()=>{draft().servings=Number(yieldField.value);updateDraft()};
+ methodField.oninput=()=>{draft().method=methodField.value};
  nameField.oninput=()=>{draft().title=nameField.value};
  search.onfocus=()=>{if(hits.hidden)results()};
  search.oninput=()=>{draft().query=search.value;results();updateDraft()};
@@ -378,7 +440,7 @@ function initPlanung(catalog){
  };
  function edit(entry){
   editing=entry;
-  edited={items:copy(entry.items),title:entry.recipe.title,query:''};
+  edited={...(entry.saved?{...entry.saved,items:copy(entry.saved.items)}:snapshotOf(entry)),query:''};
   switchMode(entry.kind);
   reveal($('planModes'));
  }
@@ -388,35 +450,42 @@ function initPlanung(catalog){
   renderDraft();
  }
  $('planCancel').onclick=()=>{
+  const library=editing?.kind===mode&&editing.saved;
   const back=editing?.kind===mode&&editing.row;
   cancel();
-  if(back)reveal(back);
+  if(library)switchMode('saved');
+  else if(back)reveal(back);
   else search.focus();
  };
- function putMeal(items,title,kind){
+ function putMeal({items,title,servings=1,method=''},kind='meal'){
   const snapshot=copy(items);
-  return put(Symbol(kind),{...balanceIngredients(snapshot),title},kind,1,snapshot);
+  return put(Symbol(kind),portionOf({items:snapshot,title,servings,method}),kind,1,snapshot);
  }
  save.onclick=()=>{
-  const items=activeItems();
-  if(!valid(items))return;
-  const title=mode==='meal'?draft().title.trim()||'Eigene Mahlzeit':find(items[0].id).n;
+  if(save.disabled||save.hidden)return;
+  const snapshot=snapshotDraft();
   if(editing?.kind===mode){
-   editing.items=copy(items);
-   editing.recipe={...balanceIngredients(editing.items),title};
+   editing.items=snapshot.items;
+   editing.recipe=portionOf(snapshot);
    change(editing,0);
    $('planNotice').textContent=editing.name+' aktualisiert.';
-  }else putMeal(items,title,mode);
+  }else putMeal(snapshot,mode);
   cancel();
   reveal($('planJumps').getClientRects().length?$('planNotice'):$('planModes'));
  };
+ /* Eigene Mahlzeiten */
+ function openPlan(){
+  visit('#tagesplanung');
+  if($('planJumps').getClientRects().length)reveal($('planNotice'));
+ }
  document.getElementById('mealPlanAdd').onclick=()=>{
   if(!valid(meal))return;
-  putMeal(meal,'Eigene Mahlzeit','meal');
-  visit('#einstieg/kapitel/alltag/rezeptbilanz');
-  if($('planJumps').getClientRects().length)reveal($('planNotice'));
+  putMeal({items:meal,title:mealTitle(meal)});
+  openPlan();
  };
+ switchMode('food');
  window.addEventListener('foodie-day',totals);
  totals();
  window.addPlanRecipe=add;
+ window.openDayPlan=openPlan;
 }
