@@ -8,15 +8,16 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#125740",
+  "theme_color": "#205d4b",
   "categories": ["food", "education"],
   "icons": [
-    {"src": "icons/foodie-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/foodie-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/foodie-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icons/foodie-192.png?v=buch", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/foodie-512.png?v=buch", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/foodie-maskable.png?v=buch", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
     {"name": "Rezepte", "url": "./alltag-kochbuch.html"},
+    {"name": "Tagesplanung", "url": "./tagesplanung.html"},
     {"name": "Rechner", "url": "./#kapitel/rechner"},
     {"name": "Umsetzung im Alltag", "url": "./#kapitel/alltag"}
   ]

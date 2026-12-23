@@ -1164,7 +1164,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 .homeTable td .dailyPart{display:inline-block;margin-left:6px}
 @container(max-width:580px){.homeTable td .dailyPart{display:block;margin-left:0}}
 </style></head>
-<body><header id="foodHeader"><div class="siteTop"><a class="brand" aria-label="Foodie – Startseite" href="#einstieg"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#125740"/><path d="M19 30Q6 29 7 15Q20 15 19 30" fill="#ebf2b0"/><path d="M21 29Q17 10 33 8Q35 24 21 29" fill="#b1da79"/><path d="M19 31 12 21M20 31 28 15" fill="none" stroke="#125740" stroke-width="1.6"/></svg>Foodie</a>
+<body><header id="foodHeader"><div class="siteTop"><a class="brand" aria-label="Foodie – Startseite" href="#einstieg">@@BOOK_foodieFoodie</a>
 <nav id="topTopics" aria-label="Hauptthemen"></nav>
 <div id="mobileStart"><a href="#einstieg">Startseite</a></div>
 <div class="siteActions">

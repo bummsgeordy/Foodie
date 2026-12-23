@@ -11,6 +11,14 @@ for(const dir of Object.values(recipes)){
  assert(files.has(dir+'gericht.svg'),dir);
 }
 assert(files.has('bilder/kueche.svg'));
+const app=JSON.parse(fs.readFileSync(path.join(__dirname,'../../manifest.webmanifest'),'utf8'));
+for(const icon of app.icons){
+ const file=icon.src.split('?')[0];
+ assert(files.has(file),file);
+ const png=fs.readFileSync(path.join(__dirname,'../..',file));
+ assert.equal(icon.sizes,png.readUInt32BE(16)+'x'+png.readUInt32BE(20));
+}
+for(const shortcut of app.shortcuts)assert(files.has(shortcut.url.split('#')[0].slice(2)||'index.html'));
 let root=process.env.FOODIE_TEST_URL;
 const engine=process.argv[2]||'chromium';
 (async()=>{

@@ -3,7 +3,7 @@
  <button type="button" id="appDismiss" aria-label="Hinweis ausblenden">×</button>
 </div>
 <dialog id="appDialog" aria-labelledby="appTitle">
- <div class="appHead"><img src="icons/foodie-192.png" width="38" height="38" alt="Foodie-Logo" aria-hidden="true"><h2 id="appTitle">Foodie als App</h2><button id="appClose" autofocus aria-label="Schließen" type="button">×</button></div>
+ <div class="appHead"><img src="icons/foodie-192.png?v=buch" width="38" height="38" alt="Foodie-Logo" aria-hidden="true"><h2 id="appTitle">Foodie als App</h2><button id="appClose" autofocus aria-label="Schließen" type="button">×</button></div>
  <div class="appBody">
   <section id="appUpdate" hidden>
    <h3>Neue Version verfügbar</h3>

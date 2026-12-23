@@ -45,6 +45,15 @@ for(const path of pages){
  assert(Buffer.byteLength(raw,'utf8')<=125000,file+' · HTML zu groß');
  const w=new JSDOM(raw,{url:root+path}).window;
  const d=w.document;
+ for(const [rel,size] of [['icon',32],['icon',192],['apple-touch-icon',180]]){
+  const href=d.querySelector('link[rel="'+rel+'"][sizes="'+size+'x'+size+'"]').href;
+  const file=new URL(href);
+  assert.equal(file.origin,new URL(root).origin);
+  const bytes=fs.readFileSync(file.pathname.slice(new URL(root).pathname.length));
+  assert.equal(bytes.readUInt32BE(16),size);
+  assert.equal(bytes.readUInt32BE(20),size);
+ }
+ assert.equal(d.querySelector('meta[name="theme-color"]').content,JSON.parse(read('manifest.webmanifest')).theme_color);
  const footer=d.querySelector('footer');
  assert.equal(footer.querySelector('.footProjects a[data-live="autor"]').href,new URL(paths.autor,root).href,file);
  assert.equal(footer.querySelectorAll('.footProjects a svg[aria-hidden="true"]').length,2,file);

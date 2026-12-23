@@ -314,7 +314,7 @@ for(const [chapter,groups] of Object.entries(gruppen)){
  overview.className='guide';
  overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+katalog.count(view,chapter)+' '+titles[view]+'</a>').join('')+'<a href="#quellen/belege-'+chapter+'">Belege</a>';
  if(chapter==='alltag')article.querySelector('.next').before(overview);
- else (article.querySelector('.lead')||article.querySelector('p')).after(overview);
+ else article.querySelector('.chapterIntro').after(overview);
  for(const [id,label,,items] of groups){
   // Menü, Leseposition und Abschnitt teilen sich einen Namen. Die Leitfrage bleibt darunter.
   const heading=$(id);

@@ -1,0 +1,66 @@
+/* Die knappe Titelzeile lässt die ersten Eingaben auch auf dem Telefon im Blick.
+   Werte, Warnungen und Datenreihen behalten ihre jeweilige Farbbedeutung. */
+#contentStart :is(#kitchen,#tagesplanung,#etikettenTool){
+ --ink:var(--food-ink);--copy:var(--food-body);--body:var(--food-body);
+ --green:var(--food-link);--line:var(--food-line);--muted:var(--food-muted);
+ --pale:var(--food-pale);--soft:var(--food-mint)
+}
+body #contentStart>section{
+ --heading-bg:var(--food-mint);--heading-line:var(--food-forest)
+}
+body #contentStart>section:is(#kochbuch,#tagesplanung,#visualisierungen,#quellen,#preise,#atlas,#etikett){
+ --heading-bg:var(--food-sky);--heading-line:var(--food-blue)
+}
+body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #everydayTitle{
+ background:var(--heading-bg);border:0;border-left:.25rem solid var(--heading-line);
+ border-radius:.6rem;padding:.45em .62em;margin:0 0 .7rem;
+ line-height:1.16!important;text-wrap:balance;overflow-wrap:anywhere
+}
+#contentStart #start .hero h1{margin-bottom:0}
+#contentStart :is(.fxCard,.panel,.planChoice,.planTips,.kbFilter){border-color:var(--food-line)}
+#contentStart :is(button,input,a,summary,select,textarea):focus-visible,#kitchen :focus-visible{
+ outline:3px solid var(--food-blue);outline-offset:2px
+}
+#contentStart input:not([type=range],[type=checkbox],[type=radio]),#contentStart select,#contentStart textarea{
+ border-color:var(--food-control)
+}
+#contentStart .readAnswer,#contentStart .pageTry{border-top:3px solid var(--food-forest);border-radius:.55rem}
+#contentStart .pageTry{border-top-color:var(--food-blue);background:var(--food-sky)}
+#contentStart .pageTry a{color:var(--food-navy)}
+#contentStart #kitchen #kb-intro{line-height:1.42}
+#contentStart #kitchen :is(#kb-query,.kbFilter button,#kb-toggle){border-radius:.55rem}
+#contentStart #kitchen #kb-direct{border-color:var(--food-line)}
+#contentStart #kitchen .kbLead{margin-top:0}
+#contentStart #kitchen #kb-skip{
+ min-height:44px;padding:.4rem .8rem;margin-block:.4rem 0;
+ background:var(--food-mint);color:var(--food-link);border:1px solid var(--food-edge);
+ text-decoration:none;white-space:normal
+}
+#contentStart #kitchen #kb-skip:is(:hover,:focus-visible){text-decoration:underline}
+.missingPage{
+ margin:clamp(2rem,10vh,6rem) auto;max-width:38rem;width:90%;padding:clamp(1rem,4vw,2rem);
+ background:var(--food-mint);color:var(--food-body);border:1px solid var(--food-edge);
+ border-radius:1rem;font:1rem/1.5 var(--food-font)
+}
+.missingPage h1{color:inherit;font-size:clamp(1.6rem,4vw,2.1rem);margin-block:1.2rem .6rem}
+.missingPage a{display:inline-flex;align-items:center;gap:.45rem;color:var(--food-link);min-height:44px;font-weight:650}
+.missingPage>a{font-size:1.35rem;text-decoration:none}
+.missingPage nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.missingPage nav a{padding:.35rem .8rem;background:white;border-radius:.55rem;border:1px solid var(--food-control)}
+#contentStart #kitchen #kb-intro img.art{background:var(--food-pale)}
+@media(max-width:740px){
+ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #everydayTitle{
+  font-size:clamp(1.38rem,6.1vw,1.62rem)!important;padding:.4em .5em;margin-bottom:.6rem
+ }
+ body.hasGuide #contentStart>section{padding-top:.8rem}
+ body.hasGuide #contentStart>section .oneLine,body #contentStart #dIntro p{
+  margin-bottom:.8rem;line-height:1.45;overflow-wrap:anywhere
+ }
+ body #contentStart input:not([type=range],[type=checkbox],[type=radio]),body #contentStart select,body #contentStart textarea{
+  font-size:max(16px,1rem)
+ }
+ #contentStart #kitchen #kb-skip{display:block;width:100%}
+ #contentStart #kitchen #kb-filters .foodChoices{gap:.32rem}
+ #contentStart #kitchen #kb-filters .foodChoices button{padding-inline:.37rem}
+ #kitchen #kb-intro{gap:.65rem}
+}

@@ -98,6 +98,7 @@
 <p class="projectLinks"><a data-live="autor">Über Foodie</a><a href="https://engert.me/" target="_blank" rel="noopener noreferrer">engert.me ↗</a><a data-live="quellen">Daten und Rechenwege</a><a href="#sitemap">Sitemap</a></p>
 </article>
 <article data-view="ernaehrung" hidden>
+<div class="chapterIntro">
 <h1>Grundlagen der Ernährung</h1>
 <a class="atlasTeaser" href="https://naehrstoffatlas.engert.me/" target="_blank" rel="noopener noreferrer">@@BOOK_atlas<span><strong>Im Nährstoffatlas weiterlesen</strong><small>Wofür brauchst du die einzelnen Nährstoffe? Wie viel brauchst du und welche Lebensmittel liefern sie?</small></span><b aria-hidden="true">↗</b></a>
 <div class="lead"><div>
@@ -105,6 +106,7 @@
 <p>Kohlenhydrate, Fett und Eiweiß sind <strong>Makronährstoffe</strong>. Alle drei liefern Energie. Eiweiß liefert auch die Bausteine für deine Muskeln. <a class="cite" href="#quellen/energie">[1]</a> <a class="cite" href="#quellen/eiweissquellen">[2]</a></p>
 <p><strong>Mikronährstoffe</strong> sind Vitamine und Mineralstoffe. Du brauchst sie in kleinen Mengen, etwa Eisen für den Sauerstofftransport im Blut. <a class="cite" href="#quellen/mikrodaten">[3]</a></p>
 </div><img width="960" height="640" src="bilder/bolognese.webp" alt="Spaghetti mit Tomatensauce, Pilzen und Möhren."></div>
+</div>
 <p class="introQuestion"><strong>Wie passt das auf einen Teller?</strong></p>
 <p>Ob als Reispfanne, belegtes Brot oder Nudelgericht – Getreide, Gemüse, eine Eiweißquelle und etwas pflanzliches Öl lassen sich vielseitig kombinieren. <a class="cite" href="#quellen/energie">[1]</a></p>
 <p>Bei <strong>Spaghetti Bolognese</strong> liefern die Nudeln vor allem Kohlenhydrate, das Rapsöl Fett und die Tomaten Vitamin C. Eiweiß und Eisen stecken zum Beispiel in Linsen, Sojagranulat und Rinderhack. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
@@ -167,12 +169,14 @@
 <a class="next" href="#alltag/bolognese/halb"><small>Umsetzung im Alltag</small>Bolognese in drei Varianten kochen und vergleichen →</a>
 </article>
 <article data-view="gesundheit" hidden>
+<div class="chapterIntro">
 <h1>Gesundheit</h1>
 <h2 id="grundlagen">Was macht eine gesunde Ernährung aus?</h2>
 <div class="lead"><div>
 <p>Eine gesunde Ernährung liefert dir genug Energie und alle wichtigen Nährstoffe. Dabei zählt vor allem, wie du die Lebensmittel über den Tag und die Woche kombinierst. <a class="cite" href="#quellen/energie">[1]</a></p>
 <p>Für ein stabiles Gewicht zählt die <strong>Energiebilanz</strong>. Sie ist ausgeglichen, wenn du auf Dauer etwa so viel Energie aufnimmst, wie du verbrauchst. <a class="cite" href="#quellen/gewichtbeleg">[6]</a></p>
 </div><img width="1536" height="1024" src="portionen-fruehstueck.webp" alt="Zwei Frühstücksideen mit Käsebrot und Müsli mit Banane."></div>
+</div>
 <h3>Woran erkenne ich gute Nährstoffquellen?</h3>
 <a class="sourceDoor" data-live="naehrstoffquellen" data-from="gesundheit/grundlagen"><img src="eiweissquellen.webp" alt="Rote Linsen, Tofu, Tempeh und Seitan" aria-hidden="true" width="128" height="84"><span><small>Bei Foodie vertiefen</small><strong>Gute Nährstoffquellen</strong>Welche Kohlenhydrate und Eiweißquellen passen zu mir? Vergleiche Lebensmittel nach Zusammensetzung und Portion.</span><b aria-hidden="true">→</b></a>
 <dl>
@@ -208,12 +212,15 @@
 <a class="next" href="#alltag/brot/halb"><small>Umsetzung im Alltag</small>Was ändert sich, wenn ich weniger Käse aufs Brot lege? →</a>
 </article>
 <article data-view="umwelt" hidden>
+<div class="chapterIntro">
 <h1>Umwelt &amp; Gesellschaft</h1>
 <div class="lead production"><div>
 <p>Unsere Ernährung beginnt dort, wo Menschen Getreide anbauen, Gemüse ernten oder Tiere halten. Dafür brauchen sie Boden, Wasser und Energie. Beim Anbau, in der Tierhaltung und beim Transport entstehen Treibhausgase. <a class="cite" href="#quellen/klimabeleg">[9]</a></p>
 <p>Mir ist auch wichtig, unter welchen Bedingungen diese Menschen arbeiten, wie es den Tieren geht und wie viel Lebensraum anderen Lebewesen bleibt. <a class="cite" href="#quellen/sozialbeleg">[13]</a></p>
 <p>Unsere Ernährung ist einer von vielen Faktoren, die das Klima beeinflussen. Mir hilft es, ihren Anteil zu verstehen. So kann ich im Alltag mitentscheiden, wie ich zur Begrenzung des menschengemachten Klimawandels beitrage. <a class="cite" href="#quellen/klimabeleg">[9]</a></p>
 </div><img width="1600" height="533" src="bilder/umwelt.webp" alt="Menschen bei der Tomatenernte, eine Biene über der Blumenwiese und eine Kuh am Fluss."></div>
+</div>
+
 <p>Du kannst beim Einkauf auf die Herkunft achten, Reste verwerten oder einzelne Zutaten austauschen. Wie groß der Unterschied sein kann, schauen wir uns an einer Bolognese und einer Brotzeit an.</p>
 <h2 id="klima">Was macht beim Klima einen Unterschied?</h2>
 <p>Um Rinder zu ernähren, braucht es Weideland oder Flächen für den Futteranbau. Bei der Verdauung setzen die Tiere außerdem Methan frei, ein Treibhausgas. In einer britischen Studie war eine Ernährung mit weniger Fleisch im Schnitt mit geringeren Treibhausgasemissionen und weniger Flächenbedarf verbunden. <a class="cite" href="#quellen/klimabeleg">[9]</a></p>
@@ -244,10 +251,12 @@
 <a class="next" href="#alltag/bolognese/ganz"><small>Umsetzung im Alltag</small>Was kostet eine Portion Bolognese? →</a>
 </article>
 <article data-view="alltag" hidden>
+<div class="chapterIntro">
 <h1>Umsetzung im Alltag</h1>
 <div class="dailyIntro">
 <p>Plane deine Mahlzeiten mit Blick auf Nährwerte, Umwelt und Budget.</p>
 <a class="dailyBook" data-live="kochbuch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14M5 9h4M5 12h3M15 9h4M15 12h3"/></svg><span>Alle <span data-book-count></span> Rezepte mit Kochmodus</span><span aria-hidden="true">→</span></a>
+</div>
 </div>
 <div class="dailyPaths" aria-label="Aufgaben im Alltag" role="navigation">
 <a href="#alltag/rezepte"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong>Gerichte vergleichen</strong><small>Fünf Gerichte in je drei Varianten</small></span></a>
@@ -297,16 +306,19 @@
 </article>
 <article data-view="themen" id="explore" hidden></article>
 <article data-view="sitemap" id="siteMap" hidden>
+<div class="chapterIntro">
 <h1>Sitemap</h1>
 <p>Wähle ein Kapitel für den Einstieg oder öffne einen Zweig für die einzelnen Seiten, Grafiken und Rechner.</p>
+</div>
 <div id="mapRoot"></div>
 <div id="mapTree"></div>
 <div id="mapMore"></div>
 </article>
 <article data-view="quellen" hidden>
+<div class="chapterIntro">
 <h1>Quellen</h1>
 <p>Die Zahlen in eckigen Klammern führen direkt zum Beleg. Hier kannst du auch nach Kapitel nachschlagen.</p>
-
+</div>
 <nav class="tabs sourceChapters" aria-label="Quellen nach Kapitel"><a href="#quellen/belege-ernaehrung">Grundlagen der Ernährung</a><a href="#quellen/belege-gesundheit">Gesundheit</a><a href="#quellen/belege-umwelt">Umwelt &amp; Gesellschaft</a><a href="#quellen/belege-alltag">Umsetzung im Alltag</a></nav>
 <p class="sourceKey"><strong>Empfehlungen</strong> geben Orientierung für eine bestimmte Gruppe. <strong>Studien</strong> zeigen, was bei den untersuchten Menschen beobachtet oder getestet wurde. <strong>Modellrechnungen</strong> zeigen, was sich unter festgelegten Annahmen ändert.</p>
 <div class="dataRoutes"><a data-live="quellen"><strong>Daten und Rechenwege →</strong>Wie berechnet Foodie die Werte und wo liegen die Grenzen?</a><a data-live="atlas"><strong>Lebensmitteldaten →</strong>Welche Werte und Quellen gibt es für eine bestimmte Zutat?</a></div>

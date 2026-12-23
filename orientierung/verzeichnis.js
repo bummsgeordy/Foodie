@@ -380,7 +380,7 @@ function collection(view,filter){
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
  const intro=topic?'Die Kapitel führen in die Grundlagen ein. Darunter findest du einzelne Fragen, Grafiken und Rechner.':graphic?
  'Hier findest du Erklärungen in Bildern und interaktive Vergleiche. Die Einträge mit „Grafik + Rechner“ findest du auch unter '+A(chapter('rechner')+(filter?'/'+filter:''),'Rechner')+'.':
- 'Hier kannst du Mengen ändern und die Ergebnisse direkt sehen. Einige Rechner findest du auch unter '+A(chapter('grafiken')+(filter?'/'+filter:''),'Grafiken')+'. Dort gibt es weitere Erklärungen und Einordnungen.';
+ 'Ändere Mengen und vergleiche die Ergebnisse. Unter '+A(chapter('grafiken')+(filter?'/'+filter:''),'Grafiken')+' findest du auch Schaubilder und Erklärungen.';
  function entry(r,g,content,attr=''){
   return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }

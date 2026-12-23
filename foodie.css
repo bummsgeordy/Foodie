@@ -1787,10 +1787,12 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 
 /* Gemeinsame Werte werden über #orientation auch an die Kapitel vererbt. */
 :root{
- --food-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- --food-ink:#1c2731;--food-body:#28333c;--food-muted:#53606b;--food-link:#10594d;
- --food-control:#a9bfbb;--food-focus:#a25429;--food-hit:44px;
- --food-line:#dfe4e7;--food-pale:#f5f7f9;
+ --food-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --food-forest:#2f795f;--food-blue:#376b95;--food-navy:#213f59;
+ --food-mint:#e2f3eb;--food-edge:#b6dcca;--food-sky:#eef5fa;
+ --food-ink:#253536;--food-body:#253536;--food-muted:#526362;--food-link:#205d4b;
+ --food-control:#87a89d;--food-focus:#376b95;--food-hit:44px;
+ --food-line:#d7e1df;--food-pale:#f2f7f5;
  --food-title:clamp(1.65rem,3.8vw,2.24rem);
  --food-heading:clamp(1.25rem,2.45vw,1.41rem);
  --food-text:clamp(1rem,2vw,1.0625rem);
@@ -1814,7 +1816,7 @@ body.hasGuide #contentStart{max-width:none}
 body.hasGuide #contentStart>section{padding-top:var(--food-top)}
 #contentStart :is(#autor,#quellen,#einstieg:not(:has(#homePaths:not([hidden]) #practice:not([hidden]),#homeMeals:not([hidden]),#homeWhy:not([hidden])))){max-width:82ch;margin-inline:auto}
 body #contentStart>section h1,body #contentStart #everydayTitle,body #contentStart #dIntro h1{
- font-size:var(--food-title)!important;font-weight:680!important;letter-spacing:-.032em!important;
+ font-size:var(--food-title)!important;font-weight:650!important;letter-spacing:-.038em!important;
  color:var(--food-ink)!important;line-height:1.19!important;text-wrap:pretty;max-width:none;margin:0 0 13px
 }
 #contentStart .toolQuestion{margin:-5px 0 13px;font-size:var(--food-text);font-weight:575;line-height:1.35;color:var(--food-muted)}
@@ -4453,3 +4455,69 @@ footer .footProjects{row-gap:.3rem}
 footer .fxSources .footImages{display:block;margin-top:.35em}
 @media(max-width:44rem){footer .fxSources span{display:block}}
 @media(max-width:22rem){footer .footProjects{column-gap:.7rem}footer .footProjects a{font-size:.9rem;gap:.35rem}}
+/* Die knappe Titelzeile lässt die ersten Eingaben auch auf dem Telefon im Blick.
+   Werte, Warnungen und Datenreihen behalten ihre jeweilige Farbbedeutung. */
+#contentStart :is(#kitchen,#tagesplanung,#etikettenTool){
+ --ink:var(--food-ink);--copy:var(--food-body);--body:var(--food-body);
+ --green:var(--food-link);--line:var(--food-line);--muted:var(--food-muted);
+ --pale:var(--food-pale);--soft:var(--food-mint)
+}
+body #contentStart>section{
+ --heading-bg:var(--food-mint);--heading-line:var(--food-forest)
+}
+body #contentStart>section:is(#kochbuch,#tagesplanung,#visualisierungen,#quellen,#preise,#atlas,#etikett){
+ --heading-bg:var(--food-sky);--heading-line:var(--food-blue)
+}
+body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #everydayTitle{
+ background:var(--heading-bg);border:0;border-left:.25rem solid var(--heading-line);
+ border-radius:.6rem;padding:.45em .62em;margin:0 0 .7rem;
+ line-height:1.16!important;text-wrap:balance;overflow-wrap:anywhere
+}
+#contentStart #start .hero h1{margin-bottom:0}
+#contentStart :is(.fxCard,.panel,.planChoice,.planTips,.kbFilter){border-color:var(--food-line)}
+#contentStart :is(button,input,a,summary,select,textarea):focus-visible,#kitchen :focus-visible{
+ outline:3px solid var(--food-blue);outline-offset:2px
+}
+#contentStart input:not([type=range],[type=checkbox],[type=radio]),#contentStart select,#contentStart textarea{
+ border-color:var(--food-control)
+}
+#contentStart .readAnswer,#contentStart .pageTry{border-top:3px solid var(--food-forest);border-radius:.55rem}
+#contentStart .pageTry{border-top-color:var(--food-blue);background:var(--food-sky)}
+#contentStart .pageTry a{color:var(--food-navy)}
+#contentStart #kitchen #kb-intro{line-height:1.42}
+#contentStart #kitchen :is(#kb-query,.kbFilter button,#kb-toggle){border-radius:.55rem}
+#contentStart #kitchen #kb-direct{border-color:var(--food-line)}
+#contentStart #kitchen .kbLead{margin-top:0}
+#contentStart #kitchen #kb-skip{
+ min-height:44px;padding:.4rem .8rem;margin-block:.4rem 0;
+ background:var(--food-mint);color:var(--food-link);border:1px solid var(--food-edge);
+ text-decoration:none;white-space:normal
+}
+#contentStart #kitchen #kb-skip:is(:hover,:focus-visible){text-decoration:underline}
+.missingPage{
+ margin:clamp(2rem,10vh,6rem) auto;max-width:38rem;width:90%;padding:clamp(1rem,4vw,2rem);
+ background:var(--food-mint);color:var(--food-body);border:1px solid var(--food-edge);
+ border-radius:1rem;font:1rem/1.5 var(--food-font)
+}
+.missingPage h1{color:inherit;font-size:clamp(1.6rem,4vw,2.1rem);margin-block:1.2rem .6rem}
+.missingPage a{display:inline-flex;align-items:center;gap:.45rem;color:var(--food-link);min-height:44px;font-weight:650}
+.missingPage>a{font-size:1.35rem;text-decoration:none}
+.missingPage nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.missingPage nav a{padding:.35rem .8rem;background:white;border-radius:.55rem;border:1px solid var(--food-control)}
+#contentStart #kitchen #kb-intro img.art{background:var(--food-pale)}
+@media(max-width:740px){
+ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #everydayTitle{
+  font-size:clamp(1.38rem,6.1vw,1.62rem)!important;padding:.4em .5em;margin-bottom:.6rem
+ }
+ body.hasGuide #contentStart>section{padding-top:.8rem}
+ body.hasGuide #contentStart>section .oneLine,body #contentStart #dIntro p{
+  margin-bottom:.8rem;line-height:1.45;overflow-wrap:anywhere
+ }
+ body #contentStart input:not([type=range],[type=checkbox],[type=radio]),body #contentStart select,body #contentStart textarea{
+  font-size:max(16px,1rem)
+ }
+ #contentStart #kitchen #kb-skip{display:block;width:100%}
+ #contentStart #kitchen #kb-filters .foodChoices{gap:.32rem}
+ #contentStart #kitchen #kb-filters .foodChoices button{padding-inline:.37rem}
+ #kitchen #kb-intro{gap:.65rem}
+}

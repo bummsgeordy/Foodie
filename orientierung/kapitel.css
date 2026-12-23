@@ -1,0 +1,45 @@
+/* Kapitel und Übersichten im selben Rahmen wie die Startseite. */
+#main .chapterIntro,#main #explore .intro{
+ background:var(--food-mint);border:1px solid var(--food-edge);border-radius:1rem;
+ padding:clamp(.9rem,2.1vw,1.8rem);margin-bottom:1.15rem;overflow-wrap:anywhere
+}
+#main article:not(.home) h1{letter-spacing:-.038em;line-height:1.15;font-weight:650;text-wrap:balance}
+#main .chapterIntro>:last-child{margin-bottom:0}
+#main .chapterIntro .lead{margin-block:0;align-items:center}
+#main .chapterIntro .lead img{border-radius:.7rem}
+#main .chapterIntro h2{margin-top:0;border:0;padding:0}
+#main .chapterIntro :is(.atlasTeaser,.dailyBook){
+ background:#fff;color:var(--food-navy);border:1px solid #a8c7d9;border-radius:.6rem
+}
+#main .chapterIntro .atlasTeaser strong{color:var(--food-navy)}
+#main .chapterIntro p{line-height:1.48}
+#main .chapterIntro a:focus-visible,#main :focus-visible:is(a,button,input,summary),#full a:focus-visible{outline-color:var(--food-blue)}
+#main article:not(.home)>h2[id]{color:var(--ink);font-weight:640;border-color:var(--line)}
+#main article .topicQuestion{color:var(--food-navy);line-height:1.34}
+#main .tools a:where(:hover,:focus-visible),#main .sourceChapters a:is(:hover,:focus-visible){background:var(--food-mint)}
+#main .tools a small{color:var(--muted)}
+#main .sourceChapters a{background:var(--pale)}
+#main #explore .intro{margin-bottom:.55rem;display:flow-root}
+#explore .intro p{max-width:76ch;color:var(--ink);line-height:1.44;font-size:var(--food-text)}
+#explore #mode{color:var(--food-navy);background:white;border-color:#95b5c9}
+#main #explore .tabs{margin-top:0}
+#explore .tabs a:not([aria-current]){background:var(--pale);color:var(--ink)}
+#explore .picked .result{background:var(--pale);border-color:var(--line);border-top:3px solid var(--food-forest);border-radius:.48rem}
+#explore .picked .result:nth-child(even){border-top-color:var(--food-blue);background:var(--food-sky)}
+#explore .picked .result:nth-child(even) :is(small,b){color:var(--food-navy)}
+#explore .copy b{font-weight:650;color:var(--ink)}
+#explore .copy span{color:var(--muted)}
+#explore .result:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:.18em}
+#full .subnav a[aria-current]{background:var(--food-mint)}
+#full .subnav b{color:var(--ink)}
+#full .subnav span{color:var(--muted)}
+@media(max-width:740px){
+ #main .chapterIntro,#main #explore .intro{padding:.8rem;margin-bottom:.9rem;border-radius:.8rem}
+ #main .chapterIntro .lead img{margin-top:.7rem}
+ #main #explore .intro{margin-bottom:.25rem}
+ #main #explore .intro h1{line-height:1.5;margin:0}
+ #explore .intro p{font-size:.96rem}
+ #explore .picked .copy{hyphens:manual}
+ #explore:not(.compactList) .result .sample{max-width:17%}
+ #explore .result .copy span{font-size:.92rem;line-height:1.38}
+}

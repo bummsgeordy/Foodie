@@ -19,8 +19,8 @@ const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join
 // Die Buchzeichen von engert.me sind Teil der statischen Seite und
 // der App. Auch offline und in Rezept-Unterordnern ist kein Abruf nötig.
 const withBooks=markup=>markup.replace(/@@BOOK_(foodie|engert|atlas|materia)/g,(_,name)=>read('src/zeichen/'+name+'.svg').trim());
-const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css')+read('src/tagesplanung.css')+read('orientierung/fuss.css');
-const shell=raw.split('<body>')[1].split('<script>')[0];
+const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n')+read('neu.css')+read('orientierung/werkzeuge.css')+kitchen.css+read('src/kueche/parallel.css')+labelTool.css+read('src/bedarf.css')+read('src/portionen/ansicht.css')+read('src/woche/woche.css')+read('src/vertiefung.css')+read('src/app/reading.css')+'\n'+answerFiles('css')+read('src/auswahl.css')+read('src/tagesplanung.css')+read('orientierung/fuss.css')+read('orientierung/fachseiten.css');
+const shell=withBooks(raw.split('<body>')[1].split('<script>')[0]);
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js')))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
@@ -36,7 +36,7 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css')+read('orientierung/startseite.css');
-const guideTemplate='<style>'+guideStyle+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in'));
+const guideTemplate='<style>'+guideStyle+read('orientierung/kapitel.css')+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in'));
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
@@ -87,11 +87,11 @@ const site='http://localhost:7123'+base.pathname;
 const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const integrity='sha384-'+crypto.createHash('sha384').update(bundle).digest('base64');
 function sharePreview(title,desc,canonical,recipe){
- const caption=canonical===publicURL?'Ernährung verstehen. Bewusst entscheiden. Genussvoll essen.':title.replace(/^Foodie · | · Foodie$/g,'');
+ const caption=canonical===publicURL?'Wie kann ich mich gesund ernähren und die Umwelt schonen?':title.replace(/^Foodie · | · Foodie$/g,'');
  const metadata={
   type:'website',locale:'de_DE',site_name:'Foodie',url:canonical,title:caption,description:desc,
   image:publicURL+'bilder/foodie-vorschau.jpg','image:type':'image/jpeg',
-  'image:width':'1942','image:height':'810','image:alt':'Foodie: Bunter Schriftzug mit Blättern, Tomate, Orange und Kirsche.'
+  'image:width':'1200','image:height':'630','image:alt':'Foodie – Wie kann ich mich gesund ernähren und die Umwelt schonen? Eine Person bereitet Gemüse zu.'
  };
  if(recipe)Object.assign(metadata,{
   image:canonical+'gericht.svg','image:type':'image/svg+xml','image:width':'1200','image:height':'900',
@@ -100,7 +100,7 @@ function sharePreview(title,desc,canonical,recipe){
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
 }
-const head=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+const head=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="'+lead+'icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png?v=buch"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
 // Die Leseansicht bleibt bei einem blockierten oder fehlgeschlagenen Abruf
 // erreichbar. Erneut laden nur auf Wunsch, an derselben Stelle inkl. Parametern.
 const readingLinks=`<script>
@@ -229,6 +229,8 @@ async function run(){
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Seite nicht gefunden · Foodie</title>
 <link rel="stylesheet" href="${publicURL}foodie.css">
+<link rel="icon" type="image/png" sizes="32x32" href="${publicURL}icons/foodie-32.png">
+<meta name="theme-color" content="#205d4b">
 <script>
 const oldPath=location.pathname.match(/^\\/foodie(?:\\/([^/]*))?$/i);
 if(oldPath){
@@ -240,9 +242,12 @@ if(oldPath){
   location.replace(target.href);
  }
 }
-</script></head><body><main class="wrap"><h1>Seite nicht gefunden</h1>
-<p>Auf der Startseite kannst du unter „Alle Themen“ nach einem Stichwort suchen.</p>
-<a href="${publicURL}">Zur Foodie-Startseite</a></main></body></html>\n`);
+</script></head><body><main class="missingPage">
+<a href="${publicURL}">${withBooks('@@BOOK_foodie')} Foodie</a>
+<h1>Seite nicht gefunden</h1>
+<p>Vielleicht hat sich die Adresse geändert. Über die Sitemap findest du alle Themen, Rechner und Rezepte.</p>
+<nav><a href="${publicURL}#kapitel/sitemap">Sitemap öffnen</a>
+<a href="${publicURL}">Zur Startseite</a></nav></main></body></html>\n`);
  require('./src/app/build.cjs')(paths,rev,recipePaths,recipeAssets);
  console.log(pages.length+' Seiten generiert, davon '+kitchen.recipes.length+' Rezepte.');
 }
