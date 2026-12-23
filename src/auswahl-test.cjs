@@ -29,15 +29,16 @@ const choose=(id,value)=>options(id).querySelector('[data-option="'+value+'"]').
  try{
   w.eval(read('foodie.js'));
   await settle();
-  for(const key of ['fxSex','fxActivity','fxGoal','fxTraining']){
+  for(const key of ['fxSex','fxActivity','fxGoal']){
    assert.equal(options(key).children.length,$(key).options.length);
    assert.equal(active(options(key)).dataset.option,$(key).value);
   }
   active(options('fxSex')).dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
   assert.equal($('fxSex').value,'1');
-  choose('fxActivity',2);choose('fxTraining',2);
-  assert.match($('fxProtein').textContent,/2[.]970/);
-  assert(!w.location.href.includes('2970'));
+  choose('fxActivity',2);$('fxTraining').click();
+  assert.match($('fxProtein').textContent,/84–140 g/);
+  assert.match($('fxProtein').textContent,/2[.]550/);
+  assert(!w.location.href.includes('2550'));
   await go('tausch');
   assert($('swapChoices').open);
   $('swapPresets').querySelector('button').click();

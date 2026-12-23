@@ -2,7 +2,7 @@
 // die gemeinsame Quelle für Formulare, Links, Zurück und die Leseansicht.
 (()=>{
  if(!fallback)return; // Die statische Leseansicht braucht keine Eingabehilfen.
- const short=new Set(('impactDish diet viewP scatterAxis wdFiberAmount wdFactor giSelect hSet hBase ecoAxis chainPick frCase frImpact journey dishPick dishBasis dishMetric cutPrep climate limit scale domain fxScene fxDiet fxRecipe fxReplace fxSex fxGoal fxTraining fxActivity fxDay0 fxDay1 fxBasket fxTalk').split(' '));
+ const short=new Set(('impactDish diet viewP scatterAxis wdFiberAmount wdFactor giSelect hSet hBase ecoAxis chainPick frCase frImpact journey dishPick dishBasis dishMetric cutPrep climate limit scale domain fxScene fxDiet fxRecipe fxReplace fxSex fxGoal fxActivity fxDay0 fxDay1 fxBasket fxTalk').split(' '));
  const counts=new Set(('quickCount swapCount dishPeople fxWeek fxOften wdDrinkDays wdSnackDays wdBreadDays wdSideDays wdFiberDays').split(' '));
  const controls=new WeakMap();
  function change(select,value){

@@ -11,7 +11,7 @@ const example={fxAge:'40',fxHeight:'175',fxMass:'70',fxSex:'0',fxActivity:'0',fx
 const first={...example,fxHeight:'180',fxMass:'80'};
 const legacy=JSON.stringify({...first,fxProteinBasis:undefined});
 const author={...first,fxProteinBasis:'author'};
-const training={...first,fxAge:'38',fxSex:'1',fxActivity:'2',fxTraining:'1',fxGoal:'2'};
+const training={...first,fxAge:'38',fxSex:'1',fxActivity:'2',fxTraining:'1',fxGoal:'0'};
 const invalidChoices=[...['','DGE','other',null,1,['author']].map(fxProteinBasis=>({...first,fxProteinBasis})),
  {...training,fxProteinBasis:'author'}].map(value=>JSON.stringify(value));
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -36,7 +36,7 @@ async function open(url,stored,check,blocked=false){
  w.HTMLElement.prototype.scrollIntoView=w.scrollTo=()=>{};
  w.matchMedia=()=>({matches:true,addEventListener(){}});
  w.addEventListener('error',event=>errors.push(event.error));
- const fields=()=>Object.fromEntries(Object.keys(example).map(id=>[id,$(id).value]));
+ const fields=()=>Object.fromEntries(Object.keys(example).map(id=>[id,id==='fxTraining'?String(Number($(id).checked)):$(id).value]));
  const input=(id,value)=>{
   const field=$(id);
   if(field.type==='checkbox')field.checked=value;
@@ -160,9 +160,16 @@ async function open(url,stored,check,blocked=false){
   assert.equal(store.getItem(key),preferred);
   assert.deepEqual(writes,[]);
  });
+ await open(paths.bedarf,JSON.stringify({...first,fxTraining:'2',fxGoal:'2'}),({$,fields,writes,w})=>{
+  assert.deepEqual(fields(),first);
+  assert.match($('dayStorageStatus').textContent,/Sportzuschlag/);
+  assert.equal(w.foodieDay.get().kcal,2480);
+  assert.deepEqual(writes,[]);
+ });
  const changed=await open(paths.bedarf,saved,({$,input,store,writes})=>{
   input('fxAge',training.fxAge);
-  for(const id of ['fxSex','fxActivity','fxTraining','fxGoal']){
+  $('fxTraining').click();
+  for(const id of ['fxSex','fxActivity','fxGoal']){
    $(id).closest('.choiceField').querySelector('[data-option="'+training[id]+'"]').click();
   }
   assert.equal(store.getItem(key),saved);
@@ -172,7 +179,7 @@ async function open(url,stored,check,blocked=false){
  });
  const removed=await open(paths.bedarf,changed,({w,$,fields,store})=>{
   assert.deepEqual(fields(),training);
-  for(const id of ['fxSex','fxActivity','fxTraining','fxGoal']){
+  for(const id of ['fxSex','fxActivity','fxGoal']){
    const active=$(id).closest('.choiceField').querySelector('[aria-pressed=true]');
    assert.equal(active.dataset.option,training[id]);
   }
@@ -239,7 +246,7 @@ async function open(url,stored,check,blocked=false){
   assert.deepEqual(fields(),training);
   assert.equal(w.foodieDay.get().lo,96);
   assert.equal($('dailyP').placeholder,'96–160');
-  for(const id of ['fxSex','fxActivity','fxTraining','fxGoal']){
+  for(const id of ['fxSex','fxActivity','fxGoal']){
    const active=$(id).closest('.choiceField').querySelector('[aria-pressed=true]');
    assert.equal(active.dataset.option,training[id]);
   }
@@ -268,7 +275,7 @@ async function open(url,stored,check,blocked=false){
   input('dailyP',88);
   const old=w.foodieDay.revision();
   for(const raw of ['','{','[]','null',exported.repeat(50),...invalidChoices,...[
-   {...training,fxAge:undefined},{...training,fxAge:42},{...training,fxRisk:false},
+   {...training,fxTraining:'3'},{...training,fxDiabetes:true},{...training,fxAge:undefined},{...training,fxAge:42},{...training,fxRisk:false},
    {...training,fxMass:'80.12'},{...training,fxAge:'12'},{...training,fxGoal:'99'},
    {...first,fxMass:'40'},{...first,fxGoal:'3'}
   ].map(v=>JSON.stringify(v))]){

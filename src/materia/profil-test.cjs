@@ -39,21 +39,27 @@ try{
  for(const change of [{age:18},{age:111},{age:96.5},{kg:301},{cm:119},{cm:231},{age:96,sex:''},{cm:120,training:9}]){
   assert.equal(dailyEnergy({...base,sex:0,activity:0,training:0,...change}),null);
  }
- const expected=[[[2320,2810],[2650,3150],[2980,3480],[3480,3970]],
-                 [[1980,2400],[2260,2690],[2550,2970],[2970,3400]]];
+ const expected=[[2320,2650,2980,3480],[1980,2260,2550,2970]];
  for(const sex of [0,1])for(const activity of [0,1,2,3]){
   const atlas=M.calculate(M.normalized({...base,sex:1-sex,activity}));
   set('Sex',sex);set('Activity',activity);
-  for(const training of [0,2,1]){
-   set('Training',training);
+  for(const training of [0,1]){
+   set('Training',!!training);
    const result=dailyEnergy({...base,sex,activity,training});
    assert(result.ok);
-   if(training!==2)assert.equal(result.raw,atlas.raw);
-   assert.equal(energy(),expected[sex][activity][Number(training===2)]);
-   assert.equal($('prPal').textContent,'PAL '+([1.4,1.6,1.8,2.1][activity]+(training===2 ? .3 : 0)).toFixed(1).replace('.',','));
-   assert.equal(output().includes('Alltag ohne Training'),training===1);
+   assert.equal(result.raw,atlas.raw);
+   assert.equal(energy(),expected[sex][activity]);
+   assert.equal($('prPal').textContent,'PAL '+[1.4,1.6,1.8,2.1][activity].toFixed(1).replace('.',','));
+   assert.equal(w.foodieDay.get().scope,'Tagesmodell');
+   assert.equal(w.foodieDay.get().lo,training?84:56);
+   assert.equal(w.foodieDay.get().hi,training?140:56);
   }
  }
+ profile();set('Diabetes',true);
+ assert.match(output(),/Typ-2-Diabetes.*2.320 kcal/);
+ assert.equal(w.foodieDay.get().valid,false);
+ assert($('daySave').disabled&&$('dayImport').disabled);
+ set('Risk',true);blocked();set('Risk',false);set('Diabetes',false);
  for(const age of [19,64,65,95]){
   profile({Age:age});
   const p=M.protein(70,age);
@@ -83,9 +89,9 @@ try{
  set('Risk',true);blocked();
  for(const changes of [
   {Risk:true},{Age:18},{Age:111},{Age:23.5},{Height:119},{Height:231},{Mass:29.9},{Mass:300.1},
-  {Mass:45},{Age:65,Mass:60},{Mass:210,Goal:3},{Mass:110},{Goal:1},{Goal:3},
+  {Mass:45},{Age:65,Mass:60},{Mass:210,Goal:3},{Mass:110},
   {Age:65,Mass:85,Goal:1},{Mass:100,Goal:1},{Age:65,Training:1},{Mass:85,Training:1},
-  ...Object.keys(defaults).filter(k=>k!=='Risk').map(k=>({[k]:''}))
+  ...Object.keys(defaults).filter(k=>!['Risk','Training','Goal'].includes(k)).map(k=>({[k]:''}))
  ]){
   profile();assert.equal(energy(),2320);
   for(const [key,value] of Object.entries(changes))set(key,value);
@@ -95,5 +101,5 @@ try{
  profile();assert.equal(energy(),2320);
  assert.equal(w.location.href,url);
  assert.deepEqual(errors,[]);
- console.log('OK · Materia und Foodie, 8 Atlasprofile, 24 Sportkombinationen, Bezugsgewichte, Eingabegrenzen und Risikosperren');
+ console.log('OK · Materia und Foodie, 8 Atlasprofile, 16 Sportkombinationen, Bezugsgewichte, Eingabegrenzen und Risikosperren');
 }finally{w.close()}

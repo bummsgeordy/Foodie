@@ -6,24 +6,40 @@ function initProfileMemory(recalculate){
  const fields=['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining','fxGoal','fxProteinBasis'].map(id=>$(id));
  const save=$('daySave'),restore=$('dayRestore'),forget=$('dayForget'),status=$('dayStorageStatus');
  const download=$('dayExport'),choose=$('dayImport'),picker=$('dayFile'),feedback=$('dayFileStatus');
- const risk=$('fxRisk');
- const snapshot=()=>Object.fromEntries(fields.map(f=>[f.id,f.value]));
- const apply=values=>{for(const f of fields)f.value=values[f.id]};
+ const risk=$('fxRisk'),diabetes=$('fxDiabetes');
+ const protectedProfile=()=>risk.checked||diabetes.checked;
+ const valueOf=f=>f.type==='checkbox'?String(Number(f.checked)):f.value;
+ const migrated=new WeakSet();
+ const snapshot=()=>Object.fromEntries(fields.map(f=>[f.id,valueOf(f)]));
+ const apply=values=>{
+  for(const f of fields){
+   if(f.type==='checkbox')f.checked=values[f.id]==='1';
+   else f.value=values[f.id];
+  }
+ };
  let saved=null,hasCopy=false,blocked=false,notice='',request=0;
  function parse(raw){
   if(!raw||raw.length>maxSize)return null;
   let values;
   try{values=JSON.parse(raw)}catch{return null}
   if(!values||typeof values!=='object'||Array.isArray(values))return null;
-  // Ältere Profile behalten ihre bisherigen Tageswerte. Die Ergänzung gilt
+  // Bei alten Profilen ohne Eiweißwahl ist die DGE voreingestellt. Das gilt
   // zunächst nur im Speicher. Versteckte Felder haben keine HTML-Validierung.
   if(!Object.hasOwn(values,'fxProteinBasis'))values.fxProteinBasis='dge';
   if(Object.keys(values).length!==fields.length||!['dge','author'].includes(values.fxProteinBasis))return null;
+  // Alte Profile nutzten Option 2 für den separaten PAL-Zuschlag.
+  if(values.fxTraining==='2'){
+   values.fxTraining='0';
+   migrated.add(values);
+  }
+  if(values.fxGoal==='2')values.fxGoal='0'; // Früher „Kraft und Leistung“, ohne eigenen Faktor.
+  if(!['0','1'].includes(values.fxTraining))return null;
   for(const field of fields){
    if(!Object.hasOwn(values,field.id))return null;
    const value=values[field.id];
    if(typeof value!=='string'||value===''||value.length>20)return null;
    // Erst die komplette Kopie prüfen, bevor das Formular etwas übernimmt.
+   if(field.type==='checkbox')continue;
    const copy=field.cloneNode(true);
    copy.value=value;
    if(copy.value!==value||!copy.validity.valid)return null;
@@ -31,20 +47,21 @@ function initProfileMemory(recalculate){
   return values;
  }
  function update(){
-  const same=saved&&fields.every(f=>f.value===saved[f.id])&&!risk.checked;
+  const same=saved&&!migrated.has(saved)&&fields.every(f=>valueOf(f)===saved[f.id])&&!protectedProfile();
   const valid=window.foodieDay.get().valid;
-  const message=risk.checked?'Mit aktivem Sicherheitshinweis sind Speichern und Laden gesperrt.':
+  const message=protectedProfile()?'Mit aktivem Sicherheitshinweis sind Speichern und Laden gesperrt.':
    blocked?'Der Browserspeicher ist gesperrt. Dateien kannst du weiterhin lokal speichern und laden.':
-   notice||(same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
+   notice||(migrated.has(saved)?'Dein früherer Sportzuschlag entfällt. Prüfe bitte die Aktivität inklusive Sport und speichere bei Bedarf neu.':
+   same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
    saved?'Beim nächsten Öffnen gelten wieder die gespeicherten Angaben.':
    valid?'Ohne Speichern gelten deine Angaben bis zum Neuladen.':'Für diese Angaben lässt sich kein Profil speichern.');
   if(status.textContent!==message)status.textContent=message;
   save.disabled=blocked||!valid||!!same;
   save.textContent=same?'Gespeichert ✓':saved?'Änderungen speichern':'Auf diesem Gerät speichern';
   restore.hidden=!saved;
-  restore.disabled=risk.checked||!!same;
+  restore.disabled=protectedProfile()||!!same;
   download.disabled=!valid;
-  choose.disabled=risk.checked;
+  choose.disabled=protectedProfile();
   forget.hidden=!hasCopy;
   $('daySaved').hidden=!same;
  }
@@ -69,7 +86,7 @@ function initProfileMemory(recalculate){
  // Erst die Kombination mit den Schutzregeln des Rechners prüfen. Bei einem
  // Fehler bleiben auch individuell geänderte Ziele in anderen Rechnern erhalten.
  function load(values){
-  if(!values||risk.checked)return false;
+  if(!values||protectedProfile())return false;
   const previous=snapshot();
   apply(values);
   let valid=false;
@@ -102,8 +119,8 @@ function initProfileMemory(recalculate){
   edited();
   read(false);
   if(saved){
-   if(load(saved))notice='Gespeicherte Angaben übernommen. Dein Tagesbedarf wurde neu berechnet.';
-   else if(!risk.checked)damaged();
+   if(load(saved))notice=migrated.has(saved)?'':'Gespeicherte Angaben übernommen. Dein Tagesbedarf wurde neu berechnet.';
+   else if(!protectedProfile())damaged();
   }else if(!notice)notice='Keine gespeicherten Angaben gefunden.';
   update();
   status.tabIndex=-1;
@@ -145,7 +162,7 @@ function initProfileMemory(recalculate){
   event.stopPropagation();
   const file=picker.files[0];
   picker.value='';
-  if(!file||risk.checked)return;
+  if(!file||protectedProfile())return;
   const id=++request;
   feedback.textContent='';
   let values;
@@ -158,14 +175,14 @@ function initProfileMemory(recalculate){
     return;
    }
   }
-  if(id!==request||risk.checked)return;
+  if(id!==request||protectedProfile())return;
   if(!load(values)){
    feedback.textContent='Die Angaben passen nicht zum Bedarfsrechner. Wähle eine gültige Foodie-Profildatei (.json). Deine Eingaben bleiben erhalten.';
    return;
   }
   notice='';
   update();
-  feedback.textContent='Datei übernommen. Dein Tagesbedarf wurde neu berechnet.';
+  feedback.textContent='Datei übernommen. '+(migrated.has(values)?'Bitte prüfe die Aktivität einschließlich Sport. Der separate Zuschlag entfällt.':'Dein Tagesbedarf wurde neu berechnet.');
  };
  // Andere Tabs dürfen das laufende Beispiel oder einen Kochvorgang nicht ändern.
  window.addEventListener('storage',e=>{
@@ -174,7 +191,7 @@ function initProfileMemory(recalculate){
   if(!notice)notice=hasCopy?'In einem anderen Tab gespeichert. Mit „Gespeicherte Angaben laden“ übernehmen.':'Die gespeicherten Angaben wurden gelöscht.';
   update();
  });
- for(const f of [...fields,risk]){
+ for(const f of [...fields,risk,diabetes]){
   f.autocomplete='off';
   f.addEventListener('input',edited);
  }

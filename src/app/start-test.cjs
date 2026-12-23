@@ -121,7 +121,7 @@ const engine=process.argv[2]||'webkit';
      await l('[id="kapitel/'+key+'"]:target').waitFor();
     }
     for(const key of ['ernaehrung','gesundheit','umwelt','alltag']){
-     await l('.doors a[href="#kapitel/'+key+'"]').tap();
+     await l((key==='alltag'?'.practiceDoors':'.doors')+' a[href="#kapitel/'+key+'"]').tap();
      await l('.readChapter:target').waitFor();
      assert.equal(await l('.readChapter:target').getAttribute('id'),'kapitel/'+key);
      await capture(key);

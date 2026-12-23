@@ -125,6 +125,7 @@ function showTabs(chapter,active){
   $('context').textContent=titles[chapter]||'Foodie';
   $('context').href=guideURL(chapter||'start');
   const links=groups?groups.map(([id,label])=>[id,label,label,adresse(chapter,id)]):
+   chapter==='start'?['ernaehrung','gesundheit','umwelt','grafiken'].map((id,i)=>[id,titles[id],['Ernährung','Gesundheit','Umwelt','Grafiken'][i],'#'+id]):
    Object.keys(gruppen).map((id,i)=>[id,titles[id],['Ernährung','Gesundheit','Umwelt','Alltag'][i],'#'+id]);
   strip.innerHTML=links.map(([id,label,word,url])=>'<a data-topic="'+id+'" aria-label="'+label+'" href="'+url+'">'+word+'</a>').join('');
   linkGuide(header);

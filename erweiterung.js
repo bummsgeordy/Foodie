@@ -443,8 +443,7 @@ const proteinRefs={
  'Sättigung, Muskelmasse und Training':'hunger muscle lifting sport study',
  'Besondere Situationen und Lebensmitteldaten':'glp espen kidney mri'
 };
-// PAL für Beruf und Alltag getrennt von Sport erfassen. Der DGE-Zuschlag
-// gilt nur für das beschriebene Wochenbeispiel, nicht pauschal für alle Trainings.
+// Wie im Nährstoffatlas deckt PAL den ganzen Tag einschließlich Training ab.
 const prActivities=[
  ['Meist im Sitzen',1.4],['Sitzen und Gehen',1.6],
  ['Viel auf den Beinen',1.8],['Schwere Arbeit',2.1]
@@ -453,15 +452,15 @@ const prBounds={age:[19,110],cm:[120,230],kg:[30,300]};
 function dailyEnergy(profile){
  const {age,cm,kg,sex,activity,training}=profile;
  if(!Object.entries(prBounds).every(([key,[lo,hi]])=>Number.isFinite(profile[key])&&profile[key]>=lo&&profile[key]<=hi))return null;
- if(!Number.isInteger(age)||![0,1].includes(sex)||!Number.isInteger(activity)||!prActivities[activity]||![0,1,2].includes(training))return null;
- const result=Materia.calculate(Materia.normalized(profile,'foodie'));
+ if(!Number.isInteger(age)||![0,1].includes(sex)||!Number.isInteger(activity)||!prActivities[activity]||![0,1].includes(training))return null;
+ const result=Materia.calculate(Materia.normalized({...profile,sex:1-sex},'atlas'));
  if(result.ok)return result;
  // Materia 0.8.0 unterstützt einen kleineren technischen Eingabebereich.
  // Nur für bisher gültige Randfälle bleibt der alte Foodie-Rechenweg erhalten.
  if(age<=95&&cm>=130&&cm<=220&&kg>=35&&kg<=220)return null;
  const rest=(.047*kg+(sex===0?1.009:0)-.01452*age+3.21)*239;
- const raw=rest*(prActivities[activity][1]+(training===2 ? .3 : 0));
- return {rest,raw,kcal:Math.round(raw/10)*10,scope:training===1?'Alltag ohne Training':'Tagesmodell',foodie:true};
+ const raw=rest*prActivities[activity][1];
+ return {rest,raw,kcal:Math.round(raw/10)*10,scope:'Tagesmodell',foodie:true};
 }
 function energyAnswer({rest,raw,kcal,scope}){
  return `<div class="prAnswer prKcal"><span>${scope==='Tagesmodell'?'Energie pro Tag':scope}</span>
@@ -504,15 +503,14 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
  const {choice}=window.foodieDay.get();
  const other=window.foodieDay.proteinPlan();
  const authorChosen=choice==='author';
- const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
-  sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
+ const sportHint='Beruf, Freizeit und Training zählen gemeinsam. Der Trainingshaken ändert nur den Eiweißvergleich.';
  return `<div class="prReadout${authorChosen?' prAuthorChosen':''}"><div class="prPair">
   <div class="prAnswer"><span>Eiweiß pro Tag</span><strong>${F(lo,0)}${hi>lo?'–'+F(hi,0):''} g</strong><small>${caption}</small></div>
   ${energyAnswer(energy)}</div>
   <div class="prCarry">
    ${proteinComparison()}
    <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · ${choice?'Deine Auswahl und der Energiewert':'Diese Werte'} gelten automatisch für <a href="#kochbuch">Rezepte</a>, die <a href="#tagesplanung">Tagesplanung</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
-   <small>${energy.scope==='Alltag ohne Training'?'Der Energieverbrauch fürs Training ist hier noch offen. ':''}Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
+   <small>Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
    ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
   </div>
 
@@ -522,7 +520,7 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
    ${other?`<button type="button" class="link prOtherMeal" data-meal-protein="${Math.round(other.lo/3)}">Und ${Math.round(other.lo/3)} g? →</button>`:''}
   </div>`:''}
   <div class="prInterpret"><p>${insight}</p>
-  <p class="fine">Der Aktivitätsfaktor (PAL) erfasst, wie viel du dich bewegst. ${sportHint} Die Schätzung beschreibt deinen Verbrauch und enthält keinen Abzug zum Abnehmen.</p>
+  <p class="fine">${sportHint} ${link(external.energyPal[1],'PAL bei der DGE')}</p>
   ${fxLink('muskeln','Kraft und Versorgung erhalten')}</div></div>
   ${compareProtein(normal?w:null,age)}`;
 }
@@ -546,11 +544,11 @@ function moreProtein(){
  ['Welches Gewicht zählt?','Bei Übergewicht rechnet die DGE mit einem Gewicht im Normalbereich. Für die Abnahme ist die passende Bezugsgröße nicht abschließend geklärt. Für eine ärztlich begleitete Gewichtsabnahme mit Medikamenten nennt ein ESPEN-Merkblatt 1,0 bis 1,5 g je kg angepasstem Gewicht und mindestens 60 g täglich. Das Behandlungsteam kann andere Ziele setzen. Das Merkblatt ist eine Orientierung für die Versorgung und ersetzt keine individuelle Verordnung.']
  ]);
 }
-pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbedarf. Wenn du möchtest, merkt sich dieser Browser deine Angaben.',`
+pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. Deine Tageswerte gelten dann auch für Rezepte und die Tagesplanung.',`
 <div class="fxSplit proteinCalc">
- ${outFx('fxProtein')}
  <div class="fxCard">
   <h2>Deine Angaben <span id="daySaved" hidden>Gespeichert ✓</span></h2>
+  <button type="button" class="link" id="prJump" aria-controls="fxProtein"></button>
   <div class="fxFields">
    ${inputFx('fxAge','Alter (J.)',40,...prBounds.age)}
    ${inputFx('fxHeight','Größe (cm)',175,...prBounds.cm)}
@@ -558,15 +556,23 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   </div>
   <div class="prSettings">
    ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
-   ${optsFx('fxGoal','Ziel',['Gewicht halten','Gewicht reduzieren','Kraft und Leistung','Adipositasmedikation'])}
-   <label>Sport pro Woche<select id="fxTraining">
-    <option value="0">0–5 Std. ohne Zuschlag</option>
-    <option value="2">4–5 × 30–60 Min.</option>
-    <option value="1">Über 5 Std. Training</option>
-   </select></label>
-   ${optsFx('fxActivity','Alltagsaktivität ohne Sport',prActivities.map(([title])=>title))}
+   ${optsFx('fxActivity','Alltag einschließlich Sport (PAL)',prActivities.map(([title,pal])=>title+' · '+F(pal,1)))}
   </div>
-  <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, andere Erkrankung mit Einfluss auf den Bedarf, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
+  <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Das ändert den Eiweißbereich. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
+  <div id="prSpecialGoal" hidden>
+   <label>Eiweiß bei höherem Körpergewicht<select id="fxGoal">
+    <option value="0">Allgemeine Orientierung</option>
+    <option value="1">Gewichtsabnahme</option>
+    <option value="3">Ärztlich begleitete Adipositasmedikation</option>
+   </select></label>
+  </div>
+  <fieldset class="prConditions"><legend>Trifft etwas davon auf dich zu?</legend>
+   <label class="prCheck"><input type="checkbox" id="fxDiabetes" autocomplete="off"><span>Typ-2-Diabetes</span></label>
+   <label class="prCheck"><input type="checkbox" id="fxRisk" autocomplete="off"><span>Besonderer Bedarf<small>Schwangerschaft oder Stillzeit, Nierenkrankheit, Muskelschwund, Magenverkleinerung oder -bypass, Aufnahmestörung, Essstörung, ungewollter Gewichtsverlust oder sonstiger medizinischer Ernährungsbedarf.</small></span></label>
+  </fieldset>
+  <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
+ </div>
+ ${outFx('fxProtein')}
   <div class="prStorage">
    <input type="hidden" id="fxProteinBasis" value="dge">
    <div class="prActions">
@@ -576,9 +582,9 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
    </div>
    <small id="dayStorageStatus" role="status"></small>
    <small id="dayStorageNote">Deine Eiweißwahl gehört zum Profil. Wer diesen Browser mit dir nutzt, kann die gespeicherten Angaben sehen.</small>
-   <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
-   <div class="prFiles">
-    <strong>Profil als Datei sichern oder laden</strong>
+
+   <details class="prFiles">
+    <summary>Profil als Datei sichern oder laden</summary>
     <small id="dayFileNote">Foodie verarbeitet deine Angaben nur auf deinem Gerät. Die Datei ist unverschlüsselt. Wähle vor dem Speichern einen lokalen Downloadordner ohne Cloud-Synchronisierung.</small>
     <div class="prActions">
      <button type="button" class="link" id="dayExport" aria-describedby="dayFileNote">Datei speichern</button>
@@ -586,14 +592,14 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
      <input id="dayFile" type="file" accept=".json,application/json" hidden>
     </div>
     <small id="dayFileStatus" role="status"></small>
-   </div>
+   </details>
   </div>
- </div>
 </div>
 <details class="prMethods"><summary>Wie berechnet Foodie den Energiebedarf?</summary>
  <p>Auch in Ruhe brauchst du Energie, etwa für Herzschlag und Atmung. Der <a href="${external.energyPal[1]}">Rechenweg der DGE</a> verwendet dafür Gewicht, Alter und Geschlecht. Die Größe hilft hier, das Gewicht für den Eiweißvergleich einzuordnen.</p>
  <p>Für Frauen rechnet Foodie mit (0,047 × Gewicht in kg − 0,01452 × Alter in Jahren + 3,21) × 239. Bei Männern kommen innerhalb der Klammer 1,009 hinzu.</p>
- <p>Für den Tag multipliziert Foodie den Ruheverbrauch mit dem Aktivitätsfaktor und rundet erst am Ende auf zehn Kilokalorien. Als Beispiele dienen Büroarbeit mit wenig Bewegung (1,4), zeitweises Stehen und Gehen (1,6), überwiegend gehende und stehende Tätigkeiten (1,8) und körperlich schwere Arbeit (2,1). Muskeln, Arbeitswege und Trainingsbelastung können den Verbrauch verändern. Der Wert ist eine grobe Orientierung.</p>
+ <p>Wie im Nährstoffatlas wählst du deine durchschnittliche Bewegung in Beruf, Freizeit und Sport gemeinsam. Foodie multipliziert den Ruheverbrauch mit diesem Aktivitätsfaktor und rundet erst am Ende auf zehn Kilokalorien. Als Beispiele dienen Büroarbeit mit wenig Bewegung (1,4), zeitweises Stehen und Gehen (1,6), überwiegend gehende und stehende Tätigkeiten (1,8) und körperlich schwere Arbeit (2,1). Muskeln, Arbeitswege und Trainingsbelastung können den Verbrauch verändern. Der Wert ist eine grobe Orientierung.</p>
+ <p>Bei Typ-2-Diabetes bleibt die Eiweißmenge zur persönlichen Klärung offen. Bei chronischer Nierenkrankheit kommt es unter anderem auf das Stadium an. ${link("https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93","KDIGO · Abschnitt 3.3.1")}</p>
  <small>Energieformel und Aktivitätsfaktoren geprüft am 23.12.2026 · ${link(external.energyPal[1],'DGE · Fragen 6 bis 9')}</small>
 </details>
 <p class="fine">Für gesunde Erwachsene mit Normalgewicht empfiehlt die Deutsche Gesellschaft für Ernährung (DGE) von 19 bis 64 Jahren täglich 0,8 g je kg Körpergewicht. Ab 65 Jahren gilt ein Schätzwert von 1,0 g je kg. Die Empfehlung für 19- bis 64-Jährige enthält bereits einen Zuschlag für individuelle Unterschiede. Sie ist weder Mindestmenge noch Obergrenze. Foodie zeigt bei einem BMI unter 18,5 oder über 60 und ab 65 Jahren auch bei einem BMI unter 20 vorsichtshalber keinen Wert an. Diese Grenzen sind eine Entscheidung für diesen Rechner. ${link(external.protein[1],'DGE · Referenzwerte')} · ${link(external.position[1],'Einordnung der US-Ziele')}</p>`+moreProtein(),Object.values(proteinRefs).join(' '),['tage','Eiweiß an einem ganzen Tag ansehen'],(validate=false)=>{
@@ -603,24 +609,43 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
  }
  const target=$('fxProtein');
+ const jump=$('prJump');
  const preference=$('fxProteinBasis');
- const example=profileInputs.every(field=>field.type==='checkbox'?!field.checked:
+ const example=()=>profileInputs.every(field=>field.type==='checkbox'?!field.checked:
   field.tagName==='SELECT'?field.selectedIndex===0:field.valueAsNumber===Number(field.defaultValue));
- if(validate!==true)$('dayReset').hidden=example&&preference.value==='dge';
+
  const msg=t=>{
   if(validate===true)return false;
   window.foodieDay.set(null);
   profileMemory.update();
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
  };
- if($('fxRisk').checked)return msg('Bei Erkrankungen, insbesondere bei fortgeschrittener Nierenschwäche, können andere Empfehlungen gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
  const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
- if(![a,cm,w].every(Number.isFinite))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
- // Den Optionswert lesen. Beim Training lautet die Reihenfolge 0, 2, 1.
- const [sex,activity,sport,goal]=['fxSex','fxActivity','fxTraining','fxGoal'].map(id=>$(id).value.trim()?ix(id):NaN);
- if(![0,1].includes(sex)||!prActivities[activity]||![0,1,2].includes(sport)||![0,1,2,3].includes(goal))return msg('Wähle Geschlecht, Alltagsaktivität, Sport und Ziel aus.');
  const h=cm/100,bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h);
+ const special=$('prSpecialGoal');
+ if(validate!==true){
+  const protectedProfile=$('fxRisk').checked||$('fxDiabetes').checked;
+  special.hidden=!(bmi>=25)||protectedProfile;
+  if(Number.isFinite(bmi)&&bmi<25)$('fxGoal').value='0';
+  $('fxTraining').closest('label').hidden=protectedProfile||$('fxGoal').value!=='0';
+  jump.textContent='Hinweis zu deinen Angaben ↓';
+  $('dayReset').hidden=example()&&preference.value==='dge';
+ }
+ if($('fxRisk').checked)return msg('In besonderen Lebensphasen und bei Erkrankungen gelten teils andere Empfehlungen, insbesondere bei fortgeschrittener Nierenschwäche. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
+ if(![a,cm,w].every(Number.isFinite))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
+ const [sex,activity,goal]=['fxSex','fxActivity','fxGoal'].map(id=>$(id).value.trim()?ix(id):NaN);
+ const sport=Number($('fxTraining').checked);
+ if(![0,1].includes(sex)||!prActivities[activity]||![0,1,3].includes(goal))return msg('Prüfe die Auswahl für Geschlecht, Bewegung und Eiweiß.');
  if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
+ const energy=dailyEnergy({age:a,cm,kg:w,sex,activity,training:sport});
+ if(!energy)return msg('Für diese Angaben konnte der Energiebedarf nicht berechnet werden. Prüfe bitte die Auswahl.');
+ if($('fxDiabetes').checked){
+  if(validate===true)return false;
+  window.foodieDay.set(null);
+  profileMemory.update();
+  target.innerHTML=`<div class="fxNotice"><b>Typ-2-Diabetes</b><p>Geschätzter Verbrauch inklusive Sport · ca. ${F(energy.kcal,0)} kcal pro Tag. Das ist kein Ernährungsziel.</p><p>Welche Eiweißmenge passt, hängt unter anderem von deiner Nierenfunktion ab. Besprich das mit deinem Behandlungsteam. Die persönlichen Tagesanteile bleiben offen.</p><a href="#einstieg/kapitel/gesundheit/diabetes">Typ-2-Diabetes und Ernährung →</a></div>`;
+  return;
+ }
  let ref=w,lo,hi,how='',coef;
  if(goal===3){
  if(bmi<25)return msg('Diese Rechenhilfe ist für Erwachsene mit Übergewicht oder Adipositas unter ärztlich begleiteter Adipositastherapie ausgelegt.');
@@ -635,9 +660,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab. '+link(external.sport[1],'DGE · Protein im Sport');
  }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
  else if(bmi>=25){ref=22*h*h;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
- else how=goal===2?'Beim Krafttraining kann zusätzliches Eiweiß den Muskelaufbau etwas unterstützen. Wie viel es bringt, hängt auch von deiner bisherigen Zufuhr ab.':a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
- const energy=dailyEnergy({age:a,cm,kg:w,sex,activity,training:sport});
- if(!energy)return msg('Für diese Angaben konnte der Energiebedarf nicht berechnet werden. Prüfe bitte die Auswahl.');
+ else how=a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
  if(lo===undefined){
   lo=hi=Materia.protein(ref,a).dge;
   coef=F(Materia.protein(1,a).dge,1);
@@ -658,12 +681,22 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
  const caption=choice==='author'?`${basis} × ${fmt(ref)} kg`:`${basis==='DGE'?'DGE-Empfehlung':basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
  // Dieselben gerundeten Tageswerte, die auf dem Rechner stehen. Bereiche bleiben Bereiche.
- window.foodieDay.set({example,choice,dge,author,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
+ window.foodieDay.set({example:example(),choice,dge,author,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
  profileMemory.update();
+ jump.textContent=(example()?'Beispiel':'Pro Tag')+' · '+F(energy.kcal,0)+' kcal · '+F(lo,0)+(hi>lo?'–'+F(hi,0):'')+' g Eiweiß ↓';
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
 const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input:not([type="file"]):not([type="hidden"]),.proteinCalc select')];
 const profileMemory=initProfileMemory(renderers.bedarf);
+$('prJump').onclick=()=>{
+ const answer=$('fxProtein').querySelector('.prPair,.fxNotice');
+ if(answer){
+  answer.tabIndex=-1;
+  answer.focus({preventScroll:true});
+  if(window.foodReveal)window.foodReveal(answer);
+  else answer.scrollIntoView({block:'start'});
+ }
+};
 function resetProfile(){
  $('fxProteinBasis').value='dge';
  for(const field of profileInputs){

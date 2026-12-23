@@ -37,7 +37,6 @@ body #contentStart .foodChoices[hidden]{display:none!important}
 #contentStart .choiceField:has(#fxDay0,#fxDay1) button{flex:1 1 40%}
 @media(max-width:720px){
  #contentStart .foodChoices button[data-option]{min-height:44px;padding-inline:8px;font-size:.875rem}
- #contentStart #bedarf .choiceField:has(#fxTraining) button{font-size:.84rem;padding-inline:4px}
  #contentStart .choiceField:has(#fxReplace) button{flex:1 1 44%}
 }
 #contentStart .qa .curveSwitch[aria-pressed=true]{background:var(--series);border-color:var(--series);color:white}

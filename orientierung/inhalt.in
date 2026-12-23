@@ -33,22 +33,26 @@
 <section class="homeIntro" aria-labelledby="homeQuestion">
  <div>
   <h1 id="homeQuestion">Wie kann ich mich gesund ernähren <span>und die Umwelt schonen?</span></h1>
-  <p><strong>Foodie</strong> ist mein unabhängiges Hobbyprojekt. Mit Rezepten, Rechnern und wissenschaftlichen Quellen zeige ich dir, wie du dich ausgewogen ernähren und dabei auf die Umwelt achten kannst.</p>
+  <p><strong>Foodie</strong> ist mein unabhängiges Hobbyprojekt. Hier findest du fundierte Antworten, Rezepte und Vergleiche für eine ausgewogene, umweltbewusste Ernährung.</p>
  </div>
  <img class="landscape" width="400" height="340" src="bilder/kueche.svg" alt="Beim Kochen kommen frisches Gemüse, Kräuter und Hülsenfrüchte in eine Schüssel.">
- <div class="doors" role="group" aria-label="Die vier Themen von Foodie">
+ <div class="homeTop">
+ <h2 id="homeTopTitle">Diese Themen findest du in der oberen Navigationsleiste</h2>
+ <div class="doors" role="group" aria-labelledby="homeTopTitle">
 <a class="door" href="#ernaehrung"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#gesundheit"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was ist bei Typ-2-Diabetes wichtig?</small></span><span aria-hidden="true">→</span></a>
+<a class="door" href="#gesundheit"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was hilft mir, länger satt zu bleiben?</small></span><span aria-hidden="true">→</span></a>
 <a class="door" href="#umwelt"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie beeinflusst mein Einkauf das Klima?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#alltag"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was kann ich heute kochen?</small></span><span aria-hidden="true">→</span></a>
+<a class="graphDoor" href="#grafiken"><span><strong>Grafiken</strong><small>Wie lassen sich Lebensmittel vergleichen?</small></span><span aria-hidden="true">→</span></a>
+ </div>
  </div>
 </section>
 <section class="homeSteps" aria-labelledby="homeStepsTitle">
  <h2 id="homeStepsTitle">So nutzt du Foodie</h2>
+ <p>Unten in der Navigationsleiste findest du Werkzeuge für den Alltag. So kannst du starten.</p>
  <ol>
   <li>
    <a class="dayStart" data-live="bedarf"><span aria-hidden="true">1</span><strong id="dayGo">Bedarf berechnen</strong></a>
-   <p>Ich empfehle dir, zuerst zu schätzen, wie viel Energie und Eiweiß du am Tag brauchst. Jedes Rezept zeigt dir, wie viel davon eine Portion liefert.</p>
+   <p>Schätze zuerst deinen Tagesbedarf an Energie und Eiweiß. So siehst du bei jedem Rezept, welchen Anteil eine Portion abdeckt.</p>
    <p class="homePreview"><span id="dayCaption"></span> <strong id="dayNumbers"></strong></p>
   </li>
   <li>
@@ -57,6 +61,9 @@
    <p><a data-live="tagesplanung">In der Tagesplanung</a> siehst du, wie deine Mahlzeiten zusammenpassen.</p>
   </li>
  </ol>
+ <div class="practiceDoors"><a class="door" href="#alltag"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 11h20c-1 6-4 9-10 9S3 17 2 11ZM5 11c0-4 3-5 6-3 3-4 7-2 8 3M14 6 19 2M8 21h8"/></svg></span><span><strong>Umsetzung im Alltag</strong><small>Was kann ich heute kochen?</small></span><span aria-hidden="true">→</span></a>
+ <a class="graphDoor" href="#rechner"><span><strong>Rechner</strong><small>Wie ändern sich die Werte mit der Menge?</small></span><span aria-hidden="true">→</span></a></div>
+ <p class="homeExplore">Erkunde Foodie gern auf eigene Faust. Die <a href="#sitemap">Sitemap</a> zeigt dir alle Angebote auf einen Blick. Unter <a href="#quellen">Quellen</a> kannst du die Belege nachlesen.</p>
 </section>
 <section class="homePair" aria-labelledby="homePairTitle">
  <h2 id="homePairTitle">Vom Nährstoff zum Rezept</h2>
@@ -75,17 +82,7 @@
  <p class="homeShared">@@BOOK_materia<span>Beide Projekte rechnen mit <a href="https://naehrstoffatlas.engert.me/#materia" target="_blank" rel="noopener noreferrer">Materia</a>, der gemeinsamen Datenbasis für Lebensmittel und Nährwerte.</span></p>
 </section>
 <section class="homeGuideLinks" aria-labelledby="homeFind">
- <h2 id="homeFind">Wo finde ich was?</h2>
- <div class="homeRoutes">
-  <div><h3>Oben in der Themenleiste</h3>
-   <p>Die <a href="#ernaehrung">Grundlagen der Ernährung</a> erklären, was dein Körper braucht. Unter <a href="#gesundheit">Gesundheit</a> geht es etwa um Sättigung und Herzgesundheit, unter <a href="#umwelt">Umwelt &amp; Gesellschaft</a> um Klima, Arbeitsbedingungen und Tierwohl.</p>
-   <p>Die <a href="#grafiken">Grafiken</a> zeigen dir Zusammenhänge, etwa wo vom Acker bis zur Küche Treibhausgase entstehen.</p>
-  </div>
-  <div><h3>Unten in der Menüleiste</h3>
-   <p>Unter <a href="#alltag">Alltag</a> kannst du Zutaten austauschen und deinen Einkauf planen. Wähle <a data-live="kochbuch">Rezepte</a> nach Zeit und Küchengerät und lass dich beim Kochen Schritt für Schritt begleiten.</p>
-   <p>Mit den <a href="#rechner">Rechnern</a> kannst du Mengen verändern und die Ergebnisse direkt vergleichen. Unter <a href="#quellen">Quellen</a> findest du die Belege.</p>
-  </div>
- </div>
+ <h2 id="homeFind">Zwei Ideen für deine nächste Mahlzeit</h2>
  <div class="homeExamples">
   <a data-live="kochbuch/sesam"><img width="80" height="65" src="rezepte/sesam-ingwer-tofu/gericht.svg" alt="Schüssel mit glasiertem Sesam-Ingwer-Tofu"><span><strong>Sesam-Ingwer-Tofu</strong>Wie viel Eiweiß liefert eine Portion?</span></a>
   <a class="kitchenStart" href="#alltag/bolognese/halb"><img width="80" height="65" src="bilder/bolognese.webp" alt="Spaghetti mit Bolognese und Basilikum"><span><strong>Spaghetti Bolognese</strong>Was ändert sich, wenn ich die Hälfte des Hacks durch Soja ersetze?</span></a>

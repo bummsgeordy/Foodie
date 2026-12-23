@@ -481,6 +481,9 @@ go('','einstieg');
 assert(d.body.classList.contains('onGuide'));
 assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Wie kann ich mich gesund ernähren und die Umwelt schonen/);
 assert.equal(guide.querySelectorAll('.door').length,4);
+assert.deepEqual([...guide.querySelectorAll('.homeTop a')].map(a=>a.dataset.route),['ernaehrung','gesundheit','umwelt','grafiken']);
+assert.deepEqual([...guide.querySelectorAll('#shortcuts a')].map(a=>a.hash),[...guide.querySelectorAll('.homeTop a')].map(a=>a.hash));
+assert.equal(guide.querySelector('.homeSteps [data-route=sitemap]').hash,'#kapitel/sitemap');
 const homeLink=selector=>guide.querySelector('.home '+selector).href;
 assert.equal(homeLink('.homeSteps .dayStart'),root+paths.bedarf);
 assert.equal(homeLink('.homeSteps a[data-live="tagesplanung"]'),root+paths.tagesplanung);
@@ -488,8 +491,8 @@ assert.equal(homeLink('.homeProjects h3 a'),'https://naehrstoffatlas.engert.me/'
 assert.equal(homeLink('.homeProjects div:nth-child(2) h3 a'),root);
 assert.equal(homeLink('.homeShared a'),'https://naehrstoffatlas.engert.me/#materia');
 assert.equal(homeLink('.homeExamples a'),root+recipePaths.sesam);
-assert.equal(homeLink('.homeRoutes [data-route=grafiken]'),root+'#kapitel/grafiken');
-assert.equal(homeLink('.homeRoutes [data-route=rechner]'),root+'#kapitel/rechner');
+assert.equal(homeLink('.homeTop [data-route=grafiken]'),root+'#kapitel/grafiken');
+assert.equal(homeLink('.homeSteps [data-route=rechner]'),root+'#kapitel/rechner');
 assert.equal(guide.querySelectorAll('.homePair svg[aria-hidden=true]').length,3);
 assert.equal(guide.querySelector('.homeSteps [data-book-count]').textContent,String(recipeURLs.length));
 for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
@@ -1217,7 +1220,7 @@ for(const [i,p] of handouts.entries()){
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
-assert.deepEqual(['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining'].map(k=>$(k).value),['40','175','70','0','0','0']);
+assert.deepEqual(['fxAge','fxHeight','fxMass','fxSex','fxActivity'].map(k=>$(k).value),['40','175','70','0','0']);
 assert.equal($('prCompareTitle').textContent,'Empfehlungen aus Deutschland, Europa und USA vergleichen');
 assert(!$('prCompareTitle').closest('details,[hidden]'));
 assert.match($('fxProtein').querySelector('.prPreferred').textContent,/USA.*84–112 g/);
@@ -1230,9 +1233,11 @@ const checkEnergy=(pal,kcal)=>{
 checkEnergy('1,4','2.320');
 input('fxSex',1);checkEnergy('1,4','1.980');
 input('fxActivity',2);checkEnergy('1,8','2.550');
-input('fxTraining',2);checkEnergy('2,1','2.970'); // 1,8 + 0,3
+$('fxTraining').click();checkEnergy('1,8','2.550');
+assert.match($('fxProtein').textContent,/84–140 g/);
+input('fxActivity',3);checkEnergy('2,1','2.970');
 input('fxSex',0);checkEnergy('2,1','3.480');
-input('fxActivity',0);input('fxTraining',0);checkEnergy('1,4','2.320');
+input('fxActivity',0);$('fxTraining').click();checkEnergy('1,4','2.320');
 assert.equal($('bedarf').querySelectorAll('.fxSources h3').length,5);
 const independent=$('prExample').textContent;
 assert.match($('prExample').closest('article').textContent,/Deine Angaben oben fließen nicht ein/);
@@ -1248,9 +1253,9 @@ assert.match($('fxNutrients').textContent,/3,41/);assert.match($('fxNutrients').
 go(paths.ersatz+'#drinks','ersatz');assert.equal($('fxReplace').value,'8');assert.match($('fxNutrients').textContent,/Hafer/);
 go(paths.bedarf,'bedarf');
 input('fxHeight',180);input('fxMass',80);assert.deepEqual(proteinValues(),['64 g','66 g','96–128 g']);
-input('fxGoal',2);assert.match($('fxProtein').textContent,/Krafttraining/);
-input('fxTraining',1);assert.match($('fxProtein').textContent,/96–160 g/);
-input('fxTraining',0);input('fxGoal',0);input('fxMass',90);assert.equal(proteinValues().length,0);
+assert($('prSpecialGoal').hidden);
+$('fxTraining').click();assert.match($('fxProtein').textContent,/96–160 g/);
+$('fxTraining').click();input('fxGoal',0);input('fxMass',90);assert.equal(proteinValues().length,0);
 input('fxMass',70);input('fxHeight',175);
 $('fxRisk').checked=true;input('fxRisk');assert.equal(proteinValues().length,0);assert(!$('prDaily'));
 $('fxRisk').checked=false;input('fxRisk');

@@ -3382,6 +3382,32 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #bedarf .prScaleRow .prRate{white-space:nowrap}
 #bedarf #prHealth{margin:10px 0 5px}
 @media(forced-colors:active){#contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{border:6px solid ButtonText}}
+
+#bedarf .prConditions{min-width:0;padding:0;margin:12px 0 0;border:0;border-top:1px solid #c9d9d3}
+#bedarf .prConditions legend{font-weight:650;font-size:.95rem;padding:0 6px 0 0}
+#contentStart #bedarf .prCheck{display:flex;align-items:flex-start;gap:10px;min-height:44px;margin:0;padding:10px 0 6px;cursor:pointer;font-size:.95rem;line-height:1.35;font-weight:600}
+#bedarf .prCheck input[type=checkbox]{flex:none;width:21px;height:21px;margin:0}
+#bedarf .prCheck small{display:block;color:#435763;font-weight:400;margin-top:3px;font-size:.9rem;line-height:1.4}
+#bedarf .proteinCalc .prStorage{grid-column:1/-1;min-width:0;margin-top:0}
+#bedarf .prComparison{order:2}
+#bedarf #prSpecialGoal[hidden]{display:none}
+#bedarf .prSettings .foodChoices button[data-option]{hyphens:none}
+#bedarf .prFiles{border:0;margin-top:4px;padding-top:6px}
+#bedarf .prFiles summary{font-size:.96rem;line-height:1.4;min-height:44px;cursor:pointer;color:var(--food-link);font-weight:650}
+@media(min-width:851px){
+ #bedarf .prStorage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+ #bedarf .prStorage>*{grid-column:1}
+ #bedarf .prFiles{grid-column:2;grid-row:1/6;margin:0;padding:0}
+}
+
+#contentStart #bedarf .prCheck[hidden],#bedarf #prJump{display:none}
+@media(max-width:850px){
+ #contentStart #bedarf #prJump{display:block;color:var(--food-link);min-height:44px;font-weight:650;font-size:.95rem;line-height:1.35;white-space:normal;text-align:left;padding:5px 0;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
+ #contentStart #bedarf .proteinCalc .fxFields{margin-top:0}
+}
+
+#bedarf .prPair{margin-bottom:10px}
+#bedarf .prPair:focus:not(:focus-visible){outline:none}
 /* Gleiche Bedienung für direkt sichtbare Beispiele und deren Varianten. */
 #contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button{
  display:block;min-width:0;min-height:44px;padding:7px 8px;margin:0;
@@ -3828,7 +3854,8 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
 #contentStart #bedarf .prPair{margin-top:0}
 #contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
 #contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/2}
-#contentStart #bedarf .prComparison{grid-row:2}
+#contentStart #bedarf .prComparison{grid-row:3}
+#contentStart #bedarf .prStorage{grid-row:2}
 #contentStart :is(#aaQuick,#swapBrief,#ecoQuick,#heatExample,#exchangeQuick,#budgetResult){margin:0 0 12px}
 #contentStart #budgetResult>div+div{margin-top:8px}
 #contentStart #budgetResult .fine{margin-bottom:0}
@@ -3859,14 +3886,10 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
 #contentStart .foodIntro[hidden],#contentStart #kb-retrace[hidden]{display:none}
 @media(max-width:850px){
  #contentStart #bedarf .proteinCalc{gap:12px}
- #contentStart #bedarf .proteinCalc>.fxCard{grid-area:3/1}
- #contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/1}
- #contentStart #bedarf .prReadout{display:contents}
- #contentStart #bedarf .prPair{grid-area:1/1}
- #contentStart #bedarf .prCarry{grid-area:2/1;padding:0}
- #contentStart #bedarf .prMeal{grid-area:4/1;margin:0}
- #contentStart #bedarf .prInterpret{grid-area:5/1}
- #contentStart #bedarf .prComparison{grid-area:6/1}
+ #contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
+ #contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:2/1}
+ #contentStart #bedarf .prCarry{padding:0}
+ #contentStart #bedarf .prStorage,#contentStart #bedarf .prComparison{grid-row:auto}
  #contentStart #bedarf .proteinCalc>.fxCard p{margin-top:0}
  #contentStart #bedarf .prInterpret:empty{display:none}
  #contentStart #etResult{font-size:.95rem}
@@ -4193,7 +4216,6 @@ body #contentStart .foodChoices[hidden]{display:none!important}
 #contentStart .choiceField:has(#fxDay0,#fxDay1) button{flex:1 1 40%}
 @media(max-width:720px){
  #contentStart .foodChoices button[data-option]{min-height:44px;padding-inline:8px;font-size:.875rem}
- #contentStart #bedarf .choiceField:has(#fxTraining) button{font-size:.84rem;padding-inline:4px}
  #contentStart .choiceField:has(#fxReplace) button{flex:1 1 44%}
 }
 #contentStart .qa .curveSwitch[aria-pressed=true]{background:var(--series);border-color:var(--series);color:white}

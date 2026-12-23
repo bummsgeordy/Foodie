@@ -12,7 +12,8 @@
 #contentStart #bedarf .prPair{margin-top:0}
 #contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
 #contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/2}
-#contentStart #bedarf .prComparison{grid-row:2}
+#contentStart #bedarf .prComparison{grid-row:3}
+#contentStart #bedarf .prStorage{grid-row:2}
 #contentStart :is(#aaQuick,#swapBrief,#ecoQuick,#heatExample,#exchangeQuick,#budgetResult){margin:0 0 12px}
 #contentStart #budgetResult>div+div{margin-top:8px}
 #contentStart #budgetResult .fine{margin-bottom:0}
@@ -43,14 +44,10 @@
 #contentStart .foodIntro[hidden],#contentStart #kb-retrace[hidden]{display:none}
 @media(max-width:850px){
  #contentStart #bedarf .proteinCalc{gap:12px}
- #contentStart #bedarf .proteinCalc>.fxCard{grid-area:3/1}
- #contentStart #bedarf #fxProtein>.fxNotice{grid-area:1/1}
- #contentStart #bedarf .prReadout{display:contents}
- #contentStart #bedarf .prPair{grid-area:1/1}
- #contentStart #bedarf .prCarry{grid-area:2/1;padding:0}
- #contentStart #bedarf .prMeal{grid-area:4/1;margin:0}
- #contentStart #bedarf .prInterpret{grid-area:5/1}
- #contentStart #bedarf .prComparison{grid-area:6/1}
+ #contentStart #bedarf .proteinCalc>.fxCard{grid-area:1/1}
+ #contentStart #bedarf .prReadout,#contentStart #bedarf #fxProtein>.fxNotice{grid-area:2/1}
+ #contentStart #bedarf .prCarry{padding:0}
+ #contentStart #bedarf .prStorage,#contentStart #bedarf .prComparison{grid-row:auto}
  #contentStart #bedarf .proteinCalc>.fxCard p{margin-top:0}
  #contentStart #bedarf .prInterpret:empty{display:none}
  #contentStart #etResult{font-size:.95rem}
