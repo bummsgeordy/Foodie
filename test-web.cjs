@@ -48,13 +48,13 @@ for(const path of pages){
  const footer=d.querySelector('footer');
  assert.equal(footer.querySelector('.footProjects a[data-live="autor"]').href,new URL(paths.autor,root).href,file);
  assert.equal(footer.querySelectorAll('.footProjects a svg[aria-hidden="true"]').length,2,file);
- assert.match(footer.querySelector('.footProjects a[href="https://engert.me/"]').textContent,/@Bummsgerody/,file);
+ assert.equal(footer.querySelector('.footProjects a[href="https://engert.me/"]').textContent.trim(),'engert.me',file);
  assert.match(footer.querySelector('p.fxSources').textContent,/Mit Unterstützung von Codex programmiert/,file);
  assert.match(footer.querySelector('.footImages').textContent,/Mengen im Rezept/,file);
  assert(footer.querySelector('.footContact a[href="https://github.com/bummsgeordy/Foodie/issues"]'),file);
  if(path===paths.autor)assert(d.querySelector('#autor h1 svg[aria-hidden="true"]'),file);
  assert(!raw.includes('@@BOOK_'),file);
- assert.doesNotMatch(footer.textContent,/@bummsgeordy|Konzept und Redaktion/,file);
+ assert.doesNotMatch(footer.textContent,/@|Konzept und Redaktion/,file);
  assert(Array.from(d.title).length<=60&&d.title.trim(),file+' · '+d.title);
  assert.equal(d.querySelectorAll('title:not(svg title)').length,1,file);
  for(const img of d.images)assert(img.alt.trim(),file+' · Bildbeschreibung fehlt für '+img.src);

@@ -339,7 +339,7 @@
 </div>
 <div class="footProjects">
  <a data-live="autor">@@BOOK_foodie<span>Über Foodie</span></a>
- <a href="https://engert.me/">@@BOOK_engert<span>@Bummsgerody<small>engert.me ↗</small></span></a>
+ <a href="https://engert.me/">@@BOOK_engert<span>engert.me</span></a>
  <button type="button" class="sharePage">Seite teilen</button>
 </div>
 <p class="fxSources"><span>Mit Unterstützung von Codex programmiert.</span> <span>Foodie ersetzt keine medizinische Beratung.</span>
