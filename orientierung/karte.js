@@ -1,7 +1,7 @@
 // Dieselben Ziele wie in den Verzeichnissen. Ein neuer Eintrag erscheint
 // automatisch in allen passenden Zweigen, auch bei mehreren Zuordnungen.
 function drawSiteMap(){
- const entries=Array.from(katalog.entries.values());
+ const entries=Array.from(katalog.entries.values()).filter(r=>!r.nested);
  const recipes=window.cookDirectory.slice().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  for(const counter of shadow.querySelectorAll('[data-book-count]'))counter.textContent=recipes.length;
  const root=$('mapRoot');
@@ -45,7 +45,7 @@ function drawSiteMap(){
    node.dataset.branch=id;
    addLink(node,guideURL(chapter+'/'+id),'Zum Abschnitt „'+title+'“');
    for(const r of links){
-    const a=addLink(node,site(r.dest,chapter+'/'+id),r.title);
+    const a=addLink(node,site(r.dest,chapter+'/'+id),r.purpose?r.title+' · '+r.purpose:r.title);
     a.dataset.page=r.dest;
    }
   }

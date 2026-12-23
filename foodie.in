@@ -1669,7 +1669,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <label class="inline">Wie oft pro Woche? <input type="number" id="freq" value="3" min="1" max="21" step="1" required inputmode="numeric"></label>
 <div id="swapResult" role="status"></div></div>
 <div id="swapTable"></div><details open class="fold"><summary>Weitere Nährstoffe und Umweltwerte</summary><div id="swapMore"></div></details><p class="fine">* ifeu-Ersatzwert. Eine Lücke bedeutet, dass der Unterschied offen bleibt. Neue Portionsgrößen können auch die Energiezufuhr verändern.</p>
-<p><a href="#teller">Die ganze Mahlzeit berechnen</a> · <a href="#vergleich">Bei gleicher Proteinmenge vergleichen</a></p></div></section>
+<p><a href="#tagesplanung">Eigene Mahlzeit planen</a> · <a href="#ernaehrung">Alle Nährwerte vergleichen</a></p></div></section>
 <section id="umwelt" hidden><h1>Mehr als der CO₂-Fußabdruck</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Auch bei einem kleinen CO₂-Fußabdruck kann Bewässerung in trockenen Regionen die Umwelt stark belasten.</p>
 <div class="panel padded" data-impact="ecoInputs">
 <div id="ecoQuick" class="readAnswer" role="status"></div><details open class="pairExamples" id="ecoChoices"><summary>Beispiel wechseln <span id="ecoChoice"></span></summary><div id="ecoPresets" class="pills"></div></details><div class="two" id="ecoFields"></div><div id="ecoPair" aria-live="polite"></div>
@@ -1693,7 +1693,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 </section>
 <section id="gerichte" hidden>
 <div class="eyebrow">Fünf Hauptgerichte · 15 Varianten</div>
-<h1>Was möchtest du kochen?</h1>
+<h1>Welche Variante passt zu dir?</h1>
 <p class="oneLine">Vergleiche drei Varianten pro Gericht. Nährwerte und Preis gelten für die ganze Mahlzeit samt Beilagen.</p>
 <div id="dishTabs" role="navigation" aria-label="Gericht auswählen"></div>
 <small class="dishNote">Die Bilder zeigen Servierbeispiele. Die Zutaten hängen von deiner Variante ab.</small>
@@ -1776,7 +1776,6 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="vergleich" hidden>
 <h1>Gleich viel Eiweiß</h1>
 <p class="oneLine">Vergleiche bis zu drei Lebensmittel nach Menge, Energie und Klima. Die berechneten Mengen können größer als übliche Portionen sein.</p>
-<p class="otherBasis"><a href="#portionen">Gleiche Portionsgröße vergleichen →</a></p>
 <div class="panel padded curvesBox">
 <div class="pickTop"><label>Beispiele aus einer Gruppe<select id="pickPreset" aria-label="Beispielgruppe"></select></label>
 <div class="pickGuide">Tippe auf ein Symbol, um die Zutat im Diagramm und im Ergebnis ein- oder auszublenden.</div></div>
@@ -1801,7 +1800,6 @@ body:has(#siteSheet[open]){overflow:hidden}
 <section id="portionen" hidden>
 <h1>Was ändert sich bei gleicher Portion?</h1>
 <p class="oneLine">Auch wenn zwei Portionen gleich viel wiegen, können sie unterschiedlich viel Eiweiß liefern. Vergleiche bei gleichem Gewicht auch den Preis und die Umweltwirkungen der beiden Zutaten.</p>
-<p class="otherBasis"><a href="#vergleich">Gleich viel Eiweiß vergleichen →</a></p>
 <div class="panel padded pfSwap">
  <div class="pfConfig">
   <label>Lebensmittelgruppe<select id="pfGroup"></select></label>
@@ -1818,7 +1816,6 @@ body:has(#siteSheet[open]){overflow:hidden}
  </div>
  <div id="pfDelta" role="status"></div>
  <div id="pfHint"></div>
- <p class="fine"><a id="pfAmounts" href="#tausch">Unterschiedliche Mengen wählen</a></p>
 </div>
 <div class="panel profilePanel">
  <div class="readBar"><h2>Alle Zutaten der Gruppe</h2><button type="button" class="moreValues" id="pfMore" aria-controls="pfMatrix" aria-expanded="true">Weniger Werte</button></div>
@@ -2809,6 +2806,7 @@ function compare(){
  window.foodResultLink?.('vergleich',shown.map(f=>f.n).join(' und ')+' · je '+t+' g Eiweiß');
  $('targetSummary').innerHTML='<strong>Für '+t+' g Eiweiß</strong>'+shown.map(f=>'<span>'+f.n+' · <b>'+amount(100*t/f.p,0)+' '+f.unit+'</b> · '+amount(t*f.e/f.p,0)+' kcal</span>').join('')+'<small>Rechenmengen, teils deutlich größer als übliche Portionen.</small>';
  window.answerProtein?.(shown,t);
+ window.updateBasis?.('vergleich');
  if(shown.some(f=>f.c==null))notices.push('Ohne deutschen ifeu-Wert in der Kurve · '+shown.filter(f=>f.c==null).map(f=>f.n).join(', ')+'.');
  if(shown.some(f=>f.id===43318)&&shown.some(f=>f.c!=null))notices.push('Für Hummus stammt der Klimawert aus AGRIBALYSE. Vergleiche ihn nur mit Werten aus demselben Modell.');
  if(['energy','carbon'].some(k=>{const v=shown.map(f=>curveSlope(f,k)).filter(x=>x!=null);return v.length!==new Set(v).size}))notices.push('Identische Werte liegen übereinander. Die Symbole unter der Grafik zeigen die Einzelwerte.');
@@ -3565,6 +3563,7 @@ function pairLabel(rows,joiner=' + '){
 function swap(){
  const [a,b]=pair('swap'),freq=clean($('freq'));
  window.foodResultLink?.('tausch',pairLabel([a,b],' → '));
+ window.updateBasis?.('tausch');
  markup('swapMore','');
  $('swapAnnual').hidden=!a.m||!b.m;
  if(!a.m||!b.m){
@@ -4351,9 +4350,9 @@ function renderPfPair(){
  const m=pfWeight(),a=pfData(+$('portionFirst').value,m),b=pfData(+$('pfTo').value,m);
  window.foodResultLink?.('portionen',a.name+' und '+b.name+' · je '+m+' g');
  window.answerPortion?.(a,b,pfEco);
- for(const link of document.querySelectorAll('#portionen .otherBasis a,#portionen .pageTry a'))
+ window.updateBasis?.('portionen');
+ for(const link of document.querySelectorAll('#portionen .pageTry a'))
   link.href=transferURL('vergleich','paar',a.id===b.id?null:[a.id,b.id]);
- $('pfAmounts').href=transferURL('tausch','paar',a.id===b.id?null:[a.id,b.id,m]);
  if(a.id===b.id){markup('pfDelta','Zum Vergleichen bitte zwei verschiedene Zutaten wählen.');return}
  const specs=pfEco?[['ef','EF-Gesamtwert','µPt'],['carbon','Klima','g CO₂e'],['water','Wasser','l-Äq.'],['mj','Energie','MJ'],['eut','Süßwasser','mg P-Äq.']]:
   [['protein','Protein','g'],['quality','AAS','%-Punkte'],['cost','Preis','€'],['ef','EF-Gesamtwert','µPt']];
@@ -5792,6 +5791,7 @@ window.pageReady=id=>{
  if(id==='visualisierungen')explorer.open();if(id==='abnehmen')weightPage.open();
  if(id==='preise')openPrices();
  if(id==='teller')refreshMealPrices();
+ if(id==='tagesplanung')window.refreshDayMeals?.();
  if(id==='start'){portionInputs();rankP()}
  if(id==='atlas'){
    updatePriceMetrics();
@@ -5814,6 +5814,7 @@ window.pageReady=id=>{
   if(id==='gesellschaft')journey();
  }
  if(!window.foodReturn&&['mix','tausch','portionen','vergleich'].includes(id))applyTransfer(id);
+ window.updateBasis?.(id);
  if(id==='mix'&&!window.foodReturn&&location.search&&!window.foodTransfer()){
   const profile=new URLSearchParams(location.search).get('profil');
   const f=aaRows.find(row=>String(row.id)===profile);

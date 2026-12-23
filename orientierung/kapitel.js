@@ -414,7 +414,7 @@ const gruppen={
     [
      "portionen",
      "Gleiche Portion",
-     "Lebensmittel nach Nährwerten und Umweltwirkung gegenüberstellen."
+     "Vergleiche Nährwerte, Preis und Umweltwirkung. Du kannst zu gleicher Eiweißmenge oder eigenen Mengen wechseln."
     ],
     [
      "@prioritaeten",
@@ -431,12 +431,12 @@ const gruppen={
     [
      "tagesplanung",
      "Tagesplanung",
-     "Plane einen Apfel, dein eigenes Frühstück oder ein Rezept ein. Die Tagesbilanz zeigt dir die Summe."
+     "Plane einzelne Lebensmittel und Rezepte ein oder passe eine Vorlage an. Du siehst den Preis pro Portion und kannst eigene Mahlzeiten speichern."
     ],
     [
      "teller",
      "Eigene Mahlzeit zusammenstellen",
-     "Berechne Preis und Nährwerte einer Mahlzeit und übernimm sie bei Bedarf in die Tagesplanung."
+     "Zur Detailanalyse mit Aminosäuren und Preisen. Du kannst die Mahlzeit anschließend in den Tagesplan übernehmen."
     ],
     [
      "tage",

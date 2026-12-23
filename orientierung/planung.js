@@ -1,4 +1,4 @@
-function initPlanung(catalog){
+function initPlanung(catalog,templates){
  const $=id=>document.getElementById(id);
  const recipes=window.cookBalance().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
@@ -12,11 +12,15 @@ function initPlanung(catalog){
  };
  const amount=(r,key,n)=>Number.isFinite(r[key])?r[key]*n:null;
  const portions=n=>n===.5?'½ Portion':n.toLocaleString('de-DE')+(n===1?' Portion':' Portionen');
+ const estimate=(r,n)=>{
+  const price=r.priceItems.reduce((sum,x)=>sum+rateOf(x.id)*x.m/1000,0)*n/r.servings;
+  return price.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+ };
  const contribution=(r,n)=>[
   display(amount(r,'protein',n),'protein')+' Eiweiß',
   display(amount(r,'kcal',n),'kcal'),
   r.salt==null?'Salz offen':display(amount(r,'salt',n),'salt')+' Salz'
- ].join(' · ');
+ ].join(' · ')+(r.priceItems?' · ca. '+estimate(r,n):'');
  // Die vier Schaltflächen filtern nur die Vorschau. Die Bilanz bleibt dabei erhalten.
  const types={breakfast:['Frühstück'],meal:['Hauptmahlzeit','Abendessen'],snack:['Snack']};
  const matches=(r,key)=>key==='all'||r.type.some(t=>types[key].includes(t));
@@ -292,7 +296,7 @@ function initPlanung(catalog){
   for(const key of [...metrics,'sugar','freeSugar','freeSugarMax']){
    for(const k of [key,key+'Part'])if(Number.isFinite(values[k]))values[k]/=servings;
   }
-  return {...values,servings,title,method};
+  return {...values,servings,title,method,priceItems:items};
  }
  function snapshotOf({recipe,items}){
   const {title,servings,method}=recipe;
@@ -312,12 +316,21 @@ function initPlanung(catalog){
   const {servings}=draft();
   const ok=valid(items)&&validYield(servings);
   const pending=!!search.value.trim();
+  const recipe=ok&&!pending?portionOf(snapshotDraft()):null;
+  const share=$('planShare'),day=window.foodieDay.get();
+  share.hidden=mode!=='meal'||!recipe||!day.valid;
+  if(!share.hidden){
+   const {percent,references}=window.foodieDay,refs=references();
+   share.textContent=(day.example?'Anteil am Beispieltag':'Anteil an deinen Tageswerten')+' je Portion · '+
+    percent(recipe.kcal,refs.kcal)+' Energie · '+percent(recipe.protein,refs.protein)+' Eiweiß';
+  }
+  $('planTemplates').hidden=!!items.length||editing?.kind===mode;
   remember.disabled=save.disabled=!ok||pending;
   yieldField.nextElementSibling.textContent=servings===1?'Portion':'Portionen';
   $('planUnits').hidden=!items.length;
   $('planPreviewOwn').textContent=!validYield(servings)?'Bitte gib eine ganze Zahl von 1 bis 50 Portionen ein.':
    !items.length?'':pending?'Wähle einen Treffer oder leere das Suchfeld.':ok?
-   (mode==='meal'?'Für eine Portion · ':'')+contribution(portionOf(snapshotDraft()),1):
+   (mode==='meal'?'Für eine Portion · ':'')+contribution(recipe,1):
    'Bitte gib für jede Menge einen Wert von 0,1 bis 20.000 ein.';
   safetyNote();
  }
@@ -414,6 +427,17 @@ function initPlanung(catalog){
   if(button)switchMode(button.value);
  };
  yieldField.oninput=()=>{draft().servings=Number(yieldField.value);updateDraft()};
+ $('planTemplates').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button||$('planTemplates').hidden||mode!=='meal')return;
+  draft().items=templates[button.value].map(([id,m])=>({id,m}));
+  if(!draft().title.trim())draft().title=button.textContent;
+  draft().query='';
+  renderDraft();
+  reveal($('planNaming'));
+  $('planNaming').tabIndex=-1;
+  $('planNaming').focus({preventScroll:true});
+ };
  methodField.oninput=()=>{draft().method=methodField.value};
  nameField.oninput=()=>{draft().title=nameField.value};
  search.onfocus=()=>{if(hits.hidden)results()};
@@ -484,7 +508,12 @@ function initPlanung(catalog){
   openPlan();
  };
  switchMode('food');
- window.addEventListener('foodie-day',totals);
+ window.refreshDayMeals=()=>{
+  for(const entry of plan.values())if(entry.items)entry.values.textContent=contribution(entry.recipe,entry.count);
+  if(personal())updateDraft();
+  if(library.length)renderLibrary();
+ };
+ window.addEventListener('foodie-day',()=>{totals();if(personal())updateDraft()});
  totals();
  window.addPlanRecipe=add;
  window.openDayPlan=openPlan;

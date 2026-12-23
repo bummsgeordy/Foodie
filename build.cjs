@@ -44,7 +44,7 @@ const guide=read('orientierung/wegweiser.js')
  .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js').replace('/* Eigene Mahlzeiten */',()=>read('orientierung/mahlzeiten.js')))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
-script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;\n'+answerFiles('js'));
+script=script.replace('/* Alltagswerkzeuge */',()=>'startupPhase=5;\n'+kitchen.js+'\n;'+labelTool.js+'\n;'+read('src/vertiefung.js')+'\n;').replace('/* Orientierung */',()=>'startupPhase=6;\n'+guide+'\nstartupPhase=7;\n'+answerFiles('js')+'\n;'+read('src/antwort/bezugsmenge.js'));
 // Die Startseite und die einzelnen Fachseiten verwenden exakt dieselbe Anwendung.
 // Bei einem abgebrochenen Start bleiben die ursprünglichen Links benutzbar.
 const bundle=`(()=>{

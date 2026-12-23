@@ -166,7 +166,7 @@
 <p class="note"><strong>Und wie schmeckt das?</strong> Probier einmal kräftig gebräunte Pilze in der Tomatensauce. Sie geben ihr eine herzhafte Note. Linsen oder Sojagranulat bringen Biss und können die Portion günstiger machen. <a class="cite" href="#quellen/preisbeleg">[12]</a></p>
 <div class="related"><a href="#gesundheit">Gesundheit</a><a href="#umwelt">Umwelt &amp; Gesellschaft</a></div>
 <div data-tools="formen"></div>
-<a class="next" href="#alltag/bolognese/halb"><small>Umsetzung im Alltag</small>Bolognese in drei Varianten kochen und vergleichen →</a>
+<a class="next" href="#alltag/bolognese/halb"><small>Umsetzung im Alltag</small>Bolognese · halben Tausch vergleichen →</a>
 </article>
 <article data-view="gesundheit" hidden>
 <div class="chapterIntro">
@@ -255,7 +255,8 @@
 <h1>Umsetzung im Alltag</h1>
 <div class="dailyIntro">
 <p>Plane deine Mahlzeiten mit Blick auf Nährwerte, Umwelt und Budget.</p>
-<a class="dailyBook" data-live="kochbuch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14M5 9h4M5 12h3M15 9h4M15 12h3"/></svg><span>Alle <span data-book-count></span> Rezepte mit Kochmodus</span><span aria-hidden="true">→</span></a>
+<a class="dailyBook" data-live="kochbuch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14M5 9h4M5 12h3M15 9h4M15 12h3"/></svg><span>Rezept kochen · <span data-book-count></span> Rezepte mit Zeitplan</span><span aria-hidden="true">→</span></a>
+<a class="dailyBook" data-live="gerichte"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg><span>Varianten vergleichen · Preis und Nährwerte</span><span aria-hidden="true">→</span></a>
 </div>
 </div>
 <div class="dailyPaths" aria-label="Aufgaben im Alltag" role="navigation">
@@ -272,6 +273,7 @@
 <div><h3 id="recipeName"></h3>
 <p id="recipeLead"></p>
 <div id="ratios" role="group" aria-label="Anteil ersetzen" class="switch"></div>
+<a class="small" id="freeShare">Anteil frei wählen →</a>
 <div aria-live="polite" aria-atomic="true"><p id="effect"></p><p class="cost" id="cost"></p></div>
 <p class="small" style="margin-top:5px"><span id="basis">Schätzpreise für die verwendeten Zutaten vom Dezember 2026.</span> Ganze Packungen können mehr kosten. <a class="cite" href="#quellen/preisbeleg">[12]</a></p>
 </div>
@@ -293,9 +295,9 @@
 <h3>Was steckt dahinter?</h3><div id="why" class="related"></div>
 </div></div>
 <h3 class="box" id="dailyOwn">Eigene Zutaten und Mengen vergleichen</h3>
-<p>Du kannst den Anteil selbst einstellen oder zwei Lebensmittel mit eigenen Mengen vergleichen.</p><div data-tools="tauschen"></div>
+<p>Wähle zwei Lebensmittel. Vergleiche sie bei gleicher Portion, bei gleicher Eiweißmenge oder mit eigenen Mengen.</p><div data-tools="tauschen"></div>
 <h2 id="planen">Wie passen meine Mahlzeiten und Snacks zusammen?</h2>
-<p>Ein Apfel als Snack, dein eigenes Müsli oder eine Portion aus dem Kochbuch? Die <a data-live="tagesplanung">Tagesplanung</a> zählt alles zusammen. Für Preis und Nährstoffe einer einzelnen Mahlzeit wählst du „Eigene Mahlzeit zusammenstellen“.</p>
+<p>Ein Apfel als Snack, dein eigenes Müsli oder eine Portion aus dem Kochbuch? Wähle in der <a data-live="tagesplanung">Tagesplanung</a> „Eigene Mahlzeit“. Dort kannst du mit einer Vorlage starten und siehst pro Portion den Preis und den Anteil an deinen Tageswerten.</p>
 <div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>
 <p>Für ein Tagesbudget kannst du <a data-live="preiswert">drei Mahlzeiten auswählen und die Zutatenliste berechnen</a>.</p>

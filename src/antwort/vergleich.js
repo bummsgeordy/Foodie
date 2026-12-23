@@ -11,7 +11,8 @@
  const symbol=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyph[k]}"/></svg>`;
  const way=(art,title,sub,path)=>`<a class="qaWay" href="#${path}"><span>${art}</span><strong>${title}<small>${sub}</small></strong>${symbol('chev')}</a>`;
  const further=way(symbol('book'),'Eiweißqualität verstehen','Wie ergänzen sich die Aminosäuren?','mix')+
-   way(symbol('calc'),'Eiweißbedarf berechnen','Eiweiß und Energie pro Tag abschätzen','bedarf');
+   way(symbol('calc'),'Eiweißbedarf berechnen','Eiweiß und Energie pro Tag abschätzen','bedarf')+
+   way(symbol('swap'),'Alle Nährwerte vergleichen','Zur vollständigen Tabelle mit eigener Auswahl','ernaehrung');
  function suggest(slot,ids){
   // Bei mehreren Treffern gewinnt das Rezept mit den meisten passenden Zutaten.
   // Das Kochbuch liefert Illustration, Dauer und Titel auch für neue Rezepte.
@@ -47,15 +48,8 @@
        <span id="qaDayContext"></span>
      </details>
     </div>`:''}
-   <div class="qaMain"><div class="qaAnswer" aria-live="polite"></div><div class="qaWays"></div></div>
-   <div class="qaLinks"></div>
-   <small class="qaPairNote" hidden></small>`;
+   <div class="qaMain"><div class="qaAnswer" aria-live="polite"></div><div class="qaWays"></div></div>`;
   root.querySelector('h1').after(panel);
-  const pivot=root.querySelector('.otherBasis a');
-  pivot.dataset.pivot='';
-  pivot.className='qaPivot';
-  pivot.innerHTML=symbol('swap')+(protein?'Gleiche Portion':'Gleich viel Eiweiß');
-  panel.querySelector('.qaLinks').append(pivot.parentElement);
   const ask=panel.querySelector('.qaAsk'),[less,more]=panel.querySelectorAll('[data-shift]');
   const control=$(protein?'target':'pfMass');
   if(!protein){
@@ -117,7 +111,7 @@
    }
   };
   return {
-   ask,pivot,answer:panel.querySelector('.qaAnswer'),note:panel.querySelector('.qaPairNote'),
+   ask,answer:panel.querySelector('.qaAnswer'),
    update(ids){
     less.disabled=protein?+control.value<=+control.min:control.selectedIndex===0;
     more.disabled=protein?+control.value>=+control.max:control.selectedIndex===control.options.length-1;
@@ -166,26 +160,9 @@
     row(f,f.n,[`<strong>${amount(100*t/f.p,0)} ${f.unit}</strong>`,amount(t*f.e/f.p,0)+' kcal'])))+
     '<small>So viel bräuchtest du von einer Zutat allein. In der Mahlzeit zählt das Eiweiß aller Zutaten. <a href="#mix">Eiweißqualität verstehen</a></small>';
   upgradeLinks(protein.answer);
-  // Der Portionsvergleich vergleicht genau zwei Lebensmittel einer Gruppe.
-  // Den Übergang nur dann als direkte Übernahme anbieten, wenn er das leistet.
-  const match=Object.entries(portionGroups).find(([,group])=>ids.filter(id=>group.ids.includes(id)).length>=2);
-  if(match){
-   const [key,group]=match;
-   const [a,b]=ids.filter(id=>group.ids.includes(id));
-   const same=$('pfGroup').value===key;
-   const m=same&&pfWeight()?pfWeight():group.m;
-   protein.pivot.href=transferURL('portionen/'+key,'vergleich',[a,b,m,same&&pfEco?'umwelt':'werte']);
-   protein.note.textContent='Pro Portion vergleichen wir '+footprintFR[a].name+' und '+footprintFR[b].name+'.';
-   protein.note.hidden=ids.length===2;
-  }else{
-   protein.pivot.href=urlOf('#portionen');
-   protein.note.hidden=false;
-   protein.note.textContent='Wähle im Portionsvergleich zwei Zutaten aus derselben Gruppe.';
-  }
  };
  window.answerPortion=(a,b,env)=>{
   portion.update([a.id,b.id]);
-  portion.pivot.parentElement.hidden=a.id===b.id;
   $('pfDelta').hidden=a.id===b.id;
   if(a.id===b.id){
    portion.answer.innerHTML='<div class="qaDelta">Wähle zwei verschiedene Zutaten für deinen Vergleich.</div>';

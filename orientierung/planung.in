@@ -34,6 +34,15 @@
   </div>
   <div id="planCustom" hidden>
    <div id="planNaming">
+    <div id="planTemplates">
+     <strong>Mit einer Vorlage beginnen</strong>
+     <div role="group" aria-label="Vorlage für eine Mahlzeit">
+      <button type="button" value="brot">Tofubrot</button>
+      <button type="button" value="kaese">Käsebrot</button>
+      <button type="button" value="pfanne">Linsenpfanne</button>
+      <button type="button" value="muesli">Apfelmüsli</button>
+     </div>
+    </div>
     <label for="planMealName">Name <small>(optional)</small></label>
     <input id="planMealName" maxlength="60" autocomplete="off" placeholder="z. B. Mein Frühstück">
     <label class="planYield">Zutaten für <input id="planYield" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required autocomplete="off"> <span>Portion</span></label>
@@ -47,6 +56,7 @@
    <div id="planDraft"></div>
    <p class="small" id="planUnits" hidden>Passe die Beispielmengen an. Beachte, ob du roh oder gegart abwiegst.</p>
    <p class="small" id="planPreviewOwn" role="status"></p>
+   <p class="small" id="planShare" hidden></p>
    <label id="planMethodBox" hidden>Zubereitung <small>(optional)</small>
     <textarea id="planMethod" rows="2" maxlength="4000" autocomplete="off" placeholder="So bereitest du dein Rezept zu …"></textarea>
    </label>

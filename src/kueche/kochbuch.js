@@ -226,7 +226,7 @@ function save(){
 }
 window.cookLinks=(family,variant,count,scaled)=>{
  const r=recipes.find(r=>r.family===family&&r.variant===variant);
- const link=r&&!scaled?`<a href="#kochbuch/${r.id}/portionen/${count}">Zum Ablauf dieser Variante →</a> · `:'';
+ const link=r&&!scaled?`<a href="#kochbuch/${r.id}/portionen/${count}">Rezept kochen · ${safe(r.name)} →</a>`:'';
  document.getElementById('dishFlow').innerHTML=link+'<a href="#kochbuch">Alle Rezepte</a>';
 };
 function showOrigin(){
@@ -314,7 +314,7 @@ window.cookVisit=(id,part)=>{
  metric=saved?.metric??'kcal';
  lastMetric=saved?.lastMetric??'kcal';allNutrients=saved?.allNutrients??true;
  $('links').innerHTML='<a href="#vergleich">Gleich viel Eiweiß vergleichen</a> <a href="#bedarf">Eiweißbedarf berechnen</a> <a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
- (dish.family?`<a id="kb-shop">Einkaufsliste für das Grundrezept</a>`:'<a href="#teller">Eigene Mahlzeit berechnen</a>');
+ (dish.family?`<a id="kb-shop">Varianten vergleichen und Einkaufsliste für das Grundrezept ansehen</a>`:'<a href="#tagesplanung">Eigene Mahlzeit planen</a>');
  showOrigin();
  $('parts').open=false;$('proof').open=false;
  draw();

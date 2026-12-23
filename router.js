@@ -110,6 +110,11 @@ function visit(hash,replace=false){
  visitURL(urlOf(hash),{},replace);
 }
 function updateAddress(){
+ if(foodLocation.hash==='#portionen/pfFrom'){
+  const dest=urlOf('#portionen');
+  dest.search=location.search;
+  rememberURL(pageState(),dest);
+ }
  const hash=foodLocation.hash;
  const path=publicPath(hash);
  const oldRecipe=hash.startsWith('#kochbuch/')&&path!==paths.kochbuch&&new URL(path,homeURL).pathname!==location.pathname;

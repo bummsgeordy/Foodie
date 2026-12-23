@@ -1,6 +1,7 @@
 /* Im Alltag zuerst die Aufgabe zeigen, danach die Werkzeuge und die Beispiele. */
 #main .dailyIntro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
-#main .dailyIntro p{flex:1 1 32rem}
+#main .dailyIntro p{flex:1 1 100%}
+#main .dailyIntro .dailyBook{flex:1 1 19rem;justify-content:space-between}
 #main .dailyBook{
  display:flex;align-items:center;gap:10px;justify-content:center;text-decoration:none;
  padding:10px 14px;min-height:var(--food-hit);border-radius:8px;

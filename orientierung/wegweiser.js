@@ -228,6 +228,7 @@ function shopping(){
  const rows=amounts(dishes[selected],levels[ratio]);
  const t=levels[ratio],links=$('moreMeals').children;
  links[0].href=kitchenURL('klein/'+selected+(t===1?'-ganz':!t?'-bisher':''),count);
+ $('freeShare').href=links[0].href;
  links[1].href=selected==='brot'?site('visualisierungen/belag','alltag/rezepte'):
   kitchenURL('gerichte/'+(selected==='curry'?'curry':'spaghetti'),count,t);
  $('ingredients').innerHTML=rows.map(([id,m])=>'<label><input type="checkbox" autocomplete="off" data-food="'+id+'" '+(pantry.has(id)?'checked':'')+'><span>'+foods[id].n+'</span><b>'+num(m*count)+' g</b></label>').join('');
@@ -258,7 +259,7 @@ function cook(id,level){
  $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Für die Brust gilt der Durchschnitt für Hähnchen als Näherung. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse geschätzt · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
  $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
  $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
- $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Mit meinen Mengen weiterkochen')+'</a>';
+ $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Varianten und Einkaufsliste vergleichen')+'</a>';
  $('steps').innerHTML=d.cook(t).filter(Boolean).map(step=>'<li>'+step+'</li>').join('');
  $('flavour').innerHTML='<strong>Für den Geschmack</strong> · '+d.tip;
  $('why').innerHTML=d.links.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('');
@@ -327,7 +328,7 @@ for(const [chapter,groups] of Object.entries(gruppen)){
   heading.textContent=label;
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
   const all=katalog.toolsFor(id,items);
-  const related={rezepte:'Weitere Vergleiche und Küchentipps',tauschen:'Weitere Vergleiche zu Nährwerten und Umwelt',planen:'Zutatensuche und Fragen aus dem Alltag'};
+  const related={rezepte:'Weitere Vergleiche und Küchentipps',tauschen:'Weitere Vergleiche zu Nährwerten und Umwelt',planen:'Mahlzeit im Detail, Zutaten und weitere Vergleiche'};
   if(related[id]){
    const first=id==='tauschen'?4:2;
    mount.innerHTML=tools(chapter,id,all.slice(0,first))+
@@ -811,7 +812,7 @@ function showDailyPreview(){
 window.addEventListener('foodie-day',showDailyPreview);
 showDailyPreview();
 basics();
-initPlanung(catalog);
+initPlanung(catalog,examples);
 drawSiteMap();
 linkGuide(shadow);
 initNavigation();

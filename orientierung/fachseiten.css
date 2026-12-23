@@ -64,3 +64,7 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
  #contentStart #kitchen #kb-filters .foodChoices button{padding-inline:.37rem}
  #kitchen #kb-intro{gap:.65rem}
 }
+
+#contentStart #dishFlow{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+#contentStart #dishFlow a{display:inline-flex;align-items:center;min-height:var(--food-hit);white-space:normal}
+#contentStart #dishFlow a:first-child:not(:only-child){font-weight:680}

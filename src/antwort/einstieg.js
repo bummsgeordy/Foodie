@@ -24,7 +24,7 @@
  step($('stages'),'visualisierungen/phasen','Die einzelnen Phasen vergleichen','Anbau, Tierhaltung, Verarbeitung und Transport');
  step($('ecoPlot'),'umwelt/ecoInputs','Zwei Portionen gegenüberstellen','Mengen ändern und fünf Umweltwerte prüfen');
  step($('seasonView'),'einstieg/kapitel/alltag/einkaufen','Den Einkauf planen','Saison, Preise und Packungen einordnen');
- step($('bubble'),'teller','Eigene Mahlzeit zusammenstellen','Wie verändern Zutaten Preis und Nährwerte?');
+ step($('bubble'),'tagesplanung','Tagesplanung','Eigene Mahlzeit zusammenstellen und Portionspreis prüfen');
  const bill=$('fxBill');
  step(bill,'preiswert','Ein Tagesbudget ausprobieren','Frühstück, Mittagessen und Abendessen zusammenstellen');
  // Verweise beim Tausch folgen der tatsächlich gewählten Zutat.
