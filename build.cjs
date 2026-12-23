@@ -169,6 +169,15 @@ async function run(){
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
   copy.querySelectorAll('[hidden],.rememberBox,.prStorage,dialog,script,.foodChoices,.qaSheet,#etTableHint,#kb-skip,#kb-listDay').forEach(n=>n.remove());
   for(const e of copy.querySelectorAll('select'))e.replaceWith(' '+(e.options[e.selectedIndex]?.textContent||'')+' ');
+  // Die Tageswerte samt Balken sind auch ohne die Auswahlfunktion lesbar.
+  const proteinTitle=copy.querySelector('#prChoiceTitle');
+  if(proteinTitle)proteinTitle.textContent='Eiweiß pro Tag im Vergleich';
+  for(const button of copy.querySelectorAll('[data-protein-basis]')){
+   const row=document.createElement('div');
+   row.className=button.className;
+   row.append(...button.childNodes);
+   button.replaceWith(row);
+  }
   for(const button of copy.querySelectorAll('#profiles button')){
    const tag=document.createElement('span');
    tag.textContent=button.textContent;

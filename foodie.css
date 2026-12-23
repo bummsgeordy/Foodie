@@ -2805,13 +2805,17 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbPortionShare{display:block;color:#365853;font-weight:450;font-size:.92rem;line-height:1.55}
 #kitchen .kbPortionShare a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-#kitchen .kbAuthor{display:block;width:100%;margin-top:7px;text-align:left}
-#kitchen .kbAuthor .kbDayBar{background:#e8dfd3}
-#kitchen .kbAuthor .kbDayBar>*{background:#995729}
-#kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b{color:#7a431d;line-height:1.35}
+#kitchen .kbProteinCompare{display:block;width:100%;margin-top:7px;text-align:left}
+#kitchen .kbDayBar.kbAuthorBar{background:#e8dfd3}
+#kitchen .kbDayBar.kbAuthorBar>*{background:#995729}
+#kitchen .kbProteinCompare .kbDayAmounts{line-height:1.35;color:var(--green)}
+#kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b,
+#kitchen .kbAuthorBar + .kbDayAmounts b,#kitchen .kbAuthorBar + .status,
+#kitchen .kbListShare:has(>.kbAuthorBar)>b{color:#7a431d}
+#kitchen .kbProteinCompare .kbDayBar,#kitchen #kb-goal #kb-result .kbProteinCompare .kbDayBar{height:5px}
 #kitchen .kbAuthorNote{display:block;margin-top:4px}
-#kitchen .kbListShare .kbAuthor{margin-top:0}
-#kitchen .kbListShare .kbAuthor .kbDayBar{margin-top:2px}
+#kitchen .kbListShare .kbProteinCompare{margin-top:0}
+#kitchen .kbListShare .kbProteinCompare .kbDayBar{margin-top:2px}
 
 #kitchen #kb-choices{padding-bottom:1rem}
 #kitchen #kb-choices h2{font-size:1.04rem;line-height:1.35;margin:0 0 .6rem;letter-spacing:-.02em}
@@ -3310,6 +3314,21 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #contentStart #bedarf .prMeal button.link.prOtherMeal:is(:hover,:focus-visible){background:#f6eadf}
 @media(max-width:380px){#contentStart #bedarf .prMeal button.link{width:100%}}
 #dayTarget .mealAuthor{border-left:3px solid #995729;padding-left:.8rem;color:#76421b;font-size:.95rem}
+
+#dayTarget .mealAuthor.mealDge{border-color:#398372;color:#11594e}
+#bedarf #prChoiceTitle{display:block;color:#193e37;font-size:1rem;margin-bottom:8px}
+#contentStart #bedarf button.prScaleRow{display:grid;grid-template-columns:16px minmax(0,1fr) max-content;align-items:center;width:100%;margin:0 0 8px;padding:9px 10px;gap:6px 9px;border:1px solid #bfceca;border-radius:10px;color:#11594e;background:#fff;white-space:normal;text-align:left;line-height:1.35;font-size:.95rem;font-weight:600;cursor:pointer}
+#contentStart #bedarf button.prScaleRow.prAuthor{color:#804417}
+#contentStart #bedarf button.prScaleRow::before{content:'';box-sizing:border-box;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;background:white}
+#contentStart #bedarf button.prScaleRow i{grid-column:2/-1}
+#contentStart #bedarf button.prScaleRow[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:#f0f8f5}
+#contentStart #bedarf button.prAuthor[aria-pressed=true]{background:#fff8ef}
+#contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 3px #fff}
+#contentStart #bedarf button.prScaleRow:hover{border-color:currentColor}
+#contentStart #bedarf button.prScaleRow:focus-visible{outline:3px solid #2369a2;outline-offset:2px}
+#bedarf .prScaleRow .prRate{white-space:nowrap}
+#bedarf #prHealth{margin:10px 0 5px}
+@media(forced-colors:active){#contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{border:6px solid ButtonText}}
 /* Gleiche Bedienung für direkt sichtbare Beispiele und deren Varianten. */
 #contentStart :is(#wdMeals,#wdOtherPairs,#wdFiberSize,.vxChoices,.vxSaltEdit) button{
  display:block;min-width:0;min-height:44px;padding:7px 8px;margin:0;

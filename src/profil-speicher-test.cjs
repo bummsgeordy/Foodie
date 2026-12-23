@@ -7,9 +7,13 @@ const paths=require('../wege.json'),recipe=require('./kueche/adressen.json').ses
 const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8');
 const base='https://'+read('CNAME').trim()+'/',script=read('foodie.js');
 const key='foodie.bedarf.v1';
-const example={fxAge:'40',fxHeight:'175',fxMass:'70',fxSex:'0',fxActivity:'0',fxTraining:'0',fxGoal:'0'};
+const example={fxAge:'40',fxHeight:'175',fxMass:'70',fxSex:'0',fxActivity:'0',fxTraining:'0',fxGoal:'0',fxProteinBasis:'dge'};
 const first={...example,fxHeight:'180',fxMass:'80'};
+const legacy=JSON.stringify({...first,fxProteinBasis:undefined});
+const author={...first,fxProteinBasis:'author'};
 const training={...first,fxAge:'38',fxSex:'1',fxActivity:'2',fxTraining:'1',fxGoal:'2'};
+const invalidChoices=[...['','DGE','other',null,1,['author']].map(fxProteinBasis=>({...first,fxProteinBasis})),
+ {...training,fxProteinBasis:'author'}].map(value=>JSON.stringify(value));
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 async function open(url,stored,check,blocked=false){
@@ -52,7 +56,19 @@ async function open(url,stored,check,blocked=false){
    for(const name of ['input','change'])picker.dispatchEvent(new w.Event(name,{bubbles:true}));
    await settle();
   };
-  await check({w,$,store,writes,fields,input,sendFile});
+  const exportFile=async()=>{
+   let blob,download;
+   w.URL.createObjectURL=value=>{blob=value;return 'blob:lokal'};
+   w.URL.revokeObjectURL=()=>{};
+   w.HTMLAnchorElement.prototype.click=function(){download=this};
+   $('dayExport').click();
+   assert.equal(download.download,'foodie-bedarf.json');
+   assert.equal(download.href,'blob:lokal');
+   assert.equal(blob.type,'application/json');
+   return blob.text();
+  };
+  const choose=basis=>w.document.querySelector('[data-protein-basis="'+basis+'"]').click();
+  await check({w,$,store,writes,fields,input,sendFile,exportFile,choose});
   await settle();
   assert.equal(store.getItem('test.einkauf'),'bleibt');
   assert.equal(w.location.href,base+url,'Persönliche Angaben gehören in keine URL');
@@ -93,6 +109,57 @@ async function open(url,stored,check,blocked=false){
  await open(recipe,saved,({$})=>{
   assert.match($('kb-overview').textContent,/23 % Energie.*49 % Eiweiß/);
  });
+ // Das Beispielgewicht bleibt als Beispiel erkennbar, auch nach Neuladen.
+ await open(paths.vergleich,JSON.stringify({...example,fxProteinBasis:'author'}),({w,$})=>{
+  assert(w.foodieDay.get().example);
+  assert.equal($('target').value,'28');
+  assert.equal($('dailyP').value,'84');
+  assert(!$('dayReset').hidden);
+ });
+ // Nur die Eiweißwahl ändern, das alte Profil erst auf ausdrücklichen Wunsch ersetzen.
+ const preferred=await open(paths.bedarf,legacy,({w,$,fields,writes,store,choose})=>{
+  assert.deepEqual(fields(),first);
+  assert.equal(w.foodieDay.get().lo,64);
+  choose('author');
+  assert.deepEqual(fields(),author);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert.equal(w.foodieDay.get().kcal,2480);
+  assert.equal(store.getItem(key),legacy);
+  assert.deepEqual(writes,[]);
+  $('daySave').click();
+  assert.deepEqual(JSON.parse(store.getItem(key)),author);
+  choose('dge');
+  assert.equal(w.foodieDay.get().lo,64);
+  $('dayRestore').click();
+  assert.equal(w.foodieDay.get().lo,96);
+  $('dayReset').click();
+  assert.deepEqual(fields(),example);
+  assert.equal(w.foodieDay.get().lo,56);
+  assert.deepEqual(writes,[key]);
+ });
+ await open(recipe,preferred,({w,$,fields})=>{
+  assert.deepEqual(fields(),author);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert.match($('kb-overview').textContent,/23 % Energie.*33 % Eiweiß/);
+ });
+ await open(paths.einstieg,preferred,({w,$})=>{
+  assert.equal($('dailyP').value,'96');
+  assert(w.addPlanRecipe('sesam'));
+  const ui=$('orientation').shadowRoot;
+  assert.equal(ui.getElementById('planProtein').parentNode.querySelector('strong').textContent,'33 %');
+ });
+ await open(paths.bedarf,preferred,async({w,$,fields,writes,store,sendFile,exportFile})=>{
+  const file=await exportFile();
+  assert.deepEqual(JSON.parse(file),author);
+  await sendFile(legacy);
+  assert.deepEqual(fields(),first);
+  assert.equal(w.foodieDay.get().lo,64);
+  await sendFile(file);
+  assert.deepEqual(fields(),author);
+  assert.equal(w.foodieDay.get().lo,96);
+  assert.equal(store.getItem(key),preferred);
+  assert.deepEqual(writes,[]);
+ });
  const changed=await open(paths.bedarf,saved,({$,input,store,writes})=>{
   input('fxAge',training.fxAge);
   for(const id of ['fxSex','fxActivity','fxTraining','fxGoal']){
@@ -115,7 +182,7 @@ async function open(url,stored,check,blocked=false){
   assert.deepEqual(fields(),training);
   assert.equal(w.foodieDay.get().lo,96);
  });
- for(const raw of [removed,'{',JSON.stringify({...first,fxActivity:'99'}),JSON.stringify({...first,fxMass:'40'})]){
+ for(const raw of [removed,'{',...invalidChoices,JSON.stringify({...first,fxActivity:'99'}),JSON.stringify({...first,fxMass:'40'})]){
   await open(paths.bedarf,raw,({w,fields})=>{
    assert.deepEqual(fields(),example);
    assert(w.foodieDay.get().example);
@@ -154,20 +221,12 @@ async function open(url,stored,check,blocked=false){
   $('dayForget').click();
   assert($('dayRestore').hidden);
  });
- // Exportiert werden die aktuellen sieben Eingaben, auch wenn im Browser
+ // Exportiert wird das aktuelle Formular, auch wenn im Browser
  // etwas anderes gespeichert ist. Datei und Browserkopie bleiben getrennt.
  let exported;
- await open(paths.bedarf,saved,async({w,$,fields,sendFile,store,writes,input})=>{
-  let blob,download;
-  w.URL.createObjectURL=value=>{blob=value;return 'blob:lokal'};
-  w.URL.revokeObjectURL=()=>{};
-  w.HTMLAnchorElement.prototype.click=function(){download=this};
-  for(const [id,value] of Object.entries(training))input(id,value);
-  $('dayExport').click();
-  assert.equal(download.download,'foodie-bedarf.json');
-  assert.equal(download.href,'blob:lokal');
-  assert.equal(blob.type,'application/json');
-  exported=await blob.text();
+ await open(paths.bedarf,saved,async({w,$,fields,sendFile,exportFile,store,writes,input})=>{
+  for(const [id,value] of Object.entries(training))if(id!=='fxProteinBasis')input(id,value);
+  exported=await exportFile();
   assert.deepEqual(JSON.parse(exported),training);
   $('dayReset').click();
   assert.deepEqual(fields(),example);
@@ -208,7 +267,7 @@ async function open(url,stored,check,blocked=false){
  await open(paths.bedarf,saved,async({w,$,input,sendFile,fields,store,writes})=>{
   input('dailyP',88);
   const old=w.foodieDay.revision();
-  for(const raw of ['','{','[]','null',exported.repeat(50),...[
+  for(const raw of ['','{','[]','null',exported.repeat(50),...invalidChoices,...[
    {...training,fxAge:undefined},{...training,fxAge:42},{...training,fxRisk:false},
    {...training,fxMass:'80.12'},{...training,fxAge:'12'},{...training,fxGoal:'99'},
    {...first,fxMass:'40'},{...first,fxGoal:'3'}
@@ -233,5 +292,5 @@ async function open(url,stored,check,blocked=false){
   assert.equal($('fxMass').value,'75');
   assert.deepEqual(writes,[]);
  });
- console.log('OK · Profil, Browserkopie, Datei lokal speichern und laden, Eingabeschutz und Speicherfehler');
+ console.log('OK · Profil mit Eiweißwahl, alte Browserkopien und Dateien, Rezepte, Tagesplan, Eingabeschutz und Speicherfehler');
 })().catch(err=>{console.error(err);process.exitCode=1});

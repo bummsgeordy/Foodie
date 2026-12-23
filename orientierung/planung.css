@@ -117,3 +117,7 @@
 .planAuthor span,.planAuthor strong{color:#7a431d}
 .planAuthor i{background:linear-gradient(to right,#995729 var(--authorShare),#e8dfd3 var(--authorShare))}
 .planAuthor a{font-size:.875rem;line-height:1.4;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em}
+.planMetric.usesAuthor strong{color:#7a431d}
+.planMetric.usesAuthor i{background:linear-gradient(to right,#995729 var(--planLow),#e8dfd3 var(--planLow))}
+.planAuthor.usesDge span,.planAuthor.usesDge strong{color:var(--green)}
+.planAuthor.usesDge i{background:linear-gradient(to right,#398372 var(--authorShare),#d4e4dd var(--authorShare))}

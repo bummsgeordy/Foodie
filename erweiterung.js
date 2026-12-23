@@ -486,20 +486,24 @@ function compareProtein(w,age){
   <p class="fine">${link(external.protein[1],'DGE')} · ${link(external.efsa[1],'EFSA')} · ${link(external.us[1],'USA, S. 3')} · ${link(external.position[1],'Einordnung der DGE')}</p></section>`;
 }
 function proteinComparison(){
- const {lo,author}=window.foodieDay.get();
- if(!author)return '';
+ const {choice,dge,author}=window.foodieDay.get();
+ if(!choice)return '';
  // Ein gemeinsamer Nullpunkt und Maßstab für Gramm pro Tag.
- const row=(name,total,cls)=>`<div class="prScaleRow ${cls}">
-   <span>${name}</span><b>${total} g</b>
-   <i aria-hidden="true"><span style="width:${100*total/author}%"></span></i></div>`;
- return `<div class="prDailyCompare" role="group" aria-label="Eiweiß in Gramm pro Tag">
-  ${row('DGE-Empfehlung · 0,8 g/kg',lo,'')}
-  ${row('Richtwert des Autors · 1,2 g/kg',author,'prAuthor')}
+ const row=(id,name,rate,total)=>`<button type="button" class="prScaleRow${id==='author'?' prAuthor':''}" data-protein-basis="${id}" aria-pressed="${choice===id}" aria-describedby="prHealth">
+   <span>${name} · <span class="prRate">${rate} g/kg</span></span> <b>${total} g</b>
+   <i aria-hidden="true"><span style="width:${100*total/author}%"></span></i></button>`;
+ return `<div class="prDailyCompare" role="group" aria-labelledby="prChoiceTitle">
+  <strong id="prChoiceTitle">Eiweißziel für den Tag wählen</strong>
+  ${row('dge','DGE-Empfehlung','0,8',dge)}
+  ${row('author','Richtwert des Autors','1,2',author)}
+  <small id="prHealth"><b>Nur für gesunde Erwachsene von 19 bis 64 Jahren mit Normalgewicht.</b> Bei Erkrankungen können andere Empfehlungen gelten. Kläre deinen Bedarf besonders bei fortgeschrittener Nierenschwäche mit deinem Behandlungsteam.</small>
   <small>Ich plane für mich mit dem unteren Wert der US-Leitlinien. ${window.foodieDay.atlasLink}</small>
  </div>`;
 }
 function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
- const {author}=window.foodieDay.get();
+ const {choice}=window.foodieDay.get();
+ const other=window.foodieDay.proteinPlan();
+ const authorChosen=choice==='author';
  const sportHint=sport===1?'Das Training kommt noch dazu. Bei mehr als fünf Stunden entscheidet auch die Intensität. Foodie schätzt hier nur den Alltag ohne Training.':
   sport===2?'Für vier bis fünf Sporteinheiten von 30 bis 60 Minuten pro Woche kommen 0,3 PAL-Punkte dazu.':'Bei deiner Auswahl ist Sport nicht gesondert eingerechnet.';
  return `<div class="prReadout"><div class="prPair">
@@ -507,15 +511,15 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
   ${energyAnswer(energy)}</div>
   <div class="prCarry">
    ${proteinComparison()}
-   <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · ${author?'Die DGE-Empfehlung und der Energiewert':'Diese Werte'} gelten automatisch für <a href="#kochbuch">Rezepte</a>, deinen <a href="#einstieg/kapitel/alltag/planen">Tagesplan</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
+   <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · ${choice?'Deine Auswahl und der Energiewert':'Diese Werte'} gelten automatisch für <a href="#kochbuch">Rezepte</a>, deinen <a href="#einstieg/kapitel/alltag/planen">Tagesplan</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
    <small>${energy.scope==='Alltag ohne Training'?'Der Energieverbrauch fürs Training ist hier noch offen. ':''}Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
    ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
   </div>
 
   ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
-   <span>Bei drei gleichen Anteilen wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>${author?' nach DGE und <b>'+Math.round(author/3)+' g</b> nach meinem Richtwert':''}. Du kannst die Mengen auch anders verteilen.</span>
+   <span>Bei drei gleichen Anteilen wären das rund <b>${Math.round(lo/3)} g Eiweiß je Mahlzeit</b>${other?(authorChosen?' nach meinem Richtwert':' nach DGE')+' und <b>'+Math.round(other.lo/3)+' g</b>'+(authorChosen?' nach DGE':' nach meinem Richtwert'):''}. Du kannst die Mengen auch anders verteilen.</span>
    <button type="button" class="link" data-meal-protein="${Math.round(lo/3)}">Was liefert ${Math.round(lo/3)} g Eiweiß? →</button>
-   ${author?`<button type="button" class="link prOtherMeal" data-meal-protein="${Math.round(author/3)}">Und ${Math.round(author/3)} g? →</button>`:''}
+   ${other?`<button type="button" class="link prOtherMeal" data-meal-protein="${Math.round(other.lo/3)}">Und ${Math.round(other.lo/3)} g? →</button>`:''}
   </div>`:''}
   <div class="prInterpret"><p>${insight}</p>
   <p class="fine">Der Aktivitätsfaktor (PAL) erfasst, wie viel du dich bewegst. ${sportHint} Die Schätzung beschreibt deinen Verbrauch und enthält keinen Abzug zum Abnehmen.</p>
@@ -562,15 +566,16 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
    </select></label>
    ${optsFx('fxActivity','Alltagsaktivität ohne Sport',prActivities.map(([title])=>title))}
   </div>
-  <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
+  <label class="fxRisk"><input type="checkbox" id="fxRisk"> Nierenkrankheit, andere Erkrankung mit Einfluss auf den Bedarf, Schwangerschaft, Stillzeit, Essstörung, ungewollter Gewichtsverlust oder medizinische Ernährungsvorgabe</label>
   <div class="prStorage">
+   <input type="hidden" id="fxProteinBasis" value="dge">
    <div class="prActions">
     <button type="button" id="daySave" aria-describedby="dayStorageNote">Auf diesem Gerät speichern</button>
     <button type="button" class="link" id="dayRestore" hidden>Gespeicherte Angaben laden</button>
     <button type="button" class="link" id="dayForget" hidden>Gespeicherte Angaben löschen</button>
    </div>
    <small id="dayStorageStatus" role="status"></small>
-   <small id="dayStorageNote">Wer diesen Browser mit dir nutzt, kann die gespeicherten Angaben und dein Ziel sehen.</small>
+   <small id="dayStorageNote">Deine Eiweißwahl gehört zum Profil. Wer diesen Browser mit dir nutzt, kann die gespeicherten Angaben sehen.</small>
    <button type="button" class="link" id="dayReset" hidden>Zum Beispielprofil zurückkehren</button>
    <div class="prFiles">
     <strong>Profil als Datei sichern oder laden</strong>
@@ -598,16 +603,17 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   $('prExample').innerHTML=`<b>15 % von ${F(kcal,0)} kcal ergeben ${fmt(grams)} g Eiweiß.</b> Bei einem festen Beispielgewicht von 70 kg sind das rund ${F(grams/70,2)} g/kg.`;
  }
  const target=$('fxProtein');
+ const preference=$('fxProteinBasis');
  const example=profileInputs.every(field=>field.type==='checkbox'?!field.checked:
   field.tagName==='SELECT'?field.selectedIndex===0:field.valueAsNumber===Number(field.defaultValue));
- if(validate!==true)$('dayReset').hidden=example;
+ if(validate!==true)$('dayReset').hidden=example&&preference.value==='dge';
  const msg=t=>{
   if(validate===true)return false;
   window.foodieDay.set(null);
   profileMemory.update();
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
  };
- if($('fxRisk').checked)return msg('Hier können andere Ziele gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
+ if($('fxRisk').checked)return msg('Bei Erkrankungen, insbesondere bei fortgeschrittener Nierenschwäche, können andere Empfehlungen gelten. Besprich deinen Energie- und Eiweißbedarf mit deinem Behandlungsteam.');
  const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
  if(![a,cm,w].every(Number.isFinite))return msg('Prüfe Alter, Größe und Gewicht. Dieses Beispiel ist für Erwachsene ab 19 Jahren gedacht.');
  // Den Optionswert lesen. Beim Training lautet die Reihenfolge 0, 2, 1.
@@ -636,20 +642,30 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Schätze deinen Tagesbe
   lo=hi=Materia.protein(ref,a).dge;
   coef=F(Materia.protein(1,a).dge,1);
  }
- if(validate===true)return true;
- const basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
- const caption=`${basis==='DGE'?'DGE-Empfehlung':basis} · ${coef} g/kg × ${fmt(ref)} kg`;
+ let basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
+ // Die Wahl gilt nur im regulären Vergleich. Gespeicherte Kombinationen
+ // vor dem Anwenden prüfen, ohne das laufende Profil zu verändern.
+ const eligible=basis==='DGE'&&bmi<25;
+ if(validate===true)return preference.value==='dge'||(eligible&&preference.value==='author');
+ if(!eligible||preference.value!=='author')preference.value='dge';
+ const choice=eligible?preference.value:null;
+ const dge=eligible?Math.round(lo):null,author=eligible?Math.round(1.2*w):null;
+ if(choice==='author'){
+  basis='Autor · 1,2 g/kg';
+  lo=hi=author;
+  how='Du planst mit meinem persönlichen Richtwert. Die DGE empfiehlt in diesem Beispiel '+dge+' g täglich. Ein höherer Wert bietet nicht allen einen Vorteil.';
+ }
+ const caption=choice==='author'?`${basis} × ${fmt(ref)} kg`:`${basis==='DGE'?'DGE-Empfehlung':basis} · ${coef} g/kg × ${fmt(ref)} kg`;
  const insight=how+(goal===3||goal===1?' Sportbereiche werden nicht dazuaddiert.':'');
  // Dieselben gerundeten Tageswerte, die auf dem Rechner stehen. Bereiche bleiben Bereiche.
- // Dieselbe Zielgruppe wie im Nährstoffatlas, keine Übertragung auf Sonderfälle.
- const author=basis==='DGE'&&bmi<25?Math.round(1.2*w):null;
- window.foodieDay.set({example,author,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
+ window.foodieDay.set({example,choice,dge,author,kcal:energy.kcal,lo:Math.round(lo),hi:Math.round(hi),basis,scope:energy.scope,foodie:!!energy.foodie});
  profileMemory.update();
  target.innerHTML=proteinBoard({w,age:a,sport,lo,hi,caption,insight,normal:bmi<25,energy});
 });
-const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input:not([type="file"]),.proteinCalc select')];
+const profileInputs=[...$('bedarf').querySelectorAll('.proteinCalc input:not([type="file"]):not([type="hidden"]),.proteinCalc select')];
 const profileMemory=initProfileMemory(renderers.bedarf);
 function resetProfile(){
+ $('fxProteinBasis').value='dge';
  for(const field of profileInputs){
   if(field.type==='checkbox')field.checked=false;
   else if(field.tagName==='SELECT')field.selectedIndex=0;
@@ -664,14 +680,22 @@ $('dayReset').onclick=()=>{
 };
 // Auch beim Einstieg direkt ins Rezept die gespeicherten Angaben mit den
 // heutigen Regeln prüfen. Bei unzulässigen Kombinationen das Beispiel laden.
-renderers.bedarf();
-if(profileMemory.hasProfile()&&!window.foodieDay.get().valid){
+if(profileMemory.hasProfile()&&!renderers.bedarf(true)){
  profileMemory.damaged();
  resetProfile();
-}
+}else renderers.bedarf();
 // Der Vergleich bleibt für frei gewählte Beispielmengen nutzbar.
 // Weder das Tagesergebnis noch die Eingaben gehören in den Link.
 $('fxProtein').addEventListener('click',event=>{
+ const choice=event.target.closest('[data-protein-basis]');
+ if(choice){
+  const value=choice.dataset.proteinBasis,field=$('fxProteinBasis');
+  if(value===field.value||!['dge','author'].includes(value))return;
+  field.value=value;
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+  $('fxProtein').querySelector(`[data-protein-basis="${value}"]`)?.focus({preventScroll:true});
+  return;
+ }
  const button=event.target.closest('[data-meal-protein]');
  if(!button)return;
  $('domain').value='auto';

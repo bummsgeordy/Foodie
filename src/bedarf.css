@@ -129,3 +129,18 @@
 #contentStart #bedarf .prMeal button.link.prOtherMeal:is(:hover,:focus-visible){background:#f6eadf}
 @media(max-width:380px){#contentStart #bedarf .prMeal button.link{width:100%}}
 #dayTarget .mealAuthor{border-left:3px solid #995729;padding-left:.8rem;color:#76421b;font-size:.95rem}
+
+#dayTarget .mealAuthor.mealDge{border-color:#398372;color:#11594e}
+#bedarf #prChoiceTitle{display:block;color:#193e37;font-size:1rem;margin-bottom:8px}
+#contentStart #bedarf button.prScaleRow{display:grid;grid-template-columns:16px minmax(0,1fr) max-content;align-items:center;width:100%;margin:0 0 8px;padding:9px 10px;gap:6px 9px;border:1px solid #bfceca;border-radius:10px;color:#11594e;background:#fff;white-space:normal;text-align:left;line-height:1.35;font-size:.95rem;font-weight:600;cursor:pointer}
+#contentStart #bedarf button.prScaleRow.prAuthor{color:#804417}
+#contentStart #bedarf button.prScaleRow::before{content:'';box-sizing:border-box;width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;background:white}
+#contentStart #bedarf button.prScaleRow i{grid-column:2/-1}
+#contentStart #bedarf button.prScaleRow[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor;background:#f0f8f5}
+#contentStart #bedarf button.prAuthor[aria-pressed=true]{background:#fff8ef}
+#contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 3px #fff}
+#contentStart #bedarf button.prScaleRow:hover{border-color:currentColor}
+#contentStart #bedarf button.prScaleRow:focus-visible{outline:3px solid #2369a2;outline-offset:2px}
+#bedarf .prScaleRow .prRate{white-space:nowrap}
+#bedarf #prHealth{margin:10px 0 5px}
+@media(forced-colors:active){#contentStart #bedarf button.prScaleRow[aria-pressed=true]::before{border:6px solid ButtonText}}

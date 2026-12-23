@@ -1,9 +1,9 @@
 // Vom Einkaufsprofil unabhängig. Nur der Speicherknopf schreibt in den Browser.
-// Browser und Datei enthalten dieselben sieben Eingaben, keine Ergebnisse und
+// Browser und Datei enthalten sieben Eingaben und die Eiweißwahl, keine Ergebnisse und
 // keine medizinische Kontrollfrage. Die Berechnung verwendet die aktuellen Regeln.
 function initProfileMemory(recalculate){
  const key='foodie.bedarf.v1',maxSize=4096;
- const fields=['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining','fxGoal'].map(id=>$(id));
+ const fields=['fxAge','fxHeight','fxMass','fxSex','fxActivity','fxTraining','fxGoal','fxProteinBasis'].map(id=>$(id));
  const save=$('daySave'),restore=$('dayRestore'),forget=$('dayForget'),status=$('dayStorageStatus');
  const download=$('dayExport'),choose=$('dayImport'),picker=$('dayFile'),feedback=$('dayFileStatus');
  const risk=$('fxRisk');
@@ -14,7 +14,11 @@ function initProfileMemory(recalculate){
   if(!raw||raw.length>maxSize)return null;
   let values;
   try{values=JSON.parse(raw)}catch{return null}
-  if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length!==fields.length)return null;
+  if(!values||typeof values!=='object'||Array.isArray(values))return null;
+  // Ältere Profile behalten ihre bisherigen Tageswerte. Die Ergänzung gilt
+  // zunächst nur im Speicher. Versteckte Felder haben keine HTML-Validierung.
+  if(!Object.hasOwn(values,'fxProteinBasis'))values.fxProteinBasis='dge';
+  if(Object.keys(values).length!==fields.length||!['dge','author'].includes(values.fxProteinBasis))return null;
   for(const field of fields){
    if(!Object.hasOwn(values,field.id))return null;
    const value=values[field.id];

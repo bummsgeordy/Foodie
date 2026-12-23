@@ -137,7 +137,8 @@
   const grams=one?String(d.lo):d.lo+'–'+d.hi;
   $('qaDayHeading').textContent=one&&n===example?'Warum starten wir mit '+n+' g?':'Wie passt die Menge zum Tag?';
   $('qaDayContext').textContent=!d.valid?'Für diese Angaben bleibt der Bedarf offen. Hier kannst du frei gewählte Mengen vergleichen.':
-   d.author&&n===Math.round(d.author/3)?'Ein Drittel von '+d.author+' g am Tag, dem persönlichen Richtwert des Autors (1,2 g/kg). Die DGE empfiehlt im selben Beispiel '+grams+' g pro Tag.':
+   d.author&&n===Math.round(d.author/3)?'Ein Drittel von '+d.author+' g am Tag, dem persönlichen Richtwert des Autors (1,2 g/kg). Die DGE empfiehlt im selben Beispiel '+d.dge+' g pro Tag.':
+   d.choice==='author'&&n===Math.round(d.dge/3)?'Ein Drittel der DGE-Empfehlung von '+d.dge+' g pro Tag, gerundet. Für deinen Tagesplan hast du den Richtwert des Autors von '+d.author+' g gewählt.':
    (d.example?'Beispielprofil':'Deine Berechnung')+' · '+grams+' g Eiweiß pro Tag ('+d.basis+'). '+
    (one?'Bei drei gleich großen Anteilen wären das rund '+example+' g pro Mahlzeit. Die Aufteilung ist frei wählbar.':
    'Der Rechner gibt eine Spanne an. Wähle die Menge für den Vergleich selbst.');
@@ -153,7 +154,7 @@
  }
  window.addEventListener('foodie-day',()=>{useDayTarget();compare()});
  // Die Eingaben wurden vor dem Aufbau des Vergleichs wiederhergestellt.
- if(!window.foodieDay.get().example)useDayTarget();
+ if(!window.foodieDay.get().example||window.foodieDay.get().choice==='author')useDayTarget();
  const row=(food,name,cells)=>`<tr><th scope="row"><span>${thumb(food)}${name}</span></th>${cells.map(text=>'<td>'+text+'</td>').join('')}</tr>`;
  const table=(labels,rows)=>`<table><thead><tr>${labels.map(name=>'<th scope="col">'+name+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
  window.answerProtein=(shown,t)=>{

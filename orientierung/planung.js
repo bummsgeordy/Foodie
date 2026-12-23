@@ -66,11 +66,15 @@ function initPlanung(){
   const percent=complete?window.foodieDay.percent(sum,ref):'';
   if(key==='protein'){
    const alternative=window.foodieDay.proteinPlan(),panel=$('planAuthor');
+   const personal=day?.choice==='author';
+   row.classList.toggle('usesAuthor',personal);
+   panel.classList.toggle('usesDge',personal);
    panel.hidden=!complete||!alternative;
    if(!panel.hidden){
+    panel.querySelector('span').textContent=personal?'Eiweiß · DGE-Empfehlung':'Eiweiß · Richtwert des Autors';
     panel.querySelector('strong').textContent=window.foodieDay.percent(sum,alternative);
     panel.querySelector('i').style.setProperty('--authorShare',Math.min(100,100*sum/alternative.lo)+'%');
-    panel.querySelector('small').textContent='von '+display(alternative.lo,key)+' · 1,2 g/kg nach US-Leitlinien';
+    panel.querySelector('small').textContent='von '+display(alternative.lo,key)+(personal?' · 0,8 g/kg':' · 1,2 g/kg nach US-Leitlinien');
    }
   }
   share.textContent=percent;

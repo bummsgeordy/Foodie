@@ -25,23 +25,31 @@ function referenceText(k,g){
  const prefix=g.kind==='min'?'mind. ':g.kind==='max'?'max. ':'';
  return prefix+(g.lo===g.hi?label(g.lo,k,false):fmt(g.lo)+'–'+fmt(g.hi)+' '+unit);
 }
-function dayBar(value,g){
+function dayBar(value,g,basis){
+ const tone=basis==='author'?' kbAuthorBar':'';
  // Das hellere Ende zeigt die Spanne bei einem Referenzbereich.
  const width=n=>Math.min(100,Math.max(0,100*value/n));
  if(!hasRef(g)||!Number.isFinite(value))return '';
- return `<span class="kbDayBar" aria-hidden="true"><i style="width:${width(g.lo)}%"></i><b style="width:${width(g.hi)}%"></b></span>`;
+ return `<span class="kbDayBar${tone}" aria-hidden="true"><i style="width:${width(g.lo)}%"></i><b style="width:${width(g.hi)}%"></b></span>`;
+}
+function targetBar(k,value,g){
+ const basis=k==='protein'&&g.example!==false?day.get().choice:null;
+ return dayBar(value,g,basis);
 }
 function calculatorLink(){
  const state=day.get();
  const source=!state.valid?'Eingaben prüfen':state.example?'Beispiel ändern':'Eingaben ändern';
  return `<a href="${safe(urlOf('#bedarf').href)}">Bedarfsrechner · ${source}</a>`;
 }
-// Derselbe Eiweißgehalt, einmal nach DGE und einmal nach Einordnung des Autors.
-// Diese Alternative verändert weder die Rezeptziele noch deren Status.
-function authorShare(value,goal){
+// Der zweite Balken zeigt nur die jeweils andere Bezugsgröße.
+function proteinComparison(value,goal){
  const ref=day.proteinPlan();
  if(!ref||!goal.example||!goal.day||!Number.isFinite(value))return '';
- return `<span class="kbAuthor">${dayBar(value,ref)}<span class="kbDayAmounts"><span>Autor · ${ref.lo} g bei 1,2 g/kg</span><b>${safe(ratio(value,ref))}</b></span></span>`;
+ const basis=day.get().choice==='author'?'dge':'author';
+ return `<span class="kbProteinCompare ${basis==='dge'?'kbDGE':'kbAuthor'}">
+  ${dayBar(value,ref,basis)}
+  <span class="kbDayAmounts"><span>${safe(ref.source)} · ${safe(referenceText('protein',ref))}</span><b>${safe(ratio(value,ref))}</b></span>
+ </span>`;
 }
 function dayBasis(proteinVisible=false){
  const state=day.get();
@@ -50,8 +58,9 @@ function dayBasis(proteinVisible=false){
  const source=own?'Eigene Ziele haben Vorrang. Neue Eingaben im Rechner aktualisieren Energie, Eiweiß und gesättigte Fette. ':
   state.valid?'Energie und Eiweiß beziehen sich auf '+base+'. ':'Energie und Eiweiß bleiben offen. ';
  const scope=state.scope==='Alltag ohne Training'?'Die Energieschätzung gilt für den Alltag ohne Training. ':'';
- const showAuthor=proteinVisible&&day.proteinPlan()&&goals.protein.example;
- const note=showAuthor?'Der zweite Eiweißbalken zeigt meinen persönlichen Richtwert als Autor. Er entspricht dem unteren Wert der US-Leitlinien. '+day.atlasLink:'';
+ const showComparison=proteinVisible&&day.proteinPlan()&&goals.protein.example;
+ const primary=state.choice==='author'?'der Richtwert des Autors (1,2 g/kg)':'die DGE-Empfehlung';
+ const note=showComparison?'Für Eiweiß gilt '+primary+'. Der zweite Balken dient zum Vergleich. '+day.atlasLink:'';
  return source+scope+calculatorLink()+(note?'<span class="kbAuthorNote">'+note+'</span>':'');
 }
 function catalogPortion(items){
@@ -59,7 +68,7 @@ function catalogPortion(items){
   const s=summarize(items,k),g=dayTarget(k);
   const pct=s.incomplete?'':ratio(s.value,g);
   const source=g.example===false?' · eigenes Ziel':k==='protein'&&pct?' · '+g.source:'';
-  return `<span class="kbListShare">${rules[k][0]}${safe(source)} <b>${safe(pct||'offen')}</b>${pct?dayBar(s.value,g):''}${k==='protein'&&pct?authorShare(s.value,g):''}</span>`;
+  return `<span class="kbListShare">${rules[k][0]}${safe(source)} <b>${safe(pct||'offen')}</b>${pct?targetBar(k,s.value,g):''}${k==='protein'&&pct?proteinComparison(s.value,g):''}</span>`;
  }).join('');
 }
 function allDayRows(){
@@ -71,9 +80,9 @@ function allDayRows(){
   const note=sum.incomplete?'Angaben fehlen':hasRef(g)?referenceText(k,g)+detail:'Tageswert offen';
   return `<button type="button" data-day-key="${k}">
    <span class="kbDayAmounts"><strong>${rules[k][0]}</strong><b>${safe(sum.display)}</b></span>
-   ${pct?dayBar(sum.value,g):''}
+   ${pct?targetBar(k,sum.value,g):''}
    <span class="kbDayAmounts"><span>${safe(note)}</span><b>${safe(pct)}</b></span>
-   ${k==='protein'&&pct?authorShare(sum.value,g):''}
+   ${k==='protein'&&pct?proteinComparison(sum.value,g):''}
   </button>`;
  }).join('');
  const personal=nutrients.some(k=>!goals[k].day||goals[k].other>0);

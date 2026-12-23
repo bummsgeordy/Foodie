@@ -585,7 +585,7 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 - [ESPEN · Adipositasmedikation, Tabelle und Fußnote (2026)](https://www.espen.org/images/files/ESPEN-Fact-Sheets/ESPEN-Fact-Sheet-Nutritional-risk-OMM.pdf)
 - [Metaanalyse · Protein bei Energiereduktion (2026)](https://pubmed.ncbi.nlm.nih.gov/43119536/)
 - [Metaanalyse · Krafttraining und Abnehmen (2025)](https://pubmed.ncbi.nlm.nih.gov/40909191/)
-- [KDIGO · Nierenkrankheit, Kap. 3.3 (2024)](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf)
+- [KDIGO · Nierenkrankheit, Kap. 3.3 (2024)](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93) · Empfehlung 3.3.1.1 und Praxishinweise. Bei chronischer Nierenkrankheit müssen Stadium, Behandlung und Ernährungszustand berücksichtigt werden. Der Bedarfsrechner gibt dafür kein Therapieziel vor. Geprüft am 23.12.2026.
 - [AWMF · S3-Leitlinie Adipositas](https://register.awmf.org/de/leitlinien/detail/050-001)
 - [Hall et al. · Gewichtsdynamik, Lancet (2011)](https://pubmed.ncbi.nlm.nih.gov/21872751/)
 - [NIH · Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner/)
@@ -605,7 +605,7 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 
 ## Eiweiß im Alltag · ergänzend geprüft am 23. Dezember 2026
 
-Die [DGE-Tabelle mit Fußnoten](https://www.dge.de/wissenschaft/referenzwerte/protein/) nennt für gesunde, normalgewichtige Erwachsene von 19 bis 64 Jahren 0,8 g/kg täglich und ab 65 Jahren einen Schätzwert von 1,0 g/kg. Der zusätzliche Balken bei 1,2 g/kg zeigt die [persönliche Einordnung des Autors](https://naehrstoffatlas.engert.me/#vergleich-protein) am unteren Rand der US-Planungsspanne von 1,2 bis 1,6 g/kg. Die nordamerikanische RDA für Erwachsene liegt weiterhin bei 0,8 g/kg. Laut [Einordnung der DGE](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/) ist ein allgemeiner zusätzlicher Gesundheitsnutzen einer dauerhaft höheren Zufuhr nicht belegt. Bei einer Änderung der Referenzwerte oder Ernährungsleitlinien erneut prüfen.
+Die [DGE-Tabelle mit Fußnoten](https://www.dge.de/wissenschaft/referenzwerte/protein/) nennt für gesunde, normalgewichtige Erwachsene von 19 bis 64 Jahren 0,8 g/kg täglich und ab 65 Jahren einen Schätzwert von 1,0 g/kg. Die wählbare Alternative mit 1,2 g/kg zeigt die [persönliche Einordnung des Autors](https://naehrstoffatlas.engert.me/#vergleich-protein) am unteren Rand der US-Planungsspanne von 1,2 bis 1,6 g/kg. Die nordamerikanische RDA für Erwachsene liegt weiterhin bei 0,8 g/kg. Laut [Einordnung der DGE](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/) ist ein allgemeiner zusätzlicher Gesundheitsnutzen einer dauerhaft höheren Zufuhr nicht belegt. Bei einer Änderung der Referenzwerte oder Ernährungsleitlinien erneut prüfen.
 
 Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DGA.pdf#page=3) nennen ein Planungsziel. Der [deutsche Referenzwert](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-protein-und-unentbehrlichen-aminosaeuren/) enthält bereits einen Zuschlag zum durchschnittlichen Bedarf.
 

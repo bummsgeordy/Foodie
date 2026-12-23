@@ -436,9 +436,9 @@ function drawGoal(){
   $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong> je Portion</div>
   ${daily?`<p class="daily">Heute eingeplant · ${metric==='co2'?label(stat.base,metric,false)+' plus diese Portion · ':label(stat.base)+' + '+label(v)+' = '}<b>${label(stat.total)}</b></p>`:''}
   <div class="ref">${goalText(metric)}</div>
-  ${nutrition?dayBar(stat.total,g):bar(v,metric)}
+  ${nutrition?targetBar(metric,stat.total,g):bar(v,metric)}
   ${nutrition&&!hasRef(g)?'':`<div class="status ${stat.met?'':'over'}">${safe(stat.message)}</div>`}
-  ${metric==='protein'?authorShare(stat.total,g):''}`;
+  ${metric==='protein'?proteinComparison(stat.total,g):''}`;
  }
  drawClimateContext();
  swapPlan=showDay?null:plan();

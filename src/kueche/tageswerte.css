@@ -47,10 +47,14 @@
 #kitchen .kbPortionShare{display:block;color:#365853;font-weight:450;font-size:.92rem;line-height:1.55}
 #kitchen .kbPortionShare a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-#kitchen .kbAuthor{display:block;width:100%;margin-top:7px;text-align:left}
-#kitchen .kbAuthor .kbDayBar{background:#e8dfd3}
-#kitchen .kbAuthor .kbDayBar>*{background:#995729}
-#kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b{color:#7a431d;line-height:1.35}
+#kitchen .kbProteinCompare{display:block;width:100%;margin-top:7px;text-align:left}
+#kitchen .kbDayBar.kbAuthorBar{background:#e8dfd3}
+#kitchen .kbDayBar.kbAuthorBar>*{background:#995729}
+#kitchen .kbProteinCompare .kbDayAmounts{line-height:1.35;color:var(--green)}
+#kitchen .kbAuthor .kbDayAmounts,#kitchen .kbAuthor .kbDayAmounts b,
+#kitchen .kbAuthorBar + .kbDayAmounts b,#kitchen .kbAuthorBar + .status,
+#kitchen .kbListShare:has(>.kbAuthorBar)>b{color:#7a431d}
+#kitchen .kbProteinCompare .kbDayBar,#kitchen #kb-goal #kb-result .kbProteinCompare .kbDayBar{height:5px}
 #kitchen .kbAuthorNote{display:block;margin-top:4px}
-#kitchen .kbListShare .kbAuthor{margin-top:0}
-#kitchen .kbListShare .kbAuthor .kbDayBar{margin-top:2px}
+#kitchen .kbListShare .kbProteinCompare{margin-top:0}
+#kitchen .kbListShare .kbProteinCompare .kbDayBar{margin-top:2px}

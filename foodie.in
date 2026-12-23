@@ -2979,7 +2979,7 @@ function renderMealDay(valid){
  const share=valid?`<p class="dayPair">Die Mahlzeit liefert <strong>${text(sum('e'),{lo:e,hi:e})} der Energie</strong> und <strong>${text(sum('p'),{lo,hi})} des Eiweißes</strong> für den Tag.</p>`:'';
  const plan=api.proteinPlan();
  const comparison=valid&&plan&&!own&&Number.isFinite(sum('p'))?
-  `<p class="mealAuthor">Beim persönlichen Richtwert des Autors von ${plan.lo} g (1,2 g/kg) wären es <strong>${text(sum('p'),plan)}</strong> des Tageswerts. ${api.atlasLink}</p>`:'';
+  `<p class="mealAuthor${d.choice==='author'?' mealDge':''}">${d.choice==='author'?'Bei der DGE-Empfehlung von '+plan.lo+' g (0,8 g/kg)':'Beim persönlichen Richtwert des Autors von '+plan.lo+' g (1,2 g/kg)'} wären es <strong>${text(sum('p'),plan)}</strong> des Tageswerts. ${api.atlasLink}</p>`:'';
  $('daily').innerHTML=share+comparison+`<p>Bei ${F(e,0)} kcal und ${interval(n=>F(n,0))} g Eiweiß am Tag sind das im Mittel <b>${interval(n=>F(100*n/e))} g Eiweiß pro 100 kcal</b> oder ${interval(n=>F(400*n/e))} % der Energie.</p>`+
   (valid?'<p>Deine Mahlzeit enthält '+F(sum('e')?100*sum('p')/sum('e'):null)+' g Eiweiß pro 100 kcal.</p>':'');
 }
