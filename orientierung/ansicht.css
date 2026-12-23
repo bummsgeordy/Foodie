@@ -263,3 +263,17 @@ article[data-view] :is(.lead>div,.tools a>span){min-width:0}
  .dayStart .dayPreview{display:flex;flex-wrap:wrap;gap:1px 9px;align-items:baseline;font-size:1rem}
  .dayStart .dayGo{justify-self:stretch}
 }
+
+#main .atlasTeaser{display:flex;align-items:center;gap:14px;padding:13px 16px;margin:0 0 20px;color:var(--green);background:#edf5f1;border-radius:11px;text-decoration:none}
+#main .atlasTeaser svg{flex:none}
+#main .atlasTeaser strong{font-size:1.04rem;line-height:1.3}
+#main .atlasTeaser small{display:block;color:var(--body);font-size:.92rem;line-height:1.4;margin-top:3px}
+#main .atlasTeaser b{margin-left:auto;font-size:1.3rem}
+#main .atlasTeaser:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:530px){
+ #main .atlasTeaser{display:grid;grid-template-columns:34px 1fr auto;gap:4px 9px;padding:10px 12px;margin-bottom:14px}
+ #main .atlasTeaser svg{width:34px;height:34px}
+ #main .atlasTeaser span{display:contents}
+ #main .atlasTeaser small{grid-area:2/1/3/-1;font-size:.89rem}
+ #main .atlasTeaser strong{font-size:.98rem}
+}

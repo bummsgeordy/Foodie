@@ -57,6 +57,7 @@
 </article>
 <article data-view="ernaehrung" hidden>
 <h1>Grundlagen der Ernährung</h1>
+<a class="atlasTeaser" href="https://naehrstoffatlas.engert.me/" target="_blank" rel="noopener noreferrer">@@BOOK_atlas<span><strong>Im Nährstoffatlas weiterlesen</strong><small>Wofür brauchst du die einzelnen Nährstoffe? Wie viel brauchst du und welche Lebensmittel liefern sie?</small></span><b aria-hidden="true">↗</b></a>
 <div class="lead"><div>
 <p>Dein Körper braucht Energie, sogar im Schlaf. Mit deiner Ernährung versorgst du ihn auch mit Baustoffen, etwa für neue Zellen.</p>
 <p>Kohlenhydrate, Fett und Eiweiß sind <strong>Makronährstoffe</strong>. Alle drei liefern Energie. Eiweiß liefert auch die Bausteine für deine Muskeln. <a class="cite" href="#quellen/energie">[1]</a> <a class="cite" href="#quellen/eiweissquellen">[2]</a></p>
@@ -209,7 +210,7 @@
 <div class="dailyPaths" aria-label="Aufgaben im Alltag" role="navigation">
 <a href="#alltag/rezepte"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong>Gerichte vergleichen</strong><small>Fünf Gerichte in je drei Varianten</small></span></a>
 <a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong>Zutaten tauschen</strong><small>Nährwerte, Preis und Klima vergleichen</small></span></a>
-<a href="#alltag/planen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong>Mahlzeiten planen</strong><small>Acht Nährwerte im Tagesvergleich</small></span></a>
+<a href="#alltag/planen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong>Mahlzeiten planen</strong><small>Rezepte, Lebensmittel und eigene Mahlzeiten</small></span></a>
 <a href="#alltag/einkaufen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20l-3 11H5ZM6 9l4-6m8 6-4-6M9 13l.5 3m5.5-3-.5 3"/></svg></span><span><strong>Einkauf</strong><small>Etiketten lesen und das Budget prüfen</small></span></a>
 </div>
 <h2 id="rezepte">Wie unterscheiden sich die Varianten bei Nährwerten, Preis und Klimabilanz?</h2>
@@ -242,7 +243,7 @@
 </div></div>
 <h3 class="box" id="dailyOwn">Eigene Zutaten und Mengen vergleichen</h3>
 <p>Du kannst den Anteil selbst einstellen oder zwei Lebensmittel mit eigenen Mengen vergleichen.</p><div data-tools="tauschen"></div>
-<h2 id="planen">Wie stelle ich Mahlzeiten zusammen?</h2>
+<h2 id="planen">Wie passen meine Mahlzeiten und Snacks zusammen?</h2>
 @@PLANUNG
 <div data-tools="planen"></div>
 <h2 id="einkaufen">Was kostet mein Einkauf?</h2>

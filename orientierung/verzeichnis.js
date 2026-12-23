@@ -152,7 +152,7 @@ const extra=[
  ['planen','start/plotAxis','Wo liegen die Zutaten im Vergleich?','Wähle die waagerechte Achse und vergleiche die Punkte der Zutatensuche.','g','plotAxis'],
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
  ['tauschen','portionen/pfFrom','Was ändert ein Tausch bei gleicher Menge?','Wechsle die Produkte und lies die Differenz im Portionsvergleich ab.','r','pfFrom'],
- ['planen',chapter('alltag')+'/rezeptbilanz','Rezeptbilanz','Mehrere Rezepte zusammenstellen und alle acht Nährwerte für den Tag vergleichen.','r'],
+ ['planen',chapter('alltag')+'/rezeptbilanz','Tagesplanung','Rezepte, einzelne Lebensmittel und eigene Mahlzeiten kombinieren und alle acht Tageswerte vergleichen.','r'],
  ['planen','teller/tagesziel','Welchen Teil des Tages deckt die Mahlzeit ab?','Vergleiche Eiweiß und Energie mit den Tageswerten aus dem Bedarfsrechner.','r','dayTarget'],
  ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
@@ -320,7 +320,7 @@ const introTerms={
  'ernaehrung/protein':'Eiweißquellen pflanzliches Eiweiß pflanzlich tierisch',
  'gesundheit/grundlagen':'gesunde Ernährung Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln',
  'alltag/rezepte':'Hauptgerichte vergleichen günstig pflanzlich Varianten Einkaufsliste',
- 'alltag/planen':'Rezeptbilanz Eiweiß Kalorien Kochsalz Kohlenhydrate Fett gesättigte Fettsäuren freie Zucker Ballaststoffe Mahlzeiten planen Tagesbilanz',
+ 'alltag/planen':'Rezeptbilanz Tagesplanung Lebensmittel eigene Mahlzeiten Eiweiß Kalorien Kochsalz Kohlenhydrate Fett gesättigte Fettsäuren freie Zucker Ballaststoffe Mahlzeiten planen Tagesbilanz',
  'alltag/einkaufen':'Geld sparen preiswert einkaufen Einkauf planen'
 };
 const introductions=[

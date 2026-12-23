@@ -426,7 +426,7 @@ const gruppen={
   [
    "planen",
    "Mahlzeiten planen",
-   "Acht Nährwerte im Tagesvergleich",
+   "Rezepte, Lebensmittel und eigene Mahlzeiten",
    [
     [
      "teller",

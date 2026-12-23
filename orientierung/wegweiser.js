@@ -1,5 +1,5 @@
 // Die Einführungen teilen Daten, Preise, Diagramme und Verlauf mit den Fachseiten.
-(()=>{
+((catalog)=>{
 document.getElementById('staticStart')?.remove();
 // Safari kann beim Einlesen selbst den Rahmen anlegen. Ältere Browser
 // und die statische Seitengenerierung verwenden die JavaScript-Variante.
@@ -811,7 +811,7 @@ function showDailyPreview(){
 window.addEventListener('foodie-day',showDailyPreview);
 showDailyPreview();
 basics();
-initPlanung();
+initPlanung(catalog);
 drawSiteMap();
 linkGuide(shadow);
 initNavigation();
@@ -841,4 +841,4 @@ window.showFoodie=(id,part)=>{
  $('miniProof').hidden=evidence.hidden||compact.hasAttribute('data-book');
  return detailPage(id,part);
 };
-})();
+})(foods);

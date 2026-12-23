@@ -61,3 +61,7 @@
 @media print{#contentStart :is(.nextFood,.stepLink,#kb-retrace,.prMeal button.link){display:none}}
 #contentStart #bedarf .prMeal button.link{background:#0d594d;color:white;border:0;border-radius:8px;justify-content:center;text-align:center;padding:9px 14px;margin-top:8px}
 #contentStart #bedarf .prMeal button.link:is(:hover,:focus-visible){background:#073f36}
+
+#teller .mealToPlan{margin:14px 0 8px;gap:6px 16px}
+#teller .mealToPlan a{display:inline-flex;align-items:center;min-height:44px}
+#teller #mealPlanAdd:disabled{opacity:.55;cursor:default}

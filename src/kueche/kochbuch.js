@@ -1,5 +1,5 @@
 // Eine Datenquelle für Verzeichnis, Diagramm, Kochmodus und Berechnung.
-((catalog)=>{
+const balanceIngredients=((catalog)=>{
 const {recipes,more}=/*DATEN*/;
 const $=id=>document.getElementById('kb-'+id);
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -1036,4 +1036,7 @@ $('cook').onclick=()=>{
  stove.showModal();move(chosenStep);clearInterval(pulse);pulse=setInterval(tick,500);
 };
 stove.onclose=()=>{if(!stove.open){clearInterval(pulse);if(session)draw()}};
+// Einzelne Lebensmittel und eigene Mahlzeiten haben dieselbe Bezugsmenge
+// wie ein Rezept für eine Person. Preise und Namen gehen nicht in die Rechnung ein.
+return items=>balancePortion({nodes:[{add:items.map(({id,m})=>[String(id),Number(m),foods[id].name])}]});
 })(foods);
