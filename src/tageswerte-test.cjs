@@ -39,7 +39,40 @@ function input(id,n){
   assert.equal(w.foodieDay.references().protein.source,'DGE-Empfehlung');
   assert.match($('fxProtein').querySelector('.prAuthor').textContent,/1,2 g.+84 g/);
   assert.equal($('fxProtein').querySelector('.prDailyCompare a').href,'https://naehrstoffatlas.engert.me/#vergleich-protein');
+  const cookbook=w.cookBalance(),ref=w.foodieDay.references();
+  assert.equal(cookbook.length,34);
+  assert.equal(ref.freeSugar.lo,58);
+  assert.equal(ref.fiber.kind,'min');
+  assert.equal(ref.fiber.lo,30);
+  for(const dish of cookbook){
+   for(const key of ['kcal','protein','carbs','fat','sat','salt','sugar','fiber']){
+    assert(dish[key]===null||Number.isFinite(dish[key]),dish.id+' '+key);
+   }
+   assert(dish.freeSugar>=0&&dish.freeSugarMax>=dish.freeSugar,dish.id);
+   assert(dish.freeSugarMax<=(dish.sugar??dish.sugarPart)+1e-8,dish.id);
+  }
+  const hafer=cookbook.find(d=>d.id==='hafer');
+  assert(hafer.sugar>10&&hafer.freeSugarMax===0);
+  const hoisin=cookbook.find(d=>d.id==='hoisin');
+  assert(hoisin.freeSugar>0&&hoisin.freeSugarMax>hoisin.freeSugar);
+  const view=(min,max)=>w.foodieDay.freeSugarView(min,max,ref.freeSugar);
+  assert.equal(view(0,0).percent,'0 %');
+  assert.equal(view(4.193,4.573).amount,'4,1–4,6 g');
+  assert.equal(view(4.193,4.573).percent,'7–8 %');
+  assert.equal(view(4.193,null).high,null);
+  assert.equal(view(58,62).high,'100%');
+  assert.equal(view(58,62).percent,'100–107 %');
   assert(w.addPlanRecipe('sesam'));
+  const sugarRow=ui('planFreeSugar').parentNode;
+  assert.equal(ui('planFreeSugar').textContent,'4,2 g');
+  assert.equal(ui('planSugar').textContent,'6,7 g');
+  assert.equal(portion('FreeSugar'),'7 %');
+  assert.match(sugarRow.textContent,/unter 58 g/);
+  assert.equal(portion('Fiber'),'≈ 31 %');
+  assert.match(ui('planFiber').textContent,/Teil · 9,3 g/);
+  for(const metric of ['Kcal','Protein','Carbs','Fat','Sat','Salt','FreeSugar','Fiber']){
+   assert.equal(ui('plan'+metric).parentNode.querySelector('i').hidden,false,metric);
+  }
   assert.equal(ui('planAuthor').querySelector('strong').textContent,'38 %');
   assert.equal(ui('planAuthor').hidden,false);
   assert.deepEqual(shares(),['25 %','56 %']);
@@ -87,6 +120,7 @@ function input(id,n){
   input('fxMass',80);
   assert.equal(w.foodieDay.get().example,false);
   assert.deepEqual(fields(),['2480','64']);
+  assert.match(sugarRow.textContent,/unter 62 g/);
   assert.deepEqual(shares(),['23 %','49 %']);
   assert.match(ui('dayNumbers').textContent,/2\.?480 kcal · 64 g/);
   assert.equal($('target').value,'21');
@@ -102,6 +136,7 @@ function input(id,n){
   assert.deepEqual(shares(),['23 %','49 %']);
   $('dayFollow').click();
   assert.deepEqual(fields(),['2480','64']);
+  assert.match(sugarRow.textContent,/unter 62 g/);
   await go('bedarf');
   input('fxTraining',1);
   assert.equal(personal(),null);
@@ -119,6 +154,9 @@ function input(id,n){
    assert.equal(ui('planAuthor').hidden,true);
    assert.deepEqual(fields(),['','']);
    assert.deepEqual(shares(),['','']);
+   assert.equal(sugarRow.querySelector('i').hidden,true);
+   assert.equal(portion('FreeSugar'),'');
+   assert.equal(ui('planFreeSugar').textContent,'4,2 g');
    assert.equal($('daily').textContent,'');
    assert.equal(ui('dayNumbers').textContent,'Angaben prüfen');
    $('dayReset').click();

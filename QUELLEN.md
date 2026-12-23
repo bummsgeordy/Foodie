@@ -603,9 +603,15 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 - [ifeu · Umweltbilanz, Deutschland (2020)](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland)
 - [ADEME · AGRIBALYSE, Frankreich](https://agribalyse.ademe.fr/)
 
-## Nährwerte im Rezept · geprüft am 23. Dezember 2026
+## Nährwerte in Rezept und Tagesplanung · geprüft am 23. Dezember 2026
 
 Für Erwachsene nennt die [DGE bei Speisesalz](https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/) bis zu 6 g pro Tag als Orientierung. Bei [gesättigten Fettsäuren](https://www.dge.de/gesunde-ernaehrung/faq/fettleitline/) bildet Foodie die obere Marke bei 10 % der Tagesenergie ab. Die [WHO](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) empfiehlt, freie Zucker auf weniger als 10 % der Tagesenergie zu begrenzen. Aus dem Gesamtzucker eines Rezepts lässt sich diese Menge nicht ableiten. Die [EU-Referenz für Gesamtzucker, Anhang XIII B](https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?from=EN&uri=CELEX%3A32011R1169#page=44) dient dem Etikettenvergleich. Bei geänderten Leitlinien oder neuen Angaben zu freien Zuckern erneut prüfen.
+
+Die [DGE zu Ballaststoffen](https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/) nennt mindestens 30 g am Tag für Erwachsene. Die [deutsche Konsensusempfehlung zu freien Zuckern von DAG, DDG und DGE](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/ernaehrungsempfehlung/10-regeln/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf#page=5) beschreibt auf Seite 5 die Abgrenzung und die Obergrenze von unter 10 % der Energiezufuhr. Umrechnung gemäß [LMIV, Anhang XIV](https://eur-lex.europa.eu/eli/reg/2011/1169/oj/deu) mit 4 kcal je Gramm.
+
+- [BLS 4.0, Ahornsirup S151100](https://blsdb.de/food?foodId=39062) liefert 59,9 g Zucker je 100 g. Hier ist der ganze Zucker frei.
+- Beispielhafte Zutatenlisten ohne Zuckerzusatz sind [Kikkoman Sojasauce](https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-sojasauce), [dmBio Miso](https://www.dm.de/p/d/3103276/dmbio-miso-paste), [Alpro Soja ohne Zucker](https://www.alpro.com/de-de/products/drinks/soya-unsweetened-1l), [Bio Primo Ramen](https://www.mueller.de/p/bio-primo-bio-ramen-nudeln-IPN2872187/), [Räuchertofu](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) und [Mestemacher Bio Dinkelbrot](https://www.mestemacher-gmbh.com/product/bio-dinkel-brot/).
+- Bei [salzreduzierter Sojasauce](https://www.kikkoman.de/produkte/detail/kikkoman-natuerlich-gebraute-salzreduzierte-sojasauce), [Sojadrink Original](https://www.alpro.com/de-de/products/drinks/soya-original-1l), [Preiselbeeren und Hoisin-Sauce](src/kueche/zusatz.json) ist die genaue zugesetzte Menge unklar. Die Angabe „davon Zucker“ begrenzt den möglichen Beitrag nach oben. Weitere Quellen stehen bei den [Etiketten](src/etikett/paare.json) und [Lebensmitteln](LEBENSMITTEL.md). Bei Änderungen der Rezeptur ist die Zuordnung erneut zu prüfen.
 
 ## Eiweiß im Alltag · ergänzend geprüft am 23. Dezember 2026
 

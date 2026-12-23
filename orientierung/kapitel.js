@@ -426,7 +426,7 @@ const gruppen={
   [
    "planen",
    "Mahlzeiten planen",
-   "Eiweiß, Kalorien & Salz",
+   "Acht Nährwerte im Tagesvergleich",
    [
     [
      "teller",

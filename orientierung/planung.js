@@ -1,10 +1,10 @@
 function initPlanung(){
  const recipes=window.cookBalance().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
- const metrics=['kcal','protein','salt'];
+ const metrics=['kcal','protein','carbs','fat','sat','salt','fiber'];
  const display=(value,key)=>{
   if(!Number.isFinite(value))return 'offen';
-  const places={protein:1,kcal:0,salt:2}[key];
+  const places=key==='kcal'?0:key==='salt'?2:1;
   const format=n=>Number(n.toFixed(7)).toLocaleString('de-DE',{maximumFractionDigits:places});
   const step=10**(-places);
   return (value>0&&value<step?'< '+format(step):format(value))+(key==='kcal'?' kcal':' g');
@@ -57,19 +57,32 @@ function initPlanung(){
   button.onclick=()=>reveal($(button.dataset.swapGo));
  }
 
- function showMetric(key,sum,ref,day){
+ // Teilsummen bleiben von vollständigen Werten getrennt, auch bei halben Portionen.
+ function collect(entries,key){
+  let total=0,partial=false,known=false;
+  for(const {recipe,count} of entries){
+   const value=amount(recipe,key,count);
+   if(value===null)partial=true;
+   const part=value??amount(recipe,key+'Part',count);
+   if(part!==null){known=true;total+=part}
+  }
+  return {value:known&&!partial?total:null,part:partial&&known?total:null};
+ }
+ function showMetric(key,{value,part},ref,day){
   const field=$('plan'+key[0].toUpperCase()+key.slice(1));
   const row=field.parentNode,share=row.querySelector('strong'),track=row.querySelector('i'),label=row.querySelector('small');
-  field.textContent=plan.size?display(sum,key):'–';
+  // Für das Mindestziel lässt sich bereits der sicher bekannte Anteil zeigen.
+  const lower=key==='fiber'&&part>0;
+  const sum=lower?part:value;
+  field.textContent=plan.size?(lower?'Teil · ':'')+display(sum,key):'–';
   const {lo,hi,source}=ref||{};
-  const complete=plan.size&&Number.isFinite(sum)&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo>0&&hi>=lo;
-  const percent=complete?window.foodieDay.percent(sum,ref):'';
+  const percent=window.foodieDay.percent(sum,ref);
   if(key==='protein'){
    const alternative=window.foodieDay.proteinPlan(),panel=$('planAuthor');
    const personal=day?.choice==='author';
    row.classList.toggle('usesAuthor',personal);
    panel.classList.toggle('usesDge',personal);
-   panel.hidden=!complete||!alternative;
+   panel.hidden=!percent||!alternative;
    if(!panel.hidden){
     panel.querySelector('span').textContent=personal?'Eiweiß · DGE-Empfehlung':'Eiweiß · Richtwert des Autors';
     panel.querySelector('strong').textContent=window.foodieDay.percent(sum,alternative);
@@ -77,49 +90,68 @@ function initPlanung(){
     panel.querySelector('small').textContent='von '+display(alternative.lo,key)+(personal?' · 0,8 g/kg':' · 1,2 g/kg nach US-Leitlinien');
    }
   }
-  share.textContent=percent;
+  share.textContent=lower&&percent?'≈ '+percent:percent;
   track.hidden=!percent;
-  label.hidden=!percent;
+  label.hidden=!percent&&!lower;
   if(!percent){
    track.removeAttribute('style');
-   label.textContent='';
+   label.textContent=lower?'Teilsumme der bekannten Zutaten':'';
    return;
   }
   // Bei einer Spanne gehört der kleinere Prozentwert zum höheren Bezugswert.
   const fill=n=>Math.min(100,100*sum/n)+'%';
   track.style.setProperty('--planLow',fill(hi));
   track.style.setProperty('--planHigh',fill(lo));
-  const basis=(key==='salt'?'bis ':'von ')+(lo===hi?display(hi,key):display(lo,key)+' bis '+display(hi,key));
+  const prefix=ref.kind==='min'?'mind. ':ref.kind==='max'?'bis ':'von ';
+  const basis=prefix+(lo===hi?display(hi,key):display(lo,key)+' bis '+display(hi,key));
   const scope=key==='kcal'&&day.scope==='Alltag ohne Training'?day.scope:'';
-  label.textContent=[basis,source,scope,key==='salt'?'Du musst die Grenze nicht ausschöpfen.':''].filter(Boolean).join(' · ');
+  label.textContent=[lower?'Teilsumme':'',basis,source,scope,key==='salt'?'Du musst die Grenze nicht ausschöpfen.':''].filter(Boolean).join(' · ');
+ }
+ function showSugar(entries,ref){
+  const total=collect(entries,'sugar'),low=collect(entries,'freeSugar'),high=collect(entries,'freeSugarMax');
+  const field=$('planFreeSugar'),row=field.parentNode,track=row.querySelector('i');
+  const view=window.foodieDay.freeSugarView(low.value,high.value,ref);
+  field.textContent=plan.size?view.amount:'–';
+  $('planSugar').textContent=plan.size?(total.part>0?'Teil · '+display(total.part,'sugar'):display(total.value,'sugar')):'–';
+  row.querySelector('strong').textContent=view.percent;
+  row.querySelector('small').textContent=view.label;
+  track.hidden=view.low==null||view.high==null;
+  if(track.hidden)track.removeAttribute('style');
+  else{
+   track.style.setProperty('--planLow',view.low);
+   track.style.setProperty('--planHigh',view.high);
+  }
+  const note=$('planRangeNote');
+  note.hidden=!view.uncertain;
+  note.textContent=!view.uncertain?'':track.hidden||view.low===view.high?
+   ' · Rechnerische Spanne bei unklaren Zuckeranteilen.':
+   ' · Schraffiert ist der mögliche Zusatz bei unklaren Zuckeranteilen.';
+  return total.value===null||low.value===null||high.value===null;
  }
  function totals(){
   const day=window.foodieDay?.get();
-  const refs=day?.valid?window.foodieDay.references():null;
-  $('planSource').textContent=!day?.valid?'Für diese Angaben bleibt der Tagesvergleich offen.':
+  const refs=window.foodieDay.references();
+  $('planSource').textContent=!day?.valid?'Persönliche Tageswerte bleiben offen.':
    day.example?'Vergleich mit dem Beispielprofil':'Vergleich mit deinen Tageswerten';
   list.hidden=!plan.size;
+  $('planToFigures').hidden=plan.size<2;
   $('planEmpty').hidden=!!plan.size;
   $('planFigures').hidden=$('planEstimate').hidden=!plan.size;
   const entries=[...plan.values()];
   const count=entries.reduce((n,r)=>n+r.count,0);
   $('planCount').textContent=count?'Dein Plan · '+portions(count):'Dein Plan ist leer';
-  let gap=false;
+  let gap=showSugar(entries,refs.freeSugar);
   for(const key of metrics){
-   let sum=0;
-   for(const {recipe,count} of entries){
-    const part=amount(recipe,key,count);
-    if(part===null){gap=true;sum=null;break}
-    sum+=part;
-   }
-   showMetric(key,sum,refs?.[key],day);
+   const sum=collect(entries,key);
+   if(sum.value===null&&!(key==='fiber'&&sum.part>0))gap=true;
+   showMetric(key,sum,refs[key],day);
   }
   const gaps=$('planGaps');
-  gaps.hidden=!gap;
-  if(gap){
-   const parts=entries.map(({recipe,count})=>amount(recipe,'salt',count)??amount(recipe,'saltPart',count)).filter(Number.isFinite);
+  gaps.hidden=!plan.size||!gap;
+  if(!gaps.hidden){
+   const salt=collect(entries,'salt');
    const notes=[...new Set(entries.map(({recipe})=>recipe.saltNote).filter(Boolean))];
-   gaps.textContent=notes.length?notes.join(' ')+(parts.length?' Teilsumme der bekannten Salzbeiträge · '+display(parts.reduce((a,b)=>a+b,0),'salt')+'.':''):'Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.';
+   gaps.textContent=notes.length?notes.join(' ')+(salt.part!==null?' Teilsumme der bekannten Salzbeiträge · '+display(salt.part,'salt')+'.':''):'Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.';
   }
   const tip=$('planSaltIdea');
   tip.hidden=true;
@@ -180,6 +212,10 @@ function initPlanung(){
  }
  $('planHalf').onclick=()=>add(picker.value,null,.5);
  $('planAdd').onclick=()=>add(picker.value);
+ $('planToFigures').onclick=()=>{
+  $('planCount').focus({preventScroll:true});
+  reveal($('planCount'));
+ };
  window.addEventListener('foodie-day',totals);
  totals();
  window.addPlanRecipe=add;

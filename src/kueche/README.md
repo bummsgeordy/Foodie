@@ -5,6 +5,10 @@
 
 Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
+## Tagesbilanz
+
+[Freie Zucker](freie-zucker.js) werden aus den Zutaten je Portion eingegrenzt. Neue Zutaten zunächst als unklar behandeln und die Einordnung anhand der Zutatenliste in [QUELLEN.md](../../QUELLEN.md) belegen. Bei neuen Sirupen, Säften, Honig oder Zucker den freien Anteil wie bei Ahornsirup vollständig anrechnen. Die Produktangabe „davon Zucker“, der Zeitplan und die strukturierten Rezeptdaten behalten den Gesamtzucker. [Tageswerte](../tageswerte.js) liefert den Vergleich für Rezept und Tagesplan. Der Tagesplan summiert ungerundete Beiträge über die gewählten Portionen, einschließlich Änderungen an Zutaten. Unvollständige Ballaststoffmengen tragen als erkennbare Teilsumme zum Mindestwert bei.
+
 ## Lokale Berechnung mit Materia
 
 Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Bezugsmenge je 100 g oder je 100 ml. Die Stammdaten der zusätzlichen Produkte und Rezepte bleiben in Foodie. Kosten und Klimafaktoren folgen weiter ihren eigenen Einheiten. Bei Natrium unter der Messgrenze bleibt der Salzbeitrag dieser Zutat offen. Die Bilanz zeigt die Teilsumme mit Grund. Die Sortierung ordnet unvollständige Werte am Ende ein und der Tagesplan erhält keinen scheinbar vollständigen Wert.

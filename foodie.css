@@ -2773,6 +2773,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbDayAmounts{font-size:.91rem;gap:2px 6px}
 #kitchen .kbDayAmounts:not(:first-child){font-size:.81rem;font-weight:450;color:#475953}
 #kitchen .kbDayAmounts b{margin-left:auto;color:var(--copy)}
+#kitchen .kbDayAmounts:first-child,#kitchen .kbSugarDetails .kbDayAmounts:has(.kbLess){align-items:baseline}
+#kitchen .kbDayAmounts:has(.kbLess,.kbMore){display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:.91rem;color:var(--copy)}
 #kitchen .kbDayBar{background:#d4e4dd;display:block;position:relative;height:7px;overflow:hidden;border-radius:5px;margin:5px 0}
 #kitchen .kbDayBar>*{display:block;position:absolute;inset:0 auto 0 0;background:#398372}
 #kitchen .kbDayBar i{background:#96b9ac}
@@ -2823,13 +2825,16 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbReferenceBar{background:#dce5e8}
 #kitchen .kbReferenceBar b{background:#607786}
 #kitchen .kbReferenceBar i{background:#a2b3be}
-#kitchen .kbReferenceBar + .kbDayAmounts b,#kitchen .kbReferenceBar + .status,
-#kitchen [data-day-key=sugar] .kbDayAmounts b{color:#405460}
+#kitchen .kbReferenceBar + .kbDayAmounts b,#kitchen .kbReferenceBar + .status{color:#405460}
 #kitchen .kbLimitBar{border-radius:4px 0 0 4px;background:var(--food-limit-track);border-right:3px solid var(--food-limit-text)}
 #kitchen .kbLimitBar b{background:var(--food-limit-bar)}
 #kitchen .kbLimitBar + .kbDayAmounts b,#kitchen .kbLimitBar + .status,
-#kitchen .kbSugarHint b,#kitchen .kbLess{color:var(--food-limit-text)}
-#kitchen .kbLess{font-size:.79rem;line-height:1.35;white-space:nowrap;font-weight:650}
+#kitchen .kbFreeSugar + .kbDayAmounts b,#kitchen .kbLess{color:var(--food-limit-text)}
+#kitchen .kbFreeSugar i{background:repeating-linear-gradient(120deg,var(--food-limit-bar) 0 2px,var(--food-limit-track) 2px 5px)}
+#kitchen .kbSugarDetails .kbGuidance{display:block}
+#kitchen #kb-result:has(.kbSugarDetails){grid-column:1/-1}
+#kitchen .kbMore{color:var(--green)}
+#kitchen .kbMore,#kitchen .kbLess{font-size:.79rem;line-height:1.35;white-space:nowrap;font-weight:650}
 #kitchen .kbSugarHint{display:block;margin-top:3px;font-size:.81rem;font-weight:450;line-height:1.36;color:#475953}
 #kitchen .kbGuidance{margin:6px 0 0;line-height:1.4;font-size:.86rem;color:var(--copy)}
 #kitchen #kb-result:has(>.kbAuthorBar) .big strong,

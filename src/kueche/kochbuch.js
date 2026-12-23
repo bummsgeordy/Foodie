@@ -72,17 +72,23 @@ function explainGaps(sum){
  const gaps=sum.gaps.filter(name=>!sum.limits.includes(name));
  return [saltNote(sum),gaps.length?'Es fehlen Werte für '+gaps.join(', ')+'.':''].filter(Boolean).join(' ');
 }
+/*FreieZucker*/
 // Grundrezepte und geänderte Varianten immer pro Person rechnen. Lücken sind keine Nullwerte.
 function balancePortion(r){
  const portion={id:r.id,title:r.name,type:r.type,time:r.time};
- for(const k of ['protein','kcal','salt']){
-  const sum=totals(r.nodes,k).bowl;
+ // Alle Zutaten genau einmal und ohne Anzeigerundung weiterreichen.
+ const rows=r.nodes.flatMap(n=>n.add);
+ for(const k of nutrients){
+  const sum=summarize(rows,k);
   portion[k]=sum.incomplete?null:sum.value;
-  if(k==='salt'&&sum.incomplete){
-   portion.saltPart=sum.value;
-   portion.saltNote=explainGaps(sum);
+  if(sum.incomplete){
+   portion[k+'Part']=sum.value;
+   if(k==='salt')portion.saltNote=explainGaps(sum);
   }
  }
+ const {min,max}=freeSugarRange(rows);
+ portion.freeSugar=min;
+ portion.freeSugarMax=max;
  return portion;
 }
 window.cookBalance=()=>recipes.map(balancePortion);
@@ -377,7 +383,7 @@ function drawMode(nutrition,showDay,sum){
  if(showDay){
   for(const button of $('fastMetrics').children)button.querySelector('b').textContent=current(button.dataset.metric).display;
  }else{
-  const pct=nutrition&&!sum.incomplete?ratio(sum.value,goals[metric]):'';
+  const pct=nutrition&&!sum.incomplete&&!sugarReference(metric,goals[metric])?ratio(sum.value,goals[metric]):'';
   $('planSingle').querySelector('b').textContent=sum.display+(pct?' · '+pct:'');
  }
 }
@@ -422,19 +428,21 @@ function drawGoal(){
  $('dayBasis').innerHTML=nutrition?dayBasis(showDay||metric==='protein'):'';
  if(nutrition&&!$('dayLinks').childElementCount)$('dayLinks').innerHTML=day.sources();
  $('edit').hidden=showDay||sum.incomplete||(nutrition&&!hasRef(g));
- $('edit').textContent=metric==='sugar'?'Vergleich ändern':nutrition&&g.kind==='max'?'Grenze ändern':nutrition&&g.example?'Eigenes Ziel setzen':'Ziel ändern ✎';
+ $('edit').textContent=metric==='sugar'?'Gesamtzucker vergleichen':nutrition&&g.kind==='max'?'Grenze ändern':nutrition&&g.example?'Eigenes Ziel setzen':'Ziel ändern ✎';
  $('resetGoal').hidden=showDay||!nutrition||g.example;
  $('resetGoal').textContent=['kcal','protein','sat'].includes(metric)?'Wert aus dem Rechner übernehmen':'Standardwert übernehmen';
  $('reason').hidden=nutrition;
  $('reason').textContent=nutrition?'':metric==='price'?'Die Kosten zeigen, was du verbrauchst. Im Vorrat kann schon ein Teil davon liegen. Eigene Preise trägst du unter „Zutaten anpassen“ ein.':'CO₂e fasst die Klimawirkung verschiedener Treibhausgase zusammen.';
  if(showDay){
   $('dayRows').innerHTML=allDayRows();
+ }else if(sugarReference(metric,g)){
+  $('result').innerHTML=`<div class="kbSugarDetails">${sugarPanel(sum,true)}</div>`;
  }else if(sum.incomplete){
   $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong></div><div class="ref">Je Portion · ${safe(explainGaps(sum))} Kein Zielvergleich möglich.</div>`;
  }else{
   const stat=goalStatus(v,metric);
   const daily=g.day&&(!nutrition||stat.base>0);
-  $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong> je Portion</div>
+  $('result').innerHTML=`<div class="big"><strong>${sum.display}</strong> ${metric==='sugar'?'Gesamtzucker ':''}je Portion</div>
   ${daily?`<p class="daily">Heute eingeplant · ${metric==='co2'?label(stat.base,metric,false)+' plus diese Portion · ':label(stat.base)+' + '+label(v)+' = '}<b>${label(stat.total)}</b></p>`:''}
   <div class="ref">${goalText(metric)}</div>
   ${nutrition?targetBar(metric,stat.total,g):bar(v,metric)}
@@ -442,6 +450,17 @@ function drawGoal(){
   ${metric==='protein'?proteinComparison(stat.total,g):''}`;
  }
  if(nutrition&&!showDay){
+  if(metric==='sugar'&&!g.example){
+   $('result').insertAdjacentHTML('beforeend',`<div class="kbSugarDetails">${sugarPanel(sum,true)}</div>`);
+  }
+  if(metric==='fiber'&&sum.incomplete&&sum.value>0&&g.kind==='min'&&hasRef(g)){
+   const pct=ratio(sum.value,g);
+   $('result').innerHTML=`<div class="big"><strong>${safe(sum.display)}</strong> je Portion</div>
+    <div class="ref">${goalText(metric)}</div>
+    ${targetBar(metric,sum.value,g)}
+    <div class="status">Rund ${safe(pct)} ${referenceScope(metric,g)}</div>
+    <p class="kbGuidance">${safe(explainGaps(sum))}</p>`;
+  }
   const hint=guidance(metric,g);
   if(hint)$('result').insertAdjacentHTML('beforeend',`<p class="kbGuidance">${safe(hint)}</p>`);
  }
@@ -574,7 +593,7 @@ function draw(){
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
  $('saltNote').textContent=saltNote(current('salt'));
  $('saltNote').hidden=!$('saltNote').textContent;
- $('breakTitle').textContent=rules[metric][0]+' nach Zutat';
+ $('breakTitle').textContent=(metric==='sugar'?'Gesamtzucker':rules[metric][0])+' nach Zutat';
  const rows=recipe.flatMap(n=>n.add.map(row=>({name:titleOf(row),value:contribution(row,metric),step:n.title})));
  $('breakdown').innerHTML=rows.sort((a,b)=>(b.value??-1)-(a.value??-1))
  .map(n=>`<p><span>${safe(n.name)}<small>${n.step}</small></span><b>${label(n.value)}</b></p>`).join('')+
@@ -603,8 +622,8 @@ function editGoal(){
  const ceiling=nutrition&&g.kind==='max';
  const title=sugar?'Vergleich für Gesamtzucker':(ceiling?'Meine Grenze für ':'Mein Ziel für ')+rules[metric][0];
  openSheet(title,'Eigene Nährwertziele',`
- ${sugar?'<p>Hier vergleichst du Gesamtzucker. Für freie Zucker lässt sich aus den Rezeptdaten keine Menge ableiten.</p>':''}
- <p>Wähle einen Vergleichswert für alle Rezepte. ${nutrition?'Damit ersetzt du für diesen Nährwert die Tagesvorgabe.':'Die Startwerte sind frei gewählte Beispiele.'} Deine Einstellungen bleiben bis zum Neuladen im Tab.</p>
+ ${sugar?'<p>Hier stellst du einen eigenen Vergleich für Gesamtzucker ein. Die Grenze für freie Zucker bleibt an den Energiebedarf gekoppelt.</p>':''}
+ <p>Wähle einen Vergleichswert für alle Rezepte. ${sugar?'Die 90 g auf dem EU-Etikett sind nur ein Vergleichswert.':nutrition?'Damit ersetzt du für diesen Nährwert die Tagesvorgabe.':'Die Startwerte sind frei gewählte Beispiele.'} Deine Einstellungen bleiben bis zum Neuladen im Tab.</p>
  <label for="kb-period">Zeitraum</label><select id="kb-period" data-choice="Zeitraum"><option value="meal">Je Portion</option><option value="day" ${g.day?'selected':''}>Für den ganzen Tag</option></select>
  <div class="two"><div><label for="kb-kind">Richtung</label><select id="kb-kind" data-choice="Richtung">${nutrition?'<option value="ref" '+(g.kind==='ref'?'selected':'')+'>Vergleichswert</option>':''}<option value="max" ${g.kind==='max'?'selected':''}>Höchstens</option><option value="min" ${g.kind==='min'?'selected':''}>Mindestens</option></select></div>
  <label>Wert in ${u}<input id="kb-limit" type="number" step="any" min="0.01" max="100000" required inputmode="decimal" value="${g.limit??''}"></label></div>

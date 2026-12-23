@@ -1,5 +1,5 @@
 <h3 id="rezeptbilanz">Rezeptbilanz</h3>
-<p>Stelle deine Mahlzeiten zusammen und sieh, welchen Anteil sie an deinen Tageswerten haben. Angepasste Rezepte kannst du aus dem <a data-live="kochbuch">Kochbuch</a> übernehmen.</p>
+<p>Stelle deine Mahlzeiten zusammen und sieh alle acht Nährwerte für deinen Tag. Angepasste Rezepte kannst du aus dem <a data-live="kochbuch">Kochbuch</a> übernehmen.</p>
 <div class="planGrid">
  <div class="planChoice">
   <div id="planKinds" role="group" aria-label="Grundrezepte nach Mahlzeit filtern">
@@ -22,34 +22,47 @@
    <button id="planHalf" type="button">+ ½ Portion</button>
    <button id="planAdd" type="button">+ 1 Portion</button>
   </div>
+  <button type="button" id="planToFigures" hidden>Zur Tagesbilanz ↓</button>
+  <ul id="planRows" aria-label="Gewählte Rezepte" hidden></ul>
  </div>
  <div class="planSum">
   <p class="small planBasis"><span id="planSource"></span> <a data-live="bedarf" id="planNeed">Bedarfsrechner öffnen →</a></p>
-  <div role="status" aria-atomic="true">
-   <strong id="planCount">Dein Plan ist leer</strong>
-   <p class="small" id="planEmpty">Füge eine Portion hinzu, um hier Eiweiß, Energie und Salz für deinen Tag zu sehen.</p>
+  <div>
+   <strong id="planCount" role="status" tabindex="-1">Dein Plan ist leer</strong>
+   <p class="small" id="planEmpty">Füge eine Portion hinzu, um die Nährwerte für deinen Tag zu sehen.</p>
    <div class="planFigures" id="planFigures" hidden>
-    <div class="planMetric"><span>Energie</span><b id="planKcal">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planNeutral"><span>Energie</span><b id="planKcal">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
     <div class="planMetric"><span>Eiweiß</span><b id="planProtein">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
     <div class="planMetric planAuthor" id="planAuthor" hidden>
      <span>Eiweiß · Richtwert des Autors</span><strong></strong><i aria-hidden="true"></i><small></small>
      <a href="https://naehrstoffatlas.engert.me/#vergleich-protein" target="_blank" rel="noopener noreferrer">Einordnung im Nährstoffatlas ↗</a>
     </div>
-    <div class="planMetric planSaltLimit"><span>Salz <span class="planLess"><span aria-hidden="true">↓ </span>Begrenzen</span></span><b id="planSalt">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planNeutral"><span>Kohlenhydrate</span><b id="planCarbs">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planNeutral"><span>Fett</span><b id="planFat">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planLimit"><span>Gesättigte Fette <span class="planLess"><span aria-hidden="true">↓ </span>Begrenzen</span></span><b id="planSat">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planLimit planSaltLimit"><span>Salz <span class="planLess"><span aria-hidden="true">↓ </span>Begrenzen</span></span><b id="planSalt">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
+    <div class="planMetric planLimit planSugarRange">
+     <span>Freie Zucker <span class="planLess"><span aria-hidden="true">↓ </span>Begrenzen</span></span>
+     <b id="planFreeSugar">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small>
+     <small class="planNote">Gesamtzucker <b id="planSugar">–</b><span id="planRangeNote" hidden></span></small>
+    </div>
+    <div class="planMetric planMinimum"><span>Ballaststoffe <span class="planMore"><span aria-hidden="true">↑ </span>Mindestmenge</span></span><b id="planFiber">–</b><strong></strong><i aria-hidden="true" hidden></i><small></small></div>
    </div>
    <p class="small" id="planGaps" hidden>Bei „offen“ fehlt eine Angabe in mindestens einem Rezept.</p>
   </div>
   <p class="small" id="planEstimate" hidden>Schätzwerte, erst die Summe wird gerundet. Nachsalzen zählt extra. <a class="cite" href="#quellen/rezeptdaten">[11]</a></p>
   <p class="small" id="planSaltIdea" hidden></p>
  </div>
- <ul id="planRows" aria-label="Gewählte Rezepte" hidden></ul>
  <div class="planTips">
   <details open>
-   <summary>Wie plane ich Eiweiß, Kalorien und Salz?</summary>
+   <summary>Wie lese ich die Tagesbilanz?</summary>
+   <p><b>Ballaststoffe.</b> Für Erwachsene sind mindestens 30 g am Tag die Orientierung. Haferflocken, Vollkornbrot und Linsen tragen dazu bei.</p>
+   <p><b>Freie Zucker.</b> Dazu gehören zugesetzter Zucker sowie Zucker aus Honig, Sirup, Fruchtsaft und Saftkonzentrat. Sie sollten weniger als 10 % der Tagesenergie liefern. Der Gesamtzucker umfasst auch Zucker aus ganzem Obst und Milch.</p>
+   <p><b>Fett und Kohlenhydrate.</b> Die Mengen zum Vergleich stammen vom EU-Etikett für 2.000 kcal. Gesättigte Fettsäuren sollten höchstens 10 % der Tagesenergie liefern.</p>
    <p><b>Eiweiß.</b> Schau beim Planen auf den ganzen Tag. Kombiniere zum Beispiel Linsen mit Reis. Hülsenfrüchte und Getreide ergänzen sich bei den Aminosäuren. <a data-live="bedarf">Eiweißbedarf einordnen</a></p>
    <p><b>Kalorien.</b> Wie viel Energie du brauchst, hängt unter anderem davon ab, wie aktiv du bist. Denk beim Überschlagen auch an Getränke, Snacks und extra Öl.</p>
    <p><b>Kochsalz.</b> Für gesunde Erwachsene nennt die DGE bis zu 6&nbsp;g am ganzen Tag als Orientierung. Salz aus Brot, Käse und Soßen zählt dazu. <a data-live="etikett">Vergleiche etwa zwei Sojasoßen.</a></p>
-   <p class="small">Deutsche Gesellschaft für Ernährung (DGE) · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener">Protein</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/energie/" target="_blank" rel="noopener">Energie</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/" target="_blank" rel="noopener">Speisesalz</a> · geprüft am 19.12.2026</p>
+   <p class="small">Deutsche Gesellschaft für Ernährung (DGE) · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/" target="_blank" rel="noopener">Ballaststoffe</a>, <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/ernaehrungsempfehlung/10-regeln/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf#page=5" target="_blank" rel="noopener">freie Zucker</a>, <a href="https://www.dge.de/gesunde-ernaehrung/faq/fettleitline/" target="_blank" rel="noopener">Fettsäuren</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/" target="_blank" rel="noopener">Protein</a>, <a href="https://www.dge.de/wissenschaft/referenzwerte/energie/" target="_blank" rel="noopener">Energie</a> und <a href="https://www.dge.de/gesunde-ernaehrung/faq/speisesalz/" target="_blank" rel="noopener">Speisesalz</a> · <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?from=EN&amp;uri=CELEX%3A32011R1169#page=44" target="_blank" rel="noopener">EU-Referenzmengen</a></p>
   </details>
   <p class="small">Dein Plan bleibt bis zum Neuladen in diesem Tab. Änderungen im Kochbuch übernimmt er erst, wenn du das Rezept erneut hinzufügst.</p>
  </div>

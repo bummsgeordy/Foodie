@@ -60,7 +60,8 @@ const engine=process.argv[2]||'webkit';
   await act('#kb-minus');
   assert.equal(await el('#kb-dayRows button').count(),8);
   assert.equal(await el('#kb-dayRows [data-day-key=kcal] .kbDayBar').count(),1);
-  assert.equal(await el('#kb-dayRows [data-day-key=fiber] .kbDayBar').count(),0);
+  assert.equal(await el('#kb-dayRows [data-day-key=fiber] .kbDayBar').count(),1);
+  assert.match(await text('#kb-dayRows [data-day-key=fiber]'),/Mindestmenge.+Teil.+9,3 g.+30 g.+≈ 31 %/s);
   const dayRow=key=>all+' [data-day-key='+key+']';
   const blue=async selector=>assert.equal(await el(selector).evaluate(node=>getComputedStyle(node).backgroundColor),'rgb(40, 105, 158)');
   await blue(protein+' .kbAuthorBar b');
@@ -69,8 +70,8 @@ const engine=process.argv[2]||'webkit';
    assert.match(await text(dayRow(key)),/Begrenzen/);
    assert.equal(await el(dayRow(key)+' .kbLimitBar').count(),1);
   }
-  assert.equal(await el(dayRow('sugar')+' .kbDayBar').count(),0);
-  assert.match(await text(dayRow('sugar')),/EU-Etikett.+90 g.+Freie Zucker begrenzen/s);
+  assert.equal(await el(dayRow('sugar')+' .kbFreeSugar').count(),1);
+  assert.match(await text(dayRow('sugar')),/Freie Zucker.+4,2 g.+unter 58 g.+7 %.+Gesamtzucker.+6,7 g/s);
   await measure();await snap('#kb-goal','alle');
   if(width<500){
    await snap('#kb-valueBar','kopf');
@@ -86,12 +87,15 @@ const engine=process.argv[2]||'webkit';
   assert.match(await text(single),/% vom Tageswert/);
   await snap('#kb-goal','einzel');
   await act(switcher);await state(true);
-  for(const key of ['salt','sat','sugar']){
+  for(const key of ['salt','sat','sugar','fiber']){
    await act(dayRow(key));await state(false);
    if(key==='sugar'){
-    assert.match(await text(single),/Gesamtzucker.+EU-Referenz.+freie Zucker.+Obst und Milch/s);
-    assert.equal(await el(single+' .kbDayBar').count(),0);
-    assert.match(await text('#kb-scope'),/EU-Referenz/);
+    assert.match(await text(single),/Freie Zucker.+4,2 g.+7 %.+Gesamtzucker.+6,7 g.+Obst und Milch.+Ahornsirup/s);
+    assert.equal(await el(single+' .kbFreeSugar').count(),1);
+    assert.match(await text('#kb-scope'),/Gesamtzucker.+freie Zucker/);
+   }else if(key==='fiber'){
+    assert.match(await text(single),/Rund 31 % der Mindestmenge.+30 g/s);
+    assert.equal(await el(single+' .kbDayBar').count(),1);
    }else{
     assert.match(await text(single),/% der Tagesgrenze.+nicht ausschöpfen/s);
     assert.match(await text('#kb-scope'),/Tagesgrenze/);

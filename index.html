@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gesunde Ernährung und Lebensmittel im Vergleich · Foodie</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Foodie"><meta property="og:url" content="https://foodie.engert.me/"><meta property="og:title" content="Ernährung verstehen. Bewusst entscheiden. Genussvoll essen."><meta property="og:description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><meta property="og:image" content="https://foodie.engert.me/bilder/foodie-vorschau.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1942"><meta property="og:image:height" content="810"><meta property="og:image:alt" content="Foodie: Bunter Schriftzug mit Blättern, Tomate, Orange und Kirsche."><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/foodie-192.png"><link rel="stylesheet" href="foodie.css?v=ee68c7cb0a"><script defer src="foodie.js?v=ee68c7cb0a"></script><style id="staticStart">#appOffer{display:flex;align-items:center;gap:4px;padding:0 clamp(10px,3vw,24px);max-width:var(--food-frame);
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gesunde Ernährung und Lebensmittel im Vergleich · Foodie</title><meta name="description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><link rel="canonical" href="https://foodie.engert.me/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Foodie"><meta property="og:url" content="https://foodie.engert.me/"><meta property="og:title" content="Ernährung verstehen. Bewusst entscheiden. Genussvoll essen."><meta property="og:description" content="Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen."><meta property="og:image" content="https://foodie.engert.me/bilder/foodie-vorschau.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1942"><meta property="og:image:height" content="810"><meta property="og:image:alt" content="Foodie: Bunter Schriftzug mit Blättern, Tomate, Orange und Kirsche."><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#125740"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="icons/foodie-apple.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/foodie-192.png"><link rel="stylesheet" href="foodie.css?v=3262ce83c3"><script defer src="foodie.js?v=3262ce83c3"></script><style id="staticStart">#appOffer{display:flex;align-items:center;gap:4px;padding:0 clamp(10px,3vw,24px);max-width:var(--food-frame);
  margin:0 auto;border-bottom:1px solid var(--line);background:#f5f8f7}
 #appOffer button,#appDialog button,#panel #appMenu{font:inherit;cursor:pointer;background:transparent;
  color:var(--green);font-size:.92rem;font-weight:600;min-height:42px;border:0;padding:6px 5px}
@@ -716,13 +716,18 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 .planSum{background:#edf5f1;color:var(--green);padding:12px 14px;border-radius:11px}
 .planBasis{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin:0 0 7px}
 .planBasis a{display:inline-flex;align-items:center;min-height:var(--food-hit);font-weight:620}
-.planFigures{display:grid;gap:12px;margin:8px 0;font-size:.95rem;color:var(--body);font-variant-numeric:tabular-nums}
-.planMetric{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;line-height:1.35}
-.planMetric b{font-size:1rem}
-.planMetric strong{margin-inline-start:auto;color:var(--green)}
-.planMetric i{width:100%;height:7px;border-radius:5px;background:linear-gradient(to right,#398372 var(--planLow),#96b9ac var(--planLow) var(--planHigh),#d4e4dd var(--planHigh))}
-.planMetric small{width:100%;overflow-wrap:anywhere;line-height:1.3}
-#planRows{padding:0;margin:0;list-style:none}
+.planFigures{margin:4px 0 8px;font-size:.92rem;color:var(--body);font-variant-numeric:tabular-nums}
+.planMetric{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 7px;line-height:1.3;padding:8px 0;border-bottom:1px solid #d5e5dd}
+.planMetric>span{font-weight:640}
+.planMetric>b,.planMetric>strong{grid-column:2;text-align:right}
+.planMetric>strong{grid-row:3;color:var(--green);font-size:.82rem}
+.planMetric i{grid-row:2;grid-column:1/-1;width:100%;height:7px;border-radius:5px;background:linear-gradient(to right,#398372 var(--planLow),#96b9ac var(--planLow) var(--planHigh),#d4e4dd var(--planHigh))}
+.planMetric small{grid-column:1;grid-row:3;font-size:.82rem;overflow-wrap:anywhere;line-height:1.35}
+.planMetric small.planNote{grid-column:1/-1;grid-row:4}
+.planNeutral i{background:linear-gradient(to right,#607786 var(--planLow),#dce5e8 var(--planLow))}
+.planNeutral strong{color:#405460}
+#planRows{padding:0;margin:10px 0 0;list-style:none}
+.planGrid #planToFigures{width:100%;border:0;background:transparent;text-decoration:underline;text-underline-offset:.2em}
 #planRows li{padding:10px 0;border-top:1px solid var(--line)}
 .planRowTitle{font-weight:590}
 .planControls{justify-content:space-between;margin-top:6px}
@@ -737,10 +742,11 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
  #planKinds{grid-template-columns:.75fr 1.15fr 1.5fr .85fr}
 }
 @media(min-width:990px){
- .planGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:30px}
- .planChoice{grid-area:1/1/3/2}
- #planRows{grid-area:3/1}
- .planTips{grid-area:2/2/4/3}
+ .planGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:30px}
+ .planChoice{grid-area:1/1}
+ .planSum{grid-area:1/2/3/3}
+ .planTips{grid-area:2/1}
+ #planToFigures{display:none}
 }
 
 /* Im Alltag zuerst die Aufgabe zeigen, danach die Werkzeuge und die Beispiele. */
@@ -804,17 +810,23 @@ figure.withNumbers th .reading{font-size:.78rem;color:var(--muted)}
 #main .directAmounts button[aria-pressed=true]{color:white;background:#10594d;font-weight:650}
 
 .planAuthor[hidden]{display:none}
-.planAuthor:not([hidden]){margin-top:-3px}
+.planAuthor:not([hidden]){margin-top:-1px;padding-top:1px;background:#edf5f1}
+.planAuthor>span{grid-column:1/-1;font-size:.82rem}
 .planAuthor span,.planAuthor strong,.planMetric.usesAuthor strong{color:var(--food-author-text)}
 .planAuthor i{background:linear-gradient(to right,var(--food-author-bar) var(--authorShare),var(--food-author-track) var(--authorShare))}
-.planAuthor a{font-size:.875rem;line-height:1.4;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em}
+.planAuthor a{grid-column:1/-1;grid-row:4;font-size:.84rem;line-height:1.35;padding:.25rem 0;text-decoration:underline;text-underline-offset:.2em}
 .planMetric.usesAuthor i{background:linear-gradient(to right,var(--food-author-bar) var(--planLow),var(--food-author-track) var(--planLow))}
 .planAuthor.usesDge span,.planAuthor.usesDge strong{color:var(--green)}
 .planAuthor.usesDge i{background:linear-gradient(to right,#398372 var(--authorShare),#d4e4dd var(--authorShare))}
 
-.planSaltLimit .planLess,.planSaltLimit strong{color:var(--food-limit-text);font-weight:650}
-.planSaltLimit .planLess{font-size:.8rem;margin-left:.25rem}
-.planSaltLimit i{background:linear-gradient(to right,var(--food-limit-bar) var(--planLow),var(--food-limit-track) var(--planLow));border-radius:4px 0 0 4px;border-right:3px solid var(--food-limit-text);box-sizing:border-box}
+.planLimit .planLess,.planLimit strong{color:var(--food-limit-text);font-weight:650}
+.planMore{color:var(--green)}
+.planLess,.planMore{font-size:.79rem;white-space:nowrap;margin-left:.15rem}
+.planLimit i{background:linear-gradient(to right,var(--food-limit-bar) var(--planLow),var(--food-limit-track) var(--planLow));border-radius:4px 0 0 4px;border-right:3px solid var(--food-limit-text)}
+.planSugarRange i{
+ background:linear-gradient(to right,var(--food-limit-bar) var(--planLow),transparent var(--planLow) var(--planHigh),var(--food-limit-track) var(--planHigh)),
+ repeating-linear-gradient(120deg,var(--food-limit-bar) 0 2px,var(--food-limit-track) 2px 5px)
+}
 /* Gemeinsamer Abschluss in der App und in der statischen Leseansicht. */
 footer{
  --project-ink:#253536;--project-link:#205d4b;--project-line:#d7e1df;
