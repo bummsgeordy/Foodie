@@ -765,7 +765,7 @@ const foodDays=[
 ];
 const dayLabels=['Frühstück','Mittagessen','Abendessen','Zwischendurch'];
 const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${dayLabels[i]}</b><br>${foodLine(l)}</p>`).join('');
-pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche Energie, Nährstoffe und Kosten für je vier Mahlzeiten. Was beim Frühstück fehlt, kann später dazukommen.',`<div class="fxFields">${['Bisher','Zum Vergleich'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Beispieltage liefern unterschiedlich viel Energie und sind nicht auf deinen Bedarf abgestimmt. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
+pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche Energie, Nährstoffe und Kosten für je vier Mahlzeiten. Dein eigener Tagesplan bleibt unverändert.',`<div class="fxFields">${['Beispiel A','Beispiel B'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Beispieltage liefern unterschiedlich viel Energie und sind nicht auf deinen Bedarf abgestimmt. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
  $('fxDays').innerHTML=fxCompare(...sums,keys,'dayValues','Je Tag',['e','p','cost'])+`<div class="fxGrid">${days.map(d=>`<div class="fxCard">${dayDesc(d)}</div>`).join('')}</div>`+
@@ -893,7 +893,7 @@ pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, 
  <a href="https://github.com/bummsgeordy/Foodie/issues" target="_blank" rel="noopener">Frage stellen oder Fehler auf GitHub melden ↗</a>
  <small>Die Beiträge sind öffentlich. Bitte teile dort keine persönlichen Gesundheitsdaten.</small>
 </div>`,'project mri',['quellen','Daten und Methoden prüfen']);
-($('einkauf').querySelector('[data-meal="muesli"]')||$('einkauf').querySelector('.panel')).insertAdjacentHTML('afterend',` ${fxLink('ersatz/drinks','Drinks vergleichen')}<h3>Was bedeutet „davon Zucker“?</h3><p>Die Nährwerttabelle zählt auch natürlich enthaltenen Zucker mit. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen. Vergleiche bei Getränken die Werte je 100 ml und den Preis je Liter.</p>`);
+$('etikettMuesli').insertAdjacentHTML('beforeend',` ${fxLink('ersatz/drinks','Drinks vergleichen')}<h3>Was bedeutet „davon Zucker“?</h3><p>Die Nährwerttabelle zählt auch natürlich enthaltenen Zucker mit. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen. Vergleiche bei Getränken die Werte je 100 ml und den Preis je Liter.</p>`);
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
@@ -976,6 +976,7 @@ window.foodVisit=(id,part)=>{
  if(id==='beratung'&&!window.foodReturn){
   const topic=new URL(location.href).searchParams.get('von');
   if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
+  else if(topic==='gesundheit/khk')$('fxTalk').value=0;
   else if(part==='kraft')$('fxTalk').value=5;
  }
  if(id==='einstieg'){

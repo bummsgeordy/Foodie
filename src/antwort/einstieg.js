@@ -14,6 +14,23 @@
   anchor.after(a);
   return a;
  };
+ const shortcuts=(root,targets)=>{
+  const nav=document.createElement('nav');
+  nav.className='taskLinks';
+  nav.setAttribute('aria-label','Weitere Möglichkeiten');
+  for(const [key,text] of targets){
+   const a=document.createElement('a');
+   a.href=urlOf('#'+key);
+   a.textContent=text+' →';
+   nav.append(a);
+  }
+  root.append(nav);
+ };
+ const plan=['tagesplanung','Meinen Tag planen'],sample=['tage','Zwei Beispieltage vergleichen'],week=['abnehmen/bilanz','Energie durch Tausch pro Woche'];
+ shortcuts($('tagesplanung').querySelector('.planChoice'),[sample,week]);
+ shortcuts($('tage'),[plan,week]);
+ shortcuts($('abnehmen').querySelector('.wdBudget'),[plan,sample]);
+ shortcuts($('budgetFields').parentElement,[['visualisierungen/preis-protein','Preis pro Portion'],['visualisierungen/proteinpreis','Preis pro 10 g Eiweiß']]);
  step($('heatExample'),'naehrstoffquellen','Gute Nährstoffquellen erkennen','Was ist außer der Menge noch wichtig?');
  step($('turnSwap'),'abnehmen/bilanz','Mehrere Änderungen kombinieren','Getränke, Snacks und Beilagen für eine Woche vergleichen');
  step($('budgetFields'),'preiswert','Drei Mahlzeiten planen','Mit deinem Budget und den Preisen aus Foodie');

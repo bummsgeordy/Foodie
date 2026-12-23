@@ -679,6 +679,7 @@ function detailPage(id,part){
   parents.push(['kochbuch',r.title,true]);
   heading.textContent=window.cookTitle;
  }
+ if(nested&&id!=='gerichte'&&katalog.entries.has(id))parents.push([id,katalog.entries.get(id).title,true]);
  const label=nested&&r?r.title:heading?.textContent;
  paintPath(parents,label);
  if(id==='kochbuch'&&!window.cookTitle){
@@ -690,9 +691,9 @@ function detailPage(id,part){
  if(label)document.title=label+' · Foodie';
  sizeHeader();
  if(id==='etikett'&&part){
-  const area=document.getElementById(part);
+  const area=document.getElementById(part==='eigene'?'etikettVergleich':part);
   if(area&&document.getElementById('etikettenTool').contains(area)){
-   area.scrollIntoView({block:'start'});return true;
+   reveal(area);return true;
   }
  }
  if(impact||['einstieg','abnehmen','wirkung'].includes(id)){

@@ -73,7 +73,7 @@ const cards={
  "umweltwert": [
   "Wie unterscheiden sich zwei Lebensmittel?",
   "Vergleiche Klima, Wasserknappheit, fossile Energie und das Risiko einer Überdüngung von Süßwasser.",
-  "Vergleiche die beiden Seiten immer Zeile für Zeile. Der Gesamtwert oben fasst 16 unterschiedlich gewichtete Wirkungen zusammen.",
+  "AGRIBALYSE · Frankreich · gleiche Menge in Gramm. Der Gesamtwert bündelt 16 gewichtete Wirkungen. Vergleiche die Einzelwerte je Zeile.",
   "a"
  ],
  "datenqualitaet": [
@@ -84,14 +84,14 @@ const cards={
  ],
  "preis-protein": [
   "Wie viel Eiweiß bekomme ich für mein Geld?",
-  "Oben links liegen Zutaten mit viel Eiweiß und niedrigem Preis pro Portion.",
-  "Jeder Punkt steht für eine Zutat. Weiter rechts wird es teurer, weiter oben nimmt der Eiweißgehalt zu.",
+  "Alle Portionen wiegen gleich viel. Eine günstige Portion kann wenig Eiweiß enthalten und dadurch pro 10 g Eiweiß teurer sein.",
+  "Alle Portionen wiegen gleich viel. Oben links liegen Zutaten mit viel Eiweiß zu einem niedrigen Portionspreis.",
   "m"
  ],
  "proteinpreis": [
   "Was kosten 10 g Eiweiß?",
   "Für 10 g Eiweiß braucht man hier mehr Tofu als Putenbrust. Die Preise gelten für diese unterschiedlichen Mengen.",
-  "Der Balken zeigt den Preis für dein Eiweißziel. Darunter steht, wie viel du dafür von der jeweiligen Zutat bräuchtest.",
+  "Die Eiweißmenge bleibt gleich. Der Balken zeigt, was die dafür nötige Portion kostet. So kann eine andere Zutat günstiger sein.",
   "grams"
  ],
  "mahlzeiten": [
@@ -125,7 +125,7 @@ const chapter=k=>'einstieg/kapitel/'+k;
 const group=(k,g)=>chapter(k)+'/'+g;
 const badge=key=>key==='umwelt'?'Umwelt':chapters[key];
 const entries=new Map(),groups={};
-const calculators=new Set('tagesplanung preiswert ernaehrung einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser kochbuch etikett gerichte budget preise klein ersatz portionen tage'.split(' '));
+const calculators=new Set('start tagesplanung preiswert ernaehrung einstieg/ausprobieren bedarf mix vergleich fleisch abnehmen/fxCurve abnehmen/bilanz abnehmen/getraenk abnehmen/portion abnehmen/brotzeit abnehmen/faser kochbuch etikett gerichte budget preise klein ersatz portionen tage'.split(' '));
 const graph=new Set('ernaehrung kochbuch einstieg/ausprobieren wirkung wirkung/blutdruck abnehmen/fxCurve abnehmen/brotzeit abnehmen/volumen abnehmen/portion abnehmen/faser portionen mix vergleich'.split(' '));
 for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
  for(const [g,label,tip,items] of list){
@@ -179,6 +179,10 @@ entries.get('naehrstoffquellen').topics.push('mikro');
 entries.get('teller/tagesziel').nested=true;
 const rows=[...entries.values()].filter(r=>!r.nested);
 for(const r of rows){
+ if(r.dest==='start/plotAxis')r.purpose='Diagramm in „Zutaten finden“';
+ if(r.dest==='atlas/preise')r.purpose='Preistabelle in „Lebensmitteldaten“';
+ if(r.dest==='beratung')r.purpose='Gesprächskarte zum Drucken';
+ if(r.dest==='gesundheit')r.purpose='Beispiele mit Belegen';
  if(r.dest==='kochbuch')r.purpose='Rezept kochen';
  if(r.dest==='gerichte'||r.dest.startsWith('gerichte/'))r.purpose='Varianten vergleichen';
  if(r.dest.endsWith('/halb'))r.purpose='Halben Tausch vergleichen';
@@ -249,6 +253,7 @@ const samples={
  priceQuery:glyph(tag+words(62,45,'€/kg',23))
 };
 const motifs={
+ start:glyph([70,46,87].map((w,i)=>rect(12,10+20*i,92,10,pale)+rect(12,10+20*i,w,10,i===0?ink:warm)).join('')),
  naehrstoffquellen:previewImage(homeURL.href+'eiweissquellen.webp'),
  ernaehrung:samples.heat,preiswert:glyph('<circle cx="40" cy="37" r="31" fill="#d9eae1"/><circle cx="40" cy="37" r="22" fill="#448371"/><path d="M40 15v22h22a22 22 0 0 0-22-22" fill="#ecb65c"/><circle cx="84" cy="46" r="22" fill="#f8eaca"/>'+words(84,54,'€',25)),
  kochbuch:glyph('<path d="M22 18v18h36m36-18v18H58v22" stroke="#296858" stroke-width="4" fill="none"/>'+rect(4,3,36,19,warm)+rect(76,3,36,19,ink)+rect(36,49,44,21,ink)),
@@ -310,10 +315,10 @@ const terms={
  "klein": "Eine Zutat schrittweise tauschen Hummus Gouda Brotzeit Tofu Bolognese Sojagranulat",
  "ersatz": "Welche Nährstoffe ändern sich beim Tausch? Milch ersetzen Vitamin B12 Jod Calcium Eisen",
  "tausch": "Zwei Zutaten direkt vergleichen Austausch Preis",
- "start": "Passende Zutaten finden Lebensmittel Filter Protein Eiweiß Klima Ziel Preis Gewichten Rangliste Balance Schwerpunkte",
+ "start": "Diagramm Passende Zutaten finden Lebensmittel Filter Protein Eiweiß Klima Ziel Preis Gewichten Rangliste Balance Schwerpunkte",
  "vergleich": "Gleich viel Eiweiß vergleichen Proteinvergleich",
  "portionen": "Gleiche Portionen vergleichen Umweltwert",
- "tagesplanung":"Tagesplan Mahlzeiten planen Apfel Frühstück Lebensmittel speichern eigenes Rezept Kalorien Tagesbilanz Nährwerte",
+ "tagesplanung":"Tagesplanung Tagesplan Mahlzeiten planen Apfel Frühstück Lebensmittel speichern eigenes Rezept Kalorien Tagesbilanz Nährwerte",
  "teller": "Eine Mahlzeit zusammenstellen Tagesziel",
  "tage": "Ganze Tage vergleichen Tagesplan",
  "visualisierungen": "Alle Grafiken entdecken Diagramme",
@@ -343,19 +348,25 @@ const examples={
  vergleich:'Wie viel Tofu, Rinderhack oder Hähnchen liefert gleich viel Eiweiß?',
  mix:'Bulgur und Linsen mischen und die Eiweißbausteine vergleichen.',
  bedarf:'Deine Angaben bestimmen die Tageswerte für Energie und Eiweiß in Rezepten und Tagesplanung.',
- tagesplanung:'Stelle Mahlzeiten selbst oder aus Vorlagen zusammen. Sieh Kosten pro Portion und Tagesanteile und speichere eigene Rezepte.',
+ start:'Sortiere nach deinen Schwerpunkten und prüfe das Ergebnis im Diagramm.',
+ tage:'Vergleiche zwei Beispielmenüs. Dein Tagesplan bleibt unverändert.',
+ tagesplanung:'Vom Apfel bis zum Rezept · welche Mengen und Nährwerte kommen in deinem Tagesplan zusammen?',
  kochbuch:'Wähle ein Rezept, starte den Kochmodus oder füge eine Portion zum Tagesplan hinzu.',
  ersatz:'Milch und Sojadrink bei gleicher Menge auf Calcium und Jod prüfen.',
  fleisch:'Hähnchenbrust vor und nach dem Braten vergleichen.',
  'ernaehrung':'Vergleiche zwei Lebensmittel direkt, etwa Haferflocken und Müsli pro 100 g.',
  'abnehmen/portion':'Was passiert mit der glykämischen Last, wenn du die Reismenge halbierst?',
- 'abnehmen/bilanz':'Tausche etwa Limo gegen Wasser. Sieh, wie viele Kalorien das in einer Woche ausmacht.',
+ 'abnehmen/bilanz':'Wochenbilanz · Wie viele kcal ändern sich, wenn du mehrmals pro Woche Limo durch Wasser ersetzt?',
  'abnehmen/beispiele':'Wasser statt Limo oder mehr Gemüse auf dem Brot?',
- 'umwelt/ecoInputs':'Zwei Portionen bei Klima, Wasserknappheit und drei weiteren Umweltwerten vergleichen.',
+ 'umwelt/ecoInputs':'ifeu · Deutschland. Passe zwei Portionsgrößen an und vergleiche sie auch in der Tabelle.',
  'umwelt/envAxis':'Wo liegen Tofu und Rindfleisch bei Klima und Wasserknappheit?',
  'umwelt/chain':'Wie viel trägt der Transport von Tomaten zum Klimawert bei?',
  'umwelt/kalender':'Wann gibt es Tomaten aus heimischem Anbau?',
- 'gesellschaft/budgetInputs':'Was kosten zwei Zutaten pro Portion und für gleich viel Eiweiß?',
+ 'gesellschaft/budgetInputs':'Was kosten zwei Zutaten pro Portion und pro 10 g Eiweiß?',
+ 'visualisierungen/preis-protein':'Gleich schwere Portionen · Was kosten sie und wie viel Eiweiß enthalten sie?',
+ 'visualisierungen/proteinpreis':'Gleich viel Eiweiß · Wie viel kostet die dafür nötige Menge?',
+ budget:'Pro Packung · Was kostet der Wocheneinkauf und was bleibt übrig?',
+ preiswert:'Pro Tag · Stelle drei Mahlzeiten für ein Tagesbudget zusammen.',
  gerichte:'Von der Bolognese bis zum Curry mit Einkaufsliste für ein bis sechs Portionen.',
  'einstieg/ausprobieren':'Hack durch Soja oder Käse durch Hummus ersetzen.',
  klein:'Wie verändern sich Kosten und Klima bei halb so viel Hack in der Bolognese?',
@@ -365,7 +376,7 @@ const examples={
  'visualisierungen/proteinmix':'Was ändert sich bei mehr Linsen und weniger Bulgur?',
  'visualisierungen/rezeptwechsel':'Rinderhack oder Sojagranulat in der Bolognese vergleichen.',
  'visualisierungen/belag':'Zwei Beläge bei gleichem Gewicht oder bei gleicher Eiweißmenge vergleichen.',
- 'visualisierungen/umweltwert':'Wie unterscheiden sich Tofu und Seitan bei Klima und Wasserknappheit?',
+ 'visualisierungen/umweltwert':'AGRIBALYSE · Frankreich. Vergleiche Tofu und Seitan bei gleichem Gewicht.',
  'visualisierungen/datenqualitaet':'Für welche Zutaten sind die Umweltangaben unsicher?',
  'visualisierungen/prioritaeten':'Sortiere dieselben Lebensmittel nach Preis, Eiweiß oder Umweltwirkung.',
  'visualisierungen/mahlzeiten':'Burger, Pasta, Curry, Grillteller und Reis-Bowl in je drei Varianten.',
@@ -463,7 +474,7 @@ const weightTopics={
  brotzeit:['Was ändert sich, wenn Gemüse Brot ersetzt?','Bread','density mri'],
  faser:['Wie viele Ballaststoffe stecken in der Portion?','Fiber','fiberGoal mri'],
  portion:['Wie verändert die Portion die glykämische Last?',null,'giValues giCans giMath mri diabetes hypo'],
- bilanz:['Wochenbilanz',null,'dge water mri density tissue hall'],
+ bilanz:['Energie durch Tausch pro Woche',null,'dge water mri density tissue hall'],
  beispiele:['Vier kleine Änderungen im Vergleich',null,'mri tissue'],
  volumen:['Gleiche Kalorien, mehr auf dem Teller',null,'density energyNeed'],
  fxCurve:['Wie verändert sich das Gewicht mit der Zeit?',null,'hall nih']
@@ -544,11 +555,11 @@ const graphNotes={
 };
 const impactViews={
  umwelt:['Für die Klimabilanz zählt neben der Entfernung auch die Anbauweise. Vergleiche Tomaten aus dem Freiland mit solchen aus einem beheizten Gewächshaus.','klimabeleg'],
- 'umwelt/ecoInputs':['Klima und Wasserknappheit können unterschiedlich ausfallen. Je kürzer der Balken, desto niedriger der Modellwert.','klimabeleg'],
+ 'umwelt/ecoInputs':['Welche Portion belastet Klima oder Wasser weniger? ifeu · Deutschland bis zur Kasse · g CO₂e und Liter-Äquivalente je Portion. Kürzere Balken bedeuten niedrigere Werte.','klimabeleg'],
  'umwelt/envAxis':['Unten links liegen Portionen mit niedrigen Werten auf beiden Achsen. Tippe auf einen Kreis, um die Werte zu sehen.','klimabeleg'],
  'umwelt/chain':['Wie viel tragen Anbau, Transport und Küche bei? Wähle eine Umweltwirkung für die Ernährung in Deutschland einschließlich der Getränke.','klimabeleg'],
  'umwelt/kalender':['Heimisches Gemüse gibt es auch außerhalb der Erntezeit, etwa aus dem Lager. Wähle einen Monat. Der Kalender berücksichtigt auch geschützten Anbau.','klimabeleg'],
- 'umwelt/tabelle':['Die Portionsgröße beeinflusst alle fünf Werte. Vergleiche zuerst Klima und Wasserknappheit. Für alle angezeigten Lebensmittel liegen im deutschen Modell fünf Werte vor.','klimabeleg'],
+ 'umwelt/tabelle':['ifeu · Deutschland bis zur Kasse. A und B zeigen deine Mengen, die übrigen Zeilen Beispielportionen.','klimabeleg'],
  gesellschaft:['Herkunft und Verarbeitung können in verschiedenen Ländern liegen. Wähle ein Produkt und schau nach, was über Arbeit und Tierhaltung bekannt ist und was offenbleibt.','sozialbeleg'],
  'gesellschaft/budgetInputs':['Vergleiche den Preis pro Portion und für die gleiche Menge Eiweiß. Eigene Grundpreise gelten in allen Rechnern.','preisbeleg']
 };
@@ -568,6 +579,14 @@ function impactView(id,part){
  const key=Object.hasOwn(impactViews,id+'/'+part)?id+'/'+part:id;
  const [intro,ref]=impactViews[key];
  const current=entries.get(key);
+ if(id==='umwelt'){
+  const nav=el('ecoViews');
+  nav.hidden=!['ecoInputs','tabelle'].includes(part);
+  for(const a of nav.children){
+   if(a.hash==='#'+part||a.hash==='#umwelt/'+part)a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+  }
+ }
  const title=page.querySelector('h1');
  title.textContent=current.title;
  page.querySelector('.oneLine').innerHTML=intro+' '+A(chapter('quellen')+'/'+ref,'Belege','class="impactRef"');
@@ -575,7 +594,7 @@ function impactView(id,part){
   panel.hidden=panel.dataset.impact!==(key===id?'overview':part);
  }
  const links=id==='umwelt'&&key!==id?[id,...siblings[id]]:siblings[id];
- page.querySelector('.impactLinks').innerHTML='<h2>Weiter zum Thema</h2>'+links.filter(dest=>dest!==key).map(dest=>{
+ page.querySelector('.impactLinks').innerHTML='<h2>Weiter zum Thema</h2>'+links.filter(dest=>dest!==key&&!(id==='umwelt'&&!el('ecoViews').hidden&&['umwelt/ecoInputs','umwelt/tabelle'].includes(dest))).map(dest=>{
   const r=entries.get(dest);
   return A(dest,'<b>'+r.title+' →</b><small>'+r.desc+'</small>');
  }).join('');
@@ -651,12 +670,12 @@ function toolsFor(g,items){
  const options=items.concat(additions);
  // Die Kapitel zeigen eine Auswahl. Spezialvergleiche bleiben über Grafiken, Rechner und Sitemap erreichbar.
  const picks={
-  grundlagen:['ernaehrung','gesundheit'],
+  grundlagen:['ernaehrung','naehrstoffquellen','gesundheit'],
   makro:['ernaehrung','atlas'],protein:['bedarf','vergleich','@proteinrang','einstieg/zutaten'],
   mikro:['@calcium'],wohlbefinden:['abnehmen/volumen','abnehmen/faser'],
   gewicht:['abnehmen','abnehmen/beispiele','abnehmen/bilanz','muskeln','halten'],
   diabetes:['abnehmen/portion','abnehmen/faser'],khk:['wirkung','wirkung/blutdruck','@salz'],
-  planen:['tagesplanung','tage','teller','start','start/plotAxis'],
+  planen:['tagesplanung','tage','teller','start'],
   tauschen:['portionen','klein','@tausch','@brot','@prioritaeten'],
   arbeit:['einstieg/folgen','gesellschaft','onehealth']
  };

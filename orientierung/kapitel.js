@@ -129,8 +129,8 @@ const gruppen={
     ],
     [
      "gesundheit",
-     "Gesunde Ernährung im Alltag",
-     "Empfehlungen für Herz, Knochen und Verdauung mit den zugehörigen Studien."
+     "Gesundheitsfragen im Alltag",
+     "Beispiele für Herz, Knochen und Verdauung. Zu jeder Frage findest du die passende Quelle."
     ]
    ]
   ],
@@ -168,7 +168,7 @@ const gruppen={
     ],
     [
      "abnehmen/bilanz",
-     "Wochenbilanz",
+     "Energie durch Tausch pro Woche",
      "Getränke, Süßigkeiten, Brot und Beilagen zusammenstellen und die Energieänderung für die Woche ablesen."
     ],
     [
@@ -430,7 +430,7 @@ const gruppen={
    [
     [
      "tagesplanung",
-     "Tagesplanung",
+     "Meinen Tag planen",
      "Plane einzelne Lebensmittel und Rezepte ein oder passe eine Vorlage an. Du siehst den Preis pro Portion und kannst eigene Mahlzeiten speichern."
     ],
     [
@@ -440,13 +440,13 @@ const gruppen={
     ],
     [
      "tage",
-     "Zwei Tage vergleichen",
+     "Zwei Beispieltage vergleichen",
      "Nachvollziehen, wie sich einzelne Mahlzeiten über den Tag summieren."
     ],
     [
      "start",
      "Zutaten finden",
-     "Wähle deinen Schwerpunkt und vergleiche Zutaten nach Nährwerten, Klima und Preis."
+     "Sortiere Zutaten nach deinen Schwerpunkten. Im Diagramm siehst du, wie die Werte zusammenhängen."
     ]
    ]
   ],
@@ -457,7 +457,7 @@ const gruppen={
    [
     [
      "etikett",
-     "Nährwerte und Zutaten verstehen",
+     "Etikett prüfen",
      "Zwei Packungen vergleichen und die Werte für deine Portion berechnen."
     ],
     [
@@ -472,8 +472,8 @@ const gruppen={
     ],
     [
      "einkauf",
-     "Etiketten lesen",
-     "Angaben und Siegel auf der Verpackung einordnen."
+     "Einkauf vorbereiten",
+     "Vom Brotbelag bis zum Wocheneinkauf · Beispiele, Mengen und Kosten."
     ]
    ]
   ]

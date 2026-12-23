@@ -4,6 +4,10 @@
  if(!root)return;
  const $=id=>root.querySelector('#'+id);
  window.foodieEtikett=part=>{
+  if(part==='eigene'&&active!==pairs.length){
+   active=pairs.length;
+   choose();
+  }
   const detail=document.getElementById(part);
   if(detail?.tagName==='DETAILS'&&root.contains(detail))detail.open=true;
  };
@@ -103,7 +107,44 @@
   }
   return '';
  }
+ // Zwei konkrete Packungen sind keine Preisänderung für die ganze Datenbank.
+ const packs=new Map();
+ function packRow(){
+  const key=active+'-'+state().unit;
+  if(!packs.has(key))packs.set(key,[{},{}]);
+  return packs.get(key);
+ }
+ function drawPacks(){
+  const box=$('etPackages'),u=state().unit;
+  box.innerHTML=specs[active].titles.map((title,i)=>`<fieldset>
+   <legend>${title}</legend>
+   <label>Preis in €<input inputmode="decimal" autocomplete="off" maxlength="10" data-pack="price"></label>
+   <label>Inhalt in ${u}<input inputmode="decimal" autocomplete="off" maxlength="10" data-pack="size"></label>
+   <output></output>
+  </fieldset>`).join('');
+  [...box.children].forEach((el,i)=>{
+   const row=packRow()[i];
+   for(const input of el.querySelectorAll('input')){
+    const k=input.dataset.pack;
+    input.value=row[k]||'';
+    input.oninput=()=>{row[k]=input.value;packResults()};
+   }
+  });
+  packResults();
+ }
+ function packResults(){
+  const u=state().unit,portion=quantity();
+  $('etPackBasis').textContent=portion==null?'Portion eingeben ↑':'Portion ändern · '+fmt(portion)+' '+u+' ↑';
+  const money=n=>n>0&&n<.005?'< 0,01 €':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+  packRow().forEach(({price='',size=''},i)=>{
+   const p=num(price),m=num(size);
+   const out=$('etPackages').children[i].querySelector('output');
+   out.textContent=!price&&!size?'':p==null||!(m>0)?'Preis und Inhalt prüfen.':
+    money(p*1000/m)+' je '+(u==='ml'?'Liter':'kg')+(portion==null?'':' · '+money(p*portion/m)+' für '+fmt(portion)+' '+u);
+  });
+ }
  function drawResult(){
+  packResults();
   const s=state(),k=s.key,labels=specs[active].titles;
   const q=s.per100?100:quantity();
   setBasis();
@@ -194,6 +235,7 @@
   const s=state(),spec=specs[active];
   root.querySelectorAll('[data-et]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
   $('etHint').textContent=spec.why;
+  drawPacks();
   $('etUnit').textContent='Portion in '+s.unit;
   $('etAmount').value=s.amount;
   $('etKey').value=s.key;
@@ -244,6 +286,7 @@
  };
  $('etClear').onclick=()=>{
   own.g={};own.ml={};
+  for(const u of ['g','ml'])packs.delete(pairs.length+'-'+u);
   choose();
   $('etRaw0').focus();
  };

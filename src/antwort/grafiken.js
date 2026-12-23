@@ -48,7 +48,7 @@
  function suggest(slug,q){
   let ids=Array.from($('vxLead').querySelectorAll('[data-vingredient]'),row=>Number(row.dataset.vingredient));
   if(slug==='preis-protein')ids=[+q.focus];
-  if(slug==='proteinmix')ids=[+q.x>0&&+q.first,+q.x<100&&+q.second].filter(Boolean);
+  if(slug==='proteinmix')ids=[+q.x>0&&+q.first,+q.x<(q.total||100)&&+q.second].filter(Boolean);
   if(slug==='belag'||slug==='umweltwert')ids=[+q.a,+q.b];
   let best,score=0;
   if(ids.length)for(const dish of window.cookDirectory){
@@ -65,6 +65,7 @@
  }
  window.foodChartAction=(slug,q)=>{
   needs.hidden=slug!=='proteinpreis';
+  if(slug==='proteinmix'&&q.total)$('vxReading').textContent='Die beiden Mengen ergeben zusammen '+q.total+' g. Die Balken zeigen das Aminosäuremuster je Gramm Eiweiß.';
   practical(slug,q);
   suggest(slug,q);
  };

@@ -68,3 +68,29 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
 #contentStart #dishFlow{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 #contentStart #dishFlow a{display:inline-flex;align-items:center;min-height:var(--food-hit);white-space:normal}
 #contentStart #dishFlow a:first-child:not(:only-child){font-weight:680}
+
+#contentStart .taskLinks:not([hidden]),#chartWays:not([hidden]){
+ display:flex;flex-wrap:wrap;gap:6px 12px;align-items:stretch;margin:.7rem 0 1rem
+}
+#contentStart :is(.taskLinks,#chartWays)>a,#contentStart .wayBack{
+ display:flex;align-items:center;min-height:44px;font-weight:620;font-size:.95rem;
+ line-height:1.32;white-space:normal;overflow-wrap:anywhere;color:var(--food-link)
+}
+#contentStart :is(#ecoViews,#chartWays)>a{
+ flex:1 1 0;justify-content:center;text-align:center;padding:7px 5px;
+ border:1px solid var(--food-control);border-radius:8px;text-decoration:none
+}
+#contentStart :is(#ecoViews,#chartWays)>[aria-current=page]{background:var(--food-link);border-color:var(--food-link);color:white}
+#contentStart :is(#ecoViews,#chartWays)>a:hover{text-decoration:underline}
+#contentStart .ecoMarked>*{background:#e5f4ed;color:var(--food-ink)}
+#contentStart .ecoMarked>th{border-left:3px solid var(--food-link)}
+#ecoSelected p{font-weight:620}
+
+#contentStart .wayBack[hidden]{display:none}
+#contentStart #chartWays a{font-size:.92rem}
+
+@media(max-width:670px){
+ #contentStart #tage .fxFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #contentStart #tage .foodChoices{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ #contentStart #tage .foodChoices button[data-option]{font-size:.875rem;hyphens:none;min-height:44px;padding:4px}
+}

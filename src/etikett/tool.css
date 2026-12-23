@@ -101,3 +101,13 @@
  #etikettenTool #etikettTabelle td:first-child{font-weight:640}
  #etikettenTool #etikettTabelle td:last-child:before{content:"Offen bleibt · ";font-weight:570}
 }
+
+#etikettenTool :is(#etikettPreis,#etikettBeispiele,#etikettBeispiele>div){scroll-margin-top:10rem}
+#etikettPreis{border-top:1px solid var(--food-line);padding-top:16px;margin:16px 0}
+#etPackages fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;border:0;padding:0;min-width:0;margin:12px 0}
+#etPackages legend,#etPackages output{color:var(--food-link);font-weight:680}
+#etPackages label{min-width:0;font-size:.92rem}
+#etPackages input{display:block;width:100%;min-width:0;min-height:44px;font-size:1rem}
+#etPackages output{grid-column:1/-1}
+#etikettBeispiele{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+#etikettBeispiele button{display:block;min-height:44px;margin-top:8px}

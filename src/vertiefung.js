@@ -60,7 +60,7 @@
  ${extra(glLink(37914),'Haferportion im GL-Rechner ändern')}
  <p class="fine">Zum Nachlesen · ${link(refs.oats,'Hafer und Verarbeitung')} · ${link('https://www.who.int/news-room/fact-sheets/detail/healthy-diet','WHO zur Auswahl')} · ${link(refs.amount,'GI und GL')} · ${link(foodQuality.carb(find(37914)).source,'GI-Tabelle')} · ${link(refs.gl,'GL-Bereiche')}</p>`:
  family===1?`${extra(aaLink(38917),'Bulgur und Linsen im Profilvergleich')}
- <p class="fine">Zum Nachlesen · ${link(refs.dge,'DGE zu Aminosäuren')} · ${link(refs.fao,'Vergleichsmuster der FAO')}</p>`:'';
+ <p class="fine"><a href="https://naehrstoffatlas.engert.me/#vergleich-protein" target="_blank" rel="noopener noreferrer">Eiweiß im Nährstoffatlas ↗</a> · ${link(refs.dge,'DGE zu Aminosäuren')} · ${link(refs.fao,'Vergleichsmuster der FAO')}</p>`:'';
  function qualityRow(f,main){
   const q=foodQuality.carb(f),p=foodQuality.protein(f);
   const served=metric==='kh'&&q?q.portion:f.m,m=uniform?100:served;

@@ -675,17 +675,17 @@ $('vxReset').click();
 assert.match($('dIntro').textContent,/Bulgur und Linsen/);
 assert.equal(guide.querySelector('#trail a').textContent,'Grafiken');
 menu().find(a=>a.dataset.route==='rechner').click();
-assert.equal(entries().length,28);
+assert.equal(entries().length,29);
 checkPreviews();
-assert.equal(new Set(itemKeys()).size,28);
+assert.equal(new Set(itemKeys()).size,29);
 const calculators=itemKeys();
 assert(!guide.querySelector('#directory [href*="pfFrom"],#directory [href*="tagesziel"],#directory [href*="vergleichen-mahlzeit"],#directory [href*="vergleichen-austausch"]'));
 const recommended=()=>[...guide.querySelectorAll('#directory .picked [data-entry]')];
-assert.deepEqual(recommended().map(a=>a.querySelector('b').textContent),['Wie viel Eiweiß/Energie brauche ich?','Tagesplanung','Nährstoffe vergleichen','Wochenbilanz','Rezepte']);
+assert.deepEqual(recommended().map(a=>a.querySelector('b').textContent),['Wie viel Eiweiß/Energie brauche ich?','Meinen Tag planen','Nährstoffe vergleichen','Energie durch Tausch pro Woche','Rezepte']);
 assert.equal(recommended()[0].querySelector('small').textContent,'Eiweiß/kcal · Rechner');
 assert.match(guide.querySelector('#explore .intro a').hash,/kapitel\/grafiken$/);
 guide.querySelector('#explore .tabs [href$="/gesundheit"]').click();
-assert(recommended().some(a=>a.textContent.includes('Wochenbilanz')));
+assert(recommended().some(a=>a.textContent.includes('Energie durch Tausch pro Woche')));
 assert.equal(entries().length,new Set(itemKeys()).size);
 guide.querySelector('#explore .intro a').click();
 assert.equal(w.location.hash,'#kapitel/grafiken/gesundheit');
@@ -1507,6 +1507,11 @@ for(const a of targets){
   assert.equal(trail.at(-2).hash,topic,a.href);
   assert.equal(trail.at(-1).pathname,a.pathname,a.href);
   assert.equal(trail.at(-1).hash,'#bilanz',a.href);
+ }else if(a.pathname.endsWith(paths.start)&&a.hash==='#plotAxis'){
+  const trail=[...nav.querySelectorAll('#trail a')];
+  assert.equal(trail.at(-2).hash,topic,a.href);
+  assert.equal(trail.at(-1).pathname,a.pathname,a.href);
+  assert.equal(trail.at(-1).hash,'',a.href);
  }else if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
 }
 firstVisit.close();
@@ -1609,6 +1614,35 @@ firstVisit.close();
  one('#content [data-close]').click();
  enter(paths.mix+'?mischung=37919,100,38575,0');
  assert.deepEqual(mix(),['37919','100','38575','0']);
+ // Auswahl und Mengen beim Wechsel zwischen Grafik, Tabelle und Rechner behalten.
+ change('#aaM0',83,'input');change('#aaM1',70,'input');
+ by('aaChartLink').click();
+ assert.equal(one('#vxFilters [data-v=x]').max,'153');
+ change('#vxFilters [data-v=x]',65,'input');by('vxContinue').click();
+ assert.deepEqual(mix(),['37919','65','38575','88']);
+ for(const [from,to] of [['preis-protein','proteinpreis'],['proteinrang','aminosaeuren']]){
+  enter(paths.visualisierungen+'#'+from);
+  change('#vxFilters [data-v=group]','brot');one('#chartWays a:not([aria-current])').click();
+  assert.equal(visit.location.hash,'#'+to);
+  assert.equal(one('#vxFilters [data-v=group]').value,'brot');
+ }
+ enter(paths.umwelt+'#ecoInputs');change('#ecoM0',175,'input');
+ one('#ecoViews a[href$="tabelle"]').click();
+ assert.equal(doc.querySelectorAll('#envTable .ecoMarked').length,2);
+ assert.match(one('#envTable tbody tr').textContent,/175 g/);
+ one('#ecoViews a[href$="ecoInputs"]').click();
+ assert.equal(by('ecoM0').value,'175');
+ enter(paths.einkauf);one('#einkauf a[href$="eigene"]').click();
+ assert(!by('etCustom').hidden);
+ change('#etAmount',125,'input');
+ change('#etPackages [data-pack=price]','2,30','input');
+ change('#etPackages [data-pack=size]',500,'input');
+ assert.match(one('#etPackages output').textContent,/4,60.*kg.*0,58.*125 g/);
+ change('#etCustomUnit','ml');
+ assert.equal(one('#etPackages output').textContent,'');
+ change('#etCustomUnit','g');
+ assert.match(one('#etPackages output').textContent,/4,60.*kg/);
+
  // Ein neuer Besuch beginnt mit allen Werten. Zurück stellt dagegen die frühere Wertgruppe und alle Tabellen wieder her.
  enter(paths.ernaehrung);
  by('hComplete').click();change('#hSet','vit');by('hComplete').click();

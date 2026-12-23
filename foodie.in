@@ -1342,7 +1342,7 @@ body:has(#siteSheet[open]){overflow:hidden}
   </div>
 </section>
 <section id="start" hidden>
-<div class="hero"><div><h1>Was passt auf deinen Teller?</h1><p class="oneLine">Vergleiche Eiweiß, Klimabilanz und Preis pro Portion.</p></div><div id="art" aria-hidden="true"></div></div>
+<div class="hero"><div><h1>Was passt auf deinen Teller?</h1><p class="oneLine">Sortiere Zutaten nach deinen Schwerpunkten.</p><a class="wayBack" href="#start/plotAxis">Im Diagramm vergleichen ↓</a></div><div id="art" aria-hidden="true"></div></div>
 <div class="guide">
 <div class="settings panel" id="choiceSettings">
 <div class="choiceBasics"><label>Lebensmittelgruppe<select id="role"></select></label>
@@ -1374,6 +1374,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p>„Tausch“ vergleicht die gewählte Zutat mit der ersten anderen Portion in der Liste. Beide kannst du danach ändern. <a href="#gesellschaft">Arbeitsbedingungen und Tierwohl beim Einkauf →</a></p></details>
 </div></div>
 <div class="panel padded">
+<a class="wayBack" href="#start">↑ Zutaten finden · Schwerpunkte ändern</a>
 <div class="row stretch"><div><h2>Wo liegen die Zutaten im Vergleich?</h2><p class="muted" id="plotHint"></p></div><label>Waagerechte Achse<select id="scatterAxis"><option value="c">Klima · g CO₂e</option><option value="e">Energie · kcal</option><option value="s">Salz · g</option><option value="b">Ballaststoffe · g</option><option value="cost">Preis · €</option></select></label></div>
 <div id="bubble"></div>
 </div>
@@ -1392,7 +1393,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="vxDetail" hidden>
 <div class="vxtop"><a class="vxHome" href="#visualisierungen">← Alle Grafiken</a><div class="vxnav"><a id="vxBack" aria-label="Vorige Grafik">←</a><select id="vxPick" aria-label="Grafik auswählen"></select><a id="vxNext" aria-label="Nächste Grafik">→</a></div></div>
 <div class="vxbox">
- <div class="vxintro"><div class="eyebrow" id="vxTopic"></div><h2 id="vxTitle"></h2><p id="vxHint"></p><div id="vxLead" class="readAnswer" role="status"></div><button type="button" class="link" id="toGraph">Zur Grafik ↓</button></div>
+ <div class="vxintro"><div class="eyebrow" id="vxTopic"></div><h2 id="vxTitle"></h2><p id="vxHint"></p><div id="chartWays" hidden></div><div id="vxLead" class="readAnswer" role="status"></div><button type="button" class="link" id="toGraph">Zur Grafik ↓</button></div>
  <aside class="vxcontrols"><button id="vxToggle" aria-expanded="true" aria-controls="vxFilters">Einstellungen ausblenden −</button><div id="vxFilters"></div><a id="vxContinue" hidden></a><button id="vxReset">↺ Voreinstellung</button><p class="fine">Die Auswahl bleibt beim Wechsel der Grafik in diesem Tab erhalten. Der Link teilt die Grafik mit ihren Startwerten.</p></aside>
  <div class="vxmain"><div class="vxanswer" id="vxWhy"></div><div id="vxResult" tabindex="-1"></div><p id="vxReading"></p><p class="fine" id="vxMore"></p><button id="graphTop" type="button" class="link">Auswahl ändern ↑</button></div>
 </div>
@@ -1656,7 +1657,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="hNote" class="note"></div><p class="fine"><a href="#gerichte">Fünf Hauptgerichte vergleichen</a> · <a href="#fleisch">Fleisch und Fisch nach Zubereitung</a></p><div class="gate"><a href="#mix"><span>Aminosäuren</span><strong>Eiweiß kombinieren</strong>Probiere Bulgur mit Linsen →</a><a href="#tausch"><span>Austausch</span><strong>Den Belag wechseln</strong>Welche Nährstoffe verändern sich? →</a><a href="#teller"><span>Mahlzeit</span><strong>Alles zusammen</strong>Zutaten und Preise addieren →</a></div>
 <div class="panel padded"><h2>Drei Entscheidungen für den Alltag</h2><div id="nutritionTips"></div><p class="fine"><a href="#gesundheit">Gesundheit im Überblick</a> · <a href="#einkauf">Etiketten und Einkauf</a> · <a href="#quellen">Datenquellen</a></p></div></section>
 <section id="mix" hidden><h1>Wie ergänzen sich zwei Eiweißquellen?</h1><p class="oneLine">Getreide und Hülsenfrüchte können sich beim Eiweiß ergänzen. Der kürzeste Balken zeigt die knappste Aminosäuregruppe.</p>
-<div class="panel padded"><div id="aaQuick" class="readAnswer" role="status"></div><details open class="pairExamples" id="aaChoices"><summary>Beispiel wechseln <span id="aaChoice"></span></summary><div id="aaPresets" class="pills"></div></details>
+<div class="panel padded"><div id="aaQuick" class="readAnswer" role="status"></div><a id="aaChartLink" class="wayBack" hidden></a><details open class="pairExamples" id="aaChoices"><summary>Beispiel wechseln <span id="aaChoice"></span></summary><div id="aaPresets" class="pills"></div></details>
 <div id="aaInputs" class="two"></div><div id="aaResult" aria-live="polite"></div><div id="aaEvidence"></div></div>
 <div class="panel padded" id="diaas"></div></section>
 <section id="tausch" hidden><h1>Was ändert ein Tausch?</h1><p class="oneLine">Wähle die Mengen, die du tatsächlich verwendest. Wiege rohe oder trockene Zutaten vor dem Garen.</p>
@@ -1671,6 +1672,9 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="swapTable"></div><details open class="fold"><summary>Weitere Nährstoffe und Umweltwerte</summary><div id="swapMore"></div></details><p class="fine">* ifeu-Ersatzwert. Eine Lücke bedeutet, dass der Unterschied offen bleibt. Neue Portionsgrößen können auch die Energiezufuhr verändern.</p>
 <p><a href="#tagesplanung">Eigene Mahlzeit planen</a> · <a href="#ernaehrung">Alle Nährwerte vergleichen</a></p></div></section>
 <section id="umwelt" hidden><h1>Mehr als der CO₂-Fußabdruck</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Auch bei einem kleinen CO₂-Fußabdruck kann Bewässerung in trockenen Regionen die Umwelt stark belasten.</p>
+<nav class="taskLinks" id="ecoViews" aria-label="Ansicht der Umweltwerte" hidden>
+<a href="#umwelt/ecoInputs">Zwei Portionen</a><a href="#umwelt/tabelle">Tabelle</a>
+</nav>
 <div class="panel padded" data-impact="ecoInputs">
 <div id="ecoQuick" class="readAnswer" role="status"></div><details open class="pairExamples" id="ecoChoices"><summary>Beispiel wechseln <span id="ecoChoice"></span></summary><div id="ecoPresets" class="pills"></div></details><div class="two" id="ecoFields"></div><div id="ecoPair" aria-live="polite"></div>
 <details open class="fold"><summary>Was bedeuten die fünf Werte?</summary><div id="ecoInfo"></div></details>
@@ -1679,7 +1683,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="panel padded" data-impact="chain"><div id="chainModel"></div></div>
 <div class="panel padded" data-impact="overview"><div id="tomato"></div><p>Beim Einkauf kannst du nach der Anbauweise fragen. Die Entfernung allein sagt wenig darüber aus, ob ein Gewächshaus beheizt wurde.</p></div>
 <div class="panel padded" data-impact="kalender"><div id="calendar" tabindex="-1"><label>Monat<select id="month"></select></label><div id="seasonView" aria-live="polite"></div></div></div>
-<div class="panel padded" data-impact="tabelle" id="allEco"><div class="readBar"><strong>Umwelt je Portion</strong></div><p class="fine">Die Mengen stehen unter dem Namen. Ein Stern kennzeichnet eine Näherung. Zum Vergleichen auf kleinen Bildschirmen die Tabelle seitlich verschieben.</p><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Beispielportion"></div></div></section>
+<div class="panel padded" data-impact="tabelle" id="allEco"><div id="ecoSelected"></div><div id="envTable" class="flow" tabindex="0" aria-label="Umweltwerte je Portion"></div><p class="fine">* Näherung. Auf kleinen Bildschirmen kannst du die Tabelle seitlich verschieben.</p></div></section>
 <section id="gesellschaft" hidden><h1>Herstellung und Tierwohl – worauf muss ich achten?</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Das Herkunftsland allein verrät wenig darüber, wie Menschen arbeiten und Tiere gehalten werden.</p><div id="society"></div></section>
 <section id="gesundheit" hidden><h1>Gesunde Ernährung im Alltag</h1><p class="oneLine">Für deine Gesundheit zählt, wie du dich über längere Zeit ernährst. Je nach Frage lohnt sich ein anderer Blick auf die Zutaten, etwa auf die Fettqualität für das Herz oder die Ballaststoffe für die Verdauung.</p><p class="fine">Die Hinweise dienen der Orientierung für Erwachsene. Bei Erkrankungen hat die individuell vereinbarte Ernährungstherapie Vorrang.</p><div id="healthView"></div></section>
 
@@ -1688,7 +1692,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <!-- Kochbuch -->
 </section>
 <section id="etikett" hidden>
-<h1>Nährwerte und Zutaten verstehen</h1>
+<h1>Etikett prüfen</h1>
 <!-- Etikett -->
 </section>
 <section id="gerichte" hidden>
@@ -3063,11 +3067,18 @@ if(d.preset){preset(d.preset.split(',').map(Number));location.hash='vergleich'}}
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 
 const refs={"nuss":"https://www.destatis.de/DE/Themen/Querschnitt/Weihnachten/Advent/_inhalt2025.html","ilo":"https://www.ilo.org/projects-and-partnerships/projects/elimination-worst-forms-child-labour-seasonal-agriculture-hazelnut-0","saison":"https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Landwirtschaft-Forstwirtschaft-Fischerei/Landwirtschaftliche-Betriebe/Tabellen/arbeitskraefte-bundeslaender.html","taifun":"https://www.taifun-tofu.de/de/magazin/partner-statt-lieferanten","bvl":"https://www.verbraucherzentrale.de/wissen/lebensmittel/lebensmittelproduktion/rund-um-die-milch-was-sie-ueber-erzeugung-verarbeitung-und-angebote-wissen-sollten-12775","bio":"https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_de","fair":"https://www.fairtrade.net/de-de/Was-ist-Fairtrade/der-fairtrade-ansatz/fairtrade-standards/Mindestpreis-und-Fairtrade-Praemie.html","koro":"https://www.korodrogerie.de/kichererbsen-geroestet-und-gesalzen-1-kg","koro2":"https://www.korodrogerie.de/geroestete-und-gesalzene-schwarze-sojabohnen-750-g","dge":"https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/","vegan":"https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/","soja":"https://www.dge.de/wissenschaft/stellungnahmen-und-positionspapiere/positionen/dge-positionspapier-milch-milchalternativen/","protein":"https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Protein-2021.pdf#page=7","fav":"https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf#page=4","lab2":"https://v-cert.org/de/ingredients/rennet/","fuenf":"https://www.dge.de/gesunde-ernaehrung/faq/lebensmittelbezogene-ernaehrungsempfehlungen-dge/","protein2":"https://www.dge.de/wissenschaft/referenzwerte/protein/","preis":"https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/pflicht-zur-angabe-des-grundpreises-ermoeglicht-direkten-preisvergleich-10621"}, ref=(k,t)=>link(refs[k],t);
+$('etikettBeispiele').innerHTML=`<div id="etikettBrot"><h3>Was kommt aufs Brot?</h3>30 g Cheddar liefern rund 6,9 g Protein, 5,8 g gesättigte Fettsäuren und 0,44 g Salz. Bei 50 g Taifun Räuchertofu sind es 9,5 g Protein, 0,7 g gesättigte Fettsäuren und 0,85 g Salz. Für diese Mengen liegen die Emissionen im deutschen ifeu-Modell bis zur Kasse rund 130 g CO₂e niedriger. Beide Faktoren sind Näherungen. <a href="#visualisierungen/belag">Beläge bei gleichem Gewicht vergleichen</a><button data-meal="brot">Tofubrot ausprobieren</button></div>
+<div id="etikettTofu"><h3>Wie viel Salz steckt im Belag?</h3>Je 100 g liefert <a href="https://www.taifun-tofu.de/de/produkte/tofu-natur">Taifun Tofu natur</a> 0,02 g Salz, die <a href="https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik">geräucherte Variante</a> 1,7 g. Für mehr Geschmack kannst du Naturtofu mit Zitronensaft, Kräutern und Paprikapulver würzen. Vergleiche beim Aufschnitt die Salzmenge für die Scheiben, die du tatsächlich isst.<button data-preset="7,1,2">Beläge vergleichen</button></div>
+<div id="etikettMuesli"><h3>Was passt ins Müsli?</h3><p>Im BLS enthalten 200 g ungesüßter Sojadrink mit und ohne Anreicherung jeweils 6,4 g Protein. Beim Calcium liegen sie mit 240 und rund 29 mg weit auseinander. Prüfe bei regelmäßigem Milchersatz auf dem Etikett zusätzlich Jod, Vitamin B₂ und B₁₂. Die Rezepturen unterscheiden sich.</p><p>${ref('soja','DGE zu Milchalternativen')} · ${link(src(find(38969)),'BLS angereichert')} · ${link(src(find(38581)),'BLS ohne Zusatz')}</p><button data-meal="muesli">Apfelmüsli anpassen</button></div>`;
 $('einkauf').innerHTML=`<div class="article"><h1>Bewusst einkaufen</h1><p class="oneLine"><b>Das Wichtigste in einem Satz</b>Vergleiche beim Einkauf Zutaten, die in deiner Lieblingsmahlzeit dieselbe Aufgabe erfüllen.</p>
-<div class="panel padded"><h2>Was verrät das Etikett?</h2><p>Vergleiche zuerst die Angaben je 100 g. Für deine Mahlzeit zählt dann, wie viel du tatsächlich verwendest. <a href="#preise">Grundpreis prüfen</a> · <a href="#budget">Wochenbudget planen</a></p>
-<div class="double"><div><h3>Was kommt aufs Brot?</h3>30 g Cheddar liefern rund 6,9 g Protein, 5,8 g gesättigte Fettsäuren und 0,44 g Salz. Bei 50 g Taifun Räuchertofu sind es 9,5 g Protein, 0,7 g gesättigte Fettsäuren und 0,85 g Salz. Für diese Mengen liegen die Emissionen im deutschen ifeu-Modell bis zur Kasse rund 130 g CO₂e niedriger. Beide Faktoren sind Näherungen. <a href="#visualisierungen/belag">Beläge bei gleichem Gewicht vergleichen</a><button data-meal="brot">Tofubrot ausprobieren</button></div>
-<div><h3>Wie viel Salz steckt im Belag?</h3>Je 100 g liefert <a href="https://www.taifun-tofu.de/de/produkte/tofu-natur">Taifun Tofu natur</a> 0,02 g Salz, die <a href="https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik">geräucherte Variante</a> 1,7 g. Für mehr Geschmack kannst du Naturtofu mit Zitronensaft, Kräutern und Paprikapulver würzen. Vergleiche beim Aufschnitt die Salzmenge für die Scheiben, die du tatsächlich isst.<button data-preset="7,1,2">Beläge vergleichen</button></div></div>
-<h3>Was passt ins Müsli?</h3><p>Im BLS enthalten 200 g ungesüßter Sojadrink mit und ohne Anreicherung jeweils 6,4 g Protein. Beim Calcium liegen sie mit 240 und rund 29 mg weit auseinander. Prüfe bei regelmäßigem Milchersatz auf dem Etikett zusätzlich Jod, Vitamin B₂ und B₁₂. Die Rezepturen unterscheiden sich.</p><p>${ref('soja','DGE zu Milchalternativen')} · ${link(src(find(38969)),'BLS angereichert')} · ${link(src(find(38581)),'BLS ohne Zusatz')}</p><button data-meal="muesli">Apfelmüsli anpassen</button></div>
+<div class="panel padded"><h2>Was möchtest du beim Einkauf prüfen?</h2>
+<p>Stehst du vor zwei Packungen? Vergleiche erst dieselbe Menge und dann deine Portion.</p>
+<nav class="taskLinks" aria-label="Etikett prüfen">
+<a href="#etikett/etikettBrot">Brotbeläge vergleichen</a>
+<a href="#etikett/etikettTofu">Salz im Tofu</a>
+<a href="#etikett/etikettMuesli">Calcium im Sojadrink</a>
+<a href="#etikett/eigene">Zwei Etiketten eingeben</a>
+<a href="#etikett/etikettPreis">Preis je kg oder Liter</a></nav></div>
 <div class="panel padded"><h2>Was kommt in die Pfanne?</h2><p>Für vier Portionen Bolognese kannst du 440 g Rinderhack, 180 g trockene Linsen mit 80 g Gouda oder 180 g trockenes Sojagranulat einplanen. Vergleiche Zutaten und Kosten für deinen Haushalt im <a href="#gerichte/spaghetti">Spaghetti-Vergleich</a>.</p></div><div class="panel padded"><h2>Den ganzen Tag im Blick</h2><p>Für gesunde Erwachsene von 18 bis 65 Jahren dienen die allgemeinen Empfehlungen der DGE als Rahmen. Beim Einkauf von Fleisch auch Herkunft, Haltung und Verarbeitung beachten. <a href="#fleisch">Portionen und Zubereitungen ansehen</a>.</p>
 <ul><li><b>Vielfalt planen.</b> Mindestens fünf Portionen Obst und Gemüse am Tag, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. Bevorzuge Vollkorn und pflanzliche Öle wie Rapsöl. Trink vor allem Wasser.</li>
 <li><b>Eiweißquellen abwechseln.</b> Linsen und Bulgur oder Bohnen und Vollkornbrot ergänzen sich im Aminosäuremuster. Eine hohe Proteindichte sagt wenig über die gesamte Mahlzeit aus. Öl liefert beispielsweise kein Protein und kann dennoch gut hineinpassen.</li>
@@ -3516,6 +3527,14 @@ window.reportMeal(meal.length>0);
 function mix(){
  const fs=pair('aa'),{score,lim,protein,ratios}=amino(fs)||{};
  window.foodResultLink?.('mix',pairLabel(fs));
+ const chartLink=$('aaChartLink');
+ const grain=fs.find(f=>portionGroups.beil.ids.includes(f.id));
+ const pulse=fs.find(f=>portionGroups.trocken.ids.includes(f.id));
+ chartLink.hidden=!grain||!pulse||!ratios||!fs.every(f=>Number.isInteger(f.m))||grain.m+pulse.m===2000;
+ if(!chartLink.hidden){
+  chartLink.href=transferURL('visualisierungen/proteinmix','mischung',[grain.id,grain.m,pulse.id,pulse.m]);
+  chartLink.textContent='Verhältnis bei '+(grain.m+pulse.m)+' g Gesamtmenge ändern →';
+ }
  const showCalculation=$('aaResult').querySelector?.('details[open]');
  if(fs.some(f=>f.m==null)||!ratios){markup('aaQuick',bad+' Mindestens eine Menge muss positiv sein.');markup('aaResult','');return}
  markup('aaQuick',`<strong>${fs.filter(f=>f.m).map(f=>qty(f)+' '+short(f)).join(' + ')}</strong>
@@ -3621,6 +3640,19 @@ markup('ecoInfo',`<div class="steps">${[
  ['Primärenergie','ifeu zählt die nicht erneuerbare Primärenergie bis zur Supermarktkasse. Das Kochen zu Hause bleibt außen vor.'],
  ['Phosphat','Gramm Phosphatgestein-Äquivalente zeigen den Ressourcenbedarf. Phosphor in Lebensmitteln und die Überdüngung von Gewässern sind andere Größen.']
 ].map(([n,t])=>`<div><h3>${n}</h3>${t}</div>`).join('')}</div>`);
+// Die gewählten Mengen ersetzen in der Tabelle die Beispielportionen.
+function ecoTable(){
+ const rows=pair('eco'),ok=rows.every(f=>f.m);
+ const ids=new Set(rows.map(f=>f.id));
+ const rest=ok?envRows.filter(f=>!ids.has(f.id)):envRows;
+ markup('ecoSelected',ok?'':'<p>Die Eingaben sind unvollständig. Die Tabelle zeigt Beispielportionen.</p>');
+ markup('envTable',grid(ok?[...rows,...rest]:rest,ecoKeys,true,false));
+ if(ok)[...$('envTable').querySelectorAll('tbody tr')].slice(0,2).forEach((row,i)=>{
+  row.classList.add('ecoMarked');
+  row.firstElementChild.prepend(i?'B · ':'A · ');
+ });
+ $('envTable').scrollLeft=0;
+}
 markup('envTable',grid(envRows,ecoKeys,true,false));
 const phases=['Pflanzenbau inkl. Futter','Tierhaltung und Fischfang','Verarbeitung','Handel','Konsum'];
 const chainData={
@@ -3852,7 +3884,7 @@ const topics=[
  ['Darm & Ballaststoffe','Wechsle zwischen Vollkorn, Hülsenfrüchten, Gemüse und Obst. Erhöhe die Menge schrittweise und trinke ausreichend.','base','Ballaststoffe vergleichen','fiber','DGE · Ballaststoffe'],
  ['Verarbeitungsgrad','NOVA beschreibt die Verarbeitung. Prüfe zusätzlich Zutatenliste, Salz, Zucker, gesättigte Fette, Ballaststoffe und die tatsächliche Portion.','cardio','Zusammensetzung prüfen','upf','DGE · Einordnung']
 ];
-markup('healthView',`<div class="note">Für gesunde Erwachsene von 18 bis 65 Jahren mit Mischkost · mindestens fünf Portionen Obst und Gemüse täglich, regelmäßig Vollkorn, täglich eine kleine Handvoll Nüsse und mindestens einmal pro Woche Hülsenfrüchte. ${use('dge','DGE-Empfehlungen')}</div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung/'+route:route}">${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
+markup('healthView',`<div class="taskLinks"><a href="#einstieg/kapitel/gesundheit/grundlagen">Grundlagen der Gesundheit</a><a href="#beratung">Gesprächskarte vorbereiten</a></div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung/'+route:route}">${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
 $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Daten für die Vergleiche</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
 <p><b>Orientierung pro Tag</b> · ${cite('fiberGoal')} · ${cite('saltGoal')} · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE · Gesättigte Fettsäuren</a>. 10 % der Tagesenergie geteilt durch 9 kcal je Gramm ergeben bei 2.000 kcal rund 22,2 g. Für die Prozentwerte zählt der ungerundete Wert.</p>
 <p><a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/">Fisch und langkettige Omega-3-Fettsäuren</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/alkohol/">Alkohol</a></p>
@@ -4444,16 +4476,17 @@ function transferURL(path,key,values){
 window.foodTransfer=()=>{
  if(!location.search)return;
  const [id,group,extra]=location.hash.slice(1).split('/');
- const key={mix:'mischung',portionen:'vergleich',vergleich:'paar',tausch:'paar'}[id];
- if(!key||extra||group&&id!=='portionen')return;
+ const mixtureChart=id==='visualisierungen'&&group==='proteinmix';
+ const key=mixtureChart?'mischung':{mix:'mischung',portionen:'vergleich',vergleich:'paar',tausch:'paar'}[id];
+ if(!key||extra||group&&id!=='portionen'&&!mixtureChart)return;
  const params=new URLSearchParams(location.search).getAll(key);
  if(params.length!==1)return;
  const parts=params[0].split(',');
  const read=items=>items.every(v=>/^\d{1,5}$/.test(v));
- if(id==='mix'){
+ if(id==='mix'||mixtureChart){
   if(parts.length!==4||!read(parts))return;
   const [a,x,b,y]=parts.map(Number);
-  if(x+y!==100||!portionGroups.beil.ids.includes(a)||!portionGroups.trocken.ids.includes(b))return;
+  if(x+y<=0||x+y>=2000||Math.max(x,y)>1000||!portionGroups.beil.ids.includes(a)||!portionGroups.trocken.ids.includes(b))return;
   if([a,b].every(i=>aaRows.some(f=>f.id===i)))return {key,values:[a,x,b,y]};
   return;
  }
@@ -4637,7 +4670,7 @@ function draw(n){
  }else if(n===3){
   let id=selectId('focus','Punkt hervorheben',gkey==='haupt'?3:0),r=rows.find(x=>x.id==id),front=frontier(rows),better=rows.filter(t=>dominates(t,r));
   portions(r,rows.find(x=>x!==r),false,'Mit einer zweiten Zutat vergleichen',false);
-  answer=r.name+' liefert <b>'+value(r.protein,'protein')+'</b> Eiweiß für <b>'+value(r.cost,'cost')+'</b>.';
+  answer=m+' g '+r.name+' liefern <b>'+value(r.protein,'protein')+'</b> Eiweiß für <b>'+value(r.cost,'cost')+'</b>.';
   let mx=scale(Math.max(...rows.map(t=>t.cost))*1.06),my=scale(Math.max(...rows.map(t=>t.protein))*1.06),X=t=>58+462*t.cost/mx,Y=t=>278-232*t.protein/my;
   let chart=txt(10,22,'Protein in g ↑','start')+txt(525,330,'Preis in € →','end');
   for(let i=0;i<=4;i++)chart+=line(58,278-58*i,520,278-58*i)+txt(49,283-58*i,F(my*i/4,my<10?2:1),'end')+txt(58+115.5*i,302,F(mx*i/4,mx<.1?3:2));
@@ -4789,14 +4822,15 @@ function draw(n){
   }
  }else if(n===13){
   const first=+select('first','Getreide',names(groups.beil.ids),38917),second=+select('second','Hülsenfrucht',names(groups.trocken.ids),38575);
-  const x=range('x','Getreideanteil',0,100,1,44,' g'),a=find(first),b=find(second);
-  const result=amino([{...a,m:x},{...b,m:100-x}]);
-  hint='100 g Trockengewicht · Rechenbeispiel';
-  answer='<b>'+F(result.protein,1)+' g Eiweiß</b> aus '+x+' g '+a.n+' und '+(100-x)+' g '+b.n+'. Im Verhältnis zum Referenzmuster ist <b>'+result.lim+'</b> am knappsten.';
-  out=grid(stat(a.n,x+' g')+stat(b.n,(100-x)+' g')+stat('Protein',F(result.protein)+' g'))+aaChart(result.ratios,result.score);
+  const total=q.total||100;
+  const x=range('x','Getreideanteil',Math.max(0,total-1000),Math.min(1000,total),1,44,' g'),a=find(first),b=find(second);
+  const result=amino([{...a,m:x},{...b,m:total-x}]);
+  hint=total+' g Trockengewicht · Der Regler verändert das Verhältnis bei gleicher Gesamtmenge.';
+  answer='<b>'+F(result.protein,1)+' g Eiweiß</b> aus '+x+' g '+a.n+' und '+(total-x)+' g '+b.n+'. Im Verhältnis zum Referenzmuster ist <b>'+result.lim+'</b> am knappsten.';
+  out=grid(stat(a.n,x+' g')+stat(b.n,(total-x)+' g')+stat('Protein',F(result.protein)+' g'))+aaChart(result.ratios,result.score);
   why='Der knappste Baustein bestimmt den Aminosäurenscore (AAS). Er liegt hier bei '+aaPercent(result.score,1)+' %.';
   more='Der Proteinbeitrag jeder Zutat bestimmt ihr Gewicht in der Rechnung. Met + Cys steht für Methionin und Cystein, Phe + Tyr für Phenylalanin und Tyrosin. '+aaNote;
-  continueWith('mix','mischung',[first,x,second,100-x],'Mit dieser Mischung weiterrechnen');
+  continueWith('mix','mischung',[first,x,second,total-x],'Beide Mengen einzeln ändern');
  }else if(n===15){
   const sorted=rows.slice().sort((a,b)=>(b.quality??-1)-(a.quality??-1)),max=Math.max(110,...sorted.map(r=>r.quality));
   const style=select('sort','Reihenfolge',{best:'Höchster AAS zuerst',low:'Niedrigster AAS zuerst'},'best');
@@ -4887,7 +4921,7 @@ function draw(n){
   answer=brief(list.slice(0,2),['m','cost'],{m:'Menge'});
   hint=g.label+' · die zwei günstigsten für je '+grams+' g Eiweiß';
   out=cells(list,r=>`<div class="vxprice">${point(r)}<b>${value(r.cost,'cost')}</b>${bar(r.cost,list.at(-1).cost)}<small>${F(r.m,0)} g · ${value(r.e,'e')}${r.m>g.sizes.at(-1)?' · über der größten Auswahlmenge':''}</small></div>`);
-  why='Für '+grams+' g Eiweiß kann die nötige Menge deutlich größer sein als die Beispielportion von '+g.m+' g.';
+  why='Bei gleichem Eiweißgehalt entscheidet der Preis der dafür nötigen Menge. Für '+grams+' g Eiweiß kann die nötige Menge deutlich größer sein als die Beispielportion von '+g.m+' g.';
   more='Der Preis berücksichtigt weder das Aminosäurenprofil noch Packungsreste. '+linkTo('bedarf','Eiweißbedarf berechnen')+' · '+linkTo('mix','Eiweißqualität vergleichen')+' · '+price;
  }else if(n===33){
 
@@ -4975,6 +5009,18 @@ function display(onlyChart=false){
   $('vxTitle').textContent=titles[n];$('vxTopic').textContent=topics.find(([,ids])=>ids.includes(n))[0];
   $('vxBack').href=url(order[(i+order.length-1)%order.length]);$('vxNext').href=url(order[(i+1)%order.length]);
   markup('vxFilters',view.controls);
+ }
+ const shortcuts=$('chartWays');
+ const isPrice=n===3||n===27;
+ const linked=isPrice?[3,27]:[1,15].includes(n)?[1,15]:[];
+ shortcuts.hidden=!linked.length;
+ if(linked.length){
+  const labels={1:'Eiweißmenge',15:'Aminosäuren',3:'Gleiche Portion',27:'Gleich viel Eiweiß'};
+  shortcuts.innerHTML=linked.map(k=>{
+   const dest=urlOf(url(k));
+   dest.searchParams.set('gruppe',cfg[n].group);
+   return `<a href="${dest.href}" ${k===n?'aria-current="page"':''}>${labels[k]}</a>`;
+  }).join('');
  }
  if(n===27)$('vxTitle').textContent='Was kosten '+cfg[n].grams+' g Eiweiß?';
  const next=$('vxContinue');
@@ -5103,6 +5149,17 @@ function open(){
  if(n===33)window.foodBread?.(cfg);
  const saved=window.foodReturn?.chart;
  if(saved?.n===n)cfg[n]=JSON.parse(JSON.stringify(saved.values));
+ else if(n===13){
+  const values=window.foodTransfer()?.values;
+  if(values){
+   const [first,x,second,y]=values;
+   cfg[n]={first,second,x,total:x+y};
+  }else if(cfg[n]?.total)delete cfg[n];
+ }else if([1,3,15,27].includes(n)){
+  // Verknüpfte Grafiken behalten die Vergleichsgruppe bei.
+  const source=new URL(location.href).searchParams.get('gruppe');
+  if(source&&Object.hasOwn(groups,source)&&cfg[n]?.group!==source)cfg[n]={group:source};
+ }
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
  const visible=[5,6,7,11,12,21,33,42].includes(n);
  $('vxToggle').hidden=visible;
@@ -5790,6 +5847,7 @@ window.pageReady=id=>{
  if(id==='einstieg'){showHomeDish(homeChoice);return}
  if(id==='visualisierungen')explorer.open();if(id==='abnehmen')weightPage.open();
  if(id==='preise')openPrices();
+ if(id==='umwelt'&&location.hash==='#umwelt/tabelle')ecoTable();
  if(id==='teller')refreshMealPrices();
  if(id==='tagesplanung')window.refreshDayMeals?.();
  if(id==='start'){portionInputs();rankP()}

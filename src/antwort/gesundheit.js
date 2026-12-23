@@ -50,8 +50,8 @@
 
  // Wochenbilanz und Einzelvergleiche
  weight.querySelector('.oneLine').innerHTML='Größe und Zutaten bestimmen, wie viel Energie eine Mahlzeit liefert. Vergleiche in der <a href="#abnehmen/bilanz">Wochenbilanz</a>, was schon ein einzelner Tausch verändert.';
- weight.querySelector('.weekIntro p').textContent='Wähle, was du tauschen möchtest. Mengen und Tage lassen sich für jede Änderung einzeln anpassen.';
- weight.querySelector('.wdReport').append(next('tage','Ganze Tage vergleichen','Was liefern die Mahlzeiten zusammen?'));
+ weight.querySelector('.weekIntro p').textContent='Wähle, was du tauschen möchtest. Passe Mengen und Tage für jeden Tausch an. Dein Tagesplan bleibt unverändert.';
+
  const drink=view('getraenk');
  drink.querySelector('p').textContent='Wähle ein Getränk. Menge und Etikettwert kannst du unten anpassen.';
  drink.prepend(el('wdOutput'));

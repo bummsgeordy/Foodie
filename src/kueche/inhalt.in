@@ -96,6 +96,7 @@
 <aside>
  <h2>Pro Portion <small>geschätzt</small></h2>
  <div id="kb-allFacts"></div>
+ <p id="kb-climateGaps" class="hint" hidden></p>
  <p id="kb-saltNote" class="hint" hidden></p>
  <p class="hint">„Teil“ bedeutet, dass Angaben fehlen. Ein Stern kennzeichnet Näherungen. Wähle einen Wert für die Aufschlüsselung.</p>
  <button type="button" id="kb-addDay">1 Portion zum Tagesplan hinzufügen →</button>

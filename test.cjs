@@ -38,7 +38,8 @@ for (const term of ['data-live="autor"', 'https://engert.me/', 'https://github.c
 assert.doesNotMatch(foot,/>\s*@[a-z]|Konzept und Redaktion/i);
 const parts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(parts.length,4);
-const ids=[...html.split('<script>')[0].matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+const layout=html.split('<script>')[0]+fs.readFileSync(__dirname+'/src/etikett/inhalt.html','utf8');
+const ids=[...layout.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
 const destinations=[...html.matchAll(/<section id="([a-z]+)"(?: hidden)?>/g)].map(x=>x[1]);
 assert.equal(destinations.length,21);
@@ -58,7 +59,7 @@ const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
 const db=new Map();
 const localStorage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
-const env={book:require('./src/kueche/bekannt.json'),routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:''},innerWidth:1000,assert,destinations};
+const env={book:require('./src/kueche/bekannt.json'),routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:'',href:'https://foodie.engert.me/'},URL,urlOf:hash=>new URL(hash,'https://foodie.engert.me/'),innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;

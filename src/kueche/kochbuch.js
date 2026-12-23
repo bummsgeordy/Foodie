@@ -591,6 +591,9 @@ function draw(){
  if(day.get().scope==='Alltag ohne Training'&&!own)summary.append(document.createTextNode(' (ohne Training)'));
  $('overview').append(summary);
  $('allFacts').innerHTML=Object.entries(rules).map(([k,[name]])=>`<button data-k="${k}" aria-pressed="${k===metric}"><span>${name}</span><b>${current(k).display}</b></button>`).join('');
+ const climate=current('co2');
+ $('climateGaps').hidden=!climate.incomplete;
+ $('climateGaps').textContent=climate.incomplete?'Klimawerte fehlen für '+climate.gaps.join(', ')+'. '+(climate.value==null?'Gesamtwert offen.':'Die Teilsumme lässt sich nicht mit einer vollständigen Mahlzeit vergleichen.'):'';
  $('saltNote').textContent=saltNote(current('salt'));
  $('saltNote').hidden=!$('saltNote').textContent;
  $('breakTitle').textContent=(metric==='sugar'?'Gesamtzucker':rules[metric][0])+' nach Zutat';
@@ -713,7 +716,7 @@ function editAmounts(key){
   ${item&&key!=='bowl'?`<p>Bis zu diesem Schritt <b>${vals[key].display}</b></p>`:''}
   <p>${rules[metric][0]} der fertigen Portion <b>${v.display}</b></p>
   ${metric!=='price'?`<p>Kosten <b>${cost.display}</b></p>`:''}
-  ${metric!=='co2'?`<p>Klima <b>${carbon.display}</b></p>`:''}
+  ${metric!=='co2'?`<p>Klima <b>${carbon.display}</b>${carbon.incomplete?' · '+safe(explainGaps(carbon)):''}</p>`:''}
   <small>${stat?goalText(metric):safe(explainGaps(v))}</small>`;
   for(const el of $('quantities').querySelectorAll('[data-from]'))el.textContent=vals[el.dataset.from].display;
  }
