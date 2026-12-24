@@ -47,6 +47,7 @@ function drawSiteMap(){
    for(const r of links){
     const a=addLink(node,site(r.dest,chapter+'/'+id),r.purpose?r.title+' · '+r.purpose:r.title);
     a.dataset.page=r.dest;
+    a.dataset.from=chapter+'/'+id;
    }
   }
   $('mapTree').append(col);

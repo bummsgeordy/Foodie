@@ -23,9 +23,7 @@ for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
 const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
- // Rezeptliste und Tagesplanung haben feste Adressen. Der Rückweg steht im Verlauf.
- if(from&&key!=='kochbuch'&&key!=='tagesplanung')url.searchParams.set('von',from);
- else url.searchParams.delete('von');
+ if(presetOrigin('#'+key,from))setViewParam(url,'von',from);
  return url.href;
 }
 function linkGuide(root){
@@ -307,7 +305,7 @@ document.getElementById('foodRoutes').innerHTML=furtherReading.map(([key,desc])=
 document.getElementById('foodListBtn').onclick=()=>reveal(document.getElementById('foodMetrics'));
 document.getElementById('foodRoutesBtn').onclick=()=>reveal(document.getElementById('foodRoutesTitle'));
 function tools(k,g,items){
- return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
+ return '<div class="tools">'+items.map(([key,title,desc])=>'<a data-from="'+k+'/'+g+'" href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
 }
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
@@ -641,7 +639,7 @@ function detailPage(id,part){
  if(resultLinks.has(id))resultLinks.get(id).hidden=!window.foodTransfer();
  reading=[];
  const key=foodLocation.hash.slice(1);
- const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const from=topicOrigin()?.split('/')[1];
  const r=katalog.entries.get(key)||katalog.entries.get(id);
  const impact=id==='umwelt'||id==='gesellschaft';
  if(impact)katalog.impactView(id,part);
@@ -724,7 +722,7 @@ shadow.addEventListener('click',e=>{
  const list=a.closest('#directory')?$('explore').dataset.list:null;
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
  const extraGraphs=!!a.closest('#explore .tabs')&&!!$('extraGraphs')?.checked;
- visitURL(new URL(a.href),{from,list,query,extraGraphs});
+ visitURL(new URL(a.href),{from,list,query,extraGraphs,originTopic:a.dataset.from});
 });
 // Werte pro Besuch. Preise, Vorrat und die eigene Mahlzeit gehören dagegen
 // zur gesamten Sitzung und sollen auch nach einem Seitenwechsel aktuell bleiben.

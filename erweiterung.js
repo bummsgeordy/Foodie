@@ -221,20 +221,20 @@ function climateSource(m){
 // Nur die Küchenmengen ins Linkziel übernehmen, auch beim Öffnen in einem neuen Tab.
 function kitchenURL(key,people,t){
  const url=urlOf('#'+key);
- url.searchParams.set('portionen',people);
- if(t!=null)url.searchParams.set('tausch',Math.round(t*100));
+ setViewParam(url,'portionen',people);
+ if(t!=null)setViewParam(url,'tausch',Math.round(t*100));
  return url.href;
 }
 const kitchenCount=()=>{
- const count=new URL(location.href).searchParams.get('portionen');
+ const count=viewParams().get('portionen');
  return /^[1-6]$/.test(count)?Number(count):null;
 };
 // Der Vergleich behält seine 15 Standardrezepte.
 window.foodRecipe=d=>{
  const entry=window.foodReturn?.recipe||{people:kitchenCount()};
- const variant=new URL(location.href).searchParams.get('variante');
+ const variant=viewParams().get('variante');
  if(!window.foodReturn?.recipe&&entry.people&&/^[012]$/.test(variant))return {...entry,variant:Number(variant),basis:'portion'};
- const value=new URL(location.href).searchParams.get('tausch');
+ const value=viewParams().get('tausch');
  if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return window.foodReturn?.recipe;
  const t=Number(value)/100;
  const i=d.slug==='curry'?3:0;
@@ -249,7 +249,7 @@ window.foodRecipe=d=>{
 const spreads=new Map();
 let previousSpread;
 window.foodBread=(cfg,reset)=>{
- const from=new URL(location.href).searchParams.get('von');
+ const from=topicOrigin();
  const preset=from==='umwelt/wasser'||from==='alltag/rezepte';
  if(cfg[33])spreads.set(previousSpread,cfg[33]);
  previousSpread=preset;
@@ -268,7 +268,7 @@ function setupBasket(root,id){
   const next=$(id==='swapCount'?'klein':'quickNext').querySelector(id==='swapCount'?'.pageTry a':'a');
   if(next?.hasAttribute('href')){
    const url=new URL(next.href);
-   if(url.searchParams.has('portionen')){url.searchParams.set('portionen',n);next.href=url.href}
+   if(viewParams(url).has('portionen')){setViewParam(url,'portionen',n);next.href=url.href}
   }
   lastCount=n;
   list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off" data-food="${food}" ${pantry.has(food)?'checked':''}><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
@@ -1007,7 +1007,7 @@ $('fxQuery').oninput=()=>{
 };
 window.foodVisit=(id,part)=>{
  if(id==='beratung'&&!window.foodReturn){
-  const topic=new URL(location.href).searchParams.get('von');
+  const topic=topicOrigin();
   if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
   else if(topic==='gesundheit/khk')$('fxTalk').value=0;
   else if(part==='kraft')$('fxTalk').value=5;

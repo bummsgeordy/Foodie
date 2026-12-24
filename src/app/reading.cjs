@@ -101,8 +101,13 @@ module.exports = function reading({root,view,site,paths,id}){
  const existing=new Set([...root.querySelectorAll('[id]')].map(el=>el.id));
  for(const a of root.querySelectorAll('a[href]')){
   const url=new URL(a.getAttribute('href'),site);
-  if(!url.href.startsWith(site)||!url.hash)continue;
-  const key=url.hash.slice(1);
+  if(!url.href.startsWith(site))continue;
+  // Die statische Leseansicht verlinkt auf das Dokument ohne Rechnerzustand.
+  const key=url.hash.slice(1).split(';')[0];
+  if(!key||key.includes('=')){
+   if(url.search||url.hash)a.setAttribute('href',url.pathname.slice(new URL(site).pathname.length)||'./');
+   continue;
+  }
   const [,chapter,part]=key.split('/');
   if(Object.hasOwn(direct,key)){
    a.setAttribute('href',paths[direct[key]]);
@@ -112,7 +117,8 @@ module.exports = function reading({root,view,site,paths,id}){
   }else{
    const path=url.pathname.slice(new URL(site).pathname.length);
    if(path&&path!==paths[id])a.setAttribute('href',path);
-   else if(!existing.has(key)){
+   else if(existing.has(key))a.setAttribute('href','#'+key);
+   else{
     a.dataset.open=id+'/'+key.replace(/^abschnitt-/,'');
     a.removeAttribute('href');
    }

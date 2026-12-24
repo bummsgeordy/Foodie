@@ -48,13 +48,13 @@
   if(x&&y)return foodQuality.carbs.indexOf(x)-foodQuality.carbs.indexOf(y);
   return x?-1:y?1:short(a).localeCompare(short(b),'de');
  };
- const withQuery=(path,key,id)=>{
+ const withSelection=(path,key,id)=>{
   const u=urlOf('#'+path);
-  u.searchParams.set(key,id);
+  setViewParam(u,key,id);
   return u.href;
  };
- const glLink=id=>withQuery('abnehmen/portion','lebensmittel',id);
- const aaLink=id=>withQuery('mix','profil',id);
+ const glLink=id=>withSelection('abnehmen/portion','lebensmittel',id);
+ const aaLink=id=>withSelection('mix','profil',id);
  const extra=(href,text)=>`<a class="sourceJump" href="${href}">${text} <span aria-hidden="true">→</span></a>`;
  const reasoning=()=>family===0?`<p><strong>Zum Frühstück</strong> sind kernige Haferflocken oft günstiger als Instantbrei. Unser Beispiel für Haferbrei hat einen niedrigen GI von 55. Bei 60 g trockenen Flocken liegt die GL bei etwa ${F(foodQuality.carb(find(37914)).gl,0)} und damit im mittleren Bereich. Eine niedrige GL bei üblicher Portion bieten hier zum Beispiel Kidneybohnen und Kichererbsen.</p>
  ${extra(glLink(37914),'Haferportion im GL-Rechner ändern')}
@@ -215,7 +215,7 @@
   }
   if(saved)({family,metric,uniform,all}=saved);
   else {
-   family=new URL(location.href).searchParams.get('von')==='ernaehrung/mikro'?3:0;
+   family=topicOrigin()==='ernaehrung/mikro'?3:0;
    metric=families[family][1][0];uniform=false;all=false;
   }
   foodsView();

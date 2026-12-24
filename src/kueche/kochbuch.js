@@ -555,8 +555,8 @@ function sources(){
 function draw(){
  save();
  if($('shop')){
-  const link=urlOf('#gerichte/'+dish.family);link.searchParams.set('variante',dish.variant);
-  link.searchParams.set('portionen',serves);$('shop').href=link.href;
+  const link=urlOf('#gerichte/'+dish.family);setViewParam(link,'variante',dish.variant);
+  setViewParam(link,'portionen',serves);$('shop').href=link.href;
  }
  $('minus').disabled=serves<=1;$('plus').disabled=serves>=6;
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';

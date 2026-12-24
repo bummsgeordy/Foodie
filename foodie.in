@@ -4470,16 +4470,15 @@ $('pfMatrix').onclick=e=>{
 function transferURL(path,key,values){
  if(typeof urlOf!=='function')return '#'+path;
  const url=urlOf('#'+path);
- if(values)url.searchParams.set(key,values.join(','));
+ if(values)setViewParam(url,key,values.join(','));
  return url.href;
 }
 window.foodTransfer=()=>{
- if(!location.search)return;
  const [id,group,extra]=location.hash.slice(1).split('/');
  const mixtureChart=id==='visualisierungen'&&group==='proteinmix';
  const key=mixtureChart?'mischung':{mix:'mischung',portionen:'vergleich',vergleich:'paar',tausch:'paar'}[id];
  if(!key||extra||group&&id!=='portionen'&&!mixtureChart)return;
- const params=new URLSearchParams(location.search).getAll(key);
+ const params=viewParams().getAll(key);
  if(params.length!==1)return;
  const parts=params[0].split(',');
  const read=items=>items.every(v=>/^\d{1,5}$/.test(v));
@@ -5018,7 +5017,7 @@ function display(onlyChart=false){
   const labels={1:'Eiweißmenge',15:'Aminosäuren',3:'Gleiche Portion',27:'Gleich viel Eiweiß'};
   shortcuts.innerHTML=linked.map(k=>{
    const dest=urlOf(url(k));
-   dest.searchParams.set('gruppe',cfg[n].group);
+   setViewParam(dest,'gruppe',cfg[n].group);
    return `<a href="${dest.href}" ${k===n?'aria-current="page"':''}>${labels[k]}</a>`;
   }).join('');
  }
@@ -5157,7 +5156,7 @@ function open(){
   }else if(cfg[n]?.total)delete cfg[n];
  }else if([1,3,15,27].includes(n)){
   // Verknüpfte Grafiken behalten die Vergleichsgruppe bei.
-  const source=new URL(location.href).searchParams.get('gruppe');
+  const source=viewParams().get('gruppe');
   if(source&&Object.hasOwn(groups,source)&&cfg[n]?.group!==source)cfg[n]={group:source};
  }
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
@@ -5736,7 +5735,7 @@ const weightPage=(()=>{
    dayView(saved.day??0);
   }
   if(!saved&&location.hash==='#abnehmen/portion'){
-   const id=new URLSearchParams(location.search).get('lebensmittel');
+   const id=viewParams().get('lebensmittel');
    const i=items.findIndex(row=>String(row[0])===id);
    if(i>=0)chooseGI(i);
   }
@@ -5873,8 +5872,8 @@ window.pageReady=id=>{
  }
  if(!window.foodReturn&&['mix','tausch','portionen','vergleich'].includes(id))applyTransfer(id);
  window.updateBasis?.(id);
- if(id==='mix'&&!window.foodReturn&&location.search&&!window.foodTransfer()){
-  const profile=new URLSearchParams(location.search).get('profil');
+ if(id==='mix'&&!window.foodReturn&&!window.foodTransfer()){
+  const profile=viewParams().get('profil');
   const f=aaRows.find(row=>String(row.id)===profile);
   if(f){
    const q=foodQuality.protein(f);
@@ -5884,7 +5883,7 @@ window.pageReady=id=>{
  if(id==='preiswert'||id==='naehrstoffquellen')window.updateGuideExample?.(id);
  if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
  if(id==='ernaehrung'){
-  const preset=location.search&&new URLSearchParams(location.search).get('von')==='gesundheit/grundlagen';
+  const preset=topicOrigin()==='gesundheit/grundlagen';
   heatExpanded=window.foodReturn?.heatExpanded??true;
   const topic=location.hash.split('/')[1];
   const values=window.foodReturn?null:preset?['health','base','100']:Object.hasOwn(hSets,topic)?['start',topic,'m']:[$('hGroup').value,'base',$('hBase').value];

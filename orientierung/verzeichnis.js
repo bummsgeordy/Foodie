@@ -432,7 +432,7 @@ function collection(view,filter){
  'Erkunde Schaubilder und Beispiele. „Grafik + Rechner“ führt zum selben Werkzeug wie in der Liste '+cross+'.':
  'Rechne mit eigenen Angaben. Unter '+cross+' findest du alle Einträge mit „Grafik + Rechner“ und weitere Erklärungen in Bildern.';
  function entry(r,g,content,attr=''){
-  return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
+  return '<a data-entry data-from="'+groups[g].k+'/'+g+'" href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
@@ -690,7 +690,7 @@ window.foodChart=slug=>{
  document.title=heading+' · Foodie';
  const pos=charts.indexOf(r);
  const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
- const origin=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const origin=topicOrigin()?.split('/')[1];
  const topic=r.topics.includes(origin)?origin:r.g;
  const parent=groups[topic].k;
  pager.innerHTML=A(adjacent(-1).dest,'← '+adjacent(-1).title)+A(adjacent(1).dest,adjacent(1).title+' →')+

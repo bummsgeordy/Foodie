@@ -189,7 +189,7 @@ const engine=process.argv[2]||'webkit';
      await retry();
      await l('#kb-directions li').waitFor();
      assert.equal(new URL(p.url()).pathname,new URL(tofu,root).pathname);
-     assert.equal(new URL(p.url()).search,'?von=alltag');
+     assert.equal(new URL(p.url()).search,'');
      await visit('alltag-kochbuch.html');
      await l('a[data-recipe="sesam"]').tap();
      await retry();

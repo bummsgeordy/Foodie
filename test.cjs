@@ -59,7 +59,7 @@ const events={};
 const document={getElementById(id){assert.ok(els[id],'Unbekannte ID '+id);return els[id]},querySelectorAll(){return []},addEventListener(name,fn){events[name]=fn}};
 const db=new Map();
 const localStorage={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
-const env={book:require('./src/kueche/bekannt.json'),routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:'',href:'https://foodie.engert.me/'},URL,urlOf:hash=>new URL(hash,'https://foodie.engert.me/'),innerWidth:1000,assert,destinations};
+const env={book:require('./src/kueche/bekannt.json'),routeNames:Object.keys(require('./wege.json')),console,document,events,setTimeout(){},clearTimeout(){},window:{localStorage,addEventListener(){},scrollTo(){},matchMedia(){return {matches:true,addEventListener(){}}}},location:{hash:'',href:'https://foodie.engert.me/'},URL,URLSearchParams,pageState:()=>null,urlOf:hash=>new URL(hash,'https://foodie.engert.me/'),innerWidth:1000,assert,destinations};
 parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
 {
  const e=explorer;
@@ -712,7 +712,9 @@ console.log('Tagesbezug, Farbskalen, Zielkonflikte und freiwillige Speicherung g
 console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrößen geprüft');
 
 })();`);
-vm.runInNewContext(materia.quelle().rechner+';\n'+parts.join('\n')+`
+// Auch der kleine DOM-Test nutzt die echten Übergaben zwischen den Rechnern.
+const viewHelpers=fs.readFileSync(__dirname+'/router.js','utf8').match(/function viewParts\([\s\S]*?(?=function hashOf\()/)[0];
+vm.runInNewContext(viewHelpers+'\n'+materia.quelle().rechner+';\n'+parts.join('\n')+`
 assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,37);
 for(let f of foods){assert.ok((f.e>0||f.id===38763&&f.e===0&&f.p===0)&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
 for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}

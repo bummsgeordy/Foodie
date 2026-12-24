@@ -32,8 +32,8 @@
   if(!next.hidden)return;
   if(slug==='salz'||slug==='rezeptwechsel'){
    const url=urlOf('#gerichte/'+menus[q.dish].slug);
-   url.searchParams.set('portionen','1');
-   url.searchParams.set('variante',slug==='salz'?q.variant:q.b);
+   setViewParam(url,'portionen','1');
+   setViewParam(url,'variante',slug==='salz'?q.variant:q.b);
    next.href=url;
    next.textContent=slug==='salz'?'Originalrezept öffnen →':'Neue Variante zubereiten →';
   }else if(tasks[slug]){

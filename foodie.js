@@ -58,10 +58,44 @@ function describePage(text){
 }
 const byPath=new Map(Object.entries(paths).map(([id,path])=>[new URL(path,homeURL).pathname,id]));
 for(const [id,path] of Object.entries(recipePaths))byPath.set(new URL(path,homeURL).pathname,'kochbuch/'+id);
+// Seiten haben feste Pfade. Nur die Auswahl innerhalb eines Rechners
+// steht hinter dem #, z. B. abnehmen.html#portion;lebensmittel=37914.
+// So bleiben Auswahl und Mengen auch in einem neuen Tab erhalten.
+function viewParts(url){
+ const hash=url.hash.slice(1);
+ const split=hash.indexOf(';');
+ if(split>=0)return [hash.slice(0,split),hash.slice(split+1)];
+ return hash.includes('=')?['',hash]:[hash,''];
+}
+function viewParams(url=location){
+ const params=new URLSearchParams(viewParts(url)[1]);
+ // Alte Lesezeichen auch bei gesperrtem Verlauf weiter lesen.
+ for(const [key,val] of new URLSearchParams(url.search))params.append(key,val);
+ return params;
+}
+function setViewParam(url,key,value){
+ const [route,fields]=viewParts(url);
+ const params=new URLSearchParams(fields);
+ params.set(key,value);
+ url.hash=(route?route+';':'')+params.toString();
+}
+function topicOrigin(){
+ return viewParams().get('von')||pageState()?.originTopic;
+}
+// Nur wenn die Herkunft eine konkrete Auswahl ändert, gehört sie in
+// einen kopierbaren Link. Sonst genügt der Pfad im aktuellen Verlauf.
+function presetOrigin(route,from){
+ return route==='#visualisierungen/belag'&&['umwelt/wasser','alltag/rezepte'].includes(from)||
+  route==='#ernaehrung'&&from==='gesundheit/grundlagen'||
+  route==='#naehrstoffquellen'&&from==='ernaehrung/mikro'||
+  route==='#beratung'&&['gesundheit/khk','gesundheit/diabetes'].includes(from);
+}
 function hashOf(url){
- const fragment=url.hash.slice(1);
+ const [fragment]=viewParts(url);
  if(/^(einstieg\/)?kapitel\/alltag\/rezeptbilanz$/.test(fragment))return '#tagesplanung';
  const id=byPath.get(cleanPath(url.pathname));
+ // Google und ältere Lesezeichen kennen auch Adressen ohne #portion.
+ if(!fragment&&id==='abnehmen'&&viewParams(url).has('lebensmittel'))return '#abnehmen/portion';
  if(id?.startsWith('kochbuch/')&&/^portionen\//.test(fragment))return '#'+id+'/'+fragment;
  if(Object.hasOwn(paths,fragment.split('/')[0]))return '#'+fragment;
  return id?'#'+id+(fragment?'/'+fragment.replace(/^abschnitt-/,''):''):'';
@@ -84,15 +118,14 @@ const foodLocation={
 function shareURL(){
  const view=urlOf(foodLocation.hash);
  const transfer=window.foodTransfer?.();
- if(transfer)view.searchParams.set(transfer.key,transfer.values.join(','));
- if(foodLocation.hash==='#visualisierungen/belag'){
-  const from=new URL(location.href).searchParams.get('von');
-  if(['umwelt/wasser','alltag/rezepte'].includes(from))view.searchParams.set('von',from);
- }
- if(foodLocation.hash.startsWith('#gerichte/')||foodLocation.hash.startsWith('#klein/')){
-  const params=new URL(location.href).searchParams;
-  for(const key of ['portionen','tausch','variante'])if(params.has(key)&&/^\d{1,3}$/.test(params.get(key)))view.searchParams.set(key,params.get(key));
- }
+ if(transfer)setViewParam(view,transfer.key,transfer.values.join(','));
+ const origin=topicOrigin();
+ if(presetOrigin(foodLocation.hash,origin))setViewParam(view,'von',origin);
+ const params=viewParams();
+ const keys=foodLocation.hash.startsWith('#gerichte/')||foodLocation.hash.startsWith('#klein/')?
+  ['portionen','tausch','variante']:foodLocation.hash==='#abnehmen/portion'?['lebensmittel']:
+  foodLocation.hash==='#mix'&&!transfer?['profil']:[];
+ for(const key of keys)if(/^\d{1,5}$/.test(params.get(key)))setViewParam(view,key,params.get(key));
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }
 // Im Verlauf selbst steht nur ein Schlüssel. Eingaben bleiben bis zum Neuladen
@@ -143,6 +176,26 @@ function visitURL(url,extra={},replace=false){
 function visit(hash,replace=false){
  visitURL(urlOf(hash),{},replace);
 }
+const oldViewKeys=new Set(['von','lebensmittel','profil','gruppe','paar','vergleich','mischung','portionen','variante','tausch']);
+function cleanLegacyAddress(){
+ if(!location.search)return;
+ const url=new URL(location.href);
+ const [route,fields]=viewParts(url);
+ const params=new URLSearchParams(fields);
+ let changed=false,originTopic=pageState()?.originTopic;
+ for(const [key,value] of [...url.searchParams]){
+  if(!oldViewKeys.has(key))continue;
+  changed=true;
+  url.searchParams.delete(key);
+  if(key==='von'&&!presetOrigin(foodLocation.hash,value))originTopic=value;
+  else params.append(key,value);
+ }
+ if(!changed)return;
+ const target=route||(foodLocation.hash==='#abnehmen/portion'?'portion':'');
+ const selection=params.toString();
+ url.hash=target+(selection&&target?';':'')+selection;
+ rememberURL({...pageState(),originTopic},url);
+}
 function updateAddress(){
  if(foodLocation.hash==='#portionen/pfFrom'){
   const dest=urlOf('#portionen');
@@ -158,6 +211,7 @@ function updateAddress(){
   destination.search=location.search;
   rememberURL(pageState(),destination);
  }
+ cleanLegacyAddress();
  const canonical=document.querySelector('link[rel=canonical]');
  if(canonical)canonical.href=new URL(path,publicURL);
 }
@@ -165,7 +219,7 @@ function refreshHref(a){
  const href=a.getAttribute('href');
  if(href?.startsWith('#')&&Object.hasOwn(paths,href.slice(1).split('/')[0])){
   const url=urlOf(href);
-  if(a.closest('#dishFigures'))url.searchParams.set('von','alltag/rezepte');
+  if(a.closest('#dishFigures')&&presetOrigin(hashOf(url),'alltag/rezepte'))setViewParam(url,'von','alltag/rezepte');
   a.href=url;
  }
 }
@@ -2954,16 +3008,15 @@ $('pfMatrix').onclick=e=>{
 function transferURL(path,key,values){
  if(typeof urlOf!=='function')return '#'+path;
  const url=urlOf('#'+path);
- if(values)url.searchParams.set(key,values.join(','));
+ if(values)setViewParam(url,key,values.join(','));
  return url.href;
 }
 window.foodTransfer=()=>{
- if(!location.search)return;
  const [id,group,extra]=foodLocation.hash.slice(1).split('/');
  const mixtureChart=id==='visualisierungen'&&group==='proteinmix';
  const key=mixtureChart?'mischung':{mix:'mischung',portionen:'vergleich',vergleich:'paar',tausch:'paar'}[id];
  if(!key||extra||group&&id!=='portionen'&&!mixtureChart)return;
- const params=new URLSearchParams(location.search).getAll(key);
+ const params=viewParams().getAll(key);
  if(params.length!==1)return;
  const parts=params[0].split(',');
  const read=items=>items.every(v=>/^\d{1,5}$/.test(v));
@@ -3502,7 +3555,7 @@ function display(onlyChart=false){
   const labels={1:'Eiweißmenge',15:'Aminosäuren',3:'Gleiche Portion',27:'Gleich viel Eiweiß'};
   shortcuts.innerHTML=linked.map(k=>{
    const dest=urlOf(url(k));
-   dest.searchParams.set('gruppe',cfg[n].group);
+   setViewParam(dest,'gruppe',cfg[n].group);
    return `<a href="${dest.href}" ${k===n?'aria-current="page"':''}>${labels[k]}</a>`;
   }).join('');
  }
@@ -3641,7 +3694,7 @@ function open(){
   }else if(cfg[n]?.total)delete cfg[n];
  }else if([1,3,15,27].includes(n)){
   // Verknüpfte Grafiken behalten die Vergleichsgruppe bei.
-  const source=new URL(location.href).searchParams.get('gruppe');
+  const source=viewParams().get('gruppe');
   if(source&&Object.hasOwn(groups,source)&&cfg[n]?.group!==source)cfg[n]={group:source};
  }
  // In den Alltagsvergleichen sind alle Einstellungen direkt zugänglich.
@@ -4220,7 +4273,7 @@ const weightPage=(()=>{
    dayView(saved.day??0);
   }
   if(!saved&&foodLocation.hash==='#abnehmen/portion'){
-   const id=new URLSearchParams(location.search).get('lebensmittel');
+   const id=viewParams().get('lebensmittel');
    const i=items.findIndex(row=>String(row[0])===id);
    if(i>=0)chooseGI(i);
   }
@@ -4357,8 +4410,8 @@ window.pageReady=id=>{
  }
  if(!window.foodReturn&&['mix','tausch','portionen','vergleich'].includes(id))applyTransfer(id);
  window.updateBasis?.(id);
- if(id==='mix'&&!window.foodReturn&&location.search&&!window.foodTransfer()){
-  const profile=new URLSearchParams(location.search).get('profil');
+ if(id==='mix'&&!window.foodReturn&&!window.foodTransfer()){
+  const profile=viewParams().get('profil');
   const f=aaRows.find(row=>String(row.id)===profile);
   if(f){
    const q=foodQuality.protein(f);
@@ -4368,7 +4421,7 @@ window.pageReady=id=>{
  if(id==='preiswert'||id==='naehrstoffquellen')window.updateGuideExample?.(id);
  if(id==='gerichte')ongoingDish();if(id==='fleisch')openCut();
  if(id==='ernaehrung'){
-  const preset=location.search&&new URLSearchParams(location.search).get('von')==='gesundheit/grundlagen';
+  const preset=topicOrigin()==='gesundheit/grundlagen';
   heatExpanded=window.foodReturn?.heatExpanded??true;
   const topic=foodLocation.hash.split('/')[1];
   const values=window.foodReturn?null:preset?['health','base','100']:Object.hasOwn(hSets,topic)?['start',topic,'m']:[$('hGroup').value,'base',$('hBase').value];
@@ -4901,20 +4954,20 @@ function climateSource(m){
 // Nur die Küchenmengen ins Linkziel übernehmen, auch beim Öffnen in einem neuen Tab.
 function kitchenURL(key,people,t){
  const url=urlOf('#'+key);
- url.searchParams.set('portionen',people);
- if(t!=null)url.searchParams.set('tausch',Math.round(t*100));
+ setViewParam(url,'portionen',people);
+ if(t!=null)setViewParam(url,'tausch',Math.round(t*100));
  return url.href;
 }
 const kitchenCount=()=>{
- const count=new URL(location.href).searchParams.get('portionen');
+ const count=viewParams().get('portionen');
  return /^[1-6]$/.test(count)?Number(count):null;
 };
 // Der Vergleich behält seine 15 Standardrezepte.
 window.foodRecipe=d=>{
  const entry=window.foodReturn?.recipe||{people:kitchenCount()};
- const variant=new URL(location.href).searchParams.get('variante');
+ const variant=viewParams().get('variante');
  if(!window.foodReturn?.recipe&&entry.people&&/^[012]$/.test(variant))return {...entry,variant:Number(variant),basis:'portion'};
- const value=new URL(location.href).searchParams.get('tausch');
+ const value=viewParams().get('tausch');
  if(!entry.people||!['curry','spaghetti'].includes(d.slug)||!/^\d{1,3}$/.test(value)||+value>100||+value%5)return window.foodReturn?.recipe;
  const t=Number(value)/100;
  const i=d.slug==='curry'?3:0;
@@ -4929,7 +4982,7 @@ window.foodRecipe=d=>{
 const spreads=new Map();
 let previousSpread;
 window.foodBread=(cfg,reset)=>{
- const from=new URL(location.href).searchParams.get('von');
+ const from=topicOrigin();
  const preset=from==='umwelt/wasser'||from==='alltag/rezepte';
  if(cfg[33])spreads.set(previousSpread,cfg[33]);
  previousSpread=preset;
@@ -4948,7 +5001,7 @@ function setupBasket(root,id){
   const next=$(id==='swapCount'?'klein':'quickNext').querySelector(id==='swapCount'?'.pageTry a':'a');
   if(next?.hasAttribute('href')){
    const url=new URL(next.href);
-   if(url.searchParams.has('portionen')){url.searchParams.set('portionen',n);next.href=url.href}
+   if(viewParams(url).has('portionen')){setViewParam(url,'portionen',n);next.href=url.href}
   }
   lastCount=n;
   list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off" data-food="${food}" ${pantry.has(food)?'checked':''}><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
@@ -5687,7 +5740,7 @@ $('fxQuery').oninput=()=>{
 };
 window.foodVisit=(id,part)=>{
  if(id==='beratung'&&!window.foodReturn){
-  const topic=new URL(location.href).searchParams.get('von');
+  const topic=topicOrigin();
   if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
   else if(topic==='gesundheit/khk')$('fxTalk').value=0;
   else if(part==='kraft')$('fxTalk').value=5;
@@ -7264,8 +7317,8 @@ function sources(){
 function draw(){
  save();
  if($('shop')){
-  const link=urlOf('#gerichte/'+dish.family);link.searchParams.set('variante',dish.variant);
-  link.searchParams.set('portionen',serves);$('shop').href=link.href;
+  const link=urlOf('#gerichte/'+dish.family);setViewParam(link,'variante',dish.variant);
+  setViewParam(link,'portionen',serves);$('shop').href=link.href;
  }
  $('minus').disabled=serves<=1;$('plus').disabled=serves>=6;
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';
@@ -8102,13 +8155,13 @@ return items=>balancePortion({nodes:[{add:items.map(({id,m})=>[String(id),Number
   if(x&&y)return foodQuality.carbs.indexOf(x)-foodQuality.carbs.indexOf(y);
   return x?-1:y?1:short(a).localeCompare(short(b),'de');
  };
- const withQuery=(path,key,id)=>{
+ const withSelection=(path,key,id)=>{
   const u=urlOf('#'+path);
-  u.searchParams.set(key,id);
+  setViewParam(u,key,id);
   return u.href;
  };
- const glLink=id=>withQuery('abnehmen/portion','lebensmittel',id);
- const aaLink=id=>withQuery('mix','profil',id);
+ const glLink=id=>withSelection('abnehmen/portion','lebensmittel',id);
+ const aaLink=id=>withSelection('mix','profil',id);
  const extra=(href,text)=>`<a class="sourceJump" href="${href}">${text} <span aria-hidden="true">→</span></a>`;
  const reasoning=()=>family===0?`<p><strong>Zum Frühstück</strong> sind kernige Haferflocken oft günstiger als Instantbrei. Unser Beispiel für Haferbrei hat einen niedrigen GI von 55. Bei 60 g trockenen Flocken liegt die GL bei etwa ${F(foodQuality.carb(find(37914)).gl,0)} und damit im mittleren Bereich. Eine niedrige GL bei üblicher Portion bieten hier zum Beispiel Kidneybohnen und Kichererbsen.</p>
  ${extra(glLink(37914),'Haferportion im GL-Rechner ändern')}
@@ -8269,7 +8322,7 @@ return items=>balancePortion({nodes:[{add:items.map(({id,m})=>[String(id),Number
   }
   if(saved)({family,metric,uniform,all}=saved);
   else {
-   family=new URL(location.href).searchParams.get('von')==='ernaehrung/mikro'?3:0;
+   family=topicOrigin()==='ernaehrung/mikro'?3:0;
    metric=families[family][1][0];uniform=false;all=false;
   }
   foodsView();
@@ -8303,9 +8356,7 @@ for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
 const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
- // Rezeptliste und Tagesplanung haben feste Adressen. Der Rückweg steht im Verlauf.
- if(from&&key!=='kochbuch'&&key!=='tagesplanung')url.searchParams.set('von',from);
- else url.searchParams.delete('von');
+ if(presetOrigin('#'+key,from))setViewParam(url,'von',from);
  return url.href;
 }
 function linkGuide(root){
@@ -9505,7 +9556,7 @@ function collection(view,filter){
  'Erkunde Schaubilder und Beispiele. „Grafik + Rechner“ führt zum selben Werkzeug wie in der Liste '+cross+'.':
  'Rechne mit eigenen Angaben. Unter '+cross+' findest du alle Einträge mit „Grafik + Rechner“ und weitere Erklärungen in Bildern.';
  function entry(r,g,content,attr=''){
-  return '<a data-entry href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
+  return '<a data-entry data-from="'+groups[g].k+'/'+g+'" href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
@@ -9763,7 +9814,7 @@ window.foodChart=slug=>{
  document.title=heading+' · Foodie';
  const pos=charts.indexOf(r);
  const adjacent=step=>charts[(pos+step+charts.length)%charts.length];
- const origin=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const origin=topicOrigin()?.split('/')[1];
  const topic=r.topics.includes(origin)?origin:r.g;
  const parent=groups[topic].k;
  pager.innerHTML=A(adjacent(-1).dest,'← '+adjacent(-1).title)+A(adjacent(1).dest,adjacent(1).title+' →')+
@@ -9859,6 +9910,7 @@ function drawSiteMap(){
    for(const r of links){
     const a=addLink(node,site(r.dest,chapter+'/'+id),r.purpose?r.title+' · '+r.purpose:r.title);
     a.dataset.page=r.dest;
+    a.dataset.from=chapter+'/'+id;
    }
   }
   $('mapTree').append(col);
@@ -10567,7 +10619,7 @@ document.getElementById('foodRoutes').innerHTML=furtherReading.map(([key,desc])=
 document.getElementById('foodListBtn').onclick=()=>reveal(document.getElementById('foodMetrics'));
 document.getElementById('foodRoutesBtn').onclick=()=>reveal(document.getElementById('foodRoutesTitle'));
 function tools(k,g,items){
- return '<div class="tools">'+items.map(([key,title,desc])=>'<a href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
+ return '<div class="tools">'+items.map(([key,title,desc])=>'<a data-from="'+k+'/'+g+'" href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
 }
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
@@ -11140,7 +11192,7 @@ function detailPage(id,part){
  if(resultLinks.has(id))resultLinks.get(id).hidden=!window.foodTransfer();
  reading=[];
  const key=foodLocation.hash.slice(1);
- const from=new URL(location.href).searchParams.get('von')?.split('/')[1];
+ const from=topicOrigin()?.split('/')[1];
  const r=katalog.entries.get(key)||katalog.entries.get(id);
  const impact=id==='umwelt'||id==='gesellschaft';
  if(impact)katalog.impactView(id,part);
@@ -11223,7 +11275,7 @@ shadow.addEventListener('click',e=>{
  const list=a.closest('#directory')?$('explore').dataset.list:null;
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
  const extraGraphs=!!a.closest('#explore .tabs')&&!!$('extraGraphs')?.checked;
- visitURL(new URL(a.href),{from,list,query,extraGraphs});
+ visitURL(new URL(a.href),{from,list,query,extraGraphs,originTopic:a.dataset.from});
 });
 // Werte pro Besuch. Preise, Vorrat und die eigene Mahlzeit gehören dagegen
 // zur gesamten Sitzung und sollen auch nach einem Seitenwechsel aktuell bleiben.
@@ -11637,8 +11689,8 @@ startupPhase=7;
   if(!next.hidden)return;
   if(slug==='salz'||slug==='rezeptwechsel'){
    const url=urlOf('#gerichte/'+menus[q.dish].slug);
-   url.searchParams.set('portionen','1');
-   url.searchParams.set('variante',slug==='salz'?q.variant:q.b);
+   setViewParam(url,'portionen','1');
+   setViewParam(url,'variante',slug==='salz'?q.variant:q.b);
    next.href=url;
    next.textContent=slug==='salz'?'Originalrezept öffnen →':'Neue Variante zubereiten →';
   }else if(tasks[slug]){

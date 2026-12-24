@@ -45,6 +45,11 @@ for(const path of pages){
  assert(Buffer.byteLength(raw,'utf8')<=125000,file+' · HTML zu groß');
  const w=new JSDOM(raw,{url:root+path}).window;
  const d=w.document;
+ assert.deepEqual([...d.querySelectorAll('link[rel~=canonical]')].map(a=>a.href),[root+path],file);
+ assert(!d.querySelector('meta:is([name=robots],[name=googlebot])[content*="noindex" i]'),file);
+ for(const a of d.querySelectorAll('a[href]')){
+  if(a.href.startsWith(root))assert(urls.includes(a.href.split('#')[0]),file+' → '+a.href);
+ }
  for(const [rel,size] of [['icon',32],['icon',192],['apple-touch-icon',180]]){
   const href=d.querySelector('link[rel="'+rel+'"][sizes="'+size+'x'+size+'"]').href;
   const file=new URL(href);
@@ -140,7 +145,22 @@ const go=(path,id,canonical=paths[id])=>{
 const input=(id,v)=>{if(v!==undefined)$(id).value=v;$(id).dispatchEvent(new w.Event('input',{bubbles:true}));};
 const check=id=>assert(!/NaN|undefined|Infinity|\[object Object\]/.test($(id).innerHTML),id);
 assert.equal(current(),'einstieg');assert.equal(w.location.hash,'#abschnitt-gerichte');
-for(const [id,p] of Object.entries(paths)){go(p,id);check(id)}
+function checkInternalLinks(doc){
+ for(const scope of [doc,doc.getElementById('orientation').shadowRoot]){
+  for(const a of scope.querySelectorAll('a[href*="?"]')){
+   if(a.href.startsWith(root))assert.equal(a.search,'',a.href);
+  }
+ }
+}
+for(const [id,p] of Object.entries(paths)){go(p,id);check(id);checkInternalLinks(d)}
+for(const suffix of ['?lebensmittel=38263','?lebensmittel=38263#portion','#portion;lebensmittel=38263']){
+ go(paths.abnehmen+suffix,'abnehmen');
+ assert.equal(w.location.href,root+paths.abnehmen+'#portion;lebensmittel=38263');
+ assert.equal($('giSelect').value,'2');
+}
+go(paths.ernaehrung+'?von=ernaehrung/makro','ernaehrung');
+assert.equal(w.location.href,root+paths.ernaehrung);
+assert.equal(w.history.state.originTopic,'ernaehrung/makro');
 for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':'start','#umwelt/kalender':'umwelt','#gerichte/spaghetti':'gerichte','#teller/tagesziel':'teller','#visualisierungen/proteinmix':'visualisierungen','#atlas/preise':'atlas'})){
  go(hash,id);assert.equal(w.location.pathname,new URL(root+paths[id]).pathname)
 }
@@ -178,6 +198,8 @@ for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':
  assert.deepEqual([...ex.querySelectorAll('.qualityRow [data-info]')].slice(0,5).map(b=>+b.dataset.info),[45370,45895,37914,37922,37919]);
  assert.match(ex.querySelector('[data-info="37914"]').closest('.qualityRow').textContent,/GL 17,6/);
  ex.querySelector('.sourceJump[href*="37914"]').click();
+ assert.equal(w.location.search,'');
+ assert.equal(w.location.hash,'#portion;lebensmittel=37914');
  assert.equal($('giSelect').value,'5');
  $('wdIndex6').click();
  go(paths.naehrstoffquellen,'naehrstoffquellen');
@@ -579,7 +601,8 @@ assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/gesundh
 go('#kapitel/gesundheit/gewicht','einstieg');
 assert.equal(guide.querySelector('.subnav [aria-current]').dataset.topic,'gewicht');
 // Die Kapitelauswahl ist kürzer als der Gesamtkatalog und behält ihre Reihenfolge.
-const chapterTargets=key=>[...guide.querySelectorAll('[data-tools="'+key+'"] a')].map(a=>a.pathname.slice(new URL(root).pathname.length)+a.hash);
+const routeFragment=a=>a.hash.replace(/;.*$/,'').replace(/^#[^=]*=.*$/,'');
+const chapterTargets=key=>[...guide.querySelectorAll('[data-tools="'+key+'"] a')].map(a=>a.pathname.slice(new URL(root).pathname.length)+routeFragment(a));
 assert.deepEqual(chapterTargets('makro'),[paths.ernaehrung,paths.atlas]);
 assert.deepEqual(chapterTargets('mikro'),[paths.visualisierungen+'#calcium']);
 assert.deepEqual(chapterTargets('protein'),[paths.bedarf,paths.vergleich,paths.visualisierungen+'#proteinrang','#zutaten']);
@@ -639,7 +662,7 @@ for(const key of ['aa','swap','eco']){
  first.click();
  assert.equal(selected()[0],first);
 }
-const itemKeys=()=>entries().map(a=>a.pathname+a.hash);
+const itemKeys=()=>entries().map(a=>a.pathname+routeFragment(a));
 function checkPreviews(){
  const samples=entries().map(a=>{
   const sample=a.querySelector('.sample');
@@ -658,7 +681,7 @@ const graphics=itemKeys();
 const actionsOf=()=>new Map(entries().map(a=>[a.href,a.dataset.action]));
 const graphicActions=actionsOf();
 assert(entries().every(a=>a.dataset.action&&!a.textContent.includes('undefined')));
-const onlyGraphs=entries().filter(a=>!a.hasAttribute('data-shared')).map(a=>a.pathname+a.hash);
+const onlyGraphs=entries().filter(a=>!a.hasAttribute('data-shared')).map(a=>a.pathname+routeFragment(a));
 assert.equal(onlyGraphs.length,30);
 guide.getElementById('extraGraphs').click();
 assert.deepEqual(itemKeys(),onlyGraphs);
@@ -730,7 +753,7 @@ const topics=new Set(itemKeys());
 assert.equal(topics.size,91);
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 // Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
-const routeKey=a=>a.pathname+a.hash;
+const routeKey=a=>a.pathname+routeFragment(a);
 const mapPages=[...guide.querySelectorAll('#siteMap [data-page]')];
 assert.deepEqual(new Set(mapPages.map(routeKey)),topics);
 const recipeMap=[...guide.querySelectorAll('#mapMore a')].filter(a=>a.href.startsWith(root+'rezepte/'));
@@ -780,7 +803,7 @@ for(const key of ['ausprobieren','wissen','ideen','warum','grundlagen','zutaten'
  target.click();
  assert.equal($('everydayTitle').textContent,label,key);
  assert.equal(d.querySelectorAll('.homeGuide>:not([hidden])').length,1,key);
- assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),new URL(target.href).searchParams.get('von').split('/')[1]);
+ assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),target.dataset.from.split('/')[1]);
  go('#kapitel/themen','einstieg');
 }
 // Die Suche findet Einstiege und behält die Eingabe beim Kapitelwechsel.
@@ -948,7 +971,7 @@ $('quickNext').querySelector('a').click();
 assert.equal(current(),'klein');assert.equal($('fxRecipe').value,'3');assert.equal($('fxBlend').value,'100');
 assert.equal($('swapCount').value,'2');assert.match($('swapBasket').textContent,/240\s*g/);
 input('fxBlend',50);assert.equal(($('swapBasket').textContent.match(/120\s*g/g)||[]).length,2);
-assert($('klein').querySelector('.pageTry a').href.endsWith('#gerichte/curry')||$('klein').querySelector('.pageTry a').href.endsWith('#curry'));
+assert.equal(routeFragment($('klein').querySelector('.pageTry a')),'#curry');
 go('','einstieg');
 go(paths.ersatz,'ersatz');assert.match($('fxNutrients').textContent,/836,4/);
 go('','einstieg');
@@ -1033,7 +1056,7 @@ for(const slug of ['burger','spaghetti','grill','curry','bowl']){
  if(slug==='burger')assert.match($('homeNotes').textContent,/fehlen Werte/);
 }
 go('#kapitel/umwelt/wasser','einstieg');
-guide.querySelector('[data-tools="wasser"] a[href$="#belag"]').click();
+guide.querySelector('[data-tools="wasser"] a[href*="#belag"]').click();
 assert.equal(guide.querySelector('#trail a:last-of-type').hash,'#kapitel/umwelt/wasser');
 assert($('related').querySelector('a[href$="#kapitel/umwelt/wasser"]'));
 const breadChoices=()=>['a','b','m','unit'].map(k=>$('vxFilters').querySelector('[data-v="'+k+'"]').value);
@@ -1522,9 +1545,11 @@ const targets=[...nav.querySelectorAll('#directory [data-entry]')];
 assert.deepEqual(new Set(targets.map(routeKey)),topics); // Auch Mehrfachzuordnungen prüfen.
 for(const a of targets){
  const label=a.firstChild.textContent.trim();
+ assert.equal(a.search,'',a.href);
  const topic=a.closest('.subject')?.querySelector('h3 a')?.hash;
- firstVisit.history.replaceState(null,'',a.href);
+ firstVisit.history.replaceState({originTopic:a.dataset.from},'',a.href);
  firstVisit.dispatchEvent(new firstVisit.PopStateEvent('popstate'));
+ checkInternalLinks(doc);
  const onGuide=doc.body.classList.contains('onGuide');
  const page=onGuide?nav.querySelector('article:not([hidden])'):doc.querySelector('main>section:not([hidden])');
  const headings=[...page.querySelectorAll('h1,h2,h3')].filter(el=>!el.closest('[hidden]'));
@@ -1653,7 +1678,8 @@ firstVisit.close();
  for(const [from,to] of [['preis-protein','proteinpreis'],['proteinrang','aminosaeuren']]){
   enter(paths.visualisierungen+'#'+from);
   change('#vxFilters [data-v=group]','brot');one('#chartWays a:not([aria-current])').click();
-  assert.equal(visit.location.hash,'#'+to);
+  assert.equal(visit.location.search,'');
+  assert.equal(visit.location.hash.split(';')[0],'#'+to);
   assert.equal(one('#vxFilters [data-v=group]').value,'brot');
  }
  enter(paths.umwelt+'#ecoInputs');change('#ecoM0',175,'input');
