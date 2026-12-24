@@ -1,7 +1,6 @@
 {
   "id": "zucchini",
   "name": "Weihnachtliche Zucchinicremesuppe",
-  "photo": {"file":"gericht.webp","width":1448,"height":1086,"alt":"Hellgrüne Zucchinicremesuppe mit goldenen Buttercroûtons, Pinienkernen, Schnittlauch und Sahnewirbel"},
   "type": ["Vorspeise"],
   "keywords": "Zucchinisuppe Cremesuppe Weihnachten vegetarisch Petersilienöl",
   "devices": ["Topf","Pfanne","Pürierstab"],
@@ -11,7 +10,7 @@
   "key": "salt",
   "allergens": "Milch und Weizen (Gluten). Je nach Fond auch Sellerie",
   "idea": "Die Kartoffel bindet die Suppe. Ein kleiner Teil der Zucchini wird kräftig gebraten, der Rest gart sanft. So schmeckt die Suppe frisch und bekommt zugleich Röstaromen.",
-  "note": "Der Fond bringt schon Salz mit. Probiere vor dem Nachsalzen. Die Bilanz verteilt den ganzen Ansatz samt kleiner Reserve auf die Portionen. Zusätzlicher Fond, Kräuteröl, Muskat und Pfeffer sind nicht eingerechnet.",
+  "note": "Der Fond bringt schon Salz mit. Probiere vor dem Nachsalzen. Die Bilanz umfasst auch den kleinen Rest, der bei 250 ml je Teller übrig bleibt. Zusätzlicher Fond, Kräuteröl, Muskat und Pfeffer sind nicht eingerechnet.",
   "nodes": [
     {
       "key":"rice","title":"Gemüse schneiden","minute":0,"icon":"knife","in":[],"timer":0,
@@ -35,13 +34,13 @@
       "key":"side","title":"Garnitur vorbereiten","minute":35,"icon":"salad","in":["tofu"],"timer":0,
       "add":[["chives",0.5,"Schnittlauch"],["whipping",5,"Schlagsahne für den Wirbel"]],
       "short":"Schnittlauch in Röllchen schneiden, Sahne kalt stellen.",
-      "text":"Während die Kartoffeln garen, Schnittlauch waschen, trocken tupfen und in feine Röllchen schneiden. Mit der Sahne für den Wirbel kühl stellen. Die abgekühlten Croûtons und Kerne trocken halten. Nach Wunsch Petersilienöl vorbereiten."
+      "text":"Während die Kartoffeln garen, Schnittlauch waschen, trocken tupfen und in feine Röllchen schneiden. Mit der Sahne für den Wirbel kühl stellen. Die abgekühlten Croûtons und Kerne trocken halten. Für das optionale Kräuteröl die gewaschenen, trocken getupften Petersilienblätter mit Salz im Mörser zerreiben, Öl einarbeiten und durch ein feines Sieb streichen."
     },
     {
       "key":"pan","title":"Zucchini garen und pürieren","minute":45,"icon":"pot","in":["sauce"],"timer":6,
       "add":[["whipping",25,"Schlagsahne (30–35 % Fett)"]],
       "short":"Rohe Zucchini 7–9 Minuten garen. Gebratene Würfel die letzten 2 Minuten mitgaren. Mit Sahne pürieren.",
-      "text":"Die rohen Zucchiniwürfel zum Fond geben. Zugedeckt 7–9 Minuten köcheln. Nach etwa 6 Minuten die gebratenen Würfel für die letzten 2 Minuten zugeben. Wenn sich die Kartoffeln leicht zerdrücken lassen, Topf vom Herd nehmen. Sahne, etwas frisch geriebene Muskatnuss und nach Wunsch weißen Pfeffer zugeben. Kurz glatt pürieren, nach Belieben durchsieben. Unter Rühren nochmals erhitzen und abschmecken. Zum Mitnehmen jetzt abkühlen."
+      "text":"Die rohen Zucchiniwürfel zum Fond geben. Zugedeckt 7–9 Minuten köcheln. Nach etwa 6 Minuten die gebratenen Würfel für die letzten 2 Minuten zugeben. Wenn sich die Kartoffeln leicht zerdrücken lassen, Topf vom Herd nehmen. Sahne, etwas frisch geriebene Muskatnuss und nach Wunsch weißen Pfeffer zugeben. Kurz glatt pürieren, nach Belieben durchsieben. Unter Rühren nochmals erhitzen und abschmecken. Ist die Suppe zu dick, nach und nach etwas Reservefond einrühren und nochmals erhitzen."
     },
     {
       "key":"bowl","title":"Verfeinern und servieren","minute":65,"icon":"plate","in":["side","pan"],"timer":0,

@@ -6,10 +6,11 @@ const recipes=require('../kueche/adressen.json');
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'../../sw.js'),'utf8').match(/^const release=(.+);$/m)[1]);
 const files=new Set(release.entries.map(([name])=>name));
 assert.equal(files.size,release.entries.length);
-const images=Object.fromEntries(require('../kueche/build.cjs').recipes.map(r=>[recipes[r.id],r.photo?.file||'gericht.svg']));
+const images=Object.fromEntries(require('../kueche/build.cjs').recipes.map(r=>[recipes[r.id],r.photo.file]));
 for(const dir of Object.values(recipes)){
  assert(files.has(dir+'index.html'),dir);
  assert(files.has(dir+images[dir]),dir);
+ assert(files.has(dir+'vorschau.webp'),dir);
 }
 assert(files.has('bilder/kueche.svg'));
 const app=JSON.parse(fs.readFileSync(path.join(__dirname,'../../manifest.webmanifest'),'utf8'));
@@ -119,9 +120,9 @@ const engine=process.argv[2]||'chromium';
     const res=await fetch(name||'./');
     if(!res.ok||!(await res.text()).includes('foodie.js?v='))missing.push(name);
    }
-   for(const dir of recipes){
+   for(const dir of recipes)for(const file of [images[dir],'vorschau.webp']){
     const img=new Image();
-    img.src=dir+images[dir];
+    img.src=dir+file;
     try{await img.decode()}catch{missing.push(img.src)}
    }
    return missing;

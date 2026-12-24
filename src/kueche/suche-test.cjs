@@ -21,6 +21,11 @@ assert.deepEqual(catalog.itemListElement,[...index.document.querySelectorAll('a.
  '@type':'ListItem',position:i+1,url:a.href
 })));
 assert.deepEqual(new Set(catalog.itemListElement.map(i=>i.url)),new Set(Object.values(paths).map(p=>root+p)));
+for(const a of index.document.querySelectorAll('a.kbCard')){
+ const img=a.querySelector('img');
+ assert.equal(img.src,a.href+'vorschau.webp');
+ assert.equal(img.getAttribute('loading'),'lazy');
+}
 index.close();
 const names=new Set(),titles=new Set(),pictures=new Set();
 for(const r of recipes){
@@ -68,7 +73,8 @@ for(const r of recipes){
  if(r.id==='zucchini'){
   assert.match(recipe.recipeInstructions[0].text,/50 g zum Anbraten/);
   assert.match(recipe.recipeInstructions[4].text,/220 g rohe/);
-  assert.match(text(node('#kb-prepare')),/2 Minuten auf mindestens 70 °C/);
+  assert.equal(node('#kb-prepare'),null);
+  assert.match(recipe.recipeInstructions[3].text,/Petersilienblätter/);
   assert.match(text(node('#kb-pantry')),/70 ml/);
   assert.equal(recipe.nutrition.calories,'331 kcal');
  }
@@ -96,7 +102,7 @@ for(const r of recipes){
   const local=link.pathname.slice(new URL(root).pathname.length);
   assert(fs.existsSync(!local||local.endsWith('/')?local+'index.html':local),link.href);
  }
- pictures.add(image);names.add(recipe.name);titles.add(d.title);
+ pictures.add(require('node:crypto').createHash('sha256').update(image).digest('hex'));names.add(recipe.name);titles.add(d.title);
  w.close();
 }
 for(const set of [names,titles,pictures])assert.equal(set.size,recipes.length);

@@ -2475,12 +2475,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-device button{padding:6px 10px;border:1px solid var(--line);font-size:.87rem}
 #kitchen #kb-device [aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 #kitchen #kb-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-#kitchen .kbCard{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:16px;padding:18px 0;text-decoration:none;border-top:1px solid var(--line);font-size:.95rem;line-height:1.35;color:var(--copy)}
+#kitchen .kbCard{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0;text-decoration:none;border-top:1px solid var(--line);font-size:.95rem;line-height:1.35;color:var(--copy)}
 #kitchen .kbCard:hover strong{text-decoration:underline;color:var(--green)}
 #kitchen .kbCard strong{display:block;font-size:1.14rem;margin:5px 0}
 #kitchen .kbCard i{font-style:normal;font-size:1.7rem;color:var(--green)}
 #kitchen .kbCard small,#kitchen #kb-breakdown small{display:block}
-#kitchen .kbCard small:last-child{color:var(--copy);font-weight:550;margin-top:5px}
+#kitchen .kbCard .kbMeasure{white-space:nowrap}
+#kitchen .kbCard small:last-child{text-wrap:balance;color:var(--copy);font-weight:550;margin-top:5px}
 #kitchen #kb-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px;font-size:.9rem}
 #kitchen #kb-sources p{padding:8px;border-top:1px solid var(--line);margin:0}
 #kitchen .art{max-width:100%;height:auto}
@@ -2518,13 +2519,13 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .sheetfoot{display:grid}
 #kitchen #kb-quantities select{margin-top:12px}
 @media(max-width:980px){
- #kitchen .kbCard{grid-template-columns:54px 1fr auto;gap:10px}
+ #kitchen .kbCard{grid-template-columns:88px minmax(0,1fr) auto;gap:10px}
  #kitchen #kb-result{min-width:0}
 }
 @media(max-width:720px){
  #kitchen .kbFilter{grid-template-columns:minmax(0,1fr);padding-block:6px 12px}
  #kitchen #kb-list{grid-template-columns:minmax(0,1fr)}
- #kitchen .kbCard{gap:10px;padding-block:12px;font-size:.9rem;grid-template-columns:52px 1fr auto}
+ #kitchen .kbCard{gap:10px;padding-block:12px;font-size:.9rem;grid-template-columns:clamp(68px,20vw,88px) minmax(0,1fr) auto}
  #kitchen .kbCard strong{font-size:1.01rem}
  #kitchen .kbLinks{gap:0}
  #kitchen #kb-index .kbLinks a{width:100%;font-size:.9rem}
@@ -2539,7 +2540,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 }
 @media(max-width:360px){
  #kitchen .kbFilter select{padding-inline:5px 22px;background-position:right 3px center}
- #kitchen .kbCard{grid-template-columns:39px 1fr auto;gap:7px}
+ #kitchen .kbCard{grid-template-columns:60px minmax(0,1fr) auto;gap:7px}
  #kitchen .kbTools button{padding-inline:7px}
  #kitchen #kb-step{padding-inline:10px}
 }
@@ -2749,7 +2750,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 
 /* Die Abbildung des Grundrezepts steht neben dem Kurztext und auf seiner Karte. */
 #kitchen #kb-intro img.art{flex:none;width:clamp(72px,18vw,112px);height:auto;border-radius:12px}
-#kitchen .kbCard img.art{border-radius:8px}
+#kitchen .kbCard img.art{border-radius:8px;width:100%;height:auto;object-fit:cover}
+@media(max-width:600px){#kitchen .kbCard img.art{aspect-ratio:1}}
 #kitchen #kb-intro{max-width:76ch}
 #kitchen #kb-intro span{min-width:0}
 #foodieReading #kitchen .readingFacts{display:grid;grid-template-columns:1fr auto;gap:6px;max-width:38rem}
@@ -2761,7 +2763,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 
 #kitchen #kb-intro.kbPhoto{max-width:62rem;gap:clamp(14px,3vw,30px)}
 #kitchen #kb-intro.kbPhoto img.art{width:clamp(190px,29vw,320px)}
-#kitchen #kb-prepare:not([hidden]){max-width:72ch;margin:1.5rem 0;border-top:1px solid #cddbd6}
 @media(max-width:600px){
  #kitchen #kb-intro.kbPhoto{flex-direction:column;align-items:stretch}
  #kitchen #kb-intro.kbPhoto img.art{width:100%;height:clamp(155px,48vw,248px);object-fit:cover}

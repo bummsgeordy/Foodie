@@ -16,4 +16,4 @@ Die Einträge liefern `start`, `end` und `duration` in Minuten. `finish` kennzei
 
 Bei Änderungen an Anleitungen, Zutatenvarianten oder Timern die Fenster erneut prüfen. Für die bisherigen 34 Rezepte mit 93 Kombinationen aus Grundrezept und Zutatenvarianten wurde kontrolliert, dass alle Fenster den Timer aufnehmen, den Ablauf aus `needs` und `during` erfüllen und von Minute null bis zum Rezeptende höchstens drei Schritte gleichzeitig laufen.
 
-Die Zucchinicremesuppe nutzt zwei Spuren. Die Gemüsewürfel warten bis nach den Croûtons auf die Pfanne. Während die Kartoffel gart, lässt sich die Garnitur vorbereiten. Bei längeren Rezepten ab 60 Minuten sind die Mindesthöhen der Zeitkarten verkürzt. Die Uhrzeiten für Transport und Wiedererwärmen sind ein gesondertes Beispiel und zählen nicht zur direkten Zubereitung.
+Die Zucchinicremesuppe nutzt zwei Spuren. Die Gemüsewürfel warten bis nach den Croûtons auf die Pfanne. Während die Kartoffel gart, lässt sich die Garnitur vorbereiten. Bei längeren Rezepten ab 60 Minuten sind die Mindesthöhen der Zeitkarten verkürzt.

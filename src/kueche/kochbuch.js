@@ -207,8 +207,8 @@ function list(){
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
-  <small>${stats.join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
+  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
+  <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
  listMetadata();
 }
@@ -553,22 +553,15 @@ function stepInstruction(n){
   .replace('Die rohen Zucchiniwürfel',fmt(grams-roast)+' g rohe Zucchiniwürfel');
 }
 function preparationNotes(){
- const pantry=$('pantry'),prepare=$('prepare');
- pantry.hidden=prepare.hidden=dish.id!=='zucchini';
- pantry.textContent=prepare.textContent='';
- if(prepare.hidden)return;
+ const pantry=$('pantry');
+ pantry.hidden=dish.id!=='zucchini';
+ pantry.textContent='';
+ if(pantry.hidden)return;
  const extra=35*serves;
- const qty=(id,i)=>recipe[i].add.find(row=>row[0]===id)?.[1]*serves||0;
  const measures=serves===2&&JSON.stringify(recipe)===JSON.stringify(dish.nodes)?
   'Für zwei entsprechen die Mengen etwa ⅓ kleiner Knoblauchzehe, 3 Halmen Schnittlauch, 1 TL Öl und ½ TL Zitronensaft. ':'';
- pantry.textContent=measures+`Außerdem bereitlegen: Muskatnuss, nach Wunsch weißer Pfeffer und bis zu ${extra} ml Fond als Reserve. Für das optionale Kräuteröl brauchst du 5 g glatte Petersilie, 3 TL Olivenöl und eine winzige Prise Salz. Diese Extras sind nicht in der Bilanz enthalten.`;
- prepare.innerHTML=`<h3>Vorbereiten und mitnehmen</h3>
- <p>Das Grundrezept für ${portions()} ergibt etwa ${275*serves}–${300*serves} ml Suppe, also einen kleinen Rest nach dem Anrichten. Die Bilanz rechnet ihn mit ein. Der Zeitplan oben gilt fürs direkte Servieren.</p>
- <p><b>Optionales Petersilienöl</b> · Gewaschene, trocken getupfte Blätter mit Salz im Mörser fein zerreiben. Öl einarbeiten, durchs Teesieb streichen und bis zum Anrichten kalt stellen.</p>
- <p><b>13:00 Uhr · Bis zum Pürieren vorbereiten</b><br>Die fertige Suppe nach dem Abschmecken gegen 14:05 Uhr in einem flachen, hitzebeständigen Gefäß im Eiswasserbad zügig auf unter 7 °C kühlen. Gelegentlich mit einem sauberen Löffel umrühren, dann abdecken und kalt stellen.</p>
- <p><b>16:50 Uhr · Für die Abfahrt um 17 Uhr packen</b><br>Suppe auslaufsicher verschließen. Mit Reservefond, ${fmt(qty('sweetbutter',5))} g Butter, ${fmt(qty('lemonjuice',5),2)} ml Zitronensaft, ${fmt(qty('whipping',3))} ml Sahne, Schnittlauch und optionalem Kräuteröl in einer Kühltasche mit Kühlakkus transportieren. Am Ziel wieder kalt stellen. Croûtons und Kerne separat in trockenen Dosen mitnehmen.</p>
- <p><b>18:15 Uhr · Aufwärmen</b><br>Im Topf unter Rühren erhitzen. Falls nötig, den Reservefond esslöffelweise zugeben (je 15 ml, insgesamt höchstens ${extra} ml). Nach der letzten Zugabe die gesamte Suppe mindestens 2 Minuten auf mindestens 70 °C halten. Mit einem Küchenthermometer prüfen.</p>
- <p><b>18:25 Uhr · Verfeinern</b><br>Mit dem letzten Schritt fortfahren. Schneebesen, Kelle, Teelöffel und tiefe Teller bereitlegen. Gegen 18:28 Uhr anrichten und um 18:30 Uhr servieren.</p>`;
+ pantry.textContent=measures+`Außerdem brauchst du Muskatnuss, nach Wunsch weißer Pfeffer und bis zu ${extra} ml Fond als Reserve. Für das optionale Kräuteröl brauchst du 5 g glatte Petersilie, 3 TL Olivenöl und eine winzige Prise Salz. Diese Extras sind nicht in der Bilanz enthalten.`;
+
 }
 function sources(){
  const ids=[...new Set(recipe.flatMap(n=>n.add.map(r=>r[0])))];

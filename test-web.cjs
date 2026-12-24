@@ -346,7 +346,7 @@ assert.match($('kb-pantry').textContent,/⅓ kleiner Knoblauchzehe/);
 $('kb-plus').click();
 assert.match($('kb-directions').textContent,/75 g zum Anbraten/);
 assert.match($('kb-directions').textContent,/330 g rohe Zucchini/);
-assert.match($('kb-prepare').textContent,/105 ml/);
+assert.match($('kb-pantry').textContent,/105 ml/);
 assert.doesNotMatch($('kb-pantry').textContent,/⅓ kleiner/);
 $('kb-minus').click();
 ingredientMode('shopping');

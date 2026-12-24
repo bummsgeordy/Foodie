@@ -84,7 +84,7 @@
 <section class="homeGuideLinks" aria-labelledby="homeFind">
  <h2 id="homeFind">Zwei Ideen für deine nächste Mahlzeit</h2>
  <div class="homeExamples">
-  <a data-live="kochbuch/sesam"><img width="80" height="65" src="rezepte/sesam-ingwer-tofu/gericht.svg" alt="Schüssel mit glasiertem Sesam-Ingwer-Tofu"><span><strong>Sesam-Ingwer-Tofu</strong>Wie viel Eiweiß liefert eine Portion?</span></a>
+  <a data-live="kochbuch/sesam"><img width="80" height="65" src="rezepte/sesam-ingwer-tofu/vorschau.webp" alt="Schüssel mit glasiertem Sesam-Ingwer-Tofu"><span><strong>Sesam-Ingwer-Tofu</strong>Wie viel Eiweiß liefert eine Portion?</span></a>
   <a class="kitchenStart" href="#alltag/bolognese/halb"><img width="80" height="65" src="bilder/bolognese.webp" alt="Spaghetti mit Bolognese und Basilikum"><span><strong>Spaghetti Bolognese</strong>Was ändert sich, wenn ich die Hälfte des Hacks durch Soja ersetze?</span></a>
  </div>
 </section>

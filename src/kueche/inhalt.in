@@ -109,7 +109,6 @@
  <h2 id="kb-classicTitle" tabindex="-1">Klassische Rezeptanweisung</h2>
  <p id="kb-textInfo"></p>
  <ol id="kb-directions"></ol>
- <div id="kb-prepare" hidden></div>
  <button type="button" id="kb-toPlan" aria-controls="kb-steps">↑ Zum Zeitplan</button>
 </section>
 <div class="below">

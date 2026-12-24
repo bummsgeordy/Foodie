@@ -9,6 +9,8 @@ sesam.nodes.forEach((n,i)=>n.timer=[20,9,0,5,2,0][i]);
 const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json'),require('./zucchini.json')];
 const evidence={...require('./quellen-vorlagen.json'),...require('./quellen-gruppen.json'),...require('./quellen-alltag.json')};
 assert.deepEqual(Object.keys(evidence).sort(),recipes.map(r=>r.id).sort());
+const photos=require('./bilder.json');
+assert.deepEqual(Object.keys(photos).sort(),recipes.map(r=>r.id).sort());
 const addresses=require('./adressen.json'),shortTexts=require('./kurztexte.json');
 assert.deepEqual(Object.keys(addresses).sort(),recipes.map(r=>r.id).sort());
 assert.deepEqual(Object.keys(shortTexts).sort(),Object.keys(addresses).sort());
@@ -17,6 +19,8 @@ for(const r of recipes){
  assert(/^rezepte\/[a-z0-9-]+\/$/.test(addresses[r.id]),r.id);
  assert(shortTexts[r.id]?.trim(),r.id);
  r.summary=shortTexts[r.id];
+ assert(photos[r.id]?.trim(),r.id);
+ r.photo={file:'gericht.webp',preview:'vorschau.webp',width:1448,height:1086,alt:photos[r.id]};
 }
 const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),...require('./suppen-zutaten.json'),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
