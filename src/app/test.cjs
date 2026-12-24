@@ -6,9 +6,10 @@ const recipes=require('../kueche/adressen.json');
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'../../sw.js'),'utf8').match(/^const release=(.+);$/m)[1]);
 const files=new Set(release.entries.map(([name])=>name));
 assert.equal(files.size,release.entries.length);
+const images=Object.fromEntries(require('../kueche/build.cjs').recipes.map(r=>[recipes[r.id],r.photo?.file||'gericht.svg']));
 for(const dir of Object.values(recipes)){
  assert(files.has(dir+'index.html'),dir);
- assert(files.has(dir+'gericht.svg'),dir);
+ assert(files.has(dir+images[dir]),dir);
 }
 assert(files.has('bilder/kueche.svg'));
 const app=JSON.parse(fs.readFileSync(path.join(__dirname,'../../manifest.webmanifest'),'utf8'));
@@ -112,7 +113,7 @@ const engine=process.argv[2]||'chromium';
    }
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  const offline=await p.evaluate(async({pages,recipes})=>{
+  const offline=await p.evaluate(async({pages,recipes,images})=>{
    const missing=[];
    for(const name of [...pages,...recipes]){
     const res=await fetch(name||'./');
@@ -120,11 +121,11 @@ const engine=process.argv[2]||'chromium';
    }
    for(const dir of recipes){
     const img=new Image();
-    img.src=dir+'gericht.svg';
+    img.src=dir+images[dir];
     try{await img.decode()}catch{missing.push(img.src)}
    }
    return missing;
-  },{pages:Object.values(require('../../wege.json')),recipes:Object.values(recipes)});
+  },{pages:Object.values(require('../../wege.json')),recipes:Object.values(recipes),images});
   assert.deepEqual(offline,[]);
   assert.deepEqual(errors,[]);
   console.log(engine,count,'Dateien',fixture||engine==='chromium'?'offline':'live mit Worker','Installationshilfe, Bilder,',Object.keys(recipes).length,'Rezepte, Kochmodus und gespeicherte Mahlzeiten OK');

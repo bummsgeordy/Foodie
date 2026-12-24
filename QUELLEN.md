@@ -632,3 +632,11 @@ Die [US-Ernährungsleitlinien 2025–2030](https://www.realfood.gov/documents/DG
 - [DGE · Einordnung der US-Empfehlungen (2026)](https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/)
 - [USA · Bewertung der Studienlage, Kapitel Protein](https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=57)
 - [DGE · Übersichtsarbeit zu Herz-Kreislauf-Erkrankungen (2025)](https://pubmed.ncbi.nlm.nih.gov/40802072/)
+
+## Weihnachtliche Zucchinicremesuppe · 24. Dezember 2026
+
+Die private Vorlage „Weihnachtliche Zucchinicremesuppe für zwei“ ist die Rezeptquelle. Die Hinweise zum Abkühlen und Wiedererwärmen folgen dem [BfR](https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/). Direkte Zubereitung und Zeitbeispiel für den Transport sind getrennt. Die Nährwertschätzung rechnet mit dem halben Ansatz einschließlich Reserve je Portion. Optionales Petersilienöl, zusätzlich angegossener Fond und Gewürze nach Geschmack sind nicht enthalten.
+
+- [Zutaten und Preisbeispiele](src/kueche/suppen-zutaten.json) nach [BLS 4.0, Max Rubner-Institut 2025, CC BY 4.0](https://doi.org/10.25826/Data20251217-134202-0). Salz in Gramm aus Natrium in Milligramm mal 0,0025. Für Baguette dient Weizenweißbrot als Näherung. Butter liegt bei den Ballaststoffen unter der Nachweisgrenze. Der [Gemüsefond von Fuchs](https://fuchsgruppe.shop/fuchs/bio-gemuese-fond-0.4-liter-glas/) enthält laut Hersteller 0,98 g Salz je 100 ml und hat keine Ballaststoffangabe.
+- Für freie Zucker zählt der Saft vollständig. Bei unverarbeiteten Zutaten, ungesüßter Sahne, Öl und Butter wird kein Zusatz angenommen. Beim Brot und dem verarbeiteten Fond bleibt der mögliche freie Anteil offen.
+- [ifeu 2020](https://www.ifeu.de/fileadmin/uploads/Reinhardt-Gaertner-Wagner-2020-Oekologische-Fu%C3%9Fabdruecke-von-Lebensmitteln-und-Gerichten-in-Deutschland-ifeu-2020.pdf), Tabellen 1, 2 und 4. Zucchini, Kartoffeln und Butter direkt, Schalotten über Zwiebeln, Baguette über Mischbrot, Olivenöl über Einweg-Glas und Sahne mit angenähertem Litergewicht. Fehlende Beiträge bleiben offen.

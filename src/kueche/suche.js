@@ -1,7 +1,11 @@
 // Dieselben Daten für die statische Leseansicht und für Navigation im Tab.
 // Einträge nur zum sichtbaren Grundrezept, ohne persönliche Änderungen.
 const recipeUrl=id=>new URL(recipePaths[id],publicURL).href;
-const dishPicture=r=>`<img class="art" src="${safe(new URL(recipePaths[r.id]+'gericht.svg',homeURL).href)}" width="1200" height="900" alt="Illustration · ${safe(r.name)}" loading="lazy">`;
+const dishImage=r=>r.photo||{file:'gericht.svg',width:1200,height:900,alt:'Illustration · '+r.name};
+function dishPicture(r){
+ const {file,width,height,alt}=dishImage(r);
+ return `<img class="art" src="${safe(new URL(recipePaths[r.id]+file,homeURL).href)}" width="${width}" height="${height}" alt="${safe(alt)}" loading="lazy">`;
+}
 function structured(data){
  let script=document.getElementById('foodieSchema');
  if(!data){script?.remove();return}
@@ -31,12 +35,12 @@ function recipeMetadata(){
   if(!incomplete&&/^\d/.test(display))nutrition[property]=display.replaceAll('.','').replace(',','.');
  }
  const entry={
-  '@type':'Recipe',url,name:dish.name,inLanguage:'de',image:url+'gericht.svg',
+  '@type':'Recipe',url,name:dish.name,inLanguage:'de',image:url+dishImage(dish).file,
   description:dish.summary,author:{'@type':'Organization',name:'Foodie',url:publicURL},
   recipeCategory:dish.type,totalTime:'PT'+dish.time+'M',recipeYield:serves,
   recipeIngredient:ingredientGroups().flatMap(g=>Array.from(g.parts.values(),p=>
    ingredientQty(p).replaceAll('\u00a0',' ')+' '+p.name)),
-  recipeInstructions:stepOrder.map(i=>({'@type':'HowToStep',name:recipe[i].title,text:recipe[i].text})),
+  recipeInstructions:stepOrder.map(i=>({'@type':'HowToStep',name:recipe[i].title,text:stepInstruction(recipe[i])})),
   nutrition
  };
  if(dish.evidence.url)entry.isBasedOn=dish.evidence.url;

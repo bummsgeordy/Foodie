@@ -106,11 +106,12 @@ const devicePaths={
  Topf:'M4 9h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9Zm-2 3h2m16 0h2M4 9q8-7 16 0M10 3h4m-2 0v2',
  Pfanne:'M2 12h14l-2 5a2 2 0 0 1-2 1H6a2 2 0 0 1-2-1l-2-5Zm14 0 6-4M7 9c2-2-2-3 0-5m4 5c2-2-2-3 0-5',
  Grillpfanne:'M4 7h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm11 1 6-6M5 10v7m3.5-7v7m3.5-7v7',
+ Pürierstab:'M9 3h6v9H9zM12 12v6m-5 3q5-7 10 0H7M12 6v2',
  Messer:'M3 21C4 15 7 11 13 6l4 4L6 21H3ZM14 7l5-5 3 3-5 5'
 };
 const deviceIcon=name=>devicePaths[name]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${devicePaths[name]}"/></svg>`:'';
 const deviceTags=r=>`<span class="kbDevices">${r.devices.map(name=>`<span class="kbDevice">${deviceIcon(name)}${safe(name)}</span>`).join(' ')}</span>`;
-const lookup=recipes.map(r=>norm([r.name,r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
+const lookup=recipes.map(r=>norm([r.name,r.keywords||'',r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
 window.cookDirectory=recipes.map(r=>({
  id:r.id,title:r.name,time:r.time,icon:r.nodes.at(-1).icon,
  foodIds:[...new Set(r.nodes.flatMap(n=>n.add.map(([id])=>Number(foods[id].base??id))).filter(Number.isFinite))]
@@ -233,16 +234,16 @@ function showOrigin(){
  const e=dish.evidence,original=e.kind==='original',own=e.kind==='eigen';
  const link=(url,title)=>`<a href="${safe(url)}">${safe(title)} ↗</a>`;
  const author=own?'':e.author.split(' (')[0];
- const credit=own?(dish.family?'Foodie · Vergleichsrezept':'Foodie · eigene Rezeptidee'):
+ const credit=e.credit?safe(e.credit):own?(dish.family?'Foodie · Vergleichsrezept':'Foodie · eigene Rezeptidee'):
   original?`nach <a href="${safe(e.url)}" lang="en" aria-label="${safe(e.title)} · ${safe(e.author)}">${safe(author)} ↗</a>`:
   `nach ${link(e.url,author)} · Original offen`;
  $('origin').innerHTML=`<strong>Rezeptquelle</strong> · ${credit} <button type="button" class="link" id="kb-readProof" aria-controls="kb-proof">Quellenabgleich ↓</button>`;
  const source=own?'':`<p>${original?'Originalrezept':'Vorlage'} von ${safe(e.author)} · ${link(e.url,e.title)}${original&&dish.source?' · '+link(dish.source,'Zwischenschritt auf RecipeTables'):''}</p>`;
- const refs=e.refs?`<h4>${own?'Vergleichsquellen zur Zubereitung':'Weitere Fundstelle'}</h4>
+ const refs=e.refs?`<h4>${e.credit?'Hygiene und Rechenwerte':own?'Vergleichsquellen zur Zubereitung':'Weitere Fundstelle'}</h4>
   <ul>${e.refs.map(r=>`<li>${link(r.url,r.title)}</li>`).join('')}</ul>`:'';
  $('template').innerHTML=`<h3>Abgleich des Grundrezepts</h3>
   ${source}<p>${safe(e.note)}</p><p>${safe(e.check)}</p>${refs}
-  <p class="hint">Stand 20.12.2026 · Mengen, Zubereitung und Zeitplan anhand der Quellen geprüft. Die Foodie-Fassung wurde nicht probegekocht.</p>`;
+  <p class="hint">Stand ${e.date||"20.12.2026"} · Mengen, Zubereitung und Zeitplan anhand der Quellen geprüft. Die Foodie-Fassung wurde nicht probegekocht.</p>`;
  $('readProof').onclick=()=>{
   $('proof').open=true;
   jumpTo('proof');
@@ -542,6 +543,33 @@ $('showVariants').onclick=()=>jumpTo('choices');
 $('showIngredients').onclick=()=>jumpTo('basket');
 window.addEventListener('scroll',markSection,{passive:true});
 window.addEventListener('resize',markSection);
+function stepInstruction(n){
+ if(dish.id!=='zucchini')return n.text;
+ const zucchini=recipe[0].add.find(row=>row[0]==='courgette');
+ if(!zucchini)return n.text;
+ const grams=zucchini[1]*serves,roast=grams*50/270;
+ return n.text.replace('Knapp ein Fünftel',fmt(roast)+' g')
+  .replace('Die kleinere Menge Zucchini',fmt(roast)+' g Zucchini')
+  .replace('Die rohen Zucchiniwürfel',fmt(grams-roast)+' g rohe Zucchiniwürfel');
+}
+function preparationNotes(){
+ const pantry=$('pantry'),prepare=$('prepare');
+ pantry.hidden=prepare.hidden=dish.id!=='zucchini';
+ pantry.textContent=prepare.textContent='';
+ if(prepare.hidden)return;
+ const extra=35*serves;
+ const qty=(id,i)=>recipe[i].add.find(row=>row[0]===id)?.[1]*serves||0;
+ const measures=serves===2&&JSON.stringify(recipe)===JSON.stringify(dish.nodes)?
+  'Für zwei entsprechen die Mengen etwa ⅓ kleiner Knoblauchzehe, 3 Halmen Schnittlauch, 1 TL Öl und ½ TL Zitronensaft. ':'';
+ pantry.textContent=measures+`Außerdem bereitlegen: Muskatnuss, nach Wunsch weißer Pfeffer und bis zu ${extra} ml Fond als Reserve. Für das optionale Kräuteröl brauchst du 5 g glatte Petersilie, 3 TL Olivenöl und eine winzige Prise Salz. Diese Extras sind nicht in der Bilanz enthalten.`;
+ prepare.innerHTML=`<h3>Vorbereiten und mitnehmen</h3>
+ <p>Das Grundrezept für ${portions()} ergibt etwa ${275*serves}–${300*serves} ml Suppe, also einen kleinen Rest nach dem Anrichten. Die Bilanz rechnet ihn mit ein. Der Zeitplan oben gilt fürs direkte Servieren.</p>
+ <p><b>Optionales Petersilienöl</b> · Gewaschene, trocken getupfte Blätter mit Salz im Mörser fein zerreiben. Öl einarbeiten, durchs Teesieb streichen und bis zum Anrichten kalt stellen.</p>
+ <p><b>13:00 Uhr · Bis zum Pürieren vorbereiten</b><br>Die fertige Suppe nach dem Abschmecken gegen 14:05 Uhr in einem flachen, hitzebeständigen Gefäß im Eiswasserbad zügig auf unter 7 °C kühlen. Gelegentlich mit einem sauberen Löffel umrühren, dann abdecken und kalt stellen.</p>
+ <p><b>16:50 Uhr · Für die Abfahrt um 17 Uhr packen</b><br>Suppe auslaufsicher verschließen. Mit Reservefond, ${fmt(qty('sweetbutter',5))} g Butter, ${fmt(qty('lemonjuice',5),2)} ml Zitronensaft, ${fmt(qty('whipping',3))} ml Sahne, Schnittlauch und optionalem Kräuteröl in einer Kühltasche mit Kühlakkus transportieren. Am Ziel wieder kalt stellen. Croûtons und Kerne separat in trockenen Dosen mitnehmen.</p>
+ <p><b>18:15 Uhr · Aufwärmen</b><br>Im Topf unter Rühren erhitzen. Falls nötig, den Reservefond esslöffelweise zugeben (je 15 ml, insgesamt höchstens ${extra} ml). Nach der letzten Zugabe die gesamte Suppe mindestens 2 Minuten auf mindestens 70 °C halten. Mit einem Küchenthermometer prüfen.</p>
+ <p><b>18:25 Uhr · Verfeinern</b><br>Mit dem letzten Schritt fortfahren. Schneebesen, Kelle, Teelöffel und tiefe Teller bereitlegen. Gegen 18:28 Uhr anrichten und um 18:30 Uhr servieren.</p>`;
+}
 function sources(){
  const ids=[...new Set(recipe.flatMap(n=>n.add.map(r=>r[0])))];
  $('sources').innerHTML=ids.map(id=>{
@@ -561,11 +589,12 @@ function draw(){
  $('minus').disabled=serves<=1;$('plus').disabled=serves>=6;
  $('serves').innerHTML=serves+'<span class="people">'+(serves===1?' Portion':' Portionen')+'</span>';
  $('transfer').hidden=!session.transfer;$('transfer').textContent=session.transfer;
- drawGoal();drawChoices();drawPlan();drawIngredients();
+ drawGoal();drawChoices();drawPlan();drawIngredients();preparationNotes();
  session.heading=window.cookTitle;
  const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
  const intro=$('intro');
  intro.hidden=!original;
+ intro.classList.toggle('kbPhoto',!!dish.photo);
  intro.innerHTML=original?dishPicture(dish)+'<span>'+safe(dish.summary)+'</span>':'';
  if(original&&serves===defaultServings)recipeMetadata();
  else structured(null);
@@ -783,11 +812,13 @@ function cookPlan(){
  // Eine gemeinsam genutzte Pfanne und parallel laufende Vorbereitungen
  // können weitere Bedingungen stellen, ohne Zutaten doppelt zu zählen.
  const needs=recipe.map(n=>n.in.map(key=>recipe.findIndex(source=>source.key===key))),during=[];
+ if(group==='zucchini')needs[2].push(1); // Erst rösten, dann in derselben Pfanne Zucchini braten.
  if(group==='sesam')during[3]=0; // Über dem Reis mitdämpfen.
  if(['curry-tofu','curry-haehnchen'].includes(dish.id))needs[2]=[1]; // dieselbe Pfanne
  if(dish.id==='bowl-lachs')during[1]=0; // Ofen beim Reis vorheizen
  if(dish.id==='miso')during[3]=1; // Ofen beim Gemüse vorheizen
  const tips={
+  zucchini:'Die Pfanne zuerst für Kerne und Croûtons verwenden, danach für die Zucchini. Während die Kartoffel gart, ist Zeit für die Garnitur.',
   knuspertofu:'Während der Airfryer vorheizt, den Kohl schneiden. Den Apfel erst unterheben, wenn die Stifte rösten.',
   backkartoffel:'Die Kartoffeln nach den ersten 20 Minuten im Korb wenden. Während sie weiterbacken, die Salsa mischen.',
   linsenpaprika:'Während die Paprikahälften vorgaren, die Füllung mischen. Den Spinat erst zum Servieren unterheben.',
@@ -954,15 +985,16 @@ function renderStep(){
  $('parallel').textContent=workflow.tip;
  const missing=pending.map(k=>(k===workflow.during[i]?'Beginnen':'Abschließen')+' · '+recipe[k].title);
  const canTime=!done&&!pending.length&&!session.timers[i];
+ const timerHint=dish.id==='zucchini'?({1:'Beim Rösten der Brotwürfel starten.',2:'Erst starten, wenn der Fond köchelt.',4:'Beim Zugeben der rohen Würfel starten. Beim Klingeln die gebratenen zugeben.'})[i]:null;
  const countdown=canTime?`<label class="kbTimeInput">${n.timer?'Timer in Minuten':'Eigener Timer in Minuten'}<input id="kb-duration" type="number" step="0.5" min="0.5" max="300" inputmode="decimal" value="${n.timer||''}" placeholder="Min." required></label>`:'';
  const timing=dish.id==='sesam'&&i===3?'Start 5–7 Min. vor Ende der Reiszeit · Dauer '+windows[i].duration+' Min.':timeRange(windows[i]);
  $('detail').innerHTML=`<div class="kbStepTitle">${art(n.icon)}<div><small>Schritt ${stepNumber(i)} · ${portions()}</small><h2 tabindex="-1">${safe(n.title)}</h2></div></div>
  <small class="kbTiming">${timing}</small>
  ${pending.length?`<p class="kbWait">Vorher noch offen<br>${missing.map(safe).join('<br>')}</p>`:''}
  ${n.add.length?`<ul>${n.add.map(row=>`<li><b>${displayQty(row)}</b> ${safe(titleOf(row))}</li>`).join('')}</ul>`:''}
- <p>${safe(n.text)}</p>
+ <p>${safe(stepInstruction(n))}</p>
  ${countdown}
- ${canTime&&n.timer&&n.timer!==windows[i].duration?'<small>Der Timer misst einen Teil des Schritts. Die Dauer enthält auch die Vorbereitung.</small>':''}`;
+ ${canTime&&n.timer&&n.timer!==windows[i].duration?'<small>'+safe(timerHint||'Der Timer misst einen Teil des Schritts. Die Dauer enthält auch die Vorbereitung.')+'</small>':''}`;
  $('start').hidden=!canTime;
  $('begin').hidden=started(i);
  $('begin').disabled=!!pending.length;

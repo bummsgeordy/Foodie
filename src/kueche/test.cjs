@@ -19,7 +19,7 @@ const recipeURL=id=>new URL(recipePaths[id],root).href;
 
 await go('alltag-kochbuch.html');
 const views=await p.locator('.kbCard').evaluateAll(all=>all.map(a=>a.href));
-assert.equal(views.length,34);
+assert.equal(views.length,35);
 assert.deepEqual(new Set(views),new Set(Object.keys(recipePaths).map(recipeURL)));
 const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
  let bad=[],clipped=[],incomplete=0;
@@ -178,7 +178,7 @@ for(const w of [320,390,1024]){
  await go('alltag-kochbuch.html#burger-rind');await tap('#kb-plus');await tap('#kb-shop');assert.equal(await p.inputValue('#dishPick'),'2');assert.equal(await p.inputValue('#dishPeople'),'3');
  await tap('#dishFlow a');await check('#kb-serves',/3/);await check('#kochbuch h1',/Rind/);
  await tap('#kb-page .kbTools a');await p.fill('#kb-query','Hoisin');assert.equal(await p.locator('.kbCard').count(),1);
- await tap('#kb-clear');await check('#kb-listHeading',/Alle 34 Rezepte/);assert.equal(await p.locator('.kbCard').count(),34);
+ await tap('#kb-clear');await check('#kb-listHeading',/Alle 35 Rezepte/);assert.equal(await p.locator('.kbCard').count(),35);
  console.log('Bedienung',w,'OK')
 }
 // Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
@@ -196,7 +196,7 @@ assert.equal(await p.inputValue('#kb-type'),'Frühstück');
 await tap('#kb-filterToggle');await tap('#kb-clear');await tap('#kb-filterToggle');
 await choose('#kb-sort','price');
 const prices=await p.locator('.kbCard small:last-child').evaluateAll(all=>all.map(e=>parseFloat(e.textContent.replace(',','.'))));
-assert.equal(prices.length,34);assert(prices.every(Number.isFinite));
+assert.equal(prices.length,35);assert(prices.every(Number.isFinite));
 assert.deepEqual(prices,prices.slice().sort((a,b)=>a-b));
 // Auch eine andere Sortierung ändert die Vorgabe im Rezept nicht.
 await choose('#kb-sort','protein');
@@ -287,7 +287,7 @@ console.log('Varianten',options.tested);assert.deepEqual(options.errors,[]);
 await go('alltag-kochbuch.html');
 await tap('[data-device="Airfryer"]');
 assert.equal(await p.locator('.kbCard').count(),4);assert.equal(await p.locator('.kbCard .kbDevice').count(),4);
-await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),34);
+await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),35);
 await go(recipePaths.hafer);
 await tap('#kb-fastMetrics [data-metric="salt"]');
 await check('#kb-result',/Teil/);await check('#kb-result',/Natrium/);

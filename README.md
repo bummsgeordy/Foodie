@@ -19,9 +19,9 @@ Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen)
 
 Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verändern. Meine vier Empfehlungen sind farblich hervorgehoben. „Grafik + Rechner“ steht auch im [Grafikverzeichnis](https://foodie.engert.me/#kapitel/grafiken). Beim Wechsel zwischen den Verzeichnissen bleibt der Themenfilter erhalten.
 
-Die XML-Sitemap enthält 72 Adressen. Zu den 38 bisherigen Seiten kommen 34 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+Die XML-Sitemap enthält 74 Adressen. Zu den 39 bisherigen Seiten kommen 35 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
 
-Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbeschreibungen und HTML-Größe aller 72 Adressen. Für dieses Projekt gelten 60 Zeichen je Seitentitel und 125.000 Byte je HTML-Dokument als Obergrenzen. Die sichtbaren Rezeptnamen bleiben vollständig. Die Startseite und die Fachseiten nutzen dasselbe Programm.
+Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbeschreibungen und HTML-Größe aller 74 Adressen. Für dieses Projekt gelten 60 Zeichen je Seitentitel und 125.000 Byte je HTML-Dokument als Obergrenzen. Die sichtbaren Rezeptnamen bleiben vollständig. Die Startseite und die Fachseiten nutzen dasselbe Programm.
 
 ## Foodie als App
 
@@ -33,7 +33,7 @@ Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung
 
 Unter [Nährwerte und Zutaten verstehen](https://foodie.engert.me/alltag-etikett.html) lassen sich zwei Packungen für dieselbe Menge vergleichen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
 
-Über [Rezepte](https://foodie.engert.me/alltag-kochbuch.html) erreichst du alle 34 Gerichte direkt aus der Hauptnavigation. Gerätesymbole und Filter helfen bei der Auswahl. Drei neue Hauptgerichte brauchen zum Garen nur den Airfryer. Wähle im Rezept einen der acht Nährwerte, Kosten oder Klima und vergleiche die Varianten je Portion. Du kannst einzelne Zutaten bei gleichem Gewicht tauschen oder ein anderes Rezept mit eigener Zusammensetzung öffnen.
+Über [Rezepte](https://foodie.engert.me/alltag-kochbuch.html) erreichst du alle 35 Gerichte direkt aus der Hauptnavigation. Gerätesymbole und Filter helfen bei der Auswahl. Drei neue Hauptgerichte brauchen zum Garen nur den Airfryer. Wähle im Rezept einen der acht Nährwerte, Kosten oder Klima und vergleiche die Varianten je Portion. Du kannst einzelne Zutaten bei gleichem Gewicht tauschen oder ein anderes Rezept mit eigener Zusammensetzung öffnen.
 
 **Wie viel deckt eine Portion am Tag ab?** Auf der [Startseite](https://foodie.engert.me/) führt der erste Vorschlag zum [Bedarfsrechner](https://foodie.engert.me/grundlagen-eiweiss.html). Er übergibt die tägliche Energie und Eiweißmenge an Rezepte, Tagesplan und Mahlzeiten. Die Vorgabe ist ein Beispiel. Auf Wunsch kannst du die Angaben im Rechner für den nächsten Besuch speichern. Ohne Speichern gelten Änderungen beim Weiterklicken bis zum Neuladen. „Tagesanteile“ in der Rezeptliste vergleicht Energie und Eiweiß. Jedes Rezept beginnt mit acht Werten je Portion und ihren [Bezugsgrößen](METHODIK.md#tageswerte-und-portionen). Tippe auf „Nährwerte“, um zwischen „Alle Werte“ und „Einzelwert“ zu wechseln. Die Unterstreichung zeigt die aktive Ansicht. Fehlende Werte bleiben offen.
 

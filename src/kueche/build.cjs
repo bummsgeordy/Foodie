@@ -6,7 +6,7 @@ Object.assign(sesam,{source:'https://recipetables.com/r/2c971a75c6',original:'ht
  note:'Die Stärke macht erst den Tofu knusprig und bindet später die Sauce. Beide Mengen sind getrennt aufgeführt. Vergleiche die beiden Sojasaucen bei gleicher Menge.'});
 sesam.nodes[2].add[0][3]=['light'];
 sesam.nodes.forEach((n,i)=>n.timer=[20,9,0,5,2,0][i]);
-const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json')];
+const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json'),require('./zucchini.json')];
 const evidence={...require('./quellen-vorlagen.json'),...require('./quellen-gruppen.json'),...require('./quellen-alltag.json')};
 assert.deepEqual(Object.keys(evidence).sort(),recipes.map(r=>r.id).sort());
 const addresses=require('./adressen.json'),shortTexts=require('./kurztexte.json');
@@ -18,7 +18,7 @@ for(const r of recipes){
  assert(shortTexts[r.id]?.trim(),r.id);
  r.summary=shortTexts[r.id];
 }
-const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),
+const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),...require('./suppen-zutaten.json'),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
  blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://datafood.ch/de/lebensmittel/tempeh-nature/',source:'BLV 7.1 über datafood · 28 mg Natrium je 100 g',base:6}};
 for(const [i,pair] of require('../etikett/paare.json').entries())

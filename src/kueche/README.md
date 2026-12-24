@@ -3,7 +3,7 @@
 - Der [Zeitplan mit Zutaten und Pfeilen](zeitfenster.md) zeigt beim Öffnen die Energie je Portion. Beim Zurückblättern im Browser wird die zuvor gewählte Kennzahl wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ umfasst den gesamten Schritt einschließlich Wartezeit. Die Karten zeigen Anweisungen und Zutaten, soweit der Platz reicht. Die vollständige Anleitung ist in der Karte aufrufbar und zusätzlich als „Klassische Rezeptanweisung“ unter der Bilanz sichtbar.
 - [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
 
-Der Hauptpunkt „Rezepte“ führt zu 34 Gerichten. Die bisherigen 31 Gerichte und drei Airfryer-Hauptgerichte sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+Der Hauptpunkt „Rezepte“ führt zu 35 Gerichten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
 
 ## Tagesbilanz
 
@@ -22,7 +22,7 @@ Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Be
 ## Rezeptadressen und Google
 
 - Jedes Grundrezept hat eine stabile Adresse aus [adressen.json](adressen.json), etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Die Rezept-ID bleibt für bisherige Links und den Kochmodus erhalten. Bei einem neuen Namen die Adresse beibehalten. Mengen oder Etikettenwerte können als Fragment hinter der Adresse stehen. Persönliche Änderungen erhalten keinen eigenen Sitemap-Eintrag.
-- Bei neuen Rezepten auch einen Eintrag in [kurztexte.json](kurztexte.json) und ein passendes Motiv in [rezeptbild.cjs](rezeptbild.cjs) ergänzen. Der Build erzeugt pro Adresse eine HTML-Seite und die eigenständige Illustration `gericht.svg`. Grundrezepte werden mit ihrer Standardmenge ausgegeben. Angaben zur Herkunft bleiben direkt beim Gericht sichtbar.
+- Bei neuen Rezepten auch einen Eintrag in [kurztexte.json](kurztexte.json) und ein passendes Motiv in [rezeptbild.cjs](rezeptbild.cjs) ergänzen. Der Build erzeugt pro Adresse eine HTML-Seite und die eigenständige Illustration `gericht.svg`. Für ein generiertes Foto stattdessen `photo` mit Datei, Abmessungen und Bildbeschreibung am Rezept angeben und `gericht.webp` im zugehörigen Rezeptordner ablegen. Die Übersicht, die Leseansicht, der Offline-Speicher und die Suchdaten verwenden dieselbe Datei. Grundrezepte werden mit ihrer Standardmenge ausgegeben. Angaben zur Herkunft bleiben direkt beim Gericht sichtbar.
 - [suche.js](suche.js) erstellt die [strukturierten Daten für Rezepte](https://developers.google.com/search/docs/appearance/structured-data/recipe?hl=de) aus den sichtbaren Angaben. Die Reihenfolge der Schritte entspricht der klassischen Anleitung. Die Gesamtzeit berücksichtigt parallele Abläufe. Die aktive Zeit ist keine gesonderte Vorbereitungszeit. Nur vollständige Nährwerte je Portion werden übernommen. Salz wird nicht als Natrium gemeldet. Die Rezeptübersicht verlinkt alle Grundrezepte und enthält eine `ItemList`.
 - Mit `npm run build` und `npm test` die Website einschließlich XML-Sitemap und JSON-LD prüfen. Bei laufendem Testserver und verfügbarem Playwright prüft z. B. `FOODIE_TEST_URL=http://127.0.0.1:8481/ node src/kueche/adressen-test.cjs webkit 390` die einzelnen Adressen mit und ohne JavaScript.
 
@@ -31,7 +31,7 @@ Die Mengenberechnung pro Zutat nutzt `Materia.contribution` mit der passenden Be
 Unter „Rezeptquelle“ führt „Quellenabgleich“ zur Herkunft und zu den Unterschieden bei Mengen, Zubereitung oder Zeiten. Die Angaben betreffen das Grundrezept. Die Zeiten der Foodie-Fassungen sind Planwerte. Ein praktischer Kochtest steht aus.
 
 - [Zehn Vorlagen](quellen-vorlagen.json) umfassen neun zugeordnete Originalrezepte und die Rotkohlsteaks nach RecipeTables. Bei den Rotkohlsteaks ist die Erstveröffentlichung offen.
-- [15 Vergleichsrezepte](quellen-gruppen.json) und [neun weitere Foodie-Gerichte](quellen-alltag.json) sind eigene Kombinationen. Die Links belegen einzelne Methoden oder dienen dem Vergleich. Sie sind keine Urheberangaben für das gesamte Gericht.
+- [15 Vergleichsrezepte](quellen-gruppen.json) und [zehn weitere Foodie-Gerichte](quellen-alltag.json) sind eigene Kombinationen. Die Links belegen einzelne Methoden oder dienen dem Vergleich. Sie sind keine Urheberangaben für das gesamte Gericht.
 - Beim Ergänzen das Feld `kind` mit `original`, `vorlage` oder `eigen` angeben, die Abweichungen unter `note` erklären und den konkreten Abgleich unter `check` festhalten. Quellen zur Einordnung stehen in `refs`. Der Build verlangt für jedes Rezept einen Eintrag. Neue Links und ihre inhaltliche Aussage müssen redaktionell geprüft werden.
 
 ## Finden, einkaufen und weiterkochen

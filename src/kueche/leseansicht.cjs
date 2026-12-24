@@ -29,7 +29,7 @@ module.exports=function recipeReading(copy,paths){
  const details=take('proof');
  const info=take('textInfo');
  section.replaceChildren(back,heading,take('intro'),origin,info,take('ingredientsTitle'),
-  ingredients,take('classic'),caption,facts,take('saltNote'),hint,take('allergens'),take('idea'),take('note'),details);
+  ingredients,take('pantry'),take('classic'),caption,facts,take('saltNote'),hint,take('allergens'),take('idea'),take('note'),details);
  section.querySelectorAll('button').forEach(n=>n.remove());
  copy.replaceChildren(section);
 };

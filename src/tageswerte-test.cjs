@@ -40,7 +40,7 @@ function input(id,n){
   assert.match($('fxProtein').querySelector('.prAuthor').textContent,/1,2 g.+84 g/);
   assert.equal($('fxProtein').querySelector('.prDailyCompare a').href,'https://naehrstoffatlas.engert.me/#vergleich-protein');
   const cookbook=w.cookBalance(),ref=w.foodieDay.references();
-  assert.equal(cookbook.length,34);
+  assert.equal(cookbook.length,35);
   assert.equal(ref.freeSugar.lo,58);
   assert.equal(ref.fiber.kind,'min');
   assert.equal(ref.fiber.lo,30);

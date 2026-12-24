@@ -99,7 +99,7 @@ const choose=(id,value)=>options(id).querySelector('[data-option="'+value+'"]').
   choose('kb-time',20);
   assert.equal($('kb-time').value,'20');
   const recipes=w.cookBalance();
-  assert.equal(recipes.length,34);
+  assert.equal(recipes.length,35);
   assert.equal(recipes.find(r=>r.id==='hafer').salt,null);
   assert(Number.isFinite(recipes.find(r=>r.id==='sesam').salt));
   const guide=$('orientation').shadowRoot;

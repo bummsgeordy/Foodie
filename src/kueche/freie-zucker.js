@@ -13,7 +13,7 @@ const noFreeSugar=new Set(`
  39213 39343 39702 39798 41008 41255 41307 41398 41493
  41675 41766 41981 42020 42372 42409 42620 42636 42640 42704 43896 44480 46093
  blv water soy plain skyr cream sesame oil starch garlic miso ramen smoked
- brownrice quinoa redcabbage
+ brownrice quinoa redcabbage courgette floury shallot pine sweetbutter olive chives whipping
 `.trim().split(/\s+/));
 const addedUnspecified=new Set(['light','sweet','berries','hoisin']);
 function freeSugarRange(rows){
@@ -24,7 +24,7 @@ function freeSugarRange(rows){
   if(!row[1]||noFreeSugar.has(id))continue;
   const sugar=contribution(row,'sugar');
   if(sugar===0)continue;
-  if(id==='maple'&&sugar!=null){
+  if((id==='maple'||id==='lemonjuice')&&sugar!=null){
    min+=sugar;
    direct.add(titleOf(row));
   }else{

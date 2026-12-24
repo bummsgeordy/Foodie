@@ -38,15 +38,22 @@ for(const r of recipes){
  assert.equal(recipe.description,text(node('#kb-intro span')));
  assert.equal(recipe.description,node('meta[name=description]').content);
  assert.equal(recipe.description,node('meta[property="og:description"]').content);
- assert.equal(recipe.image,url+'gericht.svg');
+ const file=r.photo?.file||'gericht.svg';
+ assert.equal(recipe.image,url+file);
  assert.equal(node('#kb-intro img').src,recipe.image);
  assert.equal(node('meta[property="og:image"]').content,recipe.image);
- const image=read(path+'gericht.svg');
+ const image=r.photo?fs.readFileSync(path+file):read(path+file);
+ if(r.photo){
+  assert.equal(image.toString('ascii',8,12),'WEBP');
+  assert.equal(node('#kb-intro img').alt,r.photo.alt);
+  assert.equal(node('meta[property="og:image:type"]').content,'image/webp');
+ }else{
  const pic=new JSDOM(image,{contentType:'image/svg+xml'}).window,svg=pic.document.documentElement;
  assert.equal(svg.localName,'svg');
  assert(+svg.getAttribute('width')*+svg.getAttribute('height')>=50000);
  assert(!svg.querySelector('script,foreignObject,image'));
  pic.close();
+ }
  assert.equal(recipe.totalTime,'PT'+r.time+'M');
  assert.equal(recipe.recipeYield,2);
  assert(text(node('#kb-textInfo')).includes(r.time+' Min.'),r.id);
@@ -58,6 +65,13 @@ for(const r of recipes){
  assert.deepEqual(recipe.recipeInstructions,all('#kb-directions li').map(el=>({
   '@type':'HowToStep',name:text(el.querySelector('h3')),text:text(el.querySelector('p:last-child'))
  })),r.id);
+ if(r.id==='zucchini'){
+  assert.match(recipe.recipeInstructions[0].text,/50 g zum Anbraten/);
+  assert.match(recipe.recipeInstructions[4].text,/220 g rohe/);
+  assert.match(text(node('#kb-prepare')),/2 Minuten auf mindestens 70 °C/);
+  assert.match(text(node('#kb-pantry')),/70 ml/);
+  assert.equal(recipe.nutrition.calories,'331 kcal');
+ }
  assert.equal(recipe.isBasedOn,r.evidence.url);
  if(recipe.isBasedOn)assert(all('a').some(a=>a.href===recipe.isBasedOn),r.id);
  const facts=Object.fromEntries(all('.readingFacts dt').map(dt=>[text(dt),text(dt.nextElementSibling)]));

@@ -1,0 +1,53 @@
+{
+  "id": "zucchini",
+  "name": "Weihnachtliche Zucchinicremesuppe",
+  "photo": {"file":"gericht.webp","width":1448,"height":1086,"alt":"Hellgrüne Zucchinicremesuppe mit goldenen Buttercroûtons, Pinienkernen, Schnittlauch und Sahnewirbel"},
+  "type": ["Vorspeise"],
+  "keywords": "Zucchinisuppe Cremesuppe Weihnachten vegetarisch Petersilienöl",
+  "devices": ["Topf","Pfanne","Pürierstab"],
+  "active": 50,
+  "time": 70,
+  "focus": "Salz",
+  "key": "salt",
+  "allergens": "Milch und Weizen (Gluten). Je nach Fond auch Sellerie",
+  "idea": "Die Kartoffel bindet die Suppe. Ein kleiner Teil der Zucchini wird kräftig gebraten, der Rest gart sanft. So schmeckt die Suppe frisch und bekommt zugleich Röstaromen.",
+  "note": "Der Fond bringt schon Salz mit. Probiere vor dem Nachsalzen. Die Bilanz verteilt den ganzen Ansatz samt kleiner Reserve auf die Portionen. Zusätzlicher Fond, Kräuteröl, Muskat und Pfeffer sind nicht eingerechnet.",
+  "nodes": [
+    {
+      "key":"rice","title":"Gemüse schneiden","minute":0,"icon":"knife","in":[],"timer":0,
+      "add":[["courgette",135,"Zucchini mit Schale"],["floury",30,"Mehligkochende Kartoffel, geschält"],["shallot",17.5,"Bananenschalotte"],["garlic",0.5,"Knoblauch"]],
+      "short":"Gewaschene Zucchini und Kartoffel würfeln. Schalotte und Knoblauch getrennt hacken.",
+      "text":"Gemüse nach dem Putzen wiegen. Die gewaschene Zucchini mit Schale in 1,5 cm große Würfel schneiden. Knapp ein Fünftel zum Anbraten beiseitelegen. Die geschälte Kartoffel 1 cm klein würfeln. Schalotte und Knoblauch getrennt fein hacken."
+    },
+    {
+      "key":"tofu","title":"Kerne und Croûtons rösten","minute":10,"icon":"bread","in":[],"timer":5,
+      "add":[["pine",5,"Pinienkerne"],["baguette",17.5,"Baguette"],["sweetbutter",3.5,"Süßrahmbutter"],["38763",0.1,"Feines Salz"]],
+      "short":"Kerne trocken rösten. Brotwürfel in Butter goldbraun braten.",
+      "text":"Pinienkerne in der trockenen Pfanne bei mittlerer Hitze 2–3 Minuten goldgelb rösten und sofort herausnehmen. Baguette knapp 1 cm klein würfeln. In derselben Pfanne in Butter 5–7 Minuten goldbraun rösten. Leicht salzen und beides getrennt auskühlen lassen. Der Timer gilt für die Croûtons."
+    },
+    {
+      "key":"sauce","title":"Suppe ansetzen","minute":20,"icon":"pot","in":["rice"],"timer":10,
+      "add":[["olive",2.25,"Mildes Olivenöl"],["sweetbutter",4,"Süßrahmbutter"],["38763",0.1,"Feines Salz"],["stock",100,"Milder Gemüsefond ohne Wein oder Alkoholzusatz"]],
+      "short":"Kleine Zucchinimenge anbraten. Schalotte, Knoblauch und Kartoffel dünsten. Mit Fond aufgießen.",
+      "text":"Die kleinere Menge Zucchini im Öl 4–5 Minuten kräftig anbraten. Erst wenden, wenn die Unterseite Farbe hat, dann herausnehmen. Im Topf die Schalotte mit Butter und einer Prise Salz 7 Minuten mild dünsten. Knoblauch 30 Sekunden, Kartoffelwürfel weitere 2 Minuten mitdünsten. Fond angießen. Sobald er köchelt, zugedeckt 10 Minuten garen und den Timer starten."
+    },
+    {
+      "key":"side","title":"Garnitur vorbereiten","minute":35,"icon":"salad","in":["tofu"],"timer":0,
+      "add":[["chives",0.5,"Schnittlauch"],["whipping",5,"Schlagsahne für den Wirbel"]],
+      "short":"Schnittlauch in Röllchen schneiden, Sahne kalt stellen.",
+      "text":"Während die Kartoffeln garen, Schnittlauch waschen, trocken tupfen und in feine Röllchen schneiden. Mit der Sahne für den Wirbel kühl stellen. Die abgekühlten Croûtons und Kerne trocken halten. Nach Wunsch Petersilienöl vorbereiten."
+    },
+    {
+      "key":"pan","title":"Zucchini garen und pürieren","minute":45,"icon":"pot","in":["sauce"],"timer":6,
+      "add":[["whipping",25,"Schlagsahne (30–35 % Fett)"]],
+      "short":"Rohe Zucchini 7–9 Minuten garen. Gebratene Würfel die letzten 2 Minuten mitgaren. Mit Sahne pürieren.",
+      "text":"Die rohen Zucchiniwürfel zum Fond geben. Zugedeckt 7–9 Minuten köcheln. Nach etwa 6 Minuten die gebratenen Würfel für die letzten 2 Minuten zugeben. Wenn sich die Kartoffeln leicht zerdrücken lassen, Topf vom Herd nehmen. Sahne, etwas frisch geriebene Muskatnuss und nach Wunsch weißen Pfeffer zugeben. Kurz glatt pürieren, nach Belieben durchsieben. Unter Rühren nochmals erhitzen und abschmecken. Zum Mitnehmen jetzt abkühlen."
+    },
+    {
+      "key":"bowl","title":"Verfeinern und servieren","minute":65,"icon":"plate","in":["side","pan"],"timer":0,
+      "add":[["sweetbutter",2.5,"Süßrahmbutter, kalt"],["lemonjuice",1.25,"Zitronensaft"]],
+      "short":"Kalte Butter und Zitrone einrühren. Erst am Tisch mit Sahne, Kräutern, Kernen und Croûtons garnieren.",
+      "text":"Topf vom Herd nehmen, kalte Butter mit dem Schneebesen einrühren. Zunächst die Hälfte des Zitronensafts zugeben, probieren und bei Bedarf den Rest ergänzen. Je 250 ml in tiefe Teller füllen. Pro Teller mit 1 TL Sahne einen Wirbel ziehen, nach Wunsch 3–5 Tropfen Petersilienöl und Schnittlauch dazugeben. Pinienkerne und Croûtons erst unmittelbar vor dem Servieren darüberstreuen oder separat reichen."
+    }
+  ]
+}

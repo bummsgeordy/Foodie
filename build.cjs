@@ -2,7 +2,6 @@
 const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),qr=require('qrcode'),crypto=require('node:crypto');
 const paths=require('./wege.json');
 const recipePaths=require('./src/kueche/adressen.json');
-const recipeAssets=Object.values(recipePaths).map(dir=>dir+'gericht.svg');
 process.chdir(__dirname);
 const read=p=>fs.readFileSync(p,'utf8'),put=(p,s)=>fs.writeFileSync(p,s);
 const domain=read('CNAME').trim();
@@ -12,6 +11,7 @@ if(!['http:','https:'].includes(base.protocol)||base.username||base.password||ba
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
+const recipeAssets=kitchen.recipes.map(r=>recipePaths[r.id]+(r.photo?.file||'gericht.svg'));
 const materia=require('./src/materia/daten.cjs');
 const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Tagesplanung -->',()=>read('orientierung/planung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
 const answers=['einstieg','vergleich','grafiken','gesundheit'];
@@ -96,6 +96,10 @@ function sharePreview(title,desc,canonical,recipe){
  if(recipe)Object.assign(metadata,{
   image:canonical+'gericht.svg','image:type':'image/svg+xml','image:width':'1200','image:height':'900',
   'image:alt':'Illustration · '+recipe.name
+ });
+ if(recipe?.photo)Object.assign(metadata,{
+  image:canonical+recipe.photo.file,'image:type':'image/webp','image:width':recipe.photo.width+'','image:height':recipe.photo.height+'',
+  'image:alt':recipe.photo.alt
  });
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
@@ -213,7 +217,7 @@ async function run(){
  const opening=head(lead,title,desc,publicURL+p,recipe,schema);
  if(recipe){
   fs.mkdirSync(p,{recursive:true});
-  put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
+  if(!recipe.photo)put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
  }
  const startCSS=guideStyle.replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');

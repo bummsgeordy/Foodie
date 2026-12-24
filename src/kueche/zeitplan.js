@@ -97,6 +97,8 @@ $('toPlan').onclick=()=>{
 // Wo die Beilage unabhängig gart, bekommt sie eine eigene Spur. Die Sauce
 // darf diese nur davor oder danach nutzen. So bleibt jede Verbindung sichtbar.
 function planColumns(){
+ // Ein Topf für die Suppe, eine zweite Spur für die knusprige Garnitur.
+ if(dish.id==='zucchini')return {count:2,lanes:[0,1,0,1,0,0],spans:[1,1,1,1,1,2]};
  const separate=!recipe[3].in.length;
  const split=windows[1].parallel.includes(2);
  const count=separate||split?3:2;
@@ -125,6 +127,9 @@ function drawPlan(){
  });
  work.style.setProperty('--tracks',count);
  work.style.gridTemplateRows=tracks.join(' ')+' 1px';
+ // Bei langen Abläufen mit mehreren aufeinanderfolgenden Zehn-Minuten-Schritten
+ // die Mindesthöhe begrenzen. Die volle Anleitung bleibt immer im Kochmodus.
+ const minCard=workflow.time>=60?135:210;
  const ticks=times.map((t,i)=>`<span aria-hidden="true" class="kbTick${breaks.has(t)?' kbCut':''}" style="grid-row:${i+1}"><b>${t}</b></span>`);
  const boxes=tasks.map(t=>{
   const n=recipe[t.i],sum=values[n.key],total=n.in.length?'Σ ':'';
@@ -138,10 +143,10 @@ function drawPlan(){
   const final=t.i===5,solo=t.i===0&&!t.parallel.length;
   return `<button type="button" class="kbTask task-${n.key}${final||solo?' kbWide':''}${final?' kbServe':''}${t.duration<=5?' kbBrief':''}" id="kb-node-${n.key}"
    data-task="${t.i}" data-start="${t.start}" data-end="${t.end}" aria-haspopup="dialog" aria-label="${safe(label)}"
-   style="grid-area:${row(t.start)}/${lanes[t.i]+1}/${row(t.end)}/span ${solo?count:spans[t.i]};--minTime:${Math.min(320,Math.max(t.duration>=10&&!final?210:0,Math.round(t.duration*scale)))}px">
+   style="grid-area:${row(t.start)}/${lanes[t.i]+1}/${row(t.end)}/span ${solo?count:spans[t.i]};--minTime:${Math.min(320,Math.max(t.duration>=10&&!final?minCard:0,Math.round(t.duration*scale)))}px">
    <span class="kbTaskHead">${art(n.icon)}<span><small><span>${startLabel(t)}</span> <b>${durationLabel(t)}</b></small><strong>${safe(n.title)}</strong></span></span>
    <span class="kbTaskSpace" aria-hidden="true">
-    <span class="kbTaskLong">${safe(n.text)}</span>
+    <span class="kbTaskLong">${safe(stepInstruction(n))}</span>
     <span class="kbTaskCopy">${safe(n.short||n.text)}</span>
     <span class="kbTaskFoods">${safe(ingredientsText(n))}</span>
    </span>
@@ -164,7 +169,7 @@ function drawPlan(){
  $('directions').innerHTML=tasks.map(t=>{
   const n=recipe[t.i],foods=ingredientsText(n);
   return `<li data-step="${t.i}"><div><h3>${safe(n.title)}</h3><span>${timeRange(t)}</span></div>
-   ${foods?`<p class="kbAmounts">${safe(foods)}</p>`:''}<p>${safe(n.text)}</p></li>`;
+   ${foods?`<p class="kbAmounts">${safe(foods)}</p>`:''}<p>${safe(stepInstruction(n))}</p></li>`;
  }).join('');
  planObserver?.disconnect();
  planObserver=watchSize(fitPlan,work,...work.querySelectorAll('.kbTaskSpace'));

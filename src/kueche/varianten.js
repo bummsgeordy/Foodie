@@ -7,6 +7,7 @@ const pasta={title:'Nudeln',choices:[['37922','Vollkornnudeln'],['8','Linsenpast
 const bread={title:'Brot',choices:[['38110','Roggenvollkorn'],['19','Dinkelvollkorn']]};
 const protein={title:'Eiweißquelle',choices:[['blv','Tempeh'],['37935','Naturtofu']]};
 const variations={
+ zucchini:[{title:'Garnitur',choices:[['pine','Pinienkerne'],['38232','Sonnenblumenkerne']]}],
  sesam:[grain,chicken],hoisin:[grain,chicken],ingwer:[grain,{...chicken,choices:[...chicken.choices,['1','Räuchertofu']]}],
  ramen:[smoke],rotkohl:[smoke],rauchtofu:[bread],miso:[pasta,protein],tempeh:[protein],
  hafer:[{title:'Topping',choices:[['38435','Walnüsse'],['38232','Sonnenblumenkerne']]}],
@@ -139,6 +140,7 @@ function instructions(list,tip=''){
   notes.push('Dinkel enthält Gluten. Das Brot in gleich schwere Scheiben schneiden.');
  }
  if(has('38232')){
+  rename('Pinienkerne','Sonnenblumenkerne');
   rename('Walnüssen','Sonnenblumenkernen');rename('Walnüsse','Sonnenblumenkerne');
   rename('Nüssen','Kernen');rename('Nüsse','Kerne');
   allergens=allergens.replace(', Walnüsse','');

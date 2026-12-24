@@ -1,6 +1,7 @@
 // Im Normalfall gibt die Zeitplankarte die Gruppe vor. Gehören mehrere
 // Arbeitsschritte zu einem Bestandteil, bleiben ihre Zutaten zusammen.
 const ingredientSections={
+ zucchini:[['Gemüse',0],['Kerne und Croûtons',1],['Suppenbasis',2,4],['Zum Verfeinern',3,5]],
  ramen:[['Tofu und Gemüse',0,3],['Pilzbrühe',1]],
  rotkohl:[['Kartoffelstampf',1,4]],
  rauchtofu:[['Tofu und Marinade',0,3]],

@@ -3,6 +3,7 @@
 // Die ersten fünf Einträge folgen der festen Knotenreihenfolge des Kochbuchs.
 // Eine Zahl steht für die Dauer ab n.minute, ein Paar für [Beginn, Dauer].
 const recipeDurations={
+ zucchini:[10,10,25,10,20],
  sesam:[20,13,4,5,2],
  ramen:[5,17,4,7,6],
  rotkohl:[30,26,10,22,12],

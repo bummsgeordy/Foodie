@@ -121,5 +121,26 @@
         "url": "https://shop.rapunzel.de/702730/Beluga-Linsen-schwarz/"
       }
     ]
+  },
+  "zucchini": {
+    "kind": "eigen",
+    "credit": "Privates Rezept für Foodie",
+    "date": "24.12.2026",
+    "note": "Vorlage „Weihnachtliche Zucchinicremesuppe für zwei“. Der Zeitplan zeigt die direkte Zubereitung. Kühlung, Fahrt und erneutes Erhitzen sind separat beschrieben.",
+    "check": "Mengen und Aufteilung für zwei Teller geprüft. Als Rechenbeispiele gelten 1 g Knoblauch, 1 g Schnittlauch, 4,5 g Öl je TL und 0,2 g Salz je kleine Prise. Sahne und Zitronensaft sind mit etwa 1 g je ml angesetzt. Die Angaben des BfR beziehen sich auf die Küchenhygiene.",
+    "refs": [
+      {
+        "title": "BfR · Speisen abkühlen, transportieren und wieder erhitzen",
+        "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden/"
+      },
+      {
+        "title": "Max Rubner-Institut · Bundeslebensmittelschlüssel 4.0",
+        "url": "https://blsdb.de/download"
+      },
+      {
+        "title": "Fuchs · Gemüsefond und Salzgehalt",
+        "url": "https://fuchsgruppe.shop/fuchs/bio-gemuese-fond-0.4-liter-glas/"
+      }
+    ]
   }
 }

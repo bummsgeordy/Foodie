@@ -12,7 +12,7 @@
 </div>
 <div class="kbFilter expanded" id="kb-filters">
 <div><label for="kb-type">Mahlzeit</label><select data-choice="Mahlzeit" id="kb-type"></select></div>
-<div><label for="kb-time">Maximale Dauer in Minuten</label><select data-choice="Maximale Dauer in Minuten" id="kb-time"><option value="">Alle</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="45">45</option><option value="60">60</option></select></div>
+<div><label for="kb-time">Maximale Dauer in Minuten</label><select data-choice="Maximale Dauer in Minuten" id="kb-time"><option value="">Alle</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="75">75</option></select></div>
 <div><label for="kb-focus">Schwerpunkt</label><select data-choice="Schwerpunkt" id="kb-focus"></select></div>
 <div class="kbDeviceFilter"><span id="kb-deviceLabel">Rezepte mit diesem Küchengerät</span><div id="kb-device" role="group" aria-labelledby="kb-deviceLabel"></div></div>
 </div>
@@ -72,6 +72,7 @@
   <p class="hint" id="kb-ingredientHint"></p>
   <div class="kbShoppingStatus"><span id="kb-openCount" role="status"></span><button type="button" id="kb-onlyOpen" aria-pressed="false" aria-controls="kb-ingredients">Nur offene</button></div>
   <div id="kb-ingredients"></div>
+  <p id="kb-pantry" class="hint" hidden></p>
  </section>
 </div>
 <section id="kb-goal" aria-label="Wert und Ziel">
@@ -108,6 +109,7 @@
  <h2 id="kb-classicTitle" tabindex="-1">Klassische Rezeptanweisung</h2>
  <p id="kb-textInfo"></p>
  <ol id="kb-directions"></ol>
+ <div id="kb-prepare" hidden></div>
  <button type="button" id="kb-toPlan" aria-controls="kb-steps">↑ Zum Zeitplan</button>
 </section>
 <div class="below">
