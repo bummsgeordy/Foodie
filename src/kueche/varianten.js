@@ -18,10 +18,6 @@ const variations={
  knuspertofu:[smoke],backkartoffel:[{title:'Dip',choices:[['38285','Magerquark'],['38240','Sojajoghurt']]}],
  linsenpaprika:[{title:'Füllung',choices:[['38002','Feta'],['37935','Naturtofu']]}]
 };
-const families={
- burger:['Kichererbsen','Soja','Rind'],spaghetti:['Linsen','Soja','Rind'],
- curry:['Ei','Tofu','Hähnchen'],grill:['Halloumi','Seitan','Steak'],bowl:['Ei','Tofu','Lachs']
-};
 const groupsFor=r=>variations[r.id]||(r.family==='spaghetti'?[pasta]:['curry','bowl'].includes(r.family)?[grain]:[]);
 const variantRows=(nodes,g)=>nodes.flatMap(n=>n.add).filter(r=>!r[4]&&(g.choices.some(([id])=>id===r[0])||g===grain&&r[0]==='quinoa'));
 const pick=(nodes,g)=>{const a=variantRows(nodes,g);return a.some(r=>r[0]==='quinoa')?'mix':a[0]?.[0]};
@@ -30,18 +26,21 @@ const bfrChicken='https://www.bfr.bund.de/fragen-und-antworten/thema/ausgewaehlt
 const safeChicken='Hähnchenbrust nicht abwaschen. Auf einem eigenen Brett in kleine Würfel schneiden. Hände und Arbeitsgeräte gründlich reinigen. ';
 const heatCheck='In der heißen Pfanne in Rapsöl durchbraten. Mit einem Thermometer prüfen, dass alle Stücke im Kern mindestens 2 Minuten lang 70 °C erreichen. Die Zeit allein reicht als Kontrolle nicht aus.';
 const grainHelp='Reis und Quinoa trocken nach Zutatenliste abwiegen. Weiße Quinoa heiß abspülen und weißen Reis mit ähnlicher Garzeit wählen. Die Wassermengen beider Packungen anteilig addieren. Zusammen ohne Salz etwa 20 Minuten garen, dann 5 Minuten zugedeckt ruhen lassen.';
-function withChoice(nodes,g,id){
+function withChoice(nodes,g,id,baseDish=dish){
  const list=clone(nodes),before=variantRows(list,g);
  const n=list.find(n=>n.add.includes(before[0]));
  const mass=groupMass(list,g),index=n.add.indexOf(before[0]);
- const original=variantRows(dish.nodes,g).find(r=>r[0]===id);
+ const original=variantRows(baseDish.nodes,g).find(r=>r[0]===id);
  const make=(key,m)=>[key,m,foods[key].name];
  const add=id==='mix'?[make('37919',mass/2),make('quinoa',mass/2)]:[original?[...original]:make(id,mass)];
  if(original)add[0][1]=mass;
  n.add.splice(index,before.length,...add);
- return instructions(list).nodes;
+ return instructions(list,'',baseDish).nodes;
 }
-function instructions(list,tip=''){
+function instructions(list,tip='',baseDish=dish){
+ return prepareVariant(list,tip,baseDish);
+}
+function prepareVariant(list,tip,dish){
  const base=dish.nodes, nodes=base.map((n,i)=>({...n,add:list[i].add}));
  let time=dish.time, name=dish.name,allergens=dish.allergens,note=dish.note||dish.idea,notes=[];
  function rename(a,b){
@@ -206,10 +205,19 @@ function optionsForDish(){
   const items=recipes.filter(r=>r.family===dish.family).map(r=>{
    const active=r.id===dish.id;
    const addr='#kochbuch/'+r.id+(serves===2?'':'/portionen/'+serves);
-   const other=active?session:sessions.get(addr)||{...initial(r),serves};
-   return {id:r.id,text:families[r.family][r.variant],nodes:other.recipe,prices:other.overrides,active,addr,other,r};
+   let other=active?session:sessions.get(addr);
+   if(!other){
+    other={...initial(r),serves};
+    // Eine gemeinsame Beilage beim ersten Öffnen mitnehmen. Bereits bearbeitete
+    // Varianten und laufende Kochvorgänge behalten ihren eigenen Stand.
+    for(const g of groupsFor(r)){
+     const chosen=pick(recipe,g);
+     if(chosen&&chosen!==pick(r.nodes,g))other.recipe=withChoice(other.recipe,g,chosen,r);
+    }
+   }
+   return {id:r.id,text:proteinTitle(r),nodes:other.recipe,prices:other.overrides,active,addr,other,r};
   });
-  rows.push({title:'Ganzes Rezept',items});
+  rows.push({title:'Eiweißquelle',items});
  }
  return rows;
 }
@@ -221,6 +229,54 @@ function variantRefs(nodes){
  if(ids.includes('brownrice'))links.push(`<a href="${foods.brownrice.priceUrl}">Vollkornreis · Garzeit ↗</a>`);
  return links.join(' · ');
 }
+// Oben direkt wählen, unten vor der Entscheidung Unterschiede vergleichen.
+// Die Auswahl verwendet dieselben Rezeptdaten wie der Vergleich und der Kochmodus.
+function drawProteinChooser(rows){
+ const box=$('proteins');
+ const row=rows.find(row=>!row.g||row.items.some(o=>dish.photos[o.id]));
+ box.hidden=!row;
+ if(!row){box.replaceChildren();box.onclick=null;return}
+ box.innerHTML=`<span>${row.title}</span><div role="group" aria-label="${row.title} wählen">${row.items.map(o=>{
+  const label=safe(o.text);
+  if(o.r)return `<a data-protein="${o.id}" href="${safe(urlOf(o.addr).href)}"${o.active?' aria-current="page"':''}>${label}</a>`;
+  return `<button type="button" data-protein="${o.id}" aria-pressed="${o.active}">${label}</button>`;
+ }).join('')}</div>`;
+ box.onclick=e=>{
+  const target=e.target.closest('[data-protein]');
+  if(!target||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button>0)return;
+  e.preventDefault();
+  const option=row.items.find(o=>o.id===target.dataset.protein);
+  if(option.active)return;
+  if(option.r)openFamily(option);
+  else if(session.since!=null){previewChoice(row,option);return}
+  else{applyChoice(option);draw()}
+  box.querySelector('[data-protein="'+option.id+'"]')?.focus({preventScroll:true});
+ };
+}
+function openFamily(option){
+ option.other.serves=serves;
+ sessions.set(option.addr,option.other);
+ visit(option.addr);
+}
+function applyChoice(option){
+ recipe=option.nodes;session.transfer='';
+ if(session.since!=null)Object.assign(session,{done:[],timers:{},started:{},since:null});
+ chosenStep=recipe.findIndex(n=>n.minute===0);
+}
+function drawDishImage(original){
+ const intro=$('intro');
+ const changed=groupsFor(dish).filter(g=>pick(recipe,g)!==pick(dish.nodes,g));
+ const photo=changed.map(g=>dish.photos[pick(recipe,g)]).find(Boolean);
+ const illustration=photo||dish.photo;
+ // Keine Standardaufnahme mit falscher Hauptzutat zeigen. Bei anderer Beilage das Bild einordnen.
+ const caption=original?dish.summary:changed.length>(photo?1:0)?
+  'Serviervorschlag. Die gewählte Beilage oder Garnitur kann vom Bild abweichen.':
+  photo?instructions(recipe).notes[0]||photo.alt+'.':'Serviervorschlag. Deine Mengen stehen in der Zutatenliste.';
+ $('origin').querySelector('strong').textContent=original?'Rezeptquelle':'Quelle des Grundrezepts';
+ intro.hidden=false;
+ intro.classList.add('kbPhoto');
+ intro.innerHTML=dishPicture(dish,false,illustration)+'<span>'+safe(caption)+'</span>';
+}
 function drawChoices(){
  const info=instructions(recipe);
  if(window.cookTitle!==info.name)window.cookHeading?.(info.name);
@@ -231,6 +287,7 @@ function drawChoices(){
  $('variantSources').innerHTML=variantRefs(recipe);
  $('variantSources').hidden=!$('variantSources').textContent;
  const rows=optionsForDish();
+ drawProteinChooser(rows);
  const title=rules[metric][0]+' je Portion';
  $('choices').innerHTML=`<h2>Varianten vergleichen <span>· ${title}</span></h2>`+
  rows.map(({title,items},i)=>`<div class="kbSwap" role="group" aria-label="${title}"><strong>${title}</strong><div>${items.map(item=>{
@@ -268,14 +325,10 @@ function previewChoice(row,option){
  <small>„Teil“ steht für eine unvollständige Summe. Bei unterschiedlichen Datenlücken bleibt der Vergleich offen. * Näherung im Klimamodell. Prüfe bei Änderungen Garzeiten und Allergene.</small>`,action,()=>{
   if(r){
    sheet.close();
-   option.other.serves=serves;
-   sessions.set(option.addr,option.other);
-   visit(option.addr);
+   openFamily(option);
    return false;
   }
-  recipe=option.nodes;session.transfer='';
-  if(changedPlan)Object.assign(session,{done:[],timers:{},started:{},since:null});
-  chosenStep=recipe.findIndex(n=>n.minute===0);
+  applyChoice(option);
   requestAnimationFrame(()=>$('choices').querySelector('[data-choice="'+old.id+'"]')?.focus({preventScroll:true}));
  });
 }

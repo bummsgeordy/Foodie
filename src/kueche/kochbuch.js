@@ -1,6 +1,6 @@
 // Eine Datenquelle für Verzeichnis, Diagramm, Kochmodus und Berechnung.
 const balanceIngredients=((catalog)=>{
-const {recipes,more}=/*DATEN*/;
+const {recipes,more,families}=/*DATEN*/;
 const $=id=>document.getElementById('kb-'+id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -111,7 +111,9 @@ const devicePaths={
 };
 const deviceIcon=name=>devicePaths[name]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${devicePaths[name]}"/></svg>`:'';
 const deviceTags=r=>`<span class="kbDevices">${r.devices.map(name=>`<span class="kbDevice">${deviceIcon(name)}${safe(name)}</span>`).join(' ')}</span>`;
-const lookup=recipes.map(r=>norm([r.name,r.keywords||'',r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
+const dishTitle=r=>families[r.family]?.title||r.name;
+const proteinTitle=r=>families[r.family]?.choices[r.variant];
+const lookup=recipes.map(r=>norm([r.name,dishTitle(r),proteinTitle(r),r.keywords||'',r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
 window.cookDirectory=recipes.map(r=>({
  id:r.id,title:r.name,time:r.time,icon:r.nodes.at(-1).icon,
  foodIds:[...new Set(r.nodes.flatMap(n=>n.add.map(([id])=>Number(foods[id].base??id))).filter(Number.isFinite))]
@@ -179,8 +181,6 @@ function list(){
   const label=key==='time'?'Bis '+val+' Min.':val;
   return `<button type="button" data-remove-filter="${key}" data-quick="${quick.has(key)}" aria-label="Filter entfernen · ${safe(label)}">${safe(label)} <span aria-hidden="true">×</span></button>`;
  }).join('');
- $('listHeading').textContent=$('match').hidden?'Alle '+recipes.length+' Rezepte':found.length===1?'1 Rezept':found.length+' Rezepte';
- $('skip').textContent=$('listHeading').textContent+' ↓';
  const sort=$('sort').value;
  // Vergleichbare Grundrezepte. Preisänderungen in einem Einzelrezept bleiben dort.
  const rows=found.map(r=>{
@@ -194,7 +194,7 @@ function list(){
   const value=sort==='price'?price:sort==='time'?r.time:sum.incomplete?null:sum.value;
   return {r,price,sum,k,value,items};
  });
- if(sort==='name')rows.sort((a,b)=>a.r.name.localeCompare(b.r.name,'de'));
+ if(sort==='name')rows.sort((a,b)=>dishTitle(a.r).localeCompare(dishTitle(b.r),'de'));
  else if(sort)rows.sort((a,b)=>{
   if(a.value==null||b.value==null)return Number(a.value==null)-Number(b.value==null);
   return (a.value-b.value)*(sort==='protein'?-1:1);
@@ -202,13 +202,25 @@ function list(){
  $('listDay').setAttribute('aria-pressed',String(listDay));
  $('listBasis').hidden=!listDay;
  $('listBasis').innerHTML=listDay?'Eine Portion als Anteil am Tageswert. '+dayBasis(true):'';
- $('list').innerHTML=rows.map(({r,sum,k,price,items})=>{
+ // Nur passende Varianten gruppieren. Der erste Treffer bestimmt Bild, Werte und Sortierposition.
+ const groups=new Map();
+ for(const row of rows){
+  const key=row.r.family||row.r.id;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(row);
+ }
+ const count=groups.size;
+ $('listHeading').textContent=($('match').hidden?'Alle ':'')+count+(count===1?' Gericht':' Gerichte');
+ $('skip').textContent=$('listHeading').textContent+' ↓';
+ $('list').innerHTML=[...groups.values()].map(([{r,sum,k,price,items},...others])=>{
   const energy=k==='kcal'?sum.display:summarize(items,'kcal').display;
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  return `<a class="kbCard" data-recipe="${r.id}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${r.name}</strong>${deviceTags(r)}
+  const alternatives=others.map(({r:other})=>`<a data-recipe="${other.id}" aria-label="${safe(other.name)}" href="${safe(urlOf('#kochbuch/'+other.id).href)}">${safe(proteinTitle(other))}</a>`).join('');
+  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(r.name)}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${safe(dishTitle(r))}</strong>${r.family?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
   <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
+  return alternatives?`<div class="kbFamily">${main}<div class="kbOther"><span>Auch mit</span>${alternatives}</div></div>`:main;
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
  listMetadata();
 }
@@ -585,10 +597,7 @@ function draw(){
  drawGoal();drawChoices();drawPlan();drawIngredients();preparationNotes();
  session.heading=window.cookTitle;
  const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
- const intro=$('intro');
- intro.hidden=!original;
- intro.classList.toggle('kbPhoto',!!dish.photo);
- intro.innerHTML=original?dishPicture(dish)+'<span>'+safe(dish.summary)+'</span>':'';
+ drawDishImage(original);
  if(original&&serves===defaultServings)recipeMetadata();
  else structured(null);
  $('idea').textContent=original?dish.idea:'';

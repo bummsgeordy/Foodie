@@ -49,7 +49,7 @@ const publicURL=(process.env.FOODIE_URL||'https://'+require('node:fs').readFileS
      await page.keyboard.press('Escape');
      await page.locator('#kb-page a').filter({hasText:'Alle Rezepte'}).first().tap();
      await page.locator('#kb-list').waitFor();
-     assert.equal(await page.locator('#kb-list a.kbCard').count(),Object.keys(addresses).length);
+     assert.equal(await page.locator('#kb-list a[data-recipe]').count(),Object.keys(addresses).length);
      assert.equal(await page.locator('script[type="application/ld+json"]').evaluate(n=>JSON.parse(n.textContent)['@type']),'ItemList');
      if(process.env.FOODIE_SCREENSHOTS)await page.screenshot({path:'/tmp/rezepte-liste-'+engine+'-'+width+'.png'});
      await page.goBack();

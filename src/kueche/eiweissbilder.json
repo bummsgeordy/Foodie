@@ -1,0 +1,49 @@
+{
+  "sesam": {
+    "38867": "Sesam-Ingwer-Hähnchen mit Brokkoli und Reis"
+  },
+  "hoisin": {
+    "38867": "Hoisin-Hähnchen mit roter Paprika und Sesam auf Reis"
+  },
+  "ingwer": {
+    "1": "Gebratene Räuchertofuwürfel mit braunem Rand und Brokkoli in Ingwer-Erdnusssauce neben weißem Reis",
+    "38867": "Gebratene, durchgegarte Hähnchenbruststücke mit Brokkoli in cremiger Ingwer-Erdnusssauce neben weißem Reis"
+  },
+  "gemuesepfanne": {
+    "38867": "Gebratene Hähnchenbrust in kleinen durchgegarten Stücken mit grünen Erbsen, Möhrenstiften und Roggenvollkornbrot"
+  },
+  "ramen": {
+    "1": "Ramen mit Pilzscheiben, Räuchertofuwürfeln mit braunem Rand, Möhrenstiften und Blattspinat in cremiger Sesambrühe"
+  },
+  "rotkohl": {
+    "37935": "Geröstete Rotkohlsteaks neben Kartoffelstampf, hellen gebratenen Naturtofuscheiben und Preiselbeerzwiebeln"
+  },
+  "miso": {
+    "37935": "Vollkornnudeln mit glasierten Miso-Tofuwürfeln, Brokkoli, Rotkohl und Sesam"
+  },
+  "tempeh": {
+    "37935": "Glasierte Naturtofustreifen mit roter Paprika und feinen Apfelstiften auf Bulgur"
+  },
+  "suppe": {
+    "1": "Champignons und angebratener Räuchertofu mit braunem Rand in Pilzbrühe mit Vollkornnudeln"
+  },
+  "knuspertofu": {
+    "1": "Räuchertofustifte mit braunem Rand in knuspriger Erdnuss-Hafer-Kruste, dazu Apfel-Rotkohlsalat mit Möhren und Ingwerdip"
+  },
+  "linsenpaprika": {
+    "37935": "Geröstete rote Paprikahälften mit Linsen, Tomaten und grob geriebenem Tofu neben Spinat-Tomaten-Brotsalat mit Sonnenblumenkernen"
+  },
+  "gurkenbrot": {
+    "38277": "Roggenvollkornbrot mit goldgelben Goudascheiben und dünnen Gurkenscheiben"
+  },
+  "blech": {
+    "38285": "Goldene Ofenkartoffeln und rote Paprika mit einer Schale weißem Gurkenquark"
+  },
+  "snack": {
+    "38240": "Knusprig geröstete Kichererbsen und eine kleine Schale gelber Currydip aus Sojajoghurt",
+    "cream": "Knusprig geröstete Kichererbsen und eine kleine Schale cremiger Currydip aus Skyr"
+  },
+  "backkartoffel": {
+    "38240": "Offene Backkartoffel mit bunter Kichererbsen-Mais-Salsa mit Tomate und Zwiebel und Gurken-Sojajoghurt"
+  }
+}

@@ -28,3 +28,27 @@
 @media print{
  #kitchen #kb-choices{display:none}
 }
+
+#kitchen .kbWith{display:block;color:var(--green);font-weight:650;margin-bottom:.3rem}
+#kitchen .kbFamily .kbCard{padding-bottom:.45rem}
+#kitchen .kbOther,#kitchen #kb-proteins,#kitchen #kb-proteins>div{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+#kitchen .kbOther{padding:0 0 .85rem 128px;font-size:.9rem}
+#kitchen #kb-proteins{margin:.5rem 0 1rem;font-size:.94rem}
+#kitchen #kb-proteins>span,#kitchen .kbOther>span{font-size:.92em;color:var(--muted);font-weight:600;margin-right:.25rem}
+#kitchen .kbOther a,#kitchen #kb-proteins :is(a,button){
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .8rem;
+ border-radius:.6rem;line-height:1.18;font-weight:650;font-size:inherit;color:var(--green);
+ border:1px solid #aec8bd;background:white;text-align:center;text-decoration:none;
+}
+#kitchen #kb-proteins :is([aria-current=page],[aria-pressed=true]){background:var(--green);color:white;border-color:var(--green)}
+#kitchen :is(.kbOther,#kb-proteins) :is(a,button):hover{text-decoration:underline}
+@media(max-width:980px){
+ #kitchen .kbOther{padding-left:0}
+}
+@media(max-width:600px){
+ #kitchen #kb-proteins{font-size:.88rem;gap:.28rem;margin-bottom:.65rem}
+ #kitchen #kb-proteins>div{display:grid;grid-auto-flow:column;grid-auto-columns:auto;align-items:stretch;width:100%;gap:.3rem}
+ #kitchen #kb-proteins :is(a,button){padding:.35rem .25rem;hyphens:auto;overflow-wrap:anywhere;min-width:0}
+ #kitchen .kbOther{font-size:.84rem;gap:.35rem}
+ #kitchen .kbOther a{padding:.35rem .5rem}
+}

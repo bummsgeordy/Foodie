@@ -17,7 +17,7 @@ const index=new JSDOM(read(list),{url:root+list}).window;
 const catalog=getData(index.document);
 assert.equal(catalog['@type'],'ItemList');
 assert.equal(catalog.numberOfItems,recipes.length);
-assert.deepEqual(catalog.itemListElement,[...index.document.querySelectorAll('a.kbCard')].map((a,i)=>({
+assert.deepEqual(catalog.itemListElement,[...index.document.querySelectorAll('#kb-list a[data-recipe]')].map((a,i)=>({
  '@type':'ListItem',position:i+1,url:a.href
 })));
 assert.deepEqual(new Set(catalog.itemListElement.map(i=>i.url)),new Set(Object.values(paths).map(p=>root+p)));
@@ -26,6 +26,8 @@ for(const a of index.document.querySelectorAll('a.kbCard')){
  assert.equal(img.src,a.href+'vorschau.webp');
  assert.equal(img.getAttribute('loading'),'lazy');
 }
+assert.equal(index.document.querySelectorAll('.kbCard').length,25);
+assert.equal(index.document.querySelectorAll('.kbFamily').length,5);
 index.close();
 const names=new Set(),titles=new Set(),pictures=new Set();
 for(const r of recipes){
@@ -43,6 +45,10 @@ for(const r of recipes){
  assert.equal(recipe.description,text(node('#kb-intro span')));
  assert.equal(recipe.description,node('meta[name=description]').content);
  assert.equal(recipe.description,node('meta[property="og:description"]').content);
+ if(r.family){
+  assert.equal(node('#kb-proteins [aria-current=page]').href,url);
+  assert.deepEqual(new Set([...d.querySelectorAll('#kb-proteins a')].map(a=>a.href)),new Set(recipes.filter(v=>v.family===r.family).map(v=>root+paths[v.id])));
+ }
  const file=r.photo?.file||'gericht.svg';
  assert.equal(recipe.image,url+file);
  assert.equal(node('#kb-intro img').src,recipe.image);

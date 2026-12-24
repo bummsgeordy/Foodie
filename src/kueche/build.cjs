@@ -9,7 +9,11 @@ sesam.nodes.forEach((n,i)=>n.timer=[20,9,0,5,2,0][i]);
 const recipes=[sesam,...require('./vorlagen.json'),...require('./bekannt.json'),...require('./airfryer.json'),require('./zucchini.json')];
 const evidence={...require('./quellen-vorlagen.json'),...require('./quellen-gruppen.json'),...require('./quellen-alltag.json')};
 assert.deepEqual(Object.keys(evidence).sort(),recipes.map(r=>r.id).sort());
-const photos=require('./bilder.json');
+const photos=require('./bilder.json'),variants=require('./eiweissbilder.json'),families=require('./gerichtgruppen.json');
+for(const [family,{title,choices}] of Object.entries(families)){
+ assert(title&&choices.every(Boolean));
+ assert.deepEqual(recipes.filter(r=>r.family===family).map(r=>r.variant),choices.map((_,i)=>i),family);
+}
 assert.deepEqual(Object.keys(photos).sort(),recipes.map(r=>r.id).sort());
 const addresses=require('./adressen.json'),shortTexts=require('./kurztexte.json');
 assert.deepEqual(Object.keys(addresses).sort(),recipes.map(r=>r.id).sort());
@@ -18,6 +22,8 @@ assert.equal(new Set(Object.values(addresses)).size,recipes.length);
 for(const r of recipes){
  assert(/^rezepte\/[a-z0-9-]+\/$/.test(addresses[r.id]),r.id);
  assert(shortTexts[r.id]?.trim(),r.id);
+ if(r.family)assert(families[r.family]?.choices[r.variant],r.id);
+ r.photos=Object.fromEntries(Object.entries(variants[r.id]||{}).map(([id,alt])=>[id,{file:'variante-'+id+'.webp',width:1080,height:810,alt}]));
  r.summary=shortTexts[r.id];
  assert(photos[r.id]?.trim(),r.id);
  r.photo={file:'gericht.webp',preview:'vorschau.webp',width:1448,height:1086,alt:photos[r.id]};
@@ -66,5 +72,5 @@ for(const recipe of recipes){
   if(['37935','43318'].includes(row[0]))row.splice(3);
  }
 }
-const data=JSON.stringify({recipes,more}).replaceAll('<','\\u003c');
+const data=JSON.stringify({recipes,more,families}).replaceAll('<','\\u003c');
 module.exports={recipes,html:read('inhalt.in').replace('@@ART',()=>art),js:read('kochbuch.js').replace('/*FreieZucker*/',()=>read('freie-zucker.js')).replace('/*Tageswerte*/',()=>read('tageswerte.js')).replace('/*Suche*/',()=>read('suche.js')).replace('/*Varianten*/',()=>read('varianten.js')).replace('/*Zeitplan*/',()=>read('zeitfenster.js')+'\n'+read('zeitplan.js')).replace('/*Zutaten*/',()=>read('zutaten.js')).replace('/*Klima*/',()=>read('klimavergleich.js')).replace('/*DATEN*/',()=>data),css:read('kochbuch.css')+read('tageswerte.css')+read('varianten.css')+read('zeitplan.css')+read('klimavergleich.css')};

@@ -1,0 +1,7 @@
+{
+  "burger": {"title":"Burger mit Kartoffelspalten","choices":["Kichererbsen & Gouda","Soja & Hafer","Rind"]},
+  "spaghetti": {"title":"Spaghetti Bolognese","choices":["Linsen & Gouda","Sojagranulat","Rinderhack"]},
+  "curry": {"title":"Tomaten-Spinat-Curry mit Reis","choices":["Ei","Tofu","Hähnchen"]},
+  "grill": {"title":"Grillteller mit Pfefferpilzen","choices":["Halloumi","Seitan","Rindersteak"]},
+  "bowl": {"title":"Reis-Bowl mit Erdnusssauce","choices":["Omelett","Knuspertofu","Lachs"]}
+}

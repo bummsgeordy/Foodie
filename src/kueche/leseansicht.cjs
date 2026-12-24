@@ -28,7 +28,9 @@ module.exports=function recipeReading(copy,paths){
  const origin=take('origin');
  const details=take('proof');
  const info=take('textInfo');
- section.replaceChildren(back,heading,take('intro'),origin,info,take('ingredientsTitle'),
+ const options=take('proteins');
+ if(!options.querySelector('a'))options.hidden=true;
+ section.replaceChildren(back,heading,options,take('intro'),origin,info,take('ingredientsTitle'),
   ingredients,take('pantry'),take('classic'),caption,facts,take('saltNote'),hint,take('allergens'),take('idea'),take('note'),details);
  section.querySelectorAll('button').forEach(n=>n.remove());
  copy.replaceChildren(section);

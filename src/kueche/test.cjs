@@ -18,7 +18,8 @@ const recipeURL=id=>new URL(recipePaths[id],root).href;
  {
 
 await go('alltag-kochbuch.html');
-const views=await p.locator('.kbCard').evaluateAll(all=>all.map(a=>a.href));
+assert.equal(await p.locator('.kbCard').count(),25);
+const views=await p.locator('#kb-list a[data-recipe]').evaluateAll(all=>all.map(a=>a.href));
 assert.equal(views.length,35);
 assert.deepEqual(new Set(views),new Set(Object.keys(recipePaths).map(recipeURL)));
 const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
@@ -33,6 +34,7 @@ const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
  };
  for(const url of views){
   act(url);
+  check('Eiweißauswahl','#kb-proteins,#kb-proteins [data-protein]');
   const title=sel('#kochbuch h1').textContent;
   if(el('views')||el('graph')||el('clock').hidden||!title||title==='Rezepte')bad.push([url,'Zeitplan als einzige Ansicht']);
   if(el('metric').querySelector('[aria-pressed=true]').dataset.metric!=='kcal')bad.push([url,'Energie als Vorgabe']);
@@ -178,7 +180,7 @@ for(const w of [320,390,1024]){
  await go('alltag-kochbuch.html#burger-rind');await tap('#kb-plus');await tap('#kb-shop');assert.equal(await p.inputValue('#dishPick'),'2');assert.equal(await p.inputValue('#dishPeople'),'3');
  await tap('#dishFlow a');await check('#kb-serves',/3/);await check('#kochbuch h1',/Rind/);
  await tap('#kb-page .kbTools a');await p.fill('#kb-query','Hoisin');assert.equal(await p.locator('.kbCard').count(),1);
- await tap('#kb-clear');await check('#kb-listHeading',/Alle 35 Rezepte/);assert.equal(await p.locator('.kbCard').count(),35);
+ await tap('#kb-clear');await check('#kb-listHeading',/Alle 25 Gerichte/);assert.equal(await p.locator('.kbCard').count(),25);
  console.log('Bedienung',w,'OK')
 }
 // Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
@@ -196,7 +198,7 @@ assert.equal(await p.inputValue('#kb-type'),'Frühstück');
 await tap('#kb-filterToggle');await tap('#kb-clear');await tap('#kb-filterToggle');
 await choose('#kb-sort','price');
 const prices=await p.locator('.kbCard small:last-child').evaluateAll(all=>all.map(e=>parseFloat(e.textContent.replace(',','.'))));
-assert.equal(prices.length,35);assert(prices.every(Number.isFinite));
+assert.equal(prices.length,25);assert(prices.every(Number.isFinite));
 assert.deepEqual(prices,prices.slice().sort((a,b)=>a-b));
 // Auch eine andere Sortierung ändert die Vorgabe im Rezept nicht.
 await choose('#kb-sort','protein');
@@ -287,7 +289,36 @@ console.log('Varianten',options.tested);assert.deepEqual(options.errors,[]);
 await go('alltag-kochbuch.html');
 await tap('[data-device="Airfryer"]');
 assert.equal(await p.locator('.kbCard').count(),4);assert.equal(await p.locator('.kbCard .kbDevice').count(),4);
-await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),35);
+await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),25);
+// Suche, Geräte und Eiweißwechsel müssen zur gewählten Variante passen.
+await p.fill('#kb-query','Rinderhack');
+assert.equal(await p.locator('.kbCard[data-recipe="spaghetti-rind"]').count(),1);
+assert.equal(await p.locator('#kb-list [data-recipe="spaghetti-soja"]').count(),0);
+await tap('#kb-clear');await tap('[data-device="Backofen"]');
+await tap('#kb-list [data-recipe="bowl-lachs"]');
+await check('#kb-directions',/Lachs/);
+await tap('#kb-plus');await tap('#kb-proteins [data-protein="bowl-tofu"]');
+await check('#kb-meta',/Pfanne/);await check('#kb-serves',/3/);
+await check('#kb-directions',/Tofu/);
+assert.equal(p.url(),recipeURL('bowl-tofu')+'#portionen/3');
+await tap('#kb-page .kbTools a');
+assert.equal(await p.locator('[data-device="Backofen"]').first().getAttribute('aria-pressed'),'true');
+await go(recipePaths['curry-ei']);
+await tap('[data-choice="brownrice"]');await tap('#kb-save');
+await tap('#kb-proteins [data-protein="curry-haehnchen"]');
+await check('#kb-ingredients',/Vollkornreis/);await check('#kb-directions',/70 °C/);
+await go(recipePaths.sesam);
+const quickProtein=id=>'#kb-proteins [data-protein="'+id+'"]';
+const before=await p.locator('#kb-overview').textContent();
+await tap(quickProtein('38867'));
+await check('#kb-directions',/70 °C/);
+assert.notEqual(before,await p.locator('#kb-overview').textContent());
+assert.match(await p.locator('#kb-intro img').getAttribute('src'),/variante-38867\.webp/);
+await tap('#kb-cook');await tap('#kb-start');await tap('#kb-exit');await tap(quickProtein('37935'));
+await check('#kb-save',/zurücksetzen/);await tap('#kb-cancel');
+await check('#kochbuch h1',/Hähnchen/);
+await tap(quickProtein('37935'));await tap('#kb-save');
+assert.equal(await p.locator('#kb-overview').textContent(),before);
 await go(recipePaths.hafer);
 await tap('#kb-fastMetrics [data-metric="salt"]');
 await check('#kb-result',/Teil/);await check('#kb-result',/Natrium/);

@@ -1,8 +1,8 @@
 // Dieselben Daten für die statische Leseansicht und für Navigation im Tab.
 // Einträge nur zum sichtbaren Grundrezept, ohne persönliche Änderungen.
 const recipeUrl=id=>new URL(recipePaths[id],publicURL).href;
-function dishPicture(r,small=false){
- const {file,preview,width,height,alt}=r.photo;
+function dishPicture(r,small=false,photo=r.photo){
+ const {file,preview,width,height,alt}=photo;
  const src=new URL(recipePaths[r.id]+(small?preview:file),homeURL);
  return `<img class="art" src="${safe(src.href)}" width="${small?256:width}" height="${small?192:height}" alt="${safe(alt)}" decoding="async" loading="${small?'lazy':'eager'}">`;
 }

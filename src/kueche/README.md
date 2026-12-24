@@ -3,7 +3,13 @@
 - Der [Zeitplan mit Zutaten und Pfeilen](zeitfenster.md) zeigt beim Öffnen die Energie je Portion. Beim Zurückblättern im Browser wird die zuvor gewählte Kennzahl wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ umfasst den gesamten Schritt einschließlich Wartezeit. Die Karten zeigen Anweisungen und Zutaten, soweit der Platz reicht. Die vollständige Anleitung ist in der Karte aufrufbar und zusätzlich als „Klassische Rezeptanweisung“ unter der Bilanz sichtbar.
 - [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
 
-Der Hauptpunkt „Rezepte“ führt zu 35 Gerichten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+Der Hauptpunkt „Rezepte“ führt zu 25 Gerichten mit 35 direkt verlinkbaren Grundrezepten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+
+## Varianten im Kochbuch
+
+- [Gerichtgruppen](gerichtgruppen.json) ordnen einer vorhandenen `family` den gemeinsamen Titel und jeder `variant` eine Beschriftung zu. Nur Gerichte mit derselben Grundidee zusammenfassen. Die eigenständigen Rezepte behalten ihre Adressen, Mengen, Arbeitsschritte, Quellen und Geräte.
+- Suche und Filter greifen vor der Gruppierung. Der erste passende Treffer nach Sortierung liefert Bild und Werte der Karte. Die weiteren passenden Varianten bleiben direkte Links. Auch die Leseansicht und die strukturierten Daten enthalten alle 35 Adressen.
+- [Eiweißbilder](eiweissbilder.json) verknüpfen die Zutaten-ID eines Tauschs innerhalb eines Rezepts mit dessen Bildbeschreibung. `variante-ID.webp` (1080 × 810) im jeweiligen Ordner ablegen. Die Schnellauswahl und der Vergleich verwenden dieselbe Logik in [varianten.js](varianten.js). Laufende Timer vor dem Zurücksetzen bestätigen lassen.
 
 ## Tagesbilanz
 

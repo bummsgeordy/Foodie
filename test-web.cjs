@@ -284,12 +284,13 @@ assert.equal($('kb-list').querySelectorAll('a.kbCard').length,4);
 for(const card of $('kb-list').querySelectorAll('a.kbCard'))assert.equal(card.querySelector('.kbDevices').textContent,'Airfryer');
 airFilter.click();
 await Promise.resolve();
-const dishes=[...$('kb-list').querySelectorAll('a.kbCard')];
+assert.equal($('kb-list').querySelectorAll('a.kbCard').length,25);
+const dishes=[...$('kb-list').querySelectorAll('a[data-recipe]')];
 assert.equal(dishes.length,35);
 assert.deepEqual(new Set(dishes.map(a=>a.href)),new Set(recipeURLs));
-assert.equal($('kb-listHeading').textContent,'Alle 35 Rezepte');
+assert.equal($('kb-listHeading').textContent,'Alle 25 Gerichte');
 assert.equal(guideBook.querySelector('#context').textContent,'Rezepte');
-assert(dishes.every(card=>card.textContent.includes('kcal')));
+assert(dishes.filter(card=>card.matches('.kbCard')).every(card=>card.textContent.includes('kcal')));
 let originals=0,foodCount=0,ingredientParts=0;
 const ingredientMode=mode=>$('kb-ingredientMode').querySelector('[data-ingredients="'+mode+'"]').click();
 for(const a of dishes){
@@ -297,7 +298,7 @@ for(const a of dishes){
  assert.equal(a.href,root+path);
  go(path,'kochbuch',path);
  assert.equal(w.location.href,a.href);
- assert.equal($('kochbuch').querySelector('h1').textContent,a.querySelector('strong').textContent);
+ assert.equal($('kochbuch').querySelector('h1').textContent,a.getAttribute('aria-label'));
  assert.equal($('kb-views'),null);
  assert(!$('kb-clock').hidden);
  assert.equal($('kb-directions').children.length,6);
@@ -315,8 +316,9 @@ for(const a of dishes){
  assert.equal(guideBook.querySelector('.footerNav [aria-current]').href,recipeLink.href);
  assert.deepEqual([...guideBook.querySelectorAll('#trail a')].map(e=>[e.textContent,e.href]),[['Rezepte',recipeLink.href]]);
  assert.equal(guideBook.querySelector('#trail span').textContent,$('kochbuch').querySelector('h1').textContent);
- assert(a.querySelector('.kbDevice svg'),a.href);
- assert.equal($('kb-meta').querySelector('.kbDevices').textContent,a.querySelector('.kbDevices').textContent);
+ assert($('kb-meta').querySelector('.kbDevice svg'),a.href);
+ if(a.matches('.kbCard'))assert.equal($('kb-meta').querySelector('.kbDevices').textContent,a.querySelector('.kbDevices').textContent);
+ else assert.equal($('kb-proteins').querySelector('[aria-current]').href,a.href);
  assert.match($('kb-origin').textContent,/Rezeptquelle/);
  if($('kb-origin').querySelector('a[lang="en"]'))originals++;
  $('kb-readProof').click();
@@ -479,7 +481,7 @@ w.navigator.share=async({url})=>{shared=url};
 for(const [id,path] of Object.entries(recipePaths)){
  go(paths.kochbuch+'#'+id,'kochbuch',path);
  assert.equal(w.location.href,root+path);
- assert.equal($('kochbuch').querySelector('h1').textContent,dishes.find(a=>a.dataset.recipe===id).querySelector('strong').textContent);
+ assert.equal($('kochbuch').querySelector('h1').textContent,dishes.find(a=>a.dataset.recipe===id).getAttribute('aria-label'));
 }
 go('#kochbuch/sesam/light/10','kochbuch',recipePaths.sesam);
 await $('share').onclick();
