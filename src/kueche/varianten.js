@@ -19,6 +19,7 @@ const variations={
  linsenpaprika:[{title:'Füllung',choices:[['38002','Feta'],['37935','Naturtofu']]}]
 };
 const groupsFor=r=>variations[r.id]||(r.family==='spaghetti'?[pasta]:['curry','bowl'].includes(r.family)?[grain]:[]);
+const proteinGroup=r=>groupsFor(r).find(g=>g.choices.some(([id])=>r.photos[id]));
 const variantRows=(nodes,g)=>nodes.flatMap(n=>n.add).filter(r=>!r[4]&&(g.choices.some(([id])=>id===r[0])||g===grain&&r[0]==='quinoa'));
 const pick=(nodes,g)=>{const a=variantRows(nodes,g);return a.some(r=>r[0]==='quinoa')?'mix':a[0]?.[0]};
 const groupMass=(nodes,g)=>variantRows(nodes,g).reduce((sum,r)=>sum+r[1],0);
@@ -233,7 +234,7 @@ function variantRefs(nodes){
 // Die Auswahl verwendet dieselben Rezeptdaten wie der Vergleich und der Kochmodus.
 function drawProteinChooser(rows){
  const box=$('proteins');
- const row=rows.find(row=>!row.g||row.items.some(o=>dish.photos[o.id]));
+ const row=rows.find(row=>row.g===proteinGroup(dish));
  box.hidden=!row;
  if(!row){box.replaceChildren();box.onclick=null;return}
  box.innerHTML=`<span>${row.title}</span><div role="group" aria-label="${row.title} wählen">${row.items.map(o=>{

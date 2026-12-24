@@ -92,9 +92,68 @@ function balancePortion(r){
  return portion;
 }
 window.cookBalance=()=>recipes.map(balancePortion);
+// Eine Gruppe für die Auswahl im Tagesplan. Jede Option nutzt die ungerundete
+// Bilanz aus genau den Zutaten, die der Kochmodus für diese Variante verwendet.
+// Der Tagesplan ist eine Momentaufnahme. Beim Öffnen im selben Tab dürfen
+// zwischenzeitliche Änderungen und Timer im Kochbuch sie nicht überschreiben.
+function openPlanned(event,r,nodes){
+ if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+ const url=new URL(event.currentTarget.href),addr=hashOf(url);
+ const same=s=>s&&JSON.stringify(s.recipe)===JSON.stringify(nodes);
+ if(same(sessions.get(addr))||!sessions.has(addr)&&nodes===r.nodes)return;
+ event.preventDefault();
+ const prefix=addr+'/plan/';
+ let key=[...sessions.keys()].find(k=>k.startsWith(prefix)&&same(sessions.get(k)));
+ if(!key){
+  key=prefix+sessions.size;
+  sessions.set(key,{...initial(r),recipe:clone(nodes)});
+ }
+ // Nur der interne Verlauf kennt die Kopie. Die Adresse bleibt teilbar.
+ visitURL(url,{planSession:key});
+}
+function planGroup(base,nodes=base.nodes){
+ const group={id:base.family||base.id,title:dishTitle(base),type:base.type,label:'Eiweißquelle',options:[]};
+ function add(r,list,label,choice){
+  const info=instructions(list,'',r);
+  const photo=r.photos[choice];
+  const route='#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
+  group.options.push({
+   ...balancePortion({...r,nodes:list,name:info.name,time:info.time}),
+   key:route,label,href:urlOf(route).href,open:e=>openPlanned(e,r,list),
+   image:new URL(recipePaths[r.id]+(photo?.file||r.photo.preview),homeURL).href
+  });
+ }
+ if(base.family){
+  for(const r of recipes.filter(other=>other.family===base.family)){
+   let list=r===base?nodes:r.nodes;
+   if(r!==base&&nodes!==base.nodes)for(const g of groupsFor(r)){
+    const chosen=pick(nodes,g);
+    if(chosen&&chosen!==pick(list,g))list=withChoice(list,g,chosen,r);
+   }
+   add(r,list,proteinTitle(r));
+  }
+ }else{
+  const g=proteinGroup(base);
+  if(g){
+   group.label=g.title;
+   for(const [id,label] of g.choices){
+    const list=id===pick(nodes,g)?nodes:withChoice(nodes,g,id,base);
+    add(base,list,label,id);
+   }
+  }else add(base,nodes,'');
+ }
+ return group;
+}
+window.cookPlanGroups=()=>recipes.filter(r=>!r.family||r.variant===0).map(r=>planGroup(r));
 $('addDay').onclick=()=>{
  const changed=JSON.stringify(recipe)!==JSON.stringify(dish.nodes);
- const copy=changed?{...balancePortion({...dish,nodes:recipe,name:window.cookTitle}),href:urlOf(foodLocation.hash).href}:null;
+ let copy=null;
+ if(changed){
+  const group=planGroup(dish,recipe);
+  const choice=proteinGroup(dish);
+  const selected=choice?choice.choices.findIndex(([id])=>id===pick(recipe,choice)):dish.variant||0;
+  copy={...group.options[selected],href:urlOf(foodLocation.hash).href,group};
+ }
  if(window.addPlanRecipe(dish.id,copy))window.openDayPlan();
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
@@ -120,8 +179,10 @@ window.cookDirectory=recipes.map(r=>({
 }));
 window.recipeDescription=id=>recipes.find(r=>r.id===id)?.summary;
 window.cookTerms=recipes.map(r=>r.name).join(' ');
+const meals=['Frühstück','Vorspeise','Hauptmahlzeit','Abendessen','Snack','Nachspeise'];
+const mealOrder=type=>meals.includes(type)?meals.indexOf(type):meals.length;
 for(const [id,heading,key] of [['type','Alle','type'],['focus','Alle','focus']]){
- const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'de'));
+ const choices=[...new Set(recipes.flatMap(r=>r[key]))].sort((a,b)=>key==='type'?mealOrder(a)-mealOrder(b):a.localeCompare(b,'de'));
  $(id).innerHTML=`<option value="">${heading}</option>`+choices.map(c=>`<option>${c}</option>`).join('');
 }
 let device='';
@@ -162,6 +223,20 @@ $('active').onclick=e=>{
  const visible=[...$('active').children].filter(item=>item.offsetWidth);
  (visible[i]||visible.at(-1)||(filterToggle.offsetWidth?filterToggle:$('query'))).focus({preventScroll:true});
 };
+// Die Grundrezepte bleiben über ihre festen Adressen erreichbar. Bei einem
+// Zutatentausch startet die Detailansicht mit derselben Auswahl wie im Plan.
+function catalogChoices(r,others){
+ const g=proteinGroup(r);
+ if(!g&&!others.length)return '';
+ const title=g?.title||'Eiweißquelle';
+ const choice=(name,path,current,other)=>{
+  const desc=other?.name||dishTitle(r)+' · '+name;
+  return `<a${other?` data-recipe="${other.id}"`:''} class="${current?'kbShown':''}" aria-label="${safe(desc)}${current?' · Bild und Werte dieser Variante':''}" href="${safe(urlOf('#kochbuch/'+path).href)}">${current?'<span aria-hidden="true">✓</span> ':''}${safe(name)}</a>`;
+ };
+ const links=g?g.choices.map(([id,text])=>choice(text,r.id+'/eiweiss/'+id,id===pick(r.nodes,g))):
+  [r,...others.map(row=>row.r)].map(item=>choice(proteinTitle(item),item.id,item===r,item!==r?item:null));
+ return `<div class="kbOther" role="group" aria-label="${safe(dishTitle(r))} · ${title}"${g?' data-swap':''}><span>${title} wählen</span><div>${links.join('')}</div></div>`;
+}
 function list(){
  const q=norm($('query').value.trim()),type=$('type').value,focus=$('focus').value,max=+$('time').value;
  const selections={time:$('time').value,type,device,focus};
@@ -174,7 +249,7 @@ function list(){
  }
  const selected=Object.entries(selections).filter(([,val])=>val);
  filterToggle.querySelector('span').textContent=selected.length?'Filter ('+selected.length+')':'Filter';
- const found=recipes.filter((r,i)=>(!max||r.time<=max)&&(!type||r.type.includes(type))&&(!device||r.devices.includes(device))&&(!focus||r.focus===focus)&&q.split(/\s+/).every(w=>lookup[i].includes(w)));
+ const found=recipes.filter((r,i)=>(!max||r.time<=max)&&(!type||r.type.includes(type))&&(!device||r.devices.includes(device))&&(!focus||r.focus===focus)&&q.split(/\s+/).every(w=>lookup[i].includes(w)||proteinGroup(r)?.choices.some(([,name])=>norm(name).includes(w))));
  $('match').hidden=!q&&!selected.length;
  $('match').classList.toggle('onlyQuick',!q&&selected.length===quick.size);
  $('active').innerHTML=selected.map(([key,val])=>{
@@ -212,16 +287,35 @@ function list(){
  const count=groups.size;
  $('listHeading').textContent=($('match').hidden?'Alle ':'')+count+(count===1?' Gericht':' Gerichte');
  $('skip').textContent=$('listHeading').textContent+' ↓';
- $('list').innerHTML=[...groups.values()].map(([{r,sum,k,price,items},...others])=>{
+ const cards=[...groups.values()];
+ const meal=r=>type||r.type[0];
+ const totals=new Map();
+ if(!sort){
+  cards.sort(([a],[b])=>mealOrder(meal(a.r))-mealOrder(meal(b.r))||meal(a.r).localeCompare(meal(b.r),'de'));
+  for(const [{r}] of cards)totals.set(meal(r),(totals.get(meal(r))||0)+1);
+ }
+ $('list').innerHTML=cards.map(([{r,sum,k,price,items},...others],i)=>{
+  const section=meal(r);
+  const heading=totals.size>1&&(!i||section!==meal(cards[i-1][0].r))?
+   `<h3 class="kbMealHeading">${safe(section)} <small>${totals.get(section)}</small></h3>`:'';
   const energy=k==='kcal'?sum.display:summarize(items,'kcal').display;
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  const alternatives=others.map(({r:other})=>`<a data-recipe="${other.id}" aria-label="${safe(other.name)}" href="${safe(urlOf('#kochbuch/'+other.id).href)}">${safe(proteinTitle(other))}</a>`).join('');
-  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(r.name)}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${r.type[0]}</small><strong>${safe(dishTitle(r))}</strong>${r.family?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
+  const alternatives=catalogChoices(r,others);
+  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(r.name)}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${safe(section)}</small><strong>${safe(dishTitle(r))}</strong>${r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
   <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
-  return alternatives?`<div class="kbFamily">${main}<div class="kbOther"><span>Auch mit</span>${alternatives}</div></div>`:main;
+  return heading+(alternatives?`<div class="kbSelectable${r.family?' kbFamily':''}">${main}${alternatives}</div>`:main);
  }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
+ // Eine explizit gewählte Variante darf keine frühere, anders bearbeitete
+ // Fassung laden. Bereits laufende Kochvorgänge bleiben separat erhalten.
+ for(const a of $('list').querySelectorAll('[data-swap] a'))a.onclick=event=>{
+  const hash=hashOf(new URL(a.href));
+  if(!sessions.has(hash))return;
+  const [,id,,choice]=hash.split('/');
+  const r=recipes.find(item=>item.id===id),g=proteinGroup(r);
+  if(pick(sessions.get(hash).recipe,g)!==choice)openPlanned(event,r,withChoice(r.nodes,g,choice,r));
+ };
  listMetadata();
 }
 for(const id of [...filters,'sort'])$(id).oninput=list;
@@ -308,9 +402,14 @@ window.cookVisit=(id,part)=>{
  $('retrace').textContent=back?'← Zurück zu'+(back==='Grafik'||back==='Studie'?'r ':'m ')+back:'';
  $('retrace').onclick=()=>history.back();
  const [,,prod,quantity]=foodLocation.hash.slice(1).split('/');
- const addr=foodLocation.hash;
+ const planned=pageState()?.planSession;
+ const addr=planned?.startsWith(foodLocation.hash+'/plan/')&&sessions.has(planned)?planned:foodLocation.hash;
  if(!sessions.has(addr)){
   const s=initial(dish);
+  if(prod==='eiweiss'){
+   const g=proteinGroup(dish);
+   if(g?.choices.some(([id])=>id===quantity))s.recipe=withChoice(s.recipe,g,quantity,dish);
+  }
   if(prod==='portionen'&&/^[1-6]$/.test(quantity))s.serves=+quantity;
   if(Object.hasOwn(names,prod)&&Number.isFinite(+quantity)&&+quantity>=.1&&+quantity<=1000){
    const row=s.recipe.flatMap(n=>n.add).find(x=>[x[0],...(x[3]||[])].includes(prod));

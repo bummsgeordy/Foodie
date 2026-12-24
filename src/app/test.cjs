@@ -95,6 +95,16 @@ const engine=process.argv[2]||'chromium';
   assert.equal(await l('#planSaved h3').innerText(),'Apfel mit Haferflocken');
   await l('#planSaved button').first().tap();
   assert.equal(await l('#planKcal').innerText(),'116 kcal');
+  // Offline zwischen den Eiweißquellen wechseln. Die gespeicherte Mahlzeit bleibt erhalten.
+  await l('#planModes [value=recipe]').tap();
+  await l('#planRecipe').selectOption({value:'sesam'});
+  await l('#planAdd').tap();
+  const originalDay=await l('#planFigures').textContent();
+  await l('#planRows .planOptions button').last().tap();
+  assert.notEqual(await l('#planFigures').textContent(),originalDay);
+  await l('#planRows .planDish img').evaluate(img=>img.decode());
+  await l('#planRows .planOptions button').first().tap();
+  assert.equal(await l('#planFigures').textContent(),originalDay);
   const tests=['alltag-kochbuch.html?von=alltag#sesam','vergleichen.html','alltag-etikett.html','alltag-kochbuch.html#bowl-lachs',recipes.ramen+'index.html',recipes.rotkohl+'?von=alltag','index.html#kapitel/alltag'];
   for(const path of tests){
    const response=await p.goto(new URL(path,root).href,{timeout:20000});

@@ -1,6 +1,9 @@
 function initPlanung(catalog,templates){
  const $=id=>document.getElementById(id);
- const recipes=window.cookBalance().sort((a,b)=>a.title.localeCompare(b.title,'de'));
+ const groups=window.cookPlanGroups().sort((a,b)=>a.title.localeCompare(b.title,'de'));
+ const selected=new Map();
+ const activeGroup=()=>groups.find(g=>g.id===picker.value);
+ const chosenDish=g=>selected.get(g.id)||g.options[0];
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
  const metrics=['kcal','protein','carbs','fat','sat','salt','fiber'];
  const display=(value,key)=>{
@@ -24,17 +27,43 @@ function initPlanung(catalog,templates){
  // Die vier Schaltflächen filtern nur die Vorschau. Die Bilanz bleibt dabei erhalten.
  const types={breakfast:['Frühstück'],meal:['Hauptmahlzeit','Abendessen'],snack:['Snack']};
  const matches=(r,key)=>key==='all'||r.type.some(t=>types[key].includes(t));
+ function choices(box,group,current,choose){
+  box.hidden=group.options.length<2;
+  box.replaceChildren();
+  if(box.hidden)return;
+  const label=document.createElement('span'),buttons=document.createElement('div');
+  label.textContent=group.label;
+  buttons.setAttribute('role','group');
+  buttons.setAttribute('aria-label',group.label+' · '+group.title);
+  for(const option of group.options){
+   const b=document.createElement('button');
+   b.type='button';
+   b.textContent=option.label;
+   b.setAttribute('aria-pressed',String(option.key===current.key));
+   b.onclick=()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    choose(option);
+    box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+   };
+   buttons.append(b);
+  }
+  box.append(label,buttons);
+ }
  function preview(){
-  const r=recipes.find(item=>item.id===picker.value);
-  for(const b of $('shortRecipes').children)b.setAttribute('aria-pressed',String(b.value===r.id));
-  $('planName').textContent=r.title;
-  $('planOpen').href=site('kochbuch/'+r.id);
+  const group=activeGroup(),r=chosenDish(group);
+  for(const b of $('shortRecipes').children)b.setAttribute('aria-pressed',String(b.value===group.id));
+  $('planName').textContent=group.title;
+  choices($('planOptions'),group,r,option=>{selected.set(group.id,option);preview()});
+  $('planOpen').href=r.href;
+  $('planOpen').onclick=r.open;
+  $('planOpen').textContent=r.title+' →';
+  $('planPicture').src=r.image;
   $('planTime').textContent=r.time+' Min.';
   $('planPreview').textContent='Je Portion · '+contribution(r,1).replace(/ (g|kcal)\b/g,'\u00a0$1');
  }
  function filter(key){
-  const previous=picker.value;
-  const results=recipes.filter(r=>matches(r,key));
+  const previous=picker.value||'sesam';
+  const results=groups.filter(r=>matches(r,key));
   for(const button of $('planKinds').children)button.setAttribute('aria-pressed',String(button.value===key));
   picker.replaceChildren(...results.map(r=>new Option(r.title,r.id)));
   if(results.some(r=>r.id===previous))picker.value=previous;
@@ -49,7 +78,7 @@ function initPlanung(catalog,templates){
    b.onclick=()=>{picker.value=b.value;preview()};
    choices.append(b);
   }
-  $('planMatches').textContent=results.length+(results.length===1?' Rezept':' Rezepte');
+  $('planMatches').textContent=results.length+(results.length===1?' Gericht':' Gerichte');
   preview();
  }
  $('planKinds').onclick=e=>{
@@ -156,6 +185,9 @@ function initPlanung(catalog,templates){
    if(sum.value===null&&!(key==='fiber'&&sum.part>0))gap=true;
    showMetric(key,sum,refs[key],day);
   }
+  const quick=$('planQuickTotal');
+  quick.hidden=!plan.size;
+  quick.textContent=plan.size?'Heute · '+$('planKcal').textContent+' · '+$('planProtein').textContent+' Eiweiß':'';
   const gaps=$('planGaps');
   gaps.hidden=!plan.size||!gap;
   if(!gaps.hidden){
@@ -188,6 +220,11 @@ function initPlanung(catalog,templates){
   entry.name=kind==='food'?describe(items):entry.recipe.title;
   const title=row.querySelector('.planRowTitle');
   title.textContent=entry.name;
+  if(kind==='recipe'){
+   title.href=entry.recipe.href;
+   title.onclick=entry.recipe.open;
+   row.querySelector('img').src=entry.recipe.image;
+  }
   if(items){
    row.querySelector('.planComponents').textContent=kind==='food'?'':describe(items,count/entry.recipe.servings);
    if(kind==='meal'){
@@ -204,12 +241,21 @@ function initPlanung(catalog,templates){
   entry.values.textContent=contribution(entry.recipe,count);
   totals();
  }
- function put(key,recipe,kind,quantity=1,items=null){
+ function rowChoices(entry){
+  const {group,row}=entry;
+  choices(row.querySelector('.planOptions'),group,entry.recipe,option=>{
+   entry.recipe=option;
+   change(entry,0);
+   rowChoices(entry);
+   $('planNotice').textContent='Tagesbilanz aktualisiert.';
+  });
+ }
+ function put(key,recipe,kind,quantity=1,items=null,group=null){
   if(plan.has(key)){
    change(plan.get(key),quantity);
   }else{
    const row=document.createElement('li');
-   row.innerHTML=`${items?'<strong class="planRowTitle"></strong><p class="planComponents small"></p>':'<a class="planRowTitle"></a>'}
+   row.innerHTML=`${items?'<strong class="planRowTitle"></strong><p class="planComponents small"></p>':'<div class="planDish"><img width="56" height="42" alt=""><a class="planRowTitle"></a></div><div class="planOptions" hidden></div>'}
     ${kind==='meal'?'<p class="planInstructions small"></p>':''}
     <p class="planContribution small"></p>
     <div class="planControls"><div class="planSteps" ${kind==='food'?'hidden':''}>
@@ -217,9 +263,9 @@ function initPlanung(catalog,templates){
     </div>${items?'<button type="button" class="planEdit">Bearbeiten</button>':''}
     ${kind==='meal'?'<button type="button" class="planStore">Speichern</button>':''}
     <button class="planRemove" type="button">Entfernen</button></div>`;
-   if(!items)row.querySelector('a').href=recipe.href;
    const [minus,plus]=row.querySelectorAll('.planSteps button');
-   const entry={recipe,kind,items,row,count:0,minus,plus,quantity:row.querySelector('.planSteps span'),values:row.querySelector('.planContribution')};
+   const entry={recipe,kind,items,group,row,count:0,minus,plus,quantity:row.querySelector('.planSteps span'),values:row.querySelector('.planContribution')};
+   if(group)rowChoices(entry);
    minus.onclick=()=>change(entry,-.5);
    plus.onclick=()=>change(entry,.5);
    if(items)row.querySelector('.planEdit').onclick=()=>edit(entry);
@@ -249,19 +295,29 @@ function initPlanung(catalog,templates){
   $('planNotice').textContent=plan.get(key).name+' hinzugefügt.';
   return true;
  }
- function add(id,adjusted,quantity=1){
-  const base=recipes.find(r=>r.id===id);
-  if(!base)return false;
-  if(![...picker.options].some(o=>o.value===id))filter('all');
-  picker.value=id;
-  preview();
-  const route=adjusted?.href&&hashOf(new URL(adjusted.href,location.href)).slice(1);
-  const href=site(route?.startsWith('kochbuch/'+id+'/')?route:'kochbuch/'+id);
-  const title=(adjusted?.title||base.title)+(adjusted?' (angepasst)':'');
-  return put(adjusted?Symbol(id):id,{...(adjusted||base),href,title},'recipe',quantity);
+ // Die Zeile hat eine feste Identität, auch wenn ihre Eiweißquelle wechselt.
+ // Nur erneutes Hinzufügen derselben unveränderten Variante erhöht ihre Menge.
+ function addPortion(group,r,quantity){
+  const existing=[...plan].find(([,e])=>e.group===group&&e.recipe.key===r.key);
+  return put(existing?.[0]??Symbol('recipe'),r,'recipe',quantity,null,group);
  }
- $('planHalf').onclick=()=>add(picker.value,null,.5);
- $('planAdd').onclick=()=>add(picker.value);
+ function add(id,adjusted,quantity=1){
+  const base=groups.find(g=>g.options.some(o=>o.id===id));
+  if(!base)return false;
+  const standard=base.options.find(o=>o.key===adjusted?.key)||base.options.find(o=>o.id===id);
+  if(![...picker.options].some(o=>o.value===base.id))filter('all');
+  picker.value=base.id;
+  selected.set(base.id,standard);
+  preview();
+  if(!adjusted)return addPortion(base,standard,quantity);
+  // Eigene Mengen bleiben als Kopie separat. Der Rückwechsel stellt die Kopie wieder her.
+  const group=adjusted.group||base;
+  const custom={...standard,...adjusted,title:adjusted.title+' (angepasst)'};
+  const options=group.options.map(o=>o.key===custom.key?custom:o);
+  return put(Symbol(id),custom,'recipe',quantity,null,{...group,options});
+ }
+ $('planHalf').onclick=()=>addPortion(activeGroup(),chosenDish(activeGroup()),.5);
+ $('planAdd').onclick=()=>addPortion(activeGroup(),chosenDish(activeGroup()),1);
  $('planNext').onclick=()=>reveal($('planModes'));
  $('planToFigures').onclick=()=>{
   $('planCount').focus({preventScroll:true});
@@ -417,7 +473,7 @@ function initPlanung(catalog,templates){
   $('planCustom').hidden=!personal();
   $('planLibrary').hidden=mode!=='saved';
   $('planSavedGo').setAttribute('aria-pressed',String(mode==='saved'));
-  $('planHow').textContent=mode==='recipe'?'Wähle ein Rezept aus dem Foodie-Kochbuch. Die Menge kannst du im Plan ändern.':'';
+  $('planHow').textContent=mode==='recipe'?'Wähle ein Gericht und füge eine Portion hinzu. Im Tagesplan kannst du die Menge und die Eiweißquelle direkt ändern.':'';
   $('planNotice').textContent='';
   if(personal())renderDraft();
   else safetyNote();

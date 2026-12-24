@@ -19,6 +19,9 @@ const recipeURL=id=>new URL(recipePaths[id],root).href;
 
 await go('alltag-kochbuch.html');
 assert.equal(await p.locator('.kbCard').count(),25);
+assert.deepEqual(await p.locator('.kbMealHeading').allTextContents(),['Frühstück 3','Vorspeise 1','Hauptmahlzeit 18','Abendessen 2','Snack 1']);
+assert.equal(await p.locator('#kb-list .kbShown').count(),20);
+assert.equal(await p.locator('#kb-list .kbOther a:not(.kbShown)').count(),27);
 const views=await p.locator('#kb-list a[data-recipe]').evaluateAll(all=>all.map(a=>a.href));
 assert.equal(views.length,35);
 assert.deepEqual(new Set(views),new Set(Object.keys(recipePaths).map(recipeURL)));
@@ -191,6 +194,7 @@ assert.equal(await p.inputValue('#kb-type'),'Frühstück');
 await tap('#kb-clear');await tap('#kb-filterToggle');
 for(const key of ['time','type'])await tap('#kb-quick [data-choice-filter="'+key+'"]');
 await choose('#kb-sort','time');
+assert.equal(await p.locator('.kbMealHeading').count(),0);
 const times=await p.locator('.kbCard small:first-child').evaluateAll(all=>all.map(e=>parseInt(e.textContent,10)));
 assert(times.length>1&&times.every(t=>t<=20));
 assert.deepEqual(times,times.slice().sort((a,b)=>a-b));
@@ -290,6 +294,10 @@ await go('alltag-kochbuch.html');
 await tap('[data-device="Airfryer"]');
 assert.equal(await p.locator('.kbCard').count(),4);assert.equal(await p.locator('.kbCard .kbDevice').count(),4);
 await tap('[data-device="Airfryer"]');assert.equal(await p.locator('.kbCard').count(),25);
+await tap('.kbSelectable:has(.kbCard[data-recipe="sesam"]) .kbOther a[href$="eiweiss/38867"]');
+await check('#kochbuch h1',/Hähnchen/);
+await check('#kb-directions',/Hähnchen/);
+await tap('#kb-page .kbTools a');
 // Suche, Geräte und Eiweißwechsel müssen zur gewählten Variante passen.
 await p.fill('#kb-query','Rinderhack');
 assert.equal(await p.locator('.kbCard[data-recipe="spaghetti-rind"]').count(),1);

@@ -11,21 +11,23 @@
   </div>
   <p class="small" id="planHow"></p>
   <div id="planBook" hidden>
-  <div id="planKinds" role="group" aria-label="Grundrezepte nach Mahlzeit filtern">
+  <div id="planKinds" role="group" aria-label="Gerichte nach Mahlzeit filtern">
    <button type="button" value="all" aria-pressed="true">Alle</button>
    <button type="button" value="breakfast" aria-pressed="false">Frühstück</button>
    <button type="button" value="meal" aria-pressed="false">Mittag &amp; Abend</button>
    <button type="button" value="snack" aria-pressed="false">Snack</button>
   </div>
-  <div class="planHint"><label for="planRecipe">Grundrezept auswählen</label><small id="planMatches"></small></div>
-  <div id="shortRecipes" class="directAmounts" role="group" aria-label="Grundrezept auswählen" hidden></div>
+  <div class="planHint"><label for="planRecipe">Gericht hinzufügen</label><small id="planMatches"></small></div>
+  <div id="shortRecipes" class="directAmounts" role="group" aria-label="Gericht auswählen" hidden></div>
   <div class="planSelect">
    <span id="planName" aria-hidden="true"></span>
    <select id="planRecipe" aria-describedby="planPreview"></select>
   </div>
+  <div id="planOptions" class="planOptions" hidden></div>
   <div class="planCard">
-   <p class="small"><a id="planOpen">Rezept öffnen →</a><span id="planTime"></span></p>
-   <p class="small" id="planPreview"></p>
+   <img id="planPicture" width="80" height="60" alt="">
+   <div><p class="small"><a id="planOpen"></a> · <span id="planTime"></span></p>
+   <p class="small" id="planPreview" aria-live="polite"></p></div>
   </div>
   <div class="planPick">
    <button id="planHalf" type="button">+ ½ Portion</button>
@@ -77,6 +79,7 @@
    <button type="button" id="planToFigures">Zur Tagesbilanz ↓</button>
   </div>
   <h2 id="planListTitle" hidden>Im Tagesplan</h2>
+  <p class="small" id="planQuickTotal" aria-live="polite" hidden></p>
   <div id="planBundle" hidden>
    <button type="button" id="planGroup" aria-controls="planSelection" aria-expanded="false">Lebensmittel zusammenfassen</button>
    <div id="planSelection" hidden>

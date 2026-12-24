@@ -170,6 +170,8 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
+  // Der Tausch einzelner Zutaten benötigt die App. Eigene Rezeptseiten bleiben verlinkt.
+  copy.querySelectorAll('.kbOther[data-swap]').forEach(n=>n.remove());
   if(id==='tagesplanung'){
    // Die Leseansicht erklärt den Weg auch ohne laufenden Rechner.
    const grid=copy.querySelector('.planGrid');

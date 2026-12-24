@@ -2887,27 +2887,40 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 }
 
 #kitchen .kbWith{display:block;color:var(--green);font-weight:650;margin-bottom:.3rem}
-#kitchen .kbFamily .kbCard{padding-bottom:.45rem}
+#kitchen .kbMealHeading{
+ grid-column:1/-1;display:flex;align-items:center;gap:.55rem;margin:1.15rem 0 0;
+ padding:.55rem .8rem;background:#edf5f1;color:var(--green);font-size:1.12rem;border-radius:.55rem;
+}
+#kitchen .kbMealHeading small{font-weight:550;font-size:.86rem}
+#kitchen .kbSelectable{display:flex;flex-direction:column;justify-content:space-between}
+#kitchen .kbSelectable .kbCard{padding-bottom:.45rem}
+#kitchen .kbMealHeading + .kbCard,#kitchen .kbMealHeading + .kbSelectable .kbCard{border:0}
+@media(min-width:721px){
+ #kitchen .kbMealHeading + * + .kbCard,#kitchen .kbMealHeading + * + .kbSelectable .kbCard{border:0}
+}
+#kitchen .kbOther>div{display:flex;gap:.35rem;align-items:stretch;flex-wrap:wrap}
+#kitchen .kbOther a.kbShown{background:#e5f4ed;border-color:var(--green)}
+#kitchen .kbOther a.kbShown span{margin-right:.25rem;font-weight:800}
+#kitchen .kbOther a:hover{border-color:var(--green)}
 #kitchen .kbOther,#kitchen #kb-proteins,#kitchen #kb-proteins>div{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
-#kitchen .kbOther{padding:0 0 .85rem 128px;font-size:.9rem}
+#kitchen .kbOther{padding:0 0 1rem;font-size:.88rem}
 #kitchen #kb-proteins{margin:.5rem 0 1rem;font-size:.94rem}
 #kitchen #kb-proteins>span,#kitchen .kbOther>span{font-size:.92em;color:var(--muted);font-weight:600;margin-right:.25rem}
 #kitchen .kbOther a,#kitchen #kb-proteins :is(a,button){
  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .8rem;
- border-radius:.6rem;line-height:1.18;font-weight:650;font-size:inherit;color:var(--green);
- border:1px solid #aec8bd;background:white;text-align:center;text-decoration:none;
+ border-radius:.6rem;line-height:1.18;font-weight:650;font-size:inherit;color:var(--green);border:1px solid #aec8bd;background:white;text-align:center;text-decoration:none;
 }
 #kitchen #kb-proteins :is([aria-current=page],[aria-pressed=true]){background:var(--green);color:white;border-color:var(--green)}
 #kitchen :is(.kbOther,#kb-proteins) :is(a,button):hover{text-decoration:underline}
 @media(max-width:980px){
- #kitchen .kbOther{padding-left:0}
+ #kitchen .kbOther>div{width:100%}
+ #kitchen .kbOther a{padding:.35rem .3rem;flex:1 0 min-content;hyphens:manual;overflow-wrap:normal}
 }
 @media(max-width:600px){
  #kitchen #kb-proteins{font-size:.88rem;gap:.28rem;margin-bottom:.65rem}
  #kitchen #kb-proteins>div{display:grid;grid-auto-flow:column;grid-auto-columns:auto;align-items:stretch;width:100%;gap:.3rem}
  #kitchen #kb-proteins :is(a,button){padding:.35rem .25rem;hyphens:auto;overflow-wrap:anywhere;min-width:0}
  #kitchen .kbOther{font-size:.84rem;gap:.35rem}
- #kitchen .kbOther a{padding:.35rem .5rem}
 }
 #kitchen #kb-whenHint{font-size:.95rem;line-height:1.42;color:#344a55}
 #kitchen #kb-clock{container-type:inline-size}
@@ -4311,8 +4324,21 @@ body #contentStart .foodLookup input[type=search]{
 .planHint{display:flex;align-items:baseline;gap:.25rem .75rem;justify-content:space-between;flex-wrap:wrap;margin:.6rem 0 .25rem}
 .planPick,#planKinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .planCard{margin:0 0 10px}
-#planOpen{font-weight:620;display:inline-flex;align-items:center;min-height:var(--food-hit)}
-.planCard p:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#planOpen{font-weight:620}
+.planCard,.planDish{display:flex;align-items:center;gap:.7rem;line-height:1.32}
+.planCard img,.planDish img{flex:none;object-fit:cover;border-radius:8px;max-width:24%}
+#planTime{white-space:nowrap}
+.planOptions{margin:.5rem 0}
+.planOptions>span{display:block;color:var(--muted);font-size:.84rem;font-weight:600;margin-bottom:.25rem}
+.planOptions>div{display:flex;gap:.32rem;flex-wrap:wrap}
+.planGrid .planOptions button{flex:1 1 auto;padding:.4rem .55rem;font-size:.9rem;line-height:1.2;hyphens:auto}
+.planGrid .planOptions button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#tagesplanung #planQuickTotal{font-weight:650;color:var(--green)}
+@media(min-width:990px){#planQuickTotal{display:none}}
+@media(max-width:500px){
+ .planGrid .planOptions button{font-size:.85rem;padding:.32rem}
+ .planCard img{height:auto;aspect-ratio:1}
+}
 #planPreview{margin-top:0;font-variant-numeric:tabular-nums}
 /* Mobil darf der vollständige Name umbrechen. Der native Auswahldialog bleibt bedienbar. */
 .planSelect{position:relative;overflow:hidden}

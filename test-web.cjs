@@ -413,7 +413,7 @@ $('kb-minus').click();
 $('kb-addDay').click();
 const planEl=id=>w.document.getElementById(id);
 assert.equal(w.location.href,root+paths.tagesplanung);
-assert.equal(planEl('planRecipe').options.length,dishes.length);
+assert.equal(planEl('planRecipe').options.length,25);
 assert.equal(planEl('planSalt').textContent,'1,86 g');
 assert.match(planEl('planSalt').parentNode.textContent,/Begrenzen.+31 %.+nicht ausschöpfen/s);
 assert.equal(planEl('planKcal').textContent,'571 kcal');
@@ -448,7 +448,59 @@ planFilter('meal');
 assert.equal(planEl('planRows').children.length,1);
 planEl('planRows').querySelector('.planRemove').click();
 planFilter('all');
-assert.equal(planEl('planRecipe').options.length,35);
+assert.equal(planEl('planRecipe').options.length,25);
+// Eine Karte je Gericht. Vorschau, Wiederholung, Mengenwechsel und Entfernen getrennt prüfen.
+const groups=w.cookPlanGroups();
+assert.equal(groups.length,25);
+assert.equal(groups.flatMap(g=>g.options).length,52);
+assert.equal(new Set(groups.flatMap(g=>g.options.map(o=>o.key))).size,52);
+const selectDish=id=>{
+ planEl('planRecipe').value=id;
+ planEl('planRecipe').dispatchEvent(new w.Event('change'));
+};
+const planOptions=root=>[...root.querySelectorAll('.planOptions button')];
+const planned=()=>planEl('planRows').firstElementChild;
+for(const group of groups){
+ selectDish(group.id);
+ const buttons=()=>planOptions(planEl('planBook'));
+ const options=group.options;
+ assert.equal(buttons().length,options.length===1?0:options.length);
+ planEl('planHalf').click();
+ for(const [i,option] of options.entries()){
+  const kcal=planEl('planKcal').textContent;
+  buttons()[i]?.click();
+  assert.equal(planEl('planKcal').textContent,kcal);
+  assert.equal(planEl('planOpen').href,option.href);
+  planOptions(planned())[i]?.click();
+  assert.equal(planned().querySelector('a').href,option.href);
+  assert.equal(planned().querySelector('img').src,option.image);
+  assert.match(planEl('planCount').textContent,/½ Portion/);
+  for(const key of ['kcal','protein','carbs','fat','sat','salt','sugar','fiber']){
+   const value=option[key]??option[key+'Part'];
+   const field=planEl('plan'+key[0].toUpperCase()+key.slice(1)).textContent;
+   if(option[key]==null&&field==='offen')continue;
+   const places=key==='kcal'?0:key==='salt'?2:1;
+   const observed=Number(field.replace(/[^0-9,]/g,'').replace(',','.'));
+   assert(Math.abs(observed-value/2)<=10**(-places)+1e-6,option.title+' '+key+' '+field);
+  }
+ }
+ planEl('planAdd').click();
+ assert.equal(planEl('planRows').children.length,1);
+ assert.match(planEl('planCount').textContent,/1,5/);
+ planned().querySelector('.planRemove').click();
+}
+selectDish('sesam');
+const planProteinChoice=(root,i)=>planOptions(root)[i].click();
+planProteinChoice(planEl('planBook'),0);
+planEl('planAdd').click();
+planProteinChoice(planned(),1);
+assert.equal(planEl('planProtein').textContent,'40,8 g');
+planEl('planHalf').click();
+assert.equal(planEl('planRows').children.length,2);
+assert.equal(planEl('planProtein').textContent,'56,6 g');
+planned().querySelector('.planRemove').click();
+assert.equal(planEl('planProtein').textContent,'15,8 g');
+planned().querySelector('.planRemove').click();
 planEl('planModes').querySelector('[value=meal]').click();
 for(const [key,n] of Object.entries({brot:3,kaese:3,muesli:4,pfanne:5})){
  const templates=planEl('planTemplates');

@@ -2,7 +2,7 @@
 <div id="kb-preview" hidden aria-hidden="true"></div>
 @@ART
 <div id="kb-index">
-<p class="kbLead">Bei vielen Gerichten kannst du die Eiweißquelle wählen. Nährwerte und Preise sind Schätzungen für eine Portion der gezeigten Variante. <button type="button" class="link" id="kb-skip" aria-controls="kb-list">Zur Rezeptliste ↓</button></p>
+<p class="kbLead">Wähle die Eiweißquelle direkt am Gericht. Das Häkchen zeigt, für welche Variante Bild und Schätzwerte je Portion gelten. <button type="button" class="link" id="kb-skip" aria-controls="kb-list">Zur Rezeptliste ↓</button></p>
 <div id="kb-resume" hidden></div>
 <div class="kbSearch"><input type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" id="kb-query" enterkeyhint="search"><button type="button" id="kb-filterToggle" aria-expanded="true" aria-controls="kb-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg> <span>Filter</span></button></div>
 <div id="kb-quick" role="group" aria-label="Schnellauswahl">
@@ -20,7 +20,7 @@
 <div class="kbOrder">
  <div class="kbListTop"><h2 id="kb-listHeading" tabindex="-1" aria-live="polite"></h2>
   <button type="button" class="kbDaySwitch" id="kb-listDay" aria-pressed="false" aria-controls="kb-list">Tagesanteile</button></div>
- <div><label for="kb-sort">Reihenfolge</label><select id="kb-sort" data-choice="Rezepte sortieren" aria-label="Rezepte sortieren"><option value="">Standard</option><option value="time">Kürzeste Zeit</option><option value="price">Günstig zuerst</option><option value="protein">Viel Eiweiß</option><option value="salt">Wenig Salz</option><option value="name">Name A–Z</option></select></div>
+ <div><label for="kb-sort">Reihenfolge</label><select id="kb-sort" data-choice="Rezepte sortieren" aria-label="Rezepte sortieren"><option value="">Nach Mahlzeit</option><option value="time">Kürzeste Zeit</option><option value="price">Günstig zuerst</option><option value="protein">Viel Eiweiß</option><option value="salt">Wenig Salz</option><option value="name">Name A–Z</option></select></div>
 </div>
 <p class="hint" id="kb-listBasis" hidden></p>
 <div id="kb-list" role="region" aria-labelledby="kb-listHeading"></div>
