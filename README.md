@@ -2,7 +2,7 @@
 
 **[Website im Browser öffnen](https://foodie.engert.me/)**
 
-Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Genuss, Umwelt und Gesellschaft. Auf der [Startseite](https://foodie.engert.me/) führen vier Kapitel zu den Unterthemen. Die obere Leiste führt zu Ernährung, Gesundheit, Umwelt und Grafiken. Unten erreichst du jederzeit Informationen (mobil „Infos“), Alltag, Rezepte, Rechner, Quellen und „Mehr“. Unter „Mehr“ steht oben links die Sitemap, daneben die Startseite. Von dort kannst du auch direkt zu den Unterthemen springen.
+Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Genuss, Umwelt und Gesellschaft. Auf der [Startseite](https://foodie.engert.me/) kannst du direkt zwei Gerichte vergleichen. **Wissen** führt zu den Grundlagen, **Vergleichen** zeigt die Unterschiede zwischen Gerichten oder Lebensmitteln und unter **Ausprobieren** findest du Rezepte und Tagesplan. Am Handy erreichst du die drei Bereiche unten, auf großen Bildschirmen oben. Die Lupe führt zur Themensuche. Über die Übersicht erreichst du auch die Sitemap, Rechner, Grafiken und Quellen.
 
 | Kapitel | Beispiele |
 | --- | --- |
@@ -25,7 +25,7 @@ Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbesch
 
 ## Foodie als App
 
-Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung. Du findest sie später unter „Mehr“. Öffne Foodie nach der Installation einmal online. Unter „Offline & Updates“ siehst du, wann die Seiten, Bilder, Rezepte und Rechner auf dem Gerät bereitliegen. Externe Links brauchen eine Internetverbindung. Während des Kochens kannst du ein Update verschieben und die Timer weiterlaufen lassen.
+Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung. Du findest sie später unter „Übersicht“. Öffne Foodie nach der Installation einmal online. Unter „Offline & Updates“ siehst du, wann die Seiten, Bilder, Rezepte und Rechner auf dem Gerät bereitliegen. Externe Links brauchen eine Internetverbindung. Während des Kochens kannst du ein Update verschieben und die Timer weiterlaufen lassen.
 
 [Hinweise zu Installation, Updates und Tests](src/app/README.md)
 

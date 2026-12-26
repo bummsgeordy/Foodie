@@ -1,25 +1,30 @@
-// Das Mehr-Menü und die Fußnavigation verwenden die Kapitel und Zieladressen
-// der Website. Es gibt genau ein Kochbuch, unabhängig vom Einstieg.
-const dock=$('altDock'),panel=$('panel'),openPanel=dock.querySelector('button');
+// Ein Ziel, ein Name und dasselbe Symbol in allen drei Einstiegen.
+const dock=$('altDock'),panel=$('panel'),openPanel=$('allPages');
 const linkKey=a=>a.dataset.live||a.dataset.route;
+const wayEntries=[
+ ['start','Start','home'],
+ ['wissen','Wissen','book','Ernährung und Umwelt verstehen'],
+ ['vergleichen','Vergleichen','compare','Nährwerte und Klimawirkung'],
+ ['kochbuch','Ausprobieren','food','Rezepte und Tagesplan']
+];
 function initNavigation(){
- const icons={
-  themen:'M12 11v6M12 7v.5M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
-  alltag:'M3 11h18q0 8-9 8t-9-8M8 21h8M8 8c-3-3 3-3 0-6m7 6c-3-3 3-3 0-6',
-  kochbuch:'M12 6Q8 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14M5 9h4M5 12h3M15 9h4M15 12h3',
-  rechner:'M5 2h14v20H5zM8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2',
-  quellen:'M4 3h16v18H5q-2 0-2-2V5q0-2 2-2M3 18q0-2 2-2h15M8 7h8M8 11h5',
-  mehr:'M3 6h18M3 12h18M3 18h18'
- };
- for(const a of dock.children){
-  const key=a===openPanel?'mehr':linkKey(a);
-  a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>');
+ for(const [key,name,symbol,desc] of wayEntries){
+  for(const area of [dock,$('hybridTop'),...(desc?[$('ways')]:[])]){
+   const a=document.createElement('a');
+   const home=area===$('ways');
+   a.className='way';
+   if(key==='kochbuch'){a.dataset.live=key;a.href=site(key)}
+   else {a.dataset.route=key;a.href=guideURL(key)}
+   a.innerHTML=mealView.icon(symbol)+(home?'<strong>'+name+'</strong><small>'+desc+'</small>':name);
+   if(area===header.querySelector('#hybridTop'))area.insertBefore(a,area.querySelector('.previous'));
+   else area.append(a);
+  }
  }
  function add(parent,key,title=titles[key]){
   const a=document.createElement('a');
-  if(key==='kochbuch'){
+  if(key==='kochbuch'||key==='tagesplanung'){
    a.href=site(key);a.dataset.live=key;
-   title=katalog.entries.get(key).title;
+   title=key==='kochbuch'?'Ausprobieren · Rezepte':'Tagesplan';
   }else{
    a.dataset.route=key;a.href=guideURL(key);
   }
@@ -28,8 +33,9 @@ function initNavigation(){
   parent.append(a);
  }
  const tiles=panel.querySelector('.tiles'),footer=shadow.querySelector('.footerNav');
- for(const key of ['sitemap','start','quellen','grafiken','themen','alltag','kochbuch','rechner'])add(tiles,key);
- for(const key of ['start','themen','alltag','kochbuch','rechner','quellen','sitemap','grafiken'])add(footer,key);
+ for(const key of ['sitemap','start','wissen','vergleichen','kochbuch','tagesplanung','themen','alltag','rechner','grafiken','quellen']){
+  for(const area of [tiles,footer])add(area,key,key==='themen'?'Alle Themen und Suche':titles[key]);
+ }
  for(const [chapter,groups] of Object.entries(gruppen)){
   const section=document.createElement('section');
   section.className='tree';
@@ -38,20 +44,44 @@ function initNavigation(){
   panel.append(section);
  }
 }
-function markPrimary(view){
+function markPrimary(view,id){
  header.dataset.section=view;
- const area=view==='grafiken'?'themen':view;
- for(const a of shadow.querySelectorAll('#altDock a,#panel .tiles a,#hybridTop .brand,#graphLink,.footerNav a')){
-  const target=a.parentNode===dock?area:view;
-  if(linkKey(a)===target)a.setAttribute('aria-current',target===view?'page':'location');
+ const area=['kochbuch','tagesplanung','teller'].includes(id)?'kochbuch':
+  ['vergleichen','vergleich','tausch','portionen','gerichte','klein','start'].includes(id)&&view!=='start'?'vergleichen':
+  view==='start'?'start':view==='alltag'?'kochbuch':'wissen';
+ for(const a of shadow.querySelectorAll('#altDock a,#hybridTop .way,#panel .tiles a,.footerNav a')){
+  const primary=a.classList.contains('way');
+  const target=primary?area:id==='tagesplanung'?id:view;
+  if(linkKey(a)===target)a.setAttribute('aria-current',target===id?'page':'location');
   else a.removeAttribute('aria-current');
  }
- if(view==='sitemap')openPanel.setAttribute('aria-current','location');
- else openPanel.removeAttribute('aria-current');
+ mealView.show(id);
+ const bar=$('areaBar');
+ const food=['portionen','vergleich','tausch'].includes(id);
+ const practice=['kochbuch','tagesplanung'].includes(id);
+ bar.hidden=!(food||id==='vergleichen'||practice);
+ bar.replaceChildren();
+ if(bar.hidden)return;
+ const title=practice?'Ausprobieren':'Vergleichen';
+ const head=document.createElement(id==='vergleichen'?'h1':'strong');
+ head.textContent=title;
+ const tabs=document.createElement('nav');
+ tabs.setAttribute('aria-label',title);
+ const items=practice?[
+  ['Rezepte','food',site('kochbuch'),id==='kochbuch'],['Tagesplan','plan',site('tagesplanung'),id==='tagesplanung']
+ ]:[
+  ['Gerichte','food',guideURL('vergleichen'),!food],['Lebensmittel','leaf',mealView.foodURL(),food]
+ ];
+ for(const [name,symbol,href,on] of items){
+  const a=document.createElement('a');
+  a.href=href;a.innerHTML=mealView.icon(symbol)+name;
+  if(on)a.setAttribute('aria-current','page');
+  tabs.append(a);
+ }
+ bar.append(head,tabs);
 }
 openPanel.onclick=()=>{
- const chapter=shadow.querySelector('#hybridTop a:not(.brand,#graphLink)[aria-current]')?.dataset.route||
-  (header.dataset.section==='alltag'?'alltag':'');
+ const chapter=shadow.querySelector('.subnav').dataset.kapitel;
  const active=shadow.querySelector('.subnav [aria-current]')?.dataset.topic;
  for(const a of panel.querySelectorAll('.tree a')){
   if(linkKey(a)===chapter+(active?'/'+active:''))a.setAttribute('aria-current','location');
@@ -67,5 +97,5 @@ panel.addEventListener('click',e=>{
 });
 panel.addEventListener('close',()=>openPanel.setAttribute('aria-expanded','false'));
 watchSize(()=>{
- if(dock.offsetHeight)document.documentElement.style.setProperty('--food-dock',dock.offsetHeight+'px');
+ document.documentElement.style.setProperty('--food-dock',dock.offsetHeight+'px');
 },dock);

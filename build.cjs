@@ -36,11 +36,12 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css')+read('orientierung/startseite.css');
-const guideTemplate='<style>'+guideStyle+read('orientierung/kapitel.css')+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in'));
+const guideTemplate='<style>'+guideStyle+read('orientierung/kapitel.css')+read('orientierung/wege.css')+'</style>'+withBooks(read('orientierung/inhalt.in')).replace('@@APP',()=>read('src/app/app.in'));
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
  .replace('/* Karte */',()=>read('orientierung/karte.js'))
+ .replace('/* Plattform */',()=>read('orientierung/vergleich.js').replace('/* Vergleichsstil */',()=>JSON.stringify(read('orientierung/vergleich.css'))))
  .replace('/* Direktzugriff */',()=>read('orientierung/direktzugriff.js')+'\n;'+read('src/app/app.js'))
  .replace('/* Planung */',()=>read('orientierung/planung.js').replace('/* Eigene Mahlzeiten */',()=>read('orientierung/mahlzeiten.js')))
  .replace('/* Kapitel */',()=>read('orientierung/kapitel.js'));
@@ -221,7 +222,8 @@ async function run(){
   fs.mkdirSync(p,{recursive:true});
   if(!recipe.photo)put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
  }
- const startCSS=guideStyle.replaceAll(':host','body');
+ // Die Leseansicht braucht keine Stile der interaktiven Verzeichnisse und Planer.
+ const startCSS=['ansicht','fuss','navigation','startseite','wege'].map(n=>read('orientierung/'+n+'.css')).join('\n').replaceAll(':host','body');
  const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
  put(recipe?p+'index.html':p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+readingLinks+'</body></html>\n');
  }

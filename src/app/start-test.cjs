@@ -85,8 +85,8 @@ const engine=process.argv[2]||'webkit';
    if(mode==='blocked'){
     await l('#readDock').waitFor();
     await capture('home-fallback');
-    await l('#readDock [data-route=rechner]').tap();
-    await l('[id="kapitel/rechner"]:target').waitFor();
+    await l('#readDock [data-route=vergleichen]').tap();
+    await l('[id="kapitel/vergleichen"]:target').waitFor();
     await l('#readDock a[href*="alltag-kochbuch"]').tap();
     await l('#kb-list a[data-recipe=sesam]').tap();
     await l('#foodieReading #kb-directions').waitFor();
@@ -103,21 +103,22 @@ const engine=process.argv[2]||'webkit';
     if(mode==='interrupted')assert.match(await code.innerText(),/^Fehlercode H2-S(?:-\d+)?$/);
     else assert.equal(await code.count(),0);
     const dock=p.locator('#readDock a');
-    assert.equal(await dock.count(),6);
+    assert.equal(await dock.count(),4);
     for(const a of await dock.all()){
      const box=await a.boundingBox();
      assert(box&&box.y+box.height<=821&&box.y>=740&&box.width>=44);
     }
-    await dock.last().tap();
+    await l('#hybridTop [href="#readMore"]').tap();
     await l('#readMore:target').waitFor();
     await capture('more');
     await l('#readMore a[data-route=sitemap]').tap();
     await l('[id="kapitel/sitemap"]:target').waitFor();
-    await dock.last().tap();
+    await l('#hybridTop [href="#readMore"]').tap();
     await l('#readMore [href="#readDock"]').tap();
     await l('#readMore').waitFor({state:'hidden'});
     for(const key of ['alltag','rechner','quellen','themen']){
-     await l('#readDock [data-route='+key+']').tap();
+     await l('#hybridTop [href="#readMore"]').tap();
+     await l('#readMore [data-route='+key+']').tap();
      await l('[id="kapitel/'+key+'"]:target').waitFor();
     }
     for(const key of ['ernaehrung','gesundheit','umwelt','alltag']){
@@ -145,6 +146,7 @@ const engine=process.argv[2]||'webkit';
    }else{
     await l('#altDock').waitFor();
     await capture('home');
+    await l('#altDock [data-route=wissen]').tap();
     await l('.doors a[data-route=ernaehrung]').tap();
     await l('[data-view=ernaehrung] h1').waitFor();
     await p.goBack();

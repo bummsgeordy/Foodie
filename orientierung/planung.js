@@ -571,6 +571,11 @@ function initPlanung(catalog,templates){
  };
  window.addEventListener('foodie-day',()=>{totals();if(personal())updateDraft()});
  totals();
+ window.addComparisonPortion=key=>{
+  const group=groups.find(g=>g.options.some(o=>o.key===key));
+  if(!group)return false;
+  return addPortion(group,group.options.find(o=>o.key===key),1);
+ };
  window.addPlanRecipe=add;
  window.openDayPlan=openPlan;
 }

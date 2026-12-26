@@ -108,8 +108,8 @@ for(const [id,p] of Object.entries(paths)){
   for(const url of recipeURLs)assert(links.has(url),'Rezeptlink in der Leseansicht fehlt: '+url);
  }
  assert(d.querySelector('[data-foodie-shell] template[shadowrootmode=open]'),id);
- assert.equal(reading.querySelectorAll('#readDock > a[href]').length,6,id);
- assert(reading.querySelector('#readDock [href="#readMore"]'),id);
+ assert.equal(reading.querySelectorAll('#readDock > a[href]').length,4,id);
+ assert(reading.querySelector('#hybridTop [href="#readMore"]'),id);
  assert(reading.querySelector('#readMore [href="#readDock"]'),id);
  readingIds.set(root+p,new Set([...reading.querySelectorAll('[id]')].map(e=>e.id)));
  for(const a of reading.querySelectorAll('a[data-open]'))assert(Object.hasOwn(paths,a.dataset.open.split('/')[0]),a.dataset.open);
@@ -556,7 +556,7 @@ for(const [key,tab] of [['wissen','alltag'],['ausprobieren','alltag']]){
  guide.querySelector('footer [data-live="einstieg/'+key+'"]').click();
  assert.equal(current(),'einstieg');
  assert.equal(w.location.hash,'#'+key);
- assert.equal(guide.querySelector('#altDock a[aria-current]').dataset.route,tab);
+ assert.equal(guide.querySelector('#altDock a[aria-current]').dataset.live,'kochbuch');
  go('#kapitel/themen','einstieg');
  assert([...guide.querySelectorAll('#directory [data-entry]')].some(a=>a.hash==='#'+key),key);
 }
@@ -582,10 +582,34 @@ assert.equal(homeLink('.homeProjects h3 a'),'https://naehrstoffatlas.engert.me/'
 assert.equal(homeLink('.homeProjects div:nth-child(2) h3 a'),root);
 assert.equal(homeLink('.homeShared a'),'https://naehrstoffatlas.engert.me/#materia');
 assert.equal(homeLink('.homeExamples a'),root+recipePaths.sesam);
-assert.equal(homeLink('.homeTop [data-route=grafiken]'),root+'#kapitel/grafiken');
+assert.equal(guide.querySelector('.homeTop [data-route=grafiken]').href,root+'#kapitel/grafiken');
 assert.equal(homeLink('.homeSteps [data-route=rechner]'),root+'#kapitel/rechner');
 assert.equal(guide.querySelectorAll('.homePair svg[aria-hidden=true]').length,3);
 assert.equal(guide.querySelector('.homeSteps [data-book-count]').textContent,String(recipeURLs.length));
+assert.deepEqual([...guide.querySelectorAll('#ways a')].map(a=>a.href),[...guide.querySelectorAll('#altDock a')].slice(1).map(a=>a.href));
+{
+ const pair=guide.querySelector('#exampleStart > div').shadowRoot;
+ const difference=()=>pair.querySelector('[data-result=carbon] strong').textContent;
+ assert.equal(difference(),'−0,68 kg');
+ pair.querySelector('[data-expand=carbon]').click();
+ assert.match(pair.querySelector('.parts').textContent,/Naturtofu/);
+ pair.querySelector('[data-go=hideParts]').click();
+ assert.equal(pair.querySelector('.parts'),null);
+ for(const group of w.cookPlanGroups(true))for(const o of group.options){
+  for(const key of ['kcal','protein','fiber','fat','carbs','salt','cost','co2']){
+   const values=o.parts.map(p=>p[key]);
+   const missing=values.some(x=>x==null);
+   const sum=values.reduce((n,x)=>n+(x??0),0);
+   if(key==='co2'){
+    assert.equal(o.carbon.incomplete,missing,o.key);
+    if(o.carbon.value!==null)assert.equal(o.carbon.value,sum,o.key);
+   }else assert.equal(o[key],missing?null:sum,o.key+' '+key);
+  }
+ }
+ pair.querySelector('[data-reverse]').click();
+ assert.equal(difference(),'+0,68 kg');
+ pair.querySelector('[data-reverse]').click();
+}
 for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
 assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
 assert.match($('autor').textContent,/Böden, Wasser und Klima/);
@@ -704,9 +728,9 @@ guide.querySelector('#shortcuts [data-topic="gewicht"]').click();
 assert.equal(w.location.hash,'#kapitel/gesundheit/gewicht');
 go('#kapitel/themen/grafiken','einstieg');
 const menu=()=>[...guide.querySelectorAll('#panel .tiles a')];
-assert.deepEqual(menu().map(a=>a.textContent),['Sitemap','Startseite','Quellen','Grafiken','Informationen','Umsetzung im Alltag','Rezepte','Rechner']);
+assert.deepEqual(menu().map(a=>a.textContent),['Sitemap','Startseite','Wissen','Vergleichen','Ausprobieren · Rezepte','Tagesplan','Alle Themen und Suche','Umsetzung im Alltag','Rechner','Grafiken','Quellen']);
 const dock=guide.querySelector('#altDock');
-assert.deepEqual([...dock.children].map(a=>a.dataset.route||a.dataset.live||a.textContent),['themen','alltag','kochbuch','rechner','quellen','Mehr']);
+assert.deepEqual([...dock.children].map(a=>a.dataset.route||a.dataset.live||a.textContent),['start','wissen','vergleichen','kochbuch']);
 assert.equal(guide.querySelectorAll('#panel .tree a').length,21);
 for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
@@ -767,13 +791,13 @@ for(const a of standalone){
 const allAreas=guide.getElementById('panel');
 allAreas.showModal??=function(){this.open=true};
 allAreas.close??=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
-dock.querySelector('button').click();
+guide.querySelector('#allPages').click();
 assert(allAreas.open);
 menu()[1].click();
 assert(!allAreas.open);
 assert.equal(w.location.href,root);
 assert.equal(menu()[1].getAttribute('aria-current'),'page');
-guide.querySelector('#graphLink').click();
+menu().find(a=>a.dataset.route==='grafiken').click();
 assert.deepEqual(itemKeys(),graphics);
 guide.querySelector('#mode').click();
 assert(guide.querySelector('#explore.compactList'));

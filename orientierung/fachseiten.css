@@ -94,3 +94,9 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
  #contentStart #tage .foodChoices{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
  #contentStart #tage .foodChoices button[data-option]{font-size:.875rem;hyphens:none;min-height:44px;padding:4px}
 }
+
+#kb-fromCompare .follow{display:flex;align-items:center;gap:.75rem;padding:.68rem;margin:0 0 1rem;background:#f4f9f6;border-radius:.85rem;border:1px solid #ccdcd5}
+#kb-fromCompare img{width:clamp(3rem,15vw,5rem);aspect-ratio:1;object-fit:cover;border-radius:.5rem}
+#kb-fromCompare strong{display:block;font-size:.96rem;line-height:1.24}
+#kb-fromCompare small{font-size:.81rem}
+#kb-fromCompare a{margin-left:auto;font-size:.9rem;min-height:44px;display:flex;align-items:center}

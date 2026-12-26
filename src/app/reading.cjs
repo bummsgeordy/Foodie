@@ -27,7 +27,10 @@ module.exports = function reading({root,view,site,paths,id}){
  };
  if(home){
   const main=root.querySelector('main');
-  main.querySelector('.doors').id='kapitel/themen';
+  const knowledge=view.querySelector('.homeTop').cloneNode(true);
+  knowledge.id='kapitel/wissen';
+  knowledge.querySelector('.doors').id='kapitel/themen';
+  main.querySelector('#exampleStart').append(knowledge);
   const section=(key,title)=>{
    const el=element('section');
    el.className='readChapter';
@@ -54,6 +57,7 @@ module.exports = function reading({root,view,site,paths,id}){
    for(const p of article.querySelectorAll('.lead > div > p, .dailyIntro > p'))el.append(p.cloneNode(true));
    links(el,tools);
   }
+  links(section('vergleichen','Vergleichen'),['gerichte','portionen','vergleich','tausch']);
   links(section('rechner','Rechner'),['bedarf','tagesplanung','start','vergleich','tausch','teller','budget']);
   links(section('sitemap','Sitemap'),Object.keys(paths).filter(k=>paths[k]));
   const sources=section('quellen','Quellen');
@@ -83,17 +87,17 @@ module.exports = function reading({root,view,site,paths,id}){
  const dock=view.getElementById('altDock').cloneNode(true);
  dock.id='readDock';
  dock.tabIndex=-1;
- const more=dock.querySelector('button');
+ const more=root.querySelector('#allPages');
  const open=link('#readMore');
  open.setAttribute('aria-controls','readMore');
- open.append(...more.childNodes);
+ open.textContent='Übersicht';
  more.replaceWith(open);
  const menu=view.querySelector('#panel .tiles').cloneNode(true);
  menu.id='readMore';
  menu.removeAttribute('class');
  menu.tabIndex=-1;
  const close=link('#readDock','Schließen ×');
- close.setAttribute('aria-label','Mehr schließen');
+ close.setAttribute('aria-label','Übersicht schließen');
  menu.append(close);
  root.append(menu,dock);
 

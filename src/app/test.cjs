@@ -66,7 +66,7 @@ const engine=process.argv[2]||'chromium';
   assert.equal(count,files.size);
   assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),root);
   await l('#appClose').tap();
-  await l('#altDock button').tap();await l('#appMenu').tap();await l('#appDialog').waitFor();
+  await l('#allPages').tap();await l('#appMenu').tap();await l('#appDialog').waitFor();
   await l('#appClose').tap();
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   if(fixture){fixture.close();fixture.closeAllConnections()}
@@ -75,7 +75,7 @@ const engine=process.argv[2]||'chromium';
   await l('#kb-cook').waitFor();
   assert(!await l('#appOffer').isVisible());
   await p.goto(root,{timeout:15000});
-  assert(await l('img.landscape').first().evaluate(e=>e.naturalWidth>0));
+  assert(await l('.fieldArt img').first().evaluate(e=>e.naturalWidth>0));
   // Auch ohne Server eine Mahlzeit speichern und nach einem Neustart einplanen.
   await p.goto(new URL(require('../../wege.json').tagesplanung,root).href,{timeout:15000});
   await l('#planModes [value=meal]').tap();

@@ -15,11 +15,6 @@ shadow.replaceChildren(markup.content);
 const frame=document.getElementById('pageFrame');
 frame.slot='fachseiten';
 host.append(frame);
-for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
- const icon=shadow.querySelector('.door[href="'+a.getAttribute('href')+'"] svg').cloneNode(true);
- icon.setAttribute('aria-hidden','true');
- a.prepend(icon);
-}
 const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
 function toolURL(key,from){
  const url=urlOf('#'+key);
@@ -36,7 +31,7 @@ function linkGuide(root){
 const site=toolURL;
 /* Kapitel */
 const $=id=>shadow.getElementById(id);
-const titles={start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Informationen',sitemap:'Sitemap'};
+const titles={wissen:'Wissen',vergleichen:'Vergleichen',start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Informationen',sitemap:'Sitemap'};
 const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start').replace(/^protein$/,'ernaehrung/protein');
 const foods=Object.fromEntries([0,1,3].flatMap(i=>{
  const [,base,a,b]=little[i];
@@ -56,7 +51,7 @@ const header=$('full'), compact=$('compact');
 let phone;
 try{phone=window.matchMedia('(max-width:760px),(max-height:520px) and (max-width:1024px)')}catch{}
 let expanded=0,compactSize=0,visible=0,opened=false,openingY=0;
-const canFold=()=>phone?.matches??(innerWidth<=760||innerHeight<=520&&innerWidth<=1024);
+const canFold=()=>!['start','wissen','vergleichen'].includes(header.dataset.section)&&(phone?.matches??(innerWidth<=760||innerHeight<=520&&innerWidth<=1024));
 $('bookCook').onclick=()=>document.getElementById('kb-cook').click();
 window.cookTimerStatus=label=>{
  const b=$('bookCook');
@@ -424,6 +419,7 @@ window.cookHeading=name=>{
  document.title=name+' · Foodie';
  sizeHeader();
 };
+/* Plattform */
 /* Direktzugriff */
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
 function paintPath(links,title,section){
@@ -500,6 +496,8 @@ evidence.onclick=()=>{
  }
 };
 const summaries={
+ wissen:'Ernährung, Gesundheit und Umwelt verstehen. Antworten auf Alltagsfragen mit Quellen und Beispielen.',
+ vergleichen:'Vergleiche die Nährwerte, Kosten und Klimawirkung zweier Gerichte und sieh, welche Zutaten den Unterschied machen.',
  start:'Wie kann ich mich gesund ernähren und die Umwelt schonen? Foodie erklärt Zusammenhänge und hilft dir, Lebensmittel zu vergleichen und Rezepte anzupassen.',
  ernaehrung:'Wofür braucht dein Körper Energie, Eiweiß, Fette, Kohlenhydrate, Vitamine und Mineralstoffe? Entdecke die Grundlagen am Beispiel einer Bolognese.',
  protein:'Wie unterscheiden sich Eiweißquellen und wie kann man sie kombinieren? Vergleiche Lebensmittel und Mengen.',
@@ -531,21 +529,17 @@ function chapterPage(key){
  const task=id==='alltag'?(dish?'gericht':gruppen.alltag.find(([g])=>g===part)?.[0]):undefined;
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id)||a.dataset.task!==task;
  const list=pageState()?.list;
- markPrimary(id==='alltag'?'alltag':list||(browse||!gruppen[id]?id:'themen'));
+ markPrimary(id==='alltag'?'alltag':list||(browse||!gruppen[id]?id:'themen'),id);
  header.classList.toggle('practical',id==='alltag');
  header.classList.remove('toolPage');
  header.classList.toggle('flat',browse||id==='quellen'||id==='sitemap');
  const chapter=id;
- for(const link of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
-  if(link.dataset.route===chapter)link.setAttribute('aria-current','page');
-  else link.removeAttribute('aria-current');
- }
  const groups=gruppen[chapter]||[];
  const active=id==='alltag'?(dish?'tauschen':task):part;
  showTabs(chapter,active);
  const parents=[];
  if(groups.length){
-  if(chapter!=='alltag')parents.push(['themen',titles.themen]);
+  if(chapter!=='alltag')parents.push(['wissen',titles.wissen]);
   if(active)parents.push([chapter,titles[chapter]]);
  }else if(id==='quellen'&&part)parents.push(['quellen',titles.quellen]);
  else if(browse&&part)parents.push([id,titles[id]]);
@@ -588,6 +582,7 @@ function chapterPage(key){
   $('main').focus({preventScroll:true});window.scrollTo(0,0);
  }
  linkGuide(shadow);
+ if(pageState()?.focusSearch&&id==='themen'&&$('search'))$('search').focus({preventScroll:true});
  menuState();trackSection();
 }
 
@@ -656,11 +651,7 @@ function detailPage(id,part){
  const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':list||(chapter==='alltag'?'alltag':id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
- markPrimary(view);
- for(const a of shadow.querySelectorAll('#hybridTop a:not(.brand,#graphLink)')){
-  if(a.dataset.route===chapter)a.setAttribute('aria-current','true');
-  else a.removeAttribute('aria-current');
- }
+ markPrimary(view,id);
  showTabs(chapter||view,g);
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
@@ -722,7 +713,7 @@ shadow.addEventListener('click',e=>{
  const list=a.closest('#directory')?$('explore').dataset.list:null;
  const query=a.closest('#explore .tabs')?$('search')?.value:undefined;
  const extraGraphs=!!a.closest('#explore .tabs')&&!!$('extraGraphs')?.checked;
- visitURL(new URL(a.href),{from,list,query,extraGraphs,originTopic:a.dataset.from});
+ visitURL(new URL(a.href),{from,list,query,extraGraphs,originTopic:a.dataset.from,focusSearch:a.classList.contains('searchWay')});
 });
 // Werte pro Besuch. Preise, Vorrat und die eigene Mahlzeit gehören dagegen
 // zur gesamten Sitzung und sollen auch nach einem Seitenwechsel aktuell bleiben.

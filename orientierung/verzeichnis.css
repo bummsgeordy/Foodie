@@ -49,7 +49,7 @@ header .brand svg{width:31px;height:31px}
 .result i{font-size:21px}
 #explore .subject h3{margin:18px 0 4px;color:#165c52;font-size:17px}
 #explore .subject>a{gap:6px;justify-content:space-between;font-size:15px;min-height:42px;border-bottom:1px solid #e6eaee;padding:6px 0}
-.subject small{font-size:12px;color:#466151;flex:none}
+.subject small{font-size:12px;color:#466151;flex:none;max-width:45%;overflow-wrap:anywhere;white-space:normal}
 #explore .endlinks{gap:15px;flex-wrap:wrap;color:#175d52;font-weight:600;font-size:15px;padding:26px 0}
 #explore a:hover b,#explore .subject a:hover{text-decoration:underline}
 @media(max-width:740px){

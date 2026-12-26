@@ -111,7 +111,7 @@ function openPlanned(event,r,nodes){
  // Nur der interne Verlauf kennt die Kopie. Die Adresse bleibt teilbar.
  visitURL(url,{planSession:key});
 }
-function planGroup(base,nodes=base.nodes){
+function planGroup(base,nodes=base.nodes,withParts=false){
  const group={id:base.family||base.id,title:dishTitle(base),type:base.type,label:'Eiweißquelle',options:[]};
  function add(r,list,label,choice){
   const info=instructions(list,'',r);
@@ -119,6 +119,7 @@ function planGroup(base,nodes=base.nodes){
   const route='#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
   group.options.push({
    ...balancePortion({...r,nodes:list,name:info.name,time:info.time}),
+   ...(withParts?comparisonValues(list,r):{}),
    key:route,label,href:urlOf(route).href,open:e=>openPlanned(e,r,list),
    image:new URL(recipePaths[r.id]+(photo?.file||r.photo.preview),homeURL).href
   });
@@ -144,7 +145,18 @@ function planGroup(base,nodes=base.nodes){
  }
  return group;
 }
-window.cookPlanGroups=()=>recipes.filter(r=>!r.family||r.variant===0).map(r=>planGroup(r));
+function comparisonValues(list,r){
+ const rows=list.flatMap(n=>n.add);
+ const parts=rows.map(row=>{
+  const food=foods[row[0]];
+  return {id:String(row[0]),name:titleOf(row),amount:row[1],unit:food.unit,proxy:!!food.proxy,
+   ...Object.fromEntries(['co2','protein','fiber','kcal','fat','carbs','salt','price'].map(k=>[k==='price'?'cost':k,contribution(row,k)]))};
+ });
+ const cost=summarize(rows,'price');
+ return {parts,ingredients:parts.map(p=>p.name).join(' '),tools:r.devices,carbon:summarize(rows,'co2'),
+  cost:cost.incomplete?null:cost.value};
+}
+window.cookPlanGroups=(withParts=false)=>recipes.filter(r=>!r.family||r.variant===0).map(r=>planGroup(r,r.nodes,withParts));
 $('addDay').onclick=()=>{
  const changed=JSON.stringify(recipe)!==JSON.stringify(dish.nodes);
  let copy=null;

@@ -451,8 +451,9 @@ function collection(view,filter){
   '<button id="mode" type="button" aria-controls="directory" aria-pressed="'+compactList+'">Kompakt</button>'+
   '<span>Bild, Titel und Aktion ohne Beispieltext</span></div>';
  const unique=graphic?'<label class="onlyGraphs"><input type="checkbox" id="extraGraphs" aria-controls="directory" '+(extraOnly?'checked':'')+'>Nur zusätzliche Grafiken zeigen ('+all.filter(r=>!r.calc&&(!filter||r.topics.some(g=>groups[g].k===filter))).length+')</label>':'';
- main.innerHTML='<div class="intro"><h1>'+titles[view]+'</h1><p>'+intro+'</p>'+unique+'</div><nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+options+
+ main.innerHTML='<div class="intro"><h1>'+titles[view]+'</h1><p>'+intro+'</p>'+unique+'</div>'+
  (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
+ '<nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+options+
  '<div id="directory"></div>';
  function show(){
   const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));

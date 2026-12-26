@@ -3,7 +3,7 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
 #foodieReading{--readingBar:calc(59px + env(safe-area-inset-bottom,0px))}
 #foodieReading footer{padding-bottom:calc(var(--readingBar) + 35px)}
 #foodieReading #readDock{
- position:fixed;inset:auto 0 0;z-index:35;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ position:fixed;inset:auto 0 0;z-index:35;display:grid;grid-template-columns:.75fr .85fr 1.18fr 1.22fr;
  background:white;border-top:1px solid #dce5e2;box-shadow:0 -2px 8px #18394a08;
  padding:0 max(2px,calc((100vw - 920px)/2)) env(safe-area-inset-bottom,0px);
 }
@@ -48,3 +48,9 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
 @media(max-height:520px) and (max-width:520px){#foodieReading #readDock svg{display:none}}
 @media print{#foodieReading #readDock,#foodieReading #readMore:target{display:none}}
 #foodieReading .startCode{display:block;color:#40505c;font-size:.81rem;font-variant-numeric:tabular-nums}
+
+#foodieReading #hybridTop .previous,#foodieReading #hybridTop .searchWay{display:none}
+#foodieReading .staticNav .way{display:none}
+#foodieReading #hybridTop [href="#readMore"]{margin-left:auto;display:flex;align-items:center;min-height:44px}
+#foodieReading #ways a svg{max-width:40px}
+@media(max-width:980px){#foodieReading #hybridTop a.way{display:none}}
