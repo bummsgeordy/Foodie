@@ -30,7 +30,7 @@ for(const r of recipes){
 }
 const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),...require('./suppen-zutaten.json'),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
- blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://datafood.ch/de/lebensmittel/tempeh-nature/',source:'BLV 7.1 über datafood · 28 mg Natrium je 100 g',base:6}};
+ blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://webapp.prod.blv.foodcase-services.com/de/downloads/',source:'BLV 7.1 · Tempeh, nature (ID 14251) · 28 mg Natrium je 100 g',base:6}};
 for(const [i,pair] of require('../etikett/paare.json').entries())
  pair.products.forEach((p,j)=>more[['soy','light','sweet','plain','skyr','cream'][i*2+j]]={...p,unit:pair.unit,source:'Hersteller'});
 for(const [id,rate] of Object.entries(require('./preise.json')))Object.assign(more[id],rate);

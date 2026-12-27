@@ -404,7 +404,7 @@ def erzeugen(foods):
         u_url = f"{IFEU}#page={19 if nr <= 18 else 20}" if nr else ""
         if nr:
             counts["umwelt"] += 1
-        notiz = "Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein" if i==6 else HINWEISE.get(i,"")
+        notiz = "Ballaststoffe geschätzt · BLV 7.1, ID 14251 · https://webapp.prod.blv.foodcase-services.com/de/downloads/ · Cystin als Cystein" if i==6 else HINWEISE.get(i,"")
         if x.get("flags", {}).get("s") == "unquantified-sodium":
             notiz = (notiz + " Salz offen, da Natrium unter der Messgrenze liegt.").strip()
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
@@ -442,7 +442,7 @@ def erzeugen(foods):
 | Datenart | Einträge |
 |---|---:|
 | BLS 4.0 | {counts['BLS']} |
-| USDA · [Ballaststoffe nach BLV](https://datafood.ch/de/lebensmittel/tempeh-nature/) | {counts['USDA']} |
+| USDA · [Ballaststoffe nach BLV 7.1, ID 14251](https://webapp.prod.blv.foodcase-services.com/de/downloads/) | {counts['USDA']} |
 | Produkt- und Handelsseiten | {counts['Produkt']+counts['Handel']} |
 | Passende Klimakategorie | {counts['passend']} |
 | Klima-Ersatzwert | {counts['Ersatz']} |

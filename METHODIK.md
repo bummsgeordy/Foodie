@@ -314,7 +314,7 @@ Räuchertofu kann sowohl eine Hauptzutat mit 120 g als auch ein Belag mit 30 g s
 
 ### Protein
 
-Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunkel markierte Linie steht für 100 %. Der AAS ist das Minimum der Verhältnisse in Prozent, ohne Kappung und ohne Korrektur der ilealen Verdaulichkeit. Für Tempeh gilt durchgehend USDA 174272 mit 20,29 g Protein und 0,368 g Methionin plus Cystin je 100 g. Cystin steht in der gemeinsamen Spalte für Cystein. Die schwefelhaltigen Aminosäuren erreichen rund 79 % des Referenzmusters und bilden hier das Minimum. Fehlt ein Profil, bleibt die Spalte offen.
+Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunkel markierte Linie steht für 100 %. Der AAS ist das Minimum der Verhältnisse in Prozent, ohne Kappung und ohne Korrektur der ilealen Verdaulichkeit. Für das Aminosäuremuster von Tempeh gilt USDA 174272 mit 20,29 g Protein und 0,368 g Methionin plus Cystin je 100 g. Cystin steht in der gemeinsamen Spalte für Cystein. Die schwefelhaltigen Aminosäuren erreichen rund 79 % des Referenzmusters und bilden hier das Minimum. Fehlt ein Profil, bleibt die Spalte offen. Die [Quellen zu Tempeh](QUELLEN.md) erläutern, warum im Kochbuch für die Nährwerte das Schweizer Profil mit verfügbaren Kohlenhydraten verwendet wird.
 
 ### Umwelt
 

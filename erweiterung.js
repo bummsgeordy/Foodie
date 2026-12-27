@@ -64,7 +64,7 @@ const external={
  diabetes:['diabinfo · Ernährung bei Typ-2-Diabetes','https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html'],
  liver:['EASL, EASD und EASO · Leitlinie zur metabolischen Fettleber (2024)','https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=37'],
  fatQuality:['IQWiG · Herz, LDL und Fettqualität','https://www.gesundheitsinformation.de/was-kann-ich-selbst-fuer-herz-und-gefaesse-tun.html'],
- wbae:['WBAE · Nachhaltigere Ernährung (2020)','https://doi.org/10.12767/buel.vi230.308'],
+ wbae:['WBAE · Nachhaltigere Ernährung (2020)','https://www.buel.bmel.de/index.php/buel/article/view/308'],
  cows:['EFSA · Wohlergehen von Milchkühen (2023)','https://www.efsa.europa.eu/de/plain-language-summary/welfare-dairy-cows'],
  amr:['WHO · Antibiotikaresistenzen','https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance'],
  health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],

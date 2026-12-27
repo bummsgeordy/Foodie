@@ -17,7 +17,7 @@
 | Datenart | Einträge |
 |---|---:|
 | BLS 4.0 | 97 |
-| USDA · [Ballaststoffe nach BLV](https://datafood.ch/de/lebensmittel/tempeh-nature/) | 1 |
+| USDA · [Ballaststoffe nach BLV 7.1, ID 14251](https://webapp.prod.blv.foodcase-services.com/de/downloads/) | 1 |
 | Produkt- und Handelsseiten | 21 |
 | Passende Klimakategorie | 25 |
 | Klima-Ersatzwert | 37 |
@@ -225,7 +225,7 @@
 | Sojagranulat, trocken | [H765000](https://blsdb.de/food?foodId=38236) | 50,2 / 351 | [3-23](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-29](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 | Taifun Räuchertofu Klassik | [Produkt](https://www.taifun-tofu.de/de/produkte/raeuchertofu-klassik) | 19,0 / 163 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein. Zucker unter 0,5 g |
 | Taifun Tofu natur | [Produkt](https://www.taifun-tofu.de/de/produkte/tofu-natur) | 15,0 / 131 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | – | Tofu allgemein. Kohlenhydrate und Zucker jeweils unter 0,5 g |
-| Tempeh | [USDA](https://fdc.nal.usda.gov/download-datasets/) | 20,3 / 192 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Passend. Ballaststoffe BLV 7.1 · https://datafood.ch/de/lebensmittel/tempeh-nature/ · Cystin als Cystein |
+| Tempeh | [USDA](https://fdc.nal.usda.gov/download-datasets/) | 20,3 / 192 | [3-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 0,7 | – | Passend. Ballaststoffe geschätzt · BLV 7.1, ID 14251 · https://webapp.prod.blv.foodcase-services.com/de/downloads/ · Cystin als Cystein |
 | Tofu natur | [H861000](https://blsdb.de/food?foodId=37935) | 15,5 / 115 | [3-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14) · 1 | [7-32](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
 
 <a name="gruppe-14"></a>
