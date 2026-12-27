@@ -8,10 +8,10 @@ module.exports = function reading({root,view,site,paths,id}){
   ernaehrung:['ernaehrung','bedarf','mix'],
   gesundheit:['naehrstoffquellen','gesundheit','abnehmen'],
   umwelt:['gesellschaft','onehealth','preiswert'],
-  alltag:['tagesplanung','gerichte','portionen','budget','kochbuch','etikett','klein','teller']
+  alltag:['etikett','tagesplanung','gerichte','portionen','budget','kochbuch','klein','teller']
  };
  const direct={
-  wissen:'fragen',ausprobieren:'portionen','kapitel/grafiken':'visualisierungen',
+  ausprobieren:'portionen','kapitel/grafiken':'visualisierungen',
   'kapitel/alltag/bolognese/halb':'klein','kapitel/alltag/planen':'tagesplanung','kapitel/alltag/rezepte':'gerichte','kapitel/alltag/tauschen':'portionen','kapitel/alltag/einkaufen':'budget','kapitel/alltag/rezeptbilanz':'tagesplanung',
   'kapitel/umwelt/kosten':'preiswert'
  };
@@ -30,6 +30,15 @@ module.exports = function reading({root,view,site,paths,id}){
   const knowledge=view.querySelector('.homeTop').cloneNode(true);
   knowledge.id='kapitel/wissen';
   knowledge.querySelector('.doors').id='kapitel/themen';
+  // Fragen und Praxistipp bleiben auch bei blockierten Skripten über
+  // „Wissen“ erreichbar. Die Startseite zeigt nur die vier Themen.
+  const questions=view.querySelector('[data-view="wissen"] .knowList');
+  const daily=element('section');
+  daily.id='wissen';
+  daily.tabIndex=-1;
+  daily.className='readEveryday';
+  daily.append(questions.previousElementSibling.cloneNode(true),questions.cloneNode(true));
+  knowledge.append(daily);
   main.querySelector('#exampleStart').append(knowledge);
   const section=(key,title)=>{
    const el=element('section');
@@ -113,7 +122,9 @@ module.exports = function reading({root,view,site,paths,id}){
    continue;
   }
   const [,chapter,part]=key.split('/');
-  if(Object.hasOwn(direct,key)){
+  if(key==='wissen'){
+   a.setAttribute('href',(home?'':'./')+'#wissen');
+  }else if(Object.hasOwn(direct,key)){
    a.setAttribute('href',paths[direct[key]]);
   }else if(key.startsWith('kapitel/')){
    const sub=chapter==='quellen'&&refs.some(ref=>ref.id===part)?'/'+part:'';

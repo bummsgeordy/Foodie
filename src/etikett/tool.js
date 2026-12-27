@@ -9,6 +9,12 @@
    choose();
   }
   const detail=document.getElementById(part);
+  root.querySelectorAll('.et-pin').forEach(pin=>{
+   const selected=pin.hash.slice(1).split('/').pop()===part;
+   if(selected)pin.setAttribute('aria-current','location');
+   else pin.removeAttribute('aria-current');
+  });
+  root.querySelectorAll('.et-note').forEach(note=>note.classList.toggle('is-reading',note===detail));
   if(detail?.tagName==='DETAILS'&&root.contains(detail))detail.open=true;
  };
 
@@ -29,7 +35,7 @@
  };
  const specs=[
   {titles:['Original','Salzreduziert'], ids:['soy','light'], recipe:'sesam', dish:'Sesam-Ingwer-Tofu',
-   why:'Bei beiden Kikkoman-Saucen steht Salz an vierter Stelle. Erst die Zahlen zeigen den Unterschied.'},
+   why:'Bei beiden Kikkoman-Saucen steht Salz an vierter Stelle. Für 30 ml Sauce in einer Pfanne für zwei rechnest du mit 15 ml pro Person.'},
   {titles:['Original','Ohne Zucker'], ids:['sweet','plain'], recipe:'hafer', dish:'Apfelhafer',
    why:'Beide Alpro-Drinks liefern gleich viel Calcium. Beim Zucker lohnt sich der zweite Blick.'},
   {titles:['Cremig','Extra cremig'], ids:['skyr','cream'], recipe:'snack', dish:'Kichererbsen mit Currydip',
@@ -38,7 +44,7 @@
  ];
  const states=pairs.map(p=>({amount:String(p.portion),unit:p.unit,key:p.focus,per100:false,variant:1}));
  states.push({amount:'100',unit:'g',key:'salt',per100:false});
- let active=0;
+ let active=Number(root.querySelector('[data-et]').dataset.et);
  const custom=()=>active===pairs.length;
  const state=()=>states[active];
  // Einheiten getrennt führen. Werte in g und ml sind ohne bekannte Dichte nicht austauschbar.
@@ -156,6 +162,27 @@
    $('etTable').textContent=$('etFollow').textContent='';
    return;
   }
+  drawSummary(s,k,q,labels);
+  const basis=fmt(q)+' '+s.unit;
+  const rows=['kj','kcal','fat','sat','carbs','sugar','fiber','protein','salt','sodium','calcium'];
+  const names={sat:'davon gesättigt',sugar:'davon Zucker',sodium:'Natrium'};
+  const cells=rows.map(key=>{
+   const entries=result(key,q);
+   if(custom()&&k!==key&&!entries.some(Boolean))return '';
+   const name=names[key]||desc(key);
+   const title=custom()?name:`<button type="button" data-et-key="${key}" aria-pressed="${key===k}" aria-controls="etResult etFollow">${name}</button>`;
+   return `<tr${key===k?' class="et-chosen"':''}><th scope="row">${title}</th>${entries.map(v=>'<td>'+show(v,key)+'</td>').join('')}</tr>`;
+  }).join('');
+  $('etTable').innerHTML=`<table><thead><tr><th scope="col">Je ${basis}</th>${labels.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${cells}</tbody></table>
+  <p>Wert je 100&nbsp;${s.unit} × ${fmt(q)} ÷ 100. Erst am Ende gerundet. „Offen“ bedeutet, dass hier keine Angabe vorliegt.</p>
+  <p>1&nbsp;g Salz entspricht 400&nbsp;mg Natrium. Natrium in mg geteilt durch 400 ergibt Salz in g. <a href="#etikett/etikettTabelle">Was die Tabelle zeigt</a></p>`;
+  if(!custom()&&!s.per100){
+   const spec=specs[active];
+   $('etCook').textContent=fmt(q)+' '+s.unit+' je Portion im Rezept verwenden →';
+   $('etCook').setAttribute('href','#kochbuch/'+spec.recipe+'/'+spec.ids[s.variant]+'/'+q);
+  }
+ }
+ function drawSummary(s,k,q,labels){
   const both=result(k,q);
   const cap=keys[k][2];
   const comparable=both.every(v=>v&&!v.less);
@@ -186,23 +213,7 @@
   const basis=fmt(q)+' '+s.unit;
   $('etResult').innerHTML=`<b>${keys[k][0]} je ${basis}</b><div class="et-values">${values}</div><b>${message}</b>`;
   $('etFollow').innerHTML=(both.some(Boolean)?context:'')+'<p>'+keys[k][3]+'</p>';
-  const rows=['kj','kcal','fat','sat','carbs','sugar','fiber','protein','salt','sodium','calcium'];
-  const names={sat:'davon gesättigt',sugar:'davon Zucker',sodium:'Natrium'};
-  const cells=rows.map(key=>{
-   const entries=result(key,q);
-   if(custom()&&k!==key&&!entries.some(Boolean))return '';
-   const name=names[key]||desc(key);
-   const title=custom()?name:`<button type="button" data-et-key="${key}" aria-pressed="${key===k}" aria-controls="etResult etFollow">${name}</button>`;
-   return `<tr${key===k?' class="et-chosen"':''}><th scope="row">${title}</th>${entries.map(v=>'<td>'+show(v,key)+'</td>').join('')}</tr>`;
-  }).join('');
-  $('etTable').innerHTML=`<table><thead><tr><th scope="col">Je ${basis}</th>${labels.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${cells}</tbody></table>
-  <p>Wert je 100&nbsp;${s.unit} × ${fmt(q)} ÷ 100. Erst am Ende gerundet. „Offen“ bedeutet, dass hier keine Angabe vorliegt.</p>
-  <p>1&nbsp;g Salz entspricht 400&nbsp;mg Natrium. Natrium in mg geteilt durch 400 ergibt Salz in g. <a href="#etikett/etikettTabelle">Was die Tabelle zeigt</a></p>`;
-  if(!custom()&&!s.per100){
-   const spec=specs[active];
-   $('etCook').textContent=fmt(q)+' '+s.unit+' je Portion im Rezept verwenden →';
-   $('etCook').setAttribute('href','#kochbuch/'+spec.recipe+'/'+spec.ids[s.variant]+'/'+q);
-  }
+  return message;
  }
  function manual(){
   const {key:k,unit:u}=state();
@@ -233,7 +244,7 @@
  }
  function choose(){
   const s=state(),spec=specs[active];
-  root.querySelectorAll('[data-et]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
+  root.querySelectorAll('[data-et]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.et)===active)));
   $('etHint').textContent=spec.why;
   drawPacks();
   $('etUnit').textContent='Portion in '+s.unit;
@@ -257,9 +268,24 @@
  $('etTable').onclick=e=>{
   const button=e.target.closest('[data-et-key]');
   if(!button)return;
-  state().key=button.dataset.etKey;
-  choose();
-  $('etTable').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  // Dabei ändern sich weder Produkte noch Portion. Die Zeilen und den
+  // Fokus beibehalten, damit WebKit nicht zum Seitenende springt.
+  const s=state(),q=s.per100?100:quantity();
+  s.key=button.dataset.etKey;
+  $('etKey').value=s.key;
+  const message=drawSummary(s,s.key,q,specs[active].titles);
+  for(const entry of $('etTable').querySelectorAll('[data-et-key]')){
+   entry.setAttribute('aria-pressed',String(entry===button));
+   entry.closest('tr').classList.toggle('et-chosen',entry===button);
+  }
+  $('etTable').querySelector('.et-inline')?.remove();
+  const extra=document.createElement('tr');
+  extra.className='et-inline';
+  extra.innerHTML=`<td colspan="3"><strong>${message}</strong> ${keys[s.key][3]} <a href="#etikett/etResult">Zur Berechnung ↑</a></td>`;
+  button.closest('tr').after(extra);
+  // Bei der letzten sichtbaren Zeile darf die Fußnavigation den Hinweis
+  // nicht abdecken. Nur so weit scrollen, wie dafür nötig ist.
+  if(extra.offsetHeight)extra.scrollIntoView({block:'nearest',inline:'nearest'});
  };
  $('etKey').innerHTML=Object.keys(keys).map(k=>`<option value="${k}">${desc(k)}</option>`).join('');
  root.querySelectorAll('[data-et]').forEach(button=>button.onclick=()=>{

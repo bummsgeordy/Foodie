@@ -990,30 +990,31 @@ pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, 
  <a href="https://github.com/bummsgeordy/Foodie/issues" target="_blank" rel="noopener">Frage stellen oder Fehler auf GitHub melden ↗</a>
  <small>Die Beiträge sind öffentlich. Bitte teile dort keine persönlichen Gesundheitsdaten.</small>
 </div>`,'project mri',['quellen','Daten und Methoden prüfen']);
-$('etikettMuesli').insertAdjacentHTML('beforeend',` ${fxLink('ersatz/drinks','Drinks vergleichen')}<h3>Was bedeutet „davon Zucker“?</h3><p>Die Nährwerttabelle zählt auch natürlich enthaltenen Zucker mit. Die Zutatenliste hilft dir, zugesetzte Zuckerarten zu erkennen. Vergleiche bei Getränken die Werte je 100 ml und den Preis je Liter.</p>`);
+$('etikettMuesli').insertAdjacentHTML('beforeend',fxLink('ersatz/drinks','Drinks vergleichen'));
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
 intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
 intro.kochbuch='Wähle ein Rezept und folge den Zutaten Schritt für Schritt. Vergleiche Nährwerte, Kosten und Klimawirkung pro Portion.';
-intro.etikett='Vergleiche Zutaten und Nährwerte je 100 g oder 100 ml und rechne die Angaben für deine eigene Portion um.';
+intro.etikett='So liest du Nährwertangaben und Zutatenlisten. Am Ende kannst du zwei Produkte für deine Portion vergleichen.';
 const dailySources={
- kochbuch:'rezepte',etikett:'einkaufen',
+ kochbuch:'rezepte',etikett:'packung',
  gerichte:'rezepte',kochen:'rezepte',alltag:'rezepte',klein:'tauschen',tausch:'tauschen',portionen:'tauschen',
  tagesplanung:'planen',tage:'planen',teller:'planen',preise:'einkaufen',einkauf:'einkaufen',budget:'einkaufen'
 };
 function dailyLinks(id){
  const section=dailySources[id];
  if(!section)return '';
+ if(section==='packung')return fxLink('etikett/etikettRecht','Kennzeichnung, Regeln und Quellen')+
+  fxLink('einstieg/kapitel/quellen/rezeptdaten','Nährwerte und Bezugsgrößen');
  const links=[['einstieg/kapitel/alltag/'+section,'Zurück zum Alltagsthema']];
  if(['kochbuch','gerichte','kochen','alltag','klein','budget','tage'].includes(id))links.push(['einstieg/kapitel/quellen/kueche','Zubereitung und Hygiene']);
- if(id==='etikett')links.push(['kochbuch','Rezepte mit Kochmodus']);
  if(['kochen','gerichte','alltag'].includes(id))links.push(['kochbuch','Alle Rezepte mit Kochmodus']);
  if(id==='kochen'||id==='alltag')links.push(['gerichte','Fünf Gerichte in 15 Varianten']);
  if(section!=='einkaufen')links.push(['einstieg/kapitel/quellen/rezeptdaten','Nährwerte und Bezugsgrößen']);
  if(id!=='kochen')links.push(['einstieg/kapitel/quellen/preisbeleg','Preise und Mengen']);
  return '<p>Abgleich am 19.12.2026</p>'+links.map(pair=>fxLink(...pair)).join(' ');
 }
-const oldSources={tagesplanung:'dge mri labelEU',preiswert:'dge mri ifeu vegan',naehrstoffquellen:'dge mri vegan milk',etikett:'dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene iarc fleischRisiko'};
+const oldSources={tagesplanung:'dge mri labelEU',preiswert:'dge mri ifeu vegan',naehrstoffquellen:'dge mri vegan milk',etikett:'labelEU dge mri',kochbuch:'mri ifeu',einstieg:'dge mri ifeu fr',abnehmen:'obesity hall nih exercise',start:'mri ifeu',ernaehrung:'dge mri vegan',umwelt:'ifeu fr',gesellschaft:'wbae cows',mix:'protein mri',gesundheit:'dge obesity',gerichte:'mri ifeu',portionen:'fr mri',einkauf:'dge milk labelEU',preise:'project',quellen:'project',atlas:'mri ifeu fr',fleisch:'dge mri hygiene iarc fleischRisiko'};
 for(const [id] of pageIndex){
  if(id==='autor'){
   $(id).querySelector('.pageTry').outerHTML='<div class="projectLinks fxSources"><a href="#einstieg/kapitel/quellen">Quellen</a><a href="#quellen">Daten und Rechenwege</a><a href="#atlas">Lebensmitteldaten</a></div>';
@@ -1024,7 +1025,7 @@ for(const [id] of pageIndex){
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
  const sources=['fragen','leben'].includes(id)?'<p>Die Belege stehen direkt bei der jeweiligen Antwort.</p>':id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]&&id!=='tagesplanung'||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]&&!['tagesplanung','etikett'].includes(id)||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){

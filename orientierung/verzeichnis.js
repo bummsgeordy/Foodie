@@ -315,7 +315,7 @@ const terms={
  "einstieg/kapitel/alltag/curry/halb": "Curry halb tauschen die Hälfte Hähnchen mit Tofu ersetzen",
  "einstieg/kapitel/alltag/brot/halb": "Brotzeit Belag Gouda durch Hummus ersetzen",
  "kochbuch":"Kochbuch Rezepte Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
- "etikett":"Etikett Zutatenliste Packung Salz Natrium Produktvergleich Lebensmittelinformation Zucker",
+ "etikett":"Wie soll ich die Nährwertangaben bei Lebensmitteln lesen? Was steht auf dem Etikett? Zutaten Zutatenliste Nährwerttabelle Nährwertkennzeichnung verstehen Lebensmittel Packung Verpackung Salz Natrium Produktvergleich Praxistipp Zucker davon Allergene",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
  "kochen": "Schnell kochen Zutaten zubereiten Linsen Hülsenfrüchte",
  "einkauf": "Beim Einkauf entscheiden Siegel Packung Etikett",
@@ -407,7 +407,7 @@ const entryActions={
  'umwelt/kalender':'Saison nachschlagen',preiswert:'Tagesbudget festlegen',budget:'Packungen berechnen',
  gerichte:'Varianten auswählen',kochbuch:'Kochmodus starten','einstieg/ausprobieren':'Anteil tauschen',
  klein:'Anteil einstellen',portionen:'Mengen vergleichen',tagesplanung:'Mahlzeiten eintragen',
- tage:'Tageswerte vergleichen',start:'Schwerpunkte setzen',etikett:'Packungswerte eingeben',preise:'Preise ändern',
+ tage:'Tageswerte vergleichen',start:'Schwerpunkte setzen',etikett:'Nährwerte lesen und vergleichen',preise:'Preise ändern',
  'einstieg/gerichte':'Varianten ansehen','start/plotAxis':'Achse wechseln','umwelt/ecoInputs':'Portionen ändern',
  'einstieg/kapitel/ernaehrung/makrobild':'Varianten wechseln','abnehmen/beispiele':'Beispiele ansehen',
  'umwelt/envAxis':'Umweltwerte auswählen','umwelt/chain':'Produkt auswählen',
@@ -455,6 +455,10 @@ function collection(view,filter){
  function block(g,match){
   const found=list.filter(r=>r.topics.includes(g)&&match(r,g));
   if(!found.length)return '';
+  if(FoodieKapitel.direkt[groups[g].k+'/'+g]){
+   const r=found[0];
+   return '<div class="subject directSubject"><h3>'+entry(r,g,r.title+'<span aria-hidden="true"> →</span><small>'+r.desc+'</small>')+'</h3></div>';
+  }
   return '<div class="subject"><h3>'+A(group(groups[g].k,g),groups[g].label+' →')+'</h3>'+
    found.map(r=>entry(r,g,r.title+'<small>'+(r.purpose||[r.graph&&'Grafik',r.calc&&'Rechner'].filter(Boolean).join(' + '))+'</small>')).join('')+'</div>';
  }
@@ -759,7 +763,7 @@ function toolsFor(g,items){
   diabetes:['abnehmen/portion','abnehmen/faser'],khk:['wirkung','wirkung/blutdruck','@salz'],
   planen:['tagesplanung','alltag','teller','tage','einstieg/wissen'],
   rezepte:['gerichte','kochbuch','klein','@rezeptwechsel','@mahlzeiten','@salz','kochen'],
-  einkaufen:['gesellschaft/budgetInputs','budget','preise','etikett','einkauf','atlas/preise'],
+  einkaufen:['gesellschaft/budgetInputs','budget','preise','einkauf','atlas/preise'],
   tauschen:['portionen','start','tausch','@tausch','@brot','@prioritaeten'],
   arbeit:['einstieg/folgen','gesellschaft','onehealth']
  };

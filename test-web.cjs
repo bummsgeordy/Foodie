@@ -97,6 +97,11 @@ for(const [id,p] of Object.entries(paths)){
  assert(!seen.has(d.title),id);seen.add(d.title);
  assert(d.querySelector('.fxSources'),id);
  assert.equal(d.querySelectorAll('script[src]').length,1,id);
+ if(id==='einstieg'){
+  const first=d.querySelector('#wissen .knowList a:first-child');
+  assert.match(first.textContent,/Praxistipp.*Nährwertangaben/);
+  assert.equal(new URL(first.getAttribute('href'),root).href,root+paths.etikett);
+ }
  const app=d.querySelector('script[src]');
  assert.equal(app.defer,true,id);
  assert.equal(new URL(app.src).pathname,new URL('foodie.js',root).pathname,id);
@@ -384,6 +389,24 @@ for(const [hash,id] of Object.entries({'#einstieg/gerichte':'einstieg','#start':
 }
 // Die Produktmenge bezieht sich auf eine Portion, auch wenn gemeinsam gekocht wird.
 go(paths.etikett,'etikett');
+const labelRoot=$('etikettenTool');
+assert.equal(new Set([...labelRoot.querySelectorAll('[id]')].map(e=>e.id)).size,labelRoot.querySelectorAll('[id]').length);
+assert.equal(labelRoot.lastElementChild.id,'etikettVergleich');
+assert.deepEqual([...labelRoot.querySelectorAll('.et-print tbody th')].map(e=>e.textContent),
+ ['Energie','Fett','davon gesättigte Fettsäuren','Kohlenhydrate','davon Zucker','Ballaststoffe','Eiweiß','Salz','Calcium']);
+assert.equal(labelRoot.querySelector('[data-et][aria-pressed=true]').textContent,'Sojadrink');
+assert.equal($('etAmount').value,'200');
+assert.match($('etResult').textContent,/5 g/);
+assert.match($('etPortion').textContent,/78\s*kcal und 6\s*g Eiweiß/);
+for(const [i,target] of ['etPortion','etDavon','etProzent','etListe'].entries()){
+ const a=labelRoot.querySelectorAll('.et-pin')[i];
+ assert.equal(a.href,root+paths.etikett+'#'+target);
+ a.click();
+ assert.equal(w.location.hash,'#'+target);
+ assert($(target).classList.contains('is-reading'));
+ assert.equal(a.getAttribute('aria-current'),'location');
+}
+labelRoot.querySelector('[data-et="0"]').click();
 input('etAmount','10');
 await Promise.resolve();
 assert.equal($('etCook').href,root+recipePaths.sesam+'#light/10');
@@ -409,7 +432,7 @@ assert.equal(guideBook.querySelector('article:not([hidden])').dataset.task,'reze
 
 const dailyTasks=[...guideBook.querySelectorAll('.dailyPaths a')];
 assert.deepEqual(dailyTasks.map(a=>a.href),[...guideBook.querySelectorAll('.subnav [data-topic]')].map(a=>a.href));
-assert.deepEqual(dailyTasks.map(a=>a.querySelector('strong').textContent),['Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']);
+assert.deepEqual(dailyTasks.map(a=>a.querySelector('strong').textContent),['Etikett prüfen','Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']);
 const compareSection=guideBook.querySelector('[data-tools="rezepte"]');
 const [variations,allRecipes]=compareSection.querySelectorAll(':scope > .tools > a');
 assert.equal(guideBook.getElementById('rezepte').textContent,'Gerichte vergleichen');
@@ -812,7 +835,7 @@ for(const [chapter,names] of Object.entries({
  ernaehrung:['Makronährstoffe','Eiweiß','Mikronährstoffe','Ernährungsformen'],
  gesundheit:['Grundlagen','Wohlbefinden','Abnehmen','Typ-2-Diabetes','Herz & Gefäße'],
  umwelt:['Klima & Fläche','Wasser','Arbeit & Tierwohl','Kosten'],
- alltag:['Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']
+ alltag:['Etikett prüfen','Mahlzeiten planen','Gerichte vergleichen','Nahrungsmittel vergleichen','Preise schätzen']
 })){
  go('#kapitel/'+chapter,'einstieg');
  const article=guide.querySelector('article:not([hidden])');
@@ -820,7 +843,7 @@ for(const [chapter,names] of Object.entries({
  assert.equal(article.querySelector('h1').textContent,title);
  if(chapter==='alltag'){
   assert(!article.querySelector('[data-tools],.recipe,.shop'));
-  assert.equal(article.querySelectorAll('.dailyPaths a').length,4);
+  assert.equal(article.querySelectorAll('.dailyPaths a').length,5);
  }else assert.deepEqual([...article.querySelectorAll('h2')].map(h=>h.textContent),names);
  const options=[...guide.querySelectorAll('.subnav [data-topic]')];
  assert.deepEqual(options.map(a=>a.querySelector('b').textContent),names);
@@ -830,6 +853,14 @@ for(const [chapter,names] of Object.entries({
   assert.equal(quick.textContent,names[i]);
   assert.equal(quick.href,link.href);
   (i%2?quick:link).click();
+  if(chapter==='alltag'&&id==='packung'){
+   assert.equal(current(),'etikett');
+   assert.equal(w.location.href,root+paths.etikett);
+   assert.equal(guide.querySelector('#trail span').textContent,names[i]);
+   assert(!guide.querySelector('#trail').textContent.includes('Preise'));
+   go('#kapitel/alltag','einstieg');
+   continue;
+  }
   assert.equal(w.location.hash,'#kapitel/'+chapter+'/'+id);
   assert.equal(guide.getElementById(id).textContent,names[i]);
   if(chapter==='alltag'){
@@ -910,7 +941,12 @@ const menu=()=>[...guide.querySelectorAll('#panel .tiles a')];
 assert.deepEqual(menu().map(a=>a.textContent),['Sitemap','Startseite','Wissen','Vergleichen','Ausprobieren · Rezepte','Tagesplan','Alle Themen und Suche','Umsetzung im Alltag','Rechner','Grafiken','Quellen']);
 const dock=guide.querySelector('#altDock');
 assert.deepEqual([...dock.children].map(a=>a.dataset.route||a.dataset.live||a.textContent),['start','wissen','vergleichen','kochbuch']);
-assert.equal(guide.querySelectorAll('#panel .tree a').length,21);
+assert.equal(guide.querySelectorAll('#panel .tree a').length,22);
+assert.equal(guide.querySelector('#panel .tree a[href$="alltag-etikett.html"]').textContent,'Etikett prüfen');
+const readingTip=guide.querySelector('.knowList a:first-of-type');
+assert.equal(readingTip.href,root+paths.etikett);
+assert.equal(readingTip.querySelector('.tipBadge').textContent,'Praxistipp');
+assert.equal(readingTip.querySelector('span:last-child').textContent,'Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?');
 for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
 for(const key of ['themen','rechner','grafiken']){
@@ -1031,6 +1067,8 @@ assert.deepEqual(new Set(mapPages.map(routeKey)),topics);
 const recipeMap=[...guide.querySelectorAll('#mapMore a')].filter(a=>a.href.startsWith(root+'rezepte/'));
 assert.deepEqual(new Set(recipeMap.map(routeKey)),new Set(dishes.map(routeKey)));
 assert.equal(guide.querySelectorAll('#mapTree details').length,17);
+assert.equal(guide.querySelector('#mapTree a[data-page="etikett"]').href,root+paths.etikett);
+assert.equal(guide.querySelectorAll('#mapTree a[data-page="etikett"]').length,1);
 menu().find(a=>a.dataset.route==='sitemap').click();
 assert.equal(guide.querySelector('article:not([hidden]) h1').textContent,'Sitemap');
 assert.equal(guide.querySelector('#panel .tiles [aria-current]').dataset.route,'sitemap');
@@ -1053,6 +1091,12 @@ for(const a of guide.querySelectorAll('footer [data-live],[data-tools] a')){
 for(const id of ['autor','quellen','atlas']){
  const link=guide.querySelector('[data-view="quellen"] [data-live="'+id+'"]');
  assert(link&&topics.has(routeKey(link)),id);
+}
+for(const wording of ['Praxistipp','Was steht auf dem Etikett?',readingTip.querySelector('span:last-child').textContent]){
+ const search=guide.querySelector('#search');
+ search.value=wording;
+ search.dispatchEvent(new w.Event('input'));
+ assert.equal(entries().filter(el=>el.href===root+paths.etikett).length,1,wording);
 }
 for(const id of ['autor','quellen']){
  const search=guide.querySelector('#search');
@@ -1865,6 +1909,9 @@ for(const a of targets){
   assert.equal(trail.at(-2).hash,topic,a.href);
   assert.equal(trail.at(-1).pathname,a.pathname,a.href);
   assert.equal(trail.at(-1).hash,'',a.href);
+ }else if(a.pathname.endsWith(paths.etikett)){
+  assert.equal(topic,'#kapitel/alltag/packung');
+  assert.equal(nav.querySelector('#trail a:last-of-type').hash,'#kapitel/alltag');
  }else if(topic)assert.equal(nav.querySelector('#trail a:last-of-type').hash,topic,a.href);
 }
 firstVisit.close();
@@ -2016,6 +2063,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · '+Object.keys(paths).length+' Seiten, '+recipeURLs.length+' eigene Rezeptadressen, 17 Unterthemen, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · '+Object.keys(paths).length+' Seiten, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

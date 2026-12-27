@@ -345,6 +345,18 @@ const gruppen={
  ],
  "alltag": [
   [
+   "packung",
+   "Etikett prüfen",
+   "Nährwerte & Zutaten",
+   [
+    [
+     "etikett",
+     "Etikett prüfen",
+     "Lies die Nährwerttabelle und die Zutatenliste. Vergleiche danach zwei Produkte für deine Portion."
+    ]
+   ]
+  ],
+  [
    "planen",
    "Mahlzeiten planen",
    "Mahlzeitenplaner & Tagesbilanz",
@@ -456,11 +468,6 @@ const gruppen={
    "Portion, Packung & Einkauf",
    [
     [
-     "etikett",
-     "Etikett prüfen",
-     "Zwei Packungen vergleichen und die Werte für deine Portion berechnen."
-    ],
-    [
      "budget",
      "Wochenbudget planen",
      "Verbrauch, ganze Packungen und Reste gegenüberstellen."
@@ -484,6 +491,8 @@ const alltagsfragen=['einstieg/wissen','Fragen aus dem Alltag','Frühstück, Eiw
 gruppen.ernaehrung[0][3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='planen')[3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='tauschen')[3].unshift(['einstieg/ausprobieren','Schneller Vergleich','Ein Gericht wählen und die Hälfte oder die ganze Zutat tauschen.']);
+// Ein eigenes Alltagsthema mit genau einem Ziel öffnet direkt die Lesehilfe.
+const direkt={'alltag/packung':'etikett'};
 const adresse=(kapitel,thema)=>'#'+kapitel+'/'+thema;
 const ziel=key=>key.startsWith('@')?'visualisierungen/'+key.slice(1):key;
 const detail=(kapitel,thema,key)=>toolURL(ziel(key),kapitel+'/'+thema);
@@ -500,5 +509,5 @@ function zeile(root,kapitel,auswahl,pfad=''){
   else a.removeAttribute('aria-current');
  }
 }
-return {gruppen,adresse,ziel,detail,zeile};
+return {gruppen,adresse,ziel,detail,zeile,direkt};
 })();

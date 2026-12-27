@@ -1,5 +1,5 @@
 <div id="compact">
-<div class="line"><a href="#start" aria-label="Foodie – Startseite">@@BOOK_foodie</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
+<div class="line" role="navigation" aria-label="Kompakte Kopfzeile"><a href="#start" aria-label="Foodie – Startseite">@@BOOK_foodie</a><a class="previous" hidden></a><a id="context" href="#start"></a><a data-live="kochbuch" id="bookList">Alle Rezepte</a><button type="button" id="bookCook">Kochmodus</button><button type="button" id="miniProof" hidden>Belege ↓</button><button type="button" aria-controls="full" aria-expanded="false" id="expand">Menü</button></div>
 <nav id="shortcuts" aria-label="Schnellnavigation"></nav></div>
 <div id="space"></div><header id="full">
 <nav id="hybridTop" aria-label="Hauptnavigation">
@@ -37,10 +37,10 @@
 
 <h2>Fragen aus dem Alltag</h2>
 <div class="knowList">
+ <a class="readingTip" data-live="etikett"><span class="tipBadge">Praxistipp</span><span>Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</span></a>
  <a data-live="bedarf">Wie viel Energie und Eiweiß brauche ich?</a>
  <a data-live="naehrstoffquellen">Woran erkenne ich gute Nährstoffquellen?</a>
  <a data-live="budget">Wie behalte ich die Kosten im Blick?</a>
- <a data-live="etikett">Was steht auf dem Etikett?</a>
 </div>
 <h2>Mehr entdecken</h2>
 <div class="knowList">
@@ -278,9 +278,10 @@
 <article data-view="alltag" hidden>
 <div class="chapterIntro">
 <h1>Umsetzung im Alltag</h1>
-<div class="dailyIntro"><p>Was schmeckt dir, wie viel Zeit hast du und was ist noch im Haus? Mit Foodie kannst du eine vertraute Mahlzeit anpassen und sehen, was sich bei Nährwerten, Kosten und Klima ändert.</p></div>
+<div class="dailyIntro"><p>Was steckt in der Packung und was passt zu deinem Tag? Lies das Etikett, plane eine Mahlzeit oder vergleiche Nährwerte, Klima und Kosten.</p></div>
 </div>
 <nav class="dailyPaths" aria-label="Aufgaben im Alltag">
+<a href="#alltag/packung" class="packGuide"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 8h18M3 13h18M3 17.5h18M15 8v14M6 5h6"/></svg></span><span><strong></strong><small>Was heißt „davon Zucker“? Lies ein Beispiel und vergleiche zwei Produkte für deine Portion.</small></span></a>
 <a href="#alltag/planen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg></span><span><strong></strong><small>Im Mahlzeitenplaner siehst du, wie dein Müsli oder ein Apfel zur Tagesbilanz beiträgt.</small></span></a>
 <a href="#alltag/rezepte"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0ZM8 21h8M8 3Q6 5 8 7m5-5q-2 2 0 4m5-2q-2 2 0 4"/></svg></span><span><strong></strong><small>Vergleiche etwa Bolognese mit Hack oder Soja und passe die Einkaufsliste an.</small></span></a>
 <a href="#alltag/tauschen"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg></span><span><strong></strong><small>Was liefern Tofu und Rinderhack bei gleicher Portion oder gleicher Eiweißmenge?</small></span></a>

@@ -1,0 +1,43 @@
+<section class="et-reading" id="etikettLesen" aria-labelledby="etReadingTitle">
+ <figure class="et-packet">
+  <h2 id="etReadingTitle">Beispiel · Sojadrink</h2>
+  <div class="et-sheet">
+   <table class="et-print" aria-label="Beispiel für die Nährwertangaben eines Sojadrinks">
+    <thead><tr><th scope="col">Durchschnittliche Nährwerte</th><th scope="col">je 100&nbsp;ml<a class="et-pin" href="#etikett/etPortion" aria-label="1 · Auf die eigene Portion umrechnen">1</a></th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Energie</th><td>{{kj}}&nbsp;kJ / {{kcal}}&nbsp;kcal</td></tr>
+     <tr><th scope="row">Fett</th><td>{{fat}}&nbsp;g</td></tr>
+     <tr class="et-sub"><th scope="row">davon gesättigte Fettsäuren</th><td>{{sat}}&nbsp;g</td></tr>
+     <tr><th scope="row">Kohlenhydrate</th><td>{{carbs}}&nbsp;g</td></tr>
+     <tr class="et-sub"><th scope="row">davon Zucker</th><td>{{sugar}}&nbsp;g<a class="et-pin" href="#etikett/etDavon" aria-label="2 · Was bedeutet davon Zucker?">2</a></td></tr>
+     <tr><th scope="row">Ballaststoffe</th><td>{{fiber}}&nbsp;g</td></tr>
+     <tr><th scope="row">Eiweiß</th><td>{{protein}}&nbsp;g</td></tr>
+     <tr><th scope="row">Salz</th><td>{{salt}}&nbsp;g</td></tr>
+     <tr><th scope="row">Calcium</th><td>{{calcium}}&nbsp;mg ({{percent}}&nbsp;%*)<a class="et-pin" href="#etikett/etProzent" aria-label="3 · Den Prozentwert einordnen">3</a></td></tr>
+    </tbody>
+   </table>
+   <div class="et-star">* Anteil am EU-Nährstoffbezugswert für Erwachsene</div>
+   <div class="et-ingredients"><b>Zutaten</b> (Auszug) · <strong>Soja</strong>basis (96,8&nbsp;%) aus Wasser und geschälten <strong>Sojabohnen</strong> (8&nbsp;%), Zucker, …<a class="et-pin" href="#etikett/etListe" aria-label="4 · Reihenfolge und Hervorhebungen in der Zutatenliste">4</a></div>
+  </div>
+  <figcaption>Beispiel nach den <a href="{{url}}">Herstellerangaben zum Alpro Sojadrink Original</a>. Die Zahlen am Rand führen zu den Erklärungen.</figcaption>
+ </figure>
+ <div class="et-notes">
+  <section id="etPortion" class="et-note">
+   <h3><span>1</span>Wie viel ist in meinem Glas?</h3>
+   <p>Für ein Glas mit 200&nbsp;ml verdoppelst du die Werte je 100&nbsp;ml. Das ergibt hier <strong>{{glassKcal}}&nbsp;kcal und {{glassProtein}}&nbsp;g Eiweiß</strong>. Die beiden Energieangaben kJ und kcal beschreiben dieselbe Energiemenge.</p>
+  </section>
+  <section id="etDavon" class="et-note">
+   <h3><span>2</span>Was heißt „davon Zucker“?</h3>
+   <p>Die {{sugar}}&nbsp;g Zucker stecken schon in den {{carbs}}&nbsp;g Kohlenhydraten. Auch die gesättigten Fettsäuren sind bereits im Fett enthalten. <a href="#etikett/etikettTabelle">Alle Tabellenzeilen erklärt</a></p>
+  </section>
+  <section id="etProzent" class="et-note">
+   <h3><span>3</span>Worauf beziehen sich die Prozente?</h3>
+   <p>Die {{calcium}}&nbsp;mg Calcium entsprechen {{percent}}&nbsp;% des EU-Bezugswerts von 800&nbsp;mg. Dein Glas liefert {{glassCalcium}}&nbsp;mg, also {{glassPercent}}&nbsp;%. Dein persönlicher Bedarf kann abweichen. <a href="#etikett/etikettReferenz">EU-Bezugswerte nachlesen</a></p>
+  </section>
+  <section id="etListe" class="et-note">
+   <h3><span>4</span>Was steht in der Zutatenliste?</h3>
+   <p>Die Zutaten stehen meist nach Gewicht bei der Herstellung geordnet, die größte Menge zuerst. Hier folgt auf die Sojabasis der Zucker. Das fett gedruckte <strong>Soja</strong> weist auf ein Allergen hin.</p>
+  </section>
+  <a class="et-return" href="#etikett/etikettLesen">↑ Zum Etikett</a>
+ </div>
+</section>

@@ -1,4 +1,6 @@
 /* Direktzugriffe auch dann, wenn nur die statische Seite zur Verfügung steht. */
+#foodieReading .homeTop:not(:target) .readEveryday:not(:target){display:none}
+#foodieReading .readEveryday{scroll-margin-top:6rem;margin-top:1.4rem}
 html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
 #foodieReading{--readingBar:calc(59px + env(safe-area-inset-bottom,0px))}
 #foodieReading footer{padding-bottom:calc(var(--readingBar) + 35px)}
@@ -27,12 +29,12 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
  font-size:.94rem;font-weight:550;line-height:1.25;text-decoration:none;padding:7px 9px;border-radius:5px;
 }
 #foodieReading #readMore a:last-child{grid-column:1/-1;justify-content:center;background:white}
-#foodieReading #readDock a[aria-current],
-#foodieReading #readMore:target + #readDock [href="#readMore"],
-#foodieReading:has([id="kapitel/alltag"]:target) #readDock [data-route="alltag"],
-#foodieReading:has([id="kapitel/rechner"]:target) #readDock [data-route="rechner"],
-#foodieReading:has([id^="kapitel/quellen"]:target) #readDock [data-route="quellen"],
-#foodieReading:has([id="kapitel/themen"]:target) #readDock [data-route="themen"]{
+/* Die Leseansicht teilt sich ein Dokument für mehrere Kapitel. Der
+   sichtbare Bereich entspricht den vier Wegen der aktiven Navigation. */
+#foodieReading:not(:has([id^="kapitel/"]:target,#wissen:target)) #readDock a[aria-current],
+#foodieReading:has(#wissen:target,[id^="kapitel/"]:target:not([id="kapitel/alltag"],[id="kapitel/vergleichen"])) #readDock [data-route="wissen"],
+#foodieReading:has([id="kapitel/vergleichen"]:target) #readDock [data-route="vergleichen"],
+#foodieReading:has([id="kapitel/alltag"]:target) #readDock [data-live="kochbuch"]{
  background:#edf6f1;color:#075546;border-color:#0a6653;
 }
 @media(max-width:890px){

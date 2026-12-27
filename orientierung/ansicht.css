@@ -121,7 +121,7 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 @media(max-width:380px){#dishes a{font-size:.8rem}}
 
 .subnav{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:4px}
-.subnav[data-kapitel="gesundheit"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.subnav:is([data-kapitel="gesundheit"],[data-kapitel="alltag"]){grid-template-columns:repeat(5,minmax(0,1fr))}
 .subnav a{text-align:center;text-decoration:none;padding:7px 2px;line-height:1.26;border-radius:7px;display:grid;align-content:center;align-self:stretch}
 .subnav b{font-size:.94rem;color:#253744;font-weight:625}
 .subnav span{font-size:.81rem;color:#52606b;margin-top:3px}
@@ -130,6 +130,9 @@ figure{padding:12px}.note{padding:12px 14px}table{font-size:clamp(.75rem,3.6vw,.
 .subnav a:focus-visible{outline-offset:-2px}
 @media(max-width:760px){
  .subnav,.subnav[data-kapitel="gesundheit"]{grid-template-columns:1fr 1fr;padding:3px 8px;gap:2px}
+ .subnav[data-kapitel="alltag"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .subnav[data-kapitel="alltag"] a{grid-column:span 2;min-height:40px}
+ .subnav[data-kapitel="alltag"] a:nth-last-child(-n+2){grid-column:span 3}
  .subnav [data-topic="grundlagen"]{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
  .subnav [data-topic="grundlagen"] span{margin-top:0}
  .subnav a{padding:4px 1px}
@@ -189,9 +192,9 @@ button{font:inherit;color:var(--green);cursor:pointer}
  #compact #shortcuts:is([data-chapter=ernaehrung],[data-chapter=umwelt],[data-chapter=alltag],[data-chapter=gesundheit]){
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
  }
- #compact #shortcuts[data-chapter=gesundheit]{grid-template-columns:repeat(6,minmax(0,1fr))}
- #shortcuts[data-chapter=gesundheit] a{grid-column:span 2}
- #shortcuts[data-chapter=gesundheit] a:nth-last-child(-n+2){grid-column:span 3}
+ #compact #shortcuts:is([data-chapter=gesundheit],[data-chapter=alltag]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ #shortcuts:is([data-chapter=gesundheit],[data-chapter=alltag]) a{grid-column:span 2}
+ #shortcuts:is([data-chapter=gesundheit],[data-chapter=alltag]) a:nth-last-child(-n+2){grid-column:span 3}
  #compact #shortcuts a{min-height:36px;text-align:center;hyphens:auto}
 }
 @media print{header,#compact,.guideBack{display:none!important}}

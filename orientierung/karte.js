@@ -41,6 +41,14 @@ function drawSiteMap(){
   col.append(head);
   for(const [id,title] of groups){
    const links=entries.filter(r=>r.topics.includes(id));
+   const direct=FoodieKapitel.direkt[chapter+'/'+id];
+   if(direct){
+    const jump=addLink(col,site(direct),title+' →');
+    jump.className='mapDirect';
+    jump.dataset.page=direct;
+    jump.dataset.from=chapter+'/'+id;
+    continue;
+   }
    const node=branch(col,title,links.length);
    node.dataset.branch=id;
    addLink(node,guideURL(chapter+'/'+id),(chapter==='alltag'?'Zur Seite „':'Zum Abschnitt „')+title+'“');

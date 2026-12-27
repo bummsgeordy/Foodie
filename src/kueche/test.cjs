@@ -134,6 +134,7 @@ for(const w of [320,390,1024]){
  await size(w,w<360?735:844);
  await go('alltag-etikett.html');
  await tap('a[href$="#etikettVergleich"]');
+ await check('#etResult',/5 g/);await tap('[data-et="0"]');
  await check('#etResult',/2,54 g/);await tap('#etTable [data-et-key=sodium]');await check('#etResult',/Natrium/);
  await tap('#etTable [data-et-key=salt]');await p.fill('#etAmount','10');await check('#etResult',/0,92 g/);
  await tap('#etCook');

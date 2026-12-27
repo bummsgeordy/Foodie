@@ -3249,11 +3249,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #etikettenTool a{color:var(--food-link);font-weight:560;text-decoration:underline;text-underline-offset:.18em}
 #etikettenTool .et-jumps{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin:0 0 12px}
 #etikettenTool .et-jumps a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem}
-#etikettenTool .et-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(22px,4vw,70px)}
-#etikettenTool .et-guide{padding-top:17px}
-#etikettenTool ol{margin:18px 0 8px;list-style-type:none;counter-reset:guide;padding:0}
-#etikettenTool ol li{position:relative;counter-increment:guide;padding-left:44px;margin:17px 0}
-#etikettenTool ol li:before{content:counter(guide);background:var(--et-highlight);color:var(--food-link);font-weight:690;border-radius:50%;width:32px;height:32px;position:absolute;left:0;top:-2px;display:grid;place-items:center}
 #etikettenTool li p{margin:4px 0}
 #etikettenTool details{border:0;border-top:1px solid var(--et-border);border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none}
 #etikettenTool summary{cursor:pointer;line-height:1.42;min-height:46px;font-weight:600;color:var(--food-link);font-size:1rem;text-align:left;padding-block:11px}
@@ -3314,14 +3309,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #etikettenTool #etikettRecht ul{padding-left:20px}
 #etikettenTool #etikettRecht li+li{margin-top:9px}
 #etikettenTool #etikettRecht .et-quiet{margin:16px 0 4px}
-@media(min-width:861px) and (max-width:1115px){
- #etikettenTool .et-tabs{grid-template-columns:1fr 1fr}
-}
 @media(max-width:860px){
- #etikettenTool .et-split{grid-template-columns:1fr;gap:8px}
- #etikettenTool .et-guide{padding-top:0}
- #etikettenTool ol li{margin:12px 0;padding-left:36px}
- #etikettenTool ol li:before{width:26px;height:26px;font-size:.89rem;top:0}
  #etikettenTool .et-cols{grid-template-columns:1fr 1fr;gap:20px}
  #etikettenTool .et-block{margin-top:20px;padding-top:16px}
 }
@@ -3353,6 +3341,87 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #etPackages output{grid-column:1/-1}
 #etikettBeispiele{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
 #etikettBeispiele button{display:block;min-height:44px;margin-top:8px}
+
+/* Druckbild und Erläuterungen bleiben getrennt. Nur die Nummern sind Links. */
+#etikettenTool{--et-blue:#265c8d;--et-sky:#edf5fb;--et-paper:#202724}
+#etikettenTool .et-top{gap:0 clamp(12px,2vw,24px)}
+#etikettenTool .et-top a:last-child{font-weight:700}
+#etikettenTool :is(.et-reading,.et-mix-grid,.et-comparison){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,52px);align-items:start}
+#etikettenTool .et-reading{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
+#etikettenTool .et-packet{margin:0;padding:clamp(14px,1.65vw,25px);background:#f4f6f3;border-radius:12px}
+#etikettenTool .et-packet h2{margin-bottom:14px}
+#etikettenTool .et-sheet{--et-gap:48px;margin-right:var(--et-gap);background:white;border:2px solid var(--et-paper);color:var(--et-paper);font:1rem/1.26 Arial,Helvetica,sans-serif;letter-spacing:normal}
+#etikettenTool .et-sheet strong{color:inherit;font-weight:bold}
+#etikettenTool .et-print{margin:0;font:inherit;line-height:inherit;overflow:visible;color:inherit}
+#etikettenTool .et-print :is(th,td){position:relative;overflow:visible;border-bottom:1px solid var(--et-paper);padding:6px 9px;vertical-align:middle;hyphens:manual}
+#etikettenTool .et-print tr>:last-child{width:40%;text-align:right;font-variant-numeric:tabular-nums}
+#etikettenTool .et-print thead th{font-weight:700;border-width:2px}
+#etikettenTool .et-print tbody th{font-weight:400}
+#etikettenTool .et-print .et-sub th{padding-left:1.55em}
+#etikettenTool .et-star{font-size:.86em;padding:6px 9px;border-bottom:1px solid var(--et-paper)}
+#etikettenTool .et-ingredients{position:relative;padding:9px;font-size:.95em}
+#etikettenTool .et-packet figcaption{margin-top:10px}
+#etikettenTool .et-pin{position:absolute;right:calc(-1 * var(--et-gap) - 3px);top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;isolation:isolate;color:white;font:700 1rem/1 Arial,sans-serif;text-decoration:none;border-radius:50%}
+#etikettenTool .et-pin::before{content:"";position:absolute;inset:7px;z-index:-1;background:var(--et-blue);border-radius:50%}
+#etikettenTool .et-pin::after{content:"";position:absolute;right:calc(100% - 8px);width:calc(var(--et-gap) - 35px);height:2px;background:var(--et-blue);top:calc(50% - 1px);z-index:-2}
+#etikettenTool .et-pin:is(:focus-visible,:hover,[aria-current])::before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--et-blue)}
+#etikettenTool .et-note{padding:16px 14px 16px 56px;position:relative;scroll-margin-top:9rem}
+#etikettenTool .et-note+.et-note{border-top:1px solid var(--et-border)}
+#etikettenTool .et-note h3{line-height:1.35;margin-bottom:.3rem}
+#etikettenTool .et-note h3 span{position:absolute;top:15px;left:12px;display:grid;place-items:center;width:30px;height:30px;font:700 1rem/1 Arial,sans-serif;border-radius:50%;background:var(--et-blue);color:white}
+#etikettenTool .et-note p{margin:0}
+#etikettenTool .et-note:is(.is-reading,:target){background:var(--et-sky);border-radius:10px}
+#etikettenTool .et-return{display:none}
+#etikettenTool .et-mix-grid{align-items:center}
+#etikettenTool .et-mixbar span{padding-block:8px}
+#etikettenTool .et-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.89rem;font-weight:600;margin:.55rem 0}
+#etikettenTool .et-legend span:before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.32em;background:#d3e6dc}
+#etikettenTool .et-legend span:nth-child(2):before{background:#f7e7c8}
+#etikettenTool .et-legend span:last-child:before{background:#ebdce7}
+#etikettenTool .et-panel{margin-top:20px}
+#etikettenTool .et-panel>p{max-width:none}
+#etikettenTool .et-panel .et-jumps{margin-top:14px;margin-bottom:0}
+#etikettenTool .et-comparison{margin:18px 0}
+#etikettenTool #etFull{min-width:0}
+@media(min-width:901px){
+ #etikettenTool #etFull{margin-top:0;padding-top:0;border-top:0}
+ #etikettenTool .et-inputs{position:sticky;top:calc(var(--bar,8rem) + 1rem)}
+ #etikettenTool .et-inputs:has(#etCustom:not([hidden])){position:static}
+}
+@media(max-width:900px){
+ #etikettenTool :is(.et-reading,.et-mix-grid,.et-comparison){grid-template-columns:minmax(0,1fr);gap:10px}
+ #etikettenTool .et-return{display:inline-flex;align-items:center;min-height:44px}
+ #etikettenTool .et-note{padding:14px 8px 14px 44px}
+ #etikettenTool .et-note h3 span{left:5px;top:13px;width:28px;height:28px}
+}
+@media(max-width:540px){
+ #etikettenTool .et-top{justify-content:space-between;gap:0 6px;margin-bottom:4px}
+ #etikettenTool .et-packet{padding:0;background:transparent}
+ #etikettenTool .et-packet h2{font-size:1.13rem;margin-bottom:9px}
+ #etikettenTool .et-sheet{--et-gap:42px;font-size:clamp(.895rem,4vw,1rem)}
+ #etikettenTool .et-print :is(th,td){padding:4px 6px}
+ #etikettenTool .et-print .et-sub th{padding-left:1.1em}
+ #etikettenTool .et-print tr>:last-child{width:39%}
+ #etikettenTool .et-ingredients{padding:7px 6px}
+ #etikettenTool .et-star{padding:5px 6px}
+ #etikettenTool .et-packet figcaption{font-size:.84rem;margin-top:8px}
+ #etikettenTool .et-panel{border-top:1px solid var(--et-border);padding-top:17px}
+}
+@media(forced-colors:active){
+ #etikettenTool .et-pin:before,#etikettenTool .et-note h3 span{border:1px solid LinkText}
+}
+
+#etikettenTool .et-inline{display:none}
+@media(max-width:900px),(max-height:550px){
+ #etikettenTool .et-inline{display:table-row;scroll-margin-block:calc(var(--bar,45px) + 60px) calc(70px + env(safe-area-inset-bottom,0px))}
+ #etikettenTool .et-inline td{background:var(--et-highlight);line-height:1.5;padding:.65rem}
+ #etikettenTool .et-inline strong{display:block}
+ #etikettenTool .et-inline a{white-space:nowrap}
+ #etikettenTool .et-inputs{position:static}
+}
+#learn .et-daily-tip{display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap;background:var(--food-sky);padding:.8rem 1rem;border-radius:10px}
+#learn .et-daily-tip b{font-size:.875rem;color:var(--food-navy)}
+#learn .et-daily-tip a{font-weight:600;color:var(--food-navy);text-decoration:underline;text-underline-offset:.2em}
 /* Dieselbe Kennzeichnung für den Autorenrichtwert in Rechner, Rezept und Tagesplan. */
 :root{--food-limit-text:#794704;--food-limit-bar:#b47717;--food-limit-track:#ede4cf;--food-author-text:#17558a;--food-author-bar:#28699e;--food-author-track:#d9e8f5;--food-author-bg:#eff6fd}
 /* Eiweiß und Energie im selben Beispiel. Beide Ergebnisse verwenden dieselben Eingaben. */
@@ -3920,6 +3989,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #contentStart #foodFamilies button:last-child{grid-column:span 3}
 }
 /* Direktzugriffe auch dann, wenn nur die statische Seite zur Verfügung steht. */
+#foodieReading .homeTop:not(:target) .readEveryday:not(:target){display:none}
+#foodieReading .readEveryday{scroll-margin-top:6rem;margin-top:1.4rem}
 html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
 #foodieReading{--readingBar:calc(59px + env(safe-area-inset-bottom,0px))}
 #foodieReading footer{padding-bottom:calc(var(--readingBar) + 35px)}
@@ -3948,12 +4019,12 @@ html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-b
  font-size:.94rem;font-weight:550;line-height:1.25;text-decoration:none;padding:7px 9px;border-radius:5px;
 }
 #foodieReading #readMore a:last-child{grid-column:1/-1;justify-content:center;background:white}
-#foodieReading #readDock a[aria-current],
-#foodieReading #readMore:target + #readDock [href="#readMore"],
-#foodieReading:has([id="kapitel/alltag"]:target) #readDock [data-route="alltag"],
-#foodieReading:has([id="kapitel/rechner"]:target) #readDock [data-route="rechner"],
-#foodieReading:has([id^="kapitel/quellen"]:target) #readDock [data-route="quellen"],
-#foodieReading:has([id="kapitel/themen"]:target) #readDock [data-route="themen"]{
+/* Die Leseansicht teilt sich ein Dokument für mehrere Kapitel. Der
+   sichtbare Bereich entspricht den vier Wegen der aktiven Navigation. */
+#foodieReading:not(:has([id^="kapitel/"]:target,#wissen:target)) #readDock a[aria-current],
+#foodieReading:has(#wissen:target,[id^="kapitel/"]:target:not([id="kapitel/alltag"],[id="kapitel/vergleichen"])) #readDock [data-route="wissen"],
+#foodieReading:has([id="kapitel/vergleichen"]:target) #readDock [data-route="vergleichen"],
+#foodieReading:has([id="kapitel/alltag"]:target) #readDock [data-live="kochbuch"]{
  background:#edf6f1;color:#075546;border-color:#0a6653;
 }
 @media(max-width:890px){

@@ -4,7 +4,8 @@
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:first-child{display:inline-flex}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) span{flex-basis:100%;padding-bottom:4px;line-height:1.2}
  #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a{min-height:30px}
- #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:last-of-type::after{display:none}
+ #full.toolPage #trail:has(a[data-short="Alltag"]:first-child) a:last-of-type:not(:only-of-type)::after{display:none}
+ #full.toolPage #trail:has(a[data-short="Alltag"]:only-of-type) span{flex:1 1 auto;padding-bottom:0}
 }
 .dailyPaths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
 .dailyPaths a{display:block;padding:18px 34px 18px 16px;position:relative;background:var(--pale);border-radius:10px;text-decoration:none;line-height:1.24}
@@ -41,6 +42,9 @@
 #mapTree h2 .symbol{display:grid;flex:none;width:36px;height:36px;color:inherit;background:#ffffffa8}
 #mapTree .symbol svg{width:22px;height:22px}
 #siteMap details{position:relative;min-width:0}
+#mapTree .mapDirect{position:relative;display:flex;align-items:center;min-height:46px;margin:9px 0 0 36px;padding:9px;background:var(--tint);color:var(--dark);border-radius:8px;font-size:.95rem;font-weight:620}
+#mapTree .mapDirect:before{content:"";position:absolute;left:-19px;top:-9px;bottom:0;width:17px;border-left:2px solid var(--stem)}
+#mapTree .mapDirect:after{content:"";position:absolute;top:50%;left:-18px;width:18px;border-top:2px solid var(--stem)}
 #mapTree details{margin-left:17px;padding:9px 0 0 17px;border-left:2px solid var(--stem)}
 #mapTree details::before{content:"";position:absolute;top:31px;left:-1px;width:18px;border-top:2px solid var(--stem)}
 #mapTree details:last-child{border-color:transparent}

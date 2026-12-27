@@ -16,9 +16,12 @@
 }
 #main .dailyPaths a::after{top:calc(50% - .6em);right:5px}
 #main .dailyPaths .symbol{display:grid;width:42px;height:42px}
-#main .dailyPaths a:nth-child(2) .symbol{background:#e4f0ef;color:#22645d}
-#main .dailyPaths a:nth-child(3) .symbol{background:#fae9df;color:#914129}
-#main .dailyPaths a:nth-child(4) .symbol{background:#faefce;color:#836015}
+#main .dailyPaths a:nth-child(3) .symbol{background:#e4f0ef;color:#22645d}
+#main .dailyPaths a:nth-child(4) .symbol{background:#fae9df;color:#914129}
+#main .dailyPaths a:nth-child(5) .symbol{background:#faefce;color:#836015}
+#main .dailyPaths a.packGuide{grid-column:1/-1;background:var(--food-sky);border:0;border-radius:10px;padding-left:12px}
+#main .dailyPaths a.packGuide .symbol{background:#fff;color:var(--food-blue)}
+#main .dailyPaths a.packGuide strong{color:var(--food-navy)}
 #main .dailyPaths strong{font-size:1.06rem}
 #main .dailyPaths small{margin-top:3px}
 #main .dailyPaths + h2{border:0;padding:0}

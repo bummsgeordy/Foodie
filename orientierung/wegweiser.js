@@ -15,7 +15,7 @@ shadow.replaceChildren(markup.content);
 const frame=document.getElementById('pageFrame');
 frame.slot='fachseiten';
 host.append(frame);
-const guideURL=key=>toolURL(key==='start'?'einstieg':'einstieg/kapitel/'+key);
+const guideURL=key=>toolURL(FoodieKapitel.direkt[key]||(key==='start'?'einstieg':'einstieg/kapitel/'+key));
 function toolURL(key,from){
  const url=urlOf('#'+key);
  if(presetOrigin('#'+key,from))setViewParam(url,'von',from);
@@ -317,6 +317,10 @@ for(const [chapter,groups] of Object.entries(gruppen)){
  else article.querySelector('.chapterIntro').after(overview);
  for(const [id,label,,items] of groups){
   // Menü, Leseposition und Abschnitt teilen sich einen Namen. Die Leitfrage bleibt darunter.
+  if(chapter==='alltag'){
+   article.querySelector('[href="#alltag/'+id+'"] strong').textContent=label;
+  }
+  if(FoodieKapitel.direkt[chapter+'/'+id])continue;
   const heading=$(id);
   if(heading.textContent.trim()){
    const question=document.createElement('p');
@@ -327,9 +331,6 @@ for(const [chapter,groups] of Object.entries(gruppen)){
   heading.textContent=label;
   const mount=shadow.querySelector('[data-tools="'+id+'"]');
   const all=katalog.toolsFor(id,items);
-  if(chapter==='alltag'){
-   article.querySelector('[href="#alltag/'+id+'"] strong').textContent=label;
-  }
   mount.innerHTML=tools(chapter,id,all);
  }
 }
@@ -529,8 +530,10 @@ function chapterPage(key){
  const keep=dish&&prev?.dataset.task==='gericht'&&!!shadow.activeElement?.closest('.switch');
  const focus=keep&&shadow.activeElement?.closest('.switch')?.id;
  const browse=katalog.views.includes(id);
- // Die vier Alltagswege sind eigenständige Ansichten. Alte Lesezeichen
+ // Die Alltagswege sind eigenständige Ansichten. Alte Lesezeichen
  // behalten ihre Adressen, auch für den Tausch in einem bestimmten Gericht.
+ const direct=FoodieKapitel.direkt[id+'/'+part];
+ if(direct){visit('#'+direct,true);return}
  const task=id==='alltag'?(dish?'gericht':gruppen.alltag.find(([g])=>g===part)?.[0]):undefined;
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id)||a.dataset.task!==task;
  // Der Standort gehört zur Seite. Den Einstiegsweg kennt „Zurück“.
@@ -661,7 +664,7 @@ function detailPage(id,part){
  showTabs(chapter||view,g);
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
- if(chapter&&id!=='kochbuch')parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
+ if(chapter&&id!=='kochbuch'&&FoodieKapitel.direkt[chapter+'/'+g]!==id)parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
  if(id==='tagesplanung')parents.splice(0,parents.length,['kochbuch','Ausprobieren',true]);
  if(id==='abnehmen'&&['brotzeit','getraenk','volumen'].includes(part))parents.push(['abnehmen/bilanz','Wochenbilanz',true]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
@@ -698,6 +701,16 @@ function detailPage(id,part){
  if(id==='etikett'&&part){
   const area=document.getElementById(part==='eigene'?'etikettVergleich':part);
   if(area&&document.getElementById('etikettenTool').contains(area)){
+   // Das Etikett bleibt beim Lesen daneben stehen. Auf schmalen Geräten
+   // springt die Nummer direkt zur passenden Erläuterung unter der Tabelle.
+   if(area.matches('.et-note')&&innerWidth>900){
+    const bounds=area.getBoundingClientRect();
+    if(bounds.top>=visible&&bounds.bottom<=innerHeight){
+     area.tabIndex=-1;
+     area.focus({preventScroll:true});
+     return true;
+    }
+   }
    reveal(area);return true;
   }
  }

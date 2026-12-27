@@ -1,87 +1,38 @@
 <div id="etikettenTool">
- <p class="et-lead">Im Laden helfen die Werte je 100&nbsp;g oder 100&nbsp;ml. Was steckt in deiner Portion?</p>
- <div class="et-jumps">
-  <a href="#etikett/etikettVergleich">Vergleichen</a>
-  <a href="#etikett/etikettPreis">Grundpreis</a>
-  <a href="#etikett/etikettBeispiele">Beispiele</a>
-  <a href="#etikett/etikettLesen">Lesehilfe</a>
+ <p class="et-lead">Vergleiche ähnliche Produkte je 100&nbsp;g oder 100&nbsp;ml. Rechne dann auf deine Portion um.</p>
+ <nav class="et-jumps et-top" aria-label="Auf dieser Seite">
+  <a href="#etikett/etMixes">Zutatenliste</a>
   <a href="#etikett/etikettTag">Tageswerte</a>
-  <a href="#etikett/etikettRecht">Regeln &amp; Quellen</a>
- </div>
- <div class="et-split">
-  <div id="etikettVergleich" class="et-panel">
-   <h2>Produkte vergleichen</h2>
-   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
-    <button type="button" data-et="0">Sojasauce</button>
-    <button type="button" data-et="1">Sojadrink</button>
-    <button type="button" data-et="2">Skyr natur</button>
-    <button type="button" data-et="3">Eigene Werte</button>
+  <a href="#etikett/etikettVergleich">Zum Vergleich ↓</a>
+ </nav>
+ <!-- Muster -->
+ <section class="et-block et-mix" id="etMixes">
+  <h2>Gleiche Zutatenliste, anderes Müsli?</h2>
+  <div class="et-mix-grid">
+   <div>
+    <p>Haferflocken, Sonnenblumenkerne, Rosinen. Die Reihenfolge ist bei beiden Müslis gleich. Trotzdem kann der Haferanteil von 70 auf 40&nbsp;% sinken.</p>
+    <p>Nur bei bestimmten Zutaten muss die Menge dabeistehen, etwa bei Erdbeeren im Erdbeerjoghurt. Zutaten unter 2&nbsp;% des Endprodukts dürfen am Ende untereinander anders sortiert sein. <a href="#etikett/etikettZutaten">Regeln und Ausnahmen</a></p>
    </div>
-   <div id="etResult" role="status" aria-atomic="true"></div>
-   <div class="et-controls">
-    <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
-    <button id="etBasis" type="button" aria-pressed="false"></button>
-   </div>
-   <div id="etCustom" hidden>
-    <div class="et-basis"><div><label for="etCustomUnit">Auf der Packung</label><select data-choice="Auf der Packung" id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></div>
-    <button type="button" id="etClear">Eingaben löschen</button></div>
-    <label for="etKey">Nährwert eingeben</label><select data-choice="Nährwert eingeben" id="etKey"></select>
-    <p id="etPrompt"></p>
-    <div id="etEntries"></div>
-    <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
-   </div>
-   <p id="etHint"></p>
-   <div id="etFollow"></div>
-   <div id="etFull">
-    <h3>Nährwerte im Vergleich</h3>
-    <p class="et-quiet" id="etTableHint">Wähle einen Nährwert in der Tabelle, um den Unterschied oben zu sehen.</p>
-    <div id="etTable"></div>
-   </div>
-   <div id="etTransfer">
-    <label for="etVariant" id="etDish"></label><select id="etVariant" data-choice="Produkt für das Rezept"></select>
-    <a id="etCook" class="et-action"></a>
-   </div>
-   <section id="etikettPreis">
-    <h3>Was kostet meine Portion?</h3>
-    <p>Vergleiche Grundpreis und Portionspreis. <a href="#etikett/etikettVergleich" id="etPackBasis"></a></p>
-    <div id="etPackages"></div>
-    <p class="et-quiet">Diese Packungspreise bleiben im Vergleich. Unter <a href="#preise">Eigene Preise eintragen</a> kannst du Grundpreise für die Foodie-Lebensmittel ändern. <a href="#budget">Ganze Packungen für eine Woche planen →</a></p>
-   </section>
-   <details id="etProof" open><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
+   <figure>
+    <div class="et-mixbar"><span style="flex:70">70</span><span style="flex:20">20</span><span style="flex:10">10</span></div>
+    <div class="et-mixbar"><span style="flex:40">40</span><span style="flex:35">35</span><span style="flex:25">25</span></div>
+    <div class="et-legend"><span>Haferflocken</span><span>Kerne</span><span>Rosinen</span></div>
+    <figcaption>Zwei Beispielmischungen in Gramm je 100&nbsp;g. Die Reihenfolge im Balken entspricht der Zutatenliste.</figcaption>
+   </figure>
   </div>
-  <div class="et-guide" id="etikettLesen">
-   <h2>So lese ich die Packung</h2>
-   <ol>
-    <li><strong>Zutaten der Reihe nach lesen</strong>
-    <p>Die größte Menge steht in der Regel zuerst. Es zählt das Gewicht bei der Herstellung. Wie viel genau enthalten ist, steht nur bei bestimmten Zutaten dabei.</p></li>
-    <li><strong>Gleiche Mengen vergleichen</strong>
-    <p>Lies bei ähnlichen Produkten die Werte je 100&nbsp;g oder je 100&nbsp;ml. Achte auf „trocken“ oder „zubereitet“. Wasser verändert die Werte je 100&nbsp;g.</p></li>
-    <li><strong>Auf die eigene Portion umrechnen</strong>
-    <p>Gebt ihr 30&nbsp;ml Sauce in die Pfanne und teilt das Gericht zu zweit, rechne mit 15&nbsp;ml pro Person.</p></li>
-   </ol>
-   <details class="et-mix" open><summary>Gleiche Zutatenliste, anderes Müsli?</summary>
-    <p>In beiden Müslis stehen Haferflocken, Sonnenblumenkerne und Rosinen in derselben Reihenfolge. Die Haferflocken könnten dabei 70 oder nur 40&nbsp;% ausmachen.</p>
-    <figure>
-     <div class="et-mixbar"><span style="flex:70">70</span><span style="flex:20">20</span><span style="flex:10">10</span></div>
-     <div class="et-mixbar"><span style="flex:40">40</span><span style="flex:35">35</span><span style="flex:25">25</span></div>
-     <figcaption>Je 100&nbsp;g von links nach rechts Haferflocken, Kerne und Rosinen in Gramm. Zwei erfundene Mischungen.</figcaption>
-    </figure>
-    <p>Bei einer hervorgehobenen Zutat wie Erdbeeren im Erdbeerjoghurt ist ihr Anteil in der Regel Pflicht. Zutaten unter 2&nbsp;% des Endprodukts dürfen am Ende untereinander anders sortiert sein. <a href="#etikett/etikettZutaten">Regeln und Ausnahmen</a></p>
-   </details>
-  </div>
- </div>
+ </section>
  <div class="et-block">
   <h2>Was die Tabelle offenlässt</h2>
   <div class="et-cols">
-   <div><h3>„Davon“ ist schon enthalten</h3><p>12&nbsp;g Kohlenhydrate, davon 5&nbsp;g Zucker, ergeben zusammen 12&nbsp;g. Der Zucker kann zum Beispiel aus Milch, Früchten oder zugesetztem Zucker stammen. Die Aufteilung steht meist nicht dabei.</p><a href="#etikett/etikettTabelle">Alle Tabellenzeilen erklärt</a></div>
-   <div><h3>Eine leere Zeile bedeutet nicht null</h3><p>Ballaststoffe, Vitamine und Mineralstoffe können fehlen, obwohl sie im Produkt stecken. Auch die Qualität von Fett und Eiweiß lässt sich nur teilweise ablesen.</p><a href="#mix">Eiweißqualität verstehen</a> · <a href="#atlas">Lebensmitteldaten</a></div>
+   <div><h3>Wie viel Zucker wurde zugesetzt?</h3><p>Ein Glas des Sojadrinks enthält 5&nbsp;g Zucker. Die Tabelle zählt natürlich vorkommenden und zugesetzten Zucker zusammen. Die Zutatenliste bestätigt den Zusatz, lässt aber die Menge offen.</p><a href="#etikett/etikettTag">Freie Zucker einordnen</a></div>
+   <div><h3>Was fehlt in der Tabelle?</h3><p>Zu den üblichen sieben Pflichtangaben kommen hier Ballaststoffe und Calcium. Fehlt eine dieser Zusatzangaben, kann der Stoff trotzdem enthalten sein. Auch die Qualität von Fett und Eiweiß lässt sich nur teilweise ablesen.</p><a href="#mix">Eiweißqualität verstehen</a> · <a href="#atlas">Lebensmitteldaten</a></div>
    <div><h3>Bei Allergien zählt die Packung</h3><p>Vorgeschriebene Allergene unter den Zutaten sind hervorgehoben. Ein fehlender Spurenhinweis schließt unbeabsichtigte Einträge nicht aus. Bei Unsicherheit hilft eine Nachfrage beim Hersteller.</p><a href="#etikett/etikettAllergene">Allergene und Spuren</a></div>
   </div>
  </div>
  <section class="et-block">
   <h2>Beispiele für den Einkauf</h2>
   <div id="etikettBeispiele"></div>
-  <div class="et-jumps"><a href="#etikett/eigene">Eigene Produkte vergleichen ↑</a><a href="#einkauf">Einkauf vorbereiten →</a></div>
+  <div class="et-jumps"><a href="#etikett/eigene">Eigene Produkte vergleichen ↓</a><a href="#einkauf">Einkauf vorbereiten →</a></div>
  </section>
  <div id="etikettTag" class="et-block">
   <h2>Was ist über den Tag sinnvoll?</h2>
@@ -100,7 +51,53 @@
   <h2>Regeln und Quellen</h2>
   <p>Für vorverpackte Lebensmittel in Deutschland gelten vor allem die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">EU-Lebensmittelinformationsverordnung (LMIV)</a> und die <a href="https://www.gesetze-im-internet.de/lmidv/">deutsche Durchführungsverordnung (LMIDV)</a>. Für manche Produkte gelten Sonderregeln, etwa für Nahrungsergänzungsmittel oder Säuglingsnahrung.</p>
   <!-- Regeln -->
-  <p class="et-quiet">Stand 19. Dezember 2026. Überprüfe beim Einkauf die konkrete Packung. Produkte, Empfehlungen und gesetzliche Vorgaben können sich ändern.</p>
-  <div class="et-jumps"><a href="#etikett/etikettVergleich">Zum Produktvergleich ↑</a><a href="#kochbuch">Rezepte mit Kochmodus →</a></div>
+  <p class="et-quiet">Stand der Hintergrundinformationen vom 19. Dezember 2026. Musteretikett geprüft am 27. Dezember 2026. Überprüfe beim Einkauf die konkrete Packung. Produkte, Empfehlungen und gesetzliche Vorgaben können sich ändern.</p>
+  <p><a href="https://multimedia.gsb.bund.de/BMLEH/LMgrafik/media/LM-KennzeichungDruckversion.pdf?__blob=publicationFile#page=4">Kennzeichnung von Lebensmitteln · Übersicht des Bundesministeriums (PDF)</a></p>
  </div>
+  <div id="etikettVergleich" class="et-panel">
+   <h2>Produkte vergleichen</h2>
+   <p>Wähle ein Beispiel oder gib die Werte von zwei Packungen ein. Achte darauf, ob die Angaben für das trockene oder das zubereitete Produkt gelten.</p>
+   <div class="et-tabs" role="group" aria-label="Beispiel oder eigene Angaben">
+    <button type="button" data-et="1">Sojadrink</button>
+    <button type="button" data-et="0">Sojasauce</button>
+    <button type="button" data-et="2">Skyr natur</button>
+    <button type="button" data-et="3">Eigene Werte</button>
+   </div>
+   <div class="et-comparison">
+   <div class="et-inputs">
+   <div id="etResult" role="status" aria-atomic="true"></div>
+   <div class="et-controls">
+    <label><span id="etUnit">Portion in ml</span><input id="etAmount" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></label>
+    <button id="etBasis" type="button" aria-pressed="false"></button>
+   </div>
+   <div id="etCustom" hidden>
+    <div class="et-basis"><div><label for="etCustomUnit">Auf der Packung</label><select data-choice="Auf der Packung" id="etCustomUnit"><option value="g">Je 100 g</option><option value="ml">Je 100 ml</option></select></div>
+    <button type="button" id="etClear">Eingaben löschen</button></div>
+    <label for="etKey">Nährwert eingeben</label><select data-choice="Nährwert eingeben" id="etKey"></select>
+    <p id="etPrompt"></p>
+    <div id="etEntries"></div>
+    <p class="et-quiet">„=“ wechselt zu „&lt;“ für Angaben wie „unter 0,5&nbsp;g“. Leere Felder bleiben offen. Die Eingaben bleiben bis zum Neuladen in diesem Tab.</p>
+   </div>
+   <p id="etHint"></p>
+   <div id="etFollow"></div>
+   </div>
+   <div id="etFull">
+    <h3>Nährwerte im Vergleich</h3>
+    <p class="et-quiet" id="etTableHint">Wähle einen Nährwert in der Tabelle, um den Unterschied für deine Portion zu sehen.</p>
+    <div id="etTable"></div>
+   </div>
+   </div>
+   <div id="etTransfer">
+    <label for="etVariant" id="etDish"></label><select id="etVariant" data-choice="Produkt für das Rezept"></select>
+    <a id="etCook" class="et-action"></a>
+   </div>
+   <section id="etikettPreis">
+    <h3>Was kostet meine Portion?</h3>
+    <p>Vergleiche den Preis je Kilo oder Liter und den Preis für deine Portion. <a href="#etikett/etikettVergleich" id="etPackBasis"></a></p>
+    <div id="etPackages"></div>
+    <p class="et-quiet">Diese Packungspreise bleiben im Vergleich. Unter <a href="#preise">Eigene Preise eintragen</a> kannst du Grundpreise für die Foodie-Lebensmittel ändern. <a href="#budget">Ganze Packungen für eine Woche planen →</a></p>
+   </section>
+   <details id="etProof" open><summary>Zutaten und Herstellerangaben</summary><div id="etLabels"></div></details>
+   <div class="et-jumps"><a href="#etikett/etikettLesen">Zum Etikett ↑</a><a href="#einstieg/kapitel/alltag">Umsetzung im Alltag →</a></div>
+  </div>
 </div>

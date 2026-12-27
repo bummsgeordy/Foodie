@@ -2,7 +2,7 @@ const {webkit,chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {html,js,css}=require('./build.cjs');
-const globalCSS=fs.readFileSync('../../foodie.css','utf8');
+const globalCSS=fs.readFileSync(__dirname+'/../../foodie.css','utf8');
 const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+globalCSS+'</style><style>'+css+'</style></head><body class="hasGuide"><div id="orientation"><div id="pageFrame"><main id="contentStart"><section id="etikett"><h1>Nährwerte und Zutaten verstehen</h1>'+html+'</section></main></div></div><script>'+js+'</script></body></html>';
 (async()=>{
  const engine=process.argv[2]||'webkit';
@@ -26,9 +26,17 @@ const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta
    await page.evaluate(()=>document.querySelectorAll('#etikettenTool details').forEach(el=>el.open=true));
    for(const idx of [0,1,2,3]){
     await page.locator('[data-et="'+idx+'"]').click();
-    const bad=await page.evaluate(()=>[...document.querySelectorAll('#etikettenTool,#etikettenTool table,#etikettenTool details,#etikettenTool div,#etikettenTool td,#etikettenTool th,#etikettenTool button')].filter(el=>!(el.closest("thead")?.getBoundingClientRect().width===1)&&el.getBoundingClientRect().width>0&&(el.scrollWidth>el.clientWidth+2||el.getBoundingClientRect().right>innerWidth+2)).map(el=>[el.id||el.className||el.innerText.slice(0,40),el.clientWidth,el.scrollWidth]));
+    const bad=await page.evaluate(()=>[...document.querySelectorAll('#etikettenTool,#etikettenTool table,#etikettenTool details,#etikettenTool div,#etikettenTool td,#etikettenTool th,#etikettenTool button')].filter(el=>!(el.closest("thead")?.getBoundingClientRect().width===1)&&el.getBoundingClientRect().width>0&&((!el.querySelector('.et-pin')&&el.scrollWidth>el.clientWidth+2)||el.getBoundingClientRect().right>innerWidth+2)).map(el=>[el.id||el.className||el.innerText.slice(0,40),el.clientWidth,el.scrollWidth]));
     assert.deepEqual(bad,[],w+' '+idx+' '+JSON.stringify(bad));
-    assert(await page.evaluate(()=>innerWidth===document.documentElement.scrollWidth));
+    // Die vier Nummern ragen bewusst über den Papierrand hinaus, bleiben aber
+    // inklusive der ganzen Touchfläche innerhalb der Abbildung.
+    assert(await page.evaluate(()=>{
+     const frame=document.querySelector('.et-packet').getBoundingClientRect();
+     const pins=[...document.querySelectorAll('.et-pin')].map(a=>a.getBoundingClientRect());
+     return pins.length===4&&pins.every((b,i)=>b.right<=frame.right+2&&b.left>=frame.left&&b.width>=44&&b.height>=44&&(!i||b.top>=pins[i-1].bottom))
+       &&[...document.querySelectorAll('.et-sheet *')].every(e=>e.getBoundingClientRect().right<=frame.right+2)
+       &&innerWidth===document.documentElement.scrollWidth;
+    }),w+' Etikett mit Verweisen');
    }
   }
   for(const w of [320,390,1280]){
@@ -38,13 +46,27 @@ const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta
    await page.locator('#etikettVergleich').evaluate(el=>el.scrollIntoView());
    await shot(w+'-tool');
    assert(await visible('#etTable [data-et-key=salt]'));assert(await visible('#etLabels'));assert(await visible('.et-mix figure'));
+   await check('#etResult',/5 g/);assert.equal(await page.inputValue('#etAmount'),'200');
+   const row=page.locator('[data-et-key=calcium]');
+   await row.evaluate(el=>el.scrollIntoView({block:'center'}));
+   await row.tap();
+   await check('#etResult',/240 mg/);
+   if(w<900){
+    const detail=page.locator('#etTable .et-inline');
+    assert(await detail.isVisible());
+    await check('#etTable .et-inline',/Calcium/);
+    const box=await detail.boundingBox();
+    assert(box.y>0&&box.y+box.height<=page.viewportSize().height,w+' · Zeilenhinweis bleibt im Bild');
+   }
+   await tap('[data-et="0"]');
    await check('#etResult',/2,54 g/);await check('#etResult',/1,38 g/);await check('#etResult',/1,16 g/);
    await check('#etFollow',/1\.014 mg/);assert.equal(await link(),'#kochbuch/sesam/light/15');
    await tap('#etBasis');await check('#etResult',/16,9 g/);assert(!(await visible('#etTransfer')));
    await page.fill('#etAmount','10,5');assert.equal(await link(),'#kochbuch/sesam/light/10.5');
    await page.selectOption('#etVariant','0');assert.equal(await link(),'#kochbuch/sesam/soy/10.5');
    await page.fill('#etAmount','-3');assert(!(await visible('#etTransfer')));
-   await tap('[data-et="1"]');await check('#etResult',/5 g/);await tap('[data-et-key=calcium]');await check('#etResult',/240 mg/);assert.equal(await link(),'#kochbuch/hafer/plain/200');
+   await tap('[data-et="1"]');await check('#etResult',/240 mg/);
+   await tap('[data-et-key=sugar]');await check('#etResult',/5 g/);assert.equal(await link(),'#kochbuch/hafer/plain/200');
    await tap('[data-et="2"]');await check('#etResult',/6,4 g/);assert.equal(await link(),'#kochbuch/snack/cream/200');
    await tap('[data-et="3"]');await key('sodium');await page.fill('#etRaw0','320');await key('salt');await check('#etResult',/0,8 g/);
    await page.fill('#etRaw1','0,5');await tap('[data-et-less="1"]');await page.fill('#etAmount','80');await check('#etResult',/< 0,4 g/);await check('#etResult',/0,64 g/);

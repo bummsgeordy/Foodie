@@ -37,7 +37,7 @@ Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung
 
 ## Vom Etikett zum Rezept
 
-Unter [Nährwerte und Zutaten verstehen](https://foodie.engert.me/alltag-etikett.html) lassen sich zwei Packungen für dieselbe Menge vergleichen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
+Unter [Etikett prüfen](https://foodie.engert.me/alltag-etikett.html) erklären vier Hinweise an einer Nährwerttabelle, wie du Portionen, „davon Zucker“, Prozentangaben und Zutaten einordnest. Du findest die Lesehilfe direkt unter „Umsetzung im Alltag“ und als Praxistipp unter „Wissen“. Im [Produktvergleich](https://foodie.engert.me/alltag-etikett.html#etikettVergleich) kannst du zwei Packungen auf die gleiche Menge umrechnen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
 
 Über [Rezepte](https://foodie.engert.me/alltag-kochbuch.html) erreichst du 25 Gerichte mit 35 direkt verlinkbaren Grundrezepten. Die Liste ist nach Mahlzeit gruppiert. Du kannst direkt am Gericht die Eiweißquelle, den Dip, Belag oder die Füllung wählen. Das Häkchen ordnet Bild und Werte der gezeigten Variante zu. Im Rezept kannst du die Eiweißquelle direkt über dem Bild wechseln. Bild, Zutaten, Nährwerte, Zeitplan und Kochmodus passen sich an. Gerätesymbole und Filter helfen bei der Auswahl. Drei neue Hauptgerichte brauchen zum Garen nur den Airfryer. Wähle im Rezept einen der acht Nährwerte, Kosten oder Klima und vergleiche die Varianten je Portion. Du kannst einzelne Zutaten bei gleichem Gewicht tauschen oder ein anderes Rezept mit eigener Zusammensetzung öffnen.
 
