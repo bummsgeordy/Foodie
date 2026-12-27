@@ -27,7 +27,7 @@
   root.append(nav);
  };
  const plan=['tagesplanung','Meinen Tag planen'],sample=['tage','Zwei Beispieltage vergleichen'],week=['abnehmen/bilanz','Energie durch Tausch pro Woche'];
- shortcuts($('tagesplanung').querySelector('.planChoice'),[sample,week]);
+ shortcuts($('tagesplanung').querySelector('.planTips'),[sample,week]);
  shortcuts($('tage'),[plan,week]);
  shortcuts($('abnehmen').querySelector('.wdBudget'),[plan,sample]);
  shortcuts($('budgetFields').parentElement,[['visualisierungen/preis-protein','Preis pro Portion'],['visualisierungen/proteinpreis','Preis pro 10 g Eiweiß']]);

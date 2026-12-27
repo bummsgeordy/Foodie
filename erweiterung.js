@@ -68,13 +68,14 @@ const external={
  cows:['EFSA · Wohlergehen von Milchkühen (2023)','https://www.efsa.europa.eu/de/plain-language-summary/welfare-dairy-cows'],
  amr:['WHO · Antibiotikaresistenzen','https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance'],
  health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],
- ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland'],
+ ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf'],
  fr:['ADEME · AGRIBALYSE, Frankreich','https://agribalyse.ademe.fr/'],
  project:['Foodie · Belege und Rechenwege','https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md']
 };
 const renderers={},sourceList={}, intro={}, norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
 const fxLink=(id,t)=>`<a href="#${id}">${t} <span aria-hidden="true">→</span></a>`;
-const grid=(cards)=>`<div class="fxGrid">${cards.map(([h,p])=>`<article class="fxCard"><h3>${h}</h3><p>${p}</p></article>`).join('')}</div>`;
+const grid=(cards,level=3)=>`<div class="fxGrid">${cards.map(([h,p])=>`<article class="fxCard"><h${level}>${h}</h${level}><p>${p}</p></article>`).join('')}</div>`;
+const sectionGrid=cards=>grid(cards,2);
 const optsFx=(id,title,items,sel=0)=>`<label>${title}<select id="${id}">${items.map((s,i)=>`<option value="${i}" ${sel===i?'selected':''}>${s}</option>`).join('')}</select></label>`;
 const inputFx=(id,title,v,min,max,step=1)=>`<label>${title}<input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}" inputmode="${step===1?'numeric':'decimal'}" autocomplete="off"></label>`;
 const ix=id=>+$(id).value;
@@ -128,7 +129,7 @@ ${outFx('fxPlates')}
  if(diet)labels.unshift($('fxDiet').selectedOptions[0].textContent);
  $('sceneSummary').textContent=labels.length?'Filter · '+labels.join(' · '):'Ernährungsweise und Filter';
  $('sceneArt').hidden=!chosen.includes(plate[0]);
- const cards=items=>grid(items.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<strong class="fxResult">${stats(l)} · Schätzpreis</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`]));
+ const cards=items=>sectionGrid(items.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<strong class="fxResult">${stats(l)} · Schätzpreis</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`]));
  if(chosen.length){
   $('fxPlates').innerHTML=cards(chosen.slice(0,3))+(chosen.length>3?`<details open><summary>Weitere Ideen (${chosen.length-3})</summary>${cards(chosen.slice(3))}</details>`:'');
  }else{
@@ -426,7 +427,7 @@ pageFx('ersatz','Was ändert sich beim Austausch?','Vergleiche gleich schwere Po
 });
 $('fxResetPair').onclick=()=>{$('fxEqual').value=100;renderers.ersatz()};
 $('fxReplace').oninput=()=>{$('fxEqual').value=100};
-pageFx('kochen','Wie wird das richtig lecker?','Magst du es eher knusprig oder cremig? Wie du eine Zutat schneidest, garst und würzt, prägt ihren Geschmack und ihren Biss. Hier findest du Ideen für die Pfanne, für Saucen und Eintöpfe.',grid([
+pageFx('kochen','Wie wird das richtig lecker?','Magst du es eher knusprig oder cremig? Wie du eine Zutat schneidest, garst und würzt, prägt ihren Geschmack und ihren Biss. Hier findest du Ideen für die Pfanne, für Saucen und Eintöpfe.',sectionGrid([
  ['Tofu · knusprig','Festen Naturtofu trocken tupfen, grob zerreißen und mit etwas Stärke mischen. Mit wenig Öl in einer großen Pfanne anbraten. Erst zum Schluss würzen. Wird er weich? Kleinere Mengen auf einmal braten.'],
  ['Tempeh · nussig','In dünne Scheiben schneiden, nach Packungsangabe durchgaren und mit Ingwer und Limette glasieren. Bei bitterem Geschmack vor dem Braten kurz dämpfen.'],
  ['Seitan · bissfest','Gegarten Seitan quer zur Faser dünn schneiden, scharf anbraten und erst am Schluss in die Sauce geben. Zu langes Braten trocknet ihn aus. Enthält Gluten.'],
@@ -737,7 +738,7 @@ $('fxProtein').addEventListener('click',event=>{
  compare();
  visit('#vergleich');
 });
-pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann der Körper neben Fett auch Muskelmasse verlieren. Wie du deine Muskeln beanspruchst und wie viel Eiweiß du aufnimmst, spielt dabei eine Rolle.',grid([
+pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann der Körper neben Fett auch Muskelmasse verlieren. Wie du deine Muskeln beanspruchst und wie viel Eiweiß du aufnimmst, spielt dabei eine Rolle.',sectionGrid([
  ['Was kann ich heute tun?','Plane zu einer Mahlzeit eine Eiweißquelle ein, etwa Bohnen, Tofu, Joghurt oder Fisch. Überlege, wann ein Krafttraining in deine Woche passt. Fällt dir das Aufstehen vom Stuhl mit der Zeit leichter?'],
  ['Was bringt Krafttraining?','In einer <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12406911/">Übersicht randomisierter Studien</a> verloren Erwachsene mit Übergewicht oder Adipositas mit Krafttraining im Mittel weniger fettfreie Masse als mit einer Diät allein. Dazu zählen auch Muskeln. In Studien ab sechs Monaten war der Unterschied unsicher. Auf der Waage zeigte sich insgesamt kein klarer zusätzlicher Effekt.'],
  ['Was bringt mehr Eiweiß?','Eine <a href="https://pubmed.ncbi.nlm.nih.gov/43119536/">Übersicht über 33 Studien</a> mit 2.135 Menschen mit Übergewicht oder Adipositas verglich Diäten mit höherer und üblicher Eiweißzufuhr. Mit mehr Eiweiß blieben im Mittel 0,26 kg mehr fettfreie Masse erhalten (95-%-Konfidenzintervall 0,04 bis 0,48 kg). Dazu zählen auch Wasser und Organe. Wie viel Muskelkraft die einzelne Person behält, lässt sich daraus nicht ableiten.'],
@@ -745,7 +746,7 @@ pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann de
  ['Wenig Appetit unter einem GLP-1-Medikament?','Kleinere Mahlzeiten können angenehmer sein. Probiere etwa Joghurt oder eine Sojaalternative mit Haferflocken und Obst. Achte auf Flüssigkeit, Ballaststoffe und die Nährstoffvielfalt. Bei Übelkeit langsam essen und Verträglichkeit beachten.'],
  ['Wann Hilfe holen?','Anhaltendes Erbrechen, unzureichendes Trinken, Schwindel oder zunehmende Schwäche zeitnah ärztlich abklären. Bei schwerer Austrocknung oder starken anhaltenden Bauchschmerzen sofort medizinische Hilfe holen. Medikamente mit dem Behandlungsteam abstimmen.']
 ])+`<p class="fxNotice">Für alle Menschen unter GLP-1-Therapie lässt sich kein einheitliches Eiweißziel pro Kilogramm ableiten. Bei Adipositas ist auch wichtig, welches Gewicht für die Rechnung verwendet wird.</p>`,'exercise study glp espen emaGlp kidney',['beratung/kraft','Eine Frage zum Muskelerhalt vorbereiten']);
-pageFx('halten','Wie halte ich mein Gewicht?','Nach einer Gewichtsabnahme braucht der Körper oft weniger Energie. Gleichzeitig kann der Hunger zunehmen. Welche Gewohnheit würde dir auch in einer stressigen Woche helfen?',grid([
+pageFx('halten','Wie halte ich mein Gewicht?','Nach einer Gewichtsabnahme braucht der Körper oft weniger Energie. Gleichzeitig kann der Hunger zunehmen. Welche Gewohnheit würde dir auch in einer stressigen Woche helfen?',sectionGrid([
  ['Wenn der Hunger zurückkommt','Dass dir das Halten schwerfällt, sagt wenig über deine Willenskraft aus. Beobachte, nach welchen Mahlzeiten du dich angenehm satt fühlst.'],
  ['Pausen vorbereiten','Lege für zwei Arbeitstage eine sättigende Pausenmahlzeit fest. Plane auch eine Alternative, wenn der Termin länger dauert.'],
  ['Die Umgebung mitgestalten','Stell Wasser griffbereit hin und richte einen Snack auf einem Teller an. Iss in Ruhe und prüfe vor dem Nachnehmen, ob du noch Hunger hast.'],
@@ -797,7 +798,7 @@ const foodDays=[
  ['Preisbewusst',[[37914,70],[38581,200],[38147,150],[38559,20]],[[37919,80],[38575,65],[38211,100],[46102,140],[38746,10]],[[38587,300],[38557,150],[38285,150],[38746,10]],[[38110,80],[38559,20]]]
 ];
 const dayLabels=['Frühstück','Mittagessen','Abendessen','Zwischendurch'];
-const dayDesc=([name,...plates])=>`<h3>${name}</h3>`+plates.map((l,i)=>`<p><b>${dayLabels[i]}</b><br>${foodLine(l)}</p>`).join('');
+const dayDesc=([name,...plates])=>`<h2>${name}</h2>`+plates.map((l,i)=>`<p><b>${dayLabels[i]}</b><br>${foodLine(l)}</p>`).join('');
 pageFx('tage','Wie sieht ein ganzer Tag aus?','Vergleiche Energie, Nährstoffe und Kosten für je vier Mahlzeiten. Dein eigener Tagesplan bleibt unverändert.',`<div class="fxFields">${['Beispiel A','Beispiel B'].map((l,i)=>optsFx('fxDay'+i,l,foodDays.map(x=>x[0]),i)).join('')}</div>${outFx('fxDays')}<p class="fine">Wasser als Getränk. Getreide, Kartoffeln und frisches Gemüse vor dem Garen gewogen. Jeweils die aufgeführten Zutaten ohne weiteres Salz und Gewürze. Die Beispieltage liefern unterschiedlich viel Energie und sind nicht auf deinen Bedarf abgestimmt. Bei veganer Ernährung Vitamin B₁₂ supplementieren. Ein einzelner Tag zeigt keine langfristige Versorgung.</p>`,'mri dge vegan',['ersatz','Nährstoffunterschiede einordnen'],()=>{
  const days=['fxDay0','fxDay1'].map(id=>foodDays[ix(id)]),keys=['e','p','b','f','s','ca','iod','b12','cost'];
  const sums=days.map(d=>Object.fromEntries(keys.map(k=>[k,totalFx(d.slice(1).flat(),k)])));
@@ -861,7 +862,7 @@ pageFx('wirkung','Was bringt eine mediterrane Ernährung bei KHK?','Zur mediterr
 <p>Vergleiche beim Einkauf zwei Brote oder Aufstriche je 100 g und rechne auf deine Portion um. Wie sich 0,3 g weniger Salz auf einem Brot auf deinen Blutdruck auswirken, lässt sich daraus nicht berechnen.</p>
 <p>${fxLink('wirkung','Zur Studie über mediterrane Ernährung bei KHK')}</p></section>`,'cordio fatQuality salt salts dge',['visualisierungen/salz','Salz in der Mahlzeit entdecken']);
 // Jede kurze Antwort hat ihren Beleg direkt bei der Aussage.
-const evidenceGrid=cards=>grid(cards.map(([question,answer,keys])=>[question,
+const evidenceGrid=cards=>sectionGrid(cards.map(([question,answer,keys])=>[question,
  answer+'<br><small>'+keys.split(' ').map(key=>link(external[key][1],external[key][0])).join(' · ')+'</small>']));
 pageFx('fragen','Was ist dran?','Bei Ernährungstipps lohnt es sich, nach Menge, Zeitraum und Vergleich zu fragen. Hier findest du kurze Antworten zu Soja, Süßstoffen, Essenszeiten und mehr. Die Quellen stehen bei jeder Antwort.',evidenceGrid([
  ['Senkt Soja das Testosteron?','Eine Metaanalyse von 41 klinischen Studien fand bei Männern keinen statistisch belastbaren Einfluss von Soja oder Isoflavonen auf die untersuchten Testosteron- und Östrogenspiegel. Das lässt sich nicht auf jede Hormonfrage übertragen.','soya'],

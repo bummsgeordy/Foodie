@@ -75,11 +75,11 @@
   </div>
   <p class="small" id="planNotice" role="status"></p>
   <div id="planJumps" hidden>
+   <p class="small" id="planQuickTotal" aria-live="polite" hidden></p>
    <button type="button" id="planNext">Weiter planen ↑</button>
-   <button type="button" id="planToFigures">Zur Tagesbilanz ↓</button>
+   <button type="button" id="planToFigures" aria-controls="planFigures">Zur Tagesbilanz ↓</button>
   </div>
   <h2 id="planListTitle" hidden>Im Tagesplan</h2>
-  <p class="small" id="planQuickTotal" aria-live="polite" hidden></p>
   <div id="planBundle" hidden>
    <button type="button" id="planGroup" aria-controls="planSelection" aria-expanded="false">Lebensmittel zusammenfassen</button>
    <div id="planSelection" hidden>

@@ -66,6 +66,9 @@
  #main .homeIntro p{font-size:.965rem;line-height:1.4}
  #areaBar{display:block}
  #areaBar nav{margin-top:.8rem}
+ #areaBar:has(>strong){padding-top:.6rem}
+ #areaBar>strong{display:none}
+ #areaBar strong+nav{margin-top:0}
  #areaBar a{font-size:.92rem;padding:.3rem;gap:.35rem}
  .learn .doors,.knowList{grid-template-columns:1fr}
  #main .home{overflow-wrap:normal}
@@ -82,3 +85,4 @@
  #areaBar a{font-size:.84rem}
 }
 @media print{#areaBar,#ways,#altDock{display:none}}
+.moreComparisons{margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1rem}

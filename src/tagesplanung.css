@@ -54,7 +54,10 @@
 .planNeutral i{background:linear-gradient(to right,#607786 var(--planLow),#dce5e8 var(--planLow))}
 .planNeutral strong{color:#405460}
 #planRows{padding:0;margin:10px 0 0;list-style:none}
-#planJumps{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#planJumps{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 6px}
+#tagesplanung #planJumps{margin:.45rem 0 1rem;padding:0 .7rem;border:1px solid var(--food-line);border-radius:.7rem}
+#tagesplanung #planQuickTotal{flex-basis:100%;margin:0;padding:.58rem 0 .4rem;border-bottom:1px solid var(--food-line);font-variant-numeric:tabular-nums}
+#tagesplanung #planJumps button{font-size:clamp(.84rem,3.8vw,.94rem)}
 #planJumps button{border:0;padding:4px 0;background:transparent;text-decoration:underline;text-underline-offset:.2em}
 #planRows li{padding:10px 0;border-top:1px solid var(--line)}
 .planRowTitle{font-weight:590}

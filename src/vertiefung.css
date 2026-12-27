@@ -56,7 +56,7 @@
 }
 #nutrientTable.allNutrients{overflow:visible;max-height:none}
 #nutrientTable .hTitle{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:1.1rem 0 .4rem}
-#nutrientTable .hTitle h3{margin:0}
+#nutrientTable .hTitle h2{margin:0;font-size:1.13rem}
 #nutrientTable .hTitle button{min-height:44px;padding:.3rem 0;font-size:.92rem}
 #nutrientTable.allNutrients .flow{max-width:100%;overflow:auto}
 #contentStart .hJumps{gap:.25rem 1rem;margin:.5rem 0}

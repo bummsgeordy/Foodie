@@ -22,7 +22,7 @@
 .fxFields>*,.fxControls>*{flex:1 1 124px;min-width:0}
 .fxCard,.fxHighlight{padding:clamp(16px,2.4cqi,30px);background:white;border:1px solid #d8e3d9;border-radius:16px;min-width:0}
 .fxCard h3,.fxCard h2,.fxPage h3{line-height:1.23;letter-spacing:-.025em}
-.fxCard h3{color:#19543c;font-size:1.18rem}
+.fxCard :is(h2,h3){color:#19543c;font-size:1.18rem}
 .fxCard p:last-child{margin-bottom:0}
 .fxNotice{background:#edf5eb;color:#1c4833;padding:16px 20px;border-radius:12px}
 .fxResult{display:block;color:#10593e;margin-block:12px}

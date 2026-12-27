@@ -19,7 +19,7 @@
  <h3>Direkt zum Unterthema</h3>
 </dialog>
 @@APP
-<div id="areaBar" hidden></div>
+<div id="areaBar" role="region" aria-label="Bereich wechseln" hidden></div>
 <main id="main" tabindex="-1">
 
 <article data-view="wissen" class="home learn" hidden>
@@ -48,13 +48,23 @@
  <a href="#quellen">Quellen und Daten</a><a href="#vergleichen">Vergleichen</a>
  <a data-live="kochbuch">Ausprobieren</a><a href="#alltag">Umsetzung im Alltag</a>
 </div></article>
-<article data-view="vergleichen" hidden><div id="exampleFull"></div></article>
+<article data-view="vergleichen" hidden><div id="exampleFull"></div>
+<section class="moreComparisons">
+ <h2>Weitere Vergleiche</h2>
+ <div class="knowList">
+  <a data-live="ernaehrung">Nährstoffe vergleichen</a>
+  <a data-live="ersatz">Nährstoffe beim Austausch</a>
+  <a data-live="start">Nahrungsmittel finden</a>
+  <a data-live="tage">Zwei Beispieltage vergleichen</a>
+ </div>
+</section>
+</article>
 <article data-view="start" class="home">
 <section class="homeIntro" aria-labelledby="homeQuestion">
  <div>
   <h1 id="homeQuestion">Wie kann ich mich gesund ernähren <span>und die Umwelt schonen?</span></h1>
-  <p>Jede Mahlzeit versorgt dich mit Nährstoffen. Für ihre Zutaten brauchen wir Land und Wasser. Bei der Herstellung entstehen Treibhausgase.</p>
-  <p>Mit Foodie zeige ich dir, wie sich schon eine andere Zutat auf die Nährwerte und das Klima auswirken kann.</p>
+  <p>Gemüse, Vollkorn und Hülsenfrüchte sind eine <a href="#ernaehrung/formen">gute Basis für deine Ernährung</a>. Wie viel sie fürs Klima bringen, hängt auch davon ab, was sie ersetzen.</p>
+  <p>Foodie ist mein unabhängiges Hobbyprojekt. Hier siehst du, wie sich der Tausch einer Zutat auf Nährwerte, Klima und Preis auswirkt.</p>
  </div>
  <div class="fieldArt"><img src="bilder/umwelt.webp" alt="Gemüsegarten mit einem Bach zwischen den Feldern"></div>
 </section>

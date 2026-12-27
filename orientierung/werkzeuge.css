@@ -307,6 +307,8 @@ body #contentStart .hero img{border-radius:10px}
 body #contentStart :is(.pageTry,.fxNotice,.note,.tip,.homeVegan,.fxHighlight){
  background:var(--food-pale);color:var(--food-body);border:0;border-radius:10px;padding:14px;line-height:1.5
 }
+body #contentStart .fxHighlight :is(h2,p,strong){color:inherit}
+body #contentStart .fxHighlight a{color:var(--food-link);text-decoration:underline}
 body #contentStart .pageTry h2{margin:0;font-size:1.1rem}
 body #contentStart :is(select,input:not([type=range]),textarea){border-color:#c3cfd5;color:var(--food-ink);accent-color:var(--food-link)}
 body #contentStart :is(select,button,input:not([type=range])){border-radius:8px}

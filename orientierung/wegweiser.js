@@ -651,7 +651,7 @@ function detailPage(id,part){
  const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':list||(chapter==='alltag'?'alltag':id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
- markPrimary(view,id);
+ markPrimary(view,id,true);
  showTabs(chapter||view,g);
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);

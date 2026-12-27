@@ -17,7 +17,7 @@
 #contentStart :is(#aaQuick,#swapBrief,#ecoQuick,#heatExample,#exchangeQuick,#budgetResult){margin:0 0 12px}
 #contentStart #budgetResult>div+div{margin-top:8px}
 #contentStart #budgetResult .fine{margin-bottom:0}
-#contentStart #cutStats h3{margin-top:0}
+#contentStart #cutStats h2{margin-top:0;font-size:1.13rem}
 #contentStart #dishPriceLine{margin-top:9px}
 #contentStart #dishFlow{margin:0}
 #contentStart #dishFlow a{display:inline-flex;align-items:center;min-height:42px}

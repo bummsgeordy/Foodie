@@ -18,7 +18,7 @@
   const group=valid&&groupOf(ids);
   const canProtein=valid&&ids.every(id=>find(id).p>0);
   const message=!valid?'Wähle zwei verschiedene Lebensmittel.':
-   !group?'Für den Portionsvergleich brauchst du zwei Nahrungsmittel derselben Gruppe. Mit eigenen Mengen kannst du beide frei wählen.':
+   !group?'„Gleiche Portion“ ist nur innerhalb einer Lebensmittelgruppe möglich. Hier kannst du beide Mengen frei wählen.':
    key==='vergleich'&&curveOn.filter(Boolean).length>2?'Die ersten beiden sichtbaren Nahrungsmittel wechseln mit.':'';
   view.hint.textContent=message+(valid&&!canProtein?' Für gleich viel Eiweiß brauchen beide Nahrungsmittel einen Eiweißwert über null.':'');
   view.hint.hidden=!view.hint.textContent;

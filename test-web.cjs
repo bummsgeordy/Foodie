@@ -134,6 +134,82 @@ function openSite(url){
  w.eval(read('foodie.js'));
  return w;
 }
+// Das Wissenskapitel und das Vergleichswerkzeug tragen intern dieselbe Kennung.
+{
+ const w=openSite(root+'#kapitel/vergleichen'),n=w.document.getElementById('orientation').shadowRoot;
+ const target=()=>n.querySelector('#altDock .way[aria-current]').textContent.trim();
+ const links=[...n.querySelectorAll('.moreComparisons a')];
+ assert.equal(links.length,4);
+ for(const a of links){
+  a.click();
+  assert.equal(target(),'Vergleichen',a.href);
+  assert.equal(w.location.pathname,new URL(a.href).pathname,a.href);
+  n.querySelector('#altDock [data-route="vergleichen"]').click();
+ }
+ n.querySelector('#altDock [data-route="wissen"]').click();
+ n.querySelector('article[data-view="wissen"] [data-route="ernaehrung"]').click();
+ assert.equal(target(),'Wissen');
+ w.close();
+}
+// Das gewählte Gericht bleibt bei der Übergabe an Lebensmittel und Rezepte erhalten.
+{
+ const visit=openSite(root+'#kapitel/vergleichen'),doc=visit.document;
+ const by=id=>doc.getElementById(id),nav=by('orientation').shadowRoot;
+ const pair=nav.querySelector('#exampleFull > div').shadowRoot;
+ const presetPairs={
+  gemuesepfanne:[38867,150,37935,150],backkartoffel:[38285,125,38240,125],
+  linsenpaprika:[38002,35,37935,35],spaghetti:[41981,110,38236,45],curry:[38867,150,37935,160]
+ };
+ for(const [id,[a,m,b,n]] of Object.entries(presetPairs)){
+  pair.querySelector('.strip [data-pair="'+id+'"]').click();
+  for(const reversed of [false,true]){
+   if(reversed)pair.querySelector('[data-reverse]').click();
+   const description=pair.querySelector('.pairText').textContent;
+   const jump=pair.querySelector('[data-food-pair]'),tab=nav.querySelector('#areaBar a:last-child');
+   assert.equal(jump.href,tab.href,id);
+   (reversed?jump:tab).click();
+   const fields=by('portionen').hidden?['swapSel0','swapM0','swapSel1','swapM1']:['portionFirst','pfMass','pfTo','pfMass'];
+   assert.deepEqual(fields.map(k=>+by(k).value),reversed?[b,n,a,m]:[a,m,b,n],id);
+   assert.equal(nav.querySelector('#areaBar a[aria-current]').href,visit.location.href);
+   nav.querySelector('#areaBar a:first-child').click();
+   assert.equal(pair.querySelector('.pairText').textContent,description);
+  }
+ }
+ const first=()=>by('kb-fromCompare').querySelector('.kbCard');
+ pair.querySelector('.strip [data-pair="gemuesepfanne"]').click();
+ // Auch die Grundvariante ohne Kennung in der Adresse ist eine echte Auswahl.
+ nav.querySelector('#altDock [data-live="kochbuch"]').click();
+ assert.equal(by('kb-firstTitle').textContent,'Dein Vergleich');
+ assert.match(first().textContent,/Gemüsepfanne mit Tofu/);
+ nav.querySelector('#altDock [data-route="vergleichen"]').click();
+ pair.querySelector('[data-reverse]').click();
+ nav.querySelector('#altDock [data-live="kochbuch"]').click();
+ assert.equal(by('kb-firstTitle').textContent,'Dein Vergleich');
+ assert.match(first().href,/eiweiss\/38867$/);
+ assert.match(first().textContent,/Hähnchen/);
+ assert.equal(by('kb-list').querySelectorAll('a.kbCard').length,25);
+ const filter=(id,val)=>{by(id).value=val;by(id).dispatchEvent(new visit.Event('input',{bubbles:true}))};
+ filter('kb-query','Haehnchen');
+ assert.match(first().textContent,/Hähnchen/);
+ filter('kb-time','20');
+ assert.match(first().textContent,/20 Min/);
+ filter('kb-time','30');
+ // Das Ingwergericht braucht mit Tofu 30 Minuten, mit Hähnchen 35.
+ assert.equal(doc.querySelectorAll('#kb-list .kbCard[data-recipe="ingwer"]').length,0);
+ assert.equal(doc.querySelectorAll('#kb-list .kbCard[data-recipe="sesam"]').length,1);
+ filter('kb-time','');
+ filter('kb-query','Tofu Hähnchen');
+ assert.equal(first(),null);
+ filter('kb-query','Tofu');
+ assert.notEqual(by('kb-firstTitle').textContent,'Dein Vergleich');
+ assert.equal(by('kb-first').hidden,false);
+ visit.close();
+ for(const params of ['41981,38236,0,45','41981,38236,110,1001','41981,41981,110,45','41981,99999,110,45']){
+  const invalid=openSite(root+paths.tausch+'#paar='+params);
+  assert.equal(invalid.foodTransfer(),undefined,params);
+  invalid.close();
+ }
+}
 const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);
 const current=()=>d.querySelector('main>section:not([hidden])').id;
 const go=(path,id,canonical=paths[id])=>{
@@ -288,7 +364,9 @@ assert.equal($('kb-list').querySelectorAll('a.kbCard').length,25);
 const dishes=[...$('kb-list').querySelectorAll('a[data-recipe]')];
 assert.equal(dishes.length,35);
 assert.deepEqual(new Set(dishes.map(a=>a.href)),new Set(recipeURLs));
-assert.equal($('kb-listHeading').textContent,'Alle 25 Gerichte');
+assert.equal($('kb-listHeading').textContent,'24 weitere Gerichte');
+assert.equal($('kb-first').querySelectorAll('a.kbCard').length,1);
+assert.equal($('kb-grid').querySelectorAll('a.kbCard').length,24);
 assert.equal(guideBook.querySelector('#context').textContent,'Rezepte');
 assert(dishes.filter(card=>card.matches('.kbCard')).every(card=>card.textContent.includes('kcal')));
 let originals=0,foodCount=0,ingredientParts=0;
@@ -444,9 +522,12 @@ planFilter('breakfast');
 assert.equal(planEl('planRecipe').options.length,3);
 planEl('planHalf').click();
 assert.match(planEl('planCount').textContent,/½ Portion/);
+assert.match(planEl('planNotice').textContent,/½ Portion.*hinzugefügt/);
+assert.equal(planEl('planQuickTotal').textContent,'Bisher · '+planEl('planKcal').textContent+' · '+planEl('planProtein').textContent+' Eiweiß');
 planFilter('meal');
 assert.equal(planEl('planRows').children.length,1);
 planEl('planRows').querySelector('.planRemove').click();
+assert.equal(planEl('planQuickTotal').textContent,'');
 planFilter('all');
 assert.equal(planEl('planRecipe').options.length,25);
 // Eine Karte je Gericht. Vorschau, Wiederholung, Mengenwechsel und Entfernen getrennt prüfen.
@@ -454,6 +535,17 @@ const groups=w.cookPlanGroups();
 assert.equal(groups.length,25);
 assert.equal(groups.flatMap(g=>g.options).length,52);
 assert.equal(new Set(groups.flatMap(g=>g.options.map(o=>o.key))).size,52);
+for(const recipe of w.cookBalance()){
+ const options=groups.flatMap(g=>g.options).filter(o=>o.id===recipe.id&&o.original);
+ assert.equal(options.length,1,recipe.title);
+ assert.equal(options[0].href,root+recipePaths[recipe.id]);
+ assert.equal(options[0].protein,recipe.protein);
+ assert.equal(options[0].kcal,recipe.kcal);
+ assert(w.addPlanRecipe(recipe.id));
+ const row=planEl('planRows').firstElementChild;
+ assert.equal(row.querySelector('a').href,options[0].href);
+ row.querySelector('.planRemove').click();
+}
 const selectDish=id=>{
  planEl('planRecipe').value=id;
  planEl('planRecipe').dispatchEvent(new w.Event('change'));
@@ -464,6 +556,7 @@ for(const group of groups){
  selectDish(group.id);
  const buttons=()=>planOptions(planEl('planBook'));
  const options=group.options;
+ if(group.id==='rotkohl')assert.equal(planEl('planOpen').href,root+recipePaths.rotkohl);
  assert.equal(buttons().length,options.length===1?0:options.length);
  planEl('planHalf').click();
  for(const [i,option] of options.entries()){
@@ -475,6 +568,7 @@ for(const group of groups){
   assert.equal(planned().querySelector('a').href,option.href);
   assert.equal(planned().querySelector('img').src,option.image);
   assert.match(planEl('planCount').textContent,/½ Portion/);
+  assert.equal(planEl('planQuickTotal').textContent,'Bisher · '+planEl('planKcal').textContent+' · '+planEl('planProtein').textContent+' Eiweiß');
   for(const key of ['kcal','protein','carbs','fat','sat','salt','sugar','fiber']){
    const value=option[key]??option[key+'Part'];
    const field=planEl('plan'+key[0].toUpperCase()+key.slice(1)).textContent;
@@ -1087,7 +1181,7 @@ for(let i=0;i<9;i++)for(let j=0;j<3;j++)for(let mask=0;mask<8;mask++){
  $('fxScene').value=i;$('fxDiet').value=j;
  for(let bit=0;bit<3;bit++)$('fxCheck'+bit).checked=!!(mask&(1<<bit));
  input('fxScene');check('fxPlates');
- const cards=Array.from($('fxPlates').querySelectorAll('.fxCard h3'));
+ const cards=Array.from($('fxPlates').querySelectorAll('.fxCard h2'));
  for(const title of cards)ideas.add(title.textContent);
  if(i===6&&(mask&3)){
   gaps++;assert.equal(cards.length,0);

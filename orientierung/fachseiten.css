@@ -30,13 +30,11 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
 #contentStart #kitchen #kb-intro{line-height:1.42}
 #contentStart #kitchen :is(#kb-query,.kbFilter button,#kb-toggle){border-radius:.55rem}
 #contentStart #kitchen #kb-direct{border-color:var(--food-line)}
-#contentStart #kitchen .kbLead{margin-top:0}
-#contentStart #kitchen #kb-skip{
- min-height:44px;padding:.4rem .8rem;margin-block:.4rem 0;
- background:var(--food-mint);color:var(--food-link);border:1px solid var(--food-edge);
- text-decoration:none;white-space:normal
+#contentStart #kitchen #kb-first #kb-skip{
+ min-height:44px;width:auto;padding:0;margin:0;
+ background:transparent;color:var(--food-link);border:0;
+ text-decoration:underline;text-underline-offset:.18em;white-space:nowrap
 }
-#contentStart #kitchen #kb-skip:is(:hover,:focus-visible){text-decoration:underline}
 .missingPage{
  margin:clamp(2rem,10vh,6rem) auto;max-width:38rem;width:90%;padding:clamp(1rem,4vw,2rem);
  background:var(--food-mint);color:var(--food-body);border:1px solid var(--food-edge);
@@ -59,7 +57,6 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
  body #contentStart input:not([type=range],[type=checkbox],[type=radio]),body #contentStart select,body #contentStart textarea{
   font-size:max(16px,1rem)
  }
- #contentStart #kitchen #kb-skip{display:block;width:100%}
  #contentStart #kitchen #kb-filters .foodChoices{gap:.32rem}
  #contentStart #kitchen #kb-filters .foodChoices button{padding-inline:.37rem}
  #kitchen #kb-intro{gap:.65rem}
@@ -94,9 +91,3 @@ body #contentStart>section h1,body #contentStart #dIntro h1,body #contentStart #
  #contentStart #tage .foodChoices{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
  #contentStart #tage .foodChoices button[data-option]{font-size:.875rem;hyphens:none;min-height:44px;padding:4px}
 }
-
-#kb-fromCompare .follow{display:flex;align-items:center;gap:.75rem;padding:.68rem;margin:0 0 1rem;background:#f4f9f6;border-radius:.85rem;border:1px solid #ccdcd5}
-#kb-fromCompare img{width:clamp(3rem,15vw,5rem);aspect-ratio:1;object-fit:cover;border-radius:.5rem}
-#kb-fromCompare strong{display:block;font-size:.96rem;line-height:1.24}
-#kb-fromCompare small{font-size:.81rem}
-#kb-fromCompare a{margin-left:auto;font-size:.9rem;min-height:44px;display:flex;align-items:center}

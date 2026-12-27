@@ -119,3 +119,4 @@ dialog .fine{padding-bottom:.5rem}
 @media(max-width:500px){.action{font-size:.875rem}.gridPart{overflow-wrap:anywhere}}
 
 dialog{padding:0 1rem 1rem}
+.foodJump{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:.18em;color:#165c48}

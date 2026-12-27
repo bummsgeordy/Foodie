@@ -3,7 +3,9 @@
 - Der [Zeitplan mit Zutaten und Pfeilen](zeitfenster.md) zeigt beim Öffnen die Energie je Portion. Beim Zurückblättern im Browser wird die zuvor gewählte Kennzahl wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ umfasst den gesamten Schritt einschließlich Wartezeit. Die Karten zeigen Anweisungen und Zutaten, soweit der Platz reicht. Die vollständige Anleitung ist in der Karte aufrufbar und zusätzlich als „Klassische Rezeptanweisung“ unter der Bilanz sichtbar.
 - [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
 
-Der Hauptpunkt „Rezepte“ führt zu 25 Gerichten mit 35 direkt verlinkbaren Grundrezepten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+Unter „Ausprobieren“ stehen Rezepte und Tagesplan nebeneinander. Das Kochbuch zeigt 25 Gerichte mit 35 direkt verlinkbaren Grundrezepten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
+
+Die Alternative aus dem Vergleich erscheint einmal vor den Filtern, sofern sie zur Auswahl passt. Sonst steht dort der erste Treffer. Die Suche prüft Zutaten und Zubereitungsdauer je Variante. Eine eigene Sortierung gilt für alle Ergebnisse einschließlich der ersten Karte. Preisänderungen in einem Rezept bleiben dort. Als gemeinsame Grundlage für Rezeptliste und Gerichtevergleich gelten die Grundpreise mit den Änderungen aus der Preisliste.
 
 ## Varianten im Kochbuch
 

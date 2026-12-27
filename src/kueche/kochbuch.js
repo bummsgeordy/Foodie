@@ -31,20 +31,20 @@ const titleOf=([id,,name])=>names[id]||name;
 const dishKey=(rec,key)=>rec.find(n=>n.key===key);
 const defaultPrice=id=>foods[id].base?rateOf(foods[id].base):foods[id].price;
 const price=id=>overrides[id]??defaultPrice(id);
-const contribution=([id,m],k)=>{
+const contribution=([id,m],k,priceFor=price)=>{
  if(m===0)return 0;
  if(k==='salt'&&foods[id].sodiumLimit)return null;
- const value=k==='price'?price(id):foods[id][k];
+ const value=k==='price'?priceFor(id):foods[id][k];
  if(!Number.isFinite(value))return null;
  if(k==='price')return value*m/1000;
  if(k==='co2')return value*m;
  return Materia.contribution(m,value);
 };
-function summarize(rows,k){
+function summarize(rows,k,priceFor=price){
  let v=0,known=0,proxy=false;
  const gaps=new Set(),limits=new Set();
  for(const row of rows){
-  const n=contribution(row,k);
+  const n=contribution(row,k,priceFor);
   if(n==null){
    gaps.add(titleOf(row));
    if(k==='salt'&&foods[row[0]].sodiumLimit)limits.add(titleOf(row));
@@ -115,12 +115,13 @@ function planGroup(base,nodes=base.nodes,withParts=false){
  const group={id:base.family||base.id,title:dishTitle(base),type:base.type,label:'Eiweißquelle',options:[]};
  function add(r,list,label,choice){
   const info=instructions(list,'',r);
-  const photo=r.photos[choice];
+  const original=choice===undefined||choice===pick(r.nodes,proteinGroup(r));
+  const photo=original?null:r.photos[choice];
   const route='#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
   group.options.push({
    ...balancePortion({...r,nodes:list,name:info.name,time:info.time}),
    ...(withParts?comparisonValues(list,r):{}),
-   key:route,label,href:urlOf(route).href,open:e=>openPlanned(e,r,list),
+   key:route,label,original,ingredientChoice:choice??null,href:urlOf(route).href,open:e=>openPlanned(e,r,list),
    image:new URL(recipePaths[r.id]+(photo?.file||r.photo.preview),homeURL).href
   });
  }
@@ -145,14 +146,16 @@ function planGroup(base,nodes=base.nodes,withParts=false){
  }
  return group;
 }
+// Einzelpreise aus dem geöffneten Rezept gelten nur dort. Der Vergleich
+// nutzt wie die Rezeptliste den Grundpreis einschließlich eigener Preislisten.
 function comparisonValues(list,r){
  const rows=list.flatMap(n=>n.add);
  const parts=rows.map(row=>{
   const food=foods[row[0]];
   return {id:String(row[0]),name:titleOf(row),amount:row[1],unit:food.unit,proxy:!!food.proxy,
-   ...Object.fromEntries(['co2','protein','fiber','kcal','fat','carbs','salt','price'].map(k=>[k==='price'?'cost':k,contribution(row,k)]))};
+   ...Object.fromEntries(['co2','protein','fiber','kcal','fat','carbs','salt','price'].map(k=>[k==='price'?'cost':k,contribution(row,k,defaultPrice)]))};
  });
- const cost=summarize(rows,'price');
+ const cost=summarize(rows,'price',defaultPrice);
  return {parts,ingredients:parts.map(p=>p.name).join(' '),tools:r.devices,carbon:summarize(rows,'co2'),
   cost:cost.incomplete?null:cost.value};
 }
@@ -164,12 +167,18 @@ $('addDay').onclick=()=>{
   const group=planGroup(dish,recipe);
   const choice=proteinGroup(dish);
   const selected=choice?choice.choices.findIndex(([id])=>id===pick(recipe,choice)):dish.variant||0;
-  copy={...group.options[selected],href:urlOf(foodLocation.hash).href,group};
+  const option=group.options[selected];
+  // Ein bloßer Wechsel der Eiweißquelle ist dieselbe Portion wie im Vergleich.
+  // Nur bei weiteren Änderungen braucht der Tagesplan eine eigene Kopie.
+  const standard=catalogVersions(dish).find(v=>v.shown===option.ingredientChoice);
+  const ingredientsOf=nodes=>JSON.stringify(nodes.map(n=>n.add));
+  const preset=!!standard&&ingredientsOf(standard.nodes)===ingredientsOf(recipe);
+  copy={...option,href:urlOf(foodLocation.hash).href,group,preset};
  }
  if(window.addPlanRecipe(dish.id,copy))window.openDayPlan();
 };
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
-const ingredients=r=>r.nodes.flatMap(n=>n.add.map(titleOf)).join(' ');
+const ingredients=nodes=>nodes.flatMap(n=>n.add.map(titleOf)).join(' ');
 const devicePaths={
  Airfryer:'M4 10V8a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2l-1 9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 10h16M10 6h4m-3 7h2v5h-2z',
  Backofen:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 6h18M7 6h.5m4 0h1m4 0h.5M7 12h10v6H7z',
@@ -184,7 +193,24 @@ const deviceIcon=name=>devicePaths[name]?`<svg viewBox="0 0 24 24" aria-hidden="
 const deviceTags=r=>`<span class="kbDevices">${r.devices.map(name=>`<span class="kbDevice">${deviceIcon(name)}${safe(name)}</span>`).join(' ')}</span>`;
 const dishTitle=r=>families[r.family]?.title||r.name;
 const proteinTitle=r=>families[r.family]?.choices[r.variant];
-const lookup=recipes.map(r=>norm([r.name,dishTitle(r),proteinTitle(r),r.keywords||'',r.type.join(' '),r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(r)].join(' ')));
+// Zutaten und Zeit müssen zur selben Variante gehören. Eine geänderte
+// Eiweißquelle kann auch die Zubereitungsdauer verändern.
+const lookup=new Map();
+function catalogVersions(r){
+ if(!lookup.has(r)){
+  const group=proteinGroup(r),initial=group&&pick(r.nodes,group);
+  const versions=(group?.choices||[[null,'']]).map(([shown,label])=>{
+   const changed=!!group&&initial!==shown;
+   const nodes=changed?withChoice(r.nodes,group,shown,r):r.nodes;
+   const info=changed?instructions(nodes,'',r):r;
+   const search=norm([info.name,r.family?dishTitle(r):'',label,proteinTitle(r),r.keywords,r.type.join(' '),
+    r.focus,r.devices.join(' '),r.devices.includes('Airfryer')?'Heißluftfritteuse Air Fryer':'',ingredients(nodes)].join(' '));
+   return {r,shown,info,nodes,changed,search};
+  });
+  lookup.set(r,versions.sort((a,b)=>a.changed-b.changed));
+ }
+ return lookup.get(r);
+}
 window.cookDirectory=recipes.map(r=>({
  id:r.id,title:r.name,time:r.time,icon:r.nodes.at(-1).icon,
  foodIds:[...new Set(r.nodes.flatMap(n=>n.add.map(([id])=>Number(foods[id].base??id))).filter(Number.isFinite))]
@@ -237,7 +263,7 @@ $('active').onclick=e=>{
 };
 // Die Grundrezepte bleiben über ihre festen Adressen erreichbar. Bei einem
 // Zutatentausch startet die Detailansicht mit derselben Auswahl wie im Plan.
-function catalogChoices(r,others){
+function catalogChoices(r,others,shown){
  const g=proteinGroup(r);
  if(!g&&!others.length)return '';
  const title=g?.title||'Eiweißquelle';
@@ -245,7 +271,7 @@ function catalogChoices(r,others){
   const desc=other?.name||dishTitle(r)+' · '+name;
   return `<a${other?` data-recipe="${other.id}"`:''} class="${current?'kbShown':''}" aria-label="${safe(desc)}${current?' · Bild und Werte dieser Variante':''}" href="${safe(urlOf('#kochbuch/'+path).href)}">${current?'<span aria-hidden="true">✓</span> ':''}${safe(name)}</a>`;
  };
- const links=g?g.choices.map(([id,text])=>choice(text,r.id+'/eiweiss/'+id,id===pick(r.nodes,g))):
+ const links=g?g.choices.map(([id,text])=>choice(text,r.id+'/eiweiss/'+id,id===shown)):
   [r,...others.map(row=>row.r)].map(item=>choice(proteinTitle(item),item.id,item===r,item!==r?item:null));
  return `<div class="kbOther" role="group" aria-label="${safe(dishTitle(r))} · ${title}"${g?' data-swap':''}><span>${title} wählen</span><div>${links.join('')}</div></div>`;
 }
@@ -261,7 +287,6 @@ function list(){
  }
  const selected=Object.entries(selections).filter(([,val])=>val);
  filterToggle.querySelector('span').textContent=selected.length?'Filter ('+selected.length+')':'Filter';
- const found=recipes.filter((r,i)=>(!max||r.time<=max)&&(!type||r.type.includes(type))&&(!device||r.devices.includes(device))&&(!focus||r.focus===focus)&&q.split(/\s+/).every(w=>lookup[i].includes(w)||proteinGroup(r)?.choices.some(([,name])=>norm(name).includes(w))));
  $('match').hidden=!q&&!selected.length;
  $('match').classList.toggle('onlyQuick',!q&&selected.length===quick.size);
  $('active').innerHTML=selected.map(([key,val])=>{
@@ -270,16 +295,29 @@ function list(){
  }).join('');
  const sort=$('sort').value;
  // Vergleichbare Grundrezepte. Preisänderungen in einem Einzelrezept bleiben dort.
- const rows=found.map(r=>{
+ const unfiltered=!sort&&!q&&!selected.length;
+ const proposal=!sort?window.comparedMeal?.():null;
+ const words=q.split(/\s+/).filter(Boolean);
+ // Beim Grundrezept steht die Eiweißquelle nicht zwingend in der Adresse.
+ const matchesProposal=x=>x.r.id===proposal?.id&&x.shown===proposal.ingredientChoice;
+ const found=[];
+ for(const r of recipes){
+  if(type&&!r.type.includes(type)||device&&!r.devices.includes(device)||focus&&r.focus!==focus)continue;
+  const matches=catalogVersions(r).filter(({info,search})=>(!max||info.time<=max)&&
+   words.every(w=>search.includes(w)||search.includes(w.replace(/([aou])e/g,'$1'))));
+  if(!matches.length)continue;
+  found.push(matches.find(matchesProposal)||matches[0]);
+ }
+ const rows=found.map(({r,shown,info,nodes,changed})=>{
   const k=['protein','salt'].includes(sort)?sort:'kcal';
-  const items=r.nodes.flatMap(n=>n.add);
+  const items=nodes.flatMap(n=>n.add);
   const sum=summarize(items,k),amounts=items.map(([id,m])=>{
    const rate=defaultPrice(id);
    return Number.isFinite(rate)?rate*m/1000:null;
   });
   const price=amounts.includes(null)?null:amounts.reduce((a,b)=>a+b,0);
-  const value=sort==='price'?price:sort==='time'?r.time:sum.incomplete?null:sum.value;
-  return {r,price,sum,k,value,items};
+  const value=sort==='price'?price:sort==='time'?info.time:sum.incomplete?null:sum.value;
+  return {r,price,sum,k,value,items,shown,info,nodes,changed};
  });
  if(sort==='name')rows.sort((a,b)=>dishTitle(a.r).localeCompare(dishTitle(b.r),'de'));
  else if(sort)rows.sort((a,b)=>{
@@ -297,28 +335,46 @@ function list(){
   groups.get(key).push(row);
  }
  const count=groups.size;
- $('listHeading').textContent=($('match').hidden?'Alle ':'')+count+(count===1?' Gericht':' Gerichte');
- $('skip').textContent=$('listHeading').textContent+' ↓';
+ $('listHeading').textContent=count>1?(count-1)+(count===2?' weiteres Gericht':' weitere Gerichte'):count?'Ein Treffer oben':'Kein Treffer';
+ $('skip').hidden=count<2;
+ $('skip').textContent=count>1?(count-1)+' weitere ↓':'';
  const cards=[...groups.values()];
  const meal=r=>type||r.type[0];
+ if(!sort)cards.sort(([a],[b])=>mealOrder(meal(a.r))-mealOrder(meal(b.r))||meal(a.r).localeCompare(meal(b.r),'de'));
+ // Der Vergleich kommt zuerst, sofern die gewählte Variante die Filter erfüllt.
+ // Eine ausdrücklich gewählte Sortierung hat immer Vorrang.
+ const slot=proposal?cards.findIndex(group=>group.some(matchesProposal)):-1;
+ const first=cards.splice(Math.max(0,slot),1)[0];
+ if(slot>=0)first.unshift(...first.splice(first.findIndex(matchesProposal),1));
  const totals=new Map();
- if(!sort){
-  cards.sort(([a],[b])=>mealOrder(meal(a.r))-mealOrder(meal(b.r))||meal(a.r).localeCompare(meal(b.r),'de'));
-  for(const [{r}] of cards)totals.set(meal(r),(totals.get(meal(r))||0)+1);
- }
- $('list').innerHTML=cards.map(([{r,sum,k,price,items},...others],i)=>{
+ if(!sort)for(const [{r}] of cards)totals.set(meal(r),(totals.get(meal(r))||0)+1);
+ function card([{r,sum,k,price,items,shown,info,changed},...others]){
   const section=meal(r);
-  const heading=totals.size>1&&(!i||section!==meal(cards[i-1][0].r))?
-   `<h3 class="kbMealHeading">${safe(section)} <small>${totals.get(section)}</small></h3>`:'';
   const energy=k==='kcal'?sum.display:summarize(items,'kcal').display;
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  const alternatives=catalogChoices(r,others);
-  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(r.name)}" href="${safe(urlOf('#kochbuch/'+r.id).href)}"><span aria-hidden="true">${dishPicture(r,true)}</span><span><small>${r.time} Min. · ${safe(section)}</small><strong>${safe(dishTitle(r))}</strong>${r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
+  const alternatives=catalogChoices(r,others,shown);
+  const route='#kochbuch/'+r.id+(changed?'/eiweiss/'+shown:'');
+  const name=changed?info.name:dishTitle(r);
+  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(info.name)}" href="${safe(urlOf(route).href)}"><span aria-hidden="true">${dishPicture(r,true,r.photos[shown]||r.photo)}</span><span><small>${info.time} Min. · ${safe(section)}</small><strong>${safe(name)}</strong>${r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
   <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
-  return heading+(alternatives?`<div class="kbSelectable${r.family?' kbFamily':''}">${main}${alternatives}</div>`:main);
- }).join('')||'<p>Für diese Kombination gibt es noch kein Rezept. Entferne einen Filter oder ändere deinen Suchbegriff.</p>';
+  return (alternatives?`<div class="kbSelectable${r.family?' kbFamily':''}">${main}${alternatives}</div>`:main);
+ }
+ $('first').hidden=!first;
+ $('firstTitle').textContent=slot>=0?'Dein Vergleich':!count?'':count===1?'Dein Treffer':unfiltered?'Zum Einstieg':'Erster Treffer';
+ const preview=$('fromCompare');
+ preview.innerHTML=first?card(first):'';
+ if(first){
+  const {r,nodes}=first[0];
+  preview.querySelector('.kbCard').onclick=e=>openPlanned(e,r,nodes);
+ }
+ $('grid').innerHTML=cards.map((group,i)=>{
+  const section=meal(group[0].r);
+  const heading=totals.size>1&&(!i||section!==meal(cards[i-1][0].r))?
+   `<h3 class="kbMealHeading">${safe(section)} <small>${totals.get(section)}</small></h3>`:'';
+  return heading+card(group);
+ }).join('')+(count?'':'<p>Entferne einen Filter oder ändere deinen Suchbegriff.</p>');
  // Eine explizit gewählte Variante darf keine frühere, anders bearbeitete
  // Fassung laden. Bereits laufende Kochvorgänge bleiben separat erhalten.
  for(const a of $('list').querySelectorAll('[data-swap] a'))a.onclick=event=>{
@@ -617,7 +673,9 @@ function markSection(){
  }
 }
 function jumpTo(part){
- window.foodReveal($(part),$('jump').offsetHeight);
+ const controls=$('valueBar');
+ const inset=part==='steps'&&getComputedStyle(controls).position==='sticky'?controls.offsetHeight:0;
+ window.foodReveal($(part==='steps'?'planTitle':part),$('jump').offsetHeight+inset);
  markSection();
 }
 for(const button of sections)button.onclick=()=>jumpTo(button.dataset.section);
@@ -713,6 +771,7 @@ function draw(){
  else structured(null);
  $('idea').textContent=original?dish.idea:'';
  $('idea').hidden=!$('idea').textContent;
+ $('clockPortion').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß';
  $('overview').textContent='Je Portion · '+current('kcal').display+' · '+current('protein').display+' Eiweiß · '+current('price').display;
  const shares=['kcal','protein'].map(k=>{
   const s=current(k),value=s.incomplete?'':ratio(s.value,dayTarget(k));
@@ -799,7 +858,7 @@ function editAmounts(key){
  <div ${item?'hidden':''}><label for="kb-where">Im Schritt</label><select id="kb-where" ${item?'':'data-choice="Im Schritt"'}>${list.map(n=>`<option value="${n.key}" ${n.key===stage.key?'selected':''}>${n.title}</option>`).join('')}</select></div>
  <label>Zutat<select id="kb-food">${Object.keys(foods).sort((a,b)=>foods[a].name.localeCompare(foods[b].name,'de')).map(id=>`<option value="${id}">${safe(foods[id].name)} (${foods[id].unit})</option>`).join('')}</select></label>
  <button type="button" id="kb-add">Zur Zutatenliste hinzufügen</button></details>
- <details id="kb-pricesHost" ${metric==='price'?'open':''}><summary>Grundpreise im Rezept anpassen</summary><p class="hint">In Euro pro kg oder Liter. Das Feld leer lassen, um die Vorgabe zu verwenden.</p><div id="kb-prices"></div></details>
+ <details id="kb-pricesHost" ${metric==='price'?'open':''}><summary>Grundpreise im Rezept anpassen</summary><p class="hint">Nur für dieses Rezept, in Euro pro kg oder Liter. Lass das Feld leer, wenn der Grundpreis gelten soll.</p><div id="kb-prices"></div></details>
  <small>Veränderte Mengen können die Garzeit und die Konsistenz beeinflussen.</small>`,'Übernehmen',()=>{
   recipe=draft;overrides=localPrices;session.transfer='';return true;
  });

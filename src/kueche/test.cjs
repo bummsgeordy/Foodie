@@ -19,7 +19,7 @@ const recipeURL=id=>new URL(recipePaths[id],root).href;
 
 await go('alltag-kochbuch.html');
 assert.equal(await p.locator('.kbCard').count(),25);
-assert.deepEqual(await p.locator('.kbMealHeading').allTextContents(),['Frühstück 3','Vorspeise 1','Hauptmahlzeit 18','Abendessen 2','Snack 1']);
+assert.deepEqual(await p.locator('.kbMealHeading').allTextContents(),['Frühstück 2','Vorspeise 1','Hauptmahlzeit 18','Abendessen 2','Snack 1']);
 assert.equal(await p.locator('#kb-list .kbShown').count(),20);
 assert.equal(await p.locator('#kb-list .kbOther a:not(.kbShown)').count(),27);
 const views=await p.locator('#kb-list a[data-recipe]').evaluateAll(all=>all.map(a=>a.href));
@@ -156,7 +156,14 @@ for(const w of [320,390,1024]){
  assert.equal(await p.locator('#kb-food').inputValue(),'37935');
  assert(await p.locator('#kb-add').isEnabled());
  await tap('#kb-add');await check('#kb-quantities',/Zutat entfernen/);await tap('#kb-quantities [data-remove]');assert(await p.locator('#kb-pricesHost').evaluate(e=>e.open));
+ const panPrice=()=>p.evaluate(()=>{
+  const option=window.cookPlanGroups(true).find(g=>g.id==='gemuesepfanne').options[0];
+  return [option.cost,option.parts.find(p=>p.id==='37935').cost];
+ });
+ const beforePrice=await panPrice(),ownPrice=await p.locator('#kb-result').innerText();
  await p.fill('[data-kbprice="37935"]','20');await check('#kb-delta',/€/);await tap('#kb-save');
+ assert.notEqual(await p.locator('#kb-result').innerText(),ownPrice);
+ assert.deepEqual(await panPrice(),beforePrice,'Eigene Rezeptpreise bleiben beim jeweiligen Rezept');
  await tap('[data-mode="co2"]');await check('#kb-result',/Teil/);await tap('#kb-try');await check('#kb-contents',/Unterschied/);await tap('#kb-cancel');
  const step=n=>'#kb-timeline [data-index="'+n+'"]';
  await tap('#kb-cook');await width('#kb-stove');await check('#kb-start',/Mit Timer starten/);await check('#kb-begin',/Ohne Timer starten/);await tap('#kb-start');
@@ -183,7 +190,7 @@ for(const w of [320,390,1024]){
  await go('alltag-kochbuch.html#burger-rind');await tap('#kb-plus');await tap('#kb-shop');assert.equal(await p.inputValue('#dishPick'),'2');assert.equal(await p.inputValue('#dishPeople'),'3');
  await tap('#dishFlow a');await check('#kb-serves',/3/);await check('#kochbuch h1',/Rind/);
  await tap('#kb-page .kbTools a');await p.fill('#kb-query','Hoisin');assert.equal(await p.locator('.kbCard').count(),1);
- await tap('#kb-clear');await check('#kb-listHeading',/Alle 25 Gerichte/);assert.equal(await p.locator('.kbCard').count(),25);
+ await tap('#kb-clear');await check('#kb-listHeading',/24 weitere Gerichte/);assert.equal(await p.locator('.kbCard').count(),25);
  console.log('Bedienung',w,'OK')
 }
 // Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
@@ -233,7 +240,11 @@ const jump=async part=>{
  const selector='#kb-jump [data-section="'+part+'"]';
  await tap(selector);
  await p.waitForSelector(selector+'[aria-current="location"]',{timeout:2400});
- const offset=await p.evaluate(part=>document.getElementById('kb-'+part).getBoundingClientRect().top-document.getElementById('kb-jump').getBoundingClientRect().bottom,part);
+ const offset=await p.evaluate(part=>{
+  const time=part==='steps';
+  return document.getElementById('kb-'+(time?'planTitle':part)).getBoundingClientRect().top-
+   document.getElementById(time?'kb-valueBar':'kb-jump').getBoundingClientRect().bottom;
+ },part);
  assert(offset>=-1&&offset<40,part+' Abstand '+offset);
 };
 await jump('classic');await tap('#kb-toPlan');await jump('basket');await tap('#kb-ingredients input');await tap('#kb-onlyOpen');

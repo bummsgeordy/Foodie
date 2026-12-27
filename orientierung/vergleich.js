@@ -101,9 +101,14 @@ function explainPair(){
  const [a,b]=twins();
  if(a===b)return 'Beide Seiten zeigen dieselbe Portion. Wähle eine andere Variante zum Vergleich.';
  if(a.g!==b.g)return 'Verglichen wird je eine Rezeptportion. Größe und Zusammensetzung beider Mahlzeiten unterscheiden sich.';
- const text={gemuesepfanne:'Nur die Eiweißquelle wechselt. Erbsen, Möhren, Brot und Öl bleiben gleich.',backkartoffel:'Kartoffel und Kichererbsen-Salsa bleiben gleich. Für den Dip wechselt nur die Basis, jeweils 125 g.',linsenpaprika:'Linsen, Gemüse und Beilagen bleiben gleich. Bei der Füllung wechseln 35 g Feta und 35 g Tofu.',spaghetti:'Bei gleicher Nudelmenge ändert sich die Zusammensetzung der Sauce. Verglichen wird jeweils die ganze Portion mit Nudeln.',curry:'Reis, Spinat und Tomaten bleiben gleich. Die Menge der Eiweißquelle hängt von der Variante ab.'};
- if(a.g.id==='gemuesepfanne')return '150 g '+esc(variant(b))+' statt 150 g '+esc(variant(a))+'. Erbsen, Möhren, Brot und Öl bleiben gleich.';
- return text[a.g.id]||'Beide Werte gelten für eine vollständige Rezeptportion. Welche Zutaten sich unterscheiden, siehst du im Rechenweg.';
+ const ingredients=ingredientPair();
+ if(ingredients){
+  const [before,after]=ingredients.map(({m})=>fmt(m,2)+' g');
+  const same={gemuesepfanne:'Erbsen, Möhren, Brot und Öl',backkartoffel:'Kartoffel und Kichererbsen-Salsa',linsenpaprika:'Linsen und Gemüse',spaghetti:'Nudeln und die übrigen Zutaten',curry:'Reis, Spinat und Tomaten'};
+  const name=(item,e)=>item.food.id==='38236'?'Sojagranulat (trocken)':item.food.id==='41981'?'Rinderhack (roh)':esc(variant(e));
+  return `${after} ${name(ingredients[1],b)} statt ${before} ${name(ingredients[0],a)}. ${same[a.g.id]||'Die übrigen Zutaten'} bleiben gleich.`;
+ }
+ return 'Verglichen wird die ganze Portion. Welche Zutaten sich ändern, siehst du im Rechenweg.';
 }
 function note(){
  const [a,b]=twins().map(e=>e.o);
@@ -153,10 +158,11 @@ function foodURL(){
  if(!items)return site('portionen');
  const ids=items.map(x=>+x.food.id);
  const group=Object.entries(portionGroups).find(([,g])=>ids.every(id=>g.ids.includes(id)));
- if(!group)return site('portionen');
- const [name,g]=group;
- const m=items[0].m===items[1].m&&g.sizes.includes(items[0].m)?items[0].m:g.m;
- return transferURL('portionen/'+name,'vergleich',[...ids,m,'werte']);
+ const [x,y]=items.map(item=>item.m);
+ if(group&&x===y&&group[1].sizes.includes(x))return transferURL('portionen/'+group[0],'vergleich',[...ids,x,'werte']);
+ // Ein Tausch kann unterschiedliche Mengen oder Lebensmittelgruppen umfassen.
+ if([x,y].every(n=>Number.isInteger(n)&&n>=1&&n<=1000))return transferURL('tausch','paar',[...ids,x,y]);
+ return site('portionen');
 }
 function footprint(){
  const items=ingredientPair();
@@ -175,11 +181,8 @@ function environment(){
  ${open('!eco','Umwelt & Gesellschaft ↗')}</div>
  <div class="land">${footprint()}</div></section>`;
 }
-function followRecipe(){
- if(!compared)return '';
- const b=twins()[1];
- return `<div class="follow">${pic(b.o.key)}<div><small>Alternative aus dem Vergleich</small><strong>${esc(short(b))}</strong></div>${open('applyMeal/'+pairIds[1],'Rezept öffnen')}</div>`;
-}
+// Das Kochbuch übernimmt die konkrete Variante im selben Tab.
+window.comparedMeal=()=>compared?twins()[1].o:null;
 function handle(d,b){
  if(d.go==='hideParts'){
   const selector='[data-expand="'+detailKey+'"]';
@@ -264,13 +267,15 @@ function rows(){
 function plateComparison(){
  const [a,b]=twins().map(e=>e.o);
  const dc=diffText(a,b,'carbon'),dp=diffText(a,b,'protein');
+ const transfer=foodURL();
  const explain=dc==='offen'?'Klima nicht direkt vergleichbar':dc.endsWith('gleich')?'Ähnliche Klimawirkung':dc.startsWith('−')?'Weniger Treibhausgase':'Mehr Treibhausgase';
  return `<section class="pickHead" tabindex="-1"><h2>Was ändert sich pro Portion?</h2>${switcher()}</section>
- <div class="pairBox"><div class="plates">${plateButtons()}<p class="pairText">${explainPair()}</p>
+ <div class="pairBox"><div class="plates">${plateButtons()}<p class="pairText">${explainPair()}${container.parentNode?.id==='exampleFull'&&!ingredientPair()?' Unter „Lebensmittel“ kannst du einzelne Zutaten frei vergleichen.':''}</p>
  <div class="readingNote" role="status"><strong>${explain}${dp.startsWith('−')?' und weniger Eiweiß':dp.startsWith('+')?' und mehr Eiweiß':dp==='offen'?'':', ähnlich viel Eiweiß'}</strong>
  <p class="meaning">Ob du mehr Eiweiß brauchst, hängt davon ab, wie viel du über den Tag bereits zu dir nimmst.</p>
  ${open('need','Meinen Bedarf einordnen '+icon('go'))}</div></div>
- <div class="detailsSide"><p class="tapHint">${icon('compare')} Wert antippen und Zutaten vergleichen</p>${rows()}<div class="key meaning"><span class="lower">− weniger</span><span class="higher">+ mehr</span> Treibhausgase</div>${note()}</div></div>`
+ <div class="detailsSide"><p class="tapHint">${icon('compare')} Wert antippen und Zutaten vergleichen</p>${rows()}${dc==='offen'?'':'<div class="key meaning"><span class="lower">− weniger</span><span class="higher">+ mehr</span> Treibhausgase</div>'}${note()}
+ ${transfer===site('portionen')?'':`<a class="foodJump" data-food-pair href="${esc(transfer)}">Die beiden Zutaten einzeln vergleichen →</a>`}</div></div>`
 }
 
 
@@ -289,23 +294,15 @@ function show(id){
   shadow.getElementById(id==='start'?'exampleStart':'exampleFull').append(container);
   render();
  }
- if(id==='kochbuch'){
-  const box=document.getElementById('kb-fromCompare');
-  box.hidden=!compared;
-  if(compared){
-   box.innerHTML=followRecipe();
-   box.querySelector('a').addEventListener('click',twins()[1].o.open);
-  }
- }
 }
 ui.addEventListener('input',e=>{
  if(e.target.id==='mealquery')$('mealResults').innerHTML=mealResults(e.target.value);
 });
 ui.addEventListener('click',e=>{
- const a=e.target.closest('a[data-recipe]');
+ const a=e.target.closest('a[data-recipe],a[data-food-pair]');
  if(a){
   if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
-   e.preventDefault();visitURL(new URL(a.href));
+   e.preventDefault();compared=true;visitURL(new URL(a.href));
   }
   return;
  }

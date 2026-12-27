@@ -179,7 +179,7 @@ main{padding-top:22px}
  #showPortionHeat{width:100%;padding-block:8px;text-align:center}
 }
 #mealNutrients{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:16px 30px;margin:17px 0}
-#mealNutrients h3{margin:0 0 8px;font-size:1.04rem}
+#mealNutrients h2{margin:0 0 8px;font-size:1.04rem}
 #mealNutrients dl{margin:0;font-size:.925rem;font-variant-numeric:tabular-nums}
 #mealNutrients dl>div{border-top:1px solid var(--line);padding:7px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
 #mealNutrients dt{overflow-wrap:anywhere}
@@ -336,8 +336,8 @@ main{padding-top:22px}
 .domainLabel select{width:auto}
 .dualPlot{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dualPlot>div{border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;min-width:0}
-.dualPlot h3{display:flex;gap:10px;align-items:baseline;margin:0 0 7px;font-size:1.14rem}
-.dualPlot h3 small{font-size:.94rem}
+.dualPlot h2{display:flex;gap:10px;align-items:baseline;margin:0 0 7px;font-size:1.14rem}
+.dualPlot h2 small{font-size:.94rem}
 .curveArea svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
 .blankPlot{min-height:180px;padding:30px 12px;color:var(--gray);background:#f8faf8;border-radius:10px}
 .curveReadings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:4px;margin-top:8px;padding:8px 0 3px;border-top:1px solid var(--line);font-size:.96rem;font-weight:660;font-variant-numeric:tabular-nums}
@@ -360,7 +360,7 @@ main{padding-top:22px}
  .domainLabel{font-size:0;gap:0}.domainLabel select{font-size:.92rem;padding-left:10px}
  .aimLabel{font-size:.87rem}#targetValue{display:block;padding:0}
  #target{grid-column:1/-1;grid-row:2}.dualPlot>div{padding:12px 12px 8px}
- .dualPlot h3{font-size:1rem}.curveCard{padding:6px 12px 10px}
+ .dualPlot h2{font-size:1rem}.curveCard{padding:6px 12px 10px}
 }
 @media(max-width:430px){.curvesBox{padding:12px 10px}.curveReadings i{margin-right:4px}.dualPlot>div{padding:9px 6px 6px}.curveReadings{font-size:clamp(.79rem,3.8vw,.94rem)}.curveChoice select{font-size:.94rem;padding-left:9px}.curvesBox .pickTop{margin-bottom:10px}}
 
@@ -1792,8 +1792,8 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div id="targetSummary" class="readAnswer" role="status"></div>
 <p class="fine">Gleich viele Gramm Eiweiß können sich im Aminosäuremuster und in der Verdaulichkeit unterscheiden. <a href="#mix">Eiweißqualität und Kombinationen →</a></p>
 <div class="dualPlot">
- <div><h3>Energie <small id="energyUnit">kcal</small></h3><div id="energy" class="curveArea"></div></div>
- <div><h3>Treibhausgase <small id="carbonUnit">g CO₂e</small></h3><div id="carbon" class="curveArea"></div></div>
+ <div><h2>Energie <small id="energyUnit">kcal</small></h2><div id="energy" class="curveArea"></div></div>
+ <div><h2>Treibhausgase <small id="carbonUnit">g CO₂e</small></h2><div id="carbon" class="curveArea"></div></div>
 </div>
 <div id="curveMessage" class="fine"></div>
 <div id="compareResult" aria-live="polite"></div>
@@ -2708,7 +2708,7 @@ function nutrientContext(keys,modal=false){
 function table(){
  const scope=$('scope').value,keys=cols[scope],pages=Math.ceil(rows.length/12);
  $('atlasContext').innerHTML=nutrientContext(keys);
- $('head').innerHTML='<tr>'+keys.map(k=>`<th scope="col" aria-sort="${sort===k?(desc?'descending':'ascending'):'none'}"><button data-sort="${k}"><span>${metrics[k][0]}<small>${metrics[k][1]}</small></span>${icon(sort===k?(desc?'down':'up'):'sort')}</button></th>`).join('')+'<th aria-label="Details"></th></tr>';
+ $('head').innerHTML='<tr>'+keys.map(k=>`<th scope="col" aria-sort="${sort===k?(desc?'descending':'ascending'):'none'}"><button data-sort="${k}"><span>${metrics[k][0]}<small>${metrics[k][1]}</small></span>${icon(sort===k?(desc?'down':'up'):'sort')}</button></th>`).join('')+'<th scope="col">Details</th></tr>';
 $('body').innerHTML=rows.slice((page-1)*12,page*12).map(f=>`<tr data-row="${f.id}">${keys.map(k=>'<td>'+(k==='n'?foodBtn(f):['p','pm','cp','cm'].includes(k)&&f[k]!=null?`<span class="pair ${isC(k)?'co':'pro'}"><span class="val">${val(f,k)}</span>${meter(f[k],maxima[k])}</span>`:val(f,k)+(k==='m'?' '+f.unit:'')+dailyPart(({bm:'b',sm:'s'})[k]||k,f[k]))+'</td>').join('')}<td>${icon('next')}</td></tr>`).join('')||`<tr><td colspan="${keys.length+1}">Keine Treffer. Ändere die Filter.</td></tr>`;
 $('pages').innerHTML=pages>1?`<button aria-label="Vorige Seite" data-step="-1" ${page===1?'disabled':''}>${icon('prev')}</button>Seite ${page} von ${pages}<button aria-label="Nächste Seite" data-step="1" ${page>=pages?'disabled':''}>${icon('next')}</button>`:'Ende der Auswahl'}
 $('head').onclick=e=>{let k=e.target.closest('button')?.dataset.sort;if(!k)return;desc=sort===k?!desc:downFirst(k);sort=k;page=1;refresh();$('head').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})};
@@ -3408,7 +3408,7 @@ function heat(){
  $('hComplete').textContent=heatExpanded?'Reduzierte Übersicht':'Alles anzeigen';
  const data=heatExpanded?list.map(f=>({...f,cost:rateOf(f.id)*(normal?f.m:100)/1000})):list;
  markup('nutrientTable',groups.map(([title,fields])=>heatExpanded?
-  `<div class="hTitle"><h3>${title}</h3><button type="button" class="link" data-filters>Zur Auswahl ↑</button></div>${nutrientContext(fields)}<div class="flow" tabindex="0" aria-label="${title}">${grid(data,fields,normal)}</div>`:grid(data,fields,normal)).join(''));
+  `<div class="hTitle"><h2>${title}</h2><button type="button" class="link" data-filters>Zur Auswahl ↑</button></div>${nutrientContext(fields)}<div class="flow" tabindex="0" aria-label="${title}">${grid(data,fields,normal)}</div>`:grid(data,fields,normal)).join(''));
  $('nutrientTable').classList?.toggle('allNutrients',heatExpanded);
  const first=heatExpanded&&group==='start'?'p':keys[0];
  const pair=list.filter(f=>f[first]!=null).slice(0,2);
@@ -3421,7 +3421,7 @@ function heat(){
  markup('heatKey',heatKey(keys)+(heatExpanded?'':nutrientContext(keys)));
  $('hJumps').hidden=!heatExpanded;
  markup('hJumps',heatExpanded?groups.map(([label],i)=>`<button type="button" class="link" data-block="${i}">${label}</button>`).join(''):'');
- choose('#hJumps [data-block]',e=>window.foodReveal($('nutrientTable').querySelectorAll('h3')[+e.currentTarget.dataset.block]),'click');
+ choose('#hJumps [data-block]',e=>window.foodReveal($('nutrientTable').querySelectorAll('.hTitle h2')[+e.currentTarget.dataset.block]),'click');
  choose('#nutrientTable [data-filters]',()=>window.foodReveal($('hComplete')),'click');
  const column=heatExpanded?-1:keys.indexOf('s');
  $('nutrientTable').scrollLeft=0;
@@ -3520,7 +3520,7 @@ window.reportMeal=valid=>{
  $('mealSafety').hidden=!meal.some(({id,m})=>[4,5,38570].includes(+id)&&+m>0);
  if(!valid){markup('mealNutrients','');markup('mealAA','');return}
  const fs=meal.map(({id,m})=>({...find(id),m:+m}));
- markup('mealNutrients',extraGroups.map(([name,keys])=>`<div><h3>${name}</h3><dl>${keys.map(k=>nutrientLine(fs,k)).join('')}</dl></div>`).join(''));
+ markup('mealNutrients',extraGroups.map(([name,keys])=>`<div><h2>${name}</h2><dl>${keys.map(k=>nutrientLine(fs,k)).join('')}</dl></div>`).join(''));
  markup('mealAA',mealProfile(fs))
 };
 window.reportMeal(meal.length>0);
@@ -3611,7 +3611,7 @@ function swap(){
  <dl class="changes"><dt>Preis</dt><dd>${tradeChange(cost*year,'€',2)}</dd>
  <dt>Klima</dt><dd>${c==null?'offen':climateChange(c*year/1000,'kg CO₂e')}</dd></dl>
  <small>${note}</small></div>`:'Bitte wähle eine ganze Zahl von 1 bis 21.');
- const table=ks=>`<div class="flow"><table class="swapT"><thead><tr><th>Pro Tausch</th><th>Bisher</th><th>Neu</th><th>Differenz</th></tr></thead><tbody>${ks.map(k=>`<tr><th scope="row">${specs[k][0]}<small>${specs[k][1]}</small></th><td>${value(fr&&(k==='c'||k==='water')?{...a,proxy:''}:a,k,a.m,false)}${dailyPart(k,calc(a,k))}</td><td>${value(fr&&(k==='c'||k==='water')?{...b,proxy:''}:b,k,b.m,false)}${dailyPart(k,calc(b,k))}</td><td><b>${k==='c'&&!fr&&c!=null&&Math.abs(c)>1e-10?'≈ '+(c>0?'+':'−')+climateNumber.format(Math.abs(c)):sign(diff(a,b,k),k)}</b></td></tr>`).join('')}</tbody></table></div>`;
+ const table=ks=>`<div class="flow" tabindex="0" role="region" aria-label="${ks.includes('p')?'Nährwerte, Klima und Preis pro Tausch':'Weitere Umweltwerte pro Tausch'}"><table class="swapT"><thead><tr><th>Pro Tausch</th><th>Bisher</th><th>Neu</th><th>Differenz</th></tr></thead><tbody>${ks.map(k=>`<tr><th scope="row">${specs[k][0]}<small>${specs[k][1]}</small></th><td>${value(fr&&(k==='c'||k==='water')?{...a,proxy:''}:a,k,a.m,false)}${dailyPart(k,calc(a,k))}</td><td>${value(fr&&(k==='c'||k==='water')?{...b,proxy:''}:b,k,b.m,false)}${dailyPart(k,calc(b,k))}</td><td><b>${k==='c'&&!fr&&c!=null&&Math.abs(c)>1e-10?'≈ '+(c>0?'+':'−')+climateNumber.format(Math.abs(c)):sign(diff(a,b,k),k)}</b></td></tr>`).join('')}</tbody></table></div>`;
  markup('swapTable',`<h2>Werte pro Tausch</h2>
  <p class="fine">${chip(a,short(a)+' · '+qty(a),a.m,fr)} → ${chip(b,short(b)+' · '+qty(b),b.m,fr)} · Neu minus bisher${[a,b].some(f=>[4,5,38570].includes(f.id))?' · Bei G6PD-Mangel Ackerbohnen meiden.':''}</p>
  ${dayKey()}${table(['p','e','c','cost','s','f','b','ca'])}<p class="fine"><a href="#preise">Schätzpreise und eigene Eingaben</a></p>`);
@@ -4164,7 +4164,7 @@ function cutDraw(){
  <p class="fine">${c.advice} ${c.ids.length>1?'100 g gegart und 100 g roh sind unterschiedliche Mengen Ausgangsware. Beim <a href="https://www.ars.usda.gov/ARSUserFiles/80400525/Data/retn/USDA_CookingYields_MeatPoultry02.pdf#page=5">Garen von Fleisch</a> können Wasser und Fett verloren gehen. Die Werte stammen aus getrennten BLS-Einträgen. Pfanne und Ofen sind ohne zusätzliches Fett gerechnet.':'Die Angaben beziehen sich auf das verzehrfertige Produkt.'}</p>`);
  markup('cutLinks','');
  if(m==null||m<1||m>5000){markup('cutStats','<p class="warn">Bitte 1 bis 5.000 g eingeben.</p>');return}
- markup('cutStats',`<h3>${chip(f,f.n,m)} · ${F(m,Number.isInteger(m)?0:1)} g</h3><div class="summary">${['p','e','fat','f','s','fe','b12','zn','b'].map(k=>`<div><small>${specs[k][0]}</small><b>${value(f,k,m)}</b></div>`).join('')}</div>
+ markup('cutStats',`<h2>${chip(f,f.n,m)} · ${F(m,Number.isInteger(m)?0:1)} g</h2><div class="summary">${['p','e','fat','f','s','fe','b12','zn','b'].map(k=>`<div><small>${specs[k][0]}</small><b>${value(f,k,m)}</b></div>`).join('')}</div>
  <p>Je 100 kcal · <b>${F(f.d)} g Protein</b> · ${link(src(f),'BLS '+f.code)}</p>
  <p class="fine"><a href="#einstieg/kapitel/ernaehrung/mikro">Wie viel Eisen nimmt der Körper auf?</a></p>
  ${cooked?`<div class="weigh"><label>Rohgewicht (g)<input id="beforeCook" type="number" step="any" min="1" max="10000" inputmode="decimal" placeholder="gewogen"></label><div id="weightResult" aria-live="polite"></div></div>`:'<div id="weightResult"></div>'}`);
@@ -4492,6 +4492,12 @@ window.foodTransfer=()=>{
  const mode=id==='portionen'?parts.pop():null;
  if(!read(parts))return;
  const [a,b,m]=parts.map(Number);
+ // Ein Rezeptpaar enthält beide Mengen. Alte Links mit gemeinsamer Portion bleiben gültig.
+ if(id==='tausch'&&parts.length===4){
+  const n=Number(parts[3]);
+  if(a!==b&&[a,b].every(i=>foods.some(f=>f.id===i))&&[m,n].every(x=>x>=1&&x<=1000))return {key,values:[a,b,m,n]};
+  return;
+ }
  const g=id==='portionen'?portionGroups[group]:Object.values(portionGroups).find(t=>t.ids.includes(a));
  if(!g?.ids?.includes(a)||!g.ids.includes(b)||a===b)return;
  if(id==='vergleich'){
@@ -4507,7 +4513,7 @@ function applyTransfer(id){
  if(!transfer)return;
  const [a,b,m,mode]=transfer.values;
  if(id==='mix')loadPair('aa',...transfer.values,false);
- else if(id==='tausch')loadPair('swap',a,m,b,m,false);
+ else if(id==='tausch')loadPair('swap',a,m,b,mode??m,false);
  else if(id==='portionen'){
   $('portionFirst').value=a;$('pfTo').value=b;$('pfMass').value=m;
   pfFull=true;pfEco=mode==='umwelt';pfSort=pfEco?'carbon':'protein';pfDirection=pfEco?1:-1;
@@ -5892,7 +5898,7 @@ window.pageReady=id=>{
   // Verweise aus den Lebenssituationen springen in die vollständige Tabelle.
   if(!window.foodReturn&&Object.hasOwn(hSets,topic)){
    const block=allGroups.findIndex(([,keys])=>keys===hSets[topic][1]);
-   if(block>=0)return $('nutrientTable').querySelectorAll('h3')[block];
+   if(block>=0)return $('nutrientTable').querySelectorAll('.hTitle h2')[block];
   }
  }
  if(id==='gesellschaft'){[0,1].forEach(i=>$('eur'+i).value=rateOf($('budget'+i).value));budget()}redraw(id)};

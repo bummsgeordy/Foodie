@@ -44,10 +44,12 @@ function initNavigation(){
   panel.append(section);
  }
 }
-function markPrimary(view,id){
+function markPrimary(view,id,tool=false){
  header.dataset.section=view;
+ // „ernaehrung“ ist auch der Name des Wissenskapitels.
+ const comparing=id==='vergleichen'||(tool&&['vergleich','tausch','portionen','gerichte','klein','start','ersatz','tage','ernaehrung'].includes(id));
  const area=['kochbuch','tagesplanung','teller'].includes(id)?'kochbuch':
-  ['vergleichen','vergleich','tausch','portionen','gerichte','klein','start'].includes(id)&&view!=='start'?'vergleichen':
+  comparing?'vergleichen':
   view==='start'?'start':view==='alltag'?'kochbuch':'wissen';
  for(const a of shadow.querySelectorAll('#altDock a,#hybridTop .way,#panel .tiles a,.footerNav a')){
   const primary=a.classList.contains('way');
@@ -70,7 +72,7 @@ function markPrimary(view,id){
  const items=practice?[
   ['Rezepte','food',site('kochbuch'),id==='kochbuch'],['Tagesplan','plan',site('tagesplanung'),id==='tagesplanung']
  ]:[
-  ['Gerichte','food',guideURL('vergleichen'),!food],['Lebensmittel','leaf',mealView.foodURL(),food]
+  ['Gerichte','food',guideURL('vergleichen'),!food],['Lebensmittel','leaf',food?location.href:mealView.foodURL(),food]
  ];
  for(const [name,symbol,href,on] of items){
   const a=document.createElement('a');

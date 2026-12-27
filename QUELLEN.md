@@ -2,7 +2,13 @@
 
 [Zur Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 20. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 27. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+
+## Von der Startseite zum Rezept · geprüft am 27. Dezember 2026
+
+- Die [DGE-Empfehlungen für gesunde Erwachsene mit Mischkost](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/) begründen die Auswahl von Gemüse, Vollkorn und Hülsenfrüchten. Aus der Zusammensetzung einer Portion lässt sich keine individuelle Gesundheitswirkung ableiten.
+- Bei den Gerichten zählt jede Zutat je Portion. „Lebensmittel“ übernimmt bei einem einzelnen Tausch die tatsächlichen Mengen, etwa 110 g rohes Rinderhack und 45 g trockenes Sojagranulat. Das Beispiel zur Klimawirkung nutzt die [ifeu-Faktoren bis zum Einkauf](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=5). Bei unterschiedlichen Datenlücken bleibt die Differenz offen. Die Wasseräquivalente in [Tabelle 7](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) gewichten die örtliche Knappheit.
+- Die gewählte Alltagsaktivität umfasst den Sport. Das Kästchen für mehr als fünf Trainingsstunden pro Woche beeinflusst bei gesunden normalgewichtigen Erwachsenen unter 65 den [Eiweißbereich nach DGE](https://www.dge.de/presse/meldungen/2020/positionspapier-zur-proteinzufuhr-im-sport/). Die [Energieschätzung](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) bleibt bei gleichem Aktivitätsfaktor gleich. Bei Änderungen der Referenzwerte oder des Modells diese Übergaben erneut prüfen.
 
 ## Kapitel, Rechenbeispiele und Vertiefungen · 20. Dezember 2026
 
@@ -155,7 +161,7 @@ Das Projekt kürzt Bezeichnungen, wählt Datensätze und Nährstoffe aus, rechne
 
 ## Umweltbilanz für Deutschland
 
-**Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020).** Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg. [Publikationsseite des Instituts](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland) · [Bericht beim Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf).
+**Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020).** Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg. [Originalbericht des Instituts](https://www.ifeu.de/fileadmin/uploads/Reinhardt-Gaertner-Wagner-2020-Oekologische-Fu%C3%9Fabdruecke-von-Lebensmitteln-und-Gerichten-in-Deutschland-ifeu-2020.pdf) · [Bericht beim Umweltbundesamt](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf).
 
 | Wo im Bericht? | Verwendung in Foodie |
 |---|---|
@@ -600,7 +606,7 @@ Medizinische und umweltbezogene Belege sind mit den jeweiligen Themen im [Quelle
 - [diabinfo · Essen bei Diabetes](https://www.diabinfo.de/leben/diabetes-im-alltag/ernaehrungsformen.html)
 - [EASL · Fettleber, S. 20](https://easl.eu/wp-content/uploads/2022/04/nafld-nash-patientguideline_web.pdf#page=20)
 - [WHO · One Health (2026)](https://www.who.int/news-room/fact-sheets/detail/one-health)
-- [ifeu · Umweltbilanz, Deutschland (2020)](https://www.ifeu.de/publikation/oekologische-fussabdruecke-von-lebensmitteln-und-gerichtenin-deutschland)
+- [ifeu · Umweltbilanz, Deutschland (2020)](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf)
 - [ADEME · AGRIBALYSE, Frankreich](https://agribalyse.ademe.fr/)
 
 ## Nährwerte in Rezept und Tagesplanung · geprüft am 23. Dezember 2026
