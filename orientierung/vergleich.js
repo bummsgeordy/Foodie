@@ -117,6 +117,17 @@ function note(){
  else if(a.carbon.incomplete)note='Klima in kg CO₂e. Beide Teilsummen lassen dieselben Zutaten in gleicher Menge aus.';
  return `<div class="fine">${note} ${twins().some(e=>e.o.fiber==null||e.o.salt==null)?'Offen bedeutet, dass Angaben fehlen. ':''} ${open('sourceNotes','Quellen und Rechenweg')}</div>`;
 }
+function halfSwap(){
+ const [a,b]=twins();
+ if(a.g.id!==b.g.id)return '';
+ const id=a.g.id;
+ const route={spaghetti:'bolognese',curry:'curry',gurkenbrot:'brot'}[id];
+ const choices=[a.i,b.i].sort().join();
+ if(!route||choices!==(id==='gurkenbrot'?'0,1':'1,2'))return '';
+ const title=id==='curry'?'Curry halb und halb':'Hälfte tauschen';
+ const note=id==='curry'?' · 60 g Hähnchen + 60 g Tofu':id==='gurkenbrot'?' · je 15 g Belag':' · Hack und Soja';
+ return `<a class="halfSwap" data-half-swap href="${guideURL('alltag/'+route+'/halb')}"><span>${title}<small>${note}</small></span>${icon('go')}</a>`;
+}
 function after(){
  const current=1,b=twins()[current];
  return `<section class="nextStep" tabindex="-1"><div><div class="label">${icon('food')} Ausprobieren</div><h2>${esc(short(b))}</h2><p>${b.o.time} Min. · ${amount(b.o,'cost')} je Portion · ${b.o.tools.join(' + ')}</p>${actions(action('applyMeal/'+pairIds[current],'Zum Rezept',true),action('takeMeal/'+pairIds[current],'In den Tagesplan',false,'add'))}</div>${pic(b.o.key)}</section>`;
@@ -205,6 +216,7 @@ function handle(d,b){
 
  const target=d.choosemeal!==undefined?['go','pickMeal/'+picking]:Object.entries(d)[0];
  compared=true;
+ window.rememberComparison(twins()[1].o);
  render();
  const matchBtn=[...$('content').querySelectorAll('button')].find(x=>x.dataset[target[0]]===target[1]);
  matchBtn?.focus({preventScroll:true});scrollTo(0,d.expand&&matchBtn?oldY+Math.min(matchBtn.getBoundingClientRect().top-oldTop,0):oldY);
@@ -252,8 +264,14 @@ function contributions(k){
 }
 function rows(){
  const [a,b]=twins().map(e=>e.o);
+ const swapped=ingredientPair();
+ const [left,right]=twins();
+ const heads=[left,right].map((entry,i)=>{
+  const name=left.g===right.g&&entry.o.label?entry.o.label:titleFor(entry);
+  return `<span>${esc(name)}${swapped?`<small>${fmt(swapped[i].m,2)} g</small>`:''}</span>`;
+ }).join('');
  return `<div class="results">
- <div class="metricLine colNames"><span>Je Portion</span><span>Ausgang</span><span>Alternative</span><span>Änderung</span></div>
+ <div class="metricLine colNames"><span>Je Portion</span>${heads}<span>Änderung</span></div>
  ${(extended?allKeys:mainKeys).map(k=>{
   const delta=diffText(a,b,k),openNow=k===detailKey;
   const direction=k!=='carbon'?'':delta.startsWith('−')?'lower':delta.startsWith('+')?'higher':'';
@@ -270,11 +288,11 @@ function plateComparison(){
  const transfer=foodURL();
  const explain=dc==='offen'?'Klima nicht direkt vergleichbar':dc.endsWith('gleich')?'Ähnliche Klimawirkung':dc.startsWith('−')?'Weniger Treibhausgase':'Mehr Treibhausgase';
  return `<section class="pickHead" tabindex="-1"><h2>Was ändert sich pro Portion?</h2>${switcher()}</section>
- <div class="pairBox"><div class="plates">${plateButtons()}<p class="pairText">${explainPair()}${container.parentNode?.id==='exampleFull'&&!ingredientPair()?' Unter „Lebensmittel“ kannst du einzelne Zutaten frei vergleichen.':''}</p>
+ <div class="pairBox"><div class="plates">${plateButtons()}${halfSwap()}<p class="pairText">${explainPair()}${container.parentNode?.id==='exampleFull'&&!ingredientPair()?' Unter „Lebensmittel“ kannst du einzelne Zutaten frei vergleichen.':''}</p>
  <div class="readingNote" role="status"><strong>${explain}${dp.startsWith('−')?' und weniger Eiweiß':dp.startsWith('+')?' und mehr Eiweiß':dp==='offen'?'':', ähnlich viel Eiweiß'}</strong>
  <p class="meaning">Ob du mehr Eiweiß brauchst, hängt davon ab, wie viel du über den Tag bereits zu dir nimmst.</p>
  ${open('need','Meinen Bedarf einordnen '+icon('go'))}</div></div>
- <div class="detailsSide"><p class="tapHint">${icon('compare')} Wert antippen und Zutaten vergleichen</p>${rows()}${dc==='offen'?'':'<div class="key meaning"><span class="lower">− weniger</span><span class="higher">+ mehr</span> Treibhausgase</div>'}${note()}
+ <div class="detailsSide"><p class="tapHint">${icon('compare')} Wert wählen und Zutaten vergleichen</p>${rows()}${dc==='offen'?'':'<div class="key meaning"><span class="lower">− weniger</span><span class="higher">+ mehr</span> Treibhausgase</div>'}${note()}
  ${transfer===site('portionen')?'':`<a class="foodJump" data-food-pair href="${esc(transfer)}">Die beiden Zutaten einzeln vergleichen →</a>`}</div></div>`
 }
 
@@ -291,6 +309,7 @@ function show(id){
  if(id==='start'||id==='vergleichen'){
   if(id==='vergleichen')compared=true;
   refresh();
+  if(id==='vergleichen')window.rememberComparison(twins()[1].o);
   shadow.getElementById(id==='start'?'exampleStart':'exampleFull').append(container);
   render();
  }
@@ -299,10 +318,10 @@ ui.addEventListener('input',e=>{
  if(e.target.id==='mealquery')$('mealResults').innerHTML=mealResults(e.target.value);
 });
 ui.addEventListener('click',e=>{
- const a=e.target.closest('a[data-recipe],a[data-food-pair]');
+ const a=e.target.closest('a[data-recipe],a[data-food-pair],a[data-half-swap]');
  if(a){
   if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
-   e.preventDefault();compared=true;visitURL(new URL(a.href));
+   e.preventDefault();compared=true;window.rememberComparison(twins()[1].o);visitURL(new URL(a.href));
   }
   return;
  }

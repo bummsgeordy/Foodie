@@ -1,4 +1,4 @@
-// Das Angebot ist klein und einmalig. Unter „Mehr“ bleibt die Hilfe erreichbar.
+// Das Angebot ist klein und einmalig. Unter „Übersicht“ bleibt die Hilfe erreichbar.
 (()=>{
  const dialog=$('appDialog'),offer=$('appOffer'),menu=$('appMenu'),platform=$('appPlatform');
  try{setup()}catch{
@@ -39,6 +39,10 @@
  const feedback=text=>$('appFeedback').textContent=text;
  const offline='Offline bereit · Rezepte, Bilder, Grafiken und Rechner sind gespeichert.';
  function show(){
+  // Erst die aktuelle Aufgabe. Der einmalige Installationshinweis steht
+  // vor der Fußzeile, ein Update bleibt am Seitenanfang sichtbar.
+  const next=update?dialog:shadow.querySelector('footer');
+  if(next&&offer.nextElementSibling!==next)next.before(offer);
   offer.hidden=paused||!(intro||update);
   $('appOpen').querySelector('span').textContent=update?'Foodie aktualisieren':'Foodie als App speichern';
   $('appHow').hidden=standalone;

@@ -210,6 +210,83 @@ function openSite(url){
   invalid.close();
  }
 }
+// Ein halber Tausch ist ein Rezept, eine halbe Portion die tatsächlich eingeplante Menge.
+{
+ const visit=openSite(root+'#kapitel/vergleichen'),doc=visit.document;
+ const by=id=>doc.getElementById(id),nav=by('orientation').shadowRoot;
+ const pair=nav.querySelector('#exampleFull > div').shadowRoot;
+ const tap=sel=>nav.querySelector(sel).click();
+ const half=()=>by('planRecentActions').querySelector('[value="0.5"]').click();
+ const step=sel=>by('planRows').querySelector(sel).click();
+ pair.querySelector('[data-pair=spaghetti]').click();
+ pair.querySelector('[data-half-swap]').click();
+ assert.equal(nav.querySelector('#trail a:last-of-type').textContent,'Gerichte vergleichen');
+ tap('#servingChoice [value="2"]');
+ assert.match(nav.getElementById('shopTotal').textContent,/4,96\s€ für 2 Portionen/);
+ assert.match(nav.getElementById('ingredients').textContent,/110\s*g.*45\s*g.*170\s*g/);
+ tap('#altDock [data-live=kochbuch]');
+ const picked=by('kb-fromCompare').querySelector('.kbCard');
+ assert.equal(picked.hash,'#anteil/50/2');
+ picked.click();
+ assert.match(by('kb-directions').textContent,/Sojagranulat.*Rinderhack.*70 °C/s);
+ assert.equal(parseInt(by('kb-serves').textContent),2);
+ assert.match(by('kb-overview').textContent,/666 kcal/);
+ tap('#areaBar a:last-child');
+ assert.match(by('planCount').textContent,/leer/);
+ assert.match(by('planRecent').textContent,/Hack und Soja/);
+ half();
+ assert.equal(by('planKcal').textContent,'333 kcal');
+ assert(by('planRecent').hidden);
+ step('.planSteps button:last-child');
+ assert.equal(by('planKcal').textContent,'666 kcal');
+ assert.match(by('planNotice').textContent,/jetzt 1 Portion/);
+ step('.planOptions button:last-child');
+ assert.equal(by('planKcal').textContent,'622 kcal');
+ assert.match(by('planNotice').textContent,/Sojagranulat/);
+ step('.planOptions button:first-child');
+ assert.equal(by('planKcal').textContent,'666 kcal');
+ step('.planRemove');
+ assert(!by('planRecent').hidden);
+ assert.match(by('planNotice').textContent,/entfernt/);
+ assert.match(by('planCount').textContent,/leer/);
+ // Unzulässige Anteile und falsche Grundrezepte erzeugen keine neue Variante.
+ for(const fragment of ['anteil/101/2','anteil/-5/3','anteil/47/1','anteil/50/0','anteil/50/12']){
+  const invalid=openSite(root+recipePaths['spaghetti-soja']+'#'+fragment);
+  assert(!invalid.lastKitchenChoice().blend,fragment);
+  invalid.close();
+ }
+ visit.close();
+}
+// Dieselbe Alltagssituation führt aus der Suche und beim direkten Aufruf zum gleichen Ort.
+{
+ const visit=openSite(root+'#kapitel/themen'),doc=visit.document;
+ const by=id=>doc.getElementById(id),nav=by('orientation').shadowRoot;
+ const search=nav.getElementById('search');
+ const fill=q=>{search.value=q;search.dispatchEvent(new visit.Event('input'))};
+ fill('Hunger nach dem Frühstück');
+ assert.match(nav.getElementById('directory').textContent,/Wohlbefinden/);
+ for(const q of ['ohne Kühlung','kein Kühlschrank','mitnehmen','5 Min','fünf Minuten ohne Kühlschrank']){
+  fill(q);
+  const hits=nav.querySelectorAll('#directory a[href*="alltag.html"]');
+  assert.equal(hits.length,1,q);
+  assert.match(hits[0].textContent,/Unterwegs essen/);
+ }
+ const link=nav.querySelector('.bestResult a');
+ const direct=openSite(link.href);
+ assert(!link.href.includes('Kühlschrank'));
+ link.click();
+ for(const target of [visit,direct]){
+  const el=id=>target.document.getElementById(id),bar=el('orientation').shadowRoot;
+  assert.equal(bar.querySelector('#altDock [aria-current]').textContent.trim(),'Ausprobieren');
+  assert.match(bar.getElementById('trail').textContent,/Mahlzeiten planen.*Unterwegs essen/);
+  assert(el('fxCheck0').checked&&el('fxCheck2').checked);
+  assert(!el('fxCheck1').checked);
+  assert(el('fxPlates').querySelector('.pauseRecipe'));
+ }
+ by('fxPlates').querySelector('.pausePlan').click();
+ assert.equal(by('planKcal').textContent,'545 kcal');
+ direct.close();visit.close();
+}
 const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);
 const current=()=>d.querySelector('main>section:not([hidden])').id;
 const go=(path,id,canonical=paths[id])=>{
@@ -348,6 +425,13 @@ guideBook.querySelector('#trail a:last-of-type').click();
 allRecipes.click();
 assert.equal(w.location.href,recipeLink.href);
 assert.equal(guideBook.querySelector('#back .previous').hash,'#kapitel/alltag/rezepte');
+// Die zuletzt verglichene Einkaufsmenge ist beim Wechsel ins Kochbuch direkt aufrufbar.
+const carriedCard=$('kb-fromCompare').querySelector('.kbCard');
+assert.equal(carriedCard.hash,'#portionen/'+$('dishPeople').value);
+carriedCard.click();
+assert.equal(parseInt($('kb-serves').textContent),+$('dishPeople').value);
+// Für die Vollständigkeitsprüfung die Grundansicht ohne bevorzugte Reihenfolge wählen.
+$('kb-sort').value='name';
 go('','einstieg');
 recipeLink.click();
 assert.equal(current(),'kochbuch');
@@ -368,6 +452,7 @@ assert.equal($('kb-listHeading').textContent,'24 weitere Gerichte');
 assert.equal($('kb-first').querySelectorAll('a.kbCard').length,1);
 assert.equal($('kb-grid').querySelectorAll('a.kbCard').length,24);
 assert.equal(guideBook.querySelector('#context').textContent,'Rezepte');
+$('kb-sort').value='';
 assert(dishes.filter(card=>card.matches('.kbCard')).every(card=>card.textContent.includes('kcal')));
 let originals=0,foodCount=0,ingredientParts=0;
 const ingredientMode=mode=>$('kb-ingredientMode').querySelector('[data-ingredients="'+mode+'"]').click();
@@ -646,11 +731,11 @@ for(const [id,path] of Object.entries(paths)){
  assert.equal(guide.querySelectorAll('#panel .tiles a[aria-current]').length,1,id);
  if(!d.body.classList.contains('onGuide'))assert(guide.querySelector('#back a[href]'),id);
 }
-for(const [key,tab] of [['wissen','alltag'],['ausprobieren','alltag']]){
+for(const [key,tab] of [['wissen','Ausprobieren'],['ausprobieren','Vergleichen']]){
  guide.querySelector('footer [data-live="einstieg/'+key+'"]').click();
  assert.equal(current(),'einstieg');
  assert.equal(w.location.hash,'#'+key);
- assert.equal(guide.querySelector('#altDock a[aria-current]').dataset.live,'kochbuch');
+ assert.equal(guide.querySelector('#altDock a[aria-current]').textContent.trim(),tab);
  go('#kapitel/themen','einstieg');
  assert([...guide.querySelectorAll('#directory [data-entry]')].some(a=>a.hash==='#'+key),key);
 }
@@ -915,7 +1000,7 @@ assert.equal(new Set(itemKeys()).size,29);
 const calculators=itemKeys();
 assert(!guide.querySelector('#directory [href*="pfFrom"],#directory [href*="tagesziel"],#directory [href*="vergleichen-mahlzeit"],#directory [href*="vergleichen-austausch"]'));
 const recommended=()=>[...guide.querySelectorAll('#directory .picked [data-entry]')];
-assert.deepEqual(recommended().map(a=>a.querySelector('b').textContent),['Wie viel Eiweiß/Energie brauche ich?','Meinen Tag planen','Nährstoffe vergleichen','Energie durch Tausch pro Woche','Rezepte']);
+assert.deepEqual(recommended().map(a=>a.querySelector('b').textContent),['Wie viel Eiweiß/Energie brauche ich?','Tagesplan','Nährstoffe vergleichen','Energie durch Tausch pro Woche','Rezepte']);
 assert.equal(recommended()[0].querySelector('small').textContent,'Tagesbedarf berechnen');
 assert(entries().every(a=>a.dataset.action&&!a.textContent.includes('undefined')));
 assert.equal(entries().filter(a=>a.hasAttribute('data-shared')).length,14);
@@ -1136,7 +1221,8 @@ for(const btn of $('mealChoices').children){
  for(const level of $('quickLevels').hidden?[]:$('quickLevels').children){
   level.click();check('practice');
   assert.doesNotMatch($('quickText').textContent+$('quickVisual').textContent,/\d|€|Preis|offen|fehlt/);
-  assert.doesNotMatch($('quickBasket').textContent,/€|Preis|Kosten/);
+  assert.match($('quickBasket').querySelector('.basketPrice').textContent,/€ für 2 Portionen/);
+  assert.doesNotMatch($('quickBasket').querySelector('.basketRows').textContent,/€|Preis|Kosten/);
   assert.deepEqual(bars('b'),[0,50,100]);
   const [before,half,full]=bars('climate');
   assert.equal(before,100);assert(half>full&&full>0&&Math.abs(half-(before+full)/2)<.001);
@@ -1197,11 +1283,29 @@ input('fxRecipe',1);
 assert.match($('mixPortion').textContent,/unter 1 Cent/);
 for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
  input('fxRecipe',i);input('fxBlend',j);check('fxMix');check('swapBasket');
+ const currentMix=w.lastKitchenChoice();
+ if(i===2){
+  assert.equal(currentMix,null);
+  assert(!$('swapActions').querySelector('a'));
+ }else{
+  const products=JSON.parse(currentMix.signature).flat();
+  const ids=[[41981,38236],[38277,43318],null,[38867,37935]][i];
+  const amounts=[[110,45],[30,30],null,[120,120]][i];
+  const used=ids.map(id=>products.filter(([key])=>+key===id).reduce((sum,[,m])=>sum+m,0));
+  assert.deepEqual(used,[amounts[0]*(100-j)/100,amounts[1]*j/100]);
+  assert.equal($('swapActions').querySelector('a').href,currentMix.href);
+  for(const item of currentMix.group.options)assert(fs.existsSync(new URL(item.image).pathname.slice(1)),item.image);
+  if(j>0&&j<100){
+   assert.equal(currentMix.blend.percent,j);
+   assert.equal(currentMix.group.options.length,3);
+  }
+ }
  if(j===0)assert.match($('fxMix').textContent,/Unverändert/);
  if(i===1&&j>0){
   assert.match($('mixPortion').textContent,/kg CO₂e weniger.*AGRIBALYSE/s);
   assert.doesNotMatch($('fxMix').textContent,/fehlt ein Klimawert|0,00 € mehr/);
-  assert.doesNotMatch($('swapBasket').textContent,/€|Preis/);
+  assert.match($('swapBasket').querySelector('.basketPrice').textContent,/€ für 2 Portionen/);
+  assert.doesNotMatch($('swapBasket').querySelector('.basketRows').textContent,/€|Preis/);
  }
 }
 input('fxRecipe',1);input('fxBlend',50);input('fxOften',2);
@@ -1431,6 +1535,10 @@ for(const slug of ['burger','spaghetti','curry','grill','bowl']){
  assert($('dishTabs').querySelector('[aria-current=page] img').src.endsWith('/'+(slug==='spaghetti'?'bolognese':slug)+'.webp'));
  for(const basis of ['600','portion'])for(let i=0;i<3;i++){
   count('dishBasis',basis);count('dishPick',i);
+  if(basis==='600'){
+   assert.match($('dishFlow').textContent,/Im Kochbuch gilt die Rezeptportion/);
+   assert.equal(w.lastKitchenChoice(),null);
+  }
   for(const id of ['dishPriceLine','dishList','dishCash','dishPacks','dishCook','dishDifferences'])check(id);
   assert.equal($('dishCook').children.length,3);
   assert.equal($('dishPacks').querySelectorAll('li').length,$('dishList').children.length);
@@ -1733,7 +1841,9 @@ assert.deepEqual(new Set(targets.map(routeKey)),topics); // Auch Mehrfachzuordnu
 for(const a of targets){
  const label=a.firstChild.textContent.trim();
  assert.equal(a.search,'',a.href);
- const topic=a.closest('.subject')?.querySelector('h3 a')?.hash;
+ // Eine Seite kann in mehreren Themen verlinkt sein. Der Pfad bleibt
+ // am Hauptort, außer ein Link öffnet eine eigene fachliche Voreinstellung.
+ const topic=a.dataset.from?'#kapitel/'+a.dataset.from:null;
  firstVisit.history.replaceState({originTopic:a.dataset.from},'',a.href);
  firstVisit.dispatchEvent(new firstVisit.PopStateEvent('popstate'));
  checkInternalLinks(doc);
@@ -1744,6 +1854,7 @@ for(const a of targets){
  if(onGuide)continue;
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
  if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
+ else if(a.pathname.endsWith(paths.tagesplanung))assert.equal(nav.querySelector('#trail a:last-of-type').href,root+paths.kochbuch,a.href);
  else if(a.pathname.endsWith(paths.abnehmen)&&['#volumen','#getraenk','#brotzeit'].includes(a.hash)){
   const trail=[...nav.querySelectorAll('#trail a')];
   assert.equal(trail.at(-2).hash,topic,a.href);

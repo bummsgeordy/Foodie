@@ -351,8 +351,13 @@ const gruppen={
    [
     [
      "tagesplanung",
-     "Meinen Tag planen",
+     "Tagesplan",
      "Starte mit einem leeren Plan oder einer Vorlage. Eigene Mahlzeiten kannst du auf diesem Gerät speichern."
+    ],
+    [
+     "alltag",
+     "Unterwegs essen",
+     "Finde etwas zum Mitnehmen, auch in fünf Minuten oder ohne Kühlschrank."
     ],
     [
      "teller",
@@ -375,6 +380,11 @@ const gruppen={
      "gerichte",
      "Fünf Gerichte in 15 Varianten",
      "Burger mit Rindfleisch oder Soja? Vergleiche die Varianten und passe die Einkaufsliste an."
+    ],
+    [
+     "klein",
+     "Schrittweise tauschen",
+     "Den Anteil mit einem Regler selbst bestimmen."
     ],
     [
      "kochbuch",
@@ -400,11 +410,6 @@ const gruppen={
      "kochen",
      "Geschmack und Konsistenz",
      "Tipps zum Würzen und Bräunen verschiedener Zutaten nachlesen."
-    ],
-    [
-     "alltag",
-     "Unterwegs essen",
-     "Eine Situation auswählen und passende Ideen finden."
     ]
    ]
   ],
@@ -427,11 +432,6 @@ const gruppen={
      "@tausch",
      "Eine Zutat wechseln",
      "Auf einen Blick erkennen, welche Werte steigen oder sinken."
-    ],
-    [
-     "klein",
-     "Schrittweise tauschen",
-     "Den Anteil mit einem Regler selbst bestimmen."
     ],
     [
      "@brot",

@@ -1,8 +1,16 @@
 <section id="tagesplanung" hidden>
-<h1>Tagesplanung</h1>
-<p class="oneLine">Vom Apfel bis zum ganzen Rezept zählt hier alles für einen Tag. Die Tagesbilanz zeigt dir, wie deine Auswahl zu deinem Bedarf passt.</p>
+<h1>Tagesplan</h1>
+<p class="oneLine">Plane deine Portionen für einen Tag. Die Bilanz zeigt, wie sie zu deinem Bedarf passen.</p>
 <div class="planGrid">
  <div class="planChoice">
+  <section id="planRecent" aria-labelledby="planRecentLabel" hidden>
+   <h2 id="planRecentLabel">Gerade angesehen</h2>
+   <div><img id="planRecentImage" width="72" height="56" alt=""><a id="planRecentOpen"></a></div>
+   <p class="small" id="planRecentBasis"></p>
+   <div id="planRecentActions" role="group" aria-label="Meine Portion einplanen">
+    <button type="button" value="0.5">+ ½ Portion</button><button type="button" value="1">+ 1 Portion</button>
+   </div>
+  </section>
   <button type="button" id="planSavedGo" hidden aria-controls="planLibrary"></button>
   <div id="planModes" role="group" aria-label="Was möchtest du einplanen?">
    <button type="button" value="food" aria-pressed="true" aria-controls="planCustom">Lebensmittel</button>
@@ -73,7 +81,7 @@
    <p class="small">Gespeichert in diesem Browser. Wenn du die Websitedaten löschst, gehen auch diese Rezepte verloren.</p>
    <div id="planSaved"></div>
   </div>
-  <p class="small" id="planNotice" role="status"></p>
+  <p class="small" id="planNotice" role="status" tabindex="-1"></p>
   <div id="planJumps" hidden>
    <p class="small" id="planQuickTotal" aria-live="polite" hidden></p>
    <button type="button" id="planNext">Weiter planen ↑</button>

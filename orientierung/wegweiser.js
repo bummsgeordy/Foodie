@@ -31,7 +31,7 @@ function linkGuide(root){
 const site=toolURL;
 /* Kapitel */
 const $=id=>shadow.getElementById(id);
-const titles={wissen:'Wissen',vergleichen:'Vergleichen',start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Informationen',sitemap:'Sitemap'};
+const titles={wissen:'Wissen',vergleichen:'Vergleichen',start:'Startseite',grafiken:'Grafiken',rechner:'Rechner',ernaehrung:'Grundlagen der Ernährung',gesundheit:'Gesundheit',umwelt:'Umwelt & Gesellschaft',alltag:'Umsetzung im Alltag',quellen:'Quellen',themen:'Alle Themen und Suche',sitemap:'Sitemap'};
 const guideKey=()=>foodLocation.hash.replace('#einstieg/kapitel/','').replace('#einstieg','start').replace(/^protein$/,'ernaehrung/protein');
 const foods=Object.fromEntries([0,1,3].flatMap(i=>{
  const [,base,a,b]=little[i];
@@ -146,7 +146,7 @@ const dishes={
  bolognese:{name:'Bolognese',title:'Spaghetti Bolognese',lead:'Was wird aus deiner Sauce, wenn du Rinderhack durch Sojagranulat ersetzt?',...ingredients(0),keys:['b','p','f','c'],effect:'Mit Soja bekommst du mehr Ballaststoffe und weniger gesättigte Fette bei fast gleich viel Eiweiß. Im Modell sinken die Emissionen.',tip:'Lass die fein gehackten Champignons erst bräunen, bevor du die Tomaten dazugibst. So wird die Sauce herzhafter.',
  cook:t=>['Zwiebel, Pilze und Möhre klein würfeln. Die Spaghetti nach Packungsangabe kochen.',t?'Sojagranulat nach Packungsangabe einweichen, abgießen und in etwas Öl kräftig anrösten. Beiseitestellen.':'',t<1?'Rinderhack in der Pfanne krümelig braten und vollständig durchgaren.':'','Das Gemüse in Rapsöl anbraten. Tomaten und '+(t===1?'Sojagranulat':t?'beide Einlagen':'Hack')+' dazugeben. Etwa eine Viertelstunde einkochen lassen. Mit Salz abschmecken und mit Basilikum und Nudeln servieren.'],
  links:[['ernaehrung/protein','Eiweißquellen'],['gesundheit/diabetes','Kohlenhydrate bei Diabetes'],['umwelt/klima','Fleisch und Klima']]},
- curry:{name:'Curry',title:'Tomaten-Spinat-Curry',lead:'Wie verändert sich das Curry mit knusprigem Tofu statt Hähnchenbrust?',...ingredients(3),keys:['b','p','ca','f','c'],effect:'Der Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß. Die Menge an gesättigten Fetten steigt leicht. Im Modell sinken die Emissionen.',tip:'Röste den Ingwer und das Currypulver kurz mit den Zwiebeln an. Das Erdnussmus macht die Tomatensauce cremig.',
+ curry:{name:'Curry',title:'Tomaten-Spinat-Curry',lead:'Was ändert sich, wenn du von 120 g Hähnchenbrust einen Teil durch Tofu ersetzt?',...ingredients(3),keys:['b','p','ca','f','c'],effect:'Der Tofu liefert Ballaststoffe und mehr Calcium, aber weniger Eiweiß. Die Menge an gesättigten Fetten steigt leicht. Im Modell sinken die Emissionen.',tip:'Röste den Ingwer und das Currypulver kurz mit den Zwiebeln an. Das Erdnussmus macht die Tomatensauce cremig.',
  cook:t=>['Reis nach Packungsangabe garen. Zwiebel und Ingwer fein würfeln.',t?'Tofu trocken tupfen, grob zupfen, in einem Teil des Öls knusprig braten und beiseitestellen.':'',t<1?'Hähnchen mit separatem Brett und Messer vorbereiten. In etwas Öl rundum anbraten und vollständig durchgaren. Hände und Geräte gründlich reinigen.':'','Zwiebel, Ingwer und Currypulver in Öl anschwitzen. Tomaten, Erdnussmus und etwas Wasser einrühren. Spinat darin garen. Mit Salz abschmecken.'+(t<1?' Hähnchen unterheben.':'')+(t?' Tofu kurz vor dem Servieren darübergeben.':'')+' Dazu den Reis reichen.'],
  links:[['ernaehrung/mikro','Calcium und Eisen'],['ernaehrung/protein','Eiweiß und Soja'],['umwelt/arbeit','Arbeit und Tierwohl']]},
  brot:{name:'Brotzeit',title:'Brotzeit mit Gurkenbrot',lead:'Wie schmeckt dir Hummus als Alternative zu Gouda?',...ingredients(1),keys:['b','p','ca','f','c','water'],effect:'Mit Hummus enthält dein Brot mehr Ballaststoffe und weniger gesättigte Fette, aber auch weniger Eiweiß und Calcium. Der Belag verursacht im Modell weniger Treibhausgase, belastet knappe Wasservorräte jedoch stärker.',tip:'Gurke in dünne Scheiben hobeln und erst kurz vor dem Essen auflegen. Wenn du magst, gib etwas Pfeffer oder frische Kresse dazu.',
@@ -221,6 +221,10 @@ function shopping(){
  const count=Number($('portions').value);
  const rows=amounts(dishes[selected],levels[ratio]);
  const t=levels[ratio],links=$('moreMeals').children;
+ const choice=window.cookSwap(dishes[selected].index,t,count);
+ $('swapCook').href=choice.href;
+ $('swapCook').onclick=choice.open;
+ $('swapPlan').onclick=()=>{if(window.addPlanRecipe(choice.id,choice))window.openDayPlan()};
  links[0].href=kitchenURL('klein/'+selected+(t===1?'-ganz':!t?'-bisher':''),count);
  $('freeShare').href=links[0].href;
  links[1].href=selected==='brot'?site('visualisierungen/belag','alltag/rezepte'):
@@ -234,6 +238,7 @@ function updateCost(){
  const cost=totalFx(rows,'cost');
  const own=rows.some(([id])=>personal(id));
  $('basis').textContent=own?'Mit deinen eingegebenen Preisen und sonst mit Schätzpreisen.':'Schätzpreise für die verwendeten Zutaten vom Dezember 2026.';
+ $('shopTotal').textContent=(ratio==='halb'?'Hälfte getauscht':ratio==='ganz'?'Ganz getauscht':'Wie bisher')+' · ca. '+eur(cost*count)+' für '+count+(count===1?' Portion':' Portionen');
  $('cost').textContent=eur(cost)+' pro Portion'+(count>1?' · '+eur(cost*count)+' für '+count+' Portionen':'');
 }
 connectBasket($('ingredients'));
@@ -307,7 +312,7 @@ for(const [chapter,groups] of Object.entries(gruppen)){
  const overview=document.createElement('nav');
  overview.setAttribute('aria-label','In diesem Kapitel');
  overview.className='guide';
- overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+katalog.count(view,chapter)+' '+titles[view]+'</a>').join('')+'<a href="#quellen/belege-'+chapter+'">Belege</a>';
+ overview.innerHTML=['themen','grafiken','rechner'].map(view=>'<a href="#'+view+'/'+chapter+'">'+katalog.count(view,chapter)+' '+(view==='themen'?'Themen':titles[view])+'</a>').join('')+'<a href="#quellen/belege-'+chapter+'">Belege</a>';
  if(chapter==='alltag')article.querySelector('.next').before(overview);
  else article.querySelector('.chapterIntro').after(overview);
  for(const [id,label,,items] of groups){
@@ -430,7 +435,7 @@ function paintPath(links,title,section){
   const a=document.createElement('a');
   a.href=tool?site(key):guideURL(key);
   a.textContent=text;
-  const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag',kochbuch:'Rezepte'})[key];
+  const short=({ernaehrung:'Ernährung',umwelt:'Umwelt',alltag:'Alltag'})[key];
   if(short){a.dataset.short=short;a.setAttribute('aria-label',text)}
   trail.append(a);
  }
@@ -528,14 +533,15 @@ function chapterPage(key){
  // behalten ihre Adressen, auch für den Tausch in einem bestimmten Gericht.
  const task=id==='alltag'?(dish?'gericht':gruppen.alltag.find(([g])=>g===part)?.[0]):undefined;
  for(const a of articles)a.hidden=a.dataset.view!==(browse?'themen':id)||a.dataset.task!==task;
- const list=pageState()?.list;
- markPrimary(id==='alltag'?'alltag':list||(browse||!gruppen[id]?id:'themen'),id);
- header.classList.toggle('practical',id==='alltag');
+ // Der Standort gehört zur Seite. Den Einstiegsweg kennt „Zurück“.
+ const compareTask=id==='alltag'&&(dish||['rezepte','tauschen'].includes(task));
+ markPrimary(dish?'vergleichen':browse||!gruppen[id]||id==='alltag'?id:'themen',id,false,compareTask);
+ header.classList.toggle('practical',id==='alltag'&&!dish);
  header.classList.remove('toolPage');
- header.classList.toggle('flat',browse||id==='quellen'||id==='sitemap');
+ header.classList.toggle('flat',dish||browse||id==='quellen'||id==='sitemap');
  const chapter=id;
  const groups=gruppen[chapter]||[];
- const active=id==='alltag'?(dish?'tauschen':task):part;
+ const active=id==='alltag'?(dish?'rezepte':task):part;
  showTabs(chapter,active);
  const parents=[];
  if(groups.length){
@@ -545,7 +551,7 @@ function chapterPage(key){
  else if(browse&&part)parents.push([id,titles[id]]);
  const label=groups.find(g=>g[0]===active)?.[1];
  const ref=id==='quellen'&&part&&($(part)?.matches('h2')?$(part).textContent:$(part)?.querySelector('h3')?.textContent);
- if(dish)parents.push(['alltag/tauschen',label]);
+ if(dish)parents.splice(0,parents.length,['vergleichen',titles.vergleichen],['alltag/rezepte',label]);
  paintPath(parents,dish?dishes[part].title:ref||(browse&&part?titles[part]:label||titles[id]),active);
  sizeHeader();
  reading=id==='alltag'?[]:groups.map(([key])=>[key,$(key),chapter]).filter(([,el])=>el&&el.closest('article').dataset.view===id);
@@ -634,7 +640,7 @@ function detailPage(id,part){
  if(resultLinks.has(id))resultLinks.get(id).hidden=!window.foodTransfer();
  reading=[];
  const key=foodLocation.hash.slice(1);
- const from=topicOrigin()?.split('/')[1];
+ const from=presetOrigin(foodLocation.hash,topicOrigin())?topicOrigin().split('/')[1]:null;
  const r=katalog.entries.get(key)||katalog.entries.get(id);
  const impact=id==='umwelt'||id==='gesellschaft';
  if(impact)katalog.impactView(id,part);
@@ -645,17 +651,18 @@ function detailPage(id,part){
   document.getElementById('everydayTitle').textContent=title;
   document.title=title+' · Foodie';
  }
- const g=r?.topics.includes(from)?from:key==='einstieg/wissen'?'planen':id==='budget'?'einkaufen':r?.g;
+ const g=r?.topics.includes(from)?from:r?.g;
  const chapter=katalog.groups[g]?.k;
- const list=pageState()?.list;
- const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':list||(chapter==='alltag'?'alltag':id==='visualisierungen'?'grafiken':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen');
+ const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
+  chapter==='alltag'?'alltag':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen';
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
- markPrimary(view,id,true);
+ markPrimary(view,id,true,key==='einstieg/ausprobieren');
  showTabs(chapter||view,g);
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
  if(chapter&&id!=='kochbuch')parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
+ if(id==='tagesplanung')parents.splice(0,parents.length,['kochbuch','Ausprobieren',true]);
  if(id==='abnehmen'&&['brotzeit','getraenk','volumen'].includes(part))parents.push(['abnehmen/bilanz','Wochenbilanz',true]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
  if(id==='abnehmen')katalog.weightView(part);
@@ -818,6 +825,7 @@ linkGuide(shadow);
 initNavigation();
 document.body.classList.add('hasGuide');
 window.showFoodie=(id,part)=>{
+ if(id==='tagesplanung')window.prepareDayPlan?.();
  if(panel.open)panel.close();
  fold();
  resetProof();

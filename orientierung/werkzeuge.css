@@ -710,3 +710,61 @@ body #contentStart #autor .aboutFeedback h2{margin:0 0 .6rem}
 body #contentStart #autor .aboutFeedback p{margin-bottom:0}
 #autor .aboutFeedback a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 0}
 #autor .aboutFeedback small{display:block}
+
+/* Die Auswahl für unterwegs bleibt unabhängig von der Ernährungsweise. */
+#alltag .scenePicker{display:block}
+#alltag .fxCheck{display:flex;align-items:stretch;gap:8px;margin:.7rem 0}
+#alltag .fxCheck label{margin:0;gap:7px;line-height:1.24;font-weight:650;padding:7px 12px;border:1px solid #b9d1c9;border-radius:9px;min-height:44px;min-width:0}
+#alltag .fxCheck label:has(input:checked){background:#e5f4ed;color:#0f5444;border-color:#20755f}
+#alltag .fxCheck input{margin:0;flex:none;width:18px;height:18px;accent-color:#10594d}
+#sceneSettings{display:grid;grid-template-columns:2fr 1fr;gap:8px 18px;align-items:start}
+#alltag #sceneSettings .choiceField{grid-column:auto}
+#alltag #sceneSettings label{font-size:.94rem;margin-bottom:4px}
+#alltag .sceneCount{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;border-top:1px solid #dae4e0;padding-top:5px}
+#alltag #sceneJump{min-height:44px;font-size:.96rem;color:#10594d;background:transparent;text-align:left;white-space:normal;line-height:1.26;border:0;padding:4px 1px}
+#alltag #sceneJump:hover,#alltag #sceneJump:focus-visible{text-decoration:underline}
+#alltag #fxClear{min-height:44px;font-size:.92rem;color:#10594d;background:transparent;text-decoration:underline;border:0;padding:4px 1px}
+#alltag #fxPlates .fxGrid{margin-top:12px}
+#fxPlates .pauseRecipe{display:flex;align-items:center;gap:12px;margin:9px 0}
+#fxPlates .pauseRecipe img{width:80px;height:60px;object-fit:cover;border-radius:8px}
+#fxPlates .pauseFacts,#fxPlates .pauseFood{display:block;font-weight:620;font-size:.96rem;line-height:1.43;margin:6px 0}
+#fxPlates .pauseFacts{color:#145944}
+#fxPlates .pausePlan{min-height:44px;padding:7px 12px;font-size:.94rem;color:#fff;background:#10594d;font-weight:650;display:block;margin:10px 0;white-space:normal}
+#fxPlates .pausePlan+a{font-size:.88rem}
+@media(max-width:760px){
+ #alltag .fxCheck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #alltag .fxCheck label{padding:7px 2px;font-size:.88rem;flex-direction:column;justify-content:center;text-align:center;gap:4px;overflow-wrap:anywhere}
+ #sceneSettings{display:block}
+ #alltag #sceneSettings .foodChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #alltag #sceneSettings .foodChoices button{font-size:.88rem;padding:5px 2px;min-height:42px}
+ #alltag #fxPlates .fxCard{padding:12px}
+}
+
+
+/* Die Tabelle bleibt so breit wie der Inhalt. Die Bezugsgrößen laufen bis
+   zur letzten Zeile mit. Kein verschachtelter horizontaler Scrollbereich. */
+#visualisierungen .portionModel{
+ font-size:1rem;width:100%;margin:12px 0;border-spacing:0;border-collapse:separate;
+ table-layout:fixed;line-height:1.35;font-variant-numeric:tabular-nums
+}
+#visualisierungen .portionModel tr>*{
+ position:static;min-width:0;background:#fff;white-space:normal;
+ text-align:left;padding:.6rem .58rem;color:var(--ink);vertical-align:middle;
+ border:0;border-bottom:1px solid #d6e0dd;overflow-wrap:anywhere;hyphens:auto;font-size:inherit
+}
+#visualisierungen .portionModel thead{position:sticky;top:var(--bar,60px);z-index:3}
+#visualisierungen .portionModel thead th{color:#314d46;background:#eff6f2;font-weight:650;vertical-align:bottom;padding-block:.38rem}
+#visualisierungen .portionModel th:first-child{width:32%;font-weight:600}
+#visualisierungen .portionModel thead .vxlink{min-height:32px;max-width:100%;font-size:inherit;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:0;line-height:1.2}
+#visualisierungen .portionModel thead strong{display:block;color:#182f2c;font-size:1.07em}
+#visualisierungen .portionModel .vxbar{height:8px;margin:.36rem 0 0}
+#visualisierungen .portionModel :is(.vxOrigin,.vxData)>*{font-size:.87em;color:#435c54;font-weight:520;background:#f8faf9;padding-block:.4rem}
+#visualisierungen .portionModel .vxData a{display:inline-flex;align-items:center;min-height:32px}
+#visualisierungen .portionModel a,#visualisierungen .portionModel button{scroll-margin-block:calc(var(--bar,60px) + 85px) calc(var(--food-dock,0px) + 12px)}
+@container(max-width:520px){
+ #visualisierungen .portionModel{font-size:.9rem}
+ #visualisierungen .portionModel tr>*{padding:.52rem .23rem}
+ #visualisierungen .portionModel th:first-child{width:32%}
+}
+@media(max-height:420px){#visualisierungen .portionModel thead{position:static}}
+@media print{#visualisierungen .portionModel thead{position:static}}

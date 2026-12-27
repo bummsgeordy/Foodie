@@ -189,3 +189,35 @@
 #planTemplates div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 #planTemplates button{font-size:.92rem;padding:6px 3px;min-height:var(--food-hit);overflow-wrap:anywhere}
 #planShare{margin:4px 0 10px;color:var(--green)}
+
+/* Ein Vorschlag aus dem letzten Vergleich ist noch kein Planeintrag. */
+#planRecent{
+ display:grid;gap:8px;min-width:0;margin:0 0 15px;padding:12px 14px;
+ background:#f0f7f4;border:1px solid #c9ded6;border-radius:12px
+}
+#tagesplanung #planRecent h2{color:#155a4b;font-size:.95rem;margin:0;line-height:1.35}
+#planRecent>div:first-of-type{display:flex;align-items:center;gap:12px}
+#planRecentImage{object-fit:cover;border-radius:8px;flex:none}
+#planRecentOpen{font-size:1.04rem;line-height:1.35;font-weight:710;color:var(--ink);overflow-wrap:anywhere;text-decoration-color:#8baba3}
+#tagesplanung #planRecentBasis{margin:0;color:#3c554e;font-size:.9rem}
+#planRecentActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#tagesplanung #planRecentActions button,#contentStart #swapActions button,#kitchen #kb-planQuick{
+ font-size:.93rem;font-weight:660;line-height:1.3;color:#0f5549;border:1px solid #9dbfb3;
+ border-radius:8px;background:#fff;padding:6px;min-height:44px;white-space:normal
+}
+#tagesplanung #planRecentActions button:last-child,#tagesplanung #planRecentActions button:hover,
+#contentStart #swapActions button:hover,#kitchen #kb-planQuick:hover{color:white;background:#10594d;border-color:#10594d}
+#kitchen .kbPlanLine,#swapActions{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 9px}
+#kitchen .kbPlanLine #kb-overview{margin:0}
+#kitchen #kb-planQuick{padding:7px 12px}
+#swapActions{margin:12px 0 0}
+#contentStart .basketPrice{font-weight:650;color:#10594d;margin:.45rem 0}
+#contentStart #bedarf #dayReset:not([hidden]){background:#18583d;color:white;border:1px solid #18583d;font-weight:650;white-space:normal}
+#contentStart #bedarf #dayReset:not([hidden]):is(:hover,:active,:focus-visible){background:#123e2d;color:white}
+@media(max-width:600px){
+ #planRecent{gap:7px;padding:10px}
+ #planRecentOpen{font-size:.97rem}
+ #planRecentImage{width:58px;height:53px}
+ #kitchen #kb-planQuick{width:100%}
+}
+@media print{#kb-planQuick,#planRecentActions{display:none!important}}

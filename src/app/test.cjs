@@ -66,6 +66,8 @@ const engine=process.argv[2]||'chromium';
   assert.equal(count,files.size);
   assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),root);
   await l('#appClose').tap();
+  // Nach dem einmaligen Hinweis am Seitenende ist der Kopf auf dem Handy kompakt.
+  if(!await l('#allPages').isVisible())await l('#expand').tap();
   await l('#allPages').tap();await l('#appMenu').tap();await l('#appDialog').waitFor();
   await l('#appClose').tap();
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);

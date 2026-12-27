@@ -2,7 +2,8 @@ function initPlanung(catalog,templates){
  const $=id=>document.getElementById(id);
  const groups=window.cookPlanGroups().sort((a,b)=>a.title.localeCompare(b.title,'de'));
  const selected=new Map();
- const activeGroup=()=>groups.find(g=>g.id===picker.value);
+ let latest=null,preferred=null;
+ const activeGroup=()=>preferred?.id===picker.value?preferred:groups.find(g=>g.id===picker.value);
  // Die erste angebotene Eiweißquelle ist nicht immer die des Grundrezepts.
  const chosenDish=g=>selected.get(g.id)||g.options.find(o=>o.original)||g.options[0];
  const picker=$('planRecipe'),list=$('planRows'),plan=new Map();
@@ -241,6 +242,8 @@ function initPlanung(catalog,templates){
   entry.plus.setAttribute('aria-label',entry.name+' um eine halbe Portion erhöhen');
   entry.values.textContent=contribution(entry.recipe,count);
   totals();
+  updateSuggestion();
+  if(n)$('planNotice').textContent=entry.name+' · jetzt '+portions(count)+' im Tagesplan.';
  }
  function rowChoices(entry){
   const {group,row}=entry;
@@ -248,11 +251,12 @@ function initPlanung(catalog,templates){
    entry.recipe=option;
    change(entry,0);
    rowChoices(entry);
-   $('planNotice').textContent=entry.name+' · Tagesbilanz aktualisiert.';
+   $('planNotice').textContent=entry.name+' · '+portions(entry.count)+' im Tagesplan. Bilanz aktualisiert.';
   });
  }
  function put(key,recipe,kind,quantity=1,items=null,group=null){
-  if(plan.has(key)){
+  const existed=plan.has(key);
+  if(existed){
    change(plan.get(key),quantity);
   }else{
    const row=document.createElement('li');
@@ -282,6 +286,7 @@ function initPlanung(catalog,templates){
     }
     const next=row.nextElementSibling||row.previousElementSibling;
     plan.delete(key);
+    updateSuggestion();
     row.remove();
     safetyNote();
     totals();
@@ -294,31 +299,69 @@ function initPlanung(catalog,templates){
   }
   safetyNote();
   const addition=kind==='food'?'':portions(quantity)+' · ';
-  $('planNotice').textContent=addition+plan.get(key).name+' hinzugefügt.';
+  if(!existed)$('planNotice').textContent=addition+plan.get(key).name+' hinzugefügt.';
   return true;
  }
  // Die Zeile hat eine feste Identität, auch wenn ihre Eiweißquelle wechselt.
  // Nur erneutes Hinzufügen derselben unveränderten Variante erhöht ihre Menge.
+ function sameRecipe(entry,r){
+  if(entry.kind!=='recipe'||entry.recipe.key!==r.key)return false;
+  const signature=o=>o.preset?'':o.signature||'';
+  return signature(entry.recipe)===signature(r);
+ }
  function addPortion(group,r,quantity){
-  const existing=[...plan].find(([,e])=>e.group===group&&e.recipe.key===r.key);
+  const existing=[...plan].find(([,e])=>sameRecipe(e,r));
   return put(existing?.[0]??Symbol('recipe'),r,'recipe',quantity,null,group);
  }
- function add(id,adjusted,quantity=1){
+ // Beim Wechsel in den Plan erst anbieten. Nur der Knopfdruck bucht eine Portion.
+ function preselect(id,adjusted){
   const base=groups.find(g=>g.options.some(o=>o.id===id));
-  if(!base)return false;
+  if(!base)return;
   const standard=base.options.find(o=>o.key===adjusted?.key)||base.options.find(o=>o.id===id&&o.original);
-  if(!standard)return false;
+  if(!standard)return;
   if(![...picker.options].some(o=>o.value===base.id))filter('all');
+  const custom=adjusted&&!adjusted.preset;
+  const chosen=adjusted?{...standard,...adjusted,title:adjusted.title+(custom&&!adjusted.blend?' (angepasst)':'')}:standard;
+  // Die Standardliste bleibt unverändert. Persönliche Mengen behalten ihre eigene Kopie.
+  const source=custom&&adjusted.group||base;
+  const options=source.options.map(o=>o.key===chosen.key?chosen:o);
+  preferred={...source,options};
   picker.value=base.id;
-  selected.set(base.id,standard);
+  selected.set(base.id,chosen);
   preview();
-  if(!adjusted||adjusted.preset)return addPortion(base,standard,quantity);
-  // Eigene Mengen bleiben als Kopie separat. Der Rückwechsel stellt die Kopie wieder her.
-  const group=adjusted.group||base;
-  const custom={...standard,...adjusted,title:adjusted.title+' (angepasst)'};
-  const options=group.options.map(o=>o.key===custom.key?custom:o);
-  return put(Symbol(id),custom,'recipe',quantity,null,{...group,options});
+  return chosen;
  }
+ function add(id,adjusted,quantity=1){
+  const chosen=preselect(id,adjusted);
+  return chosen?addPortion(preferred,chosen,quantity):false;
+ }
+ function updateSuggestion(){
+  const panel=$('planRecent'),r=latest;
+  panel.hidden=!r||[...plan.values()].some(e=>sameRecipe(e,r));
+  if(panel.hidden)return;
+  $('planRecentImage').src=r.image;
+  const link=$('planRecentOpen');
+  link.href=r.href;link.onclick=r.open;link.textContent=r.title+' →';
+  const base=r.blend?r.blend.label+' · ':r.preset?'':'Angepasst · ';
+  $('planRecentBasis').textContent=base+'Je Portion '+display(r.kcal,'kcal')+' · '+display(r.protein,'protein')+' Eiweiß';
+  $('planRecentLabel').textContent='Gerade angesehen';
+ }
+ window.prepareDayPlan=()=>{
+  const r=window.lastKitchenChoice?.();
+  if(r!==latest){
+   latest=r;
+   if(r)preselect(r.id,r);
+  }
+  updateSuggestion();
+ };
+ $('planRecentActions').onclick=event=>{
+  const button=event.target.closest('button');
+  if(!button||!latest||$('planRecent').hidden)return;
+  if(add(latest.id,latest,+button.value)){
+   $('planNotice').focus({preventScroll:true});
+   reveal($('planNotice'));
+  }
+ };
  function addSelection(quantity){
   if(addPortion(activeGroup(),chosenDish(activeGroup()),quantity)&&$('planJumps').getClientRects().length){
    reveal($('planNotice'));
@@ -582,7 +625,12 @@ function initPlanung(catalog,templates){
  window.addComparisonPortion=key=>{
   const group=groups.find(g=>g.options.some(o=>o.key===key));
   if(!group)return false;
-  return addPortion(group,group.options.find(o=>o.key===key),1);
+  const r=group.options.find(o=>o.key===key);
+  return add(r.id,{...r,preset:true},1);
+ };
+ window.planSwapMeal=(title,rows)=>{
+  putMeal({title,items:rows.map(([id,m])=>({id,m}))});
+  openPlan();
  };
  window.addPlanRecipe=add;
  window.openDayPlan=openPlan;

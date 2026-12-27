@@ -161,9 +161,9 @@ const extra=[
  ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
  ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
- ['tauschen',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
- ['tauschen',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
- ['tauschen',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
+ ['rezepte',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
+ ['rezepte',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
+ ['rezepte',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
 ];
 for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
@@ -174,6 +174,11 @@ const project=[
  ['quellen','Daten und Rechenwege','Messwerte, Schätzungen, Formeln und Methoden']
 ];
 for(const [dest,title,desc] of project)entries.set(dest,{dest,title,desc,topics:[],project:true});
+// Der Hauptort ist unabhängig von der Reihenfolge im Verzeichnis.
+for(const [dest,g] of [['einstieg/wissen','planen'],['budget','einkaufen']]){
+ const r=entries.get(dest);
+ r.g=g;r.k=groups[g].k;
+}
 entries.get('gesellschaft/budgetInputs').topics.push('einkaufen');
 entries.get('naehrstoffquellen').topics.push('mikro');
 // Der alte Sprung zum Tagesziel bleibt erreichbar, hat aber keinen eigenen Listeneintrag.
@@ -305,7 +310,10 @@ const terms={
  "umwelt/tabelle":"Wasserverbrauch Fläche Energie Vergleich ifeu Phosphat",
  "visualisierungen/belag":"Brotvergleich Cheddar Käse Gouda Hummus Tofu Brotbelag Salz",
  "onehealth": "Was verbindet Mensch, Tier und Umwelt? One Health",
- "alltag": "Was esse ich unterwegs? Bahnhof Büro Kantine keine Zeit",
+ "alltag": "Was esse ich unterwegs? Bahnhof Büro Arbeit Kantine Tankstelle Supermarkt Brotdose Pausenbrot Brotzeit Snack Snacks Pause heute Frühstück Mittag Mittagessen Arbeit Arbeitspause Essen unterwegs Büro Zeit kürzeste Zeit schnell etwas mitnehmen zum Mitnehmen einpacken Lunchbox 5 Minuten ohne Kühlschrank ohne Kühlung ungekühlt haltbar ohne Besteck ohne Kochen essen kalt unterwegs Erdnussmus Alltag Mittagspause fertig vegan vegetarisch",
+ "einstieg/kapitel/alltag/bolognese/halb": "Spaghetti Bolognese weniger Fleisch Hack Hackfleisch reduzieren ersetzen die Hälfte halb tauschen Soja Sojagranulat halbieren austauschen",
+ "einstieg/kapitel/alltag/curry/halb": "Curry halb tauschen die Hälfte Hähnchen mit Tofu ersetzen",
+ "einstieg/kapitel/alltag/brot/halb": "Brotzeit Belag Gouda durch Hummus ersetzen",
  "kochbuch":"Kochbuch Rezepte Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
  "etikett":"Etikett Zutatenliste Packung Salz Natrium Produktvergleich Lebensmittelinformation Zucker",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
@@ -331,6 +339,7 @@ const terms={
 const introTerms={
  'ernaehrung/formen':'vegan vegetarisch pflanzlich pflanzenbetont omnivor mischköstlich Mischkost',
  'ernaehrung/protein':'Eiweißquellen pflanzliches Eiweiß pflanzlich tierisch',
+ 'gesundheit/wohlbefinden':'Wie bleibe ich länger satt bleiben Sättigung sättigendes Frühstück morgens schnell wieder Hunger Haferflocken Obst',
  'gesundheit/grundlagen':'gesunde Ernährung Energiebilanz Nährstoffquellen Fettqualität Eiweißqualität hochwertige Kohlenhydrate Mikronährstoffe Faustregeln',
  'alltag/tauschen':'Zutaten tauschen Nahrungsmittel austauschen vergleichen',
  'alltag/rezepte':'Hauptgerichte vergleichen günstig pflanzlich Varianten Einkaufsliste',
@@ -428,11 +437,13 @@ function collection(view,filter){
    (badge(k)||'Alle')+' <small>'+(k==='alle'?list.length:within(k).length)+'</small>',active((filter||'alle')===k))).join('');
  const other=graphic?'rechner':'grafiken';
  const cross=A(chapter(other)+(filter?'/'+filter:''),titles[other]);
- const intro=topic?'Die Kapitel führen in die Grundlagen ein. Darunter findest du einzelne Fragen, Grafiken und Rechner.':graphic?
+ const intro=topic?'Suche nach einer Frage oder wähle ein Thema. Hier findest du Erklärungen, Grafiken und Rechner.':graphic?
  'Erkunde Schaubilder und Beispiele. „Grafik + Rechner“ führt zum selben Werkzeug wie in der Liste '+cross+'.':
  'Rechne mit eigenen Angaben. Unter '+cross+' findest du alle Einträge mit „Grafik + Rechner“ und weitere Erklärungen in Bildern.';
  function entry(r,g,content,attr=''){
-  return '<a data-entry data-from="'+groups[g].k+'/'+g+'" href="'+toolURL(r.dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
+  const dest=r.dest==='alltag'&&topic&&travel?travel:r.dest;
+  if(!presetOrigin('#'+dest,groups[g].k+'/'+g))g=r.g;
+  return '<a data-entry data-from="'+groups[g].k+'/'+g+'" href="'+toolURL(dest,groups[g].k+'/'+g)+'" '+attr+'>'+content+'</a>';
  }
  function item(r){
   const g=filter?r.topics.find(g=>groups[g].k===filter):r.g;
@@ -440,6 +451,7 @@ function collection(view,filter){
   const type=(shared?'Grafik + Rechner · ':'')+entryActions[r.dest];
   return entry(r,g,'<span class="sample" aria-hidden="true">'+r.img+'</span><span class="copy"><small>'+type+'</small><b>'+r.title+'</b><span>'+(examples[r.dest]||r.desc)+'</span></span><i aria-hidden="true">›</i>','class="result" data-action="'+entryActions[r.dest]+'"'+(shared?' data-shared':''));
  }
+ let travel='';
  function block(g,match){
   const found=list.filter(r=>r.topics.includes(g)&&match(r,g));
   if(!found.length)return '';
@@ -452,18 +464,38 @@ function collection(view,filter){
   '<span>Bild, Titel und Aktion ohne Beispieltext</span></div>';
  const unique=graphic?'<label class="onlyGraphs"><input type="checkbox" id="extraGraphs" aria-controls="directory" '+(extraOnly?'checked':'')+'>Nur zusätzliche Grafiken zeigen ('+all.filter(r=>!r.calc&&(!filter||r.topics.some(g=>groups[g].k===filter))).length+')</label>':'';
  main.innerHTML='<div class="intro"><h1>'+titles[view]+'</h1><p>'+intro+'</p>'+unique+'</div>'+
- (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" placeholder="Themen durchsuchen, z. B. Eiweiß">':'')+
+ (topic?'<input id="search" aria-label="Themen durchsuchen" type="search" enterkeyhint="search" placeholder="Suchen, z. B. „ohne Kühlschrank“">':'')+
  '<nav class="tabs" aria-label="Kapitel filtern">'+filters+'</nav>'+options+
  '<div id="directory"></div>';
  function show(){
-  const words=normalize($('search')?.value||'').split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit'].includes(w));
+  // Häufige Formulierungen sollen dieselbe bereits vorhandene Antwort finden.
+  // Nur bekannte Auswahlwerte in Links übernehmen, nie den Suchtext.
+  const plain=plainFoodSearch;
+  const {query,words,cold,quick,travel:destination,onTheGo}=mealSearch($('search')?.value||'');
+  travel=destination;
+  // Die Zahlen der Themenübersicht gelten für das gesamte Verzeichnis.
+  if(topic)main.querySelectorAll('.tabs a small').forEach(el=>el.hidden=words.length>0);
+  const half=chapter('alltag')+'/bolognese/halb';
+  const featuredDest=/bolognese|weniger fleisch|hackfleisch/.test(query)?half:onTheGo?'alltag':'';
+  const taken=new Set();
   function match(r,g){
-   const text=normalize([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.purpose,entryActions[r.dest],examples[r.dest],r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('gerichte/')?'vegan vegetarisch pflanzlich Rezepte kochen':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
+   const text=plain([r.project?'Quellen Projekt Hintergrund':titles[groups[g].k],groups[g]?.label,r.title,r.desc,r.purpose,entryActions[r.dest],examples[r.dest],r.dest,r.graph?'Grafik Diagramm Visualisierung':'',r.calc?'Rechner':'',r.dest.startsWith('gerichte/')?'vegan vegetarisch pflanzlich Rezepte kochen':'',r.dest.startsWith('abnehmen/')?'Kalorienrechner kcal Energiebilanz':'',terms[r.dest]||''].join(' '));
    return words.every(w=>text.includes(w));
   }
+  function uniqueMatch(r,g){
+   if(!words.length)return true;
+   if(taken.has(r.dest)||!match(r,g))return false;
+   taken.add(r.dest);
+   return true;
+  }
+  const mainResult=topic&&words.length&&entries.get(featuredDest);
+  const mainGroup=mainResult&&mainResult.g;
+  const direct=mainGroup&&(!filter||groups[mainGroup].k===filter)&&uniqueMatch(mainResult,mainGroup)?
+   '<section class="projectIndex bestResult"><h2>Passend zu deiner Frage</h2><div class="subject">'+entry(mainResult,mainGroup,mainResult.title+'<small>'+
+   (featuredDest===half?'Hack durch Soja ersetzen · Anteil und Einkaufsliste wählen':(cold?'Ohne Kühlung · ':'')+(quick?'Bis 5 Minuten · ':'')+'Ideen zum Mitnehmen')+'&nbsp;→</small>')+'</div></section>':'';
   const matches=topic&&words.length?introductions.filter(([key,title,terms])=>{
    const k=key.split('/')[0];
-   return (!filter||k===filter)&&words.every(w=>normalize(title+' '+terms).includes(w));
+   return (!filter||k===filter)&&words.every(w=>plain(title+' '+terms).includes(w));
   }):[];
   const start=matches.length?'<section class="projectIndex"><h2>Zum Einstieg</h2><div class="subject">'+matches.map(([key,title])=>A(chapter(key),title+' →')).join('')+'</div></section>':'';
   const projectLinks=topic&&!filter?rows.filter(r=>r.project&&match(r,'')).map(r=>'<a data-entry href="'+site(r.dest)+'">'+r.title+'</a>').join(''):'';
@@ -472,14 +504,21 @@ function collection(view,filter){
   const picks=view==='rechner'?['bedarf','tagesplanung','ernaehrung','abnehmen/bilanz','kochbuch']
    .map(key=>entries.get(key)).filter(r=>r?.calc&&(!filter||r.topics.some(g=>groups[g].k===filter))):[];
   const featured=picks.length?'<section class="picked" aria-labelledby="pickTitle"><h2 id="pickTitle">Meine Empfehlungen</h2><div class="results">'+picks.map(item).join('')+'</div></section>':'';
-  $('directory').innerHTML=start+featured+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
-   const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,match)).join(''):
+  $('directory').innerHTML=direct+start+featured+Object.keys(chapters).filter(k=>!filter||filter===k).map(k=>{
+   const html=topic?Object.keys(groups).filter(g=>groups[g].k===k).map(g=>block(g,uniqueMatch)).join(''):
     (filter?within(k):list.filter(r=>r.k===k)).filter(r=>!picks.includes(r)).map(item).join('');
    return html?'<section><h2>'+A(chapter(k),titles[k]+' <span>→</span>')+'</h2><div class="'+(topic?'subjects':'results')+'">'+html+'</div></section>':'';
   }).join('')+section||'<p role="status">Kein Treffer. '+(filter?'Wähle „Alle“, um in allen Kapiteln zu suchen.':'Versuche ein Stichwort wie „Eiweiß“, „vegan“ oder „Kosten“.')+'</p>';
  }
  if(topic){
   $('search').value=pageState()?.query||'';
+  $('search').onkeydown=event=>{
+   if(event.key!=='Enter'||event.isComposing)return;
+   event.preventDefault();
+   const first=$('directory').querySelector('.bestResult a');
+   if(first)window.foodReveal(first);
+   else $('search').blur();
+  };
   $('search').oninput=()=>{
    rememberURL({...pageState(),query:$('search').value},location.href);
    show();
@@ -718,10 +757,10 @@ function toolsFor(g,items){
   mikro:['@calcium'],wohlbefinden:['abnehmen/volumen','abnehmen/faser'],
   gewicht:['abnehmen','abnehmen/beispiele','abnehmen/bilanz','muskeln','halten'],
   diabetes:['abnehmen/portion','abnehmen/faser'],khk:['wirkung','wirkung/blutdruck','@salz'],
-  planen:['tagesplanung','teller','tage','einstieg/wissen'],
-  rezepte:['gerichte','kochbuch','@rezeptwechsel','@mahlzeiten','@salz','kochen','alltag'],
+  planen:['tagesplanung','alltag','teller','tage','einstieg/wissen'],
+  rezepte:['gerichte','kochbuch','klein','@rezeptwechsel','@mahlzeiten','@salz','kochen'],
   einkaufen:['gesellschaft/budgetInputs','budget','preise','etikett','einkauf','atlas/preise'],
-  tauschen:['portionen','start','tausch','klein','@tausch','@brot','@prioritaeten'],
+  tauschen:['portionen','start','tausch','@tausch','@brot','@prioritaeten'],
   arbeit:['einstieg/folgen','gesellschaft','onehealth']
  };
  if(picks[g])return picks[g].map(id=>options.find(row=>row[0]===id));

@@ -96,36 +96,43 @@ window.cookBalance=()=>recipes.map(balancePortion);
 // Bilanz aus genau den Zutaten, die der Kochmodus für diese Variante verwendet.
 // Der Tagesplan ist eine Momentaufnahme. Beim Öffnen im selben Tab dürfen
 // zwischenzeitliche Änderungen und Timer im Kochbuch sie nicht überschreiben.
-function openPlanned(event,r,nodes){
+function openPlanned(event,r,nodes,count){
  if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
  const url=new URL(event.currentTarget.href),addr=hashOf(url);
- const same=s=>s&&JSON.stringify(s.recipe)===JSON.stringify(nodes);
- if(same(sessions.get(addr))||!sessions.has(addr)&&nodes===r.nodes)return;
+ const same=s=>s&&(!count||s.serves===count)&&JSON.stringify(s.recipe)===JSON.stringify(nodes);
+ if(same(sessions.get(addr))||!sessions.has(addr)&&nodes===r.nodes&&(!count||count===defaultServings||addr===swapRoute(r,count)))return;
  event.preventDefault();
  const prefix=addr+'/plan/';
  let key=[...sessions.keys()].find(k=>k.startsWith(prefix)&&same(sessions.get(k)));
  if(!key){
   key=prefix+sessions.size;
-  sessions.set(key,{...initial(r),recipe:clone(nodes)});
+  sessions.set(key,{...initial(r),serves:count||defaultServings,recipe:clone(nodes)});
  }
  // Nur der interne Verlauf kennt die Kopie. Die Adresse bleibt teilbar.
  visitURL(url,{planSession:key});
 }
-function planGroup(base,nodes=base.nodes,withParts=false){
+function planGroup(base,nodes=base.nodes,withParts=false,count){
  const group={id:base.family||base.id,title:dishTitle(base),type:base.type,label:'Eiweißquelle',options:[]};
  function add(r,list,label,choice){
   const info=instructions(list,'',r);
   const original=choice===undefined||choice===pick(r.nodes,proteinGroup(r));
   const photo=original?null:r.photos[choice];
-  const route='#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
+  const route=r.blend?blendKey(r):'#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
   group.options.push({
    ...balancePortion({...r,nodes:list,name:info.name,time:info.time}),
    ...(withParts?comparisonValues(list,r):{}),
-   key:route,label,original,ingredientChoice:choice??null,href:urlOf(route).href,open:e=>openPlanned(e,r,list),
-   image:new URL(recipePaths[r.id]+(photo?.file||r.photo.preview),homeURL).href
+   key:route,label,original,ingredientChoice:choice??null,
+   href:urlOf(r.blend||count&&count!==defaultServings&&!photo?swapRoute(r,count||defaultServings):route).href,
+   open:e=>openPlanned(e,r,list,count),
+   ...(base.blend?{blend:r.blend,signature:ingredientsOf(list),preset:!r.blend&&ingredientsOf(list)===ingredientsOf(r.nodes)}:{}),
+   image:new URL(recipePaths[r.id]+(photo?.file||r.photo.preview||r.photo.file),homeURL).href
   });
  }
- if(base.family){
+ if(base.blend){
+  if(base.blend.index===1)group.label='Belag';
+  planAlternatives(base,nodes,add);
+ }
+ else if(base.family){
   for(const r of recipes.filter(other=>other.family===base.family)){
    let list=r===base?nodes:r.nodes;
    if(r!==base&&nodes!==base.nodes)for(const g of groupsFor(r)){
@@ -160,23 +167,11 @@ function comparisonValues(list,r){
   cost:cost.incomplete?null:cost.value};
 }
 window.cookPlanGroups=(withParts=false)=>recipes.filter(r=>!r.family||r.variant===0).map(r=>planGroup(r,r.nodes,withParts));
-$('addDay').onclick=()=>{
- const changed=JSON.stringify(recipe)!==JSON.stringify(dish.nodes);
- let copy=null;
- if(changed){
-  const group=planGroup(dish,recipe);
-  const choice=proteinGroup(dish);
-  const selected=choice?choice.choices.findIndex(([id])=>id===pick(recipe,choice)):dish.variant||0;
-  const option=group.options[selected];
-  // Ein bloßer Wechsel der Eiweißquelle ist dieselbe Portion wie im Vergleich.
-  // Nur bei weiteren Änderungen braucht der Tagesplan eine eigene Kopie.
-  const standard=catalogVersions(dish).find(v=>v.shown===option.ingredientChoice);
-  const ingredientsOf=nodes=>JSON.stringify(nodes.map(n=>n.add));
-  const preset=!!standard&&ingredientsOf(standard.nodes)===ingredientsOf(recipe);
-  copy={...option,href:urlOf(foodLocation.hash).href,group,preset};
- }
- if(window.addPlanRecipe(dish.id,copy))window.openDayPlan();
-};
+/*Tausch*/
+function planCurrent(){
+ if(window.addPlanRecipe(dish.id,recentRecipe))window.openDayPlan();
+}
+$('addDay').onclick=$('planQuick').onclick=planCurrent;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
 const ingredients=nodes=>nodes.flatMap(n=>n.add.map(titleOf)).join(' ');
 const devicePaths={
@@ -296,13 +291,21 @@ function list(){
  const sort=$('sort').value;
  // Vergleichbare Grundrezepte. Preisänderungen in einem Einzelrezept bleiben dort.
  const unfiltered=!sort&&!q&&!selected.length;
- const proposal=!sort?window.comparedMeal?.():null;
+ const proposal=!sort?comparisonRecipe:null;
  const words=q.split(/\s+/).filter(Boolean);
  // Beim Grundrezept steht die Eiweißquelle nicht zwingend in der Adresse.
- const matchesProposal=x=>x.r.id===proposal?.id&&x.shown===proposal.ingredientChoice;
+ const matchesProposal=x=>x.r.id===proposal?.id&&x.shown===proposal.ingredientChoice&&!!x.r.blend===!!proposal.blend;
  const found=[];
  for(const r of recipes){
   if(type&&!r.type.includes(type)||device&&!r.devices.includes(device)||focus&&r.focus!==focus)continue;
+  if(proposal?.blend&&proposal.id===r.id){
+   const mix=proposal.dish;
+   const search=norm([mix.name,ingredients(mix.nodes),mix.type.join(' '),mix.devices.join(' ')].join(' '));
+   if((!max||mix.time<=max)&&words.every(w=>search.includes(w)||search.includes(w.replace(/([aou])e/g,'$1')))){
+    found.push({r:mix,shown:null,info:mix,nodes:mix.nodes,changed:false});
+    continue;
+   }
+  }
   const matches=catalogVersions(r).filter(({info,search})=>(!max||info.time<=max)&&
    words.every(w=>search.includes(w)||search.includes(w.replace(/([aou])e/g,'$1'))));
   if(!matches.length)continue;
@@ -354,10 +357,10 @@ function list(){
   const nutrient=k==='salt'?sum.display+' Salz':(k==='protein'?sum:summarize(items,'protein')).display+' Eiweiß';
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
-  const alternatives=catalogChoices(r,others,shown);
-  const route='#kochbuch/'+r.id+(changed?'/eiweiss/'+shown:'');
-  const name=changed?info.name:dishTitle(r);
-  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(info.name)}" href="${safe(urlOf(route).href)}"><span aria-hidden="true">${dishPicture(r,true,r.photos[shown]||r.photo)}</span><span><small>${info.time} Min. · ${safe(section)}</small><strong>${safe(name)}</strong>${r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
+  const alternatives=r.blend?'':catalogChoices(r,others,shown);
+  const route=proposal&&matchesProposal({r,shown})?hashOf(new URL(proposal.href)):'#kochbuch/'+r.id+(changed?'/eiweiss/'+shown:'');
+  const name=changed||r.blend?info.name:dishTitle(r);
+  const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(info.name)}" href="${safe(urlOf(route).href)}"><span aria-hidden="true">${dishPicture(r,true,r.photos[shown]||r.photo)}</span><span><small>${info.time} Min. · ${safe(section)}</small><strong>${safe(name)}</strong>${r.blend?`<span class="kbWith">${safe(r.blend.label)}</span>`:r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
   <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
   return (alternatives?`<div class="kbSelectable${r.family?' kbFamily':''}">${main}${alternatives}</div>`:main);
  }
@@ -367,7 +370,7 @@ function list(){
  preview.innerHTML=first?card(first):'';
  if(first){
   const {r,nodes}=first[0];
-  preview.querySelector('.kbCard').onclick=e=>openPlanned(e,r,nodes);
+  preview.querySelector('.kbCard').onclick=slot>=0?proposal.open:e=>openPlanned(e,r,nodes);
  }
  $('grid').innerHTML=cards.map((group,i)=>{
   const section=meal(group[0].r);
@@ -399,10 +402,18 @@ const initial=r=>({recipe:clone(r.nodes),serves:defaultServings,overrides:{},sho
 function save(){
  if(session)Object.assign(session,{recipe,serves,overrides,step:chosenStep});
 }
-window.cookLinks=(family,variant,count,scaled)=>{
+window.cookLinks=(family,variant,count,scaled,share)=>{
  const r=recipes.find(r=>r.family===family&&r.variant===variant);
- const link=r&&!scaled?`<a href="#kochbuch/${r.id}/portionen/${count}">Rezept kochen · ${safe(r.name)} →</a>`:'';
- document.getElementById('dishFlow').innerHTML=link+'<a href="#kochbuch">Alle Rezepte</a>';
+ const flow=document.getElementById('dishFlow');
+ const active=foodLocation.hash.startsWith('#gerichte');
+ const option=!scaled&&active?(variant===3&&Number.isFinite(share)?window.cookSwap(family==='curry'?3:0,share,count):
+  r?selectionOf(r,r.nodes,count,swapRoute(r,count)):null):null;
+ if(active)comparisonRecipe=recentRecipe=option;
+ const link=option?`<a href="${safe(option.href)}">Rezept kochen · ${safe(option.title)} →</a>`:
+  scaled?'<span class="fine">600 kcal dienen dem Vergleich. Im Kochbuch gilt die Rezeptportion.</span>':'';
+ flow.innerHTML=link+'<a href="#kochbuch">Alle Rezepte</a>';
+ if(option)flow.firstChild.onclick=option.open;
+ return option;
 };
 function showOrigin(){
  const e=dish.evidence,original=e.kind==='original',own=e.kind==='eigen';
@@ -450,7 +461,13 @@ window.cookVisit=(id,part)=>{
  if(stove.open)stove.close();
  session=null;window.cookTitle='';
  if(id!=='kochbuch'){structured(null);return}
- dish=recipes.find(r=>r.id===part);
+ dish=recipeById(part);
+ const [,,prod,quantity,people]=foodLocation.hash.slice(1).split('/');
+ if(dish&&prod==='anteil'&&/^\d{1,3}$/.test(quantity)&&/^[1-6]$/.test(people)){
+  const i=part==='gurkenbrot'?1:part==='spaghetti-soja'?0:part.startsWith('curry-')?3:-1;
+  const mix=swapDish(i,+quantity);
+  if(mix?.blend&&mix.id===part)dish=mix;
+ }
  $('index').hidden=!!dish;$('page').hidden=!dish;
  const saved=window.foodReturn?.book;
  if(!dish){
@@ -469,11 +486,11 @@ window.cookVisit=(id,part)=>{
  $('retrace').hidden=!back;
  $('retrace').textContent=back?'← Zurück zu'+(back==='Grafik'||back==='Studie'?'r ':'m ')+back:'';
  $('retrace').onclick=()=>history.back();
- const [,,prod,quantity]=foodLocation.hash.slice(1).split('/');
  const planned=pageState()?.planSession;
  const addr=planned?.startsWith(foodLocation.hash+'/plan/')&&sessions.has(planned)?planned:foodLocation.hash;
  if(!sessions.has(addr)){
   const s=initial(dish);
+  if(dish.blend)s.serves=+people;
   if(prod==='eiweiss'){
    const g=proteinGroup(dish);
    if(g?.choices.some(([id])=>id===quantity))s.recipe=withChoice(s.recipe,g,quantity,dish);
@@ -494,7 +511,7 @@ window.cookVisit=(id,part)=>{
  metric=saved?.metric??'kcal';
  lastMetric=saved?.lastMetric??'kcal';allNutrients=saved?.allNutrients??true;
  $('links').innerHTML='<a href="#vergleich">Gleich viel Eiweiß vergleichen</a> <a href="#bedarf">Eiweißbedarf berechnen</a> <a href="#etikett">Etiketten vergleichen</a> <a href="#einstieg/kapitel/ernaehrung/makro">Nährwerte verstehen</a> '+
- (dish.family?`<a id="kb-shop">Varianten vergleichen und Einkaufsliste für das Grundrezept ansehen</a>`:'<a href="#tagesplanung">Eigene Mahlzeit planen</a>');
+ (dish.blend?'<a id="kb-remix">Tauschanteil ändern →</a>':dish.family?`<a id="kb-shop">Varianten vergleichen und Einkaufsliste für das Grundrezept ansehen</a>`:'<a href="#tagesplanung">Eigene Mahlzeit planen</a>');
  showOrigin();
  $('parts').open=false;$('proof').open=false;
  draw();
@@ -756,6 +773,15 @@ function sources(){
 }
 function draw(){
  save();
+ if(foodLocation.hash.startsWith('#kochbuch/')){
+  recentRecipe=selectionOf(dish,recipe,serves,foodLocation.hash);
+ }
+ if($('remix')){
+  const url=urlOf('#klein/'+dish.blend.slug);
+  setViewParam(url,'tausch',dish.blend.percent);
+  setViewParam(url,'portionen',serves);
+  $('remix').href=url.href;
+ }
  if($('shop')){
   const link=urlOf('#gerichte/'+dish.family);setViewParam(link,'variante',dish.variant);
   setViewParam(link,'portionen',serves);$('shop').href=link.href;
@@ -767,7 +793,7 @@ function draw(){
  session.heading=window.cookTitle;
  const original=JSON.stringify(recipe)===JSON.stringify(dish.nodes);
  drawDishImage(original);
- if(original&&serves===defaultServings)recipeMetadata();
+ if(original&&!dish.blend&&serves===defaultServings)recipeMetadata();
  else structured(null);
  $('idea').textContent=original?dish.idea:'';
  $('idea').hidden=!$('idea').textContent;
@@ -1019,7 +1045,7 @@ function cookPlan(){
  // Nach dem Abwiegen der Pasta oder dem Mischen des Dressings ist der
  // Topf zwar frei, die Nudeln sollen aber erst zum Servieren fertig sein.
  const later=needs.map((keys,i)=>!keys.length||group==='spaghetti'&&i===3||['miso','rauchtofu'].includes(group)&&i===4);
- const info=instructions(recipe,tips[group]);
+ const info=instructions(recipe,dish.blend?'Für die Einlage die Mengen aus der Einkaufsliste verwenden.':tips[group]);
  return {needs,during,later,tip:info.tip,time:info.time};
 }
 let pulse,workflow;

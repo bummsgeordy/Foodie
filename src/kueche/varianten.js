@@ -18,7 +18,7 @@ const variations={
  knuspertofu:[smoke],backkartoffel:[{title:'Dip',choices:[['38285','Magerquark'],['38240','Sojajoghurt']]}],
  linsenpaprika:[{title:'Füllung',choices:[['38002','Feta'],['37935','Naturtofu']]}]
 };
-const groupsFor=r=>variations[r.id]||(r.family==='spaghetti'?[pasta]:['curry','bowl'].includes(r.family)?[grain]:[]);
+const groupsFor=r=>r.blend&&r.id==='gurkenbrot'?[bread]:variations[r.id]||(r.family==='spaghetti'?[pasta]:['curry','bowl'].includes(r.family)?[grain]:[]);
 const proteinGroup=r=>groupsFor(r).find(g=>g.choices.some(([id])=>r.photos[id]));
 const variantRows=(nodes,g)=>nodes.flatMap(n=>n.add).filter(r=>!r[4]&&(g.choices.some(([id])=>id===r[0])||g===grain&&r[0]==='quinoa'));
 const pick=(nodes,g)=>{const a=variantRows(nodes,g);return a.some(r=>r[0]==='quinoa')?'mix':a[0]?.[0]};
@@ -204,7 +204,7 @@ function optionsForDish(){
  });
  if(dish.family){
   const items=recipes.filter(r=>r.family===dish.family).map(r=>{
-   const active=r.id===dish.id;
+   const active=!dish.blend&&r.id===dish.id;
    const addr='#kochbuch/'+r.id+(serves===2?'':'/portionen/'+serves);
    let other=active?session:sessions.get(addr);
    if(!other){
@@ -218,6 +218,7 @@ function optionsForDish(){
    }
    return {id:r.id,text:proteinTitle(r),nodes:other.recipe,prices:other.overrides,active,addr,other,r};
   });
+  if(dish.blend)items.unshift({id:'mischung',text:dish.blend.label,nodes:recipe,prices:overrides,active:true,r:dish,addr:foodLocation.hash});
   rows.push({title:'Eiweißquelle',items});
  }
  return rows;
@@ -273,7 +274,7 @@ function drawDishImage(original){
  const caption=original?dish.summary:changed.length>(photo?1:0)?
   'Serviervorschlag. Die gewählte Beilage oder Garnitur kann vom Bild abweichen.':
   photo?instructions(recipe).notes[0]||photo.alt+'.':'Serviervorschlag. Deine Mengen stehen in der Zutatenliste.';
- $('origin').querySelector('strong').textContent=original?'Rezeptquelle':'Quelle des Grundrezepts';
+ $('origin').querySelector('strong').textContent=original&&!dish.blend?'Rezeptquelle':'Quelle des Grundrezepts';
  intro.hidden=false;
  intro.classList.add('kbPhoto');
  intro.innerHTML=dishPicture(dish,false,illustration)+'<span>'+safe(caption)+'</span>';

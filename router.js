@@ -62,7 +62,7 @@ function hashOf(url){
  const id=byPath.get(cleanPath(url.pathname));
  // Google und ältere Lesezeichen kennen auch Adressen ohne #portion.
  if(!fragment&&id==='abnehmen'&&viewParams(url).has('lebensmittel'))return '#abnehmen/portion';
- if(id?.startsWith('kochbuch/')&&/^portionen\//.test(fragment))return '#'+id+'/'+fragment;
+ if(id?.startsWith('kochbuch/')&&/^(?:portionen|anteil)\//.test(fragment))return '#'+id+'/'+fragment;
  if(Object.hasOwn(paths,fragment.split('/')[0]))return '#'+fragment;
  return id?'#'+id+(fragment?'/'+fragment.replace(/^abschnitt-/,''):''):'';
 }

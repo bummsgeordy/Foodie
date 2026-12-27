@@ -3939,8 +3939,8 @@ function kitchenView(d,plans){
  const mass=m=>F(m,Number.isInteger(m)?0:m<2?2:1)+' g';
  const plural=count===1?'1 Portion':count+' Portionen';
  const scaled=dishScale();
- window.cookLinks?.(d.slug,idx,count,scaled);
- $('dishTime').textContent='ca. '+d.time;
+ const recipe=window.cookLinks?.(d.slug,idx,count,scaled,carriedDish?.share);
+ $('dishTime').textContent='ca. '+(recipe?.time?recipe.time+' Min.':d.time);
  markup('dishPriceLine',`<strong>${d.title} · ${v[0]}</strong><br><b>${F(parts.cost,2)} € pro Portion</b>${count>1?' · '+F(parts.cost*count,2)+' € für '+plural:''} · ${F(parts.e,0)} kcal je Portion<br><small>Verbrauchte Zutaten · ${fs.some(f=>personal(f.id))?'mit eigenen Preisen':'Schätzpreise'}${scaled?' · Einkaufsliste auf 600 kcal je Portion umgerechnet, auch Bruchteile von Eiern oder Brötchen':''}</small>`);
  const names={38141:'Ei ohne Schale',45895:'Kichererbsen, abgetropft',38207:'Mais, abgetropft',46102:'Dosentomaten mit Saft',37922:'Vollkornnudeln, trocken',37919:'Reis, trocken',38575:'Linsen, trocken',38236:'Sojagranulat, trocken',22:'Currypulver'};
  markup('dishList',fs.map(f=>{
@@ -4653,10 +4653,28 @@ function draw(n){
  };
  const price='Kosten für die verwendete Menge mit Schätzpreisen oder deinen eigenen Preisen. '+linkTo('preise','Preise anpassen');
  const env='AGRIBALYSE 3.2 · französische Modellwerte. Der EF-Gesamtwert bündelt 16 gewichtete Wirkungen. Einzelwerte können anders ausfallen.';
- const twoCols=(a,b,ks,mirror=false)=>tbl([a.name,'Kennzahl',b.name],ks.map(k=>{
-  const max=Math.max(a[k]||0,b[k]||0),fmtSide=(r,i)=>value(r[k],k)+dailyPart(k,r[k])+(mirror&&a[k]!=null&&b[k]!=null?bar(r[k],max,colors[i]):'');
-  return ['<div class="vxleft">'+fmtSide(a,0)+'</div>',dims[k][0],fmtSide(b,1)]
- }));
+ // In der Spaltenüberschrift stehen die tatsächlich gerechneten Mengen.
+ // Die Quelle gehört zu den Umweltwerten, nicht zum Preis oder zum Nährwert.
+ const portionMass=m=>m.toLocaleString('de-DE',{maximumFractionDigits:1})+' g';
+ const twoCols=(a,b,ks,french=false)=>{
+  const products=[a,b];
+  const basis=n===33?(q.unit==='protein'?'Gleich viel Eiweiß':'Gleiches Gewicht'):'Je Portion';
+  const columns=products.map(r=>`<th scope="col">${point(r)}<strong>${portionMass(r.m)}</strong></th>`).join('');
+  const sources=french?`<tr class="vxOrigin"><th scope="row">Modell</th><td colspan="2"><span>AGRIBALYSE 3.2 · Frankreich</span></td></tr>`:'';
+  const modelLinks=()=>`<tr class="vxData"><th scope="row">Quelldaten</th>${products.map(r=>`<td>${r.a.code?
+   `<a href="${frenchURL(r.a.code)}" aria-label="AGRIBALYSE · Daten für ${r.name}">${r.name} ↗</a>`:'Kein Modell'}</td>`).join('')}</tr>`;
+  const lines=ks.map(k=>{
+   const full=a[k]!=null&&b[k]!=null,max=Math.max(a[k]||0,b[k]||0);
+   const name=k==='protein'?'Eiweiß':dims[k][0];
+   const cells=products.map((r,i)=>{
+    const meter=french&&full?bar(r[k],max,i?'repeating-linear-gradient(120deg,#425957 0 3px,#b6c7c3 3px 6px)':'#526764'):'';
+    return `<td><b>${value(r[k],k)}</b>${meter}${dailyPart(k,r[k])}</td>`;
+   }).join('');
+   return `<tr data-measure="${k}"><th scope="row">${name}</th>${cells}</tr>`+(french&&k==='water'?modelLinks():'');
+  });
+  return `<table class="portionModel" aria-label="${basis} · ${french?'Umweltwerte nach AGRIBALYSE':'Klimawerte nach ifeu'}">
+   <thead><tr><th scope="col">${basis}</th>${columns}</tr></thead><tbody>${sources}${lines.join('')}</tbody></table>`;
+ };
  if(n===1){
   const [a,b]=pair(gkey==='haupt'?2:0,gkey==='haupt'?3:1);
   portions(a,b,false,'Portionen vergleichen · je '+m+' g');
@@ -4930,7 +4948,7 @@ function draw(n){
   more='Der Preis berücksichtigt weder das Aminosäurenprofil noch Packungsreste. '+linkTo('bedarf','Eiweißbedarf berechnen')+' · '+linkTo('mix','Eiweißqualität vergleichen')+' · '+price;
  }else if(n===33){
 
-  const [a,t]=pair(0,6),same=select('unit','Vergleichsbasis',{mass:'Gleiches Gewicht',protein:'Gleich viel Protein'},'mass');
+  const [a,t]=pair(0,6),same=select('unit','Vergleichsbasis',{mass:'Gleiches Gewicht',protein:'Gleich viel Eiweiß'},'mass');
   const b=same==='mass'?t:data(t.id,a.protein*100/t.p);
   const waterExample=[a.id,b.id].includes(38277)&&[a.id,b.id].includes(43318);
   answer=waterExample?climateAndWater(a,b):brief([a,b],['protein','carbon']);
@@ -4939,13 +4957,13 @@ function draw(n){
   const basis=sameMass?'Je '+fmt(a.m,0)+' g Belag':'Je '+F(a.protein)+' g Eiweiß';
   const missing=[a,b].filter(r=>r.c==null);
   const scope=missing.length===2?' · beide Werte fehlen':missing.length?' · ohne Wert für '+missing[0].name:'';
-  hint=(sameMass?'Gleiches Gewicht':'Gleich viel Eiweiß')+' · ohne Brot · '+fmt(a.m,0)+' g '+a.name+' und '+F(b.m,Number.isInteger(b.m)?0:1)+' g '+b.name;
-  why=sameMass?'Beide Mengen gelten nur für den Belag.':'Für so viel Eiweiß wie in '+F(a.m)+' g '+a.name+' brauchst du rechnerisch '+F(b.m)+' g '+b.name+'.';
+  hint=(sameMass?'Gleiches Gewicht':'Gleich viel Eiweiß')+' · ohne Brot · '+portionMass(a.m)+' '+a.name+' und '+portionMass(b.m)+' '+b.name;
+  why=sameMass?'Beide Mengen gelten nur für den Belag.':'Für so viel Eiweiß wie in '+portionMass(a.m)+' '+a.name+' brauchst du rechnerisch '+portionMass(b.m)+' '+b.name+'.';
   out=`<div class="modelBasis"><strong>${basis} · ohne Brot</strong>
    ${sameMass?'':'<span>'+why+'</span>'}
    <small>Klima und Wasserknappheit · AGRIBALYSE 3.2, Frankreich</small></div>`+
-   grid(stat(point(a),F(a.m)+' g')+stat(point(b),F(b.m)+' g'),2)+twoCols(a,b,['protein','e','cost','s','f','carbon','water'],true)+dayKey(['s','f']);
-  out+='<p class="fine">Die Liter-Äquivalente berücksichtigen die Knappheit am Anbauort. Daten für '+[a,b].map(r=>link(frenchURL(r.a.code),r.name)).join(' und ')+'.</p>';
+   twoCols(a,b,['carbon','water','protein','e','cost','s','f'],true)+dayKey(['s','f']);
+  out+='<p class="fine">Die Balken haben pro Zeile eine eigene Skala. Die Liter-Äquivalente gewichten Wasser nach der Knappheit am Anbauort.</p>';
   more=price;
   if(!sameMass){why='Die Mengen dienen dem Vergleich bei gleichem Eiweißgehalt. Sie sind keine Portionsvorgabe.';out+=nutrientContext(['p'])}
   out+=detailBox('Anderes Klimamodell · Deutschland'+scope,

@@ -61,6 +61,7 @@
 }
 @media(max-width:600px){
  #kitchen #kb-proteins{font-size:.88rem;gap:.28rem;margin-bottom:.65rem}
+ #kitchen #kb-proteins>div:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
  #kitchen #kb-proteins>div{display:grid;grid-auto-flow:column;grid-auto-columns:auto;align-items:stretch;width:100%;gap:.3rem}
  #kitchen #kb-proteins :is(a,button){padding:.35rem .25rem;hyphens:auto;overflow-wrap:anywhere;min-width:0}
  #kitchen .kbOther{font-size:.84rem;gap:.35rem}

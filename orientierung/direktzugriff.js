@@ -3,8 +3,8 @@ const dock=$('altDock'),panel=$('panel'),openPanel=$('allPages');
 const linkKey=a=>a.dataset.live||a.dataset.route;
 const wayEntries=[
  ['start','Start','home'],
- ['wissen','Wissen','book','Ernährung und Umwelt verstehen'],
- ['vergleichen','Vergleichen','compare','Nährwerte und Klimawirkung'],
+ ['wissen','Wissen','book','Gesundheit und Umwelt'],
+ ['vergleichen','Vergleichen','compare','Nährwerte und Klima'],
  ['kochbuch','Ausprobieren','food','Rezepte und Tagesplan']
 ];
 function initNavigation(){
@@ -44,10 +44,10 @@ function initNavigation(){
   panel.append(section);
  }
 }
-function markPrimary(view,id,tool=false){
+function markPrimary(view,id,tool=false,compareTask=false){
  header.dataset.section=view;
  // „ernaehrung“ ist auch der Name des Wissenskapitels.
- const comparing=id==='vergleichen'||(tool&&['vergleich','tausch','portionen','gerichte','klein','start','ersatz','tage','ernaehrung'].includes(id));
+ const comparing=compareTask||id==='vergleichen'||(tool&&['vergleich','tausch','portionen','gerichte','klein','start','ersatz','tage','ernaehrung'].includes(id));
  const area=['kochbuch','tagesplanung','teller'].includes(id)?'kochbuch':
   comparing?'vergleichen':
   view==='start'?'start':view==='alltag'?'kochbuch':'wissen';
@@ -61,7 +61,8 @@ function markPrimary(view,id,tool=false){
  const bar=$('areaBar');
  const food=['portionen','vergleich','tausch'].includes(id);
  const practice=['kochbuch','tagesplanung'].includes(id);
- bar.hidden=!(food||id==='vergleichen'||practice);
+ const dishChoice=view==='vergleichen'||id==='gerichte'||id==='klein';
+ bar.hidden=!(food||dishChoice||practice);
  bar.replaceChildren();
  if(bar.hidden)return;
  const title=practice?'Ausprobieren':'Vergleichen';
@@ -77,7 +78,7 @@ function markPrimary(view,id,tool=false){
  for(const [name,symbol,href,on] of items){
   const a=document.createElement('a');
   a.href=href;a.innerHTML=mealView.icon(symbol)+name;
-  if(on)a.setAttribute('aria-current','page');
+  if(on)a.setAttribute('aria-current',href===location.href?'page':'location');
   tabs.append(a);
  }
  bar.append(head,tabs);

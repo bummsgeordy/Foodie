@@ -58,3 +58,9 @@
 #main .directAmounts button{flex:1;min-width:34px;min-height:44px;background:white;color:#1b3d42;border:1px solid #becfcf;border-radius:9px;font-size:.95rem;padding:6px}
 #main #shortRecipes button{flex-basis:100%;text-align:left;padding:9px}
 #main .directAmounts button[aria-pressed=true]{color:white;background:#10594d;font-weight:650}
+
+#main #shopTotal{font-size:.94rem;font-weight:660;color:#125b4d;margin:7px 0}
+#main .takeDish{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:0 0 8px}
+#main .takeDish :is(a,button){min-height:44px;display:inline-flex;align-items:center;font-size:.94rem;font-weight:650;color:var(--green)}
+#main .takeDish button{border:1px solid #9dbfb3;border-radius:8px;padding:7px 12px;background:white}
+#main .takeDish button:hover{background:#10594d;color:white}

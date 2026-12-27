@@ -111,38 +111,64 @@ const plate=[
  ['Soja, Brot und Obst',[[38581,200],[38110,100],[38147,150],[38563,20]],'Eine ungekühlt haltbare Einzelpackung Sojadrink erst zum Essen öffnen. Brot, Apfel und Mandeln dazu.',[0,1,2,3,4,7,8],true,true,2]
 ];
 const conditions=['Ohne Kühlung','Ohne Besteck','Bis 5 Minuten'];
-pageFx('alltag','Was kann ich jetzt essen?','Für eine Mahlzeit unterwegs ist oft entscheidend, wie viel Zeit du hast und ob du etwas kühlen kannst. Wähle deine Situation und sieh dir Ideen mit Mengen und Preisen an.',`
-<div class="scenePicker">${optsFx('fxScene','Was passt gerade?',scenes)}
-<details id="sceneSettings" open><summary id="sceneSummary">Ernährungsweise und Filter</summary>
+const places=['Brotdose','Tankstelle','Bäckerei','Supermarkt','Büro','Kantine','Lieferdienst','Ohne Kochen','Alle Orte'];
+const sceneConditions=['ohne-kuehlung','ohne-besteck','5-minuten'];
+pageFx('alltag','Unterwegs essen','Was passt in deine Pause? Du kannst mehrere Wünsche kombinieren.',`
+<div class="scenePicker">
+<div class="fxCheck" role="group" aria-label="Was brauchst du unterwegs?">${[0,2,1].map(i=>`<label><input id="fxCheck${i}" type="checkbox"> <span>${conditions[i]}</span></label>`).join('')}</div>
+<div class="sceneCount"><span role="status"><button type="button" id="sceneJump" aria-controls="fxPlates"><strong id="sceneSummary"></strong> ↓</button></span><button id="fxClear" type="button">Zurücksetzen</button></div>
+<div class="sceneDetails" id="sceneSettings">
+${optsFx('fxScene','Ort oder Situation',places,8)}
 ${optsFx('fxDiet','Ernährungsweise',['Alle','Vegetarisch','Vegan'])}
-<div class="fxCheck">${conditions.map((t,i)=>`<label><input id="fxCheck${i}" type="checkbox"> ${t}</label>`).join('')}</div>
-<button id="fxClear" type="button">Filter zurücksetzen</button></details></div>
-${outFx('fxPlates')}
+</div></div>
+<div id="fxPlates" class="fxOut" role="region" aria-label="Passende Ideen"></div>
 <p class="fine">Die Minuten meinen die Handgriffe, ohne Warte- oder Lieferzeit. Schätzpreise für verbrauchte Zutaten im Supermarkt. Vor Ort können Preise abweichen. Beispiele für Erwachsene. Prüfe Allergene, Zutaten und Kühlung auf der Packung. Brot und Brötchen können tierische Zutaten enthalten. Restaurantportionen sind Modellrezepte.</p>
 <figure id="sceneArt"><img src="brotzeit.webp" loading="lazy" width="1050" height="700" alt="Brot mit Erdnussmus, Apfel, Möhre und Wasser am Schreibtisch"><figcaption>Brotzeit für die Arbeit · KI-Illustration</figcaption></figure>`,'dge hygiene mri',['klein','Ein vertrautes Gericht verändern'],()=>{
  const s=ix('fxScene'),diet=ix('fxDiet'),checked=conditions.map((_,i)=>$('fxCheck'+i).checked);
- const available=plate.filter(([,l,,at])=>at.includes(s)&&(!diet||l.every(([id])=>!find(id).animal||diet===1&&[38683,38285].includes(id))));
+ const available=plate.filter(([,l,,at])=>(s===8||at.includes(s))&&(!diet||l.every(([id])=>!find(id).animal||diet===1&&[38683,38285].includes(id))));
  const supports=([,,,,cold,tools,min])=>[cold,tools,min<=5];
  const compatible=row=>supports(row).every((v,i)=>!checked[i]||v);
  const chosen=available.filter(item=>compatible(item));
- const labels=conditions.filter((_,i)=>checked[i]);
- if(diet)labels.unshift($('fxDiet').selectedOptions[0].textContent);
- $('sceneSummary').textContent=labels.length?'Filter · '+labels.join(' · '):'Ernährungsweise und Filter';
+ $('sceneSummary').textContent=chosen.length+(chosen.length===1?' passende Idee':' passende Ideen');
  $('sceneArt').hidden=!chosen.includes(plate[0]);
- const cards=items=>sectionGrid(items.map(([t,l,how])=>[t,`${foodLine(l)}<br><br>${how}<strong class="fxResult">${stats(l)} · Schätzpreis</strong>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`]));
+ const cards=items=>sectionGrid(items.map(row=>{
+  const [t,l,how,,,,minutes]=row;
+  const i=plate.indexOf(row);
+  const recipe=window.kitchenMatch?.(l);
+  const photo=recipe?`<a class="pauseRecipe" data-meal="${i}" href="${recipe.href}"><img width="80" height="60" alt="${recipe.title}" src="${recipe.image}"><span>Zum Rezept →</span></a>`:'';
+  return [t,`<span class="pauseFacts">${minutes} Min. · ca. ${money(totalFx(l,'cost'))} pro Portion</span>${photo}<span class="pauseFood">${foodLine(l)}</span>${how}<span class="fxResult">${stats(l).split(' · ').slice(0,3).join(' · ')}</span><button type="button" class="pausePlan" data-pause="${i}">+ 1 Portion zum Tagesplan</button>${fxLink('preise/'+l[0][0],'Preisbeispiel zur ersten Zutat')}`];
+ }));
  if(chosen.length){
   $('fxPlates').innerHTML=cards(chosen.slice(0,3))+(chosen.length>3?`<details open><summary>Weitere Ideen (${chosen.length-3})</summary>${cards(chosen.slice(3))}</details>`:'');
+  for(const a of $('fxPlates').querySelectorAll('a.pauseRecipe')){
+   a.onclick=window.kitchenMatch(plate[+a.dataset.meal][1]).open;
+  }
  }else{
-  const blocked=conditions.map((name,i)=>({name,i})).filter(({i})=>checked[i]&&available.every(row=>!supports(row)[i]));
-  $('fxPlates').innerHTML=`<div class="fxNotice"><p>Für „${scenes[s]}“ fehlt eine Idee mit ${blocked.map(o=>'„'+o.name+'“').join(' und ')}. Ändere einen Filter oder wähle eine andere Situation.</p><div class="fxControls">${blocked.map(({name,i})=>`<button data-remove-filter="${i}">„${name}“ entfernen</button>`).join('')}</div></div>`;
+  const constraints=conditions.map((name,i)=>({name,i})).filter(({i})=>checked[i]);
+  const unavailable=constraints.filter(({i})=>available.every(row=>!supports(row)[i]));
+  const blocked=unavailable.length?unavailable:constraints.filter(({i})=>available.some(row=>supports(row).every((v,k)=>k===i||!checked[k]||v)));
+  $('fxPlates').innerHTML=`<div class="fxNotice"><p>Für diese Auswahl gibt es noch keine Idee. Ändere einen Filter oder wähle eine andere Situation.</p><div class="fxControls">${blocked.map(({name,i})=>`<button data-remove-filter="${i}">„${name}“ entfernen</button>`).join('')}</div></div>`;
  }
 });
+// Die Ortswahl ist unabhängig von Zeit und Kühlung.
+$('fxScene').prepend($('fxScene').querySelector('[value="8"]'));
+$('fxScene').value=8;
+$('sceneJump').onclick=()=>window.foodReveal($('fxPlates').querySelector('.fxCard h2,.fxNotice')||$('fxPlates'));
 $('fxPlates').onclick=e=>{
+ const choice=e.target.closest('button[data-pause]');
+ if(choice){
+  const [title,items]=plate[+choice.dataset.pause];
+  const recipe=window.kitchenMatch?.(items);
+  if(recipe){
+   if(window.addPlanRecipe(recipe.id,recipe))window.openDayPlan();
+  }else window.planSwapMeal(title,items);
+  return;
+ }
  const i=e.target.dataset.removeFilter;
  if(i==null)return;
- $('fxCheck'+i).checked=false;renderers.alltag();$('sceneSummary').focus();
+ $('fxCheck'+i).checked=false;renderers.alltag();$('sceneJump').focus();
 };
-$('fxClear').onclick=()=>{$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
+$('fxClear').onclick=()=>{$('fxScene').value=8;$('fxDiet').value=0;for(let i=0;i<3;i++)$('fxCheck'+i).checked=false;renderers.alltag()};
 const unitFx={e:['Energie','kcal',0],p:['Eiweiß','g',1],b:['Ballaststoffe','g',1],s:['Salz','g',2],f:['Gesättigte Fette','g',1],cost:['Zutatenpreis','€',2],c:['Klimaanteil','kg CO₂e',2],ca:['Calcium','mg',0],b12:['Vitamin B₁₂','µg',2],b2:['Vitamin B₂','mg',2],iod:['Iodid','µg',1],fe:['Eisen','mg',2],zn:['Zink','mg',1],epa:['EPA','mg',1],dha:['DHA','mg',1],ala:['ALA','g',3],vd:['Vitamin D','µg',1]};
 // Der kurze Blick und die vollständige Tabelle greifen auf dieselben Zellen zu.
 const expandedComparisons=new Set(['mixValues','quickValues','exchangeValues','dayValues']);
@@ -203,6 +229,8 @@ function mixture(i,t){
  const parts=rows=>Object.fromEntries(['p','e','b','f','s','ca','cost'].map(k=>[k,totalFx(rows,k)]));
  return {prev,now,changed,missing,climate,fr,env,emissions,x:parts(prev),y:parts(now)};
 }
+// Ein einziger Mengenansatz für Einkauf, Kochbuch und Tagesplan.
+window.foodSwapData=(i,t)=>({changed:mixture(i,t).changed,slug:swapSlugs[i]});
 function climateDifference(kg){
  if(kg==null)return 'offen';
  if(Math.abs(kg)<1e-9)return 'unverändert';
@@ -245,6 +273,7 @@ window.foodRecipe=d=>{
  const label=rows.map(([id,m])=>F(m,2).replace(/,00$/,'')+' g '+({38867:'Hähnchen',37935:'Tofu',41981:'Hack',38236:'Sojagranulat'})[id]).join(' + ');
  const extra=['Deine Wahl · '+label,rows,step];
  extra.standard=t>=.5?1:2;
+ extra.share=t;
  return {...entry,variant:entry.variant??3,extra};
 };
 const spreads=new Map();
@@ -259,11 +288,40 @@ window.foodBread=(cfg,reset)=>{
  else if(preset)cfg[33]={a:'38277',b:'43318',m:'30',unit:'mass'};
  else delete cfg[33];
 };
+function offerSwap(count){
+ if(!foodLocation.hash.startsWith('#klein'))return;
+ const i=ix('fxRecipe'),t=ix('fxBlend')/100;
+ const option=window.cookSwap(i,t,count);
+ const box=$('swapActions');
+ if(!option){
+  box.innerHTML='<button type="button">+ 1 Portion zum Tagesplan</button>';
+  box.firstChild.onclick=()=>window.planSwapMeal(little[i][0],mixture(i,t).now);
+  return;
+ }
+ box.innerHTML='<a>Zum Rezept →</a><button type="button">+ 1 Portion zum Tagesplan</button>';
+ box.firstChild.href=option.href;
+ box.firstChild.onclick=option.open;
+ box.lastChild.onclick=()=>{if(window.addPlanRecipe(option.id,option))window.openDayPlan()};
+}
 function setupBasket(root,id){
  root.innerHTML=`<div class="basketHead"><h3>Einkaufsliste</h3><select id="${id}" aria-label="Anzahl der Portionen">${[1,2,3,4,5,6].map(n=>`<option value="${n}">${n} ${n===1?'Portion':'Portionen'}</option>`).join('')}</select></div><p class="fine"><b>Schon zu Hause?</b> Hake ab, wovon du genug hast. Die Häkchen gelten für alle Rezeptlisten bis zum Neuladen.</p><div class="basketRows"></div>`;
  const select=$(id),list=root.querySelector('.basketRows');
+ const price=document.createElement('p');
+ price.className='basketPrice fine';
+ root.querySelector('.basketHead').after(price);
+ if(id==='swapCount'){
+  select.setAttribute('aria-label','Portionen für den Einkauf');
+  price.insertAdjacentHTML('beforebegin','<div id="swapActions"></div>');
+ }
  connectBasket(list);
  let rows,lastCount;
+ function transfer(n){
+  if(id==='swapCount')offerSwap(n);
+  else if(foodLocation.hash==='#einstieg/ausprobieren'){
+   if(quickIndex===4)window.rememberMeal(rows,n);
+   else window.cookSwap(quickIndex,quickRatio,n);
+  }
+ }
  function update(){
   const n=Number(select.value);
   const next=$(id==='swapCount'?'klein':'quickNext').querySelector(id==='swapCount'?'.pageTry a':'a');
@@ -272,6 +330,9 @@ function setupBasket(root,id){
    if(viewParams(url).has('portionen')){setViewParam(url,'portionen',n);next.href=url.href}
   }
   lastCount=n;
+  const sum=totalFx(rows,'cost');
+  price.textContent=sum==null?'Gesamtpreis offen':'Ca. '+F(sum*n,2)+' € für '+n+(n===1?' Portion':' Portionen');
+  transfer(n);
   list.innerHTML=rows.map(([food,m])=>`<label><input type="checkbox" autocomplete="off" data-food="${food}" ${pantry.has(food)?'checked':''}><span>${product(food)}</span><b>${gram(m*n)}</b></label>`).join('');
  }
  select.onchange=update;
@@ -279,6 +340,7 @@ function setupBasket(root,id){
   const same=JSON.stringify(data)===JSON.stringify(rows);
   rows=data;
   if(!same||lastCount!==Number(select.value))update();
+  else transfer(lastCount);
  };
 }
 const quickList=setupBasket($('quickBasket'),'quickCount');
@@ -339,7 +401,8 @@ function quickDraw(){
  $('quickLevels').hidden=travel;
  $('quickVisual').hidden=travel;
  Array.from($('quickLevels').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(quickRatio===(j+1)/2)));
- $('quickTime').textContent=choices.find(([id])=>id===i)[2];
+ const minutes=!travel&&window.swapMinutes?.(i,quickRatio);
+ $('quickTime').textContent=minutes?'ca. '+minutes+' Min.':choices.find(([id])=>id===i)[2];
  $('quickTitle').textContent=travel?'Brotzeit zum Mitnehmen':['Spaghetti Bolognese','Gurkenbrot mit Hummus','','Tomaten-Spinat-Curry'][i];
  if(travel){
   $('quickVisual').replaceChildren();
@@ -979,6 +1042,21 @@ for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
  }
 }
 const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
+// Dieselben Begriffe und Filter für die Suche und die älteren Direkteinstiege.
+const plainFoodSearch=value=>norm(value).replace(/([aou])e/g,'$1');
+function mealSearch(value){
+ const query=plainFoodSearch(value).replace(/\bkein(?:e|en|em)?\b/g,'ohne').replace(/\bfunf\b/g,'5').replace(/\b(5)\s*min(?:ute[n]?)?\b/g,'5 minuten');
+ const words=query.split(/[^a-z0-9]+/).filter(w=>w&&!['wie','das','der','und','was','kann','ich','viel','brauche','die','ist','mit','man','eine','etwas','in','zu','fur','zum','mich','mein','mir','es','nur','bei','am','habe','gibt','als','ein','einen','sich','beim','nach','dem','meinem','so','meine'].includes(w));
+ const quick=query.includes('5 minuten')||words.includes('schnell');
+ const cold=/kuhlschrank|kuhlung|ungekuhlt|einpacken|mitnehmen|pausenbrot|brotdose|lunchbox/.test(query)&&!/\bmit (?:einem )?kuhl/.test(query);
+ const scene=/bahnhof|backerei/.test(query)?'bahnhof':/tankstelle/.test(query)?'tankstelle':/supermarkt/.test(query)?'supermarkt':
+   /kantine/.test(query)?'kantine':/mit (?:einem )?kuhlschrank/.test(query)?'buero':/ohne kochen/.test(query)?'ohne-kochen':'';
+ const hints=[scene,cold?'ohne-kuehlung':'',quick?'5-minuten':'',words.includes('besteck')&&!/mit besteck/.test(query)?'ohne-besteck':'',
+   words.includes('vegan')?'vegan':words.includes('vegetarisch')?'vegetarisch':''].filter(Boolean);
+ const travel=hints.length?'alltag/'+hints.join('/'):'';
+ const onTheGo=cold||quick||scene||/unterwegs|mittagspause|erdnussmus|besteck/.test(query);
+ return {query,words,cold,quick,travel,onTheGo};
+}
 const sceneSlugs=['arbeit','tankstelle','bahnhof','supermarkt','buero','kantine','lieferdienst','ohne-kochen','5-minuten'];
 const shortcuts=[
  ['klein/bolognese','Spaghetti Bolognese','Weniger Fleisch · halb so viel Hack','Sojagranulat'],
@@ -988,7 +1066,7 @@ const shortcuts=[
  ['klein/curry','Tofu im Curry','Hähnchen schrittweise tauschen'],
  ['budget','Wochenbudget','Günstig einkaufen und Reste einplanen','günstiger preiswert günstig essen'],
  ['ersatz/hafer','Milch und Haferdrink','Calcium und Jod vergleichen','Hafermilch'],
- ...scenes.map((scene,i)=>['alltag/'+sceneSlugs[i],scene,'Alltag · passende Mahlzeiten',['Erdnussmus Pausenbrot','','Baeckerei','Kichererbsen ohne Küche','Buero','','','ohne Kochen Gemüsepfanne','5 Minuten schnell'][i]]),
+ ...scenes.map((scene,i)=>['alltag/'+sceneSlugs[i],scene,'Alltag · passende Mahlzeiten',['Erdnussmus Pausenbrot mitnehmen einpacken ohne Kühlung ungekühlt','','Baeckerei','Kichererbsen ohne Küche','Buero','','','ohne Kochen Gemüsepfanne','5 Minuten schnell'][i]]),
  ['einstieg/wissen','Fragen aus dem Alltag','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
  ['einstieg/ausprobieren','Schneller Vergleich','Bolognese, Curry und Brotzeit']
 ];
@@ -997,13 +1075,16 @@ const searchItems=[
  ...Array.from(pageIndex,([id,{page}])=>({page,words:norm([...page.slice(1,3),terms[id],intro[id]].join(' '))}))
 ];
 $('fxQuery').oninput=()=>{
- const q=norm($('fxQuery').value.trim());$('siteLinks').hidden=!!q;
- const words=q.split(/\s+/),seen=new Set();
+ const {query:q,words,cold,quick,travel}=mealSearch($('fxQuery').value.trim());$('siteLinks').hidden=!!q;
+ const seen=new Set();
  const hits=searchItems.filter(item=>{
   const id=item.page[0];
-  if(seen.has(id)||!words.every(w=>item.words.includes(w)))return false;
+  if(seen.has(id)||!words.every(w=>plainFoodSearch(item.words).includes(w)))return false;
   seen.add(id);return true;
  });
+ if(cold&&quick&&words.every(w=>plainFoodSearch('5 Minuten schnell mitnehmen unterwegs Arbeit ohne Kühlung Kühlschrank Pausenbrot Brotdose Lunchbox ungekühlt Büro einpacken Essen Snack vegan vegetarisch ohne Besteck').includes(w))){
+  hits.unshift({page:[travel,'Unterwegs essen','Ohne Kühlung · Bis 5 Minuten']});
+ }
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
@@ -1021,12 +1102,22 @@ window.foodVisit=(id,part)=>{
   const pair={drinks:8,hack:4,hafer:2,hummus:5,lachs:3};
   if(Object.hasOwn(pair,part)){$('fxReplace').value=pair[part];$('fxEqual').value=100}
  }
- if(id==='alltag'&&!window.foodReturn&&sceneSlugs.includes(part))$('fxScene').value=sceneSlugs.indexOf(part);
+ if(id==='alltag'&&!window.foodReturn){
+  const hints=foodLocation.hash.split('/').slice(1);
+  const place=sceneSlugs.indexOf(part);
+  $('fxScene').value=place<0?8:place;
+  sceneConditions.forEach((key,i)=>$('fxCheck'+i).checked=hints.includes(key)||part==='arbeit'&&i===0);
+  $('fxDiet').value=hints.includes('vegan')?2:hints.includes('vegetarisch')?1:0;
+ }
  if(id==='abnehmen'&&window.foodReturn)drawModel();
  if(id==='klein'&&part&&!window.foodReturn){
   if(kitchenCount())$('swapCount').value=kitchenCount();
   const i=swapSlugs.indexOf(part.replace(/-(ganz|bisher)$/,''));
-  if(i>=0){$('fxRecipe').value=i;$('fxBlend').value=part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50}
+  if(i>=0){
+   $('fxRecipe').value=i;
+   const pct=viewParams().get('tausch');
+   $('fxBlend').value=/^\d{1,3}$/.test(pct)&&+pct<=100&&+pct%5===0?+pct:part.endsWith('-ganz')?100:part.endsWith('-bisher')?0:50;
+  }
  }
  window.cookVisit?.(id,part);
  if(id==='etikett')window.foodieEtikett?.(part);

@@ -155,7 +155,12 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   const primary=v.out.split('<details')[0];
   assert.ok(primary.includes('Wasserknappheit')&&!primary.includes('k. A.'));
   const mass=unit==='mass'?30:30*find(a).p/find(b).p;
-  assert.ok(primary.includes(F(mass)+' g'));
+  const headers=primary.split('<thead>')[1].split('</thead>')[0];
+  const weights=Array.from(headers.matchAll(/<strong>([0-9.,]+) g<\\/strong>/g),([,g])=>Number(g.replaceAll('.','').replace(',','.')));
+  assert.equal(weights.length,2);
+  assert.equal(weights[0],30);
+  assert.ok(Math.abs(weights[1]-mass)<=.050001);
+  assert.ok(primary.includes('AGRIBALYSE 3.2')&&primary.includes('Quelldaten'));
  }
  delete e.cfg[33];
  e.cfg[19]={group:'bowl',a:38683,b:38285};

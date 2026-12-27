@@ -37,7 +37,7 @@ const recipeDurations={
  linsenpaprika:[5,13,5,2,7]
 };
 function recipeWindows(dish,recipe,workflow){
- const durations=recipeDurations[dish.id]||recipeDurations[dish.family];
+ const durations=dish.blend?.durations||recipeDurations[dish.id]||recipeDurations[dish.family];
  const finishAt=recipe[5].minute;
  const windows=recipe.map((step,i)=>{
   const plan=durations[i];
@@ -61,7 +61,7 @@ function recipeWindows(dish,recipe,workflow){
  }
  // Beim Tausch Tofu → Hähnchen fünf Minuten zusätzlich vor dem
  // Zusammenführen in der Pfanne. Die übrigen Zutaten dürfen parallel garen.
- if(has(dish.nodes[1],'37935')&&has(recipe[1],'38867')){
+ if(!dish.blend&&has(dish.nodes[1],'37935')&&has(recipe[1],'38867')){
   const grainDelay=rice<0?0:windows[rice].duration-durations[rice];
   const extra=workflow.time-dish.time-grainDelay;
   windows[1].duration+=extra;

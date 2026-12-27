@@ -123,6 +123,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>`;
 async function run(){
+ // Die Leseansichten von Tagesplan und Kochbuch starten wie ein neuer Tab,
+ // bevor ein Besuch im Tauschrechner eine persönliche Vorschau vorbereitet.
+ const first=['einstieg','kochbuch','tagesplanung'];
  const pages=[...Object.entries(paths),...kitchen.recipes.map(r=>['kochbuch',recipePaths[r.id],r])];
 
  const dom=new JSDOM(head(site,'Foodie','Foodie',publicURL)+'</body></html>',{runScripts:'outside-only',url:site,pretendToBeVisual:true});
@@ -147,7 +150,8 @@ async function run(){
  picker.selectedIndex=0;
  picker.dispatchEvent(new window.Event('input',{bubbles:true}));
  const page={evaluate:async(fn,props)=>{await Promise.resolve();return fn(props)}};
- for(const [id,p,recipe] of pages){
+ const renderOrder=[...first.map(id=>[id,paths[id]]),...pages.filter(([id,,recipe])=>recipe||!first.includes(id))];
+ for(const [id,p,recipe] of renderOrder){
  if(errors.length)throw Error('Fehler beim Start');
  if(p)await page.evaluate(p=>{history.pushState(null,'',p);window.dispatchEvent(new window.PopStateEvent('popstate'))},site+p);
  const lead=recipe?'../../':'';
