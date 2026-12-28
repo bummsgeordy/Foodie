@@ -27,7 +27,7 @@ const engine=process.argv[2]||'chromium';
  // Für den Offline-Test daher einen eigenen HTTP-Server nach dem Laden abschalten.
  let fixture;
  if(!root){
-  const types={'.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json'};
+  const types={'.pdf':'application/pdf','.html':'text/html; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.png':'image/png','.webmanifest':'application/manifest+json'};
   fixture=require('node:http').createServer((req,res)=>{
    const name=new URL(req.url,'http://localhost').pathname.replace(/\/$/,'/index.html').slice(1);
    if(name!=='sw.js'&&!files.has(name)){res.writeHead(404);res.end();return}
@@ -78,6 +78,22 @@ const engine=process.argv[2]||'chromium';
   assert(!await l('#appOffer').isVisible());
   await p.goto(root,{timeout:15000});
   assert(await l('.fieldArt img').first().evaluate(e=>e.naturalWidth>0));
+  // Das Familiendokument hat eigene Links und bleibt ohne Server bedienbar.
+  await l('.familyDoor').tap();
+  await l('#steckbrief').waitFor();
+  assert.equal(p.url(),new URL('entdecken.html',root).href);
+  assert(await l('.heroArt').evaluate(e=>e.naturalWidth>0));
+  await l('[data-gruppe=wasser]').tap();
+  assert.match(await l('#steckbrief').textContent(),/Tee ohne Zucker/);
+  await l('.wochenfeld label').first().tap();
+  assert.equal(await l('.probiert:checked').count(),1);
+  assert.equal(await p.evaluate(async()=> (await (await fetch('wochenkarte.pdf')).text()).slice(0,5)),'%PDF-');
+  await l('[data-start=hafer]').tap();
+  await l('#packen').tap();
+  assert.match(await l('#liste').textContent(),/Hafer/);
+  await l('.zumStart').tap();
+  await l('#ways').waitFor();
+  assert.equal(p.url(),root);
   // Auch ohne Server eine Mahlzeit speichern und nach einem Neustart einplanen.
   await p.goto(new URL(require('../../wege.json').tagesplanung,root).href,{timeout:15000});
   await l('#planModes [value=meal]').tap();

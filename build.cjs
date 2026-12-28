@@ -94,6 +94,10 @@ function sharePreview(title,desc,canonical,recipe){
   image:publicURL+'bilder/foodie-vorschau.jpg','image:type':'image/jpeg',
   'image:width':'1200','image:height':'630','image:alt':'Foodie – Wie kann ich mich gesund ernähren und die Umwelt schonen? Eine Person bereitet Gemüse zu.'
  };
+ if(canonical===publicURL+familyPath)Object.assign(metadata,{
+  image:publicURL+'bilder/entdecken-pause.webp','image:type':'image/webp',
+  'image:width':'1774','image:height':'887','image:alt':'Zwei Freunde genießen zusammen ihre Schulpause.'
+ });
  if(recipe)Object.assign(metadata,{
   image:canonical+'gericht.svg','image:type':'image/svg+xml','image:width':'1200','image:height':'900',
   'image:alt':'Illustration · '+recipe.name
@@ -105,7 +109,15 @@ function sharePreview(title,desc,canonical,recipe){
  return Object.entries(metadata).map(([name,value])=>'<meta property="og:'+name+'" content="'+attr(value)+'">').join('')+
   '<meta name="twitter:card" content="summary_large_image">';
 }
-const head=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="'+lead+'icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png?v=buch"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+const commonHead=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="'+lead+'icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png?v=buch">';
+const head=(lead,title,desc,canonical,recipe,schema)=>commonHead(lead,title,desc,canonical,recipe,schema)+'<link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+const familyPath='entdecken.html';
+function buildFamily(){
+ const family=require('./src/entdecken/build.cjs')({read,env:materia.umwelt(),withBooks});
+ const opening=commonHead('','Gesunde Ernährung für Kinder und Jugendliche · Foodie',
+  'Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox.',publicURL+familyPath);
+ put(familyPath,opening+'<style>'+family.css+'</style></head><body>\n'+family.body+'<script>'+family.code+'</script></body></html>\n');
+}
 // Die Leseansicht bleibt bei einem blockierten oder fehlgeschlagenen Abruf
 // erreichbar. Erneut laden nur auf Wunsch, an derselben Stelle inkl. Parametern.
 const readingLinks=`<script>
@@ -233,7 +245,9 @@ async function run(){
  }
  if(errors.length)throw errors[0];
  }finally{window.close()}
- put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(([,p])=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
+ buildFamily();
+ const indexPaths=[...pages.map(([,p])=>p),familyPath];
+ put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexPaths.map(p=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
  put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+publicURL+'sitemap.xml\n');
  // GitHub Pages bedient /pfad als /pfad/. Sofortige Weiterleitung funktioniert
  // auch bei gesperrtem JavaScript. Der Seitenkanon bleibt ohne Ansichtszustand.
@@ -276,7 +290,7 @@ if(oldPath){
 <p>Vielleicht hat sich die Adresse geändert. Über die Sitemap findest du alle Themen, Rechner und Rezepte.</p>
 <nav><a href="${publicURL}#kapitel/sitemap">Sitemap öffnen</a>
 <a href="${publicURL}">Zur Startseite</a></nav></main></body></html>\n`);
- require('./src/app/build.cjs')(paths,rev,recipePaths,recipeAssets);
- console.log(pages.length+' Seiten generiert, davon '+kitchen.recipes.length+' Rezepte.');
+ require('./src/app/build.cjs')(paths,rev,recipePaths,[...recipeAssets,familyPath,'wochenkarte.pdf']);
+ console.log(indexPaths.length+' Seiten generiert, davon '+kitchen.recipes.length+' Rezepte.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

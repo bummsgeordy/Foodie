@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='5627190770a2109bd7414d17740b3c763867456809c5f1e581e10fa43ba5b252';
+const manifestHash='6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
 const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
  phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};
@@ -48,11 +48,25 @@ function auswahl(template=vorlage()){
  assert.ok(match,'Lebensmittelliste in foodie.in fehlt');
  return JSON.parse(match[1]);
 }
+// Separater Foodie-Auszug. Keine Vermischung mit BLS, AGRIBALYSE oder Rezeptannahmen.
+function umwelt(foods=auswahl()){
+ const read=name=>fs.readFileSync(path.join(__dirname,name));
+ const manifest=leseManifest(read('stand/manifest.json'));
+ pruefe(read('stand/umwelt.cjs'),manifest.sha256['umwelt.cjs'],'umwelt.cjs');
+ const reader=require('./stand/umwelt.cjs');
+ assert.equal(reader.version,manifest.environment.version);
+ const data=JSON.parse(pruefe(read('ifeu-2020.json'),
+  '3fb239fc20a1341eb6d5548cde35b71595a83bbc26c59a266fdd9740de984d5b','ifeu-2020.json'));
+ return reader.environment(data,foods);
+}
 function lebensmittel(template=vorlage()){
  const {index,manifest}=quelle();
  const foods=auswahl(template);
- const codes=new Set();
+ const codes=new Set(),env=umwelt(foods);
  for(const f of foods){
+  const entry=env.lookup(f.id);
+  for(const field of ['c','page','proxy','land','water','rock','prim'])
+   f[field]=entry?.[field]??(field==='proxy'?'':null);
   if(!f.code)continue;
   assert.ok(!codes.has(f.code),'BLS-Code doppelt '+f.code);
   codes.add(f.code);
@@ -87,5 +101,5 @@ function anwenden(template){
  const rows=lebensmittel(template);
  return template.replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
 }
-module.exports={spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
+module.exports={umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
 if(require.main===module)process.stdout.write(JSON.stringify(lebensmittel())+'\n');

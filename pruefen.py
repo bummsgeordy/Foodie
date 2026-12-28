@@ -1,5 +1,6 @@
 """Prüft die Daten aus foodie.in und erzeugt das Register. Python 3.9+, offline."""
 import argparse
+import hashlib
 import subprocess
 import csv
 import io
@@ -10,131 +11,17 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
-IFEU = "https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf"
-# Schlüssel = Tabelle-Nummer. Werte = Kategorie, Seite, kg CO2e/kg und ggf.
-# Tab. 7 Nr., Fläche, Wasser. Reinhardt, Gärtner und Wagner (2020), Bezugsjahr 2019.
-BELEGE = {
-    '1-49': ['Mais, Dose', 9, 1.2],
-    '1-63': ['Salatgurke, ohne Plastikfolienverpackung', 10, 0.4],
-    '1-66': ['Salatmischung, gewaschen', 10, 0.4],
-    '1-78': ['Tomaten, passiert, Dose', 10, 1.8],
-    '1-86': ['Zwiebeln', 10, 0.2],
-    '3-5': ['Fisch, Aquakultur', 13, 5.1, 8, 3, 15000],
-    '3-9': ['Hähnchen, Durchschnitt', 13, 5.5, 10, 4, 20000],
-    '3-14': ['Rindfleisch, Durchschnitt', 13, 13.6, 26, 7, 20000],
-    '3-16': ['Rinder-Hackfleisch', 13, 9.2, 25, 5, 15000],
-    '3-19': ['Schweinefleisch, Durchschnitt', 13, 4.6],
-    '3-27': ['Wurst, Bratwurst, Thüringer Rostbratwurst', 14, 2.9],
-    '3-29': ['Wurstaufschnitt vom Rind, Aufschnitt', 14, 7.9, 34, 4, 10000],
-    '4-3': ['Brötchen, Weißbrot', 15, 0.7],
-    '3-16 + 3-19': ['Modell, je 50 % Rinderhack und Schweinefleisch', 13, 6.9],
-
-    "1-19": ["Brokkoli, frisch",9,0.3],
-    "1-21": ["Champignons, frisch, hell oder dunkel",9,1.3],
-    "1-24": ["Erbsen, getrocknet",9,2.3],
-    "1-25": ["Erbsen, gefroren",9,1.2],
-    "1-37": ["Karotten",9,0.1],
-    "1-38": ["Kartoffeln, frisch",9,0.2,12,0.1,100],
-    "1-41": ["Kichererbsen, Dose",9,1.3],
-    "1-45": ["Leinsamen",9,1.4],
-    "1-46": ["Linsen, getrocknet",9,1.2],
-    "1-48": ["Linsen, Dose",9,1.7],
-    "1-5": ["Apfel, Durchschnitt",8,0.3,1,0.1,1500],
-    "1-51": ["Paprika",9,0.6],
-    "1-69": ["Spinat, frisch",10,0.2],
-    "1-71": ["Tomaten, frisch, Durchschnitt",10,0.8,33,0.1,1000],
-    "2-10": ["Käse, Frischkäse",11,5.5],
-    "2-12": ["Käse, Feta",11,7],
-    "2-13": ["Käse, Hartkäse, wie Emmentaler",11,6],
-    "2-15": ["Käse-Ersatz, veganer Käse, auf Basis von Kokosfett",11,2],
-    "2-16": ["Milch, ESL, Vollmilch, Verbundkarton",11,1.4,15,0.5,2000],
-    "2-22": ["Milch-Ersatz, Hafermilch",12,0.3,16,0.2,300],
-    "2-24": ["Milch-Ersatz, Sojamilch",12,0.4,17,0.3,3000],
-    "2-27": ["Quark, Magerquark, 10 % Fett",12,2.4],
-    "2-3": ["Ei",11,3,5,3,900],
-    "2-4": ["Joghurt, natur, Kunststoffbecher papierummantelt",11,1.7],
-    "2-7": ["Joghurt-Ersatz, Soja, Kunststoffbecher papierummantelt",11,0.6,11,0.3,3000],
-    "2-8": ["Käse, Durchschnitt",11,5.7,13,1.5,6000],
-    "3-13": ["Lupinenmehl",13,0.4],
-    "3-22": ["Seitan",14,2.5,28,2,3000],
-    "3-23": ["Sojagranulat, Textured Vegetable Protein (TVP)",14,1,29,2,30000],
-    "3-24": ["Tempeh",14,0.7],
-    "3-25": ["Tofu",14,1,32,0.5,7000],
-    "4-1": ["Brot, Mischbrot",15,0.6,2,0.3,600],
-    "4-10": ["Haferflocken",15,0.6],
-    "4-16": ["Nudeln",15,0.7,18,0.4,600],
-    "4-21": ["Rapsöl, Glaseinwegflasche",16,3.3,23,2,800],
-    "4-22": ["Reis",16,3.1,24,0.7,60000],
-    "4-24": ["Sonnenblumenkerne",16,1.5,30,0.5,7000],
-    "4-4": ["Bulgur",15,0.6],
-    "4-7": ["Erdnussbutter",15,2],
-}
-# Zuordnung je Lebensmittel. Der zweite Wert verweist auf Tabelle 7.
-FUNDSTELLEN = {
-    41981: ('3-16', 25),
-    43896: ('3-16 + 3-19', None),
-    39213: ('3-14', 26),
-    38867: ('3-9', 10),
-    39116: ('3-9', 10),
-    39114: ('3-9', 10),
-    38825: ('3-19', None),
-    38440: ('3-5', 8),
-    43119: ('3-27', None),
-    43597: ('3-29', 34),
-    38648: ('2-8', 13),
-    38113: ('4-3', None),
-    38201: ('1-86', None),
-    38529: ('1-66', None),
-    38203: ('1-63', None),
-    46102: ('1-78', None),
-    38207: ('1-49', None),
-
-    1: ("3-25", None),
-    6: ("3-24", None),
-    7: ("3-25", None),
-    15: ("2-15", None),
-    19: ("4-1", 2),
-    20: ("2-10", None),
-    37914: ("4-10", None),
-    37919: ("4-22", 24),
-    37922: ("4-16", 18),
-    37929: ("1-51", None),
-    37935: ("3-25", 32),
-    38002: ("2-12", None),
-    38110: ("4-1", 2),
-    38136: ("2-22", 16),
-    38141: ("2-3", 5),
-    38147: ("1-5", 1),
-    38192: ("1-19", None),
-    38205: ("1-71", 33),
-    38211: ("1-37", None),
-    38230: ("1-45", None),
-    38232: ("4-24", 30),
-    38236: ("3-23", 29),
-    38240: ("2-7", 11),
-    38256: ("1-21", None),
-    38263: ("2-16", 15),
-    38277: ("2-8", 13),
-    38285: ("2-27", None),
-    38433: ("1-69", None),
-    38557: ("1-25", None),
-    38559: ("4-7", None),
-    38575: ("1-46", None),
-    38576: ("1-24", None),
-    38581: ("2-24", 17),
-    38587: ("1-38", 12),
-    38596: ("2-16", None),
-    38605: ("2-4", None),
-    38606: ("2-4", None),
-    38618: ("2-13", None),
-    38746: ("4-21", 23),
-    38917: ("4-4", None),
-    38959: ("3-13", None),
-    38969: ("2-24", 17),
-    40199: ("3-22", 28),
-    45895: ("1-41", None),
-    46106: ("1-48", None),
-}
+# Dieselbe projektgebundene Auswahl wie im Materia-Modul. Unabhängige Kontrolle am CSV-Ergebnis.
+IFEU_DATA = json.loads((ROOT / "src/materia/ifeu-2020.json").read_text(encoding="utf-8"))
+IFEU = IFEU_DATA["url"]
+FUNDSTELLEN = {int(i): (r["reference"], r["table7"]) for i, r in IFEU_DATA["foods"].items()}
+IFEU_FIELDS = (
+    "ID Lebensmittel Beispielportion Einheit Klima_Status CO2e_kg_pro_kg ifeu_Kategorie Ersatzgrund "
+    "ifeu_Tabelle_Nr ifeu_CO2_URL Flaeche_m2a_Aeq_pro_kg Wasser_L_Aeq_pro_kg ifeu_Tabelle7_Nr "
+    "ifeu_Umwelt_URL Phosphatgestein_g_Aeq_pro_kg Primaerenergie_kWh_Aeq_pro_kg"
+).split()
+# Prüfsumme über die 16 Spalten der bestätigten Foodie-Zuordnungen vom 28.12.2026.
+IFEU_HASH = "36f93fc258210b1eaefa1e60a95bef969d5e2171e73048145dbc49c89922f2bc"
 HINWEISE = {
     41981: '100 g für eine Sauce, 125 g für ein Patty oder 150 g für ein großes Patty.',
     45117: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
@@ -226,15 +113,6 @@ EXTRA = {
     "tyr": "Tyrosin_g",
     "vln": "Valin_g"
 }
-# ifeu Tab. 7 je kg. Reihenfolge Phosphatgestein (g Äq.), Primärenergie (kWh Äq.)
-UMWELT = {
-    8: [20, 15],
-    10: [60, 10],
-    25: [50, 6],
-    26: [70, 8],
-    34: [60, 6],
-1: [1, 0.8], 2: [30, 2], 5: [10, 6], 11: [1, 3], 12: [6, 2], 13: [60, 8], 15: [20, 2], 16: [8, 3], 17: [8, 1.5], 18: [40, 2], 23: [150, 5], 24: [30, 5], 28: [200, 5], 29: [15, 3], 30: [70, 2], 32: [3, 3], 33: [2, 1.5]}
-
 def pruefe(ok, fehler):
     if not ok:
         raise ValueError(fehler)
@@ -339,8 +217,10 @@ def lesen():
             erlaubt.update({13:{"mono","poly","vd","b12"},15:{"b12"}}.get(i,set()))
             pruefe(set(x).intersection(EXTRA) == erlaubt and all(isinstance(x[k],(float,int)) and x[k]>=0 for k in erlaubt), f"{i} Produktdeklaration prüfen")
             pruefe(x.get("sugar",0)<=x.get("kh",0) and x.get("fat",100)>=x["f"],f"{i} Teilmengen prüfen")
-        fn = FUNDSTELLEN.get(i, (None, None))[1]
-        pruefe([x["rock"],x["prim"]] == UMWELT.get(fn,[None,None]), f"{i} Phosphat/Energie")
+        nr = FUNDSTELLEN.get(i, (None, None))[1]
+        factors = IFEU_DATA["resources"][str(nr)] if nr else {}
+        for field in ("land", "water", "rock", "prim"):
+            pruefe(x[field] == factors.get(field), f"{i} Tabelle 7 · {field}")
         if x.get("url"):
             pruefe(x["url"].startswith("https://"), f"{i} URL")
         else:
@@ -349,11 +229,9 @@ def lesen():
             pruefe(not x["proxy"] and all(x[k] is None for k in ["page", "land", "water"]), f"{i} Umweltfelder")
             continue
         key, nr = FUNDSTELLEN[i]
-        beleg = BELEGE[key]
-        pruefe([x["page"], x["c"]] == beleg[1:3] and x["unit"] == "g", f"{i} CO₂-Quelle")
+        beleg = IFEU_DATA["climate"][key]
+        pruefe([x["page"], x["c"]] == [beleg["page"], beleg["kgCO2e"]] and x["unit"] == "g", f"{i} CO₂-Quelle")
         pruefe(not x.get("url") or i==6 or x["proxy"], f"{i} Produkt braucht Ersatzwert-Markierung")
-        umwelt = [nr, x["land"], x["water"]]
-        pruefe(umwelt == ([None] * 3 if nr is None else beleg[3:]), f"{i} Tabelle 7")
     aa = list(EXTRA)[-11:]
     print("Zusatzwerte",sum(x.get(k) is not None for x in foods for k in EXTRA))
     print("Auswertbare Profile",sum(x["p"]>0 and all(x.get(k) is not None for k in aa) for x in foods))
@@ -399,7 +277,7 @@ def erzeugen(foods):
         counts[status] += 1
         counts[quelle] += 1
         key, nr = FUNDSTELLEN.get(i, ("", None))
-        kategorie = BELEGE[key][0] if key else ""
+        kategorie = IFEU_DATA["climate"][key]["name"] if key else ""
         c_url = f'{IFEU}#page={x["page"]}' if key else ""
         u_url = f"{IFEU}#page={19 if nr <= 18 else 20}" if nr else ""
         if nr:
@@ -428,7 +306,12 @@ def erzeugen(foods):
         if notiz:
             detail += ". " + notiz
         gruppen.setdefault(x["g"], []).append(f'| {x["n"]} | {beleg} | {kompakt(x["p"])} / {x["e"]} | {co} | {umwelt} | {detail} |')
-    for row in csv.DictReader(io.StringIO(out.getvalue()), delimiter=";"):
+    rows = list(csv.DictReader(io.StringIO(out.getvalue()), delimiter=";"))
+    selected = sorted([[r[k] for k in IFEU_FIELDS] for r in rows if r["ifeu_Tabelle_Nr"]])
+    canonical = json.dumps(selected, ensure_ascii=False, indent=2) + "\n"
+    pruefe(hashlib.sha256(canonical.encode()).hexdigest() == IFEU_HASH,
+           "ifeu · Auswahl und Angaben mit der dokumentierten Freigabe abgleichen")
+    for row in rows:
         i = int(row["ID"])
         pruefe(row["ifeu_Tabelle_Nr"] == FUNDSTELLEN.get(i, ("", None))[0], f"{i} ifeu-Quelle in CSV")
         if row["BLS_Code"] == "G103100":

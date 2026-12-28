@@ -69,6 +69,11 @@
  <div class="fieldArt"><img src="bilder/umwelt.webp" alt="Gemüsegarten mit einem Bach zwischen den Feldern"></div>
 </section>
 <nav id="ways" aria-label="Foodie entdecken"></nav>
+<a class="familyDoor" href="entdecken.html" target="_self">
+ <img src="bilder/entdecken-pause.webp" width="1774" height="887" alt="Zwei Kinder in der Schulpause">
+ <span><strong>Foodie mit Kindern und Jugendlichen entdecken</strong><small>Lebensmittel kennenlernen, die Wochenkarte ausfüllen und eine Pausenbox packen.</small></span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a>
 <div id="exampleStart"></div>
 <section class="homeSteps" aria-labelledby="homeStepsTitle">
  <h2 id="homeStepsTitle">So nutzt du Foodie</h2>
@@ -103,7 +108,7 @@
    <div class="homeLinks"><a data-live="kochbuch">Rezepte entdecken</a><a data-live="naehrstoffquellen">Nährstoffquellen vergleichen</a></div>
   </div>
  </div>
- <p class="homeShared">@@BOOK_materia<span>Beide Projekte rechnen mit <a href="https://naehrstoffatlas.engert.me/#materia" target="_blank" rel="noopener noreferrer">Materia</a>, der gemeinsamen Datenbasis für Lebensmittel und Nährwerte.</span></p>
+ <p class="homeShared">@@BOOK_materia<span>Beide Projekte rechnen mit <a href="https://naehrstoffatlas.engert.me/#materia" target="_blank" rel="noopener noreferrer">Materia</a>, der gemeinsamen Datenbasis für Nährwerte. Foodie ergänzt <a data-live="quellen">Umweltwerte aus der ifeu-Studie</a>.</span></p>
 </section>
 <section class="homeGuideLinks" aria-labelledby="homeFind">
  <h2 id="homeFind">Zwei Ideen für deine nächste Mahlzeit</h2>
@@ -364,7 +369,7 @@
 </div>
 <nav class="tabs sourceChapters" aria-label="Quellen nach Kapitel"><a href="#quellen/belege-ernaehrung">Grundlagen der Ernährung</a><a href="#quellen/belege-gesundheit">Gesundheit</a><a href="#quellen/belege-umwelt">Umwelt &amp; Gesellschaft</a><a href="#quellen/belege-alltag">Umsetzung im Alltag</a></nav>
 <p class="sourceKey"><strong>Empfehlungen</strong> geben Orientierung für eine bestimmte Gruppe. <strong>Studien</strong> zeigen, was bei den untersuchten Menschen beobachtet oder getestet wurde. <strong>Modellrechnungen</strong> zeigen, was sich unter festgelegten Annahmen ändert.</p>
-<div class="dataRoutes"><a data-live="quellen"><strong>Daten und Rechenwege →</strong>Wie berechnet Foodie die Werte und wo liegen die Grenzen?</a><a data-live="atlas"><strong>Lebensmitteldaten →</strong>Welche Werte und Quellen gibt es für eine bestimmte Zutat?</a></div>
+<div class="dataRoutes"><a data-live="quellen"><strong>Daten und Rechenwege →</strong>Woher kommen Nährwerte und Umweltdaten? So nutzt Foodie Materia und die ifeu-Studie.</a><a data-live="atlas"><strong>Lebensmitteldaten →</strong>Welche Werte und Quellen gibt es für eine bestimmte Zutat?</a></div>
 <p class="small">Abgleich vom 19.12.2026 · <a data-live="autor">Über Foodie</a></p>
 <div id="backref" class="jump"></div>
 

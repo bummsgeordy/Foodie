@@ -1,0 +1,860 @@
+{
+  "id": "ifeu-2020-foodie",
+  "version": "2026-12-28.1",
+  "source": "Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg.",
+  "url": "https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf",
+  "documentSha256": "3b2ceb05080be3e0e494d6b3c1bab38a34c311f9ad6980733957531e482d010e",
+  "year": 2019,
+  "boundary": "Deutschland · bis zur Supermarktkasse je kg Einkaufsgewicht",
+  "permission": "LicenseRef-ifeu-Foodie-2020",
+  "scope": "Nutzung für Foodie als kostenloses privates Bildungsprojekt bestätigt. 62 Lebensmittel mit 53 unterschiedlichen Verweisen auf 52 Einzelpositionen der Tabellen 1–4. Der Verweis für gemischtes Hackfleisch kombiniert zwei davon. Für 27 Lebensmittel kommen 22 Positionen aus Tabelle 7 hinzu. Keine allgemeine Nachnutzungslizenz.",
+  "changes": "Deutschland 2019 · Foodie-Zuordnung, Näherungen und Portionsrechnungen",
+  "units": {
+    "climate": "kg CO₂e/kg",
+    "land": "m²·a Naturflächenbelegung/kg",
+    "water": "l Wasseräquivalente/kg (knappheitsgewichtet)",
+    "rock": "g Phosphatgesteinäquivalente/kg",
+    "prim": "kWh nicht erneuerbare Primärenergieäquivalente/kg"
+  },
+  "climate": {
+    "1-5": {
+      "name": "Apfel, Durchschnitt",
+      "page": 8,
+      "kgCO2e": 0.3
+    },
+    "1-19": {
+      "name": "Brokkoli, frisch",
+      "page": 9,
+      "kgCO2e": 0.3
+    },
+    "1-21": {
+      "name": "Champignons, frisch, hell oder dunkel",
+      "page": 9,
+      "kgCO2e": 1.3
+    },
+    "1-24": {
+      "name": "Erbsen, getrocknet",
+      "page": 9,
+      "kgCO2e": 2.3
+    },
+    "1-25": {
+      "name": "Erbsen, gefroren",
+      "page": 9,
+      "kgCO2e": 1.2
+    },
+    "1-37": {
+      "name": "Karotten",
+      "page": 9,
+      "kgCO2e": 0.1
+    },
+    "1-38": {
+      "name": "Kartoffeln, frisch",
+      "page": 9,
+      "kgCO2e": 0.2
+    },
+    "1-41": {
+      "name": "Kichererbsen, Dose",
+      "page": 9,
+      "kgCO2e": 1.3
+    },
+    "1-45": {
+      "name": "Leinsamen",
+      "page": 9,
+      "kgCO2e": 1.4
+    },
+    "1-46": {
+      "name": "Linsen, getrocknet",
+      "page": 9,
+      "kgCO2e": 1.2
+    },
+    "1-48": {
+      "name": "Linsen, Dose",
+      "page": 9,
+      "kgCO2e": 1.7
+    },
+    "1-49": {
+      "name": "Mais, Dose",
+      "page": 9,
+      "kgCO2e": 1.2
+    },
+    "1-51": {
+      "name": "Paprika",
+      "page": 9,
+      "kgCO2e": 0.6
+    },
+    "1-63": {
+      "name": "Salatgurke, ohne Plastikfolienverpackung",
+      "page": 10,
+      "kgCO2e": 0.4
+    },
+    "1-66": {
+      "name": "Salatmischung, gewaschen",
+      "page": 10,
+      "kgCO2e": 0.4
+    },
+    "1-69": {
+      "name": "Spinat, frisch",
+      "page": 10,
+      "kgCO2e": 0.2
+    },
+    "1-71": {
+      "name": "Tomaten, frisch, Durchschnitt",
+      "page": 10,
+      "kgCO2e": 0.8
+    },
+    "1-78": {
+      "name": "Tomaten, passiert, Dose",
+      "page": 10,
+      "kgCO2e": 1.8
+    },
+    "1-86": {
+      "name": "Zwiebeln",
+      "page": 10,
+      "kgCO2e": 0.2
+    },
+    "2-3": {
+      "name": "Ei",
+      "page": 11,
+      "kgCO2e": 3
+    },
+    "2-4": {
+      "name": "Joghurt, natur, Kunststoffbecher papierummantelt",
+      "page": 11,
+      "kgCO2e": 1.7
+    },
+    "2-7": {
+      "name": "Joghurt-Ersatz, Soja, Kunststoffbecher papierummantelt",
+      "page": 11,
+      "kgCO2e": 0.6
+    },
+    "2-8": {
+      "name": "Käse, Durchschnitt",
+      "page": 11,
+      "kgCO2e": 5.7
+    },
+    "2-10": {
+      "name": "Käse, Frischkäse",
+      "page": 11,
+      "kgCO2e": 5.5
+    },
+    "2-12": {
+      "name": "Käse, Feta",
+      "page": 11,
+      "kgCO2e": 7
+    },
+    "2-13": {
+      "name": "Käse, Hartkäse, wie Emmentaler",
+      "page": 11,
+      "kgCO2e": 6
+    },
+    "2-15": {
+      "name": "Käse-Ersatz, veganer Käse, auf Basis von Kokosfett",
+      "page": 11,
+      "kgCO2e": 2
+    },
+    "2-16": {
+      "name": "Milch, ESL, Vollmilch, Verbundkarton",
+      "page": 11,
+      "kgCO2e": 1.4
+    },
+    "2-22": {
+      "name": "Milch-Ersatz, Hafermilch",
+      "page": 12,
+      "kgCO2e": 0.3
+    },
+    "2-24": {
+      "name": "Milch-Ersatz, Sojamilch",
+      "page": 12,
+      "kgCO2e": 0.4
+    },
+    "2-27": {
+      "name": "Quark, Magerquark, 10 % Fett",
+      "page": 12,
+      "kgCO2e": 2.4
+    },
+    "3-5": {
+      "name": "Fisch, Aquakultur",
+      "page": 13,
+      "kgCO2e": 5.1
+    },
+    "3-9": {
+      "name": "Hähnchen, Durchschnitt",
+      "page": 13,
+      "kgCO2e": 5.5
+    },
+    "3-13": {
+      "name": "Lupinenmehl",
+      "page": 13,
+      "kgCO2e": 0.4
+    },
+    "3-14": {
+      "name": "Rindfleisch, Durchschnitt",
+      "page": 13,
+      "kgCO2e": 13.6
+    },
+    "3-16": {
+      "name": "Rinder-Hackfleisch",
+      "page": 13,
+      "kgCO2e": 9.2
+    },
+    "3-16 + 3-19": {
+      "name": "Modell, je 50 % Rinderhack und Schweinefleisch",
+      "page": 13,
+      "kgCO2e": 6.9,
+      "shares": {
+        "3-16": 0.5,
+        "3-19": 0.5
+      }
+    },
+    "3-19": {
+      "name": "Schweinefleisch, Durchschnitt",
+      "page": 13,
+      "kgCO2e": 4.6
+    },
+    "3-22": {
+      "name": "Seitan",
+      "page": 14,
+      "kgCO2e": 2.5
+    },
+    "3-23": {
+      "name": "Sojagranulat, Textured Vegetable Protein (TVP)",
+      "page": 14,
+      "kgCO2e": 1
+    },
+    "3-24": {
+      "name": "Tempeh",
+      "page": 14,
+      "kgCO2e": 0.7
+    },
+    "3-25": {
+      "name": "Tofu",
+      "page": 14,
+      "kgCO2e": 1
+    },
+    "3-27": {
+      "name": "Wurst, Bratwurst, Thüringer Rostbratwurst",
+      "page": 14,
+      "kgCO2e": 2.9
+    },
+    "3-29": {
+      "name": "Wurstaufschnitt vom Rind, Aufschnitt",
+      "page": 14,
+      "kgCO2e": 7.9
+    },
+    "4-1": {
+      "name": "Brot, Mischbrot",
+      "page": 15,
+      "kgCO2e": 0.6
+    },
+    "4-3": {
+      "name": "Brötchen, Weißbrot",
+      "page": 15,
+      "kgCO2e": 0.7
+    },
+    "4-4": {
+      "name": "Bulgur",
+      "page": 15,
+      "kgCO2e": 0.6
+    },
+    "4-7": {
+      "name": "Erdnussbutter",
+      "page": 15,
+      "kgCO2e": 2
+    },
+    "4-10": {
+      "name": "Haferflocken",
+      "page": 15,
+      "kgCO2e": 0.6
+    },
+    "4-16": {
+      "name": "Nudeln",
+      "page": 15,
+      "kgCO2e": 0.7
+    },
+    "4-21": {
+      "name": "Rapsöl, Glaseinwegflasche",
+      "page": 16,
+      "kgCO2e": 3.3
+    },
+    "4-22": {
+      "name": "Reis",
+      "page": 16,
+      "kgCO2e": 3.1
+    },
+    "4-24": {
+      "name": "Sonnenblumenkerne",
+      "page": 16,
+      "kgCO2e": 1.5
+    }
+  },
+  "resources": {
+    "1": {
+      "rock": 1,
+      "land": 0.1,
+      "water": 1500,
+      "prim": 0.8
+    },
+    "2": {
+      "rock": 30,
+      "land": 0.3,
+      "water": 600,
+      "prim": 2
+    },
+    "5": {
+      "rock": 10,
+      "land": 3,
+      "water": 900,
+      "prim": 6
+    },
+    "8": {
+      "rock": 20,
+      "land": 3,
+      "water": 15000,
+      "prim": 15
+    },
+    "10": {
+      "rock": 60,
+      "land": 4,
+      "water": 20000,
+      "prim": 10
+    },
+    "11": {
+      "rock": 1,
+      "land": 0.3,
+      "water": 3000,
+      "prim": 3
+    },
+    "12": {
+      "rock": 6,
+      "land": 0.1,
+      "water": 100,
+      "prim": 2
+    },
+    "13": {
+      "rock": 60,
+      "land": 1.5,
+      "water": 6000,
+      "prim": 8
+    },
+    "15": {
+      "rock": 20,
+      "land": 0.5,
+      "water": 2000,
+      "prim": 2
+    },
+    "16": {
+      "rock": 8,
+      "land": 0.2,
+      "water": 300,
+      "prim": 3
+    },
+    "17": {
+      "rock": 8,
+      "land": 0.3,
+      "water": 3000,
+      "prim": 1.5
+    },
+    "18": {
+      "rock": 40,
+      "land": 0.4,
+      "water": 600,
+      "prim": 2
+    },
+    "23": {
+      "rock": 150,
+      "land": 2,
+      "water": 800,
+      "prim": 5
+    },
+    "24": {
+      "rock": 30,
+      "land": 0.7,
+      "water": 60000,
+      "prim": 5
+    },
+    "25": {
+      "rock": 50,
+      "land": 5,
+      "water": 15000,
+      "prim": 6
+    },
+    "26": {
+      "rock": 70,
+      "land": 7,
+      "water": 20000,
+      "prim": 8
+    },
+    "28": {
+      "rock": 200,
+      "land": 2,
+      "water": 3000,
+      "prim": 5
+    },
+    "29": {
+      "rock": 15,
+      "land": 2,
+      "water": 30000,
+      "prim": 3
+    },
+    "30": {
+      "rock": 70,
+      "land": 0.5,
+      "water": 7000,
+      "prim": 2
+    },
+    "32": {
+      "rock": 3,
+      "land": 0.5,
+      "water": 7000,
+      "prim": 3
+    },
+    "33": {
+      "rock": 2,
+      "land": 0.1,
+      "water": 1000,
+      "prim": 1.5
+    },
+    "34": {
+      "rock": 60,
+      "land": 4,
+      "water": 10000,
+      "prim": 6
+    }
+  },
+  "foods": {
+    "1": {
+      "name": "Taifun Räuchertofu Klassik",
+      "code": null,
+      "reference": "3-25",
+      "table7": null,
+      "proxy": "Tofu allgemein"
+    },
+    "6": {
+      "name": "Tempeh",
+      "code": null,
+      "reference": "3-24",
+      "table7": null,
+      "proxy": ""
+    },
+    "7": {
+      "name": "Taifun Tofu natur",
+      "code": null,
+      "reference": "3-25",
+      "table7": null,
+      "proxy": "Tofu allgemein"
+    },
+    "15": {
+      "name": "Violife Würzig, Kokosölbasis",
+      "code": null,
+      "reference": "2-15",
+      "table7": null,
+      "proxy": "Käsealternative auf Kokosfettbasis"
+    },
+    "19": {
+      "name": "Dinkelvollkornbrot · Mestemacher",
+      "code": null,
+      "reference": "4-1",
+      "table7": 2,
+      "proxy": "Mischbrot"
+    },
+    "20": {
+      "name": "Frischkäse · Almette Natur",
+      "code": null,
+      "reference": "2-10",
+      "table7": null,
+      "proxy": "Frischkäse allgemein"
+    },
+    "37914": {
+      "name": "Haferflocken",
+      "code": "C133000",
+      "reference": "4-10",
+      "table7": null,
+      "proxy": ""
+    },
+    "37919": {
+      "name": "Reis, weiß, trocken",
+      "code": "C352000",
+      "reference": "4-22",
+      "table7": 24,
+      "proxy": ""
+    },
+    "37922": {
+      "name": "Vollkornnudeln, trocken",
+      "code": "E510000",
+      "reference": "4-16",
+      "table7": 18,
+      "proxy": "Nudeln allgemein"
+    },
+    "37929": {
+      "name": "Paprika, rot",
+      "code": "G543100",
+      "reference": "1-51",
+      "table7": null,
+      "proxy": ""
+    },
+    "37935": {
+      "name": "Tofu natur",
+      "code": "H861000",
+      "reference": "3-25",
+      "table7": 32,
+      "proxy": ""
+    },
+    "38002": {
+      "name": "Feta",
+      "code": "M012200",
+      "reference": "2-12",
+      "table7": null,
+      "proxy": ""
+    },
+    "38110": {
+      "name": "Roggenvollkornbrot",
+      "code": "B121000",
+      "reference": "4-1",
+      "table7": 2,
+      "proxy": "Mischbrot"
+    },
+    "38113": {
+      "name": "Weizenbrötchen",
+      "code": "B511000",
+      "reference": "4-3",
+      "table7": null,
+      "proxy": ""
+    },
+    "38136": {
+      "name": "Haferdrink, ungesüßt",
+      "code": "C660000",
+      "reference": "2-22",
+      "table7": 16,
+      "proxy": "Haferdrink allgemein"
+    },
+    "38141": {
+      "name": "Hühnerei, roh",
+      "code": "E111100",
+      "reference": "2-3",
+      "table7": 5,
+      "proxy": "Ei, Schalenanteil unberücksichtigt"
+    },
+    "38147": {
+      "name": "Apfel",
+      "code": "F110100",
+      "reference": "1-5",
+      "table7": 1,
+      "proxy": ""
+    },
+    "38192": {
+      "name": "Brokkoli",
+      "code": "G312100",
+      "reference": "1-19",
+      "table7": null,
+      "proxy": ""
+    },
+    "38201": {
+      "name": "Zwiebel",
+      "code": "G480100",
+      "reference": "1-86",
+      "table7": null,
+      "proxy": ""
+    },
+    "38203": {
+      "name": "Gurke",
+      "code": "G520100",
+      "reference": "1-63",
+      "table7": null,
+      "proxy": "Salatgurke ohne Folie"
+    },
+    "38205": {
+      "name": "Tomaten",
+      "code": "G561100",
+      "reference": "1-71",
+      "table7": 33,
+      "proxy": ""
+    },
+    "38207": {
+      "name": "Zuckermais, Dose",
+      "code": "G570902",
+      "reference": "1-49",
+      "table7": null,
+      "proxy": "Abtropfgewicht unklar"
+    },
+    "38211": {
+      "name": "Möhren",
+      "code": "G620100",
+      "reference": "1-37",
+      "table7": null,
+      "proxy": ""
+    },
+    "38230": {
+      "name": "Leinsamen",
+      "code": "H410100",
+      "reference": "1-45",
+      "table7": null,
+      "proxy": ""
+    },
+    "38232": {
+      "name": "Sonnenblumenkerne",
+      "code": "H430100",
+      "reference": "4-24",
+      "table7": 30,
+      "proxy": ""
+    },
+    "38236": {
+      "name": "Sojagranulat, trocken",
+      "code": "H765000",
+      "reference": "3-23",
+      "table7": 29,
+      "proxy": ""
+    },
+    "38240": {
+      "name": "Sojajoghurt, ungesüßt",
+      "code": "H844000",
+      "reference": "2-7",
+      "table7": 11,
+      "proxy": "Sojaalternative im Becher"
+    },
+    "38256": {
+      "name": "Champignons",
+      "code": "K701100",
+      "reference": "1-21",
+      "table7": null,
+      "proxy": ""
+    },
+    "38263": {
+      "name": "Vollmilch, 3,5 %",
+      "code": "M111300",
+      "reference": "2-16",
+      "table7": 15,
+      "proxy": "ESL-Vollmilch im Karton"
+    },
+    "38277": {
+      "name": "Gouda, 48 % i. Tr.",
+      "code": "M402600",
+      "reference": "2-8",
+      "table7": 13,
+      "proxy": "Käse im Durchschnitt"
+    },
+    "38285": {
+      "name": "Magerquark",
+      "code": "M713100",
+      "reference": "2-27",
+      "table7": null,
+      "proxy": "Magerquark, 10 % laut ifeu"
+    },
+    "38433": {
+      "name": "Spinat",
+      "code": "G211100",
+      "reference": "1-69",
+      "table7": null,
+      "proxy": ""
+    },
+    "38440": {
+      "name": "Lachs, roh",
+      "code": "T410100",
+      "reference": "3-5",
+      "table7": 8,
+      "proxy": "Fisch aus Aquakultur im Durchschnitt, hier als Zuchtlachs gerechnet"
+    },
+    "38529": {
+      "name": "Eisbergsalat",
+      "code": "G103100",
+      "reference": "1-66",
+      "table7": null,
+      "proxy": "Gewaschene Salatmischung"
+    },
+    "38557": {
+      "name": "Erbsen, tiefgekühlt",
+      "code": "G760200",
+      "reference": "1-25",
+      "table7": null,
+      "proxy": ""
+    },
+    "38559": {
+      "name": "Erdnussmus",
+      "code": "H110800",
+      "reference": "4-7",
+      "table7": null,
+      "proxy": "Erdnussbutter"
+    },
+    "38575": {
+      "name": "Linsen, trocken",
+      "code": "H725100",
+      "reference": "1-46",
+      "table7": null,
+      "proxy": ""
+    },
+    "38576": {
+      "name": "Erbsen, trocken",
+      "code": "G760400",
+      "reference": "1-24",
+      "table7": null,
+      "proxy": ""
+    },
+    "38581": {
+      "name": "Sojadrink, ungesüßt",
+      "code": "H841100",
+      "reference": "2-24",
+      "table7": 17,
+      "proxy": "Sojadrink allgemein"
+    },
+    "38587": {
+      "name": "Kartoffeln, mit Schale",
+      "code": "K120100",
+      "reference": "1-38",
+      "table7": 12,
+      "proxy": ""
+    },
+    "38596": {
+      "name": "Vollmilch, laktosefrei",
+      "code": "M114300",
+      "reference": "2-16",
+      "table7": null,
+      "proxy": "ESL-Vollmilch im Karton"
+    },
+    "38605": {
+      "name": "Joghurt mit Magermilchpulver",
+      "code": "M148300",
+      "reference": "2-4",
+      "table7": null,
+      "proxy": "Naturjoghurt im Becher"
+    },
+    "38606": {
+      "name": "Joghurt, laktosefrei",
+      "code": "M1E3300",
+      "reference": "2-4",
+      "table7": null,
+      "proxy": "Naturjoghurt im Becher"
+    },
+    "38618": {
+      "name": "Cheddar, mind. 50 % i. Tr.",
+      "code": "M303700",
+      "reference": "2-13",
+      "table7": null,
+      "proxy": "Hartkäse wie Emmentaler"
+    },
+    "38648": {
+      "name": "Halloumi, Grillkäse",
+      "code": "M524500",
+      "reference": "2-8",
+      "table7": 13,
+      "proxy": "Käse im Durchschnitt"
+    },
+    "38746": {
+      "name": "Rapsöl",
+      "code": "Q180000",
+      "reference": "4-21",
+      "table7": 23,
+      "proxy": "Einwegglas"
+    },
+    "38825": {
+      "name": "Schweinefilet, Medaillon, roh",
+      "code": "U511100",
+      "reference": "3-19",
+      "table7": null,
+      "proxy": "Schweinefleisch im Durchschnitt"
+    },
+    "38867": {
+      "name": "Hähnchenbrustfilet, roh",
+      "code": "V416100",
+      "reference": "3-9",
+      "table7": 10,
+      "proxy": "Hähnchen im Durchschnitt, kein einzelnes Teilstück"
+    },
+    "38917": {
+      "name": "Bulgur, trocken",
+      "code": "C119100",
+      "reference": "4-4",
+      "table7": null,
+      "proxy": ""
+    },
+    "38959": {
+      "name": "Lupinenmehl",
+      "code": "H731400",
+      "reference": "3-13",
+      "table7": null,
+      "proxy": ""
+    },
+    "38969": {
+      "name": "Sojadrink, angereichert",
+      "code": "H841400",
+      "reference": "2-24",
+      "table7": 17,
+      "proxy": "Sojadrink allgemein"
+    },
+    "39114": {
+      "name": "Putenbrust ohne Haut, roh",
+      "code": "V486100",
+      "reference": "3-9",
+      "table7": 10,
+      "proxy": "Hähnchen als grobe Geflügel-Näherung für Pute"
+    },
+    "39116": {
+      "name": "Hähnchenoberkeule mit Haut, roh",
+      "code": "V4A5100",
+      "reference": "3-9",
+      "table7": 10,
+      "proxy": "Hähnchen im Durchschnitt, Knochenanteil offen"
+    },
+    "39213": {
+      "name": "Rindersteak, Rücken, roh",
+      "code": "U131100",
+      "reference": "3-14",
+      "table7": 26,
+      "proxy": "Rindfleisch im Durchschnitt, kein spezieller Rückenwert"
+    },
+    "40199": {
+      "name": "Seitan",
+      "code": "C558000",
+      "reference": "3-22",
+      "table7": 28,
+      "proxy": ""
+    },
+    "41981": {
+      "name": "Rinderhack, roh",
+      "code": "U010100",
+      "reference": "3-16",
+      "table7": 25,
+      "proxy": ""
+    },
+    "43119": {
+      "name": "Bratwurst, mittelgrob",
+      "code": "W222100",
+      "reference": "3-27",
+      "table7": null,
+      "proxy": "Thüringer Rostbratwurst als Beispiel"
+    },
+    "43597": {
+      "name": "Rindersalami",
+      "code": "W145000",
+      "reference": "3-29",
+      "table7": 34,
+      "proxy": "Wurstaufschnitt vom Rind"
+    },
+    "43896": {
+      "name": "Hackfleisch, Rind & Schwein, roh",
+      "code": "U050100",
+      "reference": "3-16 + 3-19",
+      "table7": null,
+      "proxy": "Modell aus 50 % Rinderhack und 50 % Schweinefleisch"
+    },
+    "45895": {
+      "name": "Kichererbsen, Dose",
+      "code": "H720902",
+      "reference": "1-41",
+      "table7": null,
+      "proxy": "Abtropfgewicht unklar"
+    },
+    "46102": {
+      "name": "Tomaten, Konserve",
+      "code": "G560900",
+      "reference": "1-78",
+      "table7": null,
+      "proxy": "Passierte Tomaten in der Dose"
+    },
+    "46106": {
+      "name": "Linsen, Dose",
+      "code": "H730902",
+      "reference": "1-48",
+      "table7": null,
+      "proxy": "Abtropfgewicht unklar"
+    }
+  }
+}

@@ -1860,6 +1860,10 @@ body #contentStart :is(#autor,#quellen) :is(.fxCard,.article,.panel,p:not(.fine)
 body #contentStart :is(#autor,#quellen) p{max-width:71ch;margin:0 0 11px;text-wrap:pretty}
 body #contentStart :is(#autor,#quellen) h2{margin:27px 0 10px}
 body #contentStart :is(#autor,#quellen) :is(.fine,small){color:var(--food-muted);font-size:.91rem}
+#contentStart #quellen .klimaStand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;text-align:center;padding:.85rem .55rem;max-width:71ch;border-radius:12px;background:#edf6f1;margin:1rem 0}
+#contentStart #quellen .klimaStand b{display:block;color:var(--food-link);font-size:1.28rem}
+#contentStart #quellen .klimaStand small{display:block;overflow-wrap:anywhere;line-height:1.25}
+@media (max-width:22rem){#contentStart #quellen .klimaStand{gap:.15rem;padding:.7rem .18rem}}
 body #contentStart .projectLinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block:22px}
 #einstieg .homeGuide>section{margin:0;padding:0;border:0}
 #einstieg .homeGuide>section>h2:first-child,#homeWhy>.whyFood>h2,#einstieg .ways [hidden]{display:none}

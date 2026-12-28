@@ -25,9 +25,11 @@ Im Kapitel [Gesundheit](https://foodie.engert.me/#kapitel/gesundheit/grundlagen)
 
 Die [Rechner](https://foodie.engert.me/#kapitel/rechner) lassen dich Werte verändern. Meine vier Empfehlungen sind farblich hervorgehoben. „Grafik + Rechner“ steht auch im [Grafikverzeichnis](https://foodie.engert.me/#kapitel/grafiken). Beim Wechsel zwischen den Verzeichnissen bleibt der Themenfilter erhalten.
 
-Die XML-Sitemap enthält 74 Adressen. Zu den 39 bisherigen Seiten kommen 35 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+[Foodie mit Kindern und Jugendlichen entdecken](https://foodie.engert.me/entdecken.html) hat einen eigenen Einstieg auf der Startseite. Acht Lebensmittelgruppen, eine Wochenkarte und die interaktive Pausenbox lassen sich ohne Profil nutzen. Die Auswahl bleibt nur im geöffneten Dokument. Die Wochenkarte lässt sich mit Häkchen drucken oder als leere PDF speichern.
 
-Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbeschreibungen und HTML-Größe aller 74 Adressen. Für dieses Projekt gelten 60 Zeichen je Seitentitel und 125.000 Byte je HTML-Dokument als Obergrenzen. Die sichtbaren Rezeptnamen bleiben vollständig. Die Startseite und die Fachseiten nutzen dasselbe Programm.
+Die XML-Sitemap enthält 75 Adressen. Zu den 39 bisherigen Seiten kommen der Einstieg für Kinder und Jugendliche und 35 eigenständige Rezeptseiten, etwa [Sesam-Ingwer-Tofu](https://foodie.engert.me/rezepte/sesam-ingwer-tofu/). Auch ohne JavaScript sind Zutaten, Zubereitung, Schätzwerte und Quellen lesbar. Die bisherigen Links mit Raute funktionieren im Browser mit JavaScript weiter. Die Wurzeladresse ist die Startseite. Der frühere Link #start führt weiterhin zur Zutatensuche.
+
+Beim Erstellen der Website prüfen automatische Tests die Seitentitel, Bildbeschreibungen und HTML-Größe aller 75 Adressen. Für dieses Projekt gelten 60 Zeichen je Seitentitel und 125.000 Byte je HTML-Dokument als Obergrenzen. Die sichtbaren Rezeptnamen bleiben vollständig. Die Startseite und die Fachseiten nutzen dasselbe Programm. Die Seite für Kinder und Jugendliche wird aus `src/entdecken/` als eigenständiges Dokument erzeugt. Sie verwendet denselben Offline-Speicher.
 
 ## Foodie als App
 
@@ -147,7 +149,7 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 | Ersatzwert, gekennzeichnet mit `*` | 37 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
 | Keine Zuordnung, angezeigt als `–` | 57 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
 
-Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
+Das [Umweltmodul von Materia](src/materia/DATEN.md) ordnet die für Foodie freigegebenen ifeu-Kategorien zu und rechnet mit dem Einkaufsgewicht. Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 

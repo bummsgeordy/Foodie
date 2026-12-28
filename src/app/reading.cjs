@@ -68,7 +68,9 @@ module.exports = function reading({root,view,site,paths,id}){
   }
   links(section('vergleichen','Vergleichen'),['gerichte','portionen','vergleich','tausch']);
   links(section('rechner','Rechner'),['bedarf','tagesplanung','start','vergleich','tausch','teller','budget']);
-  links(section('sitemap','Sitemap'),Object.keys(paths).filter(k=>paths[k]));
+  const map=section('sitemap','Sitemap');
+  links(map,Object.keys(paths).filter(k=>paths[k]));
+  map.append(link('entdecken.html','Foodie mit Kindern und Jugendlichen entdecken'));
   const sources=section('quellen','Quellen');
   const list=element('ul');
   list.className='readLinks';

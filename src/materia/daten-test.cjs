@@ -3,12 +3,32 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {quelle,spalten,auswahl,anwenden,leseManifest,leseAuszug}=require('./daten.cjs');
 const template=fs.readFileSync(path.join(__dirname,'../../foodie.in'),'utf8');
-const vor=auswahl(template);
+const raw=auswahl(template);
+const env=require('./daten.cjs').umwelt(raw);
+assert.equal(raw.filter(f=>env.lookup(f.id)?.status==='matched').length,25);
+assert.equal(raw.filter(f=>env.lookup(f.id)?.status==='proxy').length,37);
+assert.equal(raw.filter(f=>!env.lookup(f.id)).length,57);
+assert.equal(raw.filter(f=>env.lookup(f.id)?.table7!=null).length,27);
+assert.ok(Math.abs(env.portion(41981,100)-.92)<1e-12);
+assert.equal(env.portion(38575,100),.12);
+assert.equal(env.portion(41008,100),null); // gekocht, kein stiller Rückgriff auf trockene Linsen
+assert.equal(env.portion(1,100,'water'),null); // Räuchertofu ohne zusätzliche Zuordnung
+assert.equal(env.portion(37935,100,'water'),700);
+assert.equal(env.lookup(43896).c,6.9);
+const vor=raw.map(f=>{
+ const metrics={};
+ for(const k of ['c','page','proxy','land','water','rock','prim']){
+  assert.ok(!(k in f),'Keine parallelen Umweltwerte in foodie.in');
+  metrics[k]=env.lookup(f.id)?.[k]??(k==='proxy'?'':null);
+ }
+ return {...f,...metrics};
+});
 const neu=anwenden(template);
 const nach=auswahl(neu);
 const {manifest,index,rechner}=quelle();
 const M=vm.runInNewContext(rechner+'\n;Materia');
 assert.equal(manifest.version,'0.8.3-local');
+assert.equal(manifest.environment.version,'1.0.0');
 assert.equal(manifest.references,'2026-12-28.1');
 assert.equal(index.revision,'BLS 4.0 · Korrekturen 08/2026');
 assert.equal(manifest.release,false);

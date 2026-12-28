@@ -31,6 +31,7 @@ function drawSiteMap(){
  for(const key of ['grafiken','rechner'])addLink(root,guideURL(key),katalog.count(key)+' '+titles[key]);
  addLink(root,site('kochbuch'),recipes.length+' Rezepte');
  for(const key of ['themen','quellen'])addLink(root,guideURL(key),titles[key]);
+ addLink(root,entdecken.href,'Kinder & Jugendliche').target='_self';
  for(const [chapter,groups] of Object.entries(gruppen)){
   const col=document.createElement('section');
   const head=document.createElement('h2');

@@ -10,6 +10,9 @@ const shadow=host.shadowRoot||host.attachShadow({mode:'open'});
 const markup=document.createElement('template');
 markup.innerHTML=/* Vorlage */;
 for(const img of markup.content.querySelectorAll('img[src]'))img.src=new URL(img.getAttribute('src'),homeURL);
+// Eigenständiges Dokument, auch bei einem Einstieg über eine Rezeptadresse.
+const entdecken=markup.content.querySelector('.familyDoor');
+entdecken.href=new URL(entdecken.getAttribute('href'),homeURL);
 shadow.replaceChildren(markup.content);
 // Ein gemeinsamer Rahmen um die Kapitel und die älteren, interaktiven Fachseiten.
 const frame=document.getElementById('pageFrame');

@@ -1,0 +1,229 @@
+<svg class="vorlagen" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="tausch" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 1 15-3l3 3m0-6v6h-6M21 15a9 9 0 0 1-15 3l-3-3m0 6v-6h6"/></symbol>
+<symbol id="pfeil" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="stift" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16ZM14 6l4 4M4 16l4 4"/></symbol>
+<symbol id="stern" viewBox="0 0 24 24"><path d="M10 3c0 6-2 9-8 9 6 0 8 3 8 9 0-6 2-9 8-9-6 0-8-3-8-9ZM19 2v5m-2.5-2.5h5"/></symbol>
+<symbol id="nacht" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-12 9 9 0 1 0 11 12Zm-3-13v6m-3-3h6"/></symbol>
+<symbol id="bewegung" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m4 11 4-4 5 1 4 5h4M12 8l-3 6 6 2 1 6M2 19h4l3-5"/></symbol>
+<symbol id="auge" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="pflaster" viewBox="0 0 24 24"><path d="M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7z"/><path d="M8 9l7 7m-6 2-1 0m8-11h.1"/></symbol>
+<symbol id="knochen" viewBox="0 0 24 24"><path d="M3 13q1-1 3-.8l6.2-6.1a3 3 0 1 1 5.9-.3 3 3 0 1 1-.2 6l-6.1 6.1a3 3 0 1 1-5.9.4A3 3 0 0 1 3 13Z"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#anfang">Zum Inhalt</a>
+<header><div class="wrap top"><span class="papier datum">Meine Woche vom ________________</span>
+<a class="brand" href="#anfang">@@BOOK_foodieFoodie <span>entdecken</span></a>
+<nav aria-label="Auf dieser Seite"><a href="#wissen">Wissen</a><a href="#vielfalt">Lebensmittel</a><a href="#box">Ausprobieren</a></nav>
+<a class="zumStart" href="./" aria-label="Zur Foodie-Startseite"><span aria-hidden="true">←</span> Startseite</a>
+</div></header>
+<main id="anfang">
+<section class="hero wrap" aria-labelledby="frage">
+<div><h1 id="frage">Was ist gesunde<br><span>Ernährung?<svg aria-hidden="true" viewBox="0 0 320 19" preserveAspectRatio="none"><path fill="#ffc346" d="M3 10Q152 -7 314 10L320 15Q165 6 10 18Z"/></svg></span></h1>
+<p><strong>Ernährung ist alles, was du isst und trinkst.</strong> So bekommt dein Körper Energie und Baustoffe zum Wachsen.</p>
+<p>Gesund sein heißt auch, dass du dich wohlfühlst und mit Freude lernen, spielen, Sport machen und herumtoben kannst.</p>
+</div>
+<img class="heroArt" alt="Zwei Freunde sitzen auf dem Schulhof zusammen und genießen ihre Pause." src="bilder/entdecken-pause.webp" width="1774" height="887">
+</section>
+
+<section class="wrap anfangstipp" aria-labelledby="regel">
+<div class="startbild" aria-hidden="true"><span class="art i0"></span><span class="art i21"></span><span class="art i31"></span></div>
+<div><p class="label">Deine Faustregel</p><h2 id="regel">Abwechslung tut gut</h2>
+<p>Bring über den Tag und von Woche zu Woche Abwechslung auf den Teller. So bekommt dein Körper verschiedene Nährstoffe. Wie schmeckt dein Lieblingsgericht mit einer neuen Zutat?</p></div>
+</section>
+<p class="wrap bruecke">Hier entdeckst du, wie du Mahlzeiten zusammenstellst, die dir schmecken und guttun. Du erfährst auch, was deine Wahl für Tiere und Klima bedeutet. Mit Freunden macht das Probieren besonders viel Spaß!</p>
+
+<section class="wrap grund" id="wissen" aria-labelledby="wissenTitle">
+<p class="label">Wissen</p>
+<h2 id="wissenTitle">Was braucht dein Körper?</h2>
+<p class="lead">Kohlenhydrate, Eiweiß und Fett brauchst du in größeren Mengen. Darum heißen sie <strong>Makronährstoffe</strong>. In einem Lebensmittel stecken oft mehrere davon.</p>
+<div class="infos">
+<article>
+<div class="kopf"><span class="art i2"></span><h3>Kohlenhydrate</h3></div>
+<p>Sie liefern Energie für dein Gehirn und deine Muskeln. Damit kannst du zum Beispiel nachdenken oder lossprinten.</p>
+<p>Beim Verdauen von Stärke entsteht Traubenzucker. Den kann dein Körper auch selbst herstellen, etwa aus bestimmten Bausteinen von Eiweiß und Fett.</p>
+<p class="beispiele">Du bekommst Kohlenhydrate zum Beispiel aus <b>Brot, Nudeln, Haferflocken, Kartoffeln und Obst.</b></p>
+</article>
+<article>
+<div class="kopf"><span class="art i15"></span><h3>Eiweiß</h3></div>
+<p>Aus Eiweiß baut dein Körper Muskeln und Abwehrstoffe gegen Krankheitserreger. Manche Eiweiße helfen dir, Nahrung zu verdauen.</p>
+<p>Die Bausteine von Eiweiß heißen <strong>Aminosäuren</strong>. Einige davon kann dein Körper nicht selbst herstellen. Die brauchst du aus der Nahrung.</p>
+<p class="beispiele">Eiweiß liefern <b>Linsen, Erbsen, Tofu und Nüsse</b>, aber auch <b>Eier, Joghurt, Käse, Fisch und Fleisch.</b></p>
+</article>
+<article>
+<div class="kopf"><span class="art i13"></span><h3>Fett</h3></div>
+<p>Fett liefert und speichert Energie. Es hilft dir, die Vitamine A, D, E und K aufzunehmen. Fette sind auch Bausteine für die Hüllen deiner Nerven und für manche Hormone. Hormone übermitteln Nachrichten im Körper.</p>
+<p>Manche <strong>Fettsäuren</strong> sind lebenswichtig und müssen aus der Nahrung kommen.</p>
+<p class="beispiele">Bevorzuge ungesättigte Fettsäuren, etwa aus <b>Rapsöl, Nüssen oder Lachs.</b> In Butter und Käse überwiegen gesättigte Fettsäuren.</p>
+</article>
+</div>
+<div class="mikro">
+<div class="kopf"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg><h3>Vitamine und Mineralstoffe</h3></div>
+<p>Von diesen <strong>Mikronährstoffen</strong> brauchst du nur kleine Mengen. Sie helfen dir beim Denken, Fühlen und Bewegen. Auch deine Haut und deine Haare brauchen sie.</p>
+<ul class="beispielbilder">
+<li><svg class="icon" aria-hidden="true"><use href="#auge"/></svg><span><b>Sehen</b> Deine Augen brauchen Vitamin A. Dein Körper kann es aus dem orangefarbenen Farbstoff in Möhren bilden.</span></li>
+<li><svg class="icon" aria-hidden="true"><use href="#pflaster"/></svg><span><b>Heilen</b> Zink hilft, wenn eine Wunde heilen soll. Es steckt unter anderem in Haferflocken und Käse.</span></li>
+<li><svg class="icon" aria-hidden="true"><use href="#knochen"/></svg><span><b>Wachsen</b> Calcium und Vitamin D helfen, Knochen aufzubauen. Calcium steckt zum Beispiel in Joghurt und Brokkoli.</span></li>
+</ul>
+</div>
+<details class="extra"><summary>Was haben deine Blutgruppe und dein Knie mit Kohlenhydraten zu tun?</summary>
+<p>Dein Körper baut aus Zuckerbausteinen kleine Ketten. Manche sitzen außen auf Zellen. Sie helfen den Zellen, einander zu erkennen und Signale auszutauschen. Auf roten Blutkörperchen zeigen solche Ketten, ob du die Blutgruppe A, B, AB oder 0 hast.</p>
+<p>Andere Ketten binden Wasser im Knorpel. So kann er Druck abfedern, wenn du nach einem Sprung landest. Dafür brauchst du keinen extra Zucker zu essen.</p>
+</details>
+<div class="rhythmus">
+<article><svg class="icon" aria-hidden="true"><use href="#bewegung"/></svg><div><h3>Beweg dich, wie es dir Spaß macht</h3>
+<p>Bewegung tut dir gut und stärkt Muskeln und Knochen. Geh zu Fuß, fahr Roller oder Fahrrad, wann immer es passt. Spiel mit Freunden, tanze oder tob dich aus!</p></div></article>
+<article><svg class="icon" aria-hidden="true"><use href="#nacht"/></svg><div><h3>Gönn dir genug Schlaf</h3>
+<p>Im Schlaf verarbeitet dein Gehirn, was du erlebt hast. Gelerntes bleibt besser hängen. Dein Körper erholt sich und repariert zum Beispiel kleine Schäden in den Muskeln. Schlaf hilft dir beim Wachsen und unterstützt deine Abwehrkräfte.</p></div></article>
+</div>
+</section>
+
+<section id="vielfalt" class="vielfalt" aria-labelledby="vielfaltTitle"><div class="wrap">
+<p class="label">Lebensmittel</p><h2 id="vielfaltTitle">Welche Lebensmittel gibt es?</h2>
+<p class="lead">Für eine Mahlzeit kannst du zum Beispiel <strong>Gemüse oder Obst mit Getreide oder Kartoffeln</strong> kombinieren. Dazu passt etwas mit Eiweiß und ein Glas Wasser.</p>
+<p class="erkunden">Tippe eine Gruppe an und entdecke, was drinsteckt und wie es zusammenpasst.</p>
+<div class="entdecken">
+<div class="familien" role="group" aria-label="Lebensmittelgruppen">
+<button type="button" aria-pressed="true" aria-controls="steckbrief" data-gruppe="gemuese"><span class="art i14"></span>Gemüse</button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="obst"><span class="art i11"></span>Obst</button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="beilage"><span class="art i0"></span><span>Getreide &amp;<br> Kartoffeln</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="huelsen"><span class="art i21"></span><span>Hülsen&shy;früchte</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="fette"><span class="art i12"></span><span>Nüsse &amp; Öle</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="milch"><span class="art i24"></span><span>Milch&shy;produkte</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="tier"><span class="art i26"></span><span>Fisch, Eier &amp; Fleisch</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="wasser"><span class="art i3"></span>Getränke</button>
+</div>
+<article id="steckbrief" aria-live="polite" aria-atomic="true">
+<h3>Gemüse</h3>
+<ul class="produkte"><li><span class="art i16"></span>Spinat</li><li><span class="art i8"></span>Möhre</li><li><span class="art i17"></span>Tomate</li></ul>
+<p>Beim Spinat essen wir die Blätter, bei der Möhre die Wurzel und bei der Tomate die Frucht. Gemüse liefert dir Vitamine und Ballaststoffe, die deiner Verdauung helfen.</p>
+<p class="idee"><strong>Zum Ausprobieren</strong> Dippe Möhrenstifte in Hummus. Schmeckt die Möhre geraspelt anders?</p>
+</article>
+</div>
+</div></section>
+
+<section class="wrap pflanzen" id="woche" aria-labelledby="wocheTitel">
+<h2 id="wocheTitel">Wie bunt ist deine Woche?</h2>
+<p class="lead">Gemüse und Obst passen jeden Tag. Wenn du magst, probiere im Lauf der Woche aus jedem Feld mindestens eine Sache. Such dir aus, was du verträgst und worauf du Lust hast.</p>
+<div class="werkzeug"><p id="wochenhinweis">Hake ab, was du probiert hast.</p><button id="loeschen" type="button" disabled>Zurücksetzen</button></div>
+<div class="wochenfeld" role="group" aria-label="Pflanzen zum Probieren" aria-describedby="wochenhinweis">
+<label><input type="checkbox" class="probiert"><span class="art i16"></span><span><b>Blatt&shy;gemüse</b>Spinat, Salat</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i14"></span><span><b>Kohl&shy;gemüse</b>Brokkoli, Rotkohl</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i8"></span><span><b>Wurzeln</b>Möhren, Radieschen</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i17"></span><span><b>Frucht&shy;gemüse</b>Tomaten, Kürbis</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i31"></span><span><b>Obst</b>Mandarinen, Äpfel</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i23"></span><span><b>Getreide</b>Hafer, Weizen</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i20"></span><span><b>Kartoffeln</b>Pellkartoffeln, Püree</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i22"></span><span><b>Hülsen&shy;früchte</b>Linsen, Bohnen</span></label>
+<label><input type="checkbox" class="probiert"><span class="art i12"></span><span><b>Nüsse &amp; Kerne</b>Walnüsse, Kürbiskerne</span></label>
+</div>
+<div class="drucken"><p>Deine Häkchen bleiben bis zum Neuladen.</p><a href="wochenkarte.pdf" download="Foodie-Wochenkarte.pdf">Leere Wochenkarte (PDF)</a><button id="drucken" type="button"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg> Meine Woche drucken</button></div>
+<section class="freunde" aria-labelledby="weltreise">
+<h3 id="weltreise"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg>Auf Geschmacksreise mit Freunden</h3>
+<p>So unterschiedlich können Hülsenfrüchte schmecken. Welche Idee probiert ihr zusammen aus?</p>
+<ul class="reise">
+<li><span class="art i35" aria-hidden="true"></span><span><b>Japan</b>Stellt zu Reis kleine Schalen mit Gurkensalat und gekochten grünen Sojabohnen auf den Tisch.</span></li>
+<li><span class="art i36" aria-hidden="true"></span><span><b>Mexiko</b>Füllt Maisfladen mit Bohnen, Tomaten und Avocado.</span></li>
+<li><span class="art i37" aria-hidden="true"></span><span><b>Indien</b>Tunkt Fladenbrot in Dal, einen würzigen Linsen­eintopf.</span></li>
+<li><span class="art i38" aria-hidden="true"></span><span><b>Italien</b>Mischt kleine Nudeln mit Kichererbsen und Tomaten.</span></li>
+</ul>
+</section>
+
+<div class="papier">
+<p>Das hat mir überraschend gut geschmeckt</p>
+<p>Das möchte ich als Nächstes ausprobieren</p>
+<small>Foodie entdecken · Anregung zum Probieren · foodie.engert.me</small>
+</div>
+<div class="zwei">
+<article>
+<div class="fotos" aria-hidden="true"><span class="art i6"></span><span class="art i28"></span><span class="art i30"></span></div>
+<h3>Was heißt fermentiert?</h3>
+<p>Beim Fermentieren verändern winzige Helfer wie Bakterien oder Pilze ein Lebensmittel. Es schmeckt anders und hält sich oft länger.</p>
+<p>So entstehen Joghurt, Käse, Sauerkraut, Tempeh und manche Salamis. Auch Salzgurken können fermentiert sein. Essig allein bewirkt das nicht.</p>
+<p><b>Was bringt das deinem Bauch?</b> Manche Menschen vertragen Milchzucker schlecht. Ihnen bekommt Joghurt mit lebenden Kulturen oft besser als Milch.</p>
+<a class="more" href="./rezepte/miso-tempeh-mit-nudeln/">Miso und Tempeh mit Nudeln <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+</article>
+<article>
+<div class="fotos" aria-hidden="true"><span class="art i25"></span><span class="art i22"></span><span class="art i15"></span></div>
+<h3>Und was ist mit Fleisch?</h3>
+<p>Fleisch kann zu einer gesunden Ernährung gehören. Es liefert Eiweiß und Eisen. <b>Achte darauf, wie viel und wie oft du Fleisch und Wurst isst.</b> Wähle lieber kleine Portionen und plane auch Tage ohne Fleisch ein. Probier Linsen in der Nudelsoße oder knusprigen Tofu.</p>
+<p>Möchtest du ganz auf Fleisch verzichten? Plane das mit einem Erwachsenen, der sich mit Ernährung auskennt. Achtet zusammen darauf, dass du zum Beispiel genug Eisen und Eiweiß bekommst.</p>
+<a class="more" href="./rezepte/spaghetti-bolognese-mit-linsen/">Spaghetti mit Linsen probieren <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+</article>
+</div>
+<p class="safety"><b>Du möchtest dich ganz ohne tierische Lebensmittel ernähren?</b> Das nennt man vegan. Überleg dir das mit deiner Familie in Ruhe. Gerade wenn du wächst, kann es schwierig sein, genug von allen Nährstoffen zu bekommen. Wenn du das möchtest, holt euch Hilfe bei einer Ernährungsfachkraft. Deine Kinderärztin oder dein Kinderarzt kann regelmäßig prüfen, ob du gut versorgt bist. <b>Bei veganer Ernährung brauchst du ein Vitamin-B12-Präparat.</b></p>
+
+<div class="umwelt">
+<div><span class="art i40" aria-hidden="true"></span><h3>Was hat mein Teller mit Tieren und Klima zu tun?</h3>
+<p>Lebensmittel brauchen Platz, Wasser und Energie. Kühe brauchen auch Futter. Sie geben beim Verdauen ein Gas ab, das die Erde erwärmt. Es heißt Methan.</p>
+<p>Mit Linsen statt Rinderhack in der Nudelsoße entstehen meist weniger Treibhausgase. Bei Eiern, Milch oder Fleisch könnt ihr nachfragen, wie die Tiere gelebt haben.</p></div>
+<!-- Klima aus Materia -->
+</div>
+</section>
+
+<section id="box" class="wrap box" aria-labelledby="boxTitle">
+<div class="blockTitle"><div><p class="label">Ausprobieren</p><h2 id="boxTitle">Was kommt in deine Pausenbox?</h2></div>
+<div class="tabs" role="group" aria-label="Wähle die Grundidee">
+<button data-start="brot" aria-pressed="true">Brot</button>
+<button data-start="wrap" aria-pressed="false">Wrap</button>
+<button data-start="hafer" aria-pressed="false">Müsli</button>
+</div></div>
+<div class="layout">
+<div class="demo">
+<p class="hint"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Zum Tauschen die Bilder mit Pfeilen antippen.</p>
+<div class="pause">
+<div class="dose" role="group" aria-label="Inhalt der Pausenbox">
+<button class="slot basis" data-slot="0"><span class="art i0"></span><span class="caption">Vollkornbrot</span></button>
+<button class="slot eiweiss" data-slot="1"><span class="art i4"></span><span class="caption">Hummus</span></button>
+<button class="slot farbe" data-slot="2"><span class="art i9"></span><span class="caption">Gurke</span></button>
+<button class="slot frucht" data-slot="3"><span class="art i11"></span><span class="caption">Apfel</span></button>
+</div>
+<div class="trinken"><span class="art i3"></span><span class="caption">Wasser</span></div>
+</div>
+</div>
+<div class="rezept">
+<div aria-live="polite" aria-atomic="true" id="idee">
+<h3>Gurkenbrot mit Hummus</h3>
+<p>Bestreiche dein Brot mit Hummus. Leg Gurkenscheiben darauf und pack einen Apfel dazu.</p>
+</div>
+<button class="liste" id="packen" aria-controls="liste" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg><span>Packliste anzeigen</span></button>
+<div id="liste" hidden></div>
+</div>
+</div>
+<p class="profi"><strong>Für die Pause</strong> passen Vollkorn, etwas mit Eiweiß und dazu Obst oder Gemüse gut zusammen. Nimm eine Flasche Wasser mit. Pack nur ein, was du verträgst. Denk bei Joghurt und Co. an Kühlakkus.</p>
+<noscript><p>Die Bildauswahl braucht JavaScript. Du kannst dein Gurkenbrot auch so ausprobieren.</p></noscript>
+</section>
+</main>
+<footer><div class="wrap">
+<h2>Noch neugierig?</h2><p>Bei Foodie könnt ihr gemeinsam nachlesen, woher die Infos kommen. Die Rechner für den Tagesbedarf sind für Erwachsene gedacht.</p>
+<div class="lesen">
+<a href="./#kapitel/ernaehrung/makro">Was steckt in Lebensmitteln?</a>
+<a href="./#kapitel/umwelt/klima">Wie hängt Ernährung mit dem Klima zusammen?</a>
+<a href="./#kapitel/umwelt/arbeit">Woran erkenne ich Tierwohl?</a>
+<a href="./quellen.html">Quellen bei Foodie</a>
+</div>
+<details><summary>Quellen zu dieser Seite für Familien und Schule</summary>
+<ul>
+<li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/Flyer_Zwischenverpflegung_barrierefrei.pdf">Deutsche Gesellschaft für Ernährung · Zwischenverpflegung im Schulalltag</a></li>
+<li><a href="https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/">Bundesinstitut für Risikobewertung · Lebensmittel kühl halten</a></li>
+<li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/DGE-QST/DGE_Qualitaetsstandard_Schule.pdf">DGE · Qualitätsstandard für Schulen</a></li>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Weltgesundheitsorganisation · Lebensmittel und Nährstoffe</a></li>
+<li><a href="https://www.gesundheit.gv.at/leben/eltern/kinderernaehrung/kinderernaehrung.html">Österreichisches Gesundheitsportal · Ernährung für Kinder mit und ohne Fleisch</a></li>
+<li><a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html">Gesundheitsportal · Kohlenhydrate</a> · DGE · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/">Eiweiß</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/">Fette und Fettsäuren</a> · <a href="https://www.gesundheit.gv.at/lexikon/L/blutfette.html">Gesundheitsportal · Nerven und Botenstoffe</a></li>
+<li>US-Nationalbibliothek für Medizin · <a href="https://www.ncbi.nlm.nih.gov/books/NBK544346/">Wie Traubenzucker entsteht</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK1897/">Zellkontakte</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK580518/">Blutgruppen</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21884828/">Knorpel und Druck</a></li>
+<li>MedlinePlus · <a href="https://medlineplus.gov/ency/article/002399.htm">Vitamine</a> · DGE · <a href="https://www.dge.de/wissenschaft/referenzwerte/zink/">Zink und Wundheilung</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/wasser/">Wasser</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/">Ballaststoffe</a></li>
+<li><a href="https://www.dge.de/gesunde-ernaehrung/faq/calcium/">DGE · Calcium</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/eisen/">Eisen</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-vitamin-a/">Vitamin A und Betacarotin</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-zink/">Lebensmittel mit Zink</a></li>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity/">WHO · Bewegung bei Kindern und Jugendlichen</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/27250809/">American Academy of Sleep Medicine · Schlaf und Lernen</a> · <a href="https://www.cdc.gov/healthy-schools/sleep/index.html">CDC · Schulalltag</a> · <a href="https://www.nhlbi.nih.gov/health/sleep/why-sleep-important">NHLBI · Wachstum, Immunsystem und Gedächtnis</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/22925515/">Studie zum Wörterlernen bei Kindern</a></li>
+<li><a href="https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf#page=13">Japanisches Landwirtschaftsministerium · Mahlzeiten und Beilagen</a> · <a href="https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/syouyu-miso.html">Miso</a></li>
+<li><a href="https://isappscience.org/resource/what-are-fermented-foods/">ISAPP · Wie Fermentation funktioniert</a> · <a href="https://www.bzfe.de/presse/pressemeldungen-archiv-2024-und-frueher/essiggurken-saure-gurken-und-senfgurken">Bundeszentrum für Ernährung · Salz- und Essiggurken</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/7572723/">Joghurt und Milch im Vergleich bei Kindern, die Milchzucker schlecht verdauen</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/40819279/">ESPGHAN · Vegane Ernährung im Wachstum</a></li>
+<li><a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf">Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg.</a> Trockene Linsen und rohes Rinderhack stehen in <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9">Tabelle 1, Nr. 46</a> und <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">Tabelle 3, Nr. 16</a>. Die Mengen für die Soße und die Rechnung stammen von Foodie. <a href="./quellen.html">Materia und die Umweltdaten bei Foodie</a></li>
+<li><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt · Tierhaltung und Methan</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29853680/">Poore und Nemecek · Umweltwirkung von Lebensmitteln</a> · <a href="https://ourworldindata.org/food-choice-vs-eating-local">Daten als Grafik</a></li>
+<li><a href="https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/">DGE · Vegane Ernährung bei Kindern und Jugendlichen</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">Fragen zu Vitamin B12</a></li>
+</ul>
+</details>
+<div class="credit"><a href="./">← Zur Foodie-Startseite</a><span>Ein Projekt von <a href="https://engert.me/">engert.me</a> · Illustrationen mit KI · <a href="./ueber.html">Über Foodie</a></span></div>
+</div></footer>

@@ -5,7 +5,8 @@ const read=p=>fs.readFileSync(p,'utf8');
 const errors=[], seen=new Set();
 const recipePaths=require('./src/kueche/adressen.json');
 const recipeURLs=Object.values(recipePaths).map(p=>root+p);
-const pages=[...Object.values(paths),...Object.values(recipePaths)];
+const family='entdecken.html';
+const pages=[...Object.values(paths),...Object.values(recipePaths),family];
 const urls=pages.map(p=>root+p);
 assert.equal(recipeURLs.length,35);
 assert.equal(new Set(urls).size,urls.length);
@@ -62,7 +63,10 @@ for(const path of pages){
  assert.deepEqual([...d.querySelectorAll('link[rel~=canonical]')].map(a=>a.href),[root+path],file);
  assert(!d.querySelector('meta:is([name=robots],[name=googlebot])[content*="noindex" i]'),file);
  for(const a of d.querySelectorAll('a[href]')){
-  if(a.href.startsWith(root))assert(urls.includes(a.href.split('#')[0]),file+' → '+a.href);
+  if(a.hasAttribute('download')){
+   assert.equal(a.href,root+'wochenkarte.pdf');
+   assert.equal(fs.readFileSync('wochenkarte.pdf').toString('ascii',0,5),'%PDF-');
+  }else if(a.href.startsWith(root))assert(urls.includes(a.href.split('#')[0]),file+' → '+a.href);
  }
  for(const [rel,size] of [['icon',32],['icon',192],['apple-touch-icon',180]]){
   const href=d.querySelector('link[rel="'+rel+'"][sizes="'+size+'x'+size+'"]').href;
@@ -74,12 +78,27 @@ for(const path of pages){
  }
  assert.equal(d.querySelector('meta[name="theme-color"]').content,JSON.parse(read('manifest.webmanifest')).theme_color);
  const footer=d.querySelector('footer');
+ if(path===family){
+  assert.equal(d.querySelectorAll('h1').length,1);
+  assert.equal(d.querySelector('.zumStart').href,root);
+  assert.equal(d.querySelector('a[download]').href,root+'wochenkarte.pdf');
+  assert.equal(d.querySelector('[property="og:url"]').content,root+family);
+  assert.equal(d.querySelector('[property="og:image"]').content,root+'bilder/entdecken-pause.webp');
+  assert.equal(d.querySelectorAll('[data-gruppe]').length,8);
+  assert.equal(d.querySelectorAll('.probiert').length,9);
+  assert(!d.querySelector('script[src]'));
+  assert.match(d.querySelector('.sosse').textContent,/100 g Linsen.*120 g CO₂e.*200 g Rinderhack.*1.800 g CO₂e/s);
+  for(const a of d.querySelectorAll('a[href^="#"]'))assert(d.getElementById(a.hash.slice(1)),a.href);
+  assert.equal(footer.querySelector('.credit a').href,root);
+ }else{
  assert.equal(footer.querySelector('.footProjects a[data-live="autor"]').href,new URL(paths.autor,root).href,file);
  assert.equal(footer.querySelectorAll('.footProjects a svg[aria-hidden="true"]').length,2,file);
  assert.equal(footer.querySelector('.footProjects a[href="https://engert.me/"]').textContent.trim(),'engert.me',file);
  assert.match(footer.querySelector('p.fxSources').textContent,/Mit Unterstützung von Codex programmiert/,file);
  assert.match(footer.querySelector('.footImages').textContent,/Mengen im Rezept/,file);
  assert(footer.querySelector('.footContact a[href="https://github.com/bummsgeordy/Foodie/issues"]'),file);
+ }
+ if(!path)assert.equal(d.querySelector('.familyDoor').href,root+family);
  if(path===paths.autor)assert(d.querySelector('#autor h1 svg[aria-hidden="true"]'),file);
  assert(!raw.includes('@@BOOK_'),file);
  assert.doesNotMatch(footer.textContent,/@|Konzept und Redaktion/,file);
@@ -797,11 +816,16 @@ assert.equal(homeLink('.homeSteps a[data-live="tagesplanung"]'),root+paths.tages
 assert.equal(homeLink('.homeProjects h3 a'),'https://naehrstoffatlas.engert.me/');
 assert.equal(homeLink('.homeProjects div:nth-child(2) h3 a'),root);
 assert.equal(homeLink('.homeShared a'),'https://naehrstoffatlas.engert.me/#materia');
+assert.equal(homeLink('.homeShared [data-live="quellen"]'),root+paths.quellen);
+assert.deepEqual([...d.querySelectorAll('#quellen .klimaStand b')].map(e=>Number(e.textContent)),[25,37,57]);
+assert.match($('materiaTitel').parentNode.textContent,/62 von 119.*27 davon.*ifeu, Heidelberg.*2019/s);
 assert.equal(homeLink('.homeExamples a'),root+recipePaths.sesam);
 assert.equal(guide.querySelector('.homeTop [data-route=grafiken]').href,root+'#kapitel/grafiken');
 assert.equal(homeLink('.homeSteps [data-route=rechner]'),root+'#kapitel/rechner');
 assert.equal(guide.querySelectorAll('.homePair svg[aria-hidden=true]').length,3);
 assert.equal(guide.querySelector('.homeSteps [data-book-count]').textContent,String(recipeURLs.length));
+assert.equal(guide.querySelector('.familyDoor').href,root+family);
+assert.equal(guide.querySelector('#mapRoot [target="_self"]').href,root+family);
 assert.deepEqual([...guide.querySelectorAll('#ways a')].map(a=>a.href),[...guide.querySelectorAll('#altDock a')].slice(1).map(a=>a.href));
 {
  const pair=guide.querySelector('#exampleStart > div').shadowRoot;
@@ -2081,6 +2105,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · '+Object.keys(paths).length+' Seiten, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · '+Object.keys(paths).length+' Seiten, Foodie für Kinder und Jugendliche, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

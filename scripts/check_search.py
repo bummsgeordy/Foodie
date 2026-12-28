@@ -111,4 +111,5 @@ root = Path(__file__).resolve().parents[1]
 site = os.environ.get("FOODIE_URL", "https://foodie.engert.me").rstrip("/") + "/"
 files = [root / (rel or "index.html") for rel in json.loads((root / "wege.json").read_text()).values()]
 files.extend(root / path / "index.html" for path in json.loads((root / "src/kueche/adressen.json").read_text()).values())
+files.append(root / "entdecken.html")
 check(root, site, files)
