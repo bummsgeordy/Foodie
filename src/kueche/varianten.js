@@ -205,7 +205,7 @@ function optionsForDish(){
  if(dish.family){
   const items=recipes.filter(r=>r.family===dish.family).map(r=>{
    const active=!dish.blend&&r.id===dish.id;
-   const addr='#kochbuch/'+r.id+(serves===2?'':'/portionen/'+serves);
+   const addr='#kochbuch/'+r.id+(serves===2?'':recipePart('portionen',serves));
    let other=active?session:sessions.get(addr);
    if(!other){
     other={...initial(r),serves};

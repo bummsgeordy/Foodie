@@ -2,6 +2,7 @@
 const balanceIngredients=((catalog)=>{
 const {recipes,more,families}=/*DATEN*/;
 const $=id=>document.getElementById('kb-'+id);
+const recipePart=(key,value)=>['',key,value].join('/');
 const clone=o=>JSON.parse(JSON.stringify(o));
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const foods={...Object.fromEntries(catalog.map(f=>[String(f.id),{name:f.n,unit:f.unit,protein:f.p,kcal:f.e,salt:f.s,sodiumLimit:f.flags?.s==='unquantified-sodium',fat:f.fat,carbs:f.kh,fiber:f.b,sat:f.f,sugar:f.sugar,co2:f.c,proxy:f.proxy,base:f.id}])),...more};
@@ -102,7 +103,7 @@ function openPlanned(event,r,nodes,count){
  const same=s=>s&&(!count||s.serves===count)&&JSON.stringify(s.recipe)===JSON.stringify(nodes);
  if(same(sessions.get(addr))||!sessions.has(addr)&&nodes===r.nodes&&(!count||count===defaultServings||addr===swapRoute(r,count)))return;
  event.preventDefault();
- const prefix=addr+'/plan/';
+ const prefix=addr+recipePart('plan','');
  let key=[...sessions.keys()].find(k=>k.startsWith(prefix)&&same(sessions.get(k)));
  if(!key){
   key=prefix+sessions.size;
@@ -117,7 +118,7 @@ function planGroup(base,nodes=base.nodes,withParts=false,count){
   const info=instructions(list,'',r);
   const original=choice===undefined||choice===pick(r.nodes,proteinGroup(r));
   const photo=original?null:r.photos[choice];
-  const route=r.blend?blendKey(r):'#kochbuch/'+r.id+(photo?'/eiweiss/'+choice:'');
+  const route=r.blend?blendKey(r):'#kochbuch/'+r.id+(photo?recipePart('eiweiss',choice):'');
   group.options.push({
    ...balancePortion({...r,nodes:list,name:info.name,time:info.time}),
    ...(withParts?comparisonValues(list,r):{}),
@@ -266,7 +267,7 @@ function catalogChoices(r,others,shown){
   const desc=other?.name||dishTitle(r)+' · '+name;
   return `<a${other?` data-recipe="${other.id}"`:''} class="${current?'kbShown':''}" aria-label="${safe(desc)}${current?' · Bild und Werte dieser Variante':''}" href="${safe(urlOf('#kochbuch/'+path).href)}">${current?'<span aria-hidden="true">✓</span> ':''}${safe(name)}</a>`;
  };
- const links=g?g.choices.map(([id,text])=>choice(text,r.id+'/eiweiss/'+id,id===shown)):
+ const links=g?g.choices.map(([id,text])=>choice(text,r.id+recipePart('eiweiss',id),id===shown)):
   [r,...others.map(row=>row.r)].map(item=>choice(proteinTitle(item),item.id,item===r,item!==r?item:null));
  return `<div class="kbOther" role="group" aria-label="${safe(dishTitle(r))} · ${title}"${g?' data-swap':''}><span>${title} wählen</span><div>${links.join('')}</div></div>`;
 }
@@ -358,7 +359,7 @@ function list(){
   const cost=label(price,'price');
   const stats=sort==='price'?[cost,energy,nutrient]:k==='kcal'?[energy,nutrient,cost]:[nutrient,energy,cost];
   const alternatives=r.blend?'':catalogChoices(r,others,shown);
-  const route=proposal&&matchesProposal({r,shown})?hashOf(new URL(proposal.href)):'#kochbuch/'+r.id+(changed?'/eiweiss/'+shown:'');
+  const route=proposal&&matchesProposal({r,shown})?hashOf(new URL(proposal.href)):'#kochbuch/'+r.id+(changed?recipePart('eiweiss',shown):'');
   const name=changed||r.blend?info.name:dishTitle(r);
   const main=`<a class="kbCard" data-recipe="${r.id}" aria-label="${safe(info.name)}" href="${safe(urlOf(route).href)}"><span aria-hidden="true">${dishPicture(r,true,r.photos[shown]||r.photo)}</span><span><small>${info.time} Min. · ${safe(section)}</small><strong>${safe(name)}</strong>${r.blend?`<span class="kbWith">${safe(r.blend.label)}</span>`:r.family&&!alternatives?`<span class="kbWith">Mit ${safe(proteinTitle(r))}</span>`:''}${deviceTags(r)}
   <small>${stats.map(value=>`<span class="kbMeasure">${value}</span>`).join(' · ')} je Portion</small>${listDay?catalogPortion(items):''}</span><i aria-hidden="true">›</i></a>`;
@@ -487,7 +488,7 @@ window.cookVisit=(id,part)=>{
  $('retrace').textContent=back?'← Zurück zu'+(back==='Grafik'||back==='Studie'?'r ':'m ')+back:'';
  $('retrace').onclick=()=>history.back();
  const planned=pageState()?.planSession;
- const addr=planned?.startsWith(foodLocation.hash+'/plan/')&&sessions.has(planned)?planned:foodLocation.hash;
+ const addr=planned?.startsWith(foodLocation.hash+recipePart('plan',''))&&sessions.has(planned)?planned:foodLocation.hash;
  if(!sessions.has(addr)){
   const s=initial(dish);
   if(dish.blend)s.serves=+people;

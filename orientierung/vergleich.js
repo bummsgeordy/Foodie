@@ -126,7 +126,7 @@ function halfSwap(){
  if(!route||choices!==(id==='gurkenbrot'?'0,1':'1,2'))return '';
  const title=id==='curry'?'Curry halb und halb':'Hälfte tauschen';
  const note=id==='curry'?' · 60 g Hähnchen + 60 g Tofu':id==='gurkenbrot'?' · je 15 g Belag':' · Hack und Soja';
- return `<a class="halfSwap" data-half-swap href="${guideURL('alltag/'+route+'/halb')}"><span>${title}<small>${note}</small></span>${icon('go')}</a>`;
+ return `<a class="halfSwap" data-half-swap href="${guideURL(['alltag',route,'halb'].join('/'))}"><span>${title}<small>${note}</small></span>${icon('go')}</a>`;
 }
 function after(){
  const current=1,b=twins()[current];

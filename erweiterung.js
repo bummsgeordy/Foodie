@@ -889,7 +889,7 @@ pageFx('budget','Was zahle ich wirklich an der Kasse?','An der Kasse zahlst du g
  const rows=[...quantities].map(([id,m])=>{
  const p=priceBook[id],line=packageLine(id,m),{packs}=line;
  cash+=line.cash;used+=line.used;
- return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}${p.url?.includes('/berlin/')?', Berlin':''}</small>`,`${packs} × ${p.grams} g`,m+' g',line.rest+' g',money(line.cash)]});
+ return [`${fxLink('preise/'+id,find(id).n)}<small>${p.product} · ${personal(id)?'Eigener Preis':vendor(id)}</small>`,`${packs} × ${p.grams} g`,m+' g',line.rest+' g',money(line.cash)]});
  const gap=(Math.round(ix('fxLimit')*100)-Math.round(cash*100))/100;
  $('fxCash').innerHTML=`<div class="fxHighlight"><span>${$('fxBasket').selectedOptions[0].textContent} · An der Kasse für ${ix('fxPersons')} ${ix('fxPersons')===1?'Person':'Personen'} · 7 Tage</span><strong>${money(cash)}</strong>${Math.abs(gap)<.005?'Genau im Budget':money(Math.abs(gap))+(gap<0?' über':' unter')+' deinem Budget'}</div>`;
  $('fxBill').innerHTML=`<p>Im Wochenplan verwendest du Zutaten für <b>${money(used)}</b>. Der Rest ist etwa <b>${money(cash-used)}</b> wert.</p><h2>Was steckt im Warenkorb?</h2>`+

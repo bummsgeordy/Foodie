@@ -153,17 +153,17 @@ const extra=[
  ['klima','umwelt/ecoInputs','Zwei Portionen, fünf Umweltwirkungen','Lege zwei Lebensmittel und Mengen fest und betrachte jede Wirkung einzeln.','gr','ecoInputs'],
 
  ['planen','teller/tagesziel','Welchen Teil des Tages deckt die Mahlzeit ab?','Vergleiche Eiweiß und Energie mit den Tageswerten aus dem Bedarfsrechner.','r','dayTarget'],
- ['makro',chapter('ernaehrung')+'/makrobild','Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
+ ['makro',group('ernaehrung','makrobild'),'Wie verteilt sich die Energie?','Vergleiche die Anteile von Fett, Eiweiß und Kohlenhydraten in zwei Varianten einer Bolognese.','g','makrobild'],
  ['gewicht','abnehmen','Satt essen mit weniger Energie','Alle Erklärungen und Rechenbeispiele zum Abnehmen.',''],
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],
  ['wasser','umwelt/envAxis','Klima und Wasser im Vergleich','Wähle die zweite Achse und vergleiche die Beispielportionen.','g','envAxis'],
  ['wasser','umwelt/tabelle','Fünf Umweltwerte pro Portion',envRows.length+' Lebensmittel mit Mengen, Einheiten und Rechenweg nachschlagen.',''],
  ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
- ['wasser',chapter('umwelt')+'/belagbild','Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
+ ['wasser',group('umwelt','belagbild'),'Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
- ['rezepte',chapter('alltag')+'/bolognese/halb',dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
- ['rezepte',chapter('alltag')+'/curry/halb',dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
- ['rezepte',chapter('alltag')+'/brot/halb',dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
+ ['rezepte',group('alltag','bolognese/halb'),dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
+ ['rezepte',group('alltag','curry/halb'),dishes.curry.title,'Verändere die Zutaten und vergleiche die Varianten.','gr'],
+ ['rezepte',group('alltag','brot/halb'),dishes.brot.title,'Wechsle die Zusammensetzung und die Anzahl der Portionen.','gr']
 ];
 for(const [g,dest,title,desc,kind,target] of extra){
  entries.set(dest,{dest,k:groups[g].k,g,title,desc,topics:[g],target,graph:kind.includes('g'),calc:kind.includes('r')});
@@ -191,7 +191,7 @@ for(const r of rows){
  if(r.dest==='gesundheit')r.purpose='Beispiele mit Belegen';
  if(r.dest==='kochbuch')r.purpose='Rezept kochen';
  if(r.dest==='gerichte'||r.dest.startsWith('gerichte/'))r.purpose='Varianten vergleichen';
- if(r.dest.endsWith('/halb'))r.purpose='Halben Tausch vergleichen';
+ if(r.dest.split('/').at(-1)==='halb')r.purpose='Halben Tausch vergleichen';
 }
 entries.get('einstieg/ausprobieren').img=icon('gerichte');
 entries.get('einstieg/gerichte').img=icon('kochen');
@@ -412,7 +412,7 @@ const entryActions={
  'einstieg/kapitel/ernaehrung/makrobild':'Varianten wechseln','abnehmen/beispiele':'Beispiele ansehen',
  'umwelt/envAxis':'Umweltwerte auswählen','umwelt/chain':'Produkt auswählen',
  'einstieg/kapitel/umwelt/belagbild':'Wasser und Klima einordnen','gesellschaft/budgetInputs':'Portionspreis berechnen',
- ...Object.fromEntries(Object.keys(dishes).map(id=>[chapter('alltag')+'/'+id+'/halb','Anteil tauschen'])),
+ ...Object.fromEntries(Object.keys(dishes).map(id=>[group('alltag',[id,'halb'].join('/')),'Anteil tauschen'])),
  ...Object.fromEntries(Object.entries({
   ballaststoffe:'Hülsenfrüchte vergleichen',handvoll:'Nüsse vergleichen',proteinmix:'Mischung ändern',
   aminosaeuren:'Aminosäuren vergleichen',proteinrang:'Rangfolge vergleichen',calcium:'Getränke vergleichen',
@@ -479,7 +479,7 @@ function collection(view,filter){
   travel=destination;
   // Die Zahlen der Themenübersicht gelten für das gesamte Verzeichnis.
   if(topic)main.querySelectorAll('.tabs a small').forEach(el=>el.hidden=words.length>0);
-  const half=chapter('alltag')+'/bolognese/halb';
+  const half=group('alltag','bolognese/halb');
   const featuredDest=/bolognese|weniger fleisch|hackfleisch/.test(query)?half:onTheGo?'alltag':'';
   const taken=new Set();
   function match(r,g){
@@ -592,7 +592,7 @@ function weightView(part){
  sources.innerHTML=original;
  if(!page)return;
  const related=part==='bilanz'?['getraenk','brotzeit','faser','volumen','beispiele','fxCurve'].map(key=>A('abnehmen/'+key,entries.get('abnehmen/'+key).title)).join(''):
-  part==='portion'?A(chapter('gesundheit')+'/diabetes','Zur Ernährung bei Diabetes'):
+  part==='portion'?A(group('gesundheit','diabetes'),'Zur Ernährung bei Diabetes'):
   part==='volumen'?A('abnehmen/bilanz','Zur Wochenbilanz')+A('abnehmen/brotzeit','Brotzeit verändern'):A('abnehmen/bilanz','Zur Wochenbilanz');
  actions.innerHTML=related+A('abnehmen','Alle Beispiele zum Abnehmen');
  if(measure){
@@ -611,7 +611,7 @@ function weightView(part){
  }
  if(part==='faser')actions.insertAdjacentHTML('beforeend',A('abnehmen/portion','Zur glykämischen Last'));
  if(part==='portion')actions.insertAdjacentHTML('afterbegin',A('abnehmen/faser','Ballaststoffe vergleichen'));
- if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(chapter('gesundheit')+'/wohlbefinden','Zum Thema Wohlbefinden'));
+ if(part==='volumen')actions.insertAdjacentHTML('afterbegin',A(group('gesundheit','wohlbefinden'),'Zum Thema Wohlbefinden'));
  const lines=refs.split(' ').map(key=>link(external[key][1],external[key][0])).join(' ');
  const reviewed=part==='getraenk'||part==='bilanz'||part==='beispiele'?'Getränkewerte und Energiebilanz geprüft am 20.12.2026':'Quellenabgleich am 19.12.2026';
  sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>'+reviewed+'</p>'+lines+

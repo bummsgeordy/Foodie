@@ -74,10 +74,10 @@ function planAlternatives(base,nodes,add){
 }
 const ingredientsOf=list=>JSON.stringify(list.map(n=>n.add.map(([id,m])=>[id,m])));
 function blendKey(r){
- return '#kochbuch/'+r.id+'/anteil/'+r.blend.percent;
+ return '#kochbuch/'+r.id+recipePart('anteil',r.blend.percent);
 }
 function swapRoute(r,count){
- return (r.blend?blendKey(r):'#kochbuch/'+r.id+'/portionen')+'/'+count;
+ return (r.blend?blendKey(r):['#kochbuch',r.id,'portionen'].join('/'))+'/'+count;
 }
 // Bedarfsdaten und Plan bleiben von der zuletzt besuchten Variante getrennt.
 // Hier werden nur eine flüchtige Vorschau und die letzte Vergleichswahl gehalten.

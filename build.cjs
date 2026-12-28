@@ -235,6 +235,22 @@ async function run(){
  }finally{window.close()}
  put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(([,p])=>'<url><loc>'+publicURL+p+'</loc></url>').join('\n')+'\n</urlset>\n');
  put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+publicURL+'sitemap.xml\n');
+ // GitHub Pages bedient /pfad als /pfad/. Sofortige Weiterleitung funktioniert
+ // auch bei gesperrtem JavaScript. Der Seitenkanon bleibt ohne Ansichtszustand.
+ for(const [alias,[id,part,label]] of Object.entries(require('./src/app/kurzwege.cjs'))){
+  if(!/^[a-z-]+(?:\/[a-z-]+)*$/.test(alias)||!Object.hasOwn(paths,id)||
+     !/^[a-z0-9/-]*$/.test(part)||pages.some(([,p])=>p===alias+'/'))
+    throw Error('Ungültiger Kurzweg '+alias);
+  const canonical=publicURL+paths[id];
+  const target=canonical+(part?'#'+part:'');
+  fs.mkdirSync(alias,{recursive:true});
+  put(alias+'/index.html',`<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${label} · Foodie</title>
+<link rel="canonical" href="${canonical}">
+<meta http-equiv="refresh" content="0;url=${target}">
+</head><body><main><a href="${target}">${label} bei Foodie öffnen</a></main></body></html>\n`);
+ }
  // GitHub leitet alte Links bereits um. Auch versehentlich übernommene
  // Projektpfade auf der neuen Domain erreichen nur bekannte lokale Ziele.
  put('404.html',`<!doctype html>

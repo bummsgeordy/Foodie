@@ -335,7 +335,7 @@ for(const [chapter,groups] of Object.entries(gruppen)){
  }
 }
 shadow.querySelector('.dishRoutes').innerHTML=Object.entries(dishes).map(([id,d])=>
- '<a href="#alltag/'+id+'/halb">'+previewImage(homeURL.href+'bilder/'+id+'.webp')+'<span>'+d.title+'</span></a>').join('');
+ '<a href="#'+['alltag',id,'halb'].join('/')+'">'+previewImage(homeURL.href+'bilder/'+id+'.webp')+'<span>'+d.title+'</span></a>').join('');
 let reading=[];
 function trackSection(){
  if(!reading.length||!header.offsetHeight)return;

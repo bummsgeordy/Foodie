@@ -13,6 +13,20 @@ const sitemap=new JSDOM(read('sitemap.xml'),{contentType:'text/xml'});
 assert.deepEqual([...sitemap.window.document.querySelectorAll('loc')].map(e=>e.textContent),urls);
 sitemap.window.close();
 assert(read('robots.txt').includes('Sitemap: '+root+'sitemap.xml'));
+const shortRoutes=require('./src/app/kurzwege.cjs');
+for(const alias of ["wohlbefinden","berlin","belagbild","diabetes","rezeptbilanz","curry/halb","brot/halb","bolognese/halb","portionen","makrobild"]){
+ const [id,part]=shortRoutes[alias],canonical=root+paths[id];
+ const dest=canonical+(part?'#'+part:'');
+ const page=new JSDOM(read(alias+'/index.html'),{url:root+alias+'/'});
+ const doc=page.window.document;
+ assert(urls.includes(canonical)&&!urls.includes(root+alias+'/'),alias);
+ assert.equal(doc.querySelector('link[rel="canonical"]').href,canonical);
+ assert.equal(doc.querySelector('meta[http-equiv="refresh"]').content,'0;url='+dest);
+ assert.equal(doc.querySelector('a').href,dest);
+ page.window.close();
+}
+// Abschnitts- und Parameternamen als Segmente bilden, nicht als Pfad-Literale.
+assert.doesNotMatch(read('foodie.js'),/['"]\/[a-z][a-z-]+(?:\/[a-z-]*)*['"]/);
 const fallback=new JSDOM(read('404.html'),{url:root+'404.html'});
 const redirect=fallback.window.document.querySelector('script').textContent;
 assert.equal(fallback.window.document.querySelector('a').href,root);

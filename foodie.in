@@ -2319,7 +2319,7 @@ window.addEventListener('storage',e=>{
 const originOf=id=>priceBook[priceBook[id].base??id];
 const priceUnit=f=>f.unit==='ml'?'€/l':'€/kg';
 const personal=id=>prices[id]!=null||prices[priceBook[id].base]!=null;
-const vendor=id=>{const p=originOf(id);return p.source+(p.type==='w'?' über Wolt':p.type==='a'?' · Prospekt':'')};
+const vendor=id=>{const p=originOf(id);return p.source+(p.url?.split('/').includes('berlin')?', Berlin':'')+(p.type==='w'?' über Wolt':p.type==='a'?' · Prospekt':'')};
 function rateOf(id,own=true){
  const p=priceBook[id];
  if(own&&prices[id]!=null)return prices[id];
@@ -4262,6 +4262,7 @@ function applyPriceFilter(){
  showPrices()
 }
 function openPrices(){
+ if(location.hash==='#preise/berlin'){$('priceQuery').value='Berlin';$('priceKind').value=''}
  priceSingle=find(location.hash.split('/')[1])?.id;
  if(priceSingle&&!window.foodReturn){$('priceQuery').value='';$('priceKind').value=''}
  priceLimit=window.foodReturn?.limit||6;showPriceExample(priceSingle);showPrices()
