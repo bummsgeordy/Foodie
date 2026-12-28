@@ -79,6 +79,7 @@ for(const path of pages){
  assert.equal(d.querySelector('meta[name="theme-color"]').content,JSON.parse(read('manifest.webmanifest')).theme_color);
  const footer=d.querySelector('footer');
  if(path===family){
+  require('./src/entdecken/test.cjs')(raw,root+family);
   assert.equal(d.querySelectorAll('h1').length,1);
   assert.equal(d.querySelector('.zumStart').href,root);
   assert.equal(d.querySelector('a[download]').href,root+'wochenkarte.pdf');
@@ -87,7 +88,9 @@ for(const path of pages){
   assert.equal(d.querySelectorAll('[data-gruppe]').length,8);
   assert.equal(d.querySelectorAll('.probiert').length,9);
   assert(!d.querySelector('script[src]'));
-  assert.match(d.querySelector('.sosse').textContent,/100 g Linsen.*120 g CO₂e.*200 g Rinderhack.*1.800 g CO₂e/s);
+  assert.deepEqual([...d.querySelectorAll('header nav a')].map(a=>a.textContent),['Wissen','Lebensmittel','Meine Woche','Pausenbox']);
+  assert.equal(d.querySelectorAll('[data-land]').length,4);
+  assert.match(d.querySelector('.sosse').textContent,/90 g Linsen.*110 g CO₂e.*90 g Sojagranulat.*90 g CO₂e.*220 g Rinderhack.*2.000 g CO₂e/s);
   for(const a of d.querySelectorAll('a[href^="#"]'))assert(d.getElementById(a.hash.slice(1)),a.href);
   assert.equal(footer.querySelector('.credit a').href,root);
  }else{

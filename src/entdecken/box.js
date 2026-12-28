@@ -7,32 +7,28 @@ const foods={
  gurke:[9,'Gurke'],moehre:[8,'Möhre'],apfel:[11,'Apfel'],beeren:[10,'Erdbeeren'],
  joghurt:[6,'Naturjoghurt'],soja:[6,'Sojajoghurt'],nuss:[12,'Walnüsse'],wasser:[3,'Wasserflasche']
 };
-const presets={
- brot:['brot','hummus','gurke','apfel'],
- wrap:['wrap','tofu','moehre','beeren'],
- hafer:['hafer','joghurt','beeren','apfel']
-};
-const defaults=Object.keys(presets);
+// Für Brot und Wrap bleibt die Füllung gleich. Müsli hat eine eigene Auswahl.
+// Beide Zusammenstellungen leben nur bis zum Neuladen in dieser Seite.
+const herzhaft=['brot','hummus','gurke','apfel'];
+const muesli=['hafer','joghurt','beeren','apfel'];
 const panels=all('button.slot');
 const checked=new Set();
-let box=presets.brot.slice();
+let box=herzhaft;
 function choices(){
- const sweet=box[0]==='hafer';
- return [defaults,sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
+ const sweet=box===muesli;
+ return [['brot','wrap','hafer'],sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
 }
-function next(i){
- const list=choices()[i];
- return list[(list.indexOf(box[i])+1)%list.length];
-}
-const label=id=>foods[id][1];
+const titles=['Brot, Wrap oder Müsli?','Was passt dazu?','Was kommt dazu?','Was magst du noch?'];
+const label=id=>id==='loeffel'?'Löffel':foods[id][1];
 function updateList(){
  const items=[...box,'wasser'];
+ if(box===muesli)items.push('loeffel');
  for(const key of checked)if(!items.includes(key))checked.delete(key);
  $('#liste').innerHTML=items.map(id=>`<label><input type="checkbox" value="${id}" ${checked.has(id)?'checked':''}>${label(id)}</label>`).join('')+'<p class="fertig" role="status"></p>';
  done();
 }
 function done(){
- $('.fertig').textContent=checked.size===5?'Alles dabei. Lass es dir schmecken!':'';
+ $('.fertig').textContent=checked.size===all('#liste input').length?'Alles dabei. Lass es dir schmecken!':'';
 }
 function render(){
  const [base,spread,veg,extra]=box;
@@ -56,22 +52,56 @@ function render(){
   const id=box[i];
   b.querySelector('.art').className='art i'+foods[id][0];
   b.querySelector('.caption').innerHTML=`${label(id)} <svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>`;
-  b.setAttribute('aria-label',label(id)+'. Tauschen gegen '+label(next(i)));
+  b.setAttribute('aria-label',label(id)+' tauschen');
+  b.setAttribute('aria-haspopup','dialog');
  });
  all('[data-start]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.start===base)));
  updateList();
 }
 function setBase(id){
  if(box[0]===id)return;
- box=presets[id].slice();
+ box=id==='hafer'?muesli:herzhaft;
+ box[0]=id;
  render();
 }
 all('[data-start]').forEach(b=>b.onclick=()=>setBase(b.dataset.start));
-panels.forEach((b,i)=>b.onclick=()=>{
- if(!i){setBase(next(0));return}
- box[i]=next(i);
- render();
+
+const picker=$('#auswahl');
+$('#schliessen').onclick=()=>picker.close();
+picker.addEventListener('click',event=>{
+ if(event.target!==picker)return;
+ const r=picker.getBoundingClientRect();
+ if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)picker.close();
 });
+function pick(i){
+ $('#wahlTitel').textContent=titles[i];
+ $('#wahlTipp').textContent=i===0?'Brot und Wrap teilen sich die Füllung. Dein Müsli stellst du getrennt zusammen.':'';
+ $('#alternativen').replaceChildren(...choices()[i].map(id=>{
+  const option=document.createElement('button');
+  option.type='button';
+  option.dataset.wahl=id;
+  option.setAttribute('aria-pressed',String(box[i]===id));
+  option.innerHTML='<span class="art i'+foods[id][0]+'" aria-hidden="true"></span><span>'+(id==='hafer'?'Müsli':label(id))+'</span>';
+  option.onclick=()=>{
+   if(i===0)setBase(id);
+   else{box[i]=id;render()}
+   picker.close();
+  };
+  return option;
+ }));
+ picker.showModal();
+}
+panels.forEach((b,i)=>b.onclick=()=>pick(i));
+
+// Nur diese Schaltfläche wechselt die ganze Kombination. Die Grundidee bleibt.
+$('#andere').onclick=()=>{
+ const lists=choices();
+ for(let i=1;i<box.length;i++){
+  const list=lists[i];
+  box[i]=list[(list.indexOf(box[i])+1)%list.length];
+ }
+ render();
+};
 $('#liste').addEventListener('change',e=>{
  const item=e.target;
  if(item.checked)checked.add(item.value);else checked.delete(item.value);
@@ -82,6 +112,7 @@ $('#packen').onclick=()=>{
  list.hidden=!list.hidden;
  $('#packen').setAttribute('aria-expanded',String(!list.hidden));
  $('#packen span').textContent=list.hidden?'Packliste anzeigen':'Packliste schließen';
+ if(!list.hidden)showAnswer($('#packen'),list);
 };
 // Jede Gruppe zeigt drei Beispiele, eine Einordnung und etwas zum Ausprobieren.
 // Gemüse steht mit der ersten Ansicht direkt im HTML und bleibt ohne Skript lesbar.
@@ -136,16 +167,113 @@ function showGroup(button){
   steckbrief.innerHTML=`<h3>${name}</h3><ul class="produkte">${cards.join('')}</ul><p>${info}</p><p class="idee">${key==='wasser'?'<span class="art i39" aria-hidden="true"></span>':''}<strong>Zum Ausprobieren</strong> ${idee}</p>`;
  }
 }
-gruppen.forEach(button=>button.addEventListener('click',event=>{
- showGroup(button);
- // Auch bei einem Einstieg mitten im Text soll die Änderung im Blick bleiben.
- const target=steckbrief.getBoundingClientRect();
- const source=button.getBoundingClientRect();
- if(event.isTrusted && target.top>source.bottom && target.top+180>innerHeight){
-  const shift=Math.min(source.top-16,target.bottom+12-innerHeight);
-  if(shift>0)window.scrollBy(0,shift);
+// Navigation am Handy unten, am großen Bildschirm oben. Aussparungen auch
+// bei vergrößerter Schrift und beim Drehen des Geräts freihalten.
+const nav=$('header nav');
+const links=all('header nav a');
+const sections=links.map(a=>$(a.hash));
+const mobile=matchMedia('(max-width:945px)');
+let topSpace=0,bottomSpace=0;
+function activeSection(){
+ const line=topSpace+(innerHeight-topSpace-bottomSpace)*.27;
+ let index=0;
+ sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=line)index=i});
+ links.forEach((a,i)=>{
+  if(i===index)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
+}
+function measureNav(){
+ const font=parseFloat(getComputedStyle(document.documentElement).fontSize);
+ nav.classList.toggle('weit',mobile.matches && nav.offsetWidth/font<18.8);
+ topSpace=mobile.matches?0:$('header').offsetHeight;
+ bottomSpace=mobile.matches?nav.offsetHeight:0;
+ document.documentElement.style.setProperty('--oben',topSpace+'px');
+ document.documentElement.style.setProperty('--unten',bottomSpace+'px');
+ activeSection();
+}
+if('ResizeObserver' in window){
+ const resizeNav=new ResizeObserver(measureNav);
+ resizeNav.observe(nav);
+ resizeNav.observe($('header'));
+}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('resize',measureNav);
+window.addEventListener('pageshow',measureNav);
+measureNav();
+
+function showAnswer(control,output){
+ const bottom=innerHeight-bottomSpace-12;
+ const top=topSpace+12;
+ const source=control.getBoundingClientRect(),target=output.getBoundingClientRect();
+ const delta=Math.min(source.top-top,target.bottom-bottom);
+ if(delta>0)window.scrollBy(0,delta);
+ else if(source.top<top)window.scrollBy(0,source.top-top);
+}
+
+const gallery=$('.familien');
+const groupHost=$('.entdecken');
+let selected=null;
+function placeCard(){
+ // Nur nach einer Auswahl die Karte in die Reihe einfügen. Beim Einstieg
+ // bleiben alle acht Gruppen zusammen sichtbar. Desktop zeigt sie daneben.
+ const narrow=matchMedia('(max-width:850px)').matches;
+ const back=$('#alleGruppen');
+ if(!selected || !narrow){
+  if(steckbrief.parentNode!==groupHost)groupHost.append(steckbrief);
+  if(back)back.hidden=true;
+  return;
  }
+ const columns=getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
+ const end=Math.min(gruppen.length,Math.ceil((gruppen.indexOf(selected)+1)/columns)*columns);
+ if(gruppen[end-1].nextElementSibling!==steckbrief)gruppen[end-1].after(steckbrief);
+ back.hidden=end===gruppen.length;
+}
+if('ResizeObserver' in window)new ResizeObserver(placeCard).observe(gallery);
+window.addEventListener('resize',placeCard);
+gruppen.forEach(button=>button.addEventListener('click',()=>{
+ const y=button.getBoundingClientRect().top;
+ selected=button;
+ showGroup(button);
+ const back=document.createElement('button');
+ back.id='alleGruppen';
+ back.type='button';
+ back.textContent='Alle Gruppen zeigen';
+ back.onclick=()=>{
+  selected.focus({preventScroll:true});
+  selected=null;
+  placeCard();
+  gallery.scrollIntoView({block:'start'});
+ };
+ steckbrief.append(back);
+ placeCard();
+ // Beim Wechsel in eine tiefere Reihe darf die Auswahl nicht aus dem Bild springen.
+ const moved=button.getBoundingClientRect().top-y;
+ if(Math.abs(moved)>1)window.scrollBy(0,moved);
+ showAnswer(button,steckbrief);
 }));
+
+const travel=$('#reiseIdee');
+const journeys={
+ japan:travel.innerHTML,
+ mexiko:'<b>Mexiko · Zwei kleine Tacos</b><p>Füllt zwei Maisfladen mit Tomaten und Avocado. Eine Person zerdrückt die gekochten Bohnen, die andere lässt sie ganz. Probiert beide Füllungen. Welche mögt ihr lieber?</p>',
+ indien:'<b>Indien · Was duftet da?</b><p>Dal ist hier ein Linseneintopf. Verteilt ihn auf zwei Schälchen. Würzt eines mit etwas Kreuzkümmel, das andere mit mildem Curry. Vergleicht den Duft und tunkt Fladenbrot hinein.</p>',
+ italien:'<b>Italien · Cremig oder mit Biss?</b><p>Mischt kleine Nudeln mit Tomatensoße. Zerdrückt für einen Teller die gekochten Kichererbsen, lasst sie für den anderen ganz. Wie fühlt sich der Unterschied im Mund an?</p>'
+};
+const countries=all('[data-land]');
+countries.forEach(btn=>btn.onclick=()=>{
+ countries.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ travel.innerHTML=journeys[btn.dataset.land];
+ showAnswer(btn,travel);
+});
+const rows=all('[data-sosse]');
+rows.forEach(btn=>btn.onclick=()=>{
+ rows.forEach(b=>{
+  b.setAttribute('aria-pressed',String(b===btn));
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
+ });
+ showAnswer(btn,$('#varianten'));
+});
 
 const markierungen=all('.probiert');
 const reset=$('#loeschen');

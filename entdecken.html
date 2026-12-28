@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gesunde Ernährung für Kinder und Jugendliche · Foodie</title><meta name="description" content="Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox."><link rel="canonical" href="https://foodie.engert.me/entdecken.html"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Foodie"><meta property="og:url" content="https://foodie.engert.me/entdecken.html"><meta property="og:title" content="Gesunde Ernährung für Kinder und Jugendliche"><meta property="og:description" content="Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox."><meta property="og:image" content="https://foodie.engert.me/bilder/entdecken-pause.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1774"><meta property="og:image:height" content="887"><meta property="og:image:alt" content="Zwei Freunde genießen zusammen ihre Schulpause."><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/foodie-192.png?v=buch"><style>*{box-sizing:border-box}
 :root{--ink:#213b4d;--green:#14624f;--berry:#993c60;--line:#d6e4df;--blue:#245b82;--mint:#e7f6ef;--sun:#ffca50;--paper:#fffefa;--gap:clamp(2rem,4.6vw,3.8rem)}
 body{margin:0;color:var(--ink);background:var(--paper);font:1.07rem/1.49 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
-html{scroll-padding-top:1rem}
+html{scroll-padding-top:calc(var(--oben,0px) + 10px);scroll-padding-bottom:calc(var(--unten,0px) + 12px)}
 :focus-visible{outline:3px solid #2a639d;outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.brand{letter-spacing:-.04em;font-weight:750;line-height:1.13;text-wrap:balance}
@@ -27,8 +27,10 @@ header{border-bottom:1px solid var(--line);background:white}
 .brand{text-decoration:none;gap:.24em;font-size:1.75rem;color:var(--ink)}
 .brand svg{width:46px;height:46px;flex-shrink:0}
 .brand span{color:var(--green);font-weight:650;font-size:.81em}
-nav{gap:clamp(1rem,3vw,2.2rem)}
-nav a{font-size:1.02rem;padding:13px 0;color:var(--ink);text-decoration:none}
+nav{gap:clamp(.24rem,1vw,.94rem)}
+nav a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;font-size:1rem;padding:10px .65rem;color:var(--ink);text-decoration:none;border-radius:12px}
+nav a[aria-current]{background:var(--mint);color:var(--green);box-shadow:inset 0 -3px var(--green)}
+nav .icon{width:1.32rem;height:1.32rem}
 nav a:hover,.more:hover{text-decoration:underline}
 .hero,.layout,.infos,.rhythmus,.familien,.zwei,.lesen,.beispielbilder,.produkte,.wochenfeld,.entdecken,.pause{display:grid}
 .hero{grid-template-columns:44% 56%;align-items:center;background:white;padding:clamp(1.65rem,3vw,2.7rem) 0 clamp(2rem,3.5vw,3rem);box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
@@ -69,7 +71,9 @@ h1 svg{position:absolute;width:100%;height:.28em;left:0;bottom:-.105em;z-index:-
 .infos article+article{border-left:1px solid var(--line)}
 .kopf{gap:.9rem;color:var(--blue)}
 .kopf .art{width:clamp(52px,5.5vw,76px)}
-.beispiele{margin-top:auto;color:#374d60;padding-top:.35rem}
+.kern{color:#204e73;font-size:1.07rem;font-weight:720;line-height:1.3}
+.mikro .kern{color:var(--berry);margin-bottom:.55rem}
+.beispiele{color:#374d60}
 .beispiele b{color:#244e6a}
 .beispielbilder b,.idee strong{display:block;color:var(--blue);font-weight:750}
 .mikro{padding:1.5rem 0}
@@ -92,11 +96,11 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .erkunden{font-size:1rem;margin-top:.7rem;color:#704313;font-weight:650}
 .entdecken{margin-top:1.35rem;grid-template-columns:1.1fr 1fr;gap:clamp(1rem,2.4vw,2.15rem);align-items:stretch}
 .familien{grid-template-columns:repeat(4,minmax(0,1fr));gap:.64rem}
-.familien button{hyphens:manual;display:flex;flex-direction:column;gap:.54rem;align-items:center;justify-content:center;min-height:9.6rem;position:relative;padding:.75rem .4rem;background:#fffefa;border:2px solid #e8d9ba;border-radius:18px;isolation:isolate;font-size:1rem}
+.familien [data-gruppe]{hyphens:manual;display:flex;flex-direction:column;gap:.54rem;align-items:center;justify-content:center;min-height:9.6rem;position:relative;padding:.75rem .4rem;background:#fffefa;border:2px solid #e8d9ba;border-radius:18px;isolation:isolate;font-size:1rem}
 .familien .art{width:clamp(60px,6vw,79px)}
-.familien button:hover{border-color:var(--green)}
-.familien button[aria-pressed=true]{background:#e8f6ed;border-color:#207961;box-shadow:0 3px #207961;color:#145045}
-.familien button[aria-pressed=true]:after{content:"";width:.43rem;height:.8rem;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(42deg);position:absolute;right:.7rem;top:.52rem}
+.familien [data-gruppe]:hover{border-color:var(--green)}
+.familien [data-gruppe][aria-pressed=true]{background:#e8f6ed;border-color:#207961;box-shadow:0 3px #207961;color:#145045}
+.familien [data-gruppe][aria-pressed=true]:after{content:"";width:.43rem;height:.8rem;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(42deg);position:absolute;right:.7rem;top:.52rem}
 #steckbrief{background:white;border-radius:23px;padding:1.35rem clamp(1.3rem,2.2vw,2rem);font-size:1.01rem;isolation:isolate}
 #steckbrief h3{color:var(--green)}
 .produkte{margin:1rem 0;gap:.5rem}
@@ -107,6 +111,7 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .werkzeug{font-size:1rem;gap:.48rem;margin:.75rem 0 .35rem;font-weight:650}
 #loeschen{font-size:.94rem;text-decoration:underline;text-underline-offset:.2rem;color:var(--green);min-height:44px}
 #loeschen:disabled{color:#5d6e71;text-decoration:none;cursor:default}
+#wochenhinweis small{display:block;color:#486172;font-size:.88rem;font-weight:500}
 .wochenfeld{gap:.67rem}
 .wochenfeld label{position:relative;cursor:pointer;border:2px solid var(--line);border-radius:16px;padding:.82rem 2.4rem .82rem .8rem;gap:.95rem;background:white;color:#445869;font-size:.95rem;line-height:1.26;isolation:isolate}
 .wochenfeld input{margin:0;position:absolute;top:.78rem;right:.72rem;width:1.24rem;height:1.24rem;accent-color:var(--green);cursor:pointer}
@@ -115,11 +120,11 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .wochenfeld label:hover{border-color:#35836e}
 .wochenfeld .art{width:clamp(50px,5.5vw,75px)}
 .freunde{background:var(--mint);border-radius:16px;padding:1.05rem 1.4rem;gap:1rem;margin-top:1rem;font-size:1rem}
-.freunde h3{display:flex;align-items:center;gap:.45em;color:var(--green);margin-bottom:.55rem}
-.reise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;list-style:none;padding:0;margin:1.2rem 0 .25rem}
-.reise li{display:flex;align-items:center;gap:.9rem;line-height:1.36;min-width:0;hyphens:manual;margin:0;overflow-wrap:anywhere}
+.freunde h3{hyphens:auto;overflow-wrap:anywhere;display:flex;align-items:center;gap:.45em;color:var(--green);margin-bottom:.55rem}
+.reise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.9rem 0 .65rem}
+.reise button{display:flex;align-items:center;text-align:left;gap:.65rem;font-size:.95rem;font-weight:500;line-height:1.36;min-width:0;hyphens:auto;margin:0;overflow-wrap:anywhere}
 .reise b{display:block;color:var(--green);margin-bottom:.15rem}
-.reise .art{width:clamp(70px,8vw,95px)}
+.reise .art{width:clamp(55px,6.6vw,80px)}
 .i32,.i33,.i34,.i35,.i36,.i37,.i38,.i39,.i40{--sheet:url("bilder/entdecken-kuechen.webp");background-size:300% 300%}
 .i32,.i35,.i38{--x:0%}
 .i33,.i36,.i39{--x:50%}
@@ -129,7 +134,7 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .i38,.i39,.i40{--y:100%}
 .idee .i39{clip-path:inset(0 5% 0 0);width:4rem;float:right;margin-left:.4rem}
 .idee:has(.i39){display:flow-root}
-#steckbrief:has(.i39) .produkte li{overflow-wrap:normal}
+#steckbrief:has(.i39) .produkte li{hyphens:auto}
 #steckbrief:has(.i39) .produkte{grid-template-columns:repeat(3,minmax(0,1fr))}
 .freunde .icon{width:30px;height:30px;color:var(--green)}
 .zwei{margin:2.4rem 0 1.5rem}
@@ -148,14 +153,21 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .umwelt .i40{float:right;width:clamp(77px,9vw,108px);margin:0 0 .6rem .65rem}
 .sosse{background:#fffefa;border-radius:16px;margin:0;padding:1.15rem 1.25rem;font-size:.98rem}
 .sosse figcaption b{display:block;font-size:1.11rem;color:var(--green)}
-.sosse .balken{margin-top:.7rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.18rem .8rem;font-variant-numeric:tabular-nums}
+.sosse .balken{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.3rem .6rem;font-variant-numeric:tabular-nums;min-height:48px;margin-top:.32rem;padding:.54rem .63rem;font-weight:560;font-size:.94rem;border-radius:12px;text-align:left;border:2px solid transparent}
+.balken[aria-pressed=true]{background:var(--mint);border-color:#237560}
+.balken[aria-pressed=true] span:before{content:"✓ ";color:var(--green);font-weight:800}
+@media (hover:hover){.balken:hover{border-color:var(--green)}}
+.gericht:not([hidden]){display:grid;grid-template-columns:25% minmax(0,1fr);align-items:start;gap:.78rem;margin-block:1rem .42rem}
+.gericht img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.gericht .more{font-size:.94rem}
+.gericht p{margin-top:.15rem}
 .balken b{white-space:nowrap}
-.balken i{flex-basis:100%;background:#edf0e9;height:.62rem;border-radius:1rem}
+.balken i{grid-column:1/-1;background:#edf0e9;height:.62rem;border-radius:1rem}
 .balken i:before{content:"";display:block;width:var(--anteil);height:100%;background:#2b7c70;border-radius:inherit}
 .sosse p,.sosse small{font-size:.92rem}
 .sosse small{display:block;margin-top:.4rem;color:#425969}
 @media screen and (max-width:890px){.umwelt{grid-template-columns:1fr}}
-@media screen and (max-width:690px){.reise{grid-template-columns:1fr;gap:.95rem}.reise .art{width:65px}.reise li{gap:.7rem}}
+@media screen and (max-width:690px){.reise{gap:.5rem}.reise .art{width:61px}.reise button{flex-direction:column;text-align:center;gap:.3rem;font-size:.9rem}}
 @media screen and (max-width:380px){.reise .art{width:51px}.idee .i39{width:3.3rem}}
 .box{background:#e8f6f1;border-radius:30px;padding:clamp(1.25rem,3.2vw,2.55rem);border:1px solid #cde7da;position:relative;z-index:1}
 .blockTitle{gap:12px;flex-wrap:wrap}
@@ -163,7 +175,7 @@ summary{cursor:pointer;padding:1rem 0;font-weight:700}
 .tabs button{transition:none;padding:10px 19px;border-radius:12px;color:var(--green);min-height:44px}
 .tabs button[aria-pressed=true]{background:var(--green);color:white}
 .tabs button:hover:not([aria-pressed=true]){background:var(--mint)}
-.layout{grid-template-columns:1.4fr 1fr;gap:clamp(1.4rem,4vw,3.4rem);align-items:center;margin-top:1.05rem}
+.layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);align-items:start;margin-top:1.05rem}
 .hint{gap:.4em;font-size:.97rem;font-weight:600;color:#285d52;margin:0 0 .76rem}
 .dose{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,.65vw,9px);background:#299688;padding:clamp(8px,1vw,13px);border:3px solid #167267;border-radius:30px;box-shadow:0 6px 0 #156c62,0 11px 0 #d1e8df;margin-bottom:12px}
 .dose:after{content:"";position:absolute;bottom:-11px;width:18%;height:13px;left:41%;background:#ffcb54;border:2px solid #996317;border-radius:4px 4px 8px 8px}
@@ -175,14 +187,14 @@ button.slot:hover{background:#ffedc4;box-shadow:inset 0 0 0 2px #efa53c}
 .caption .icon{width:1.02em;height:1.02em;color:#126856;stroke-width:2.5}
 .rezept h3{font-size:clamp(1.45rem,2.25vw,1.86rem)}
 .warum{padding-left:14px;border-left:4px solid #379780;font-size:1rem;color:#295448}
-.liste{gap:10px;justify-content:center;text-decoration:none;padding:.75rem 1.18rem;min-height:46px;border-radius:16px;line-height:1.26;margin-top:1.1rem;background:white;border:1px solid #99bfb2;color:var(--green);font-size:1rem}
+.liste{gap:.4rem;justify-content:center;text-decoration:none;padding:.68rem .8rem;min-height:46px;border-radius:14px;line-height:1.26;background:white;border:1px solid #99bfb2;color:var(--green);font-size:1rem}
 .liste:hover{background:#d6f1e8}
 .profi{margin-top:1.35rem;color:#37594f;font-size:.93rem}
 #liste{margin-top:10px}
 #liste label{cursor:pointer;min-height:44px;padding:.4rem 0;border-bottom:1px solid #c1e0d5;display:flex;gap:.65rem;align-items:center}
 #liste input{width:1.25rem;height:1.25rem;accent-color:var(--green)}
 #liste label:has(input:checked){text-decoration:line-through;color:var(--green)}
-footer{background:#eaf1f5;font-size:1rem}
+footer{background:#eaf1f5;font-size:1rem;overflow-wrap:anywhere;hyphens:auto}
 footer h2{font-size:1.69rem}
 .lesen{margin:1rem 0;gap:0 1rem}
 .lesen a{padding:.55rem 0}
@@ -192,6 +204,22 @@ li{margin:.5rem 0}
 .trinken{display:flex;flex-direction:column;align-items:center;gap:.45rem;isolation:isolate;color:#24547e}
 .trinken .art{width:100%;max-width:145px}
 .box{margin-bottom:var(--gap)}
+.boxText{min-width:0;display:flex;flex-direction:column;align-self:start;overflow-wrap:anywhere;hyphens:auto}
+@media(min-width:801px){
+ .boxText{padding-top:2rem}
+ .rezept{order:-1}
+ .packLeiste{margin-top:1.2rem}
+}
+@media(max-width:800px){
+ .layout{gap:.65rem}
+ .packLeiste{margin-top:0}
+ .rezept{margin-top:1rem}
+}
+@media(min-width:891px){
+ .umwelt>div:first-child{align-self:center}
+}
+.gericht{hyphens:auto}
+.gericht:not([hidden])>div{hyphens:auto}
 :is(.infos,.familien,.wochenfeld,.produkte,.zwei,.rhythmus,.umwelt,.top){overflow-wrap:anywhere;hyphens:auto}
 .infos p,.rhythmus p,.zwei p,.umwelt p{hyphens:manual}
 .wochenfeld input{outline-offset:1px}
@@ -209,8 +237,8 @@ li{margin:.5rem 0}
 @media(max-width:1100px){
  .entdecken{grid-template-columns:1fr 1.14fr}
  .familien{grid-template-columns:1fr 1fr}
- .familien button{flex-direction:row;min-height:4.65rem;gap:.55rem;text-align:left;justify-content:flex-start;padding-inline:.65rem}
- .familien button[aria-pressed=true]:after{top:.4rem;right:.43rem;width:.36rem;height:.61rem;border-width:0 2px 2px 0}
+ .familien [data-gruppe]{flex-direction:row;min-height:4.65rem;gap:.55rem;text-align:left;justify-content:flex-start;padding-inline:.65rem}
+ .familien [data-gruppe][aria-pressed=true]:after{top:.4rem;right:.43rem;width:.36rem;height:.61rem;border-width:0 2px 2px 0}
  .familien .art{width:clamp(43px,5vw,58px)}
  .wochenfeld b{font-size:1.04rem}
  .wochenfeld label{gap:.65rem;padding-left:.5rem;padding-right:2.05rem}
@@ -218,7 +246,7 @@ li{margin:.5rem 0}
 }
 @media(max-width:970px){
  .hero{grid-template-columns:46% 54%}
- .layout{grid-template-columns:1.3fr 1fr;gap:1.2rem}
+ .layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}
  .caption{font-size:.88rem}
  .zwei{column-gap:1.45rem}
  .brand{font-size:1.5rem}
@@ -229,7 +257,7 @@ li{margin:.5rem 0}
  .beispielbilder{gap:.9rem}
  .beispielbilder li{align-items:flex-start;gap:.54rem}
  .startbild .i21{margin-inline:-.8rem}
- .familien button{padding-inline:.4rem;font-size:.95rem;gap:.34rem}
+ .familien [data-gruppe]{padding-inline:.4rem;font-size:.95rem;gap:.34rem}
  .wochenfeld label{flex-direction:column;text-align:center;padding:.88rem .35rem;gap:.35rem}
  .wochenfeld input{right:.68rem}
  .wochenfeld .art{width:60px}
@@ -247,7 +275,7 @@ li{margin:.5rem 0}
  .rhythmus{grid-template-columns:1fr;gap:1.35rem}
  .entdecken{grid-template-columns:1fr}
  .familien{grid-template-columns:repeat(4,minmax(0,1fr))}
- .familien button{flex-direction:column;text-align:center;justify-content:center;min-height:7.3rem}
+ .familien [data-gruppe]{flex-direction:column;text-align:center;justify-content:center;min-height:7.3rem}
  .familien .art{width:55px}
  #steckbrief{display:grid;grid-template-columns:37% auto;gap:.45rem 1.4rem}
  .produkte{grid-column:1;grid-row:2/4;align-self:start;margin:0}
@@ -281,9 +309,7 @@ li{margin:.5rem 0}
  .hero p+p{margin-top:.55rem}
  .brand{font-size:1.34rem}
  .brand svg{width:34px;height:34px}
- .top{min-height:56px;gap:0;justify-content:center;padding-top:.45rem}
- nav{width:100%;justify-content:space-around;gap:0}
- nav a{font-size:.94rem;padding:11px 0;min-height:44px}
+ .top{min-height:56px;gap:0;justify-content:center}
  .anfangstipp{display:block;padding:1.2rem}
  .anfangstipp h2{margin-bottom:.55rem;font-size:clamp(1.14rem,5.4vw,1.42rem);line-height:1.2;text-wrap:pretty}
 
@@ -316,7 +342,7 @@ li{margin:.5rem 0}
  .zwei,.lesen{grid-template-columns:1fr}
  .entdecken{gap:.92rem;margin-top:1rem}
  .familien{gap:.54rem}
- .familien button{border-radius:14px;padding:.44rem;font-size:.92rem}
+ .familien [data-gruppe]{border-radius:14px;padding:.44rem;font-size:.92rem}
  #steckbrief{display:block;padding:1.05rem;border-radius:18px;font-size:1rem}
  .produkte{margin:.65rem 0 .9rem}
  .produkte .art{width:min(85%,65px)}
@@ -338,7 +364,7 @@ li{margin:.5rem 0}
  .umwelt .i40{width:68px}
  .sosse{padding:1rem}
  .umwelt h3{font-size:1.23rem;text-wrap:pretty}
- .liste{margin-top:.8rem}
+ .packLeiste{font-size:.92rem}
  .profi{font-size:.92rem}
  .lesen a{min-height:44px}
  .zwei .more{margin-top:.16rem}
@@ -348,7 +374,7 @@ li{margin:.5rem 0}
 }
 @media(max-width:560px){
  .familien{grid-template-columns:1fr 1fr}
- .familien button{flex-direction:row;text-align:left;justify-content:flex-start;min-height:4.2rem;gap:.42rem}
+ .familien [data-gruppe]{flex-direction:row;text-align:left;justify-content:flex-start;min-height:4.2rem;gap:.42rem}
  .familien .art{width:clamp(39px,11vw,56px)}
  .wochenfeld{gap:.4rem}
  .wochenfeld label{font-size:.865rem;padding:1.35rem .17rem .74rem;gap:.32rem;border-radius:14px}
@@ -372,22 +398,141 @@ li{margin:.5rem 0}
  .box{padding:.8rem}
  .dose{padding:5px;gap:4px}
  .hint{font-size:.84rem}
- .familien button{font-size:.86rem;gap:.26rem;padding:.32rem}
+ .familien [data-gruppe]{font-size:.86rem;gap:.26rem;padding:.32rem}
  .familien .art{width:36px}
  .wochenfeld label{font-size:.88rem}
  .wochenfeld b{font-size:.94rem}
  .wochenfeld input{width:1.15rem;height:1.15rem}
  .startbild .art{width:38px}
- nav a{font-size:.87rem}
 }
+/* Dieselben Bildkarten für die Wahl des Landes und für einzelne Zutaten. */
+#alternativen button,.reise button{background:var(--paper);border:2px solid #c9ded6;border-radius:15px;position:relative;isolation:isolate;padding:.58rem}
+#alternativen button[aria-pressed=true],.reise button[aria-pressed=true]{border-color:#217460;background:#f3fff9;box-shadow:0 2px #217460}
+:is(#alternativen,.reise) button[aria-pressed=true]:after{content:"✓";position:absolute;right:.24rem;top:.24rem;border-radius:50%;background:#14624f;color:white;font-size:.81rem;font-weight:800;display:grid;place-items:center;width:1.28rem;height:1.28rem}
+:is(#alternativen,.reise) button:hover{border-color:var(--green)}
+.reise b{padding-right:1rem}
+#reiseIdee{padding:.8rem 1rem;background:white;border-radius:12px}
+#reiseIdee b{color:var(--green)}
+#reiseIdee p{margin-top:.25rem}
+#steckbrief{grid-column:1/-1}
+.entdecken>#steckbrief{grid-column:auto}
+#alleGruppen,#andere{font-size:.94rem;color:var(--green);min-height:44px}
+#alleGruppen{margin:.45rem 0 -.5rem;text-decoration:underline;text-underline-offset:.2em}
+.packLeiste{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+#andere{display:inline-flex;align-items:center;justify-content:center;gap:.32rem}
+#andere:hover{text-decoration:underline}
+#liste .fertig:not(:empty){font-weight:750;color:var(--green);margin-top:.6rem}
+#auswahl{color:var(--ink);border:1px solid var(--line);border-radius:24px;width:min(94%,29rem);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;background:var(--paper);padding:.8rem 1.15rem 1.2rem;box-shadow:0 12px 70px #112c3940}
+#auswahl::backdrop{background:#12283c73}
+.wahlKopf{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.6rem}
+#schliessen{font-size:1.8rem;min-width:44px;height:44px;background:var(--mint);border-radius:50%;color:var(--green)}
+#alternativen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64rem}
+#alternativen button{font-size:1.02rem;display:flex;flex-direction:column;gap:.3rem;align-items:center;justify-content:center;min-height:48px;overflow-wrap:anywhere;hyphens:auto}
+#alternativen .art{width:min(78%,89px)}
+#alternativen button:nth-child(3):last-child{grid-column:1/-1;flex-direction:row}
+#alternativen button:nth-child(3):last-child .art{width:3.4rem}
+#wahlTipp{font-size:.92rem}
+#wahlTipp:empty{display:none}
+html:has(#auswahl[open]){overflow:hidden}
+@media screen and (max-width:1100px){
+ .reise{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:850px){
+ #steckbrief #alleGruppen{grid-column:1/-1;justify-self:start}
+}
+@media screen and (max-width:690px){
+ .reise b{padding-right:0}
+ .reise button{padding:.52rem .4rem}
+ #reiseIdee{padding:.76rem}
+ .packLeiste .liste,#andere{font-size:clamp(.84rem,3.8vw,1rem)}
+ .packLeiste .liste{padding:.5rem .6rem}
+ .packLeiste .icon{width:1.08rem}
+ .sosse .balken{padding:.42rem .5rem}
+ .sosse,.umwelt{padding:.82rem}
+ .familien [data-gruppe]{min-width:0}
+ .familien [data-gruppe] span:not(.art){hyphens:auto}
+ .familien [data-gruppe][aria-pressed=true]:after{right:.34rem;top:.27rem}
+}
+@media screen and (max-width:370px){
+ .packLeiste .liste{padding:.45rem .49rem}
+ .packLeiste{gap:.15rem}
+ .packLeiste .liste,#andere{font-size:.82rem;gap:.25rem}
+ .gericht:not([hidden]){display:block}
+ .gericht img{width:4rem;float:right;margin-left:.5rem}
+ #auswahl{padding:.65rem .75rem 1rem}
+}
+@media screen and (max-width:400px){
+ .familien [data-gruppe]{flex-direction:column;justify-content:center;text-align:center;gap:.2rem;padding:.38rem .25rem;font-size:.94rem}
+ .familien .art{width:44px}
+}
+@media screen and (max-height:480px){
+ #alternativen .art{width:45px}
+ #alternativen button{flex-direction:row;font-size:.96rem;padding:.42rem}
+}
+@media screen{
+ .entdecken,.box,.umwelt,.freunde{container-type:inline-size}
+ @container (max-width:16.5rem){
+  .pause{grid-template-columns:1fr}
+  .trinken{flex-direction:row;justify-content:center}
+  .trinken .art{width:2.4rem}
+  .reise button>span>span{display:none}
+  .reise button .art{width:47px}
+  .reise button{padding:.32rem .25rem}
+  .reise b{margin:0}
+  .reise{gap:.4rem}
+ }
+ @container (min-width:23rem) and (max-width:30rem){
+  #steckbrief{display:block}
+  #steckbrief .produkte{margin:.65rem 0}
+  #steckbrief .idee{margin-top:.7rem}
+ }
+ @container (max-width:23rem){
+  .familien [data-gruppe]{flex-direction:column;text-align:center;justify-content:center;gap:.2rem}
+  .familien [data-gruppe] span{max-width:100%}
+  .familien .art{width:45px}
+  .familien [data-gruppe][aria-pressed=true]:after{width:5px;height:9px}
+ }
+ @container (max-width:18rem){
+  .familien [data-gruppe]{font-size:.89rem}
+  .produkte{gap:.25rem}
+  .produkte li{font-size:.78rem;hyphens:auto}
+  #steckbrief:has(.i39) .produkte li{overflow-wrap:anywhere}
+  .packLeiste{justify-content:space-around}
+  .caption{hyphens:auto;font-size:.81rem}
+  .gericht:not([hidden]){display:block}
+  .gericht img{width:3.3rem;float:none;margin:0 0 .4rem}
+  .gericht b{display:block}
+  .sosse .balken{padding:.34rem;grid-template-columns:1fr}
+  .sosse{padding:.55rem}
+  .tabs button{padding:7px 3px}
+  .packLeiste .liste,#andere{font-size:.86rem}
+  .sosse .balken{font-size:.85rem;hyphens:auto}
+ }
+}
+
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media screen{
  .zumStart{display:inline-flex;align-items:center;min-height:44px;gap:.28rem;line-height:1.2;font-size:.96rem;text-decoration:none}
  .zumStart:hover{text-decoration:underline}
 }
+@media screen and (min-width:946px){
+ header{position:sticky;top:0;z-index:10}
+ .top{flex-wrap:wrap;gap:0 .4rem}
+}
+@media screen and (max-height:430px) and (max-width:945px){
+ .top nav .icon{display:none}
+}
 @media screen and (max-width:945px){
- .top{flex-wrap:wrap;padding-top:.45rem;gap:0;justify-content:space-between}
- .top nav{order:3;justify-content:space-around;gap:.45rem;flex-wrap:wrap;width:100%}
+ .top{flex-wrap:wrap;gap:0 .45rem;justify-content:space-between}
+ .top nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:.82fr 1.18fr 1.08fr 1fr;gap:0;border-top:1px solid #c6dcd5;background:white;padding:2px max(2px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2px,env(safe-area-inset-left));box-shadow:0 -4px 16px #163a3010}
+ nav a{min-width:0;flex-direction:column;gap:3px;white-space:nowrap;line-height:1.16;font-size:clamp(.75rem,3.35vw,.96rem);padding:7px 0 8px;border-radius:0 0 9px 9px}
+ nav a[aria-current]{box-shadow:inset 0 3px var(--green)}
+ nav a:focus-visible{outline-offset:-3px}
+ .top nav.weit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav.weit a{flex-direction:row;white-space:normal}
+ body{padding-bottom:var(--unten,4.5rem)}
+ .brand{min-height:44px}
  .top .zumStart{font-size:.91rem}
 }
 @media screen and (max-width:600px){
@@ -401,10 +546,11 @@ li{margin:.5rem 0}
 }
 @media print{
  .zumStart{display:none}
- header nav,.hero,.tabs,.hint,.caption .icon,.liste,.grund,.vielfalt,.pflanzen,.anfangstipp,.bruecke,footer{display:none}
+ header nav,.hero,.tabs,.hint,.caption .icon,.packLeiste,dialog,.liste,.grund,.vielfalt,.pflanzen,.anfangstipp,.bruecke,footer{display:none}
  .layout{grid-template-columns:1fr}
  .box{width:100%}
  #liste[hidden]{display:block}
+ .boxText{padding:0}
  .pause{print-color-adjust:exact;break-inside:avoid}
  .top{min-height:3rem}
  .blockTitle{margin-bottom:1rem}
@@ -414,7 +560,7 @@ li{margin:.5rem 0}
  .wochendruck{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12pt}
  .wochendruck .wrap{width:100%}
  .wochendruck .pflanzen,.wochendruck .papier{display:block}
- .wochendruck :is(#box,.zwei,.umwelt,.safety,.drucken,#loeschen){display:none}
+ .wochendruck :is(#box,.zwei,.umwelt,.safety,.drucken,#loeschen,#reiseIdee,.wochenLabel,#wochenhinweis small){display:none}
  .wochendruck .top{padding:0 0 3mm;flex-wrap:nowrap;justify-content:space-between}
  .wochendruck .datum{order:2;font-weight:650;font-size:11pt}
  .wochendruck .brand{font-size:18pt}
@@ -434,7 +580,9 @@ li{margin:.5rem 0}
  .wochendruck .freunde .icon{width:5mm;height:5mm}
  .wochendruck .freunde{font-size:10pt;line-height:1.28}
  .wochendruck .reise{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 4mm;margin:2.5mm 0 0}
- .wochendruck .reise li{gap:2mm;font-size:9.5pt;line-height:1.2}
+ .wochendruck .reise button{border:0;box-shadow:none;padding:0;gap:2mm;font-size:9.5pt;line-height:1.2}
+ .wochendruck .reise button:after{display:none}
+ .wochendruck .reise button[aria-pressed]{background:white;border:0;box-shadow:none}
  .wochendruck .reise .art{width:14mm}
  .wochendruck .reise b{display:inline;margin-right:.35em}
  .wochendruck .papier p{margin-top:3mm;padding-bottom:7mm;border-bottom:1pt solid #94aba8;font-weight:650;font-size:11pt}
@@ -452,12 +600,21 @@ li{margin:.5rem 0}
 <symbol id="auge" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
 <symbol id="pflaster" viewBox="0 0 24 24"><path d="M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7z"/><path d="M8 9l7 7m-6 2-1 0m8-11h.1"/></symbol>
 <symbol id="knochen" viewBox="0 0 24 24"><path d="M3 13q1-1 3-.8l6.2-6.1a3 3 0 1 1 5.9-.3 3 3 0 1 1-.2 6l-6.1 6.1a3 3 0 1 1-5.9.4A3 3 0 0 1 3 13Z"/></symbol>
+<symbol id="buch" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h3m-3 4h3m8-4h3m-3 4h3"/></symbol>
+<symbol id="apfel" viewBox="0 0 24 24"><path d="M12 8C5 4 1 10 4 17c3 7 6 4 8 4s5 3 8-4c3-7-1-13-8-9Zm0 0q0-5-3-6m4 4c1-3 3-4 6-4-1 3-3 4-6 4ZM7 12l.7-1"/></symbol>
+<symbol id="kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></symbol>
+<symbol id="dose" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="M8 6V5q0-2 2-2h4q2 0 2 2v1M2 12h8m4 0h8M10 11h4v4h-4z"/></symbol>
 </defs>
 </svg>
 <a class="skip" href="#anfang">Zum Inhalt</a>
 <header><div class="wrap top"><span class="papier datum">Meine Woche vom ________________</span>
 <a class="brand" href="#anfang"><svg aria-hidden="true" focusable="false" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g><path d="M18 29C9 10 23 7 32 12C41 7 55 10 46 29Q32 37 18 29" fill="#B54E70"/><path d="M30 11Q26 6 17 8L26 13L23 19L32 15L41 19L38 13L47 8Q39 7 34 10L38 3L33 2Z" fill="#2F795F"/></g><path fill="#213F59" d="M2 36Q18 36 32 44Q46 36 62 36V55Q45 54 32 61Q19 54 2 55Z"/><path fill="#58A47F" d="M6 31Q19 31 30.5 39V54Q20 48 6 48Z"/><path fill="#376B95" d="M58 31Q45 31 33.5 39V54Q44 48 58 48Z"/><path d="M6 31Q20 32 30.5 39V54Q19 48 6 48M58 31Q44 32 33.5 39V54Q45 48 58 48" stroke="white" stroke-width="2.2"/></g></svg>Foodie <span>entdecken</span></a>
-<nav aria-label="Auf dieser Seite"><a href="#wissen">Wissen</a><a href="#vielfalt">Lebensmittel</a><a href="#box">Ausprobieren</a></nav>
+<nav aria-label="Auf dieser Seite">
+<a href="#wissen"><svg class="icon" aria-hidden="true"><use href="#buch"/></svg>Wissen</a>
+<a href="#vielfalt"><svg class="icon" aria-hidden="true"><use href="#apfel"/></svg>Lebensmittel</a>
+<a href="#woche"><svg class="icon" aria-hidden="true"><use href="#kalender"/></svg>Meine Woche</a>
+<a href="#box"><svg class="icon" aria-hidden="true"><use href="#dose"/></svg>Pausenbox</a>
+</nav>
 <a class="zumStart" href="./" aria-label="Zur Foodie-Startseite"><span aria-hidden="true">←</span> Startseite</a>
 </div></header>
 <main id="anfang">
@@ -474,35 +631,36 @@ li{margin:.5rem 0}
 <div><p class="label">Deine Faustregel</p><h2 id="regel">Abwechslung tut gut</h2>
 <p>Bring über den Tag und von Woche zu Woche Abwechslung auf den Teller. So bekommt dein Körper verschiedene Nährstoffe. Wie schmeckt dein Lieblingsgericht mit einer neuen Zutat?</p></div>
 </section>
-<p class="wrap bruecke">Hier entdeckst du, wie du Mahlzeiten zusammenstellst, die dir schmecken und guttun. Du erfährst auch, was deine Wahl für Tiere und Klima bedeutet. Mit Freunden macht das Probieren besonders viel Spaß!</p>
+<p class="wrap bruecke">Welche Lebensmittel passen zusammen? Geh mit Freunden auf <a href="#reise">Geschmacksreise</a> oder entdecke, was dein Teller mit <a href="#klima">Tieren und Klima</a> zu tun hat.</p>
 
 <section class="wrap grund" id="wissen" aria-labelledby="wissenTitle">
 <p class="label">Wissen</p>
 <h2 id="wissenTitle">Was braucht dein Körper?</h2>
-<p class="lead">Kohlenhydrate, Eiweiß und Fett brauchst du in größeren Mengen. Darum heißen sie <strong>Makronährstoffe</strong>. In einem Lebensmittel stecken oft mehrere davon.</p>
+<p class="lead">Von Kohlenhydraten, Eiweiß und Fett brauchst du größere Mengen. Darum heißen sie <strong>Makronährstoffe</strong>. Oft stecken alle drei in einem Lebensmittel.</p>
 <div class="infos">
 <article>
 <div class="kopf"><span class="art i2"></span><h3>Kohlenhydrate</h3></div>
-<p>Sie liefern Energie für dein Gehirn und deine Muskeln. Damit kannst du zum Beispiel nachdenken oder lossprinten.</p>
-<p>Beim Verdauen von Stärke entsteht Traubenzucker. Den kann dein Körper auch selbst herstellen, etwa aus bestimmten Bausteinen von Eiweiß und Fett.</p>
-<p class="beispiele">Du bekommst Kohlenhydrate zum Beispiel aus <b>Brot, Nudeln, Haferflocken, Kartoffeln und Obst.</b></p>
+<p class="kern">Energie zum Denken und Rennen</p>
+<p class="beispiele">Zum Beispiel in <b>Haferflocken, Brot, Nudeln, Kartoffeln und Obst.</b></p>
+<p>Beim Verdauen zerlegt dein Körper Stärke in Traubenzucker. Den nutzen dein Gehirn und deine Muskeln als Energiequelle.</p>
 </article>
 <article>
 <div class="kopf"><span class="art i15"></span><h3>Eiweiß</h3></div>
-<p>Aus Eiweiß baut dein Körper Muskeln und Abwehrstoffe gegen Krankheitserreger. Manche Eiweiße helfen dir, Nahrung zu verdauen.</p>
-<p>Die Bausteine von Eiweiß heißen <strong>Aminosäuren</strong>. Einige davon kann dein Körper nicht selbst herstellen. Die brauchst du aus der Nahrung.</p>
-<p class="beispiele">Eiweiß liefern <b>Linsen, Erbsen, Tofu und Nüsse</b>, aber auch <b>Eier, Joghurt, Käse, Fisch und Fleisch.</b></p>
+<p class="kern">Baustoff für Muskeln und Abwehrkräfte</p>
+<p class="beispiele">Zum Beispiel in <b>Linsen, Erbsen, Tofu, Nüssen, Eiern, Joghurt, Käse, Fisch und Fleisch.</b></p>
+<p>Eiweiß besteht aus Bausteinen. Sie heißen Aminosäuren. Einige davon brauchst du aus der Nahrung. Dein Körper baut daraus auch Stoffe, die dir beim Verdauen und bei der Abwehr von Keimen helfen.</p>
 </article>
 <article>
 <div class="kopf"><span class="art i13"></span><h3>Fett</h3></div>
-<p>Fett liefert und speichert Energie. Es hilft dir, die Vitamine A, D, E und K aufzunehmen. Fette sind auch Bausteine für die Hüllen deiner Nerven und für manche Hormone. Hormone übermitteln Nachrichten im Körper.</p>
-<p>Manche <strong>Fettsäuren</strong> sind lebenswichtig und müssen aus der Nahrung kommen.</p>
-<p class="beispiele">Bevorzuge ungesättigte Fettsäuren, etwa aus <b>Rapsöl, Nüssen oder Lachs.</b> In Butter und Käse überwiegen gesättigte Fettsäuren.</p>
+<p class="kern">Energievorrat und Baustoff für Nerven</p>
+<p class="beispiele">Greif öfter zu <b>Rapsöl, Nüssen oder Lachs.</b> Sie liefern viele ungesättigte Fettsäuren. In Butter und Käse überwiegen gesättigte Fettsäuren.</p>
+<p>Fett hilft dir, die Vitamine A, D, E und K aufzunehmen. Es steckt in den Hüllen deiner Nerven. Dein Körper braucht es auch für manche Botenstoffe. Manche Fettsäuren bekommst du nur über deine Ernährung.</p>
 </article>
 </div>
 <div class="mikro">
 <div class="kopf"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg><h3>Vitamine und Mineralstoffe</h3></div>
-<p>Von diesen <strong>Mikronährstoffen</strong> brauchst du nur kleine Mengen. Sie helfen dir beim Denken, Fühlen und Bewegen. Auch deine Haut und deine Haare brauchen sie.</p>
+<p class="kern">Kleine Helfer beim Sehen, Heilen und Wachsen</p>
+<p>Schon kleine Mengen dieser <strong>Mikronährstoffe</strong> helfen dir beim Denken, Fühlen und Bewegen. Auch Haut und Haare brauchen sie.</p>
 <ul class="beispielbilder">
 <li><svg class="icon" aria-hidden="true"><use href="#auge"/></svg><span><b>Sehen</b> Deine Augen brauchen Vitamin A. Dein Körper kann es aus dem orangefarbenen Farbstoff in Möhren bilden.</span></li>
 <li><svg class="icon" aria-hidden="true"><use href="#pflaster"/></svg><span><b>Heilen</b> Zink hilft, wenn eine Wunde heilen soll. Es steckt unter anderem in Haferflocken und Käse.</span></li>
@@ -510,6 +668,7 @@ li{margin:.5rem 0}
 </ul>
 </div>
 <details class="extra"><summary>Was haben deine Blutgruppe und dein Knie mit Kohlenhydraten zu tun?</summary>
+<p>Traubenzucker kann dein Körper auch selbst herstellen. Dafür nutzt er zum Beispiel bestimmte Bausteine von Eiweiß und Fett.</p>
 <p>Dein Körper baut aus Zuckerbausteinen kleine Ketten. Manche sitzen außen auf Zellen. Sie helfen den Zellen, einander zu erkennen und Signale auszutauschen. Auf roten Blutkörperchen zeigen solche Ketten, ob du die Blutgruppe A, B, AB oder 0 hast.</p>
 <p>Andere Ketten binden Wasser im Knorpel. So kann er Druck abfedern, wenn du nach einem Sprung landest. Dafür brauchst du keinen extra Zucker zu essen.</p>
 </details>
@@ -529,10 +688,10 @@ li{margin:.5rem 0}
 <div class="familien" role="group" aria-label="Lebensmittelgruppen">
 <button type="button" aria-pressed="true" aria-controls="steckbrief" data-gruppe="gemuese"><span class="art i14"></span>Gemüse</button>
 <button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="obst"><span class="art i11"></span>Obst</button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="beilage"><span class="art i0"></span><span>Getreide &amp;<br> Kartoffeln</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="beilage"><span class="art i0"></span><span>Getreide &amp; Kar&shy;tof&shy;feln</span></button>
 <button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="huelsen"><span class="art i21"></span><span>Hülsen&shy;früchte</span></button>
 <button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="fette"><span class="art i12"></span><span>Nüsse &amp; Öle</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="milch"><span class="art i24"></span><span>Milch&shy;produkte</span></button>
+<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="milch"><span class="art i24"></span><span>Milch&shy;pro&shy;dukte</span></button>
 <button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="tier"><span class="art i26"></span><span>Fisch, Eier &amp; Fleisch</span></button>
 <button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="wasser"><span class="art i3"></span>Getränke</button>
 </div>
@@ -546,9 +705,10 @@ li{margin:.5rem 0}
 </div></section>
 
 <section class="wrap pflanzen" id="woche" aria-labelledby="wocheTitel">
+<p class="label wochenLabel">Meine Woche</p>
 <h2 id="wocheTitel">Wie bunt ist deine Woche?</h2>
-<p class="lead">Gemüse und Obst passen jeden Tag. Wenn du magst, probiere im Lauf der Woche aus jedem Feld mindestens eine Sache. Such dir aus, was du verträgst und worauf du Lust hast.</p>
-<div class="werkzeug"><p id="wochenhinweis">Hake ab, was du probiert hast.</p><button id="loeschen" type="button" disabled>Zurücksetzen</button></div>
+<p class="lead">Welche Pflanzen hast du schon probiert? Gemüse und Obst passen jeden Tag. Wenn du magst, probiere diese Woche aus jedem Feld etwas, das du verträgst.</p>
+<div class="werkzeug"><p id="wochenhinweis">Tippe an, was du probiert hast. <small>Deine Häkchen bleiben bis zum Neuladen.</small></p><button id="loeschen" type="button" disabled>Zurücksetzen</button></div>
 <div class="wochenfeld" role="group" aria-label="Pflanzen zum Probieren" aria-describedby="wochenhinweis">
 <label><input type="checkbox" class="probiert"><span class="art i16"></span><span><b>Blatt&shy;gemüse</b>Spinat, Salat</span></label>
 <label><input type="checkbox" class="probiert"><span class="art i14"></span><span><b>Kohl&shy;gemüse</b>Brokkoli, Rotkohl</span></label>
@@ -560,18 +720,22 @@ li{margin:.5rem 0}
 <label><input type="checkbox" class="probiert"><span class="art i22"></span><span><b>Hülsen&shy;früchte</b>Linsen, Bohnen</span></label>
 <label><input type="checkbox" class="probiert"><span class="art i12"></span><span><b>Nüsse &amp; Kerne</b>Walnüsse, Kürbiskerne</span></label>
 </div>
-<div class="drucken"><p>Deine Häkchen bleiben bis zum Neuladen.</p><a href="wochenkarte.pdf" download="Foodie-Wochenkarte.pdf">Leere Wochenkarte (PDF)</a><button id="drucken" type="button"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg> Meine Woche drucken</button></div>
-<section class="freunde" aria-labelledby="weltreise">
-<h3 id="weltreise"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg>Auf Geschmacksreise mit Freunden</h3>
-<p>So unterschiedlich können Hülsenfrüchte schmecken. Welche Idee probiert ihr zusammen aus?</p>
-<ul class="reise">
-<li><span class="art i35" aria-hidden="true"></span><span><b>Japan</b>Stellt zu Reis kleine Schalen mit Gurkensalat und gekochten grünen Sojabohnen auf den Tisch.</span></li>
-<li><span class="art i36" aria-hidden="true"></span><span><b>Mexiko</b>Füllt Maisfladen mit Bohnen, Tomaten und Avocado.</span></li>
-<li><span class="art i37" aria-hidden="true"></span><span><b>Indien</b>Tunkt Fladenbrot in Dal, einen würzigen Linsen­eintopf.</span></li>
-<li><span class="art i38" aria-hidden="true"></span><span><b>Italien</b>Mischt kleine Nudeln mit Kichererbsen und Tomaten.</span></li>
-</ul>
+<div class="drucken"><a href="wochenkarte.pdf" download="Foodie-Wochenkarte.pdf">Leere Wochenkarte (PDF)</a><button id="drucken" type="button"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg> Meine Woche drucken</button></div>
+<section class="freunde" id="reise" aria-labelledby="weltreise">
+<h3 id="weltreise"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg>Auf Geschmacks&shy;reise mit Freunden</h3>
+<p>Wie unterschiedlich schmecken Hülsenfrüchte? Wählt ein Land und probiert die Idee zu zweit.</p>
+<div class="reise" role="group" aria-label="Land auswählen">
+<button type="button" aria-pressed="true" aria-controls="reiseIdee" data-land="japan"><span class="art i35"></span><span><b>Japan</b><span>Reis mit kleinen Beilagen</span></span></button>
+<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="mexiko"><span class="art i36"></span><span><b>Mexiko</b><span>Maisfladen mit Bohnen</span></span></button>
+<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="indien"><span class="art i37"></span><span><b>Indien</b><span>Dal mit Fladenbrot</span></span></button>
+<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="italien"><span class="art i38"></span><span><b>Italien</b><span>Nudeln mit Kichererbsen</span></span></button>
+</div>
+<div id="reiseIdee" aria-live="polite" aria-atomic="true">
+<b>Japan · Was knackt lauter?</b>
+<p>Stellt zu Reis zwei Schälchen auf den Tisch. Füllt eins mit Gurkenscheiben und eins mit gekochten grünen Sojabohnen ohne Schale. Hört beim Kauen genau hin. Seid ihr euch einig?</p>
+</div>
+<noscript>Probiert auch Maisfladen mit gekochten Bohnen und Tomaten, Dal aus Linsen oder Nudeln mit gekochten Kichererbsen.</noscript>
 </section>
-
 <div class="papier">
 <p>Das hat mir überraschend gut geschmeckt</p>
 <p>Das möchte ich als Nächstes ausprobieren</p>
@@ -596,20 +760,31 @@ li{margin:.5rem 0}
 </div>
 <p class="safety"><b>Du möchtest dich ganz ohne tierische Lebensmittel ernähren?</b> Das nennt man vegan. Überleg dir das mit deiner Familie in Ruhe. Gerade wenn du wächst, kann es schwierig sein, genug von allen Nährstoffen zu bekommen. Wenn du das möchtest, holt euch Hilfe bei einer Ernährungsfachkraft. Deine Kinderärztin oder dein Kinderarzt kann regelmäßig prüfen, ob du gut versorgt bist. <b>Bei veganer Ernährung brauchst du ein Vitamin-B12-Präparat.</b></p>
 
-<div class="umwelt">
+<div class="umwelt" id="klima">
 <div><span class="art i40" aria-hidden="true"></span><h3>Was hat mein Teller mit Tieren und Klima zu tun?</h3>
 <p>Lebensmittel brauchen Platz, Wasser und Energie. Kühe brauchen auch Futter. Sie geben beim Verdauen ein Gas ab, das die Erde erwärmt. Es heißt Methan.</p>
 <p>Mit Linsen statt Rinderhack in der Nudelsoße entstehen meist weniger Treibhausgase. Bei Eiern, Milch oder Fleisch könnt ihr nachfragen, wie die Tiere gelebt haben.</p></div>
 <figure class="sosse">
- <figcaption><b>Eine Nudelsoße für zwei</b>Wie viele Treibhausgase entstehen für diese eine Zutat?</figcaption>
- <div class="balken"><span>100 g Linsen, trocken</span><b>≈ 120 g CO₂e</b><i aria-hidden="true" style="--anteil:6.52%"></i></div><div class="balken"><span>200 g Rinderhack, roh</span><b>≈ 1.800 g CO₂e</b><i aria-hidden="true" style="--anteil:100.00%"></i></div>
- <p>Je kürzer der Balken, desto weniger Treibhausgase. CO₂e ist ein gemeinsames Maß für ihre Wirkung aufs Klima.</p>
- <small>Schätzung bis zur Ladenkasse, ohne Kochen. <a href="./quellen.html">Foodie mit Materia</a> · ifeu, Deutschland 2019</small></figure>
+ <figcaption><b>Eine Nudelsoße für zwei</b>Wie viele Treibhausgase entstehen allein für die Linsen, das Soja oder das Hackfleisch?</figcaption>
+ <p>Je kürzer der Balken, desto weniger Treibhausgase. <strong>Tippe auf eine Zutat und schau dir das Gericht an.</strong></p>
+ <div role="group" aria-label="Zutat für die Bolognese auswählen">
+ <button type="button" class="balken" aria-pressed="true" aria-controls="gericht-0" data-sosse="0"><span>90 g Linsen, trocken</span><b>≈ 110 g CO₂e</b><i aria-hidden="true" style="--anteil:5.34%"></i></button><button type="button" class="balken" aria-pressed="false" aria-controls="gericht-1" data-sosse="1"><span>90 g Sojagranulat, trocken</span><b>≈ 90 g CO₂e</b><i aria-hidden="true" style="--anteil:4.45%"></i></button><button type="button" class="balken" aria-pressed="false" aria-controls="gericht-2" data-sosse="2"><span>220 g Rinderhack, roh</span><b>≈ 2.000 g CO₂e</b><i aria-hidden="true" style="--anteil:100.00%"></i></button>
+ </div>
+ <div id="varianten" aria-live="polite">
+ <div id="gericht-0" class="gericht">
+ <img src="./rezepte/spaghetti-bolognese-mit-linsen/vorschau.webp" alt="Vollkornspaghetti mit Linsenbolognese, Gouda und Basilikum" width="96" height="96" loading="lazy">
+ <div><b>Linsen &amp; Gouda</b><p>Die Linsen kochst du weich. Zum Schluss kommt Gouda über die Nudeln.</p><a class="more" href="./rezepte/spaghetti-bolognese-mit-linsen/" aria-label="Zum ganzen Rezept mit Linsen &amp; Gouda">Zum ganzen Rezept <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></div></div><div id="gericht-1" class="gericht" hidden>
+ <img src="./rezepte/spaghetti-bolognese-mit-sojagranulat/vorschau.webp" alt="Spaghetti mit Tomaten-Soja-Bolognese, Möhren, Pilzen und Basilikum" width="96" height="96" loading="lazy">
+ <div><b>Sojagranulat</b><p>Lass das Granulat in heißem Wasser quellen. Danach könnt ihr es zusammen anbraten.</p><a class="more" href="./rezepte/spaghetti-bolognese-mit-sojagranulat/" aria-label="Zum ganzen Rezept mit Sojagranulat">Zum ganzen Rezept <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></div></div><div id="gericht-2" class="gericht" hidden>
+ <img src="./rezepte/spaghetti-bolognese-mit-rinderhack/vorschau.webp" alt="Vollkornspaghetti mit Rinderhackbolognese und Basilikum" width="96" height="96" loading="lazy">
+ <div><b>Rinderhack</b><p>Bratet das Hackfleisch gemeinsam in einer eigenen Pfanne vollständig durch.</p><a class="more" href="./rezepte/spaghetti-bolognese-mit-rinderhack/" aria-label="Zum ganzen Rezept mit Rinderhack">Zum ganzen Rezept <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></div></div>
+ </div>
+ <small>CO₂e macht die Klimawirkung verschiedener Gase vergleichbar. Das sind grobe Schätzungen bis zur Ladenkasse, ohne Nudeln, weitere Zutaten und Kochen. <a href="./quellen.html">Foodie mit Materia</a> · ifeu, Deutschland 2019</small></figure>
 </div>
 </section>
 
 <section id="box" class="wrap box" aria-labelledby="boxTitle">
-<div class="blockTitle"><div><p class="label">Ausprobieren</p><h2 id="boxTitle">Was kommt in deine Pausenbox?</h2></div>
+<div class="blockTitle"><div><p class="label">Pausenbox</p><h2 id="boxTitle">Was packst du ein?</h2></div>
 <div class="tabs" role="group" aria-label="Wähle die Grundidee">
 <button data-start="brot" aria-pressed="true">Brot</button>
 <button data-start="wrap" aria-pressed="false">Wrap</button>
@@ -617,7 +792,7 @@ li{margin:.5rem 0}
 </div></div>
 <div class="layout">
 <div class="demo">
-<p class="hint"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Zum Tauschen die Bilder mit Pfeilen antippen.</p>
+<p class="hint"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Tippe auf eine Zutat, um sie zu tauschen.</p>
 <div class="pause">
 <div class="dose" role="group" aria-label="Inhalt der Pausenbox">
 <button class="slot basis" data-slot="0"><span class="art i0"></span><span class="caption">Vollkornbrot</span></button>
@@ -628,13 +803,23 @@ li{margin:.5rem 0}
 <div class="trinken"><span class="art i3"></span><span class="caption">Wasser</span></div>
 </div>
 </div>
+<div class="boxText">
+<div class="packLeiste">
+<button class="liste" id="packen" aria-controls="liste" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg><span>Packliste anzeigen</span></button>
+<button id="andere" type="button"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>Andere Idee</button>
+</div>
+<div id="liste" hidden></div>
 <div class="rezept">
 <div aria-live="polite" aria-atomic="true" id="idee">
 <h3>Gurkenbrot mit Hummus</h3>
 <p>Bestreiche dein Brot mit Hummus. Leg Gurkenscheiben darauf und pack einen Apfel dazu.</p>
 </div>
-<button class="liste" id="packen" aria-controls="liste" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg><span>Packliste anzeigen</span></button>
-<div id="liste" hidden></div>
+<dialog id="auswahl" aria-labelledby="wahlTitel">
+<div class="wahlKopf"><h3 id="wahlTitel">Was möchtest du?</h3><button type="button" aria-label="Auswahl schließen" id="schliessen" autofocus>×</button></div>
+<div id="alternativen"></div>
+<p id="wahlTipp"></p>
+</dialog>
+</div>
 </div>
 </div>
 <p class="profi"><strong>Für die Pause</strong> passen Vollkorn, etwas mit Eiweiß und dazu Obst oder Gemüse gut zusammen. Nimm eine Flasche Wasser mit. Pack nur ein, was du verträgst. Denk bei Joghurt und Co. an Kühlakkus.</p>
@@ -654,19 +839,20 @@ li{margin:.5rem 0}
 <li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/Flyer_Zwischenverpflegung_barrierefrei.pdf">Deutsche Gesellschaft für Ernährung · Zwischenverpflegung im Schulalltag</a></li>
 <li><a href="https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/">Bundesinstitut für Risikobewertung · Lebensmittel kühl halten</a></li>
 <li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/DGE-QST/DGE_Qualitaetsstandard_Schule.pdf">DGE · Qualitätsstandard für Schulen</a></li>
-<li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Weltgesundheitsorganisation · Lebensmittel und Nährstoffe</a></li>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Weltgesundheits&shy;organisation · Lebensmittel und Nährstoffe</a></li>
+<li>StatPearls · <a href="https://www.ncbi.nlm.nih.gov/books/NBK594226/">Makronährstoffe</a> (08.08.2023) · <a href="https://www.ncbi.nlm.nih.gov/books/NBK534869/">Fettlösliche Vitamine</a> (19.09.2022)</li>
 <li><a href="https://www.gesundheit.gv.at/leben/eltern/kinderernaehrung/kinderernaehrung.html">Österreichisches Gesundheitsportal · Ernährung für Kinder mit und ohne Fleisch</a></li>
 <li><a href="https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html">Gesundheitsportal · Kohlenhydrate</a> · DGE · <a href="https://www.dge.de/wissenschaft/referenzwerte/protein/">Eiweiß</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/fett-essenzielle-fettsaeuren/">Fette und Fettsäuren</a> · <a href="https://www.gesundheit.gv.at/lexikon/L/blutfette.html">Gesundheitsportal · Nerven und Botenstoffe</a></li>
-<li>US-Nationalbibliothek für Medizin · <a href="https://www.ncbi.nlm.nih.gov/books/NBK544346/">Wie Traubenzucker entsteht</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK1897/">Zellkontakte</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK580518/">Blutgruppen</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21884828/">Knorpel und Druck</a></li>
+<li>US-Nationalbibliothek für Medizin · <a href="https://www.ncbi.nlm.nih.gov/books/NBK544346/">Wie Traubenzucker entsteht</a> (StatPearls, 05.06.2023) · <a href="https://www.ncbi.nlm.nih.gov/books/NBK1897/">Zellkontakte</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK580518/">Blutgruppen</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21884828/">Knorpel und Druck</a></li>
 <li>MedlinePlus · <a href="https://medlineplus.gov/ency/article/002399.htm">Vitamine</a> · DGE · <a href="https://www.dge.de/wissenschaft/referenzwerte/zink/">Zink und Wundheilung</a> · <a href="https://www.dge.de/wissenschaft/referenzwerte/wasser/">Wasser</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-ballaststoffen/">Ballaststoffe</a></li>
 <li><a href="https://www.dge.de/gesunde-ernaehrung/faq/calcium/">DGE · Calcium</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/eisen/">Eisen</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-vitamin-a/">Vitamin A und Betacarotin</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/ausgewaehlte-fragen-und-antworten-zu-zink/">Lebensmittel mit Zink</a></li>
 <li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity/">WHO · Bewegung bei Kindern und Jugendlichen</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/27250809/">American Academy of Sleep Medicine · Schlaf und Lernen</a> · <a href="https://www.cdc.gov/healthy-schools/sleep/index.html">CDC · Schulalltag</a> · <a href="https://www.nhlbi.nih.gov/health/sleep/why-sleep-important">NHLBI · Wachstum, Immunsystem und Gedächtnis</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/22925515/">Studie zum Wörterlernen bei Kindern</a></li>
-<li><a href="https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf#page=13">Japanisches Landwirtschaftsministerium · Mahlzeiten und Beilagen</a> · <a href="https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/syouyu-miso.html">Miso</a></li>
+<li><a href="https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf#page=13">Japanisches Landwirtschafts&shy;ministerium · Mahlzeiten und Beilagen</a> · <a href="https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/syouyu-miso.html">Miso</a></li>
 <li><a href="https://isappscience.org/resource/what-are-fermented-foods/">ISAPP · Wie Fermentation funktioniert</a> · <a href="https://www.bzfe.de/presse/pressemeldungen-archiv-2024-und-frueher/essiggurken-saure-gurken-und-senfgurken">Bundeszentrum für Ernährung · Salz- und Essiggurken</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/7572723/">Joghurt und Milch im Vergleich bei Kindern, die Milchzucker schlecht verdauen</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/40819279/">ESPGHAN · Vegane Ernährung im Wachstum</a></li>
-<li><a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf">Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg.</a> Trockene Linsen und rohes Rinderhack stehen in <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9">Tabelle 1, Nr. 46</a> und <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">Tabelle 3, Nr. 16</a>. Die Mengen für die Soße und die Rechnung stammen von Foodie. <a href="./quellen.html">Materia und die Umweltdaten bei Foodie</a></li>
+<li><a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf">Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg.</a> Trockene Linsen, rohes Rinderhack und Sojagranulat stehen in <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9">Tabelle 1, Nr. 46</a>, <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">Tabelle 3, Nr. 16</a> und <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14">Nr. 23</a>. Die Mengen für die Soße und die Rechnung stammen von Foodie. <a href="./quellen.html">Materia und die Umweltdaten bei Foodie</a></li>
 <li><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt · Tierhaltung und Methan</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/29853680/">Poore und Nemecek · Umweltwirkung von Lebensmitteln</a> · <a href="https://ourworldindata.org/food-choice-vs-eating-local">Daten als Grafik</a></li>
 <li><a href="https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/">DGE · Vegane Ernährung bei Kindern und Jugendlichen</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">Fragen zu Vitamin B12</a></li>
@@ -683,32 +869,28 @@ const foods={
  gurke:[9,'Gurke'],moehre:[8,'Möhre'],apfel:[11,'Apfel'],beeren:[10,'Erdbeeren'],
  joghurt:[6,'Naturjoghurt'],soja:[6,'Sojajoghurt'],nuss:[12,'Walnüsse'],wasser:[3,'Wasserflasche']
 };
-const presets={
- brot:['brot','hummus','gurke','apfel'],
- wrap:['wrap','tofu','moehre','beeren'],
- hafer:['hafer','joghurt','beeren','apfel']
-};
-const defaults=Object.keys(presets);
+// Für Brot und Wrap bleibt die Füllung gleich. Müsli hat eine eigene Auswahl.
+// Beide Zusammenstellungen leben nur bis zum Neuladen in dieser Seite.
+const herzhaft=['brot','hummus','gurke','apfel'];
+const muesli=['hafer','joghurt','beeren','apfel'];
 const panels=all('button.slot');
 const checked=new Set();
-let box=presets.brot.slice();
+let box=herzhaft;
 function choices(){
- const sweet=box[0]==='hafer';
- return [defaults,sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
+ const sweet=box===muesli;
+ return [['brot','wrap','hafer'],sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
 }
-function next(i){
- const list=choices()[i];
- return list[(list.indexOf(box[i])+1)%list.length];
-}
-const label=id=>foods[id][1];
+const titles=['Brot, Wrap oder Müsli?','Was passt dazu?','Was kommt dazu?','Was magst du noch?'];
+const label=id=>id==='loeffel'?'Löffel':foods[id][1];
 function updateList(){
  const items=[...box,'wasser'];
+ if(box===muesli)items.push('loeffel');
  for(const key of checked)if(!items.includes(key))checked.delete(key);
  $('#liste').innerHTML=items.map(id=>`<label><input type="checkbox" value="${id}" ${checked.has(id)?'checked':''}>${label(id)}</label>`).join('')+'<p class="fertig" role="status"></p>';
  done();
 }
 function done(){
- $('.fertig').textContent=checked.size===5?'Alles dabei. Lass es dir schmecken!':'';
+ $('.fertig').textContent=checked.size===all('#liste input').length?'Alles dabei. Lass es dir schmecken!':'';
 }
 function render(){
  const [base,spread,veg,extra]=box;
@@ -732,22 +914,56 @@ function render(){
   const id=box[i];
   b.querySelector('.art').className='art i'+foods[id][0];
   b.querySelector('.caption').innerHTML=`${label(id)} <svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>`;
-  b.setAttribute('aria-label',label(id)+'. Tauschen gegen '+label(next(i)));
+  b.setAttribute('aria-label',label(id)+' tauschen');
+  b.setAttribute('aria-haspopup','dialog');
  });
  all('[data-start]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.start===base)));
  updateList();
 }
 function setBase(id){
  if(box[0]===id)return;
- box=presets[id].slice();
+ box=id==='hafer'?muesli:herzhaft;
+ box[0]=id;
  render();
 }
 all('[data-start]').forEach(b=>b.onclick=()=>setBase(b.dataset.start));
-panels.forEach((b,i)=>b.onclick=()=>{
- if(!i){setBase(next(0));return}
- box[i]=next(i);
- render();
+
+const picker=$('#auswahl');
+$('#schliessen').onclick=()=>picker.close();
+picker.addEventListener('click',event=>{
+ if(event.target!==picker)return;
+ const r=picker.getBoundingClientRect();
+ if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)picker.close();
 });
+function pick(i){
+ $('#wahlTitel').textContent=titles[i];
+ $('#wahlTipp').textContent=i===0?'Brot und Wrap teilen sich die Füllung. Dein Müsli stellst du getrennt zusammen.':'';
+ $('#alternativen').replaceChildren(...choices()[i].map(id=>{
+  const option=document.createElement('button');
+  option.type='button';
+  option.dataset.wahl=id;
+  option.setAttribute('aria-pressed',String(box[i]===id));
+  option.innerHTML='<span class="art i'+foods[id][0]+'" aria-hidden="true"></span><span>'+(id==='hafer'?'Müsli':label(id))+'</span>';
+  option.onclick=()=>{
+   if(i===0)setBase(id);
+   else{box[i]=id;render()}
+   picker.close();
+  };
+  return option;
+ }));
+ picker.showModal();
+}
+panels.forEach((b,i)=>b.onclick=()=>pick(i));
+
+// Nur diese Schaltfläche wechselt die ganze Kombination. Die Grundidee bleibt.
+$('#andere').onclick=()=>{
+ const lists=choices();
+ for(let i=1;i<box.length;i++){
+  const list=lists[i];
+  box[i]=list[(list.indexOf(box[i])+1)%list.length];
+ }
+ render();
+};
 $('#liste').addEventListener('change',e=>{
  const item=e.target;
  if(item.checked)checked.add(item.value);else checked.delete(item.value);
@@ -758,6 +974,7 @@ $('#packen').onclick=()=>{
  list.hidden=!list.hidden;
  $('#packen').setAttribute('aria-expanded',String(!list.hidden));
  $('#packen span').textContent=list.hidden?'Packliste anzeigen':'Packliste schließen';
+ if(!list.hidden)showAnswer($('#packen'),list);
 };
 // Jede Gruppe zeigt drei Beispiele, eine Einordnung und etwas zum Ausprobieren.
 // Gemüse steht mit der ersten Ansicht direkt im HTML und bleibt ohne Skript lesbar.
@@ -812,16 +1029,113 @@ function showGroup(button){
   steckbrief.innerHTML=`<h3>${name}</h3><ul class="produkte">${cards.join('')}</ul><p>${info}</p><p class="idee">${key==='wasser'?'<span class="art i39" aria-hidden="true"></span>':''}<strong>Zum Ausprobieren</strong> ${idee}</p>`;
  }
 }
-gruppen.forEach(button=>button.addEventListener('click',event=>{
- showGroup(button);
- // Auch bei einem Einstieg mitten im Text soll die Änderung im Blick bleiben.
- const target=steckbrief.getBoundingClientRect();
- const source=button.getBoundingClientRect();
- if(event.isTrusted && target.top>source.bottom && target.top+180>innerHeight){
-  const shift=Math.min(source.top-16,target.bottom+12-innerHeight);
-  if(shift>0)window.scrollBy(0,shift);
+// Navigation am Handy unten, am großen Bildschirm oben. Aussparungen auch
+// bei vergrößerter Schrift und beim Drehen des Geräts freihalten.
+const nav=$('header nav');
+const links=all('header nav a');
+const sections=links.map(a=>$(a.hash));
+const mobile=matchMedia('(max-width:945px)');
+let topSpace=0,bottomSpace=0;
+function activeSection(){
+ const line=topSpace+(innerHeight-topSpace-bottomSpace)*.27;
+ let index=0;
+ sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=line)index=i});
+ links.forEach((a,i)=>{
+  if(i===index)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
+}
+function measureNav(){
+ const font=parseFloat(getComputedStyle(document.documentElement).fontSize);
+ nav.classList.toggle('weit',mobile.matches && nav.offsetWidth/font<18.8);
+ topSpace=mobile.matches?0:$('header').offsetHeight;
+ bottomSpace=mobile.matches?nav.offsetHeight:0;
+ document.documentElement.style.setProperty('--oben',topSpace+'px');
+ document.documentElement.style.setProperty('--unten',bottomSpace+'px');
+ activeSection();
+}
+if('ResizeObserver' in window){
+ const resizeNav=new ResizeObserver(measureNav);
+ resizeNav.observe(nav);
+ resizeNav.observe($('header'));
+}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('resize',measureNav);
+window.addEventListener('pageshow',measureNav);
+measureNav();
+
+function showAnswer(control,output){
+ const bottom=innerHeight-bottomSpace-12;
+ const top=topSpace+12;
+ const source=control.getBoundingClientRect(),target=output.getBoundingClientRect();
+ const delta=Math.min(source.top-top,target.bottom-bottom);
+ if(delta>0)window.scrollBy(0,delta);
+ else if(source.top<top)window.scrollBy(0,source.top-top);
+}
+
+const gallery=$('.familien');
+const groupHost=$('.entdecken');
+let selected=null;
+function placeCard(){
+ // Nur nach einer Auswahl die Karte in die Reihe einfügen. Beim Einstieg
+ // bleiben alle acht Gruppen zusammen sichtbar. Desktop zeigt sie daneben.
+ const narrow=matchMedia('(max-width:850px)').matches;
+ const back=$('#alleGruppen');
+ if(!selected || !narrow){
+  if(steckbrief.parentNode!==groupHost)groupHost.append(steckbrief);
+  if(back)back.hidden=true;
+  return;
  }
+ const columns=getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
+ const end=Math.min(gruppen.length,Math.ceil((gruppen.indexOf(selected)+1)/columns)*columns);
+ if(gruppen[end-1].nextElementSibling!==steckbrief)gruppen[end-1].after(steckbrief);
+ back.hidden=end===gruppen.length;
+}
+if('ResizeObserver' in window)new ResizeObserver(placeCard).observe(gallery);
+window.addEventListener('resize',placeCard);
+gruppen.forEach(button=>button.addEventListener('click',()=>{
+ const y=button.getBoundingClientRect().top;
+ selected=button;
+ showGroup(button);
+ const back=document.createElement('button');
+ back.id='alleGruppen';
+ back.type='button';
+ back.textContent='Alle Gruppen zeigen';
+ back.onclick=()=>{
+  selected.focus({preventScroll:true});
+  selected=null;
+  placeCard();
+  gallery.scrollIntoView({block:'start'});
+ };
+ steckbrief.append(back);
+ placeCard();
+ // Beim Wechsel in eine tiefere Reihe darf die Auswahl nicht aus dem Bild springen.
+ const moved=button.getBoundingClientRect().top-y;
+ if(Math.abs(moved)>1)window.scrollBy(0,moved);
+ showAnswer(button,steckbrief);
 }));
+
+const travel=$('#reiseIdee');
+const journeys={
+ japan:travel.innerHTML,
+ mexiko:'<b>Mexiko · Zwei kleine Tacos</b><p>Füllt zwei Maisfladen mit Tomaten und Avocado. Eine Person zerdrückt die gekochten Bohnen, die andere lässt sie ganz. Probiert beide Füllungen. Welche mögt ihr lieber?</p>',
+ indien:'<b>Indien · Was duftet da?</b><p>Dal ist hier ein Linseneintopf. Verteilt ihn auf zwei Schälchen. Würzt eines mit etwas Kreuzkümmel, das andere mit mildem Curry. Vergleicht den Duft und tunkt Fladenbrot hinein.</p>',
+ italien:'<b>Italien · Cremig oder mit Biss?</b><p>Mischt kleine Nudeln mit Tomatensoße. Zerdrückt für einen Teller die gekochten Kichererbsen, lasst sie für den anderen ganz. Wie fühlt sich der Unterschied im Mund an?</p>'
+};
+const countries=all('[data-land]');
+countries.forEach(btn=>btn.onclick=()=>{
+ countries.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ travel.innerHTML=journeys[btn.dataset.land];
+ showAnswer(btn,travel);
+});
+const rows=all('[data-sosse]');
+rows.forEach(btn=>btn.onclick=()=>{
+ rows.forEach(b=>{
+  b.setAttribute('aria-pressed',String(b===btn));
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
+ });
+ showAnswer(btn,$('#varianten'));
+});
 
 const markierungen=all('.probiert');
 const reset=$('#loeschen');

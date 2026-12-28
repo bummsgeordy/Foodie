@@ -120,7 +120,7 @@ const commonHead=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype h
 const head=(lead,title,desc,canonical,recipe,schema)=>commonHead(lead,title,desc,canonical,recipe,schema)+'<link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
 const familyPath='entdecken.html';
 function buildFamily(){
- const family=require('./src/entdecken/build.cjs')({read,env:materia.umwelt(),withBooks});
+ const family=require('./src/entdecken/build.cjs')({read,env:materia.umwelt(),withBooks,recipes:kitchen.recipes,recipePaths});
  const opening=commonHead('','Gesunde Ernährung für Kinder und Jugendliche · Foodie',
   'Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox.',publicURL+familyPath);
  put(familyPath,opening+'<style>'+family.css+'</style></head><body>\n'+family.body+'<script>'+family.code+'</script></body></html>\n');
