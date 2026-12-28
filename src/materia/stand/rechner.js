@@ -1,6 +1,6 @@
 
 const Materia=(()=>{
- const version='0.8.3-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
+ const version='0.9.0-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
  const activityKeys=['seated','mixed','standing','heavy']
  function normalized(x,origin='atlas'){
   const group=origin==='atlas'?['female','male']:['male','female']

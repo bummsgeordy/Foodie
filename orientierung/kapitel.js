@@ -288,8 +288,8 @@ const gruppen={
     ],
     [
      "@umweltwert",
-     "Vier Umweltwirkungen",
-     "Wasserknappheit, Klima, fossile Energie und Überdüngung gegenüberstellen."
+     "Fünf Umweltwirkungen",
+     "Klima, Wasserknappheit, nicht erneuerbare Energie und Überdüngung in Süßwasser und Meer vergleichen."
     ],
     [
      "@datenqualitaet",

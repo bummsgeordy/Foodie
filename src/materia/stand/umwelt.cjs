@@ -2,7 +2,7 @@
 // Der Schlüssel ist eine konkrete Zuordnung im freigegebenen Projekt, nie ein Namensvergleich.
 'use strict';
 const assert=require('node:assert/strict');
-const version='1.0.0';
+const version='1.1.0';
 const quantities=['land','water','rock','prim'];
 const valid=x=>Number.isFinite(x)&&x>=0;
 function environment(data,foods){

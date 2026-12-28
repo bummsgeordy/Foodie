@@ -53,7 +53,7 @@ function importieren(dir){
  leseAuszug(bytes);
  const target=path.join(__dirname,'stand');
  fs.mkdirSync(target,{recursive:true});
- for(const name of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs'])fs.writeFileSync(path.join(target,name),files[name]);
+ for(const name of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs','bereiche.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'])fs.writeFileSync(path.join(target,name),files[name]);
  fs.writeFileSync(path.join(target,'bls.json'),bytes);
  console.log('Materia ·',db.version,'·',db.rows.length,'Lebensmittel mit',db.provenance.length,'Herkunftsangaben');
 }

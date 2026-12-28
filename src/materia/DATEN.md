@@ -1,12 +1,30 @@
 # Woher kommen die Werte aus Materia?
 
-Stand der technischen Prüfung vom 28. Dezember 2026. Foodie verwendet die Rechenfunktionen und den Lebensmittelindex des [gemeinsamen Projekts Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/840903aaf37433a8553c4cbf583d1704c8bd2000/materia). Der Stand `0.8.3-local` mit Regelkennung `2026-12-28-prototyp-r7` bleibt ein Entwicklungsstand mit ausstehender fachlicher Prüfung. Die [gemeinsame Prüfung](https://github.com/bummsgeordy/Naehrstoffatlas/blob/840903aaf37433a8553c4cbf583d1704c8bd2000/docs/Materia-Fachpruefung.md) erklärt die Entscheidungen und offenen Fragen. Das [Manifest mit Umweltmodul 1.0.0](stand/manifest.json) enthält die Prüfsummen des Atlas-Pakets. Foodie übernimmt davon `rechner.js`, `lebensmittel.js` und `umwelt.cjs` unverändert. Der Import prüft den vollständigen Katalog `2026-12-28.1`, einschließlich Natrium und Mangan. Foodie übernimmt die Versionskennung und Prüfsumme. Die Vergleichstabelle und die persönlichen Zuordnungen bleiben im Atlas. SHA-256 des Manifests `6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48`.
+Stand der technischen Prüfung vom 28. Dezember 2026. Foodie verwendet [Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/main/materia) `0.9.0-local` mit Regelkennung `2026-12-28-prototyp-r7`. Die [Fachprüfung](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Materia-Fachpruefung.md) erläutert die Entscheidungen und offenen Fragen. Die technische Prüfung gibt keine pauschale fachliche Freigabe. Die persönlichen Empfehlungen im Atlas und die Profilsperren ändern sich durch Umweltdaten nicht.
+
+Das [lokal gebundene Manifest](stand/manifest.json) hat die SHA-256-Prüfsumme `d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc`. Jeder Bereich hat zusätzlich eine eigene Prüfsumme.
+
+| Bereich | Stand | Verwendung in Foodie |
+|---|---|---|
+| Ernährung | 2026-12-28.1 | 97 Lebensmittel aus dem Bundeslebensmittelschlüssel und 38 gemeinsame Felder je Lebensmittel |
+| Referenzwerte | 2026-12-28.1 | Gemeinsame Rechnerregeln. Den vollständigen Katalog prüft der Import, die internationale Tabelle bleibt im Atlas. |
+| Umwelt | 1.1.0 | Französische Ergebnisdaten und Zuordnung, getrennte deutsche Schnittstelle. Der deutsche Auszug bleibt hier in Foodie. |
 
 **Datenquelle**
 
 Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download), Karlsruhe. [DOI 10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0). Für die BLS-Daten gilt [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Der Atlas hat die Tabelle in JavaScript umgewandelt und wiederholte Herkunftsangaben zusammengefasst. Foodie wählt 97 Lebensmittel aus 7.140 Einträgen aus und verwendet im Alltag kürzere Bezeichnungen. Für diese Lebensmittel bleiben alle 138 Spalten mit Rohwerten, Einheiten, Quellen und Fundstellen in [bls.json](stand/bls.json) erhalten. Nur die Verweise auf die 487 verwendeten Herkunftsangaben sind neu nummeriert. Die Prüfsumme innerhalb von `bls.json` bezeichnet die Ausgangstabelle. Der Auszug selbst hat SHA-256 `4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77`.
 
-## Umweltmodul 1.0.0 für Foodie
+## Umweltmodul 1.1.0 für Foodie
+
+### Frankreich
+
+[AGRIBALYSE® 4.0](https://www.data.gouv.fr/datasets/agribalyse-4) liefert alle französischen Zahlen in Vergleichen, Diagrammen, Rezeptbeispielen und CSV. [3.2](https://www.data.gouv.fr/datasets/agribalyse-synthese) steht ausschließlich zum Nachschlagen früherer Modelle unter „Vom Acker bis zur Küche“ bereit. [Offene Ergebnisdaten und Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). Auswahl, Übersetzung und Umrechnungen erfolgen im Projekt. Kein Abruf von ADEME bei der Nutzung.
+
+Die Dateien [Rechnung](stand/agribalyse.js), [Originalauszug](stand/agribalyse.json) und [Zuordnung](stand/zuordnung-fr.json) werden im Atlas gepflegt und hier unverändert übernommen. 51 von 56 Einträgen sind vergleichbar. Drei bleiben auf das Detail beschränkt, zwei ohne Zuordnung. Einschließlich der zusätzlich angebotenen gekochten grünen Linsen gibt es 52 Auswahlmöglichkeiten. Im Gesamtbestand von 119 Lebensmitteln sind 43 weiterhin ohne ein verwendbares deutsches oder französisches Modell.
+
+Die [Methodik](../../METHODIK.md#portionsvergleich) erklärt die Umrechnung, das [Register](../../QUELLEN.md#portionsvergleich) wird mit `python3 pruefen.py --schreiben` aus denselben Daten erzeugt. Nach `npm run build` und `npm test` prüft `node src/materia/umwelt-web.cjs` optional die Browser, Tastatur, große Schrift und den Offlinebetrieb mit extern installiertem Playwright und axe-core. Die eigentliche App hat keine externe Laufzeitabhängigkeit.
+
+### Deutschland
 
 Das Modul gehört zu Materia. Der [separate Auszug](ifeu-2020.json) in Foodie ist durch eine eigene Prüfsumme gebunden. Er enthält die mit Einzelzusage für das kostenlose private Bildungsprojekt Foodie dokumentierten 62 Zuordnungen, davon 25 direkt und 37 mit Näherung. Die übrigen 57 Lebensmittel bleiben ohne deutschen Klimawert. 52 Originalpositionen aus den Tabellen 1–4 und ein von Foodie gebildetes 50:50-Modell für gemischtes Hack ergeben 53 Verweise. Bei 27 Lebensmitteln ist eine von 22 Positionen der Tabelle 7 ausdrücklich zugeordnet. Eine übereinstimmende Klimakategorie reicht dafür nicht.
 

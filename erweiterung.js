@@ -69,7 +69,7 @@ const external={
  amr:['WHO · Antibiotikaresistenzen','https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance'],
  health:['WHO · One Health (2026)','https://www.who.int/news-room/fact-sheets/detail/one-health'],
  ifeu:['ifeu · Umweltbilanz, Deutschland (2020)','https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf'],
- fr:['ADEME · AGRIBALYSE, Frankreich','https://agribalyse.ademe.fr/'],
+ fr:['ADEME · AGRIBALYSE 4.0, Frankreich','https://agribalyse.ademe.fr/'],
  project:['Foodie · Belege und Rechenwege','https://github.com/bummsgeordy/Foodie/blob/main/QUELLEN.md']
 };
 const renderers={},sourceList={}, intro={}, norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ß','ss');
@@ -238,14 +238,14 @@ function climateDifference(kg){
 }
 function climateNote(m,w=1){
  if(m.climate==null)return 'Für '+m.missing.join(' und ')+' fehlt ein Klimawert. Ob der Tausch Emissionen spart, bleibt offen.';
- return 'Klimamodell für den Tausch · '+(m.fr?changeText(m.climate*w,'kg CO₂e')+' (AGRIBALYSE, Frankreich)':climateDifference(m.climate*w)+' (ifeu, Deutschland)');
+ return 'Klimamodell für den Tausch · '+(m.fr?changeText(m.climate*w,'kg CO₂e')+' (AGRIBALYSE 4.0, Frankreich)':climateDifference(m.climate*w)+' (ifeu, Deutschland)');
 }
 function climateSource(m){
  if(!m.fr){
   const proxies=m.env.filter(f=>f?.proxy).map(f=>f.proxy);
   return 'ifeu · Klimawerte bis zur Supermarktkasse.'+(m.climate!=null&&proxies.length?' Näherung über '+proxies.join(' und ')+'.':'');
  }
- return 'ADEME · AGRIBALYSE 3.2, Frankreich. '+m.env.map(a=>`<a href="https://agribalyse.ademe.fr/app/aliments/${a.code}">${a.name}</a> ${F(a.c,2)} kg CO₂e/kg`).join(' · ')+'. Der Wasserwert gewichtet den Verbrauch nach der örtlichen Wasserknappheit. Er lässt sich nicht als Literzahl ablesen.';
+ return 'ADEME · AGRIBALYSE 4.0, Frankreich. '+m.env.map(a=>`<a href="https://agribalyse.ademe.fr/app/aliments/${a.code}">${a.name}</a> ${F(a.c,2)} kg CO₂e/kg`).join(' · ')+'. Der Wasserwert gewichtet den Verbrauch nach der örtlichen Wasserknappheit. Er lässt sich nicht als Literzahl ablesen.';
 }
 // Nur die Küchenmengen ins Linkziel übernehmen, auch beim Öffnen in einem neuen Tab.
 function kitchenURL(key,people,t){
@@ -451,7 +451,7 @@ pageFx('klein','Wie viel bringt ein kleiner Tausch?','Was ändert sich bei Eiwei
  const m=mixture(i,t);
  $('fxPct').textContent=F(t*100,0)+' %';
  $('fxSwapLabel').textContent=['Hack durch Sojagranulat','Gouda durch Hummus','Reis durch Linsen','Hähnchen durch Tofu'][i]+' ersetzen';
- const note=m.fr?'AGRIBALYSE, Frankreich':'ifeu, Deutschland · bis zur Supermarktkasse'+(m.env.some(f=>f?.proxy)?' · mit Ersatzwerten':'');
+ const note=m.fr?'AGRIBALYSE 4.0, Frankreich':'ifeu, Deutschland · bis zur Supermarktkasse'+(m.env.some(f=>f?.proxy)?' · mit Ersatzwerten':'');
  const changes=n=>`<dl class="changes"><dt>Eiweiß</dt><dd>${tradeChange((m.y.p-m.x.p)*n,'g')}</dd>
  <dt>Zutatenpreis</dt><dd>${tradeChange((m.y.cost-m.x.cost)*n,'€',2)}</dd>
  <dt>Klima</dt><dd>${m.climate==null?'offen':m.fr?tradeChange(m.climate*n,'kg CO₂e',2):climateDifference(m.climate*n)}</dd></dl>`;

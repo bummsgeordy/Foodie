@@ -178,8 +178,8 @@
    const change=x==null||y==null?'Angabe fehlt':n<.5*10**(-d)?'etwa gleich':format(n,unit,d)+(y<x?' weniger':' mehr');
    return `<span><small>${title}</small><strong>${change}</strong></span>`;
   });
-  const result=env?'AGRIBALYSE 3.2, Frankreich · Wasser nach regionaler Knappheit gewichtet.'+
-    (a.a.dqr>=3||b.a.dqr>=3?' Erhöhte Modellunsicherheit.':'')+(a.carbon==null||b.carbon==null?' Ein Strich bedeutet fehlende Angaben.':''):
+  const result=env?'AGRIBALYSE 4.0, Frankreich · Wasser nach regionaler Knappheit gewichtet.'+
+    (a.a.dqr>=3||b.a.dqr>=3?' Erhöhte Modellunsicherheit.':'')+(a.carbon==null||b.carbon==null?' Ein Strich bedeutet fehlende Angaben.':'')+' '+frPairNotes(a,b):
     (personal(a.id)||personal(b.id)?'Mit eigenen Preisangaben.':'Geschätzte Preise.')+' Differenz vor dem Runden berechnet.';
   portion.answer.innerHTML=`<div class="qaDelta"><b>${b.name}</b> statt ${a.name} · je ${a.m} g<div>${changes.join('')}</div></div>`+
    table(['Nahrungsmittel',...fields.map(f=>f[1])],[a,b].map(r=>row(r.f,r.name,fields.map(([key,,unit,d])=>format(value(r,key),unit,d)))))+

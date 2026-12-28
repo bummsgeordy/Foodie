@@ -117,20 +117,21 @@ def pruefe(ok, fehler):
     if not ok:
         raise ValueError(fehler)
 
-PROFIL_SPALTEN = ["Portionsvergleich_Gruppe", "Vergleichsmenge_g", "AGRIBALYSE32_Code",
-    "FR_EF_mPt_pro_kg", "FR_Klima_kg_CO2e_pro_kg", "FR_Wasser_m3_depriv_pro_kg",
-    "FR_Fossile_Energie_MJ_pro_kg", "FR_Suesswasser_kg_P_Aeq_pro_kg", "FR_DQR",
+PROFIL_SPALTEN = ["Portionsvergleich_Gruppe", "Vergleichsmenge_g", "AGRIBALYSE40_Code", "FR_Status", "FR_Klima_kg_CO2e_pro_kg", "FR_Wasser_m3_depriv_pro_kg",
+    "FR_Nicht_erneuerbare_Energie_MJ_pro_kg", "FR_Suesswasser_kg_P_Aeq_pro_kg", "FR_Meer_kg_N_Aeq_pro_kg", "FR_DQR",
     "FR_Umweltquelle", "FR_Zuordnung"]
 
 def pruefe_gruppen(html, foods):
     def daten(k):
         return json.JSONDecoder().raw_decode(html.split("const "+k+" = ",1)[1])[0]
     gruppen = daten("portionGroups")
-    modelle = {int(i):a for i,a in daten("footprintFR").items()}
+    modelle = {int(i):a for i,a in json.loads(subprocess.check_output(
+        ["node", "src/materia/daten.cjs", "--fr"], cwd=ROOT)).items()}
     ids = {x["id"]:x for x in foods}
     alle = [i for g in gruppen.values() for i in g["ids"]]
     pruefe(len(alle)==len(set(alle))==56 and set(alle)==set(modelle), "Portionsgruppen prüfen")
-    pruefe(sum(bool(a["code"]) for a in modelle.values())==54, "Anzahl französischer Modelle")
+    pruefe(sum(bool(a["code"]) for a in modelle.values())==51, "Anzahl französischer Modelle")
+    pruefe({i for i,a in modelle.items() if a["status"]=="detail"}=={38240,38285,46106}, "Nur Detail")
     for f in foods:
         f["profil"] = [""]*len(PROFIL_SPALTEN)
     for k,g in gruppen.items():
@@ -143,15 +144,16 @@ def pruefe_gruppen(html, foods):
             pruefe(f["m"]==g["m"] or (i==1 and k=="brot" and g["m"]==30), f"{i} Menge")
             url = ""
             if a["code"]:
-                pruefe(all(0<a[j] for j in ("ef","c","water","mj","eut")) and 1<=a["dqr"]<=5,
-                       f"{i} EF, Wirkungen oder Datenqualität")
+                pruefe(all(0<a[j] for j in ("c","water","mj","eut","marine")) and 1<=a["dqr"]<=5,
+                       f"{i} Wirkungen oder Datenqualität")
                 url = "https://agribalyse.ademe.fr/app/aliments/"+a["code"]
             else:
-                pruefe(i in {38683,38681} and "ef" not in a, f"{i} fehlender Umweltwert")
+                pruefe(i in {38683,38681,38240,38285,46106} and "c" not in a, f"{i} fehlender Umweltwert")
             f["profil"] = [g["label"],g["m"],a["code"] or "",
-                *[zahl(a.get(j)) for j in ("ef","c","water","mj","eut","dqr")],
-                url,a.get("note",a.get("label",""))]
-    print(f"{len(gruppen)} Gruppen mit {len(alle)} Lebensmitteln und 54 Umweltzuordnungen geprüft.")
+                {"model":"Modell","example":"Näherung","detail":"Nur im Detail","missing":"offen"}[a["status"]],
+                *[zahl(a.get(j)) for j in ("c","water","mj","eut","marine","dqr")],
+                url," · ".join(filter(None,[a.get("example"),a.get("note")]))]
+    print(f"{len(gruppen)} Gruppen mit {len(alle)} Lebensmitteln und 51 Vergleichen sowie drei Detailmodellen geprüft.")
 
 
 
@@ -254,6 +256,30 @@ def zahl(v):
 def kompakt(v):
     return f"{v:.1f}".replace(".", ",")
 
+def franzoesische_quellen(rows):
+    # Derselbe Export speist das Quellenregister. Detailbeispiele tragen keine Vergleichswerte.
+    text = (ROOT / "QUELLEN.md").read_text(encoding="utf-8")
+    start, ende = "<!-- materia-fr:start -->", "<!-- materia-fr:end -->"
+    pruefe(text.count(start) == text.count(ende) == 1 and text.index(start)<text.index(ende), "Quellenblock fehlt")
+    tabelle = ["| Gruppe | Lebensmittel | Gramm | Modell 4.0 | DQR | Einordnung |",
+               "|---|---|---:|---|---:|---|"]
+    for row in sorted(rows, key=lambda x:(x["Portionsvergleich_Gruppe"], x["Lebensmittel"])):
+        if not row["Portionsvergleich_Gruppe"]:
+            continue
+        r = row["FR_Status"]
+        if row["AGRIBALYSE40_Code"]:
+            quelle = f'[{row["AGRIBALYSE40_Code"]}]({row["FR_Umweltquelle"]})'
+            dqr = f'{float(row["FR_DQR"].replace(",", ".")):.2f}'.replace(".", ",")
+        else:
+            pruefe(not any(row[k] for k in PROFIL_SPALTEN[4:11]), "Zahlenwert ohne Umweltmodell")
+            quelle, dqr = "–", "–"
+        hinweis = " · ".join(filter(None,[r,row["FR_Zuordnung"]]))
+        felder = [row['Portionsvergleich_Gruppe'],row['Lebensmittel'],row['Vergleichsmenge_g'],quelle,dqr,hinweis]
+        tabelle.append("| " + " | ".join(x.replace("|","&#124;") for x in felder) + " |")
+    pruefe(len(tabelle) == 58, "Quellennachweise für alle 56 Portionsprofile")
+    return text.split(start)[0] + start + "\n" + "\n".join(tabelle) + "\n" + ende + text.split(ende)[1]
+
+
 def erzeugen(foods):
     out = io.StringIO(newline="")
     writer = csv.writer(out, delimiter=";", lineterminator="\n")
@@ -324,7 +350,7 @@ def erzeugen(foods):
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS- oder USDA-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
-**Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Die 54 französischen Modelle von ADEME, AGRIBALYSE® 3.2 (2024), stehen in eigenen Spalten. [Vergleich öffnen]({basis}{wege['portionen']}) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
+**Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Für 51 davon stehen französische Umweltwerte aus [ADEME, AGRIBALYSE® 4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) in eigenen Spalten. Drei weitere Modelle erscheinen nur im Detail, zwei Lebensmittel haben keine Zuordnung. Bearbeitung umfasst Auswahl und Zuordnung. [Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). [Vergleich öffnen]({basis}{wege['portionen']}) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
 **Preise.** Die [Preisseite]({basis}{wege['preise']}) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
@@ -355,11 +381,11 @@ def erzeugen(foods):
     teile.append("""## Herkunft und Nutzung
 
 Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Namen wurden gekürzt, Werte ausgewählt, für diese Anzeige gerundet und mit Umweltangaben verknüpft. Für Produktdaten und die ifeu-Studie gelten die jeweiligen Quellenbedingungen. Der Ballaststoffwert für Wheaty stammt ergänzend vom [Grünen Boten](https://www.gruener-bote.de/Produkte/?showProduct=WHE13). Weitere Angaben zu Herkunft, Grenzen und Rechenwegen stehen unter [Quellen](QUELLEN.md) und [Methodik](METHODIK.md).""")
-    return {"LEBENSMITTEL.md":"\n\n".join(teile)+"\n", "daten.csv":"\ufeff"+out.getvalue()}
+    return {"QUELLEN.md":franzoesische_quellen(rows), "LEBENSMITTEL.md":"\n\n".join(teile)+"\n", "daten.csv":"\ufeff"+out.getvalue()}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--schreiben", action="store_true", help="Register und CSV neu erzeugen")
+    parser.add_argument("--schreiben", action="store_true", help="Register, französischen Quellenblock und CSV neu erzeugen")
     args = parser.parse_args()
     foods = lesen()
     for name, inhalt in erzeugen(foods).items():
@@ -368,4 +394,4 @@ if __name__ == "__main__":
             datei.write_bytes(inhalt.encode("utf-8"))
         else:
             pruefe(datei.read_bytes() == inhalt.encode("utf-8"), f"{name} weicht ab")
-    print(f"{len(foods)} Lebensmittel geprüft. Register und CSV sind konsistent.")
+    print(f"{len(foods)} Lebensmittel geprüft. Register, französischer Quellenblock und CSV sind konsistent.")

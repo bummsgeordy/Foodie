@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='6059e6c3c4819bd5d71ccd873b70bedc2f1355d13da0ef15100825a494f77d48';
+const manifestHash='d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
 const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
  phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};
@@ -56,7 +56,10 @@ function umwelt(foods=auswahl()){
  const reader=require('./stand/umwelt.cjs');
  assert.equal(reader.version,manifest.environment.version);
  const data=JSON.parse(pruefe(read('ifeu-2020.json'),
-  '3fb239fc20a1341eb6d5548cde35b71595a83bbc26c59a266fdd9740de984d5b','ifeu-2020.json'));
+  manifest.domains.environment.ifeu.sha256,'ifeu-2020.json'));
+ assert.equal(data.version,manifest.domains.environment.ifeu.version);
+ assert.equal(data.year,manifest.domains.environment.ifeu.year);
+ assert.equal(data.permission,'LicenseRef-ifeu-Foodie-2020');
  return reader.environment(data,foods);
 }
 function lebensmittel(template=vorlage()){
@@ -97,9 +100,38 @@ function lebensmittel(template=vorlage()){
  assert.equal(codes.size,Object.keys(index.codes).length,'BLS-Auswahl und Foodie-Liste abgleichen');
  return foods;
 }
+// Frankreich bleibt von der deutschen ifeu-Zuordnung getrennt. Nur dieselben
+// freigegebenen, geprüften Dateien gelangen in Datenexport und Offline-App.
+function france(foods=auswahl()){
+ const read=name=>fs.readFileSync(path.join(__dirname,'stand',name));
+ const manifest=leseManifest(read('manifest.json'));
+ const checked=name=>pruefe(read(name),manifest.sha256[name],name).toString('utf8');
+ checked('bereiche.cjs');
+ require('./stand/bereiche.cjs').verify(manifest);
+ const factory=checked('agribalyse.js');
+ const table=checked('agribalyse.json'),assignment=checked('zuordnung-fr.json');
+ const definition=JSON.parse(assignment),data=JSON.parse(table);
+ const model=require('./stand/agribalyse.js')(data,definition,foods);
+ assert.equal(model.current,manifest.domains.environment.active);
+ assert.equal(definition.version,manifest.domains.environment.mapping);
+ const groups=JSON.parse(vorlage().match(/const portionGroups = (\{[\s\S]*?\n\});/)[1]);
+ const ids=Object.values(groups).flatMap(g=>g.ids);
+ const overview=Object.fromEntries(ids.map(id=>{
+  const binding=model.overview(id);
+  assert.ok(binding||[38681,38683].includes(id),'Modell oder begründete Lücke für '+id);
+  return [id,binding??{code:null,name:id===38681?'Körniger Frischkäse':'Skyr',status:'missing'}];
+ }));
+ assert.ok(definition.links.every(x=>ids.includes(x.food)));
+ // Keine Fremdtexte in ungeschützten HTML-Fragmenten der Hauptanwendung.
+ const safe=src=>src.replaceAll('<','\\u003c');
+ const setup=factory+'\nconst agFR=materiaAgribalyse('+safe(table)+','+safe(assignment)+',foods);\n'+
+  'const footprintFR = '+safe(JSON.stringify(overview))+';\n'+
+  'const foodDomains='+JSON.stringify(Object.fromEntries(Object.entries(manifest.domains).map(([k,v])=>[k,v.version])))+';';
+ return {model,overview,setup};
+}
 function anwenden(template){
  const rows=lebensmittel(template);
- return template.replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
+ return template.replace('/* Materia FR */',()=>france(rows).setup).replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
 }
-module.exports={umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
-if(require.main===module)process.stdout.write(JSON.stringify(lebensmittel())+'\n');
+module.exports={france,umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
+if(require.main===module)process.stdout.write(JSON.stringify(process.argv[2]==='--fr'?france().overview:lebensmittel())+'\n');

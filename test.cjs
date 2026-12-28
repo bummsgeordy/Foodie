@@ -11,6 +11,8 @@ for(const id of ['diet','group']){
 }
  assert.match(html, /data-impact="kalender"><div id="calendar"[^>]*><label>Monat<select id="month"/);
  assert.match(html, /data-impact="tabelle" id="allEco">[^]*?<div id="envTable"/);
+assert.match(html,/data-impact="chain"><div id="frExplorer"><[/]div><div id="chainModel">/);
+assert.doesNotMatch(html,/EF-Gesamtwert|µPt|[.]ef\b/);
 // Inhalte und Vergleiche sind auch ohne Klick sichtbar.
 assert.match(html,/<select id="wdFactor">[^]*?<option value="7700" selected>/);
 const summaries=[...html.matchAll(/<details([^>]*)><summary>(.*?)<\/summary>/g)];
@@ -19,9 +21,9 @@ assert.match(html,/<summary>Wie entsteht die Reihenfolge\?[^]*?Reihenfolge der a
 for (const name of ['Wie wird gerechnet?', 'Weitere Nährstoffe und Umweltwerte',
  'Was bedeuten die fünf Werte?',
  'Weitere Nährwerte und Umweltwirkungen', 'Was steckt in den Zahlen?', 'Übliche Mengen und Proteinqualität',
- 'Umweltgesamtwert und vier Einzelwirkungen', 'Weitere Nährstoffe der Mahlzeit', 'Aminosäuremuster der Mahlzeit',
+ 'Fünf Umweltwirkungen für dieselbe Portion', 'Weitere Nährstoffe der Mahlzeit', 'Aminosäuremuster der Mahlzeit',
  'Gewichte und Annahmen','Hinweise zu Zutaten und Hygiene','Filter, Preise &amp; Portionen','Einkaufsliste und Zubereitung', 'Weitere Nährstoffe und Aminosäuren', 'Formeln und Tagesziel',
- 'Was steckt in den fünf Phasen?', 'Wie viel macht der Transport bei Tomaten und Linsen aus?',
+ 'Was steckt in den fünf Phasen?',
  'Woran erkenne ich belastbare Nachweise?', 'Was verraten Eiercode und Zutatenliste?']) {
  assert.match(summaries.find(m=>m[2]===name)?.[1]||'',/\bopen\b/,name);
 }
@@ -145,8 +147,8 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  assert.equal(e.data(1,30).c,30);
  // Französisches Modell für die Haupttabelle. Bei fehlenden Angaben kein Nullbalken.
  const gouda=e.data(38277,30),hummus=e.data(43318,30);
- assert.ok(Math.abs(gouda.carbon-191.1)<1e-8&&Math.abs(hummus.carbon-33.3)<1e-8);
- assert.ok(Math.abs(gouda.water-25.83)<1e-8&&Math.abs(hummus.water-38.1)<1e-8);
+ assert.ok(Math.abs(gouda.carbon-163.815447)<1e-8&&Math.abs(hummus.carbon-38.140506)<1e-8);
+ assert.ok(Math.abs(gouda.water-18.6236607)<1e-8&&Math.abs(hummus.water-95.241318)<1e-8);
  assert.equal(hummus.c,null);
  for(const a of portionGroups.brot.ids)for(const b of portionGroups.brot.ids)for(const unit of ['mass','protein']){
   e.cfg[33]={a,b,m:30,unit};
@@ -160,7 +162,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   assert.equal(weights.length,2);
   assert.equal(weights[0],30);
   assert.ok(Math.abs(weights[1]-mass)<=.050001);
-  assert.ok(primary.includes('AGRIBALYSE 3.2')&&primary.includes('Quelldaten'));
+  assert.ok(primary.includes('AGRIBALYSE 4.0')&&primary.includes('Quelldaten'));
  }
  delete e.cfg[33];
  e.cfg[19]={group:'bowl',a:38683,b:38285};
@@ -200,7 +202,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  const priority=e.draw(42);
  assert.match(priority.hint,/100 g und je 100 kcal/);
  assert.equal(priority.out.split('data-vgoal=').length-1,5);
- for(const key of ['protein','e','cost','d','ef']){
+ for(const key of ['protein','e','cost','d','carbon']){
   e.cfg[42]={key,m:150};const ranked=e.draw(42);
   assert.equal(ranked.out.split('class="vxRank"').length-1,portionGroups.haupt.ids.length);
   const a=portionGroups.haupt.ids.map(id=>e.data(id,150)).sort((x,y)=>['d','protein'].includes(key)?y[key]-x[key]:x[key]-y[key]);
@@ -218,7 +220,7 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
   const v=e.draw(6),x=e.data(a,120),y=e.data(b,120);
   const effects=v.out.split('class="vxDiff"').slice(1);
   assert.equal(effects.length,7);
-  ['protein','e','cost','b','s','quality','ef'].forEach((key,i)=>{
+  ['protein','e','cost','b','s','quality','carbon'].forEach((key,i)=>{
    const diff=(y[key]-x[key])*(['protein','b','quality'].includes(key)?1:-1);
    if(x[key]==null||y[key]==null||diff===0)assert.ok(!effects[i].includes('data-effect'));
    else assert.ok(effects[i].includes(diff>0?'data-effect="better"':'data-effect="worse"'));
@@ -666,13 +668,33 @@ console.log(axisCases,'Kombinationen aus Skala, Lebensmittel, Ziel und Kurve gep
 // Vergleichsmengen, AAS, Preise, Auswahllogik und Umrechnung des französischen Modells.
 assert.equal(Object.keys(portionGroups).length,9);
 assert.equal(Object.keys(footprintFR).length,56);
-assert.equal(Object.values(footprintFR).filter(a=>a.code).length,54);
+assert.equal(Object.values(footprintFR).filter(a=>a.code).length,51);
+assert.equal(Object.values(footprintFR).filter(a=>a.status==='detail').length,3);
+assert.deepEqual(pfImpacts,['carbon','water','mj','eut','marine']);
+for(const id of [38285,46106,38240]){
+ const r=pfData(id,100);
+ for(const k of pfImpacts)assert.equal(r[k],null);
+ assert.equal(agFR.compare(id,100,'carbon'),null);
+ assert.match(climateDetail(find(id),100,'',false).html,/Nur zur Orientierung.*Kein Wert für den Vergleich/);
+ assert.equal(r.a.code,null);
+ assert(!('c' in r.a||'dqr' in r.a));
+}
+for(const {id} of agFR.list.filter(x=>x.status!=='lesson')){
+ const row=pfData(id,100);
+ assert.ok(!('ef' in row||'ef' in row.a));
+ assert.ok(!/µPt|EF-Gesamtwert|Gesamtpunkt/.test(JSON.stringify(row.a)));
+}
+assert.match(frPairNotes(pfData(38605,150),pfData(38606,150)),/Magermilchpulver.*Laktosespaltung.*dasselbe Modell/);
+assert.match(frExample(38596),/Laktosespaltung.*ungekühlt.*gekühlt/);
+assert.match(frExample(38440),/Zuchtlachs/);
+assert.match(frExample(38002),/Feta aus Schafmilch/);
+
 const t120=pfData(37935,120),b120=pfData(41981,120),tmp120=pfData(6,120);
-near(t120.ef,13.2);near(t120.carbon,120);near(t120.mj,3.3);near(t120.water,30.96);near(t120.eut,21.12);
-near(b120.ef,402);near(b120.carbon,4284);near(b120.protein,22.9224);near(b120.cost,1.5096);
+near(t120.carbon,125.680656);near(t120.mj,3.31019148);near(t120.water,27.2487108);near(t120.eut,23.8759488);near(t120.marine,.383086488);
+near(b120.carbon,4246.61196);near(b120.protein,22.9224);near(b120.cost,1.5096);
 near(tmp120.quality,100000*(.175+.193)/20.29/23);near(tmp120.protein,24.348);
-near(tmp120.d,20.29/192*100);near(tmp120.ef,24);
-assert.equal(pfData(1,30).quality,null);assert.equal(pfData(38683,150).ef,null);
+near(tmp120.d,20.29/192*100);near(tmp120.carbon,293.161752);
+assert.equal(pfData(1,30).quality,null);assert.equal(pfData(38683,150).carbon,null);
 assert.equal(pfData(38263,250).quality,null);
 assert.equal(find(6).c,.7);assert.equal(find(41981).c,9.2);
 assert.deepEqual([37935,6,41981,39213,38867].map(id=>find(id).m),[120,120,120,120,120]);
@@ -702,13 +724,13 @@ for(const [key,g] of Object.entries(portionGroups)){
 }
 location.hash='#portionen';route();changePfView(false);
 assert.equal(pfWeight(),120);
-for(const label of ['französischen Modell','97 % niedriger','16 Wirkungen','roh, 15 % Fett','Mikrowelle'])assert.ok($('pfDelta').innerHTML.includes(label),label);
+for(const label of ['französischen Modell','97 % niedriger','Klimawert','roh, 15 % Fett','Mikrowelle'])assert.ok($('pfDelta').innerHTML.includes(label),label);
 $('pfReverse').onclick();assert.ok($('pfDelta').innerHTML.includes('höher'));
 prices[41981]=20;renderProfile();near(pfData(41981,120).cost,2.4);prices={};
-detail(find(41981),120);assert.ok($('content').innerHTML.includes('402 µPt'));
+detail(find(41981),120);assert.match($('content').innerHTML,/4[.]247 g CO₂e/);
 const demo=pareto(listRole('haupt').filter(f=>f.cut==null),profile.Balance,false);
 console.log('Vergleichsbeispiel vegetarisch',demo.valid.length,demo.front.length,demo.front[0].f.n);
-console.log('Neun gleich portionierte Gruppen, 56 Profile, 54 Umweltzuordnungen und Tausch geprüft');
+console.log('Neun gleich portionierte Gruppen, 56 Profile, 51 Vergleiche, drei Detailmodelle und Tausch geprüft');
 location.hash='#start';route();
 
 

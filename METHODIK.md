@@ -2,7 +2,7 @@
 
 [Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Dokumentationsstand 23. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 3.2
+Dokumentationsstand 28. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 4.0
 
 ## Vier verschiedene Fragen
 
@@ -201,7 +201,7 @@ Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ile
 
 Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen können wegen Rundung vom veröffentlichten Gesamtwert abweichen. Für nicht erfasste Phasen steht ein Strich. **Quellenkonflikt beim Klima** · Die 2.867 kg CO₂e ergeben 32,6 / 29,6 / 5,1 / 4,6 / 28,0 %. Im Begleittext auf S. 114 stehen 31 / 28 / 5 / 5 / 28 %, zusammen 97 %. Die Anwendung rechnet konsequent mit den absoluten Tabellenwerten. Bei der Konsumphase sind die rund 25 % Einkaufsfahrten ein Anteil an den 804 kg CO₂e dieser Phase, nicht am Gesamtwert.
 
-**Französische Beispiele.** AGRIBALYSE 3.2 weist für Tomaten und gekochte grüne Linsen Phasenbeiträge zum gewichteten EF-Gesamtwert und zur Klimawirkung aus. In der [Phasentabelle der ADEME](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-detail-par-etape/raw) stehen die sechs Beiträge des EF-Gesamtwerts für Anbau, Verarbeitung, Verpackung, Transport, Vertrieb und Konsum. Foodie dividiert jeden Beitrag durch die Summe der sechs Werte. Für den Transport ergibt das bei Tomaten (20047_1) 0,0246 / 0,08545 ≈ 28,8 % und bei gekochten grünen Linsen (20587) 0,0101 / 0,088708 ≈ 11,4 %. Beim Klima liefert dieselbe Rechnung 0,319 / 0,7496 ≈ 42,6 % für Tomaten und 0,11 / 0,465986 ≈ 23,6 % für Linsen. Die Anzeige rundet erst am Schluss. Weder diese Anteile noch die deutschen Warenkorbanteile werden auf die ifeu-Produktfaktoren aufgeschlagen. Für die Lieferketten einzelner Marken fehlen insbesondere Transportmittel, Zwischenlager, Lieferbetriebe, Löhne und Kontrolldaten.
+**Französische Beispiele.** Der [Versionsvergleich](https://foodie.engert.me/umwelt.html#chain) verwendet denselben Modellcode, dieselbe Menge und denselben Indikator. Für 150 g rohe Tomaten ergibt 4.0 rund 339 g CO₂e mit 44 g für den Transport, 3.2 rund 113 g mit 48 g für den Transport. Die Anteile von rund 13 und 43 % beziehen sich jeweils auf die Summe der sechs Phasen. Der größte Unterschied liegt im Anbau. Die Differenz ist keine zeitliche Entwicklung. Gegenüberstellungen mit negativen Beiträgen zeigen absolute Werte an der Nulllinie ohne Anteile. Die veröffentlichte Gesamtmenge je Indikator bleibt erhalten. Bei mehr als einem Prozent Abweichung zur Phasensumme stehen beide Zahlen im Ergebnis. Die Ursache bleibt offen. [Alle Quellen, Zuordnungen und Grenzen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt.md).
 
 **Saison.** Die Monatsauswahl übernimmt Gruppenintervalle und Monatsausnahmen des NDR für 34 Gemüse und Salate einschließlich Lagerware. Die Grafik des BZfE ergänzt die Angebotsstärken. Die Uhr des Browsers bestimmt die Startauswahl. „Heimisch verfügbar“ kann Lagerung und Gewächshäuser einschließen. Der Kalender verändert die Klimafaktoren nicht automatisch.
 
@@ -214,7 +214,7 @@ Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erst
 
 ### Gemeinsame Rechenbasis vom 28. Dezember 2026
 
-Foodie bindet Materia `0.8.3-local` mit dem Regelstand `2026-12-28-prototyp-r7` lokal ein. Die technische Prüfung umfasst den Abgleich von Formular und Lebensmitteldaten. Die fachliche Freigabe der gemeinsamen Fassung steht aus. Die [Dokumentation zum Import](src/materia/DATEN.md) nennt die Prüfsummen, 97 Lebensmittel aus dem [BLS 4.0 des MRI](https://blsdb.de/download) und alle 38 übernommenen Werte. Alle übrigen Angaben, darunter Preise, Klima und die 22 Lebensmittel aus anderen Quellen, bleiben bei Foodie.
+Foodie bindet Materia `0.9.0-local` mit dem Regelstand `2026-12-28-prototyp-r7` lokal ein. Die technische Prüfung umfasst den Abgleich von Formular und Lebensmitteldaten. Die fachliche Freigabe der gemeinsamen Fassung steht aus. Die [Dokumentation zum Import](src/materia/DATEN.md) nennt die Prüfsummen, 97 Lebensmittel aus dem [BLS 4.0 des MRI](https://blsdb.de/download) und alle 38 übernommenen Werte. Alle übrigen Angaben, darunter Preise, Klima und die 22 Lebensmittel aus anderen Quellen, bleiben bei Foodie.
 
 Bei Haselnüssen, gekochten Kidneybohnen, Sonnenblumenkernen und Walnusskernen liegt Natrium unter der Nachweis- oder Bestimmungsgrenze. Der daraus berechnete Salzgehalt bleibt offen. Bei einer tatsächlich verwendeten Menge wird die Summe der bekannten Beiträge als Teilsumme ausgewiesen. Eine Zutat mit 0 g trägt nichts bei.
 
@@ -318,19 +318,19 @@ Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunke
 
 ### Umwelt
 
-Die Werte im Portionsvergleich stammen ausschließlich aus der französischen Datenbank AGRIBALYSE® 3.2. Ihr EF-Gesamtwert integriert 16 normalisierte und gewichtete Wirkungskategorien. Er liegt bereits im Ausgangsdatensatz vor. Die angezeigten Einzelwerte sind darin enthalten und werden nicht erneut addiert. Bewertungen von Tierwohl, Arbeitsbedingungen oder menschlicher Ernährung gehen nicht in diesen Umweltvergleich ein. Für Skyr und körnigen Frischkäse bleibt die Umweltspalte offen. Auch im Rechner „Was ändert ein Tausch?“ stammen beim Vergleich Gouda mit Hummus die Klima- und Wasserwerte beider Lebensmittel aus AGRIBALYSE. Die übrigen Umweltindikatoren dort sind getrennt ausgewiesene ifeu-Werte. Bei fehlendem Vergleichswert bleibt die jeweilige Differenz offen.
+Beim Umweltvergleich pro Portion stammen die 51 verwendbaren Zuordnungen aus [AGRIBALYSE® 4.0](https://www.data.gouv.fr/datasets/agribalyse-4). Die fünf Wirkungen werden getrennt angezeigt. Die übrigen elf findest du unter [Vom Acker bis zur Küche](https://foodie.engert.me/umwelt.html#chain). Ein Klima-Rang ist keine Gesamtnote. Ernährung, Arbeitsbedingungen und Tierwohl bleiben eigene Fragen. Für Skyr und körnigen Frischkäse fehlen Modelle. Bei Dosenlinsen, Magerquark und Sojajoghurt ist nur ein entfernt verwandtes Beispiel im Detail sichtbar. Diese drei Beispiele liefern keine Vergleichsmengen, Rangplätze oder exportierten Umweltzahlen für Frankreich.
 
 Mit Masse M in g gelten die folgenden Umrechnungen aus dem jeweiligen Wert je kg. Alle Umrechnungen verwenden die ausgewählten Lebensmittelmodelle einschließlich ihrer Zubereitungsannahmen. Das französische Modell kann vom Rohzustand für die Nährwerte abweichen. Beispielsweise enthält die Modellkette für Tofu bereits Erwärmen in der Mikrowelle und für Seitan eine Pfannenzubereitung. Keine Addition mit ifeu, keine Aussage über eine konkrete Marke oder Küche.
 
 | Indikator | Ausgangseinheit je kg | Wert je Portion |
 |---|---|---|
-| EF-Gesamtwert | mPt | M × EF in µPt |
+| Überdüngung von Meeren | kg N-Äq. | M × Faktor in g N-Äq. |
 | Treibhausgase | kg CO₂e | M × Klimafaktor in g CO₂e |
 | Wasser | m³ depriv. | M × Wasserindikator in knappheitsgewichteten l-Äquivalenten |
-| Fossile Energieressourcen | MJ | M × Faktor / 1.000 in MJ |
+| Nicht erneuerbare Energieressourcen | MJ | M × Faktor / 1.000 in MJ |
 | Eutrophierung von Süßwasser | kg P-Äq. | M × Faktor × 1.000 in mg P-Äq. |
 
-Der EF-Score ist ein modellierter Umweltindikator. Ab einem DQR von 3 wird die höhere Unsicherheit kenntlich gemacht. Ein Beispiel für 120 g Tofu ergibt 13,2 µPt aus 0,110 mPt/kg, dazu als Einzelindikatoren 120 g CO₂e, 30,96 l-Äq., 3,30 MJ und 21,12 mg P-Äq. Der direkte Tausch rechnet „stattdessen“ minus „bisher“. Prozentänderungen beziehen sich auf das erste Lebensmittel. Sortiert wird nach ungerundeten Zahlen, fehlende Werte erscheinen zuletzt.
+Beispiel für 120 g Tofu natur · rund 126 g CO₂e, 27,2 l Wasser-Äquivalente, 3,31 MJ, 23,9 mg Phosphor-Äquivalente im Süßwasser und 0,38 g Stickstoff-Äquivalente im Meer. Der direkte Tausch rechnet „stattdessen“ minus „bisher“. Prozentänderungen beziehen sich auf das erste Lebensmittel. Sortiert wird nach ungerundeten Zahlen, fehlende Werte erscheinen zuletzt. Der [DQR](QUELLEN.md#portionsvergleich) wird unabhängig von der Passung der Modellzuordnung angezeigt.
 
 ### Diagramme für gleiche Proteinmengen
 
@@ -342,12 +342,12 @@ Die Automatik wählt eine zur Zielmenge passende Obergrenze. Bei festen Bereiche
 
 Die 19 Grafiken verwenden dieselben Datensätze, Preisänderungen, Portionsgruppen und Rechenfunktionen wie die übrigen Seiten. Die Miniaturen illustrieren die Startbeispiele in vereinfachter Form. Die Detailansicht zeigt die genauen Werte der aktuellen Auswahl. Ein Gruppenwechsel lädt passende Mengen. Vergleiche gleicher Proteinmengen sind Rechenbeispiele. Änderungen werden vor dem Runden berechnet.
 
-- **Vergleichen** · Beim Rangvergleich zählt die Reihenfolge. Auf der Pareto-Grenze liegt eine Zutat, wenn es in der Gruppe keine andere mit höchstens dem gleichen Preis und mindestens ebenso viel Protein gibt, die in mindestens einem Merkmal strikt besser ist. Bei Gleichstand bleiben alle gleichwertigen Optionen erhalten. „Was ist dir wichtig?“ beginnt bei Hauptzutaten mit 100 g. Protein, Preis, EF und Energie beziehen sich auf die eingestellte Masse. Die fünfte Rangliste bezieht sich immer auf 100 kcal.
+- **Vergleichen** · Beim Rangvergleich zählt die Reihenfolge. Auf der Pareto-Grenze liegt eine Zutat, wenn es in der Gruppe keine andere mit höchstens dem gleichen Preis und mindestens ebenso viel Protein gibt, die in mindestens einem Merkmal strikt besser ist. Bei Gleichstand bleiben alle gleichwertigen Optionen erhalten. „Was ist dir wichtig?“ beginnt bei Hauptzutaten mit 100 g. Protein, Preis, Klimawirkung und Energie beziehen sich auf die eingestellte Masse. Die fünfte Rangliste bezieht sich immer auf 100 kcal.
 - **Eine Zutat tauschen** · Grün steht für mehr Protein, mehr Ballaststoffe, einen höheren Aminosäurenscore sowie weniger Energie, Kosten, Salz und Umweltbelastung. Die Farbintensität nimmt linear mit dem Betrag der Änderung geteilt durch den größeren der beiden Werte zu. Der Tausch in die Gegenrichtung erhält eine einheitliche orange Markierung. Gleiche oder fehlende Werte bleiben grau. Die Farbe ist eine Orientierung für das jeweilige Ziel und keine gesundheitliche Gesamtbewertung.
 - **Brot und Snacks** · Pro Belag gelten standardmäßig 30 g ohne Brot. Ein gefülltes Feld steht für ein Gramm Protein. Preis und Energie haben je eine eigene Skala von null bis zum höchsten Wert aller Beläge. Die Spiegelbalken haben pro Zeile eine gemeinsame Skala. Fixierte Snacks stehen vor den übrigen sortierten Kacheln.
 - **Gerichte** · Die gemeinsame Bezugsgröße ist eine Rezeptportion oder eine auf 600 kcal skalierte Menge. Jedes Gericht zeigt Preis, Energie und Protein für die drei Varianten. Pro Kennzahl gilt für alle fünf Gerichte dieselbe Skala ab null. Eine zusätzliche Zeile lässt sich einblenden. Im Wasserfall verändert der Regler danach nur den Beitrag der gewählten Zutat. Wo Angaben fehlen, werden Teilsummen markiert und Differenzen unterdrückt. Die relative Änderung beträgt 100 × (neu − alt) / alt bei einem Ausgangswert ab 0,01 in der jeweiligen Einheit.
 - **Nährstoffe** · Für die Mischung werden die Aminosäuremengen der trockenen Zutaten addiert und auf ihr gemeinsames Protein bezogen. Die Getränkegläser vergleichen gleiches Gewicht. Die parallelen Balken verwenden für beide Nährstoffe dieselbe Skala in Gramm.
-- **Umwelt** · Die Umweltvergleiche beruhen auf AGRIBALYSE, die Phasenmatrix separat auf dem deutschen Warenkorb des UBA. Flächen sind proportional zum Indikator. Der DQR läuft von 1 bis 5. Die Marke 3 ist eine redaktionelle Orientierung.
+- **Umwelt** · Die Umweltvergleiche beruhen auf AGRIBALYSE, die Phasenmatrix separat auf dem deutschen Warenkorb des UBA. Flächen sind proportional zum Indikator. Der DQR läuft von 1 bis 5. Der Hinweis ab 3 ist eine redaktionelle Orientierung.
 
 Bei der Brotzeit ergeben 120 g Proteinquelle, 120 g Roggenvollkornbrot, 150 g Gemüse und 10 g Rapsöl genau 400 g. Jedes entfernte Gramm Brot wird durch ein Gramm Gemüse ersetzt. Die gestapelten Balken entsprechen Gewichtsanteilen, die grünen Einzelbalken der Energie je Teller. Energiedichte = kcal / 400 g. Proteindichte = 100 × Protein in g / kcal. Das Getränk zählt separat zur Tagesbilanz. Die Beispielrechnung zum Wasserwechsel multipliziert die Etikettangabe mit der Trinkmenge und teilt durch 100. Sie erlaubt keine Prognose des Gewichtsverlaufs.
 

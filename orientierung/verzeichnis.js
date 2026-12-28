@@ -72,8 +72,8 @@ const cards={
  ],
  "umweltwert": [
   "Wie unterscheiden sich zwei Lebensmittel?",
-  "Vergleiche Klima, Wasserknappheit, fossile Energie und das Risiko einer Überdüngung von Süßwasser.",
-  "AGRIBALYSE · Frankreich · gleiche Menge in Gramm. Der Gesamtwert bündelt 16 gewichtete Wirkungen. Vergleiche die Einzelwerte je Zeile.",
+  "Vergleiche Klima, Wasserknappheit, nicht erneuerbare Energie und die mögliche Überdüngung von Süßwasser und Meeren.",
+  "AGRIBALYSE 4.0 · Frankreich · gleiche Menge in Gramm. Vergleiche die fünf Werte jeweils innerhalb einer Zeile.",
   "a"
  ],
  "datenqualitaet": [
@@ -114,7 +114,7 @@ const cards={
  ],
  "prioritaeten": [
   "Was passt zu meinem Ziel?",
-  "Bei Eiweiß, Preis und Umweltwert landen unterschiedliche Lebensmittel auf dem ersten Platz.",
+  "Bei Eiweiß, Preis und Klimawert landen unterschiedliche Lebensmittel auf dem ersten Platz.",
   "Mit den fünf Karten wechselst du zwischen den Ranglisten. Beachte die Bezugsmenge auf jeder Karte.",
   "key"
  ]
@@ -158,7 +158,7 @@ const extra=[
  ['gewicht','abnehmen/beispiele','Vier kleine Änderungen im Vergleich','Sieh, wie viel Energie ein einzelner Tausch über den Tag ausmacht.','g'],
  ['wasser','umwelt/envAxis','Klima und Wasser im Vergleich','Wähle die zweite Achse und vergleiche die Beispielportionen.','g','envAxis'],
  ['wasser','umwelt/tabelle','Fünf Umweltwerte pro Portion',envRows.length+' Lebensmittel mit Mengen, Einheiten und Rechenweg nachschlagen.',''],
- ['klima','umwelt/chain','Vom Acker bis zur Küche','Vergleiche die Phasen vom Anbau oder Fischfang bis zum Verzehr.','g','chain'],
+ ['klima','umwelt/chain','Vom Acker bis zur Küche','Wähle deine Portion und vergleiche die sechs Schritte in AGRIBALYSE 4.0 und 3.2.','g','chain'],
  ['wasser',group('umwelt','belagbild'),'Wie unterscheiden sich zwei Brotbeläge?','Vergleiche die Balken für Klima und Wasserknappheit je 30 g Belag.','g','belagbild'],
  ['kosten','gesellschaft/budgetInputs','Was kostet eine Portion?','Vergleiche zwei Grundpreise pro Portion und für je 10 g Eiweiß.','r','budgetInputs'],
  ['rezepte',group('alltag','bolognese/halb'),dishes.bolognese.title,'Vergleiche das Original mit einer halb und einer ganz getauschten Variante.','gr'],
@@ -387,7 +387,7 @@ const examples={
  'visualisierungen/proteinmix':'Was ändert sich bei mehr Linsen und weniger Bulgur?',
  'visualisierungen/rezeptwechsel':'Rinderhack oder Sojagranulat in der Bolognese vergleichen.',
  'visualisierungen/belag':'Zwei Beläge bei gleichem Gewicht oder bei gleicher Eiweißmenge vergleichen.',
- 'visualisierungen/umweltwert':'AGRIBALYSE · Frankreich. Vergleiche Tofu und Seitan bei gleichem Gewicht.',
+ 'visualisierungen/umweltwert':'AGRIBALYSE 4.0 · Frankreich. Vergleiche Tofu und Seitan bei gleichem Gewicht.',
  'visualisierungen/datenqualitaet':'Für welche Zutaten sind die Umweltangaben unsicher?',
  'visualisierungen/prioritaeten':'Sortiere dieselben Lebensmittel nach Preis, Eiweiß oder Umweltwirkung.',
  'visualisierungen/mahlzeiten':'Burger, Pasta, Curry, Grillteller und Reis-Bowl in je drei Varianten.',
@@ -632,7 +632,7 @@ const graphNotes={
  brot:['preisbeleg','Preisbeispiele'],
  prioritaeten:['rezeptdaten','Nährwerte und Bezugsgrößen'],
  belag:['wasserbeleg','Umweltdaten der Beläge'],
- umweltwert:['wasserbeleg','Die vier Umweltwerte verstehen'],
+ umweltwert:['wasserbeleg','Die fünf Umweltwerte verstehen'],
  flaechen:['wasserbeleg','Einheiten und Gewichtung'],
  datenqualitaet:['wasserbeleg','Was die Datenqualität bedeutet'],
  phasen:['klimabeleg','Deutsches Modell und Bilanzgrenzen'],
@@ -643,7 +643,7 @@ const impactViews={
  umwelt:['Für die Klimabilanz zählt neben der Entfernung auch die Anbauweise. Vergleiche Tomaten aus dem Freiland mit solchen aus einem beheizten Gewächshaus.','klimabeleg'],
  'umwelt/ecoInputs':['Welche Portion belastet Klima oder Wasser weniger? ifeu · Deutschland bis zur Kasse · g CO₂e und Liter-Äquivalente je Portion. Kürzere Balken bedeuten niedrigere Werte.','klimabeleg'],
  'umwelt/envAxis':['Unten links liegen Portionen mit niedrigen Werten auf beiden Achsen. Tippe auf einen Kreis, um die Werte zu sehen.','klimabeleg'],
- 'umwelt/chain':['Wie viel tragen Anbau, Transport und Küche bei? Wähle eine Umweltwirkung für die Ernährung in Deutschland einschließlich der Getränke.','klimabeleg'],
+ 'umwelt/chain':['Vergleiche die Schritte bis zum Verzehr in Frankreich. Unten folgt die Jahresbilanz für Deutschland.','klimabeleg'],
  'umwelt/kalender':['Heimisches Gemüse gibt es auch außerhalb der Erntezeit, etwa aus dem Lager. Wähle einen Monat. Der Kalender berücksichtigt auch geschützten Anbau.','klimabeleg'],
  'umwelt/tabelle':['ifeu · Deutschland bis zur Kasse. A und B zeigen deine Mengen, die übrigen Zeilen Beispielportionen.','klimabeleg'],
  gesellschaft:['Herkunft und Verarbeitung können in verschiedenen Ländern liegen. Wähle ein Produkt und schau nach, was über Arbeit und Tierhaltung bekannt ist und was offenbleibt.','sozialbeleg'],
@@ -685,14 +685,14 @@ function impactView(id,part){
   return A(dest,'<b>'+r.title+' →</b><small>'+r.desc+'</small>');
  }).join('');
  const sources=page.querySelector('.fxSources');
- sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Quellenabgleich am 19.12.2026</p>'+
+ sources.innerHTML='<h2>Quellen und Rechenweg</h2><p>Quellenabgleich am '+(part==='chain'?'28.12.2026':'19.12.2026')+'</p>'+
   A(chapter('quellen')+'/'+ref,'Quellen zu '+(ref==='preisbeleg'?'den Preisen':ref==='sozialbeleg'?'Arbeit und Tierwohl':'Klima und Anbau'))+
   A('quellen','Daten und Rechenwege');
  if(id==='umwelt'&&['ecoInputs','envAxis','tabelle'].includes(part)){
   sources.insertAdjacentHTML('beforeend','<p>ifeu, Deutschland 2019, bis zur Kasse. Wert je kg × Portionsgewicht in Gramm ÷ 1.000. Für das Klima werden kg CO₂e noch in g umgerechnet. Die Wasserwerte sind nach Knappheit gewichtet.</p>'+link(pdf(19),'ifeu 2020 · Tabelle 7')+A('atlas','Lebensmitteldaten'));
  }
  if(part==='envAxis')drawEco();
- if(part==='chain')sources.insertAdjacentHTML('beforeend',link(L.uba+'#page=112','UBA · Tabelle 22')+use('agL','ADEME · Linsen')+use('agT','ADEME · Tomaten'));
+ if(part==='chain')sources.insertAdjacentHTML('beforeend',link(L.uba+'#page=112','UBA · Tabelle 22')+link('https://www.data.gouv.fr/datasets/agribalyse-4','ADEME · AGRIBALYSE 4.0')+link('https://www.data.gouv.fr/datasets/agribalyse-synthese','ADEME · AGRIBALYSE 3.2'));
  if(part==='kalender')sources.insertAdjacentHTML('beforeend',use('month','NDR · Angebotsmonate'));
  if(id==='gesellschaft'&&!part)sources.insertAdjacentHTML('beforeend',use('saison','Destatis · Landwirtschaft')+use('nuss','Destatis · Haselnüsse')+use('eu','Eurostat · EU-SILC'));
  if(part==='budgetInputs')sources.insertAdjacentHTML('beforeend',A('preise','Einzelpreise und Packungsgrößen'));

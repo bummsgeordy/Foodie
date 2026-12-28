@@ -73,7 +73,7 @@ Ein GitHub-Konto ist dafür nicht nötig. Wenn im Browser HTML-Code oder die Dat
 - [Portionsvergleich](https://foodie.engert.me/vergleichen-portionen.html) · 56 Lebensmittel in neun Gruppen. Fleisch, Fisch, Tofu, Tempeh und Seitan starten mit je 120 g. Für [Nüsse und Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) gelten je 25 g, für [verzehrfertige Hülsenfrüchte](https://foodie.engert.me/vergleichen-portionen.html#huelsen) je 125 g. Die Menge ändert sich für die gesamte Gruppe. Spaltenköpfe sortieren, die Namen öffnen Details und Belege.
 - [Proteinvergleich](https://foodie.engert.me/vergleichen-protein.html) · Wähle drei Zutaten und ein Proteinziel. Die y-Achsen umfassen die eingeblendeten Linien bis zum rechten Rand. Verschiebe die Markierung in einer Grafik oder verwende den Regler. Ein Klick auf das Symbol neben einer Zutat blendet ihre Linie aus. Der Automatikmodus richtet die x-Achse am Ziel aus. Feste Bereiche bis 30, 60 und 140 g halten den Maßstab stabil.
 
-**Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Der Gesamtwert für die Umwelt im Portionsvergleich stammt aus ADEME, AGRIBALYSE® 3.2 (2024). Die Einzelwirkungen lassen sich getrennt ansehen. Auch der Vergleich von Gouda und Hummus verwendet für beide Beläge AGRIBALYSE. Die Klimawerte des deutschen Modells stammen weiterhin von ifeu. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
+**Einordnung.** Der Aminosäurenscore beschreibt die Zusammensetzung. Er erfasst keine Verdaulichkeit. Die fünf Umweltwirkungen im Portionsvergleich stammen aus ADEME, AGRIBALYSE® 4.0 (Dezember 2026). Unter [Vom Acker bis zur Küche](https://foodie.engert.me/umwelt.html#chain) kannst du 16 einzelne Wirkungen über sechs Schritte verfolgen und bei gleicher Portion den Vergleich zu 3.2 (2024) einblenden. Auch der Vergleich von Gouda und Hummus verwendet für beide Beläge AGRIBALYSE. Die Klimawerte des deutschen Modells stammen weiterhin von ifeu. [Rechenwege](METHODIK.md#portionsvergleich) · [Einzelbelege](QUELLEN.md#portionsvergleich)
 
 ## Preise vergleichen
 
@@ -153,7 +153,7 @@ Das [Umweltmodul von Materia](src/materia/DATEN.md) ordnet die für Foodie freig
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.8.3](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 87 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 89 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.9.0](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 87 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 89 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 

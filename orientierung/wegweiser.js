@@ -201,7 +201,7 @@ function basics(){
  for(const button of $('makrobild').querySelectorAll('button'))button.onclick=()=>renderEnergy(button.dataset.basis);
  renderEnergy('energy');
  $('pastaWasser').innerHTML='<h3>Welche Einlage kommt in die Spaghetti Bolognese?</h3>'+bars(dishes.bolognese,null,['c','water'],true)+'<figcaption>Pro Portion werden 110 g rohes Rinderhack mit 45 g trockenem Sojagranulat verglichen. Nur die beiden Einlagen zählen. Modell für Deutschland, ifeu.</figcaption>';
- $('belagbild').innerHTML='<h3>Wie unterscheiden sich zwei Brotbeläge?</h3>'+bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
+ $('belagbild').innerHTML='<h3>Wie unterscheiden sich zwei Brotbeläge?</h3>'+bars(dishes.brot,null,['c','water'],true)+'<figcaption>Je 30 g Belag. Ein längerer Balken bedeutet innerhalb einer Zeile eine höhere Belastung. Beide Werte stammen aus dem französischen Modell AGRIBALYSE 4.0. <a class="cite" href="#quellen/wasserbeleg">[10]</a></figcaption>';
 }
 let selected,ratio;
 $('showAmounts').onclick=()=>{
@@ -258,7 +258,7 @@ function cook(id,level){
  $('recipeName').textContent=d.title;
  $('recipeLead').textContent=d.lead;
  $('chart').innerHTML=bars(d,t);
- $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Für die Brust gilt der Durchschnitt für Hähnchen als Näherung. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse geschätzt · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
+ $('caption').innerHTML=(id==='curry'?'Je 120 g Hähnchen oder Tofu. Im Rezeptvergleich sind es 150 g Hähnchen oder 160 g Tofu. Für die Brust gilt der Durchschnitt für Hähnchen als Näherung. ':id==='brot'?'Je 30 g Belag. ':'110 g Hack oder 45 g trockenes Sojagranulat. ')+'Nur die getauschten Zutaten. Länger bedeutet innerhalb einer Zeile mehr. <a class="cite" href="#quellen/rezeptdaten">[11]</a> '+(id==='brot'?'AGRIBALYSE 4.0 · Frankreich. Liter-Äquivalente berücksichtigen die Wasserknappheit am Anbauort. <a class="cite" href="#quellen/wasserbeleg">[10]</a>':'Klima bis zur Kasse geschätzt · ifeu, Deutschland. <a class="cite" href="#quellen/klimabeleg">[9]</a>');
  $('effect').textContent=t?d.effect:'Du siehst die Ausgangsportion. Wähle „Hälfte tauschen“ oder „Ganz tauschen“, um die Zutaten und Kosten zu ändern.';
  $('care').textContent=(id!=='brot'&&t<1?'Fleisch getrennt vorbereiten und überall mindestens zwei Minuten auf mindestens 70 °C erhitzen. ':'')+(id==='curry'?'Reisreste möglichst innerhalb einer Stunde abkühlen und gekühlt innerhalb von 24 Stunden verbrauchen.':'');
  $('moreMeals').innerHTML='<a>Anteil selbst einstellen</a><a>'+(id==='brot'?'Gouda und Hummus vergleichen':'Varianten und Einkaufsliste vergleichen')+'</a>';
@@ -771,6 +771,7 @@ window.foodReading=hash=>{
  if(id==='preise')state.limit=priceLimit;
  if(id==='abnehmen')state.weight=weightPage.snapshot();
  if(id==='umwelt')state.point=selectedE;
+ if(id==='umwelt'&&part==='chain')state.agri=window.agriSnapshot?.();
  if(id==='einstieg'&&part==='ausprobieren')state.quick={quickIndex,quickRatio};
  if(id==='ersatz'||id==='beratung')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
  if(root.id===id&&!['visualisierungen','kochbuch','etikett'].includes(id)){

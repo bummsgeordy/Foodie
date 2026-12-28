@@ -85,6 +85,7 @@ function shareURL(){
  const view=urlOf(foodLocation.hash);
  const transfer=window.foodTransfer?.();
  if(transfer)setViewParam(view,transfer.key,transfer.values.join(','));
+ if(foodLocation.hash==='#umwelt/chain')for(const [k,v] of Object.entries(window.frSelection?.()||{}))setViewParam(view,k,v);
  const origin=topicOrigin();
  if(presetOrigin(foodLocation.hash,origin))setViewParam(view,'von',origin);
  const params=viewParams();

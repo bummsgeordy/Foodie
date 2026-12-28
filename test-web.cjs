@@ -1315,11 +1315,11 @@ for(const btn of $('mealChoices').children){
   const selected=$('quickVisual').querySelector('.swapHeader .chosen').textContent;
   assert.equal(selected,level===$('quickLevels').lastElementChild?'Ganz':'Hälfte');
   if(btn.dataset.choice==='1'){
-   assert.match($('quickMetrics').textContent,selected==='Ganz'?/0,16 kg CO₂e weniger/:/0,08 kg CO₂e weniger/);
-   assert.match($('quickMetrics').textContent,/Gouda 6,37.*Hummus 1,11/);
+   assert.match($('quickMetrics').textContent,selected==='Ganz'?/0,13 kg CO₂e weniger/:/0,06 kg CO₂e weniger/);
+   assert.match($('quickMetrics').textContent,/Gouda 5,46.*Hummus 1,27/);
    assert.equal($('quickMetrics').querySelectorAll('a[href*="agribalyse.ademe.fr/app/aliments/"]').length,2);
-   assert(Math.abs(full-100*1.11/6.37)<.001);
-   assert(Math.abs(bars('water')[0]-100*.861/1.27)<.001);
+   assert(Math.abs(full-100*1.2713502/5.4605149)<.001);
+   assert(Math.abs(bars('water')[0]-100*.62078869/3.1747106)<.001);
    assert(bars('ca')[2]<bars('ca')[0]);
   }else assert.deepEqual(bars('water'),[]);
   if(btn.dataset.choice==='3')assert(bars('ca')[2]>bars('ca')[0]&&bars('p')[2]<bars('p')[0]);
@@ -1395,7 +1395,7 @@ for(let i=0;i<4;i++)for(let j=0;j<=100;j+=5){
  }
 }
 input('fxRecipe',1);input('fxBlend',50);input('fxOften',2);
-assert.match($('fxMix').textContent,/0,24 kg CO₂e weniger/);
+assert.match($('fxMix').textContent,/0,19 kg CO₂e weniger/);
 go(paths.tausch,'tausch');
 // Beispiele starten offen und die Eingaben bleiben davon unabhängig.
 for(const key of ['aa','swap','eco']){
@@ -1410,17 +1410,17 @@ assert.match($('swapBrief').textContent,/unter 1 Cent/);
 for(const [j,id] of [38277,43318].entries())$('swapSel'+j).value=id;
 $('swapM0').value=$('swapM1').value=30;
 input('freq',1);
-assert.match($('swapResult').textContent,/8,2 kg CO₂e weniger.*AGRIBALYSE/s);
+assert.match($('swapResult').textContent,/6,5 kg CO₂e weniger.*AGRIBALYSE 4.0/s);
 const perSwap=$('swapBrief').textContent;
-assert.match(perSwap,/157,8 g CO₂e weniger/);
-assert.match($('swapMore').textContent,/Wasserknappheit.*25,8.*38,1.*12,3/s);
+assert.match(perSwap,/125,7 g CO₂e weniger/);
+assert.match($('swapMore').textContent,/Wasserknappheit.*18,6.*95,2.*76,6/s);
 assert.equal($('swapBrief').querySelectorAll('dd').length,3);
 input('freq',3);assert.match($('swapResult').textContent,/156 Wechsel/);
 input('freq','');assert.match($('swapResult').textContent,/1 bis 21/);
 assert.equal($('swapBrief').textContent,perSwap);
 input('freq',1);
 $('turnSwap').click();
-assert.match($('swapResult').textContent,/8,2 kg CO₂e mehr.*AGRIBALYSE/s);
+assert.match($('swapResult').textContent,/6,5 kg CO₂e mehr.*AGRIBALYSE 4.0/s);
 go(paths.ersatz,'ersatz');assert.equal($('fxReplace').value,'2');
 for(let i=0;i<9;i++){input('fxReplace',i);check('fxNutrients');assert.equal($('exchangeLabel').textContent,$('fxReplace').selectedOptions[0].textContent)}
 go(paths.tage,'tage');for(let i=0;i<8;i++)for(let j=0;j<8;j++){input('fxDay0',i);input('fxDay1',j);check('fxDays')}
@@ -1445,17 +1445,59 @@ go(paths.visualisierungen+'#belag','visualisierungen');
 assert.deepEqual(breadChoices(),['38618','1','30','mass']);
 for(const fragment of ['fxCurve','blutdruck','prCalories','heat','plotAxis','pfFrom'])assert.equal($(fragment),null,'Sprung ins Ergebnis bei #'+fragment);
 go(paths.umwelt+'#chain','umwelt');
-assert.match($('frChart').textContent,/28,8 % des Umweltgesamtwerts.*42,6 %/s);
-const checkPhases=()=>{
- const parts=[...$('frChart').querySelectorAll('.stack i')].map(e=>parseFloat(e.style.width));
- assert(Math.abs(parts.reduce((s,n)=>s+n,0)-100)<.001, "Rundung der CSS-Breiten auf sechs signifikante Stellen");
- return parts;
-};
-assert(Math.abs(checkPhases()[1]-28.8)<.06);
-$('frImpact').value='climate';$('frImpact').onchange();checkPhases();
-assert.match($('frChart').textContent,/42,6 % der Treibhausgase.*28,8 %/s);
-$('frCase').value='1';$('frCase').onchange();checkPhases();
-assert.match($('frChart').textContent,/23,6 % der Treibhausgase.*11,4 %/s);
+{
+ const result=()=>$('frChart').textContent;
+ const choose=s=>$('frExplorer').querySelector(s).click();
+ const amounts=()=>[...$('frChart').querySelectorAll('.frTotals strong')].map(e=>e.textContent);
+ const lines=()=>$('frChart').querySelectorAll('.frLine').length;
+ assert.match(result(),/Tomaten.*150 g.*339 g CO₂e.*82,5 %.*13,0 %/s);
+ assert.equal(lines(),6);
+ assert.equal($('frExplorer').querySelectorAll('[data-fr-key]').length,16);
+ $('frCompare').click();
+ assert.deepEqual(amounts(),['≈ 339 g CO₂e','≈ 113 g CO₂e']);
+ assert.match(result(),/4.0 abzüglich 3.2.*keine gemessene Veränderung/);
+ assert.equal(lines(),12);
+ choose('[data-fr-food="agb-20587"]');
+ assert.match(result(),/Grüne Linsen.*91 g CO₂e.*15,6 %/s);
+ input('frGrams',300);
+ assert.equal(amounts()[0],'≈ 182 g CO₂e');
+ for(const g of ['','0','-1','1.8','5001']){
+  input('frGrams',g);
+  assert($('frError').textContent);
+  assert.equal(lines(),0);
+ }
+ choose('[data-fr-g="150"]');
+ choose('[data-fr-food="37935"]'); choose('[data-fr-key="land"]');
+ assert.match(result(),/Bodenpunkte.*Nulllinie/s);
+ assert.equal($('frChart').querySelectorAll('.frPct').length,0);
+ assert.equal($('frChart').querySelectorAll('.frBar i').length,12);
+ choose('[data-fr-food="38596"]');
+ assert.match(result(),/Laktosespaltung.*ungekühlt.*gekühlt/);
+ $('frAll').click();
+ const choices=[...$('frHits').querySelectorAll('button')].map(b=>b.dataset.frFood);
+ assert.equal(choices.length,52);
+ for(const id of ['38285','46106','38240','38681','38683'])assert(!choices.includes(id));
+ input('frFind','Schafmilch');
+ assert.equal($('frHits').childElementCount,1);
+ choose('#frHits button');
+ assert.match(result(),/Feta aus Schafmilch.*Milchart/s);
+ assert($('frHits').hidden);
+ for(const btn of $('frExplorer').querySelectorAll('[data-fr-key]')){
+  btn.click();
+  assert.equal(lines(),12);
+  assert.doesNotMatch(result()+$('frMethod').textContent,/NaN|undefined|Infinity|µPt|EF-Gesamtwert/);
+ }
+ choose('[data-fr-key="carbon"]');
+ choose('[data-fr-food="38205"]');
+ choose('[data-fr-key="water"]');
+ input('frFind','Haferdrink');
+ choose('#frHits button');
+ assert.match(result(),/In 3.2 ergeben.*Ursache der Abweichung ist offen/);
+ choose('[data-fr-key="carbon"]');
+ choose('[data-fr-food="38205"]');
+ $('frCompare').click();
+ assert.equal(lines(),6);
+}
 // Jedes Umweltwerkzeug startet mit eigener Überschrift und direktem Quellenweg.
 for(const [part,control] of [['ecoInputs','ecoM0'],['envAxis','ecoAxis'],['chain','chainPick'],['kalender','month'],['tabelle','envTable']]){
  go(paths.umwelt+'#'+part,'umwelt');
@@ -1523,7 +1565,7 @@ const readings=()=>[...guide.querySelectorAll('#chart .eco td .reading')].map(e=
 const show=guide.getElementById('showAmounts');
 assert.equal(show.getAttribute('aria-pressed'),'false');
 show.click();
-assert.deepEqual(readings(),['191,1','112,2','33,3','25,8','32','38,1']);
+assert.deepEqual(readings(),['163,8','101','38,1','18,6','56,9','95,2']);
 assert(guide.getElementById('swapFigure').classList.contains('withNumbers'));
 show.click();
 go(paths.bedarf,'bedarf');
@@ -2044,7 +2086,9 @@ firstVisit.close();
  by('detail').showModal??=function(){this.open=true};
  by('detail').close??=function(){this.open=false};
  one('#vxResult [data-vfood="40199"]').click();
- assert.match(one('#detail .detailClimate').textContent,/100 g.*AGRIBALYSE.*182,0 g CO₂e.*ifeu.*≈ 250 g CO₂e/s);
+ assert.match(one('#detail .detailClimate').textContent,/100 g.*AGRIBALYSE 4.0.*182,5 g CO₂e.*ifeu.*≈ 250 g CO₂e/s);
+ const deep=new URL(one('#detail [data-fr-jump]').href);
+ assert.match(deep.hash,/chain;modell=40199&gramm=100&wirkung=carbon/);
  one('#content [data-close]').click();
  assert.equal(one('#vxFilters [data-v=m]').value,'100');
  by('vxContinue').click();

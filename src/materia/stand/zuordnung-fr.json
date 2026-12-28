@@ -1,0 +1,535 @@
+{
+  "version": "2026-12-28.1",
+  "examples": [
+    {
+      "agb": "20587",
+      "ciqual": "20587",
+      "name": "Grüne Linsen, gekocht"
+    }
+  ],
+  "links": [
+    {
+      "food": 1,
+      "bls": null,
+      "agb": "20912",
+      "ciqual": "20912",
+      "name": "Räuchertofu aus der Pfanne",
+      "short": "Räuchertofu",
+      "status": "example",
+      "decision": 12,
+      "note": "Allgemeines Modell für Räuchertofu. Es beschreibt keine bestimmte Marke.",
+      "identity": "Taifun Räuchertofu Klassik"
+    },
+    {
+      "food": 6,
+      "bls": null,
+      "agb": "20917",
+      "ciqual": "20917",
+      "name": "Tempeh",
+      "short": "Tempeh",
+      "status": "model",
+      "note": "Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell",
+      "identity": "Tempeh"
+    },
+    {
+      "food": 37919,
+      "bls": "C352000",
+      "agb": "9100",
+      "ciqual": "9100",
+      "name": "Reis, weiß, trocken",
+      "short": "Weißer Reis",
+      "status": "model"
+    },
+    {
+      "food": 37922,
+      "bls": "E510000",
+      "agb": "9870",
+      "ciqual": "9870",
+      "name": "Vollkornnudeln, trocken",
+      "short": "Vollkornnudeln",
+      "status": "model"
+    },
+    {
+      "food": 37929,
+      "bls": "G543100",
+      "agb": "20087",
+      "ciqual": "20087",
+      "name": "Paprika, rot",
+      "short": "Rote Paprika",
+      "status": "model"
+    },
+    {
+      "food": 37935,
+      "bls": "H861000",
+      "agb": "20904",
+      "ciqual": "20904",
+      "name": "Tofu natur",
+      "short": "Tofu natur",
+      "status": "model"
+    },
+    {
+      "food": 38002,
+      "bls": "M012200",
+      "agb": "12061",
+      "ciqual": "12061",
+      "name": "Feta aus Schafmilch",
+      "short": "Feta",
+      "status": "example",
+      "decision": 1,
+      "note": "Der deutsche Eintrag legt die Milchart nicht fest."
+    },
+    {
+      "food": 38136,
+      "bls": "C660000",
+      "agb": "18905",
+      "ciqual": "18905",
+      "name": "Haferdrink natur",
+      "short": "Haferdrink",
+      "status": "example",
+      "decision": 2,
+      "note": "Das Modell bildet die ungesüßte Rezeptur nicht gesondert ab."
+    },
+    {
+      "food": 38141,
+      "bls": "E111100",
+      "agb": "22000",
+      "ciqual": "22000",
+      "name": "Hühnerei, roh",
+      "short": "Ei ohne Schale",
+      "status": "model"
+    },
+    {
+      "food": 38192,
+      "bls": "G312100",
+      "agb": "20057",
+      "ciqual": "20057",
+      "name": "Brokkoli",
+      "short": "Brokkoli",
+      "status": "model"
+    },
+    {
+      "food": 38203,
+      "bls": "G520100",
+      "agb": "20019",
+      "ciqual": "20019",
+      "name": "Gurke",
+      "short": "Gurke",
+      "status": "model"
+    },
+    {
+      "food": 38205,
+      "bls": "G561100",
+      "agb": "20047_1",
+      "ciqual": "20047",
+      "name": "Tomaten",
+      "short": "Tomaten",
+      "status": "model"
+    },
+    {
+      "food": 38211,
+      "bls": "G620100",
+      "agb": "20009",
+      "ciqual": "20009",
+      "name": "Möhren",
+      "short": "Möhren",
+      "status": "model"
+    },
+    {
+      "food": 38221,
+      "bls": "H130100",
+      "agb": "15004",
+      "ciqual": "15004",
+      "name": "Haselnüsse",
+      "short": "Haselnüsse",
+      "status": "model"
+    },
+    {
+      "food": 38232,
+      "bls": "H430100",
+      "agb": "15011",
+      "ciqual": "15011",
+      "name": "Sonnenblumenkerne",
+      "short": "Sonnenblumenkerne",
+      "status": "model"
+    },
+    {
+      "food": 38240,
+      "bls": "H844000",
+      "agb": "19693",
+      "ciqual": "19693",
+      "name": "Sojadessert natur, gekühlt",
+      "short": "Sojajoghurt",
+      "status": "detail",
+      "decision": 14,
+      "note": "Fermentation und ungesüßte Rezeptur sind offen."
+    },
+    {
+      "food": 38263,
+      "bls": "M111300",
+      "agb": "19024",
+      "ciqual": "19024",
+      "name": "Vollmilch, 3,5 %",
+      "short": "Vollmilch",
+      "status": "model"
+    },
+    {
+      "food": 38277,
+      "bls": "M402600",
+      "agb": "12736",
+      "ciqual": "12736",
+      "name": "Gouda, 48 % i. Tr.",
+      "short": "Gouda",
+      "status": "model"
+    },
+    {
+      "food": 38285,
+      "bls": "M713100",
+      "agb": "19644",
+      "ciqual": "19644",
+      "name": "Fromage blanc, fettfrei",
+      "short": "Magerquark",
+      "status": "detail",
+      "decision": 7,
+      "note": "Herstellung und Eiweißkonzentration können von deutschem Magerquark abweichen."
+    },
+    {
+      "food": 38433,
+      "bls": "G211100",
+      "agb": "20059",
+      "ciqual": "20059",
+      "name": "Spinat",
+      "short": "Spinat",
+      "status": "model"
+    },
+    {
+      "food": 38435,
+      "bls": "H120100",
+      "agb": "15005",
+      "ciqual": "15005",
+      "name": "Walnusskerne",
+      "short": "Walnüsse",
+      "status": "model"
+    },
+    {
+      "food": 38437,
+      "bls": "H110600",
+      "agb": "15037",
+      "ciqual": "15037",
+      "name": "Erdnüsse, geröstet",
+      "short": "Erdnüsse",
+      "status": "model"
+    },
+    {
+      "food": 38440,
+      "bls": "T410100",
+      "agb": "26036",
+      "ciqual": "26036",
+      "name": "Zuchtlachs, roh",
+      "short": "Lachs",
+      "status": "example",
+      "decision": 5,
+      "note": "Das Beispiel gilt nur für Zuchtlachs."
+    },
+    {
+      "food": 38529,
+      "bls": "G103100",
+      "agb": "20200",
+      "ciqual": "20200",
+      "name": "Eisbergsalat",
+      "short": "Eisbergsalat",
+      "status": "model"
+    },
+    {
+      "food": 38557,
+      "bls": "G760200",
+      "agb": "20084",
+      "ciqual": "20084",
+      "name": "Erbsen, tiefgekühlt",
+      "short": "Erbsen · TK",
+      "status": "model"
+    },
+    {
+      "food": 38559,
+      "bls": "H110800",
+      "agb": "15202",
+      "ciqual": "15202",
+      "name": "Erdnussmus",
+      "short": "Erdnussmus",
+      "status": "model",
+      "note": "Erdnusspaste oder -butter"
+    },
+    {
+      "food": 38563,
+      "bls": "H210100",
+      "agb": "15000",
+      "ciqual": "15000",
+      "name": "Mandeln",
+      "short": "Mandeln",
+      "status": "model"
+    },
+    {
+      "food": 38565,
+      "bls": "H250100",
+      "agb": "15044",
+      "ciqual": "15044",
+      "name": "Pistazien, geröstet",
+      "short": "Pistazien",
+      "status": "example",
+      "decision": 8,
+      "note": "Das Modell setzt geröstete Kerne voraus."
+    },
+    {
+      "food": 38570,
+      "bls": "H750100",
+      "agb": "20518",
+      "ciqual": "20518",
+      "name": "Ackerbohnen, trocken",
+      "short": "Ackerbohnen",
+      "status": "model"
+    },
+    {
+      "food": 38571,
+      "bls": "H742100",
+      "agb": "20525",
+      "ciqual": "20525",
+      "name": "Kidneybohnen, trocken",
+      "short": "Kidneybohnen",
+      "status": "model"
+    },
+    {
+      "food": 38575,
+      "bls": "H725100",
+      "agb": "20504",
+      "ciqual": "20504",
+      "name": "Linsen, trocken",
+      "short": "Linsen",
+      "status": "model"
+    },
+    {
+      "food": 38576,
+      "bls": "G760400",
+      "agb": "20515",
+      "ciqual": "20515",
+      "name": "Schälerbsen, trocken",
+      "short": "Erbsen",
+      "status": "example",
+      "decision": 15,
+      "note": "Das Modell gilt für geschälte Erbsen."
+    },
+    {
+      "food": 38579,
+      "bls": "G770400",
+      "agb": "20516",
+      "ciqual": "20516",
+      "name": "Kichererbsen, trocken",
+      "short": "Kichererbsen",
+      "status": "model"
+    },
+    {
+      "food": 38581,
+      "bls": "H841100",
+      "agb": "18900",
+      "ciqual": "18900",
+      "name": "Sojadrink natur",
+      "short": "Sojadrink",
+      "status": "example",
+      "decision": 16,
+      "note": "Das Modell bildet die ungesüßte Rezeptur nicht gesondert ab."
+    },
+    {
+      "food": 38596,
+      "bls": "M114300",
+      "agb": "19024",
+      "ciqual": "19024",
+      "name": "Vollmilch, pasteurisiert",
+      "short": "Milch · laktosefrei",
+      "status": "example",
+      "decision": 13,
+      "note": "Die Laktosespaltung ist nicht getrennt erfasst. Beide Milchvarianten teilen ein Modell."
+    },
+    {
+      "food": 38605,
+      "bls": "M148300",
+      "agb": "19593",
+      "ciqual": "19593",
+      "name": "Naturjoghurt",
+      "short": "Naturjoghurt",
+      "status": "example",
+      "decision": 3,
+      "note": "Ein möglicher Mehraufwand für Magermilchpulver ist nicht getrennt erfasst."
+    },
+    {
+      "food": 38606,
+      "bls": "M1E3300",
+      "agb": "19593",
+      "ciqual": "19593",
+      "name": "Naturjoghurt",
+      "short": "Joghurt · laktosefrei",
+      "status": "example",
+      "decision": 4,
+      "note": "Die Laktosespaltung ist nicht getrennt erfasst. Beide Joghurts teilen ein Modell."
+    },
+    {
+      "food": 38618,
+      "bls": "M303700",
+      "agb": "12726",
+      "ciqual": "12726",
+      "name": "Cheddar, mind. 50 % i. Tr.",
+      "short": "Cheddar",
+      "status": "model"
+    },
+    {
+      "food": 38825,
+      "bls": "U511100",
+      "agb": "28204",
+      "ciqual": "28204",
+      "name": "Schweinefilet, Medaillon, roh",
+      "short": "Schweinefilet",
+      "status": "model"
+    },
+    {
+      "food": 38867,
+      "bls": "V416100",
+      "agb": "36017",
+      "ciqual": "36017",
+      "name": "Hähnchenbrustfilet, roh",
+      "short": "Hähnchenbrust",
+      "status": "model"
+    },
+    {
+      "food": 38903,
+      "bls": "W424000",
+      "agb": "28900",
+      "ciqual": "28900",
+      "name": "Kochschinken",
+      "short": "Kochschinken",
+      "status": "model"
+    },
+    {
+      "food": 38917,
+      "bls": "C119100",
+      "agb": "9690",
+      "ciqual": "9690",
+      "name": "Bulgur, trocken",
+      "short": "Bulgur",
+      "status": "model"
+    },
+    {
+      "food": 38969,
+      "bls": "H841400",
+      "agb": "18901",
+      "ciqual": "18901",
+      "name": "Sojadrink mit Calcium",
+      "short": "Soja · angereichert",
+      "status": "example",
+      "decision": 11,
+      "note": "Vitaminzusätze und die ungesüßte Rezeptur sind nicht gesondert abgebildet."
+    },
+    {
+      "food": 39114,
+      "bls": "V486100",
+      "agb": "36304",
+      "ciqual": "36304",
+      "name": "Putenbrust ohne Haut, roh",
+      "short": "Putenbrust",
+      "status": "model",
+      "note": "Putenschnitzel"
+    },
+    {
+      "food": 39213,
+      "bls": "U131100",
+      "agb": "6111",
+      "ciqual": "6111",
+      "name": "Rückensteak, roh",
+      "short": "Rindersteak",
+      "status": "example",
+      "decision": 10,
+      "note": "Das Modell verwendet den französischen Zuschnitt Faux-filet."
+    },
+    {
+      "food": 40096,
+      "bls": "H742132",
+      "agb": "20503",
+      "ciqual": "20503",
+      "name": "Kidneybohnen, gekocht",
+      "short": "Kidneybohnen",
+      "status": "model"
+    },
+    {
+      "food": 40199,
+      "bls": "C558000",
+      "agb": "25598",
+      "ciqual": "25598",
+      "name": "Seitan",
+      "short": "Seitan",
+      "status": "model"
+    },
+    {
+      "food": 41008,
+      "bls": "H730032",
+      "agb": "20589",
+      "ciqual": "20589",
+      "name": "Rote Linsen, gekocht",
+      "short": "Rote Linsen",
+      "status": "model"
+    },
+    {
+      "food": 41981,
+      "bls": "U010100",
+      "agb": "6254",
+      "ciqual": "6254",
+      "name": "Rinderhack mit 15 % Fett, roh",
+      "short": "Rinderhack",
+      "status": "example",
+      "decision": 9,
+      "note": "Das Nährwertprofil enthält rund 16 % Fett. Das Umweltmodell mit 15 % ist eine Näherung."
+    },
+    {
+      "food": 42409,
+      "bls": "G770432",
+      "agb": "20507",
+      "ciqual": "20507",
+      "name": "Kichererbsen, gekocht",
+      "short": "Kichererbsen",
+      "status": "model"
+    },
+    {
+      "food": 43318,
+      "bls": "H960000",
+      "agb": "25621",
+      "ciqual": "25621",
+      "name": "Hummus",
+      "short": "Hummus",
+      "status": "model"
+    },
+    {
+      "food": 45370,
+      "bls": "H742902",
+      "agb": "20524",
+      "ciqual": "20524",
+      "name": "Kidneybohnen, Dose",
+      "short": "Kidneybohnen · Dose",
+      "status": "model"
+    },
+    {
+      "food": 45895,
+      "bls": "H720902",
+      "agb": "20532",
+      "ciqual": "20532",
+      "name": "Kichererbsen, Dose",
+      "short": "Kichererbsen · Dose",
+      "status": "model"
+    },
+    {
+      "food": 46106,
+      "bls": "H730902",
+      "agb": "20510",
+      "ciqual": "20510",
+      "name": "Dosenlinsen, gewürzt und erwärmt",
+      "short": "Linsen · Dose",
+      "status": "detail",
+      "decision": 6,
+      "note": "Die Modelllinsen sind gewürzt, abgetropft und in der Mikrowelle erwärmt. Das lässt sich nicht auf jede Dose übertragen."
+    }
+  ]
+}

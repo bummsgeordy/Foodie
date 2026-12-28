@@ -56,7 +56,7 @@ Geprüft am 16. Dezember 2026. Bei einer Aktualisierung der DGE-Empfehlungen ode
 
 - **Gesundheit.** Die [DGE zu pflanzenbasierter Ernährung, S. 3](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-pflanzenbasierte_Ernaehrung-2023.pdf#page=3) fasst Beobachtungen zu Herz-Kreislauf-Erkrankungen und Typ-2-Diabetes zusammen. Die [Metaanalyse zu Typ-2-Diabetes von 2025](https://pubmed.ncbi.nlm.nih.gov/40789787/) unterscheidet nach der Qualität der pflanzlichen Auswahl. Diese Befunde beziehen sich auf Ernährungsweisen. Eine konkrete Risikoreduktion für ein Rezept lässt sich daraus nicht ableiten.
 - **Umwelt.** [Scarborough und Team, 2023](https://pubmed.ncbi.nlm.nih.gov/37474804/) verknüpfen britische Ernährungsdaten mit Ökobilanzen. [Harris und Team, 2020](https://pubmed.ncbi.nlm.nih.gov/31756252/) vergleichen gesündere mit üblichen Ernährungsweisen. Beim Regenwasser ergab sich ein niedrigerer Fußabdruck, beim Oberflächen- und Grundwasser kein eindeutiger Unterschied. Der Vergleich gilt für Ernährungsmuster und lässt sich nicht pauschal auf jeden Austausch übertragen.
-- **Brotbelag.** In der [Originaltabelle der ADEME](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/raw) wurden [Gouda, 12736](https://agribalyse.ademe.fr/app/aliments/12736) und [Hummus, 25621](https://agribalyse.ademe.fr/app/aliments/25621) gegen die vorhandenen AGRIBALYSE-3.2-Profile geprüft. Für Gouda und Hummus gelten 6,37 und 1,11 kg CO₂e/kg sowie 0,861 und 1,27 m³ depriv./kg. Die Werte beschreiben französische Durchschnittsprodukte. Rezepturen, Herkunft und Wasserknappheit am Anbauort können abweichen.
+- **Brotbelag.** Die [ADEME-Tabelle 4.0](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-4-synthese/raw) ergibt für [Gouda 12736](https://agribalyse.ademe.fr/app/aliments/12736) und [Hummus 25621](https://agribalyse.ademe.fr/app/aliments/25621) je 30 g rund 164 bzw. 38 g CO₂e. Der knappheitsgewichtete Wasserindikator liegt bei rund 19 bzw. 95 Liter-Äquivalenten. Die Rezeptur und der Anbauort deines Produkts können abweichen.
 
 ## Welche Quelle beantwortet welche Frage?
 
@@ -89,7 +89,7 @@ Die 97 BLS-Zeilen verweisen mit Identifikator und Code auf die jeweilige BLS-Var
 
 ### Umwelt und Lieferketten
 
-**Fachlicher Abgleich am 19. Dezember 2026.** Für alle 54 zugeordneten Lebensmittel stimmen Datenqualität, EF-Gesamtwert, Klima, Wasser, fossile Energie und Süßwassereutrophierung mit der [AGRIBALYSE-3.2-Originaltabelle (CSV)](https://data.ademe.fr/data-fair/api/v1/datasets/agribalyse-31-synthese/raw) überein. Für Skyr und körnigen Frischkäse bleibt die Zuordnung offen. Die [Definition der Datenqualität](https://doc.agribalyse.fr/documentation/nous-contactez/foire-aux-questions) bezieht sich auf den Datensatz. Wie gut er zur konkreten Ware passt, ist gesondert zu beurteilen.
+**Fachlicher Abgleich am 28. Dezember 2026.** Die [Umweltzuordnungen](#portionsvergleich) unterscheiden reguläre Modelle, erkennbare Beispiele, reine Detailhinweise und fehlende Zuordnungen. Der [Data Quality Ratio](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) bewertet die Datengrundlage. Ob sie zur konkreten Ware passt, beurteile ich separat.
 
 Die [EFSA zu Milchkühen](https://www.efsa.europa.eu/de/plain-language-summary/welfare-dairy-cows) unterscheidet Haltungsbedingungen von Merkmalen am Tier. [WBAE 2020](https://www.buel.bmel.de/index.php/buel/article/view/308), [WHO zu One Health](https://www.who.int/news-room/fact-sheets/detail/one-health) und [WHO zu Antibiotikaresistenzen](https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance) stützen die Einordnung. Angaben einzelner Unternehmen sind Selbstauskünfte. Bei einer neuen Modellversion, geänderten Produktangaben oder neuen amtlichen Erhebungen erneut prüfen.
 
@@ -97,7 +97,7 @@ Die [EFSA zu Milchkühen](https://www.efsa.europa.eu/de/plain-language-summary/w
 |---|---|
 | Deutsche Ernährungsbilanz | [UBA Texte 164/2026, Modellierung der ökologischen Effekte der überarbeiteten DGE-Ernährungsempfehlungen, Tab. 22](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf#page=112). Das Modell der derzeitigen Ernährung beruht auf unterschiedlichen Mehrjahresmitteln, überwiegend 2019–2022, siehe [Tab. 4](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf#page=67). Für Lebensmittel ohne Getränke bis einschließlich Handel entfallen laut S. 111 rund 71 % der Treibhausgasemissionen auf tierische Erzeugnisse. Die Berechnung der Anteile und die Abweichung vom Erklärungstext sind in der [Methodik](METHODIK.md) festgehalten. |
 | Kochen, Kühlung, Spülen und Einkaufsfahrt | [UBA, S. 115–116, Abb. 8](https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-11/164_2026_TEXTE.pdf#page=115). Angaben zur Konsumphase des Modells. Die Entwicklung einer individuellen Küche lässt sich daraus nicht ableiten. |
-| Transport und Verpackung im Beispiel | ADEME, [AGRIBALYSE 3.2 nach Phasen](https://data.ademe.fr/datasets/agribalyse-31-detail-par-etape), Spalten „Score unique EF“ und „Changement climatique“ für [rohe Tomaten, 20047_1](https://agribalyse.ademe.fr/app/aliments/20047_1) und [gekochte grüne Linsen, 20587](https://agribalyse.ademe.fr/app/aliments/20587). Phasenanteile am französischen Umweltgesamtwert und an den Treibhausgasen werden jeweils getrennt berechnet. Die französischen Modellwerte lassen sich nicht direkt auf den deutschen Einzelhandel übertragen. |
+| Sechs Schritte bis zum Verzehr | ADEME · [4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) und [3.2, 2024](https://www.data.gouv.fr/datasets/agribalyse-synthese). Die vier [Originaldateien mit Prüfsummen](src/materia/stand/agribalyse.json) enthalten Gesamtwerte und Phasen je kg. Zum Nachrechnen dienen [Tomaten](https://foodie.engert.me/umwelt.html#chain) und [gekochte grüne Linsen](https://foodie.engert.me/umwelt.html#chain;modell=agb-20587&wirkung=carbon&gramm=150&vergleich=1). |
 | Saisonkalender | [NDR, heimisches Angebot](https://www.ndr.de/ratgeber/verbraucher/Saisonkalender-fuer-heimisches-Gemuese-Obst-und-Salat,saisonkalender106.html) für Monatsintervalle, darunter Freiland, Lager und geschützter Anbau. [BZfE, Saisonkalender](https://www.bzfe.de/kueche-und-alltag/einkaufen/der-saisonkalender) und [Gemüse-Übersicht](https://www.bzfe.de/fileadmin/user_upload/Schule_und_Kita/Infografiken/Saisonkalender_Gemuese_Infografik_fuer_den_Unterricht_A4hoch.pdf) zur Vertiefung. Die drei Tomatenwerte basieren auf ifeu, Tab. 1. |
 | Abfälle | [Umweltbundesamt, Bezugsjahr 2024](https://www.umweltbundesamt.de/presse/pressemitteilungen/lebensmittelabfaelle-haushalte-warfen-2024-deutlich). 4,74 Mio. Tonnen bzw. 56,7 kg je Person in deutschen Privathaushalten. Die [EU-Statistik](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260929-1) umfasst essbare und nicht essbare Anteile. |
 | Bezahlbarkeit | [Eurostat, EU-SILC 2025, Veröffentlichung vom 7. Oktober 2026](https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261007-2). Selbstberichtete finanzielle Einschränkung bei einer Mahlzeit mit Fleisch, Fisch oder vegetarischer Entsprechung an jedem zweiten Tag. Die 8,5 % beziehen sich auf die EU-Bevölkerung. |
@@ -257,74 +257,78 @@ Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte 
 
 ## Portionsvergleich
 
-**Recherche und Zuordnung am 12. Dezember 2026.** [Interaktive Ansicht](https://foodie.engert.me/vergleichen-portionen.html) · [Berechnung](METHODIK.md#portionsvergleich) · [Maschinenlesbare Zuordnung](daten.csv)
+**Zuordnung geprüft am 28. Dezember 2026.** [Interaktive Ansicht](https://foodie.engert.me/vergleichen-portionen.html) · [Berechnung](METHODIK.md#portionsvergleich) · [Maschinenlesbare Zuordnung](daten.csv)
 
 - [DGE-Ernährungskreis, Tabelle der Orientierungswerte](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-ernaehrungskreis/) für Portionsbeispiele. Die gleiche Masse für austauschbare Hauptzutaten ist eine Annahme dieser Website.
 - [FAO 2013, Tabelle 5](https://www.fao.org/4/i3124e/i3124e.pdf#page=38) und die [BLS-Einzelbelege](LEBENSMITTEL.md) für das Aminosäuremuster. Der Lebensmittelvergleich nutzt für Tempeh das allgemeine Profil [USDA FoodData Central 174272](https://fdc.nal.usda.gov/download-datasets/) aus SR Legacy ([Tabelle](https://whatyoueat.io/foods/174272-tempeh)). Stand 13. Dezember 2026. Die 9 mg Natrium entsprechen rechnerisch 0,0225 g Salz. Nur die Ballaststoffe stammen aus dem separaten generischen Datensatz [Tempeh, nature · Schweizer Nährwertdatenbank BLV 7.1](https://webapp.prod.blv.foodcase-services.com/de/downloads/) mit geschätzten 6,2 g je 100 g (ID 14251). Die USDA-Kohlenhydrate enthalten Ballaststoffe. Aus unterschiedlichen Datensätzen wird hier keine Differenz für verwertbare Kohlenhydrate gebildet.
 - **Tempeh im Kochbuch.** Für Miso-Tempeh und glasierten Tempeh verwenden wir das vollständige [Schweizer Nährwertprofil 7.1](https://webapp.prod.blv.foodcase-services.com/de/downloads/) mit Angaben zu verfügbaren Kohlenhydraten. Im Tabellenblatt „Generische Lebensmittel“ ist „Tempeh, nature“ unter ID 14251 zu finden. Je 100 g sind 157 kcal, 17,6 g Eiweiß, 7,9 g verfügbare Kohlenhydrate, 4,7 g Fett und 28 mg Natrium angegeben. Das entspricht rechnerisch 0,07 g Salz. Die Nahrungsfasern sind im BLV als Schätzung mit Quelle 2277 (Anses, Ciqual 2020) gekennzeichnet. Die Angaben zum Gericht bleiben bei der Übernahme in die Tagesplanung erhalten. Abgleich am 27. Dezember 2026.
-- **ADEME, Daten AGRIBALYSE® v3.2, 2024.** [Datensatz](https://www.data.gouv.fr/datasets/agribalyse-synthese) · [Methodik der Lebenszyklusanalyse](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) · [Nutzungsbedingungen, Licence Ouverte](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). Verwendet wurden die aggregierten Ergebnisse aus der [archivierten CSV-Fassung von G. Peronato](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/environment.csv) mit [Importbeschreibung](https://github.com/gperonato/low-carbon-cooking/blob/07b8afe81b56f78c5593227aa43052c02d8b9c52/data/food/get_data.py). Die französischen Datensätze sind Lebensmittelmodelle. Zuordnung, Darstellung und Umrechnung auf Portionen durch Foodie. Das Onlineportal kann inzwischen neuere Ergebnisse ausliefern.
+- **Französische Umweltagentur ADEME · AGRIBALYSE®** · [4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) für die Rechner und [3.2, 2024](https://www.data.gouv.fr/datasets/agribalyse-synthese) für den direkten Rückblick. Die [Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage) gelten für die offenen Ergebnisdaten. Foodie verwendet einen Auszug, übersetzte Erläuterungen und Umrechnungen je Portion. Die [Methodik der Lebenszyklusanalyse](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) erläutert die 16 Einzelwirkungen.
 - **Visualisierung.** Ausgerichtete Balken mit gemeinsamer Basis je Messgröße nach [Cleveland & McGill 1984](https://doi.org/10.1080/01621459.1984.10478080). Die [ONS-Hinweise zu Achsen und Gittern](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) und [W3C zur Farbkodierung](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) begründen Nullpunkte, lesbare Teilstriche und zusätzliche Symbole. Zur Bedeutung der Gewichtung siehe [JRC, Composite Indicators Toolkit](https://knowledge-for-policy.ec.europa.eu/composite-indicators/toolkit_en/navigation-page/10-step-guide_en/step-6-weighting_en).
 
-Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Ab DQR 3 kennzeichnet die Oberfläche die höhere Unsicherheit mit †. Unterschiede der Umweltauswirkungen hängen auch von Zustand und modellierter Zubereitung ab.
+[Zuordnungsschlüssel](src/materia/stand/zuordnung-fr.json) · [Die 16 Entscheidungen mit Belegen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt.md)
 
-| Gruppe | Lebensmittel | Gramm | AGRIBALYSE | DQR | Hinweis |
+Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Der DQR (Data Quality Ratio) reicht von 1 bis 5. Kleinere Werte stehen für bessere Daten. Ab 3 weist Foodie vorsorglich auf erhöhte Unsicherheit hin. Bei „Nur im Detail“ bleibt das Zahlenfeld leer, weil der französische Eintrag ein anderes Produkt oder eine besondere Zubereitung abbildet. Für Skyr und körnigen Frischkäse bleibt die Zuordnung offen.
+
+<!-- materia-fr:start -->
+| Gruppe | Lebensmittel | Gramm | Modell 4.0 | DQR | Einordnung |
 |---|---|---:|---|---:|---|
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Tofu natur | 120 | [20904](https://agribalyse.ademe.fr/app/aliments/20904) | 2,04 |  |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Tempeh | 120 | [20917](https://agribalyse.ademe.fr/app/aliments/20917) | 2,78 | Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Seitan | 120 | [25598](https://agribalyse.ademe.fr/app/aliments/25598) | 2,17 |  |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Hähnchenbrust | 120 | [36017](https://agribalyse.ademe.fr/app/aliments/36017) | 2,09 |  |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Rinderhack | 120 | [6254](https://agribalyse.ademe.fr/app/aliments/6254) | 2,89 | Modell mit 15 % Fett |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Rindersteak | 120 | [6111](https://agribalyse.ademe.fr/app/aliments/6111) | 2,85 | Rücken, im Modell Roastbeef |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Lachs | 120 | [26036](https://agribalyse.ademe.fr/app/aliments/26036) | 2,52 | Zuchtlachs |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Putenbrust | 120 | [36304](https://agribalyse.ademe.fr/app/aliments/36304) | 2,13 | Putenschnitzel |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Schweinefilet | 120 | [28204](https://agribalyse.ademe.fr/app/aliments/28204) | 2,85 |  |
-| [Hauptzutaten](https://foodie.engert.me/vergleichen-portionen.html#haupt) | Ei ohne Schale | 120 | [22000](https://agribalyse.ademe.fr/app/aliments/22000) | 2,44 |  |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Cheddar | 30 | [12726](https://agribalyse.ademe.fr/app/aliments/12726) | 1,79 |  |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Gouda | 30 | [12736](https://agribalyse.ademe.fr/app/aliments/12736) | 2,21 |  |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Feta | 30 | [12061](https://agribalyse.ademe.fr/app/aliments/12061) | 2,38 | Schafmilch |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Kochschinken | 30 | [28900](https://agribalyse.ademe.fr/app/aliments/28900) | 2,97 |  |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Hummus | 30 | [25621](https://agribalyse.ademe.fr/app/aliments/25621) | 1,89 |  |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Erdnussmus | 30 | [15202](https://agribalyse.ademe.fr/app/aliments/15202) | 3,13 | Erdnusspaste oder -butter |
-| [Brotbelag](https://foodie.engert.me/vergleichen-portionen.html#brot) | Räuchertofu | 30 | [20912](https://agribalyse.ademe.fr/app/aliments/20912) | 2,01 | Räuchertofu allgemein, kein Markenprofil |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Rote Linsen | 125 | [20589](https://agribalyse.ademe.fr/app/aliments/20589) | 3,01 |  |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Kichererbsen | 125 | [20507](https://agribalyse.ademe.fr/app/aliments/20507) | 2,71 |  |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Kidneybohnen | 125 | [20503](https://agribalyse.ademe.fr/app/aliments/20503) | 3,13 |  |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Linsen · Dose | 125 | [20510](https://agribalyse.ademe.fr/app/aliments/20510) | 2,67 | Gegarte Linsenkonserve |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Kichererbsen · Dose | 125 | [20532](https://agribalyse.ademe.fr/app/aliments/20532) | 3,35 |  |
-| [Hülsenfrüchte · gegart](https://foodie.engert.me/vergleichen-portionen.html#huelsen) | Kidneybohnen · Dose | 125 | [20524](https://agribalyse.ademe.fr/app/aliments/20524) | 2,99 |  |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Mandeln | 25 | [15000](https://agribalyse.ademe.fr/app/aliments/15000) | 3,1 |  |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Walnüsse | 25 | [15005](https://agribalyse.ademe.fr/app/aliments/15005) | 2,84 |  |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Erdnüsse | 25 | [15037](https://agribalyse.ademe.fr/app/aliments/15037) | 3,46 |  |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Pistazien | 25 | [15044](https://agribalyse.ademe.fr/app/aliments/15044) | 4,23 | Geröstete Kerne |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Haselnüsse | 25 | [15004](https://agribalyse.ademe.fr/app/aliments/15004) | 3,71 |  |
-| [Nüsse & Kerne](https://foodie.engert.me/vergleichen-portionen.html#knabb) | Sonnenblumenkerne | 25 | [15011](https://agribalyse.ademe.fr/app/aliments/15011) | 2,57 |  |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Magerquark | 150 | [19644](https://agribalyse.ademe.fr/app/aliments/19644) | 1,55 | Fromage blanc, fettfrei |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Skyr | 150 | – | – | Kein passendes Modell zugeordnet |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Naturjoghurt | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,22 | Naturjoghurt allgemein |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Joghurt · laktosefrei | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,22 | Naturjoghurt allgemein, Behandlung der Laktose nicht modelliert |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Sojajoghurt | 150 | [19693](https://agribalyse.ademe.fr/app/aliments/19693) | 1,72 | Sojadessert natur, gekühlt |
-| [Joghurt, Quark & Skyr](https://foodie.engert.me/vergleichen-portionen.html#bowl) | Körniger Frischkäse | 150 | – | – | Kein passendes Modell zugeordnet |
-| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | Vollmilch | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,2 |  |
-| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | Milch · laktosefrei | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,2 | Vollmilch, Behandlung der Laktose nicht modelliert |
-| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | Sojadrink | 250 | [18900](https://agribalyse.ademe.fr/app/aliments/18900) | 2,06 |  |
-| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | Soja · angereichert | 250 | [18901](https://agribalyse.ademe.fr/app/aliments/18901) | 2,11 | Mit Calcium angereichert |
-| [Milch & Pflanzendrinks](https://foodie.engert.me/vergleichen-portionen.html#getr) | Haferdrink | 250 | [18905](https://agribalyse.ademe.fr/app/aliments/18905) | 2,09 |  |
-| [Reis, Nudeln & Bulgur](https://foodie.engert.me/vergleichen-portionen.html#beil) | Weißer Reis | 75 | [9100](https://agribalyse.ademe.fr/app/aliments/9100) | 3,85 |  |
-| [Reis, Nudeln & Bulgur](https://foodie.engert.me/vergleichen-portionen.html#beil) | Vollkornnudeln | 75 | [9870](https://agribalyse.ademe.fr/app/aliments/9870) | 3,14 |  |
-| [Reis, Nudeln & Bulgur](https://foodie.engert.me/vergleichen-portionen.html#beil) | Bulgur | 75 | [9690](https://agribalyse.ademe.fr/app/aliments/9690) | 3,27 |  |
-| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | Linsen | 60 | [20504](https://agribalyse.ademe.fr/app/aliments/20504) | 2,55 |  |
-| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | Kichererbsen | 60 | [20516](https://agribalyse.ademe.fr/app/aliments/20516) | 3,68 |  |
-| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | Kidneybohnen | 60 | [20525](https://agribalyse.ademe.fr/app/aliments/20525) | 3,27 |  |
-| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | Erbsen | 60 | [20515](https://agribalyse.ademe.fr/app/aliments/20515) | 3,5 | Schälerbsen |
-| [Hülsenfrüchte · trocken](https://foodie.engert.me/vergleichen-portionen.html#trocken) | Ackerbohnen | 60 | [20518](https://agribalyse.ademe.fr/app/aliments/20518) | 3,13 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Brokkoli | 110 | [20057](https://agribalyse.ademe.fr/app/aliments/20057) | 3,27 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Möhren | 110 | [20009](https://agribalyse.ademe.fr/app/aliments/20009) | 2,24 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Tomaten | 110 | [20047_1](https://agribalyse.ademe.fr/app/aliments/20047_1) | 2,77 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Spinat | 110 | [20059](https://agribalyse.ademe.fr/app/aliments/20059) | 2,58 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Rote Paprika | 110 | [20087](https://agribalyse.ademe.fr/app/aliments/20087) | 3,11 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Gurke | 110 | [20019](https://agribalyse.ademe.fr/app/aliments/20019) | 2,64 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Eisbergsalat | 110 | [20200](https://agribalyse.ademe.fr/app/aliments/20200) | 2,33 |  |
-| [Gemüse](https://foodie.engert.me/vergleichen-portionen.html#gruen) | Erbsen · TK | 110 | [20084](https://agribalyse.ademe.fr/app/aliments/20084) | 1,76 |  |
+| Brotbelag | Cheddar, mind. 50 % i. Tr. | 30 | [12726](https://agribalyse.ademe.fr/app/aliments/12726) | 1,76 | Modell · Cheddar, mind. 50 % i. Tr. |
+| Brotbelag | Erdnussmus | 30 | [15202](https://agribalyse.ademe.fr/app/aliments/15202) | 2,01 | Modell · Erdnussmus · Erdnusspaste oder -butter |
+| Brotbelag | Feta | 30 | [12061](https://agribalyse.ademe.fr/app/aliments/12061) | 2,04 | Näherung · Feta aus Schafmilch · Der deutsche Eintrag legt die Milchart nicht fest. |
+| Brotbelag | Gouda, 48 % i. Tr. | 30 | [12736](https://agribalyse.ademe.fr/app/aliments/12736) | 1,79 | Modell · Gouda, 48 % i. Tr. |
+| Brotbelag | Hummus | 30 | [25621](https://agribalyse.ademe.fr/app/aliments/25621) | 1,92 | Modell · Hummus |
+| Brotbelag | Kochschinken | 30 | [28900](https://agribalyse.ademe.fr/app/aliments/28900) | 1,88 | Modell · Kochschinken |
+| Brotbelag | Taifun Räuchertofu Klassik | 30 | [20912](https://agribalyse.ademe.fr/app/aliments/20912) | 2,88 | Näherung · Räuchertofu aus der Pfanne · Allgemeines Modell für Räuchertofu. Es beschreibt keine bestimmte Marke. |
+| Gemüse | Brokkoli | 110 | [20057](https://agribalyse.ademe.fr/app/aliments/20057) | 2,60 | Modell · Brokkoli |
+| Gemüse | Eisbergsalat | 110 | [20200](https://agribalyse.ademe.fr/app/aliments/20200) | 2,15 | Modell · Eisbergsalat |
+| Gemüse | Erbsen, tiefgekühlt | 110 | [20084](https://agribalyse.ademe.fr/app/aliments/20084) | 1,44 | Modell · Erbsen, tiefgekühlt |
+| Gemüse | Gurke | 110 | [20019](https://agribalyse.ademe.fr/app/aliments/20019) | 1,53 | Modell · Gurke |
+| Gemüse | Möhren | 110 | [20009](https://agribalyse.ademe.fr/app/aliments/20009) | 1,78 | Modell · Möhren |
+| Gemüse | Paprika, rot | 110 | [20087](https://agribalyse.ademe.fr/app/aliments/20087) | 3,64 | Modell · Paprika, rot |
+| Gemüse | Spinat | 110 | [20059](https://agribalyse.ademe.fr/app/aliments/20059) | 2,40 | Modell · Spinat |
+| Gemüse | Tomaten | 110 | [20047_1](https://agribalyse.ademe.fr/app/aliments/20047_1) | 1,55 | Modell · Tomaten |
+| Hauptzutaten | Hähnchenbrustfilet, roh | 120 | [36017](https://agribalyse.ademe.fr/app/aliments/36017) | 1,46 | Modell · Hähnchenbrustfilet, roh |
+| Hauptzutaten | Hühnerei, roh | 120 | [22000](https://agribalyse.ademe.fr/app/aliments/22000) | 1,42 | Modell · Hühnerei, roh |
+| Hauptzutaten | Lachs, roh | 120 | [26036](https://agribalyse.ademe.fr/app/aliments/26036) | 1,13 | Näherung · Zuchtlachs, roh · Das Beispiel gilt nur für Zuchtlachs. |
+| Hauptzutaten | Putenbrust ohne Haut, roh | 120 | [36304](https://agribalyse.ademe.fr/app/aliments/36304) | 1,46 | Modell · Putenbrust ohne Haut, roh · Putenschnitzel |
+| Hauptzutaten | Rinderhack, roh | 120 | [6254](https://agribalyse.ademe.fr/app/aliments/6254) | 2,27 | Näherung · Rinderhack mit 15 % Fett, roh · Das Nährwertprofil enthält rund 16 % Fett. Das Umweltmodell mit 15 % ist eine Näherung. |
+| Hauptzutaten | Rindersteak, Rücken, roh | 120 | [6111](https://agribalyse.ademe.fr/app/aliments/6111) | 2,28 | Näherung · Rückensteak, roh · Das Modell verwendet den französischen Zuschnitt Faux-filet. |
+| Hauptzutaten | Schweinefilet, Medaillon, roh | 120 | [28204](https://agribalyse.ademe.fr/app/aliments/28204) | 1,75 | Modell · Schweinefilet, Medaillon, roh |
+| Hauptzutaten | Seitan | 120 | [25598](https://agribalyse.ademe.fr/app/aliments/25598) | 1,92 | Modell · Seitan |
+| Hauptzutaten | Tempeh | 120 | [20917](https://agribalyse.ademe.fr/app/aliments/20917) | 2,60 | Modell · Tempeh · Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell |
+| Hauptzutaten | Tofu natur | 120 | [20904](https://agribalyse.ademe.fr/app/aliments/20904) | 2,36 | Modell · Tofu natur |
+| Hülsenfrüchte · gegart | Kichererbsen, Dose | 125 | [20532](https://agribalyse.ademe.fr/app/aliments/20532) | 2,53 | Modell · Kichererbsen, Dose |
+| Hülsenfrüchte · gegart | Kichererbsen, gekocht | 125 | [20507](https://agribalyse.ademe.fr/app/aliments/20507) | 2,16 | Modell · Kichererbsen, gekocht |
+| Hülsenfrüchte · gegart | Kidneybohnen, Dose | 125 | [20524](https://agribalyse.ademe.fr/app/aliments/20524) | 3,31 | Modell · Kidneybohnen, Dose |
+| Hülsenfrüchte · gegart | Kidneybohnen, gekocht | 125 | [20503](https://agribalyse.ademe.fr/app/aliments/20503) | 3,49 | Modell · Kidneybohnen, gekocht |
+| Hülsenfrüchte · gegart | Linsen, Dose | 125 | – | – | Nur im Detail · Dosenlinsen, gewürzt und erwärmt · Die Modelllinsen sind gewürzt, abgetropft und in der Mikrowelle erwärmt. Das lässt sich nicht auf jede Dose übertragen. |
+| Hülsenfrüchte · gegart | Rote Linsen, gekocht | 125 | [20589](https://agribalyse.ademe.fr/app/aliments/20589) | 2,11 | Modell · Rote Linsen, gekocht |
+| Hülsenfrüchte · trocken | Ackerbohnen, trocken | 60 | [20518](https://agribalyse.ademe.fr/app/aliments/20518) | 2,68 | Modell · Ackerbohnen, trocken |
+| Hülsenfrüchte · trocken | Erbsen, trocken | 60 | [20515](https://agribalyse.ademe.fr/app/aliments/20515) | 1,70 | Näherung · Schälerbsen, trocken · Das Modell gilt für geschälte Erbsen. |
+| Hülsenfrüchte · trocken | Kichererbsen, trocken | 60 | [20516](https://agribalyse.ademe.fr/app/aliments/20516) | 2,48 | Modell · Kichererbsen, trocken |
+| Hülsenfrüchte · trocken | Kidneybohnen, trocken | 60 | [20525](https://agribalyse.ademe.fr/app/aliments/20525) | 3,71 | Modell · Kidneybohnen, trocken |
+| Hülsenfrüchte · trocken | Linsen, trocken | 60 | [20504](https://agribalyse.ademe.fr/app/aliments/20504) | 1,42 | Modell · Linsen, trocken |
+| Joghurt, Quark & Skyr | Joghurt mit Magermilchpulver | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,55 | Näherung · Naturjoghurt · Ein möglicher Mehraufwand für Magermilchpulver ist nicht getrennt erfasst. |
+| Joghurt, Quark & Skyr | Joghurt, laktosefrei | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,55 | Näherung · Naturjoghurt · Die Laktosespaltung ist nicht getrennt erfasst. Beide Joghurts teilen ein Modell. |
+| Joghurt, Quark & Skyr | Körniger Frischkäse | 150 | – | – | offen |
+| Joghurt, Quark & Skyr | Magerquark | 150 | – | – | Nur im Detail · Fromage blanc, fettfrei · Herstellung und Eiweißkonzentration können von deutschem Magerquark abweichen. |
+| Joghurt, Quark & Skyr | Skyr natur | 150 | – | – | offen |
+| Joghurt, Quark & Skyr | Sojajoghurt, ungesüßt | 150 | – | – | Nur im Detail · Sojadessert natur, gekühlt · Fermentation und ungesüßte Rezeptur sind offen. |
+| Milch & Pflanzendrinks | Haferdrink, ungesüßt | 250 | [18905](https://agribalyse.ademe.fr/app/aliments/18905) | 1,48 | Näherung · Haferdrink natur · Das Modell bildet die ungesüßte Rezeptur nicht gesondert ab. |
+| Milch & Pflanzendrinks | Sojadrink, angereichert | 250 | [18901](https://agribalyse.ademe.fr/app/aliments/18901) | 1,83 | Näherung · Sojadrink mit Calcium · Vitaminzusätze und die ungesüßte Rezeptur sind nicht gesondert abgebildet. |
+| Milch & Pflanzendrinks | Sojadrink, ungesüßt | 250 | [18900](https://agribalyse.ademe.fr/app/aliments/18900) | 1,75 | Näherung · Sojadrink natur · Das Modell bildet die ungesüßte Rezeptur nicht gesondert ab. |
+| Milch & Pflanzendrinks | Vollmilch, 3,5 % | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,92 | Modell · Vollmilch, 3,5 % |
+| Milch & Pflanzendrinks | Vollmilch, laktosefrei | 250 | [19024](https://agribalyse.ademe.fr/app/aliments/19024) | 1,92 | Näherung · Vollmilch, pasteurisiert · Die Laktosespaltung ist nicht getrennt erfasst. Beide Milchvarianten teilen ein Modell. |
+| Nüsse & Kerne | Erdnüsse, geröstet | 25 | [15037](https://agribalyse.ademe.fr/app/aliments/15037) | 1,88 | Modell · Erdnüsse, geröstet |
+| Nüsse & Kerne | Haselnüsse | 25 | [15004](https://agribalyse.ademe.fr/app/aliments/15004) | 1,76 | Modell · Haselnüsse |
+| Nüsse & Kerne | Mandeln | 25 | [15000](https://agribalyse.ademe.fr/app/aliments/15000) | 1,57 | Modell · Mandeln |
+| Nüsse & Kerne | Pistazien | 25 | [15044](https://agribalyse.ademe.fr/app/aliments/15044) | 1,88 | Näherung · Pistazien, geröstet · Das Modell setzt geröstete Kerne voraus. |
+| Nüsse & Kerne | Sonnenblumenkerne | 25 | [15011](https://agribalyse.ademe.fr/app/aliments/15011) | 1,33 | Modell · Sonnenblumenkerne |
+| Nüsse & Kerne | Walnusskerne | 25 | [15005](https://agribalyse.ademe.fr/app/aliments/15005) | 1,75 | Modell · Walnusskerne |
+| Reis, Nudeln & Bulgur | Bulgur, trocken | 75 | [9690](https://agribalyse.ademe.fr/app/aliments/9690) | 1,61 | Modell · Bulgur, trocken |
+| Reis, Nudeln & Bulgur | Reis, weiß, trocken | 75 | [9100](https://agribalyse.ademe.fr/app/aliments/9100) | 2,92 | Modell · Reis, weiß, trocken |
+| Reis, Nudeln & Bulgur | Vollkornnudeln, trocken | 75 | [9870](https://agribalyse.ademe.fr/app/aliments/9870) | 1,89 | Modell · Vollkornnudeln, trocken |
+<!-- materia-fr:end -->
 
 ## Preisquellen
 

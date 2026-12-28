@@ -23,12 +23,32 @@ const vor=raw.map(f=>{
  }
  return {...f,...metrics};
 });
+const france=require('./daten.cjs').france(raw);
+assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.get(f.id)).length,43);
+assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.model(f.id)).length,43);
+assert.equal(Object.keys(france.overview).length,56);
+assert.equal(Object.values(france.overview).filter(r=>r.code).length,51);
+assert.equal(france.model.current,'4.0');
+for(const [id,a] of Object.entries(france.overview)){
+ const row=france.model.model(+id);
+ if(row){
+  assert.equal(row.impacts.carbon[0],a.c);
+  for(const k of ['water','mj','eut','marine'])assert.equal(row.impacts[k][0],a[k]);
+  assert.equal(a.dqr,row.dqr);
+ }else{
+  assert.equal(a.code,null);
+  for(const k of ['c','water','mj','eut','marine','dqr'])assert(!(k in a));
+ }
+ assert(!('ef' in a));
+}
+assert.deepEqual(Object.keys(france.overview).filter(id=>france.overview[id].status==='detail'),['38240','38285','46106']);
+assert.throws(()=>require('./daten.cjs').france(raw.map(f=>f.id===1?{...f,n:'Anderer Tofu'}:f)));
 const neu=anwenden(template);
 const nach=auswahl(neu);
 const {manifest,index,rechner}=quelle();
 const M=vm.runInNewContext(rechner+'\n;Materia');
-assert.equal(manifest.version,'0.8.3-local');
-assert.equal(manifest.environment.version,'1.0.0');
+assert.equal(manifest.version,'0.9.0-local');
+assert.equal(manifest.environment.version,'1.1.0');
 assert.equal(manifest.references,'2026-12-28.1');
 assert.equal(index.revision,'BLS 4.0 · Korrekturen 08/2026');
 assert.equal(manifest.release,false);
