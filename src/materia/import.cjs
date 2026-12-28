@@ -3,9 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
-const {auswahl,pruefe,leseManifest}=require('./daten.cjs');
-const commit='c6ecefba5ebadf5b12de0b4dae15c95dfc5cb622';
-const tree='b72ad8a871a098913fd0d44939ba87871cf3fddc';
+const {auswahl,pruefe,leseManifest,leseAuszug}=require('./daten.cjs');
+const commit='a064ca1e8166104e43515900285e4b0f2b1319a9';
+const tree='b7625dfe32eb6fb6ad7c740a34c4cce77d282670';
 
 function geprueft(read){
  const files={'manifest.json':read('manifest.json')};
@@ -45,10 +45,13 @@ function importieren(dir){
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
  const codes=new Set(auswahl().filter(f=>f.code).map(f=>f.code));
  const db=reduzieren(files['bls.js'],codes);
+ const bytes=JSON.stringify(db)+'\n';
+ // Vor dem ersten Schreibzugriff auch Auswahl und komprimierte Herkunft prüfen.
+ leseAuszug(bytes);
  const target=path.join(__dirname,'stand');
  fs.mkdirSync(target,{recursive:true});
  for(const name of ['manifest.json','rechner.js','lebensmittel.js'])fs.writeFileSync(path.join(target,name),files[name]);
- fs.writeFileSync(path.join(target,'bls.json'),JSON.stringify(db)+'\n');
+ fs.writeFileSync(path.join(target,'bls.json'),bytes);
  console.log('Materia ·',db.version,'·',db.rows.length,'Lebensmittel mit',db.provenance.length,'Herkunftsangaben');
 }
 if(require.main===module){

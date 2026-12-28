@@ -319,7 +319,9 @@ parts[3]=parts[3].replace(/\}\)\(\);\s*$/,`
  $('wdFactor').value=7700;$('wdFactor').onchange();
  assert.ok($('wdTotals').innerHTML.includes('0,22'));
  $('wdUseFiber').checked=true;$('wdUseFiber').onchange();
- assert.match($('wdDaily').innerHTML,/238 kcal weniger/);
+ // 60 g Dinkelvollkornbrötchen statt Weizenbrötchen ergeben 2,52 kcal mehr.
+ assert.ok(Math.abs((find(39608).e-find(38113).e)*.6-2.52)<1e-8);
+ assert.match($('wdDaily').innerHTML,/239 kcal weniger/);
  $('wdUseDrink').checked=$('wdUseBread').checked=false;$('wdUseBread').onchange();
  assert.match($('wdDaily').innerHTML,/3 kcal mehr/);
  $('wdUseFiber').checked=false;$('wdUseFiber').onchange();assert.match($('wdDaily').innerHTML,/0 kcal Änderung/);
@@ -355,7 +357,18 @@ for(const m of [4,5])assert.ok(availableIn(m).includes('Zwiebeln'));
 for(const [name,months] of [['Rosenkohl',[1,2,9,10,11,12]],['Tomaten',[5,6,7,8,9,10]],['Feldsalat',[1,2,3,12]],['Grünkohl',[1,2,3,10,11,12]]]){
  for(let m=1;m<=12;m++)assert.equal(availableIn(m).includes(name),months.includes(m));
 }
-assert.equal(aaRows.length,92);
+assert.equal(aaRows.length,91);
+const iceberg=find(38529);
+assert.ok(!aaRows.includes(iceberg));
+assert.equal(iceberg.phe,null);
+assert.equal(amino([iceberg,find(38575)]),null);
+assert.ok(amino([{...iceberg,m:0},find(38575)]));
+assert.match(mealProfile([iceberg]),/Kein vollständiges Aminosäuremuster/);
+assert.ok(extrasDetail(iceberg).includes('Phenylalanin</span><b>Wert wird geprüft'));
+assert.match(correctionNote(iceberg),/Abschnitt 7[.]6/);
+assert.match(correctionNote(find(38563)),/Calciumwert/);
+assert.equal(calc(find(38563),'ca',25),63.5);
+assert.equal(calc(find(40096),'e',150),189.6);
 assert.equal(find(18).lys,7.1);
 assert.equal(find(18).s,.33);
 assert.equal(find(22).p,14.9);

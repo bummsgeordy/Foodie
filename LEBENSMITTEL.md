@@ -8,6 +8,8 @@
 
 **Preise.** Die [Preisseite](https://foodie.engert.me/alltag-preise.html) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
+**Korrekturen.** Für sieben Lebensmittel gelten die [BLS-Korrekturen vom August 2026](https://blsdb.de/bls). Fünf Energieangaben sind Näherungen aus gerundeten Werten. Bei Mandeln wurde Calcium berichtigt. Bei Eisbergsalat bleibt Phenylalanin offen. Die [Herleitung und die Abschnitte im Original](src/materia/DATEN.md) erläutern die Änderungen.
+
 **Neue Messgrößen.** Die zusätzlichen Nährstoffe und Aminosäuren in der CSV stammen je nach Eintrag aus BLS, USDA oder der verlinkten Produktdeklaration. Für Tempeh im USDA-Download „SR Legacy“ nach FDC-ID 174272 suchen. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
 **Die Nummern führen zum ifeu-PDF.** Bei Tofu bedeutet 3-25 die Tabelle 3, Nr. 25. Hinter dem Punkt steht der Klimafaktor in kg CO₂e je kg. Bei Fläche, Wasser, Phosphatgestein und Primärenergie verweist 7-32 auf Tabelle 7, Nr. 32. Falls der PDF-Betrachter die Sprungmarke ignoriert, suche nach Tabelle und Nummer.
@@ -90,7 +92,7 @@
 |---|---|---:|---|---|---|
 | Bulgur, trocken | [C119100](https://blsdb.de/food?foodId=38917) | 12,4 / 353 | [4-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | – | Passend |
 | Dinkelvollkornbrot · Mestemacher | [Produkt](https://www.mestemacher-gmbh.com/product/bio-dinkel-brot/) | 7,8 / 191 | [4-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | [7-2](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Mischbrot |
-| Dinkelvollkornbrötchen | [B491000](https://blsdb.de/food?foodId=39608) | 10,8 / 285 | – | – | Offen |
+| Dinkelvollkornbrötchen | [B491000](https://blsdb.de/food?foodId=39608) | 10,8 / 284.2 | – | – | Offen. Energie neu geschätzt (BLS-Korrekturen 08/2026, Abschnitt 3.5, https://blsdb.de/bls). |
 | Haferflocken | [C133000](https://blsdb.de/food?foodId=37914) | 13,2 / 348 | [4-10](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=15) · 0,6 | – | Passend |
 | Linsenpasta · dmBio, trocken | [Produkt](https://www.dm.de/p/d/1517830/dmbio-nudeln-fusilli-aus-roten-linsen) | 26,0 / 334 | – | – | Offen. Salz unter 0,01 g, daher kein exakter Wert |
 | Reis, weiß, trocken | [C352000](https://blsdb.de/food?foodId=37919) | 7,9 / 351 | [4-22](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 3,1 | [7-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend |
@@ -104,7 +106,7 @@
 
 | Lebensmittel | Nährwerte | g / kcal | CO₂e | Weitere Umweltwerte | Zuordnung und Hinweise |
 |---|---|---:|---|---|---|
-| Ackerbohnen, trocken | [H750100](https://blsdb.de/food?foodId=38570) | 27,0 / 349 | – | – | Offen. Ackerbohne, auch Favabohne genannt |
+| Ackerbohnen, trocken | [H750100](https://blsdb.de/food?foodId=38570) | 27,0 / 339.526 | – | – | Offen. Ackerbohne, auch Favabohne genannt Energie neu geschätzt (BLS-Korrekturen 08/2026, Abschnitt 3.5, https://blsdb.de/bls). |
 | Bohnenaufstrich · Nabio Bayerische Art | [Handel](https://www.rewe.de/shop/p/nabio-bio-aufstrich-bayerische-art-vegan-135g/9963469) | 4,1 / 177 | – | – | Offen. Aufstrich mit 23 % weißen Bohnen |
 | Erbsen, tiefgekühlt | [G760200](https://blsdb.de/food?foodId=38557) | 4,9 / 77 | [1-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Passend |
 | Erbsen, trocken | [G760400](https://blsdb.de/food?foodId=38576) | 23,0 / 311 | [1-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 2,3 | – | Passend |
@@ -113,9 +115,9 @@
 | Kichererbsen, Dose | [H720902](https://blsdb.de/food?foodId=45895) | 7,5 / 136 | [1-41](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,3 | – | Abtropfgewicht unklar. Nährwerte abgetropft |
 | Kichererbsen, gekocht | [G770432](https://blsdb.de/food?foodId=42409) | 8,4 / 151 | – | – | Offen |
 | Kichererbsen, trocken | [G770400](https://blsdb.de/food?foodId=38579) | 18,6 / 317 | – | – | Offen |
-| Kidneybohnen, Dose | [H742902](https://blsdb.de/food?foodId=45370) | 8,5 / 128 | – | – | Offen. Nährwerte abgetropft |
-| Kidneybohnen, gekocht | [H742132](https://blsdb.de/food?foodId=40096) | 8,6 / 129 | – | – | Offen. Salz offen, da Natrium unter der Messgrenze liegt. |
-| Kidneybohnen, trocken | [H742100](https://blsdb.de/food?foodId=38571) | 22,8 / 316 | – | – | Offen |
+| Kidneybohnen, Dose | [H742902](https://blsdb.de/food?foodId=45370) | 8,5 / 125.4 | – | – | Offen. Nährwerte abgetropft Energie neu geschätzt (BLS-Korrekturen 08/2026, Abschnitt 3.5, https://blsdb.de/bls). |
+| Kidneybohnen, gekocht | [H742132](https://blsdb.de/food?foodId=40096) | 8,6 / 126.4 | – | – | Offen. Energie neu geschätzt (BLS-Korrekturen 08/2026, Abschnitt 3.5, https://blsdb.de/bls). Salz offen, da Natrium unter der Messgrenze liegt. |
+| Kidneybohnen, trocken | [H742100](https://blsdb.de/food?foodId=38571) | 22,8 / 309.2 | – | – | Offen. Energie neu geschätzt (BLS-Korrekturen 08/2026, Abschnitt 3.5, https://blsdb.de/bls). |
 | Linsen, Dose | [H730902](https://blsdb.de/food?foodId=46106) | 9,0 / 119 | [1-48](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,7 | – | Abtropfgewicht unklar. Nährwerte abgetropft |
 | Linsen, trocken | [H725100](https://blsdb.de/food?foodId=38575) | 23,4 / 323 | [1-46](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Passend |
 | Lupinenmehl | [H731400](https://blsdb.de/food?foodId=38959) | 37,7 / 327 | [3-13](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13) · 0,4 | – | Passend |
@@ -152,7 +154,7 @@
 | Erdnüsse, geröstet | [H110600](https://blsdb.de/food?foodId=38437) | 29,0 / 620 | – | – | Offen. ifeu nennt Nüsse mit Schale, hier geröstete Kerne |
 | Haselnüsse | [H130100](https://blsdb.de/food?foodId=38221) | 16,2 / 667 | – | – | Offen. Salz offen, da Natrium unter der Messgrenze liegt. |
 | Leinsamen | [H410100](https://blsdb.de/food?foodId=38230) | 22,3 / 470 | [1-45](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,4 | – | Passend |
-| Mandeln | [H210100](https://blsdb.de/food?foodId=38563) | 22,3 / 544 | – | – | Offen |
+| Mandeln | [H210100](https://blsdb.de/food?foodId=38563) | 22,3 / 544 | – | – | Offen. Calcium berichtigt (BLS-Korrekturen 08/2026, Abschnitt 2, https://blsdb.de/bls). |
 | Pistazien | [H250100](https://blsdb.de/food?foodId=38565) | 20,8 / 599 | – | – | Offen |
 | Rapsöl | [Q180000](https://blsdb.de/food?foodId=38746) | 0,0 / 900 | [4-21](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 3,3 | [7-23](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Einwegglas |
 | Sonnenblumenkerne | [H430100](https://blsdb.de/food?foodId=38232) | 26,1 / 564 | [4-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=16) · 1,5 | [7-30](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=20) | Passend. Salz offen, da Natrium unter der Messgrenze liegt. |
@@ -167,7 +169,7 @@
 | Apfel | [F110100](https://blsdb.de/food?foodId=38147) | 0,4 / 58 | [1-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=8) · 0,3 | [7-1](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Passend |
 | Brokkoli | [G312100](https://blsdb.de/food?foodId=38192) | 3,6 / 35 | [1-19](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,3 | – | Passend. Rohgewicht |
 | Champignons | [K701100](https://blsdb.de/food?foodId=38256) | 3,7 / 28 | [1-21](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,3 | – | Passend |
-| Eisbergsalat | [G103100](https://blsdb.de/food?foodId=38529) | 0,8 / 15 | [1-66](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,4 | – | Gewaschene Salatmischung |
+| Eisbergsalat | [G103100](https://blsdb.de/food?foodId=38529) | 0,8 / 15 | [1-66](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,4 | – | Gewaschene Salatmischung. Phenylalanin in Prüfung (BLS-Korrekturen 08/2026, Abschnitt 7.6, https://blsdb.de/bls). |
 | Gurke | [G520100](https://blsdb.de/food?foodId=38203) | 1,1 / 16 | [1-63](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=10) · 0,4 | – | Salatgurke ohne Folie |
 | Kartoffeln, mit Schale | [K120100](https://blsdb.de/food?foodId=38587) | 2,0 / 86 | [1-38](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,2 | [7-12](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Passend |
 | Möhren | [G620100](https://blsdb.de/food?foodId=38211) | 0,8 / 40 | [1-37](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 0,1 | – | Passend |

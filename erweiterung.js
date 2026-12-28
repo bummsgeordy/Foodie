@@ -519,7 +519,7 @@ function dailyEnergy(profile){
  if(!Number.isInteger(age)||![0,1].includes(sex)||!Number.isInteger(activity)||!prActivities[activity]||![0,1].includes(training))return null;
  const result=Materia.calculate(Materia.normalized({...profile,sex:1-sex},'atlas'));
  if(result.ok)return result;
- // Materia 0.8.0 unterstützt einen kleineren technischen Eingabebereich.
+ // Materia unterstützt einen kleineren technischen Eingabebereich.
  // Nur für bisher gültige Randfälle bleibt der alte Foodie-Rechenweg erhalten.
  if(age<=95&&cm>=130&&cm<=220&&kg>=35&&kg<=220)return null;
  const rest=(.047*kg+(sex===0?1.009:0)-.01452*age+3.21)*239;

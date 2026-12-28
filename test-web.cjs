@@ -1709,7 +1709,7 @@ assert.match($('wdPairInfo').textContent,/37,5 g/);
 go(paths.abnehmen+'#bilanz','abnehmen');
 count('wdFiberPick',0);
 assert.equal($('wdPairScale').value,'1');
-assert.match($('wdWeekly').textContent,/21 kcal mehr/);
+assert.match($('wdWeekly').textContent,/18 kcal mehr/);
 // Jede Auswahl nutzt die tatsächlich neue Portion, bei Teiltausch auch die Restmenge.
 $('wdUseFiber').click();
 $('wdUseSnack').click();

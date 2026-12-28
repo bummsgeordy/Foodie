@@ -3,11 +3,20 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='82eab6887f9282c4a00245a8adef057cf258cc1f251edb7c35f036272ad15d16';
+const manifestHash='6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
+const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
+ phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};
+// BLS-Kürzel, Quelleneinheit und optionaler Faktor für die Ausgabe je 100 g.
 const spalten={
  p:['PROT625','g'],e:['ENERCC','kcal'],s:['NACL','g'],f:['FASAT','g'],
- b:['FIBT','g'],ca:['CA','mg'],fe:['FE','mg']
+ b:['FIBT','g'],ca:['CA','mg'],fe:['FE','mg'],
+ fat:['FAT','g'],kh:['CHO','g'],sugar:['SUGAR','g'],vd:['VITD','µg'],
+ b2:['RIBF','mg'],fol:['FOL','µg'],b12:['VITB12','µg'],na:['NA','mg'],
+ kal:['K','mg'],mg:['MG','mg'],ph:['P','mg'],zn:['ZN','mg'],iod:['ID','µg'],
+ epa:['F20:5CN3','g',1000],dha:['F22:6CN3','g',1000],vitc:['VITC','mg'],
+ mono:['FAMS','g'],poly:['FAPU','g'],ala:['F18:3CN3','g'],chol:['CHORL','mg'],
+ ...Object.fromEntries(Object.entries(amino).map(([k,field])=>[k,[field,'g']]))
 };
 function pruefe(bytes,expected,datei){
  const actual=createHash('sha256').update(bytes).digest('hex');
@@ -17,14 +26,18 @@ function pruefe(bytes,expected,datei){
 function leseManifest(bytes){
  return JSON.parse(pruefe(bytes,manifestHash,'manifest.json'));
 }
+function leseAuszug(bytes){
+ return JSON.parse(pruefe(bytes,auszugHash,'bls.json'));
+}
 function quelle(){
  const read=name=>fs.readFileSync(path.join(__dirname,'stand',name));
  const manifest=leseManifest(read('manifest.json'));
  const js=name=>pruefe(read(name),manifest.sha256[name],name).toString('utf8');
  const rechner=js('rechner.js');
- const db=JSON.parse(pruefe(read('bls.json'),auszugHash,'bls.json'));
+ const db=leseAuszug(read('bls.json'));
  assert.equal(db.version,manifest.dataVersion);
  const index=vm.runInNewContext(js('lebensmittel.js')+'\n;BLSIndex(db)',{db});
+ assert.equal(index.revision,manifest.corrections.id);
  return {manifest,index,rechner};
 }
 // Die CSV entsteht aus derselben Liste. Keine Abhängigkeit vom vorherigen Export.
@@ -44,19 +57,28 @@ function lebensmittel(template=vorlage()){
   assert.ok(!codes.has(f.code),'BLS-Code doppelt '+f.code);
   codes.add(f.code);
   assert.equal(f.unit,'g',f.code);
-  for(const [key,[field,unit]] of Object.entries(spalten)){
+  const methods=new Set(),revision={};
+  f.flags={};
+  f.omegaMethod=[];
+  delete f.revision;
+  for(const [key,[field,unit,factor]] of Object.entries(spalten)){
    const c=index.component(f.code,field);
    assert.ok(c&&c.version===manifest.dataVersion&&c.basisGrams===100&&c.unit===unit&&
     c.title===f.orig&&c.source&&c.reference,'BLS-Zuordnung prüfen für '+f.code+' '+field);
-   f[key]=c.value;
-   delete f.flags[key];
+   if(amino[key])methods.add(c.source);
+   if(factor)f.omegaMethod.push(c.source);
+   f[key]=factor&&c.value!==null?Number((c.value*factor).toFixed(6)):c.value;
+   if(c.revision)revision[key]=c.revision.chapter;
    if(c.status==='unquantified-sodium'){
     assert.equal(c.dependency.field,'NA');
-    assert.equal(c.dependency.raw,f.flags.na);
     f.flags[key]=c.status;
-   }else if(c.status==='below-limit'||c.status==='trace')f.flags[key]=c.raw;
+   }else if(c.status==='below-limit'||c.status==='trace')f.flags[key]=c.revision?.flag??c.raw;
+   else if(c.status==='pending')f.flags[key]='pending';
    else assert.ok(['value','zero','missing'].includes(c.status),'Unbekannter BLS-Status '+c.status);
   }
+  f.aaSource=[...methods].sort().join(', ');
+  if(Object.keys(revision).length)f.revision=revision;
+  if(f.flags.s==='unquantified-sodium')assert.ok(['<LOD','<LOQ','TR'].includes(f.flags.na));
  }
  assert.equal(codes.size,Object.keys(index.codes).length,'BLS-Auswahl und Foodie-Liste abgleichen');
  return foods;
@@ -65,5 +87,5 @@ function anwenden(template){
  const rows=lebensmittel(template);
  return template.replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
 }
-module.exports={spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest};
+module.exports={spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
 if(require.main===module)process.stdout.write(JSON.stringify(lebensmittel())+'\n');

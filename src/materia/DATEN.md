@@ -1,6 +1,6 @@
 # Woher kommen die Werte aus Materia?
 
-Stand der technischen Prüfung vom 23. Dezember 2026. Foodie verwendet die Rechenfunktionen und den Lebensmittelindex des [gemeinsamen Projekts Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/c6ecefba5ebadf5b12de0b4dae15c95dfc5cb622/materia). Der Stand `0.8.0-local` mit Regelkennung `2026-12-23-prototyp-r6` bleibt ein Entwicklungsstand mit ausstehender fachlicher Prüfung. Das [Originalmanifest](stand/manifest.json) enthält die Prüfsummen des Atlas-Pakets. Foodie übernimmt davon `rechner.js` und `lebensmittel.js` unverändert. Die Tabellen internationaler Referenzregeln sind kein Bestandteil dieses Imports.
+Stand der technischen Prüfung vom 28. Dezember 2026. Foodie verwendet die Rechenfunktionen und den Lebensmittelindex des [gemeinsamen Projekts Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/a064ca1e8166104e43515900285e4b0f2b1319a9/materia). Der Stand `0.8.2-local` mit Regelkennung `2026-12-23-prototyp-r6` bleibt ein Entwicklungsstand mit ausstehender fachlicher Prüfung. Das [Originalmanifest](stand/manifest.json) enthält die Prüfsummen des Atlas-Pakets. Foodie übernimmt davon `rechner.js` und `lebensmittel.js` unverändert. Der Import prüft den vollständigen Katalog `2026-12-27.1`, einschließlich Natrium und Mangan. Foodie übernimmt die Versionskennung und Prüfsumme. Die Vergleichstabelle und die persönlichen Zuordnungen bleiben im Atlas. SHA-256 des Manifests `6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8`.
 
 **Datenquelle**
 
@@ -18,12 +18,32 @@ Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/
 | Gesättigte Fettsäuren | FASAT | g |
 | Ballaststoffe | FIBT | g |
 | Calcium, Eisen | CA, FE | mg |
+| Fett, verfügbare Kohlenhydrate, Zucker, einfach und mehrfach ungesättigte Fettsäuren, Alpha-Linolensäure | FAT, CHO, SUGAR, FAMS, FAPU, F18:3CN3 | g |
+| Vitamine B2 und C | RIBF, VITC | mg |
+| Vitamin D, Folat, Vitamin B12 und Iodid | VITD, FOL, VITB12, ID | µg |
+| Natrium, Kalium, Magnesium, Phosphor, Zink und Cholesterin | NA, K, MG, P, ZN, CHORL | mg |
+| Eicosapentaensäure und Docosahexaensäure | F20:5CN3, F22:6CN3 | g × 1.000 → mg |
+| Elf Aminosäuren | CYSTE, HIS, ILE, LEU, LYS, MET, PHE, THR, TRP, TYR, VAL | g |
 
-**679 Vergleiche mit der bisherigen Vorlage.** 672 Werte stimmen numerisch überein. Ballaststoffe liegen bei Feta M012200 und rohem Lachs T410100 unter der Nachweisgrenze. Für Eisen in Jodsalz R114000 fehlt ein Wert.
+Alle 3.686 Felder stammen jetzt aus einer Quelle. In `foodie.in` stehen bei BLS-Zutaten nur noch Zuordnungen und Foodie-eigene Angaben. Das umfasst zum Beispiel Portion, Preisbezug und Umweltwerte. Jede Mengenberechnung nutzt den ausgewerteten Wert. Das lokale [Prüfprogramm](../../bls.py) vergleicht davon unabhängig die 13.386 Originalfelder einschließlich der Herkunft mit der Arbeitsmappe. Die Herkunft der Aminosäuren und beider Omega-3-Fettsäuren wird aus den einzelnen Zellen übernommen.
 
-Bei vier Zutaten ist Natrium nicht quantifiziert. Der Index liefert dann für Salz den Status `unquantified-sodium` und einen offenen Rechenwert. Die Grenzangabe bleibt bei Natrium. In den Rohdaten steht für Haselnüsse H130100, Sonnenblumenkerne H430100 und Walnusskerne H120100 jeweils 0 g Salz bei Natrium unter der Nachweisgrenze. Gekochte Kidneybohnen H742132 enthalten rechnerisch 0,0012 g Salz je 100 g bei Natrium unter der Bestimmungsgrenze. Die Rohwerte sind in der Auswahl weiter nachprüfbar.
+## Welche Werte weichen vom bisherigen Foodie ab?
 
-**Weitere 3.007 Vergleiche.** Die übrigen 31 geprüften Felder bleiben in Foodie gepflegt. Dazu gehören die elf Aminosäuren in g je 100 g für die [Proteinqualität](../qualitaet.md), die Vitamine sowie EPA und DHA. Bei den beiden Fettsäuren rechnet der Test von g auf mg um und prüft die jeweilige Herkunftsmethode. Für die Aminosäuren prüft er alle in der Herkunftsspalte zusammengefassten Methoden. Nur bei Zink für V416132, V416162 und V416172 gibt es Unterschiede in der Darstellung von Gleitkommazahlen unter 10⁻¹² mg je 100 g.
+Der Auszug bleibt bytegleich. Die [Berichtigungen des Max Rubner-Instituts vom August 2026](https://blsdb.de/bls) gelten beim Auslesen. [Herleitung und Grenzen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/a064ca1e8166104e43515900285e4b0f2b1319a9/docs/BLS-Korrekturen.md). Die Energie ist aus bereits gerundeten Angaben neu geschätzt. Die doppelte Berücksichtigung bestimmter Kohlenhydrate entfällt. Die folgenden Beträge gelten je 100 g vor der Rundung in der Anzeige.
+
+| Lebensmittel | Feld | Bisher | Jetzt | Abschnitt |
+|---|---|---:|---:|---|
+| Dinkelvollkornbrötchen B491000 | kcal | 285 | 284,2 | 3.5 |
+| Kidneybohnen, trocken H742100 | kcal | 316 | 309,2 | 3.5 |
+| Kidneybohnen, gekocht H742132 | kcal | 129 | 126,4 | 3.5 |
+| Kidneybohnen, Dose H742902 | kcal | 128 | 125,4 | 3.5 |
+| Ackerbohnen, trocken H750100 | kcal | 349 | 339,526 | 3.5 |
+| Mandeln H210100 | Calcium in mg | 84,864 | 254 | 2 |
+| Eisbergsalat G103100 | Phenylalanin in g | 0 | offen | 7.6 |
+
+In der gemeinsamen Basis ändern sich auch die fünf Werte in Kilojoule. Die drei technisch leicht abweichenden Darstellungen von Zink bei Hähnchenbrust unterscheiden sich um weniger als 10⁻¹² mg. Im CSV-Register bleiben die ursprünglichen Dezimalangaben erhalten.
+
+**Welche Beiträge fehlen?** Von 3.686 Werten sind 3.070 positiv und 471 bezifferte Nullen. Die 145 offenen Beiträge umfassen 61 unter einer Messgrenze, 14 Spuren, 65 fehlende Werte, vier aus nicht bezifferbarem Natrium abgeleitete Salzwerte und den noch ungeklärten Wert für Phenylalanin. Für Haselnüsse, Sonnenblumenkerne, Walnüsse und gekochte Kidneybohnen bleibt Salz offen. Jodsalz hat null Kilokalorien und keinen gesicherten Eisenwert. Bei einer positiven Menge Eisbergsalat bleibt das Aminosäuremuster der Mahlzeit offen. Eine Zutat mit 0 g erzeugt keine Lücke.
 
 ## Aktualisieren und prüfen
 
@@ -33,7 +53,7 @@ Der reguläre Build benötigt keinen benachbarten Atlas. Der folgende Aufruf aus
 node -p "require('./src/materia/daten.cjs').quelle().index.component('H742132','NACL')"
 ```
 
-Der explizite Import überprüft das gesamte Materia-Paket und führt dessen Tests in einer temporären Kopie aus. Bei abweichendem oder fehlendem Arbeitsbaum liest er den festgelegten Unterbaum `b72ad8a871a098913fd0d44939ba87871cf3fddc` aus dem lokalen Atlas-Commit. Bei abweichender Prüfsumme dieser Kopie bricht der Import ab.
+Der explizite Import überprüft das gesamte Materia-Paket und führt dessen Tests in einer temporären Kopie aus. Bei abweichendem oder fehlendem Arbeitsbaum liest er den festgelegten Unterbaum `b7625dfe32eb6fb6ad7c740a34c4cce77d282670` aus dem lokalen Atlas-Commit. Bei abweichender Prüfsumme dieser Kopie bricht der Import ab. Auch der erzeugte Rohdatenauszug wird vor dem ersten Schreibzugriff geprüft.
 
 ```sh
 node src/materia/import.cjs ../Naehrstoffatlas/materia
@@ -41,6 +61,8 @@ node src/materia/daten-test.cjs
 python3 pruefen.py --schreiben
 npm run build
 npm test
+# Anschließend im Nährstoffatlas nach dessen Build
+node ../Naehrstoffatlas/abgleich-foodie.cjs .
 ```
 
 Für einen neuen Datenstand zuerst Änderungen an Manifest, Komponenten, Einheiten und Rechenregeln im Atlas prüfen. Erst dann Commit und Unterbaum in [import.cjs](import.cjs) sowie die geprüfte Manifestkennung in [daten.cjs](daten.cjs) aktualisieren. Nach dem Import den Auszug und die Abweichungen prüfen, seine Prüfsumme und die begründeten Testfälle aktualisieren und die Abnahme wiederholen. Die Tests vergleichen auch die unveränderten Produktdaten und die Angaben zu Preis und Umwelt. Für eine Rückkehr alle zusammengehörigen Quellen und erzeugten Dateien desselben vorherigen Foodie-Stands verwenden.

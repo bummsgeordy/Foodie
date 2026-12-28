@@ -405,12 +405,15 @@ def erzeugen(foods):
         if nr:
             counts["umwelt"] += 1
         notiz = "Ballaststoffe geschätzt · BLV 7.1, ID 14251 · https://webapp.prod.blv.foodcase-services.com/de/downloads/ · Cystin als Cystein" if i==6 else HINWEISE.get(i,"")
+        for field, chapter in x.get("revision", {}).items():
+            grund = {"e": "Energie neu geschätzt", "ca": "Calcium berichtigt", "phe": "Phenylalanin in Prüfung"}[field]
+            notiz = (notiz + f" {grund} (BLS-Korrekturen 08/2026, Abschnitt {chapter}, https://blsdb.de/bls).").strip()
         if x.get("flags", {}).get("s") == "unquantified-sodium":
             notiz = (notiz + " Salz offen, da Natrium unter der Messgrenze liegt.").strip()
         herkunft = "Max Rubner-Institut 2025, BLS 4.0, CC BY 4.0, Auswahl und Kurzbezeichnungen bearbeitet" if code else urlparse(url).hostname
         writer.writerow([i,x["n"],x["g"],"100 "+unit,x["m"],unit,*[zahl(x[k]) for k in FELDER],quelle,code,x.get("orig",""),url,
             status,zahl(x["c"]),kategorie,x["proxy"],key,c_url,zahl(x["land"]),zahl(x["water"]),nr,u_url,notiz,herkunft,
-            *[zahl(x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"],*x["profil"],*x.get("omegaMethod",["",""]),", ".join(k+" "+v for k,v in x.get("flags",{}).items())])
+            *[zahl(round(x[k], 12) if k == 'zn' and code and x.get(k) is not None else x.get(k)) for k in EXTRA],x.get("aaSource",""),zahl(x["rock"]),zahl(x["prim"]),*x["preisfelder"],*x["profil"],*x.get("omegaMethod",["",""]),", ".join(k+" "+v for k,v in x.get("flags",{}).items())])
         beleg = f"[{code or quelle}]({url})"
         co = f'[{key}]({c_url}) · {zahl(x["c"])}' if key else "–"
         umwelt = f"[7-{nr}]({u_url})" if nr else "–"
@@ -421,6 +424,11 @@ def erzeugen(foods):
         if notiz:
             detail += ". " + notiz
         gruppen.setdefault(x["g"], []).append(f'| {x["n"]} | {beleg} | {kompakt(x["p"])} / {x["e"]} | {co} | {umwelt} | {detail} |')
+    for row in csv.DictReader(io.StringIO(out.getvalue()), delimiter=";"):
+        i = int(row["ID"])
+        pruefe(row["ifeu_Tabelle_Nr"] == FUNDSTELLEN.get(i, ("", None))[0], f"{i} ifeu-Quelle in CSV")
+        if row["BLS_Code"] == "G103100":
+            pruefe(row["Phenylalanin_g"] == "" and "in Prüfung" in row["Hinweis"], "Phenylalanin im Export")
     basis = "https://" + (ROOT / "CNAME").read_text().strip() + "/"
     wege = json.loads((ROOT / "wege.json").read_text(encoding="utf-8"))
     intro = f"""# Belegregister für {len(foods)} Lebensmittel
@@ -432,6 +440,8 @@ def erzeugen(foods):
 **Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Die 54 französischen Modelle von ADEME, AGRIBALYSE® 3.2 (2024), stehen in eigenen Spalten. [Vergleich öffnen]({basis}{wege['portionen']}) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
 **Preise.** Die [Preisseite]({basis}{wege['preise']}) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
+
+**Korrekturen.** Für sieben Lebensmittel gelten die [BLS-Korrekturen vom August 2026](https://blsdb.de/bls). Fünf Energieangaben sind Näherungen aus gerundeten Werten. Bei Mandeln wurde Calcium berichtigt. Bei Eisbergsalat bleibt Phenylalanin offen. Die [Herleitung und die Abschnitte im Original](src/materia/DATEN.md) erläutern die Änderungen.
 
 **Neue Messgrößen.** Die zusätzlichen Nährstoffe und Aminosäuren in der CSV stammen je nach Eintrag aus BLS, USDA oder der verlinkten Produktdeklaration. Für Tempeh im USDA-Download „SR Legacy“ nach FDC-ID 174272 suchen. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
