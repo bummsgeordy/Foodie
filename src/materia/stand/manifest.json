@@ -1,26 +1,26 @@
 {
   "name": "Materia",
-  "version": "0.8.2-local",
+  "version": "0.8.3-local",
   "release": false,
   "review": "ausstehend",
   "data": "BLS 4.0",
   "source": "https://blsdb.de/download",
   "licenseData": "https://creativecommons.org/licenses/by/4.0/",
-  "rules": "2026-12-23-prototyp-r6",
+  "rules": "2026-12-28-prototyp-r7",
   "dataVersion": "BLS 4.0 · MRI 2025",
   "tests": "node test.cjs",
   "sha256": {
-    "referenzen.js": "af8e3b52122426cd53930797748b67d67966e2002ccfbb3546569dedd2ef5983",
-    "vergleich.js": "3936fadf8f51c3f02586166a185ff3c423404691ad5012e958cd7561056b1276",
-    "README.md": "d21f2aa455d0c33718a8746c1a816b4bf185a179e850391be7c495071ee610ef",
+    "referenzen.js": "2c78ff6cff352cb626deaf472da1e08243a5ea269974193152f027df94c04423",
+    "vergleich.js": "5e1134c31b16fec9a43ff0a1b69e5edbb7f46162920bd5ff6fd86e1ec106bed0",
+    "README.md": "b6e63a8ec2c945bff85f0f8d4227e3b6dc9e7d3d5849f3c4c5e4f0779b1de6bf",
     "auswahl.js": "2f33e612979aaa7d9f3c5083aecd4f8d433d7fa58fd7e6d92c03c81ccc33f55b",
     "beispiel.html": "658c0ede41929f7724a56c65e43dcebb89dbf5f5098f7cc5be1aaac135242163",
     "bls.js": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
-    "lebensmittel.js": "40baa095df9d46d8f1b5f2735a586373221fad72ba78886f8c18083358685965",
+    "lebensmittel.js": "1b77f08f4c2b0a2f1fa4b29216798e0cba310ec21bfc6aeb4d8cb781edd796e9",
     "rechner.css": "d1cef9b07e4ac081c579f4222ec9fcba4d5dcab707c57d7987cacff7505a83ad",
-    "rechner.js": "e299421e5f82fcd768a38195bb9bae24c464800b64c8b4581e1465b9bf10a225",
-    "regeln.js": "dffe7221535227acebc9560a2cbeac02b00ba4c8e6aa042233854c5f8c259ccf",
-    "test.cjs": "e84ad297154ac96554ffa822369edd29825f9896994c1f2886e41da6323b3875"
+    "rechner.js": "557b8b7c3b24e622d3babdd717ad894a885d61436d7ee1635d5355962cf7eb4c",
+    "regeln.js": "5934c2c43c36fd42a9a6642cd2b198a0502c53493b0b588459d7dbbd5688bdaa",
+    "test.cjs": "b98c0ba621e5fe87280b81964b01078361281e034b0b45860f9d4598ac02a1cf"
   },
   "corrections": {
     "id": "BLS 4.0 · Korrekturen 08/2026",
@@ -29,5 +29,5 @@
     "document": "Errata – Zusammenfassung methodischer und inhaltlicher Korrekturen · August 2026",
     "sha256": "ae021760436f1b6af09fd1df46e93b64d94e415f0a3b665e1d901cdee4ddd8c3"
   },
-  "references": "2026-12-27.1"
+  "references": "2026-12-28.1"
 }

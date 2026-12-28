@@ -67,6 +67,9 @@ function BLSKorrektur(db,columns){
  const phe=new Set(BLSStand.groups['7.6'])
  const fish=new Set(['T104100',...BLSStand.groups['7.7']])
  const fatty=[...columns.keys()].filter(k=>['FAT','ENERCC','ENERCJ','FAX'].includes(k)||/^F(?:A(?:SAT|MS|PU)|\d+:)/.test(k)).join(' ')
+ // Eigene Plausibilitätsprüfung für BLS 4.0, keine amtliche Berichtigung.
+ const inconsistent=new Set('T306100 Y637422 G212182 T306182 T306200 T306152 T306132 Y637812 M2R9300 W161000 T306252 T306282 T121702'.split(' '))
+ const detail=fatty.split(' ').filter(k=>!['FAT','ENERCC','ENERCJ'].includes(k)).join(' ')
  const prepared=new Map()
  for(const [code,,,values] of db.rows){
   const read=k=>values[columns.get(k)]
@@ -89,6 +92,20 @@ function BLSKorrektur(db,columns){
   const listed=phe.has(code)
   if(listed||read('PHE')===0&&read('PROT625')>0)
    add(code,'PHE',listed?'7.6':'',()=>({value:null,status:'pending',note:listed?'Phenylalanin wird überprüft':'Plausibilitätsprüfung im Atlas · Null trotz Eiweiß ungeklärt'}))
+  // Eigene Plausibilitätsprüfung, keine vom MRI veröffentlichten Ersatzwerte.
+  const checkAA=code==='H960000'?'VAL':code==='M711100'?'CYSTE':null
+  if(checkAA){
+   if(read(checkAA)!==0||!(read('PROT625')>0))throw Error('Aminosäure neu prüfen · '+code)
+   add(code,checkAA,'',()=>({value:null,status:'pending',note:'Null bei vorhandenem Eiweiß · im Atlas und in Foodie vorsorglich offen'}))
+  }
+  // MRI, BLS 4.0, Kap. 5.6. AAE9 ist eine berechnete Summe, Cystein gehört nicht dazu.
+  if(changes.get(code)?.has('PHE')||checkAA==='VAL')
+   add(code,'AAE9','',()=>({value:null,status:'pending',note:'Die Summe der neun unentbehrlichen Aminosäuren enthält einen ungeklärten Einzelwert.'}))
+  // Prüfgrenze wie bei den Fettsäuren. Gesamtmenge und isolierte Fraktionen haben unterschiedliche Quellen.
+  const [total,soluble,insoluble]=['FIBT','FIBSOL','FIBINS'].map(read)
+  if([total,soluble,insoluble].every(Number.isFinite)&&soluble+insoluble>Math.max(total+1,1.1*total))
+   add(code,'FIBSOL FIBINS','',()=>({value:null,status:'pending',note:'Die Teilmengen übersteigen den Gesamtwert. Ich verwende die angegebenen Gesamtballaststoffe und lasse die Aufteilung offen.'}))
+  if(inconsistent.has(code))add(code,detail,'',()=>({value:null,status:'pending',note:'Die Fettsäuregruppen übersteigen das Gesamtfett um mehr als 1 g und mehr als 10 % je 100 g. Die Aufteilung bleibt vorsorglich offen.'}))
   if(fish.has(code))add(code,fatty,'6.4',()=>({value:null,status:'pending',note:code==='T104100'?
     'Nur die Fettspanne von 2,3 bis 6,3 g je 100 g ist belegt':'Rezeptur mit Sardellen wird überprüft'}))
   const row=changes.get(code)
@@ -109,6 +126,8 @@ const BLSIndex=(db,short={})=>{
  const revisions=BLSKorrektur(db,columns)
  const mapping=fields.map(k=>columns.get(k))
  if(mapping.some((m,i)=>m===undefined&&fields[i]!=='-'))throw Error('BLS-Struktur unbekannt')
+ // BLS 4.0 Abschnitt 5.6. Ein fehlender Einzelwert ist keine gemessene Null.
+ const essential='ILE LEU LYS MET PHE THR TRP VAL HIS'.split(' ').map(k=>columns.get(k))
  const sodium=columns.get('NA'),salt=columns.get('NACL')
  // BLS 4.0 berechnet NACL aus NA. Nur quantifizierbare Beiträge summieren.
  function projected(values,j,edit){
@@ -136,12 +155,14 @@ const BLSIndex=(db,short={})=>{
   const edit=revisions.get(code)?.get(j)
   const values=row[3],raw=values[j],value=projected(values,j,edit)
   const [source,reference]=db.provenance[row[4][j]]
+  const limitedSum=field==='AAE9'&&Number.isFinite(value)&&source==='Formelberechnung'&&essential.some(k=>!Number.isFinite(values[k]))
   const dependency=j===salt?{field:'NA',raw:values[sodium]}:null
   const status=value!==null?(value===0?'zero':'value'):
    dependency&&!Number.isFinite(dependency.raw)?'unquantified-sodium':
    raw==='TR'?'trace':String(raw).startsWith('<')?'below-limit':'missing'
   return {version:db.version,code,title:row[1],field,header:db.headers[j],unit:units[j],basisGrams:100,
    raw,value,status:edit?.status||status,dependency,source:edit?.source||source,reference:edit?.reference||reference,
+   ...(limitedSum?{limitedSum:true}:{}),
    ...(edit?{revision:{...edit,originalSource:source,originalReference:reference}}:{})}
  }
  function search(query){

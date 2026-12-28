@@ -151,7 +151,7 @@ Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes 
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.8.2](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 89 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 91 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.8.3](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 87 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 89 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
 
 ## Dokumentation und offene Datenfragen
 

@@ -28,6 +28,11 @@ try{
  };
  const output=()=>$('fxProtein').textContent;
  const energy=()=>Number($('prDaily').textContent.replace(/\D/g,''));
+ const exampleOnly=()=>{
+  assert.equal(w.foodieDay.get().valid,false);
+  assert.match(output(),/Energieverbrauch/);
+  assert(!$('fxProtein').querySelector('.prLine,.prMeal,#prDaily'));
+ };
  const blocked=()=>{
   assert($('fxProtein').querySelector('.fxNotice'));
   assert(!$('fxProtein').querySelector('.prAnswer,.prLine,.prMeal,[data-meal-protein],#prDaily,#prPal'));
@@ -81,16 +86,29 @@ try{
   assert.equal(output().includes('bisherigen Foodie'),legacy);
   set('Risk',true);blocked();
  }
+ profile({Age:65,Training:1});
+ assert.match(output(),/Schätzwert/);
+ assert.match(output(),/ältere Sporttreibende/);
+ assert.equal(w.foodieDay.get().lo,70);
+ assert.equal(w.foodieDay.get().hi,70);
+ profile({Mass:45});blocked();assert.match(output(),/zeitnah ärztlich/);
+ profile({Mass:64,Height:160});exampleOnly();assert.match(output(),/25 bis unter 30/);
+ profile({Mass:76.8,Height:160});exampleOnly();assert.match(output(),/Atlas-Modell.*65,3 kg.*52 g.*54 g/);
+ set('SkipModel',true);assert.doesNotMatch(output(),/Atlas-Modell/);
+ set('SkipModel',false);assert.match(output(),/Atlas-Modell/);
+ profile({Mass:64.8,Height:180,Age:65});assert.equal(w.foodieDay.get().lo,65);
+ profile({Mass:110});exampleOnly();assert.match(output(),/Atlas-Modell/);
+ profile({Mass:85,Training:1});exampleOnly();assert.doesNotMatch(output(),/1,2–2,0/);
  profile({Mass:85});
- assert.match(output(),/54 g/); // Bezugsgewicht für BMI 22
+ exampleOnly();assert.match(output(),/kein pauschales Bezugsgewicht/);
  assert(!$('fxProtein').querySelector('.prLine b,.prMeal'));
  set('Goal',1);assert.match(output(),/102–136 g/);
  profile({Mass:110,Height:170,Goal:3});assert.match(output(),/82–123 g/);
  set('Risk',true);blocked();
  for(const changes of [
   {Risk:true},{Age:18},{Age:111},{Age:23.5},{Height:119},{Height:231},{Mass:29.9},{Mass:300.1},
-  {Mass:45},{Age:65,Mass:60},{Mass:210,Goal:3},{Mass:110},
-  {Age:65,Mass:85,Goal:1},{Mass:100,Goal:1},{Age:65,Training:1},{Mass:85,Training:1},
+  {Mass:45},{Age:65,Mass:60},{Mass:210,Goal:3},
+  {Age:65,Mass:85,Goal:1},{Mass:100,Goal:1},{Age:65,Training:1,Risk:true},
   ...Object.keys(defaults).filter(k=>!['Risk','Training','Goal'].includes(k)).map(k=>({[k]:''}))
  ]){
   profile();assert.equal(energy(),2320);

@@ -8,13 +8,13 @@ const neu=anwenden(template);
 const nach=auswahl(neu);
 const {manifest,index,rechner}=quelle();
 const M=vm.runInNewContext(rechner+'\n;Materia');
-assert.equal(manifest.version,'0.8.2-local');
-assert.equal(manifest.references,'2026-12-27.1');
+assert.equal(manifest.version,'0.8.3-local');
+assert.equal(manifest.references,'2026-12-28.1');
 assert.equal(index.revision,'BLS 4.0 · Korrekturen 08/2026');
 assert.equal(manifest.release,false);
 assert.equal(manifest.review,'ausstehend');
 assert.equal(manifest.version,M.version);
-assert.equal(manifest.rules,'2026-12-23-prototyp-r6');
+assert.equal(manifest.rules,'2026-12-28-prototyp-r7');
 assert.throws(()=>leseManifest('{}'),/Geänderter Materia-Stand/);
 assert.throws(()=>leseAuszug('{}'),/Geänderter Materia-Stand/);
 assert.equal(nach.length,119);
@@ -41,7 +41,7 @@ const fields='PROT625 ENERCC NACL FASAT FIBT CA FE FAT CHO SUGAR VITD RIBF FOL V
 const revisions={
  H742132:['e',129,126.4,'3.5'],H742100:['e',316,309.2,'3.5'],H742902:['e',128,125.4,'3.5'],
  H750100:['e',349,339.526,'3.5'],B491000:['e',285,284.2,'3.5'],
- H210100:['ca',84.864,254,'2'],G103100:['phe',0,null,'7.6']
+ H960000:['vln',0,null,''],M711100:['cys',0,null,''],H210100:['ca',84.864,254,'2'],G103100:['phe',0,null,'7.6']
 };
 const status={};
 for(const [i,f] of nach.entries()){
@@ -84,6 +84,6 @@ for(const [i,f] of nach.entries()){
   assert.equal(c.dependency.raw,na);
  }
 }
-assert.deepEqual(status,{value:3070,zero:471,'below-limit':61,trace:14,missing:65,'unquantified-sodium':4,pending:1});
+assert.deepEqual(status,{value:3070,zero:469,'below-limit':61,trace:14,missing:65,'unquantified-sodium':4,pending:3});
 assert.equal(M.contribution(25,index.component('H210100','CA').value),63.5);
-console.log('Materia · 97 × 38 Felder, 7 berichtigte Lebensmittel, 145 offene Beiträge, 22 andere Einträge unverändert.');
+console.log('Materia · 97 × 38 Felder, 9 betroffene Lebensmittel, 147 offene Beiträge, 22 andere Einträge unverändert.');

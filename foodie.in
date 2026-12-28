@@ -2376,6 +2376,10 @@ function correctionNote(f,plain=false){
  const labels={e:'Energie neu geschätzt, weil ein Teil der Kohlenhydrate doppelt gezählt wurde.',ca:'Der Calciumwert für Mandeln wurde berichtigt.',phe:'Der Wert für Phenylalanin wird geprüft. Daher bleibt das Aminosäuremuster offen.'};
  const source='https://blsdb.de/bls';
  return Object.entries(f.revision).map(([field,chapter])=>{
+  if(!chapter){
+   const note=(field==='vln'?'Valin':'Cystein')+' steht im BLS mit 0 g je 100 g. Ich lasse den Wert vorsorglich offen. Das Aminosäuremuster ist unvollständig.'
+   return plain?' · '+note+' '+source:'<p class="fine">'+note+' '+link(source,'BLS 4.0 · Eigene Plausibilitätsprüfung')+'</p>'
+  }
   const section='BLS-Korrekturen · August 2026, Abschnitt '+chapter;
   return plain?' · '+labels[field]+' '+section+' '+source:'<p class="fine">'+labels[field]+' '+link(source,section)+'</p>';
  }).join('');
@@ -3903,7 +3907,7 @@ $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"
 <p><a href="#umwelt">Lieferkette</a> · ${link(L.uba+'#page=112','UBA, Tab. 22')} · ${use('agT','AGRIBALYSE')} · ${use('bz','BZfE-Kalender')} · ${use('eu','Eurostat')}</p>
 <p>${link(L.docs+'METHODIK.md','Alle Annahmen und Formeln')} · ${link(L.docs+'QUELLEN.md','Belege und Grenzen')} · ${link(L.docs+'daten.csv','Vollständige Daten')}</p></div>`);
 makePair('swap',foods,['Bisher','Stattdessen'],{'Brotbelag':[38618,30,1,30],'Weniger Salz':[1,50,7,50],'Im Müsli':[38263,250,38969,250],'Beilage':[37919,75,38917,75],'Pfanne':[40199,120,37935,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Schinken & Gouda':[38903,30,38277,30]},swap);
-makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70],'Brot + Hummus':[38110,100,43318,50],'Seitan + Tofu':[40199,60,37935,100],'Hähnchen + Reis':[38867,150,37919,70],'Tempeh + Reis (trocken)':[6,120,37919,75],'Hack + Pasta':[41981,110,37922,85]},mix);
+makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70],'Brot + Kichererbsen':[38110,100,42409,100],'Seitan + Tofu':[40199,60,37935,100],'Hähnchen + Reis':[38867,150,37919,70],'Tempeh + Reis (trocken)':[6,120,37919,75],'Hack + Pasta':[41981,110,37922,85]},mix);
 const defaultEcoPair=[40199,120,37935,120];
 makePair('eco',envRows,['A · bisher','B · Alternative'],{'Seitan & Tofu':defaultEcoPair,'Milch & Soja':[38263,250,38969,250],'Reis & Kartoffeln':[37919,75,38587,250],'Gouda & Tofu':[38277,30,37935,30],'Steak & Seitan':[39213,120,40199,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Lachs & Ei':[38440,120,38141,120]},eco);
 function redraw(id){if(id==='vergleich')compare();if(id==='umwelt')drawEco();if(id==='start')drawHome()}

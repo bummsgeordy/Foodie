@@ -4,8 +4,6 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const {auswahl,pruefe,leseManifest,leseAuszug}=require('./daten.cjs');
-const commit='a064ca1e8166104e43515900285e4b0f2b1319a9';
-const tree='b7625dfe32eb6fb6ad7c740a34c4cce77d282670';
 
 function geprueft(read){
  const files={'manifest.json':read('manifest.json')};
@@ -18,8 +16,13 @@ function paket(dir){
  catch(error){
   console.warn(error.message,'\nLese den festgelegten Commit aus dem lokalen Atlas.');
   const git=(...args)=>execFileSync('git',['-C',path.dirname(dir),...args],{maxBuffer:20_000_000});
-  assert.equal(git('rev-parse',commit+':materia').toString().trim(),tree);
-  return geprueft(name=>git('show',tree+':'+name));
+  // Die exakte Manifest-Prüfsumme bindet auch vor dem ersten gemeinsamen Commit alle Dateien.
+  const commit=git('log','--format=%H','--','materia/manifest.json').toString().trim().split('\n').find(ref=>{
+   if(!ref)return false;
+   try{leseManifest(git('show',ref+':materia/manifest.json'));return true}catch{return false}
+  });
+  assert.ok(commit,'Kein passender Materia-Stand im lokalen Atlas');
+  return geprueft(name=>git('show',commit+':materia/'+name));
  }
 }
 function reduzieren(raw,codes){

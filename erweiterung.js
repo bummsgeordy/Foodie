@@ -622,8 +622,9 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
    ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
    ${optsFx('fxActivity','Alltag einschließlich Sport (PAL)',prActivities.map(([title,pal])=>title+' · '+F(pal,1)))}
   </div>
-  <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Das ändert den Eiweißbereich. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
+  <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Je nach Alter und Gewicht kann sich der Eiweißbereich ändern. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
   <div id="prSpecialGoal" hidden>
+   <label class="prCheck" hidden><input type="checkbox" id="fxSkipModel" autocomplete="off"><span>Mein höheres Gewicht beruht vor allem auf Muskulatur oder ich nehme Medikamente zur Gewichtsabnahme.</span></label>
    <label>Eiweiß bei höherem Körpergewicht<select id="fxGoal">
     <option value="0">Allgemeine Orientierung</option>
     <option value="1">Gewichtsabnahme</option>
@@ -685,11 +686,12 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
  };
  const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
- const h=cm/100,bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h);
+ const h=cm/100,bmi=Materia.bodyMassIndex(w,cm),adj=25*h*h+.25*(w-25*h*h);
  const special=$('prSpecialGoal');
  if(validate!==true){
   const protectedProfile=$('fxRisk').checked||$('fxDiabetes').checked;
   special.hidden=!(bmi>=25)||protectedProfile;
+  $('fxSkipModel').closest('label').hidden=!(bmi>=30)||$('fxGoal').value!=='0'||protectedProfile;
   if(Number.isFinite(bmi)&&bmi<25)$('fxGoal').value='0';
   $('fxTraining').closest('label').hidden=protectedProfile||$('fxGoal').value!=='0';
   jump.textContent='Hinweis zu deinen Angaben ↓';
@@ -700,7 +702,8 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
  const [sex,activity,goal]=['fxSex','fxActivity','fxGoal'].map(id=>$(id).value.trim()?ix(id):NaN);
  const sport=Number($('fxTraining').checked);
  if(![0,1].includes(sex)||!prActivities[activity]||![0,1,3].includes(goal))return msg('Prüfe die Auswahl für Geschlecht, Bewegung und Eiweiß.');
- if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
+ const pause=Materia.weightHold({kg:w,cm,age:a});
+ if(pause)return msg(pause);
  const energy=dailyEnergy({age:a,cm,kg:w,sex,activity,training:sport});
  if(!energy)return msg('Für diese Angaben konnte der Energiebedarf nicht berechnet werden. Prüfe bitte die Auswahl.');
  if($('fxDiabetes').checked){
@@ -719,17 +722,25 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
  if(bmi<25||a>=65)return msg('Eine beabsichtigte Abnahme bei Normalgewicht oder ab 65 Jahren zuerst individuell einordnen. Kraft, Funktion und ausreichende Versorgung sind besonders wichtig.');
  if(bmi>=30)return msg('Bei Adipositas kann das aktuelle Gewicht den Bedarf überschätzen. Lege mit einer Fachkraft fest, welches Bezugsgewicht und welche Spanne zu dir passen.');
  ref=w;coef='1,2–1,6';lo=1.2*ref;hi=1.6*ref;how='Beispiel für die aktive Abnahme mit dem aktuellen Gewicht. US-Fachgesellschaften diskutieren diesen Bereich. Eine allgemeingültige Bezugsgröße ist nicht gesichert. Dies ist kein individuelles Mindestziel. '+link(external.glp[1],'Fachgesellschaften · Eiweiß beim Abnehmen');
+  }else if(bmi>=25){
+  // Frühere gültige BMI-22-Beispiele als Eingaben öffnen, ohne das frühere Tagesziel zu setzen.
+  if(validate===true)return bmi<30&&!sport&&preference.value==='dge';
+  const model=Materia.adjustedProteinWeight({age:a,kg:w,cm,sex:1-sex,activity,skipModel:$('fxSkipModel').checked});
+  const consumption='Geschätzter Energieverbrauch einschließlich Sport · ca. '+F(energy.kcal,0)+' kcal pro Tag. ';
+  if(!model)return msg(consumption+(bmi<30?'Bei einem BMI von 25 bis unter 30 lege ich kein pauschales Bezugsgewicht für Eiweiß fest. Die DGE bezieht ihre Empfehlung auf Normalgewicht.':'Bei hohem Muskelanteil, Medikamenten zur Gewichtsabnahme oder außerhalb des Modellbereichs bleibt das Eiweißbeispiel offen.')+' Bitte kläre individuell, welches Gewicht als Grundlage passt.');
+  const amounts=Materia.protein(model.adjusted,a);
+  return msg(consumption+'<br><b>Atlas-Modell ab BMI 30 · Rechenbeispiel</b><br>Zum Robinson-Gewicht von etwa '+F(model.base,1)+' kg kommen 40 % des Mehrgewichts. Mit rund '+F(model.adjusted,1)+' kg ergeben sich pro Tag etwa '+F(amounts.dge,0)+' g Eiweiß (DGE/ÖGE-Faktor '+F(a>=65?1:.8,1)+' g/kg) und '+F(amounts.efsa,0)+' g (EFSA-Faktor 0,83 g/kg). Die Kombination ist eine Modellannahme. Plane die Menge individuell. '+link('https://naehrstoffatlas.engert.me/#protein-bezugsgewicht','Rechenweg und Quellen im Nährstoffatlas'));
+ }else if(sport===1&&a>=65){
+ how='Ab 65 Jahren zeige ich den allgemeinen Schätzwert. Die DGE nennt für Sport je nach Belastung und Ziel 1,2–2,0 g/kg. Für ältere Sporttreibende nennt sie keine eigene Spanne. '+link(external.sport[1],'DGE · Protein im Sport');
  }else if(sport===1){
- if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
+ if(bmi>=25)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab. '+link(external.sport[1],'DGE · Protein im Sport');
- }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
- else if(bmi>=25){ref=22*h*h;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
- else how=a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
+ } else how=a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
  if(lo===undefined){
   lo=hi=Materia.protein(ref,a).dge;
   coef=F(Materia.protein(1,a).dge,1);
  }
- let basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
+ let basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1&&a<65?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
  // Die Wahl gilt nur im regulären Vergleich. Gespeicherte Kombinationen
  // vor dem Anwenden prüfen, ohne das laufende Profil zu verändern.
  const eligible=basis==='DGE'&&bmi<25;

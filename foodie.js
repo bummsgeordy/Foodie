@@ -323,27 +323,50 @@ function describeTool(id,part){
  startupPhase=3;
 
 const Materia=(()=>{
- const version='0.8.2-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
+ const version='0.8.3-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
  const activityKeys=['seated','mixed','standing','heavy']
  function normalized(x,origin='atlas'){
   const group=origin==='atlas'?['female','male']:['male','female']
   const training=origin==='atlas'?'included':({0:'none',1:'unquantified',2:'example'})[x.training]
   return {ageYears:x.age,weightKg:x.kg,heightCm:x.cm,referenceGroup:group[x.sex],activity:activityKeys[x.activity],training,activityIncludesTraining:origin==='atlas'}
  }
+ // Grenzwerte nur um Gleitkommafehler stabilisieren, nie den Anzeige-BMI verwenden.
+ function bodyMassIndex(kg,cm){
+  if(!Number.isFinite(kg)||!Number.isFinite(cm)||kg<=0||cm<=0)return null
+  const value=kg*10000/(cm*cm)
+  if(!Number.isFinite(value))return null
+  return [16,18.5,20,25,30,60].find(b=>Math.abs(value-b)<=4*Number.EPSILON*b)??value
+ }
+ function weightHold(p){
+  const b=bodyMassIndex(p.kg,p.cm)
+  if(b===null)return ''
+  if(b<16)return 'Bitte lass dein niedriges Gewicht zeitnah ärztlich abklären. Nach längerer Nahrungspause kann ein schneller Kostaufbau gefährlich sein.'
+  if(b<18.5)return 'Bei einem BMI unter 18,5 zeige ich keine persönlichen Ziele. Bitte lass deinen Ernährungszustand individuell beurteilen.'
+  if(b>60||p.age>=65&&b<20)return 'Diese Angaben liegen außerhalb unseres vorsichtigen Rechenbereichs (BMI über 60 oder ab 65 Jahren unter 20). Bitte lass deinen Bedarf individuell einordnen. Das ist keine Diagnose.'
+  return ''
+ }
+ const restrictedProfile=p=>!!(p.stage||p.gdm||p.absorb||p.kidney||p.sarc||p.lowIntake||weightHold(p))
  function calculate(x){
   const {ageYears:a,heightCm:h,weightKg:w,referenceGroup:g,activity,training,activityIncludesTraining:included}=x
   const fail=reason=>({ok:false,version,reason})
   if(!Number.isInteger(a)||a<19||a>95||!Number.isFinite(w)||w<35||w>220||!Number.isFinite(h)||h<130||h>220)return fail('Eingaben außerhalb der Modellgrenzen')
   if(!['male','female'].includes(g)||!activityKeys.includes(activity))return fail('Referenzgruppe oder Alltag fehlt')
   if(included===true?training!=='included':included!==false||!['none','example','unquantified'].includes(training))return fail('Sportzuordnung prüfen')
-  const bmi=w/((h/100)**2),rest=(.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
+  const bmi=bodyMassIndex(w,h),rest=(.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
   const raw=rest*(factors[activityKeys.indexOf(activity)]+(training==='example'?.3:0))
   return {ok:true,version,bmi,rest,raw,kcal:Math.round(raw/10)*10,unit:'kcal/Tag',scope:training==='unquantified'?'Alltag ohne Training':'Tagesmodell'}
  }
  const calc=x=>{const r=calculate(normalized(x));return r.ok?r:null}
  const valid=x=>!!calc(x)
  const protein=(kg,years)=>({dge:kg*(years>=65?1:.8),type:years>=65?'est':'point',efsa:kg*.83})
- const contribution=(g,per100)=>Number.isFinite(g)&&g>=0&&Number.isFinite(per100)?g*per100/100:null
+ // Gemeinsames Rechenbeispiel. Robinson + 40 % des Mehrgewichts, kein Therapieziel.
+ function adjustedProteinWeight(x){
+  if(!valid(x)||restrictedProfile(x)||x.diabetes||x.skipModel||bodyMassIndex(x.kg,x.cm)<30)return null
+  const inches=(x.cm-152.4)/2.54
+  const base=x.sex===1?52+1.9*inches:49+1.7*inches
+  return {base,adjusted:base+.4*(x.kg-base)}
+ }
+ const contribution=(g,per100)=>Number.isFinite(g)&&g>=0&&Number.isFinite(per100)&&per100>=0&&Number.isFinite(g*per100)?g*per100/100:null
  function form(x,prefix=''){
   if(!/^[a-zA-Z0-9_-]*$/.test(prefix))throw Error("Präfix")
   const n=(id,title,min,max)=>`<label>${title}<input autocomplete="off" type="number" id="${prefix}${id}" min="${min}" max="${max}" step="${id==='age'?1:'any'}" inputmode="${id==='age'?'numeric':'decimal'}" value="${Number.isFinite(x[id])?x[id]:''}" required></label>`
@@ -353,7 +376,8 @@ const Materia=(()=>{
  const result=(x,restricted=false)=>{
   const v=calc(x)
   if(!v)return 'Bitte prüfe Alter (19–95 Jahre), Größe (130–220 cm) und Gewicht (35–220 kg).'
-  if(restricted)return 'Für dieses Profil bleibt der Energievergleich offen.'
+  if(weightHold(x))return weightHold(x)
+  if(restricted||restrictedProfile(x))return 'Für dieses Profil bleibt der Energievergleich offen.'
   return `<div class="materia-output"><div>Geschätzter Verbrauch<b>${v.kcal.toLocaleString('de-DE')} kcal/Tag</b></div><div>BMI<b>${v.bmi.toLocaleString('de-DE',{maximumFractionDigits:1})} kg/m²</b></div></div><div class="materia-note">Sport ist bereits berücksichtigt. Der tatsächliche Verbrauch kann abweichen.</div>`
  }
  // Nur für D₂/D₃. Die Einheit µg VDE kann zusätzlich andere Verbindungen umfassen.
@@ -362,7 +386,7 @@ const Materia=(()=>{
   const iu=ug*40
   return Number.isFinite(iu)?iu:null
  }
- return Object.freeze({version,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
+ return Object.freeze({version,bodyMassIndex,weightHold,adjustedProteinWeight,restrictedProfile,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
 })()
 
 
@@ -469,7 +493,7 @@ const foods = [
 {"id":38576,"n":"Erbsen, trocken","g":"Hülsenfrüchte","m":60,"c":2.3,"page":9,"proxy":"","orig":"Erbse reif","code":"G760400","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{},"omegaMethod":["Logische Null","Logische Null"],"p":23.023,"e":311,"s":0.06,"f":0.26,"b":22.03,"ca":59,"fe":5.624,"fat":1.44,"kh":40.5,"sugar":3.3,"vd":0,"b2":0.274,"fol":19,"b12":0,"na":24,"kal":987,"mg":63,"ph":313,"zn":2.808,"iod":6,"epa":0,"dha":0,"vitc":1.6,"mono":0.11,"poly":0.8,"ala":0.16,"chol":0,"cys":0.273,"his":0.586,"ile":0.983,"leu":1.68,"lys":1.77,"met":0.195,"phe":1.15,"thr":0.813,"trp":0.159,"tyr":0.518,"vln":1.04,"aaSource":"Nährstoffdatenbank"},
 {"id":38960,"n":"Erbsenmehl","g":"Hülsenfrüchte","m":30,"c":null,"page":null,"proxy":"","orig":"Erbsenmehl","code":"H710400","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{},"omegaMethod":["Logische Null","Logische Null"],"p":20.905,"e":280,"s":0.06,"f":0.13,"b":11.367,"ca":47,"fe":4.3,"fat":1.3,"kh":40.5,"sugar":3.3,"vd":0,"b2":0.274,"fol":19,"b12":0,"na":24,"kal":1030,"mg":96,"ph":417,"zn":2.5,"iod":6,"epa":0,"dha":0,"vitc":1.6,"mono":0.26,"poly":0.58,"ala":0.085,"chol":0,"cys":0.272,"his":0.485,"ile":0.757,"leu":1.377,"lys":1.397,"met":0.175,"phe":0.951,"thr":0.815,"trp":0.136,"tyr":0.698,"vln":0.854,"aaSource":"Literatur"},
 {"id":38570,"n":"Ackerbohnen, trocken","g":"Hülsenfrüchte","m":60,"c":null,"page":null,"proxy":"","orig":"Dicke Bohne reif","code":"H750100","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{},"omegaMethod":["Logische Null","Logische Null"],"p":27,"e":339.526,"s":0.032,"f":0.241,"b":15,"ca":103,"fe":6.7,"fat":1.53,"kh":46.7,"sugar":4.94,"vd":0,"b2":0.333,"fol":96,"b12":0,"na":13,"kal":1060,"mg":192,"ph":421,"zn":3.14,"iod":1.772,"epa":0,"dha":0,"vitc":1.4,"mono":null,"poly":0,"ala":null,"chol":0,"cys":0.334,"his":0.664,"ile":1.05,"leu":1.96,"lys":1.67,"met":0.213,"phe":1.1,"thr":0.928,"trp":0.247,"tyr":0.827,"vln":1.16,"aaSource":"Nährstoffdatenbank","revision":{"e":"3.5"}},
-{"id":43318,"n":"Hummus","g":"Hülsenfrüchte","m":30,"c":null,"page":null,"proxy":"","orig":"Hummus/Kichererbsenmus","code":"H960000","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{},"omegaMethod":["Rezeptberechnung","Rezeptberechnung"],"p":5.9,"e":324,"s":0.98,"f":3.5,"b":5.9,"ca":58,"fe":1.7,"fat":28.5,"kh":8,"sugar":0.7,"vd":0,"b2":0.05,"fol":28,"b12":0,"na":392,"kal":190,"mg":65,"ph":155,"zn":1.2,"iod":1,"epa":0,"dha":0,"vitc":1.4,"mono":14,"poly":9.5,"ala":0.1,"chol":0.05,"cys":0.1,"his":0.2,"ile":0.304,"leu":0.4,"lys":0.321,"met":0.122,"phe":0.294,"thr":0.222,"trp":0.08,"tyr":0.215,"vln":0,"aaSource":"Rezeptberechnung"},
+{"id":43318,"n":"Hummus","g":"Hülsenfrüchte","m":30,"c":null,"page":null,"proxy":"","orig":"Hummus/Kichererbsenmus","code":"H960000","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{"vln":"pending"},"omegaMethod":["Rezeptberechnung","Rezeptberechnung"],"p":5.9,"e":324,"s":0.98,"f":3.5,"b":5.9,"ca":58,"fe":1.7,"fat":28.5,"kh":8,"sugar":0.7,"vd":0,"b2":0.05,"fol":28,"b12":0,"na":392,"kal":190,"mg":65,"ph":155,"zn":1.2,"iod":1,"epa":0,"dha":0,"vitc":1.4,"mono":14,"poly":9.5,"ala":0.1,"chol":0.05,"cys":0.1,"his":0.2,"ile":0.304,"leu":0.4,"lys":0.321,"met":0.122,"phe":0.294,"thr":0.222,"trp":0.08,"tyr":0.215,"vln":null,"aaSource":"Rezeptberechnung","revision":{"vln":""}},
 {"id":38437,"n":"Erdnüsse, geröstet","g":"Nüsse, Saaten & Öl","m":25,"c":null,"page":null,"proxy":"","orig":"Erdnuss geröstet","code":"H110600","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{"vitc":"<LOD or <LOQ"},"omegaMethod":["Logische Null","Logische Null"],"p":29,"e":620,"s":0.008,"f":7.7,"b":8.4,"ca":59.2,"fe":1.528,"fat":49.7,"kh":9.9,"sugar":4.9,"vd":0,"b2":0.14,"fol":77.5,"b12":0,"na":3,"kal":687,"mg":165.1,"ph":336.5,"zn":3.4,"iod":0,"epa":0,"dha":0,"vitc":null,"mono":26.1,"poly":9.74,"ala":0.025,"chol":0,"cys":0.43,"his":0.71,"ile":1.23,"leu":2.03,"lys":1.1,"met":0.31,"phe":1.54,"thr":0.85,"trp":0.32,"tyr":1.19,"vln":1.45,"aaSource":"Nährstoffdatenbank"},
 {"id":38563,"n":"Mandeln","g":"Nüsse, Saaten & Öl","m":25,"c":null,"page":null,"proxy":"","orig":"Mandel süß","code":"H210100","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{},"omegaMethod":["Logische Null","Logische Null"],"p":22.333,"e":544,"s":0.00518,"f":4.01,"b":10,"ca":254,"fe":3.11033,"fat":46.6,"kh":3.87,"sugar":3.634,"vd":0,"b2":1.22,"fol":45,"b12":0,"na":2.07,"kal":676.427,"mg":217.984,"ph":554.8,"zn":3.15574,"iod":1.07549,"epa":0,"dha":0,"vitc":1,"mono":29.51,"poly":10.3,"ala":0.04,"chol":0,"cys":0.38,"his":0.52,"ile":0.88,"leu":1.46,"lys":0.58,"met":0.27,"phe":1.16,"thr":0.61,"trp":0.17,"tyr":0.62,"vln":1.14,"aaSource":"Nährstoffdatenbank","revision":{"ca":"2"}},
 {"id":38435,"n":"Walnusskerne","g":"Nüsse, Saaten & Öl","m":25,"c":null,"page":null,"proxy":"","orig":"Walnuss","code":"H120100","land":null,"water":null,"unit":"g","animal":false,"rock":null,"prim":null,"flags":{"s":"unquantified-sodium","b12":"<LOD","na":"<LOD","epa":"<LOD","dha":"<LOD","vitc":"<LOD","chol":"<LOD"},"omegaMethod":["Analyse","Analyse"],"p":16.07,"e":721,"s":null,"f":6.516,"b":4.6,"ca":87.3,"fe":2.78,"fat":70.6,"kh":3,"sugar":2.68,"vd":0,"b2":0.13,"fol":72.8,"b12":null,"na":null,"kal":444,"mg":140,"ph":320,"zn":2.64,"iod":3,"epa":null,"dha":null,"vitc":null,"mono":11.653,"poly":51.648,"ala":10.06,"chol":null,"cys":0.22,"his":0.37,"ile":0.57,"leu":1.06,"lys":0.41,"met":0.26,"phe":0.65,"thr":0.49,"trp":0.19,"tyr":0.47,"vln":0.7,"aaSource":"Analyse"},
@@ -482,7 +506,7 @@ const foods = [
 {"id":38263,"n":"Vollmilch, 3,5 %","g":"Milch & Ei","m":250,"c":1.4,"page":11,"proxy":"ESL-Vollmilch im Karton","orig":"Vollmilch frisch, 3,5 % Fett, pasteurisiert","code":"M111300","land":0.5,"water":2000,"unit":"g","animal":true,"rock":20,"prim":2,"flags":{"cys":"<LOQ"},"omegaMethod":["Musterberechnung","Musterberechnung"],"p":3.55,"e":62,"s":0.0872,"f":2.209,"b":0,"ca":117,"fe":0.018,"fat":3.49,"kh":4.03,"sugar":4.03,"vd":0,"b2":0.138,"fol":4.5,"b12":0.37,"na":34.9,"kal":153.5,"mg":11.2,"ph":93,"zn":0.34,"iod":14,"epa":0,"dha":0,"vitc":0.95572,"mono":0.777,"poly":0.068,"ala":0.023052,"chol":13.9,"cys":null,"his":0.09,"ile":0.17,"leu":0.31,"lys":0.29,"met":0.08,"phe":0.16,"thr":0.14,"trp":0.049,"tyr":0.16,"vln":0.2,"aaSource":"Analyse"},
 {"id":38596,"n":"Vollmilch, laktosefrei","g":"Milch & Ei","m":250,"c":1.4,"page":11,"proxy":"ESL-Vollmilch im Karton","orig":"Vollmilch 3,5 % Fett, laktosefrei, pasteurisiert","code":"M114300","land":null,"water":null,"unit":"g","animal":true,"rock":null,"prim":null,"flags":{},"omegaMethod":["Musterberechnung","Musterberechnung"],"p":3.55,"e":62,"s":0.0872,"f":2.39,"b":0,"ca":117,"fe":0.018,"fat":3.49,"kh":4.15,"sugar":4.15,"vd":0,"b2":0.138,"fol":4.5,"b12":0.37,"na":34.9,"kal":153.5,"mg":11.2,"ph":93,"zn":0.34,"iod":11.7,"epa":0,"dha":0,"vitc":0.95572,"mono":0.87,"poly":0.12,"ala":0.01,"chol":13.9,"cys":0.02,"his":0.09,"ile":0.17,"leu":0.31,"lys":0.29,"met":0.08,"phe":0.16,"thr":0.14,"trp":0.05,"tyr":0.16,"vln":0.2,"aaSource":"Musterberechnung"},
 {"id":38683,"n":"Skyr natur","g":"Milch & Ei","m":150,"c":null,"page":null,"proxy":"","orig":"Skyr, Frischkäse < 10 % Fett i. Tr.","code":"M710100","land":null,"water":null,"unit":"g","animal":true,"rock":null,"prim":null,"flags":{"b12":"<LOQ","vitc":"<LOD"},"omegaMethod":["Analyse","Analyse"],"p":10.35,"e":64,"s":0.0832,"f":0.47,"b":0.18,"ca":127.5,"fe":0.041,"fat":0.84,"kh":3.19,"sugar":3.14,"vd":0,"b2":0.27,"fol":12.5,"b12":null,"na":33.3,"kal":141.5,"mg":11.3,"ph":152.5,"zn":0.46,"iod":20.35,"epa":0,"dha":0,"vitc":null,"mono":0.27,"poly":0.057,"ala":0,"chol":5.2,"cys":0.082,"his":0.324,"ile":0.616,"leu":1.28,"lys":0.982,"met":0.296,"phe":0.612,"thr":0.528,"trp":0.156,"tyr":0.602,"vln":0.749,"aaSource":"Analyse"},
-{"id":38681,"n":"Körniger Frischkäse","g":"Milch & Ei","m":150,"c":null,"page":null,"proxy":"","orig":"Körniger Frischkäse < 10 % Fett i. Tr.","code":"M711100","land":null,"water":null,"unit":"g","animal":true,"rock":null,"prim":null,"flags":{},"omegaMethod":["-","-"],"p":11.8,"e":73,"s":0.5,"f":0.771,"b":0,"ca":100,"fe":0.07,"fat":1.2,"kh":3,"sugar":3,"vd":0,"b2":0.23,"fol":26,"b12":0.7,"na":200,"kal":120,"mg":10,"ph":170,"zn":0.5,"iod":14,"epa":null,"dha":null,"vitc":4.205,"mono":0.273,"poly":0.034,"ala":0.01,"chol":3,"cys":0,"his":0.3,"ile":0.6,"leu":1.1,"lys":0.9,"met":0.3,"phe":0.6,"thr":0.4,"trp":0.2,"tyr":0.6,"vln":0.8,"aaSource":"Musterberechnung"},
+{"id":38681,"n":"Körniger Frischkäse","g":"Milch & Ei","m":150,"c":null,"page":null,"proxy":"","orig":"Körniger Frischkäse < 10 % Fett i. Tr.","code":"M711100","land":null,"water":null,"unit":"g","animal":true,"rock":null,"prim":null,"flags":{"cys":"pending"},"omegaMethod":["-","-"],"p":11.8,"e":73,"s":0.5,"f":0.771,"b":0,"ca":100,"fe":0.07,"fat":1.2,"kh":3,"sugar":3,"vd":0,"b2":0.23,"fol":26,"b12":0.7,"na":200,"kal":120,"mg":10,"ph":170,"zn":0.5,"iod":14,"epa":null,"dha":null,"vitc":4.205,"mono":0.273,"poly":0.034,"ala":0.01,"chol":3,"cys":null,"his":0.3,"ile":0.6,"leu":1.1,"lys":0.9,"met":0.3,"phe":0.6,"thr":0.4,"trp":0.2,"tyr":0.6,"vln":0.8,"aaSource":"Musterberechnung","revision":{"cys":""}},
 {"id":38277,"n":"Gouda, 48 % i. Tr.","g":"Milch & Ei","m":30,"c":5.7,"page":11,"proxy":"Käse im Durchschnitt","orig":"Gouda 48 % Fett i. Tr.","code":"M402600","land":1.5,"water":6000,"unit":"g","animal":true,"rock":60,"prim":8,"flags":{},"omegaMethod":["Analyse","Analyse"],"p":22.47,"e":379,"s":2.17,"f":22.53,"b":0,"ca":862.7,"fe":0.196,"fat":31.58,"kh":0,"sugar":0,"vd":0.35,"b2":0.202,"fol":43.6,"b12":1.78,"na":868,"kal":100.1,"mg":31.1,"ph":557.7,"zn":3.59,"iod":11.8,"epa":0,"dha":0,"vitc":1.06,"mono":6.806,"poly":0.661,"ala":0.181,"chol":50.35,"cys":0.11,"his":0.73,"ile":1.2,"leu":2.31,"lys":1.96,"met":0.61,"phe":1.27,"thr":0.88,"trp":0.31,"tyr":1.38,"vln":1.52,"aaSource":"Analyse"},
 {"id":38002,"n":"Feta","g":"Milch & Ei","m":30,"c":7,"page":11,"proxy":"","orig":"Feta mind. 45 % Fett i. Tr.","code":"M012200","land":null,"water":null,"unit":"g","animal":true,"rock":null,"prim":null,"flags":{"b":"<LOD","vitc":"<LOD"},"omegaMethod":["Analyse","Analyse"],"p":15.68,"e":284,"s":2.392,"f":16.06,"b":null,"ca":248,"fe":0.14,"fat":24.09,"kh":0,"sugar":0,"vd":0,"b2":0.43,"fol":21,"b12":0.44,"na":957,"kal":57,"mg":16.8,"ph":223,"zn":1.04,"iod":78,"epa":17,"dha":12,"vitc":null,"mono":5.07,"poly":1.089,"ala":0.181,"chol":69.3,"cys":0.09,"his":0.48,"ile":0.82,"leu":1.66,"lys":1.37,"met":0.43,"phe":0.89,"thr":0.7,"trp":0.23,"tyr":0.87,"vln":1.15,"aaSource":"Analyse"},
 {"id":38141,"n":"Hühnerei, roh","g":"Milch & Ei","m":120,"c":3,"page":11,"proxy":"Ei, Schalenanteil unberücksichtigt","orig":"Hühnerei roh","code":"E111100","land":3,"water":900,"unit":"g","animal":true,"rock":10,"prim":6,"flags":{"vitc":"<LOD or <LOQ"},"omegaMethod":["Literatur","Literatur"],"p":13.175,"e":135,"s":0.385,"f":2.437,"b":0,"ca":52,"fe":1.8,"fat":9,"kh":0.34,"sugar":0.34,"vd":1.8,"b2":0.5,"fol":76,"b12":2.7,"na":154,"kal":138,"mg":13,"ph":210,"zn":1.28,"iod":43.5,"epa":0,"dha":59,"vitc":null,"mono":3.425,"poly":1.415,"ala":0.046,"chol":350,"cys":0.316,"his":0.3,"ile":0.774,"leu":1.128,"lys":0.847,"met":0.436,"phe":0.758,"thr":0.619,"trp":0.202,"tyr":0.53,"vln":0.954,"aaSource":"Aggregation"},
@@ -911,6 +935,10 @@ function correctionNote(f,plain=false){
  const labels={e:'Energie neu geschätzt, weil ein Teil der Kohlenhydrate doppelt gezählt wurde.',ca:'Der Calciumwert für Mandeln wurde berichtigt.',phe:'Der Wert für Phenylalanin wird geprüft. Daher bleibt das Aminosäuremuster offen.'};
  const source='https://blsdb.de/bls';
  return Object.entries(f.revision).map(([field,chapter])=>{
+  if(!chapter){
+   const note=(field==='vln'?'Valin':'Cystein')+' steht im BLS mit 0 g je 100 g. Ich lasse den Wert vorsorglich offen. Das Aminosäuremuster ist unvollständig.'
+   return plain?' · '+note+' '+source:'<p class="fine">'+note+' '+link(source,'BLS 4.0 · Eigene Plausibilitätsprüfung')+'</p>'
+  }
   const section='BLS-Korrekturen · August 2026, Abschnitt '+chapter;
   return plain?' · '+labels[field]+' '+section+' '+source:'<p class="fine">'+labels[field]+' '+link(source,section)+'</p>';
  }).join('');
@@ -2440,7 +2468,7 @@ $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"
 <p><a href="#umwelt">Lieferkette</a> · ${link(L.uba+'#page=112','UBA, Tab. 22')} · ${use('agT','AGRIBALYSE')} · ${use('bz','BZfE-Kalender')} · ${use('eu','Eurostat')}</p>
 <p>${link(L.docs+'METHODIK.md','Alle Annahmen und Formeln')} · ${link(L.docs+'QUELLEN.md','Belege und Grenzen')} · ${link(L.docs+'daten.csv','Vollständige Daten')}</p></div>`);
 makePair('swap',foods,['Bisher','Stattdessen'],{'Brotbelag':[38618,30,1,30],'Weniger Salz':[1,50,7,50],'Im Müsli':[38263,250,38969,250],'Beilage':[37919,75,38917,75],'Pfanne':[40199,120,37935,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Schinken & Gouda':[38903,30,38277,30]},swap);
-makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70],'Brot + Hummus':[38110,100,43318,50],'Seitan + Tofu':[40199,60,37935,100],'Hähnchen + Reis':[38867,150,37919,70],'Tempeh + Reis (trocken)':[6,120,37919,75],'Hack + Pasta':[41981,110,37922,85]},mix);
+makePair('aa',aaRows,['Zutat 1','Zutat 2'],{'Bulgur + Linsen':[38917,55,38575,70],'Brot + Kichererbsen':[38110,100,42409,100],'Seitan + Tofu':[40199,60,37935,100],'Hähnchen + Reis':[38867,150,37919,70],'Tempeh + Reis (trocken)':[6,120,37919,75],'Hack + Pasta':[41981,110,37922,85]},mix);
 const defaultEcoPair=[40199,120,37935,120];
 makePair('eco',envRows,['A · bisher','B · Alternative'],{'Seitan & Tofu':defaultEcoPair,'Milch & Soja':[38263,250,38969,250],'Reis & Kartoffeln':[37919,75,38587,250],'Gouda & Tofu':[38277,30,37935,30],'Steak & Seitan':[39213,120,40199,120],'Hack & Tofu':[41981,120,37935,120],'Hähnchen & Tofu':[38867,120,37935,120],'Lachs & Ei':[38440,120,38141,120]},eco);
 function redraw(id){if(id==='vergleich')compare();if(id==='umwelt')drawEco();if(id==='start')drawHome()}
@@ -4613,13 +4641,14 @@ function initProfileMemory(recalculate){
   }
   return values;
  }
+ const calculationNotice=()=>window.foodieDay.get().valid?'Dein Tagesbedarf wurde neu berechnet.':'Die Eingaben bleiben erhalten. Die persönlichen Tagesanteile sind nach den aktuellen Regeln offen.';
  function update(){
   const same=saved&&!migrated.has(saved)&&fields.every(f=>valueOf(f)===saved[f.id])&&!protectedProfile();
   const valid=window.foodieDay.get().valid;
   const message=protectedProfile()?'Mit aktivem Sicherheitshinweis sind Speichern und Laden gesperrt.':
    blocked?'Der Browserspeicher ist gesperrt. Dateien kannst du weiterhin lokal speichern und laden.':
    notice||(migrated.has(saved)?'Dein früherer Sportzuschlag entfällt. Prüfe bitte die Aktivität inklusive Sport und speichere bei Bedarf neu.':
-   same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
+   same&&!valid?calculationNotice():same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
    saved?'Beim nächsten Öffnen gelten wieder die gespeicherten Angaben.':
    valid?'Ohne Speichern gelten deine Angaben bis zum Neuladen.':'Für diese Angaben lässt sich kein Profil speichern.');
   if(status.textContent!==message)status.textContent=message;
@@ -4686,7 +4715,7 @@ function initProfileMemory(recalculate){
   edited();
   read(false);
   if(saved){
-   if(load(saved))notice=migrated.has(saved)?'':'Gespeicherte Angaben übernommen. Dein Tagesbedarf wurde neu berechnet.';
+   if(load(saved))notice=migrated.has(saved)?'':'Gespeicherte Angaben übernommen. '+calculationNotice();
    else if(!protectedProfile())damaged();
   }else if(!notice)notice='Keine gespeicherten Angaben gefunden.';
   update();
@@ -4749,7 +4778,7 @@ function initProfileMemory(recalculate){
   }
   notice='';
   update();
-  feedback.textContent='Datei übernommen. '+(migrated.has(values)?'Bitte prüfe die Aktivität einschließlich Sport. Der separate Zuschlag entfällt.':'Dein Tagesbedarf wurde neu berechnet.');
+  feedback.textContent='Datei übernommen. '+(migrated.has(values)?'Bitte prüfe die Aktivität einschließlich Sport. Der separate Zuschlag entfällt.':calculationNotice());
  };
  // Andere Tabs dürfen das laufende Beispiel oder einen Kochvorgang nicht ändern.
  window.addEventListener('storage',e=>{
@@ -5390,8 +5419,9 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
    ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
    ${optsFx('fxActivity','Alltag einschließlich Sport (PAL)',prActivities.map(([title,pal])=>title+' · '+F(pal,1)))}
   </div>
-  <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Das ändert den Eiweißbereich. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
+  <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Je nach Alter und Gewicht kann sich der Eiweißbereich ändern. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
   <div id="prSpecialGoal" hidden>
+   <label class="prCheck" hidden><input type="checkbox" id="fxSkipModel" autocomplete="off"><span>Mein höheres Gewicht beruht vor allem auf Muskulatur oder ich nehme Medikamente zur Gewichtsabnahme.</span></label>
    <label>Eiweiß bei höherem Körpergewicht<select id="fxGoal">
     <option value="0">Allgemeine Orientierung</option>
     <option value="1">Gewichtsabnahme</option>
@@ -5453,11 +5483,12 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
   target.innerHTML=`<div class="fxNotice"><b>Individuell einordnen</b><p>${t}</p><small>In Rezepten und im Tagesplan bleiben die persönlichen Tagesanteile deshalb offen.</small></div>`;
  };
  const [a,cm,w]=['fxAge','fxHeight','fxMass'].map(id=>$(id).validity.valid?$(id).valueAsNumber:NaN);
- const h=cm/100,bmi=w/(h*h),adj=25*h*h+.25*(w-25*h*h);
+ const h=cm/100,bmi=Materia.bodyMassIndex(w,cm),adj=25*h*h+.25*(w-25*h*h);
  const special=$('prSpecialGoal');
  if(validate!==true){
   const protectedProfile=$('fxRisk').checked||$('fxDiabetes').checked;
   special.hidden=!(bmi>=25)||protectedProfile;
+  $('fxSkipModel').closest('label').hidden=!(bmi>=30)||$('fxGoal').value!=='0'||protectedProfile;
   if(Number.isFinite(bmi)&&bmi<25)$('fxGoal').value='0';
   $('fxTraining').closest('label').hidden=protectedProfile||$('fxGoal').value!=='0';
   jump.textContent='Hinweis zu deinen Angaben ↓';
@@ -5468,7 +5499,8 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
  const [sex,activity,goal]=['fxSex','fxActivity','fxGoal'].map(id=>$(id).value.trim()?ix(id):NaN);
  const sport=Number($('fxTraining').checked);
  if(![0,1].includes(sex)||!prActivities[activity]||![0,1,3].includes(goal))return msg('Prüfe die Auswahl für Geschlecht, Bewegung und Eiweiß.');
- if(bmi<18.5||bmi>60||(a>=65&&bmi<20))return msg('Foodie gibt bei diesen Eingaben vorsichtshalber keinen Zahlenwert aus. Lass deinen Ernährungszustand individuell beurteilen.');
+ const pause=Materia.weightHold({kg:w,cm,age:a});
+ if(pause)return msg(pause);
  const energy=dailyEnergy({age:a,cm,kg:w,sex,activity,training:sport});
  if(!energy)return msg('Für diese Angaben konnte der Energiebedarf nicht berechnet werden. Prüfe bitte die Auswahl.');
  if($('fxDiabetes').checked){
@@ -5487,17 +5519,25 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
  if(bmi<25||a>=65)return msg('Eine beabsichtigte Abnahme bei Normalgewicht oder ab 65 Jahren zuerst individuell einordnen. Kraft, Funktion und ausreichende Versorgung sind besonders wichtig.');
  if(bmi>=30)return msg('Bei Adipositas kann das aktuelle Gewicht den Bedarf überschätzen. Lege mit einer Fachkraft fest, welches Bezugsgewicht und welche Spanne zu dir passen.');
  ref=w;coef='1,2–1,6';lo=1.2*ref;hi=1.6*ref;how='Beispiel für die aktive Abnahme mit dem aktuellen Gewicht. US-Fachgesellschaften diskutieren diesen Bereich. Eine allgemeingültige Bezugsgröße ist nicht gesichert. Dies ist kein individuelles Mindestziel. '+link(external.glp[1],'Fachgesellschaften · Eiweiß beim Abnehmen');
+  }else if(bmi>=25){
+  // Frühere gültige BMI-22-Beispiele als Eingaben öffnen, ohne das frühere Tagesziel zu setzen.
+  if(validate===true)return bmi<30&&!sport&&preference.value==='dge';
+  const model=Materia.adjustedProteinWeight({age:a,kg:w,cm,sex:1-sex,activity,skipModel:$('fxSkipModel').checked});
+  const consumption='Geschätzter Energieverbrauch einschließlich Sport · ca. '+F(energy.kcal,0)+' kcal pro Tag. ';
+  if(!model)return msg(consumption+(bmi<30?'Bei einem BMI von 25 bis unter 30 lege ich kein pauschales Bezugsgewicht für Eiweiß fest. Die DGE bezieht ihre Empfehlung auf Normalgewicht.':'Bei hohem Muskelanteil, Medikamenten zur Gewichtsabnahme oder außerhalb des Modellbereichs bleibt das Eiweißbeispiel offen.')+' Bitte kläre individuell, welches Gewicht als Grundlage passt.');
+  const amounts=Materia.protein(model.adjusted,a);
+  return msg(consumption+'<br><b>Atlas-Modell ab BMI 30 · Rechenbeispiel</b><br>Zum Robinson-Gewicht von etwa '+F(model.base,1)+' kg kommen 40 % des Mehrgewichts. Mit rund '+F(model.adjusted,1)+' kg ergeben sich pro Tag etwa '+F(amounts.dge,0)+' g Eiweiß (DGE/ÖGE-Faktor '+F(a>=65?1:.8,1)+' g/kg) und '+F(amounts.efsa,0)+' g (EFSA-Faktor 0,83 g/kg). Die Kombination ist eine Modellannahme. Plane die Menge individuell. '+link('https://naehrstoffatlas.engert.me/#protein-bezugsgewicht','Rechenweg und Quellen im Nährstoffatlas'));
+ }else if(sport===1&&a>=65){
+ how='Ab 65 Jahren zeige ich den allgemeinen Schätzwert. Die DGE nennt für Sport je nach Belastung und Ziel 1,2–2,0 g/kg. Für ältere Sporttreibende nennt sie keine eigene Spanne. '+link(external.sport[1],'DGE · Protein im Sport');
  }else if(sport===1){
- if(bmi>=25||a>=65)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
+ if(bmi>=25)return msg('Bei höherem BMI oder im höheren Alter spielen Muskelmasse, Trainingsumfang und Versorgung eine besondere Rolle. Lass das Bezugsgewicht und den Bereich individuell festlegen.');
  lo=w*1.2;hi=w*2;coef='1,2–2,0';how='DGE · Sport über fünf Stunden pro Woche. Die Spanne hängt vom Training ab. '+link(external.sport[1],'DGE · Protein im Sport');
- }else if(bmi>=30)return msg('Bei Adipositas ist eine individuelle Auswahl des Bezugsgewichts sinnvoll. Das tatsächliche Gewicht kann den Bedarf überschätzen.');
- else if(bmi>=25){ref=22*h*h;how='Foodie rechnet hier beispielhaft mit einem Gewicht bei BMI 22. Die DGE empfiehlt bei Übergewicht, ein Gewicht im Normalbereich anzusetzen. Es ist kein Zielgewicht. Die höhere US-Spanne lässt sich hier nicht verlässlich auf dein aktuelles Gewicht übertragen.'}
- else how=a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
+ } else how=a>=65?'Ab 65 Jahren nennt die DGE einen Schätzwert. Auch Kraft, Appetit und eine ausreichende Energiezufuhr zählen.':'Die DGE-Empfehlung enthält bereits einen Zuschlag für individuelle Unterschiede. Dein genauer Bedarf kann davon abweichen.';
  if(lo===undefined){
   lo=hi=Materia.protein(ref,a).dge;
   coef=F(Materia.protein(1,a).dge,1);
  }
- let basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
+ let basis=goal===3?'ESPEN':goal===1?'Beispiel':sport===1&&a<65?'DGE · Sport':a>=65?'DGE · Schätzwert':'DGE';
  // Die Wahl gilt nur im regulären Vergleich. Gespeicherte Kombinationen
  // vor dem Anwenden prüfen, ohne das laufende Profil zu verändern.
  const eligible=basis==='DGE'&&bmi<25;

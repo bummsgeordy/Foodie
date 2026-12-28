@@ -357,7 +357,7 @@ for(const m of [4,5])assert.ok(availableIn(m).includes('Zwiebeln'));
 for(const [name,months] of [['Rosenkohl',[1,2,9,10,11,12]],['Tomaten',[5,6,7,8,9,10]],['Feldsalat',[1,2,3,12]],['Grünkohl',[1,2,3,10,11,12]]]){
  for(let m=1;m<=12;m++)assert.equal(availableIn(m).includes(name),months.includes(m));
 }
-assert.equal(aaRows.length,91);
+assert.equal(aaRows.length,89);
 const iceberg=find(38529);
 assert.ok(!aaRows.includes(iceberg));
 assert.equal(iceberg.phe,null);

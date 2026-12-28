@@ -971,6 +971,10 @@ for(const key of ['themen','rechner','grafiken']){
 go('#kapitel/themen/grafiken','einstieg');
 for(const key of ['aa','swap','eco']){
  const presets=$(key+'Presets');
+ if(key==='aa'){
+  assert.doesNotMatch(presets.textContent,/Hummus|Körniger Frischkäse/);
+  assert.match(presets.textContent,/Kichererbsen/);
+ }
  const selected=()=>presets.querySelectorAll('[aria-pressed=true]');
  const first=presets.firstElementChild,next=first.nextElementSibling;
  next.click();

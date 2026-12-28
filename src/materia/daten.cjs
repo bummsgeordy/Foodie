@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='6a795572d6286dac6700b0c455cf60fdf83fed7af42b04f74be25493cd7184e8';
+const manifestHash='5627190770a2109bd7414d17740b3c763867456809c5f1e581e10fa43ba5b252';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
 const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
  phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};

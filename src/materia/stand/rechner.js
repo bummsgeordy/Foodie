@@ -1,26 +1,49 @@
 
 const Materia=(()=>{
- const version='0.8.2-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
+ const version='0.8.3-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
  const activityKeys=['seated','mixed','standing','heavy']
  function normalized(x,origin='atlas'){
   const group=origin==='atlas'?['female','male']:['male','female']
   const training=origin==='atlas'?'included':({0:'none',1:'unquantified',2:'example'})[x.training]
   return {ageYears:x.age,weightKg:x.kg,heightCm:x.cm,referenceGroup:group[x.sex],activity:activityKeys[x.activity],training,activityIncludesTraining:origin==='atlas'}
  }
+ // Grenzwerte nur um Gleitkommafehler stabilisieren, nie den Anzeige-BMI verwenden.
+ function bodyMassIndex(kg,cm){
+  if(!Number.isFinite(kg)||!Number.isFinite(cm)||kg<=0||cm<=0)return null
+  const value=kg*10000/(cm*cm)
+  if(!Number.isFinite(value))return null
+  return [16,18.5,20,25,30,60].find(b=>Math.abs(value-b)<=4*Number.EPSILON*b)??value
+ }
+ function weightHold(p){
+  const b=bodyMassIndex(p.kg,p.cm)
+  if(b===null)return ''
+  if(b<16)return 'Bitte lass dein niedriges Gewicht zeitnah ärztlich abklären. Nach längerer Nahrungspause kann ein schneller Kostaufbau gefährlich sein.'
+  if(b<18.5)return 'Bei einem BMI unter 18,5 zeige ich keine persönlichen Ziele. Bitte lass deinen Ernährungszustand individuell beurteilen.'
+  if(b>60||p.age>=65&&b<20)return 'Diese Angaben liegen außerhalb unseres vorsichtigen Rechenbereichs (BMI über 60 oder ab 65 Jahren unter 20). Bitte lass deinen Bedarf individuell einordnen. Das ist keine Diagnose.'
+  return ''
+ }
+ const restrictedProfile=p=>!!(p.stage||p.gdm||p.absorb||p.kidney||p.sarc||p.lowIntake||weightHold(p))
  function calculate(x){
   const {ageYears:a,heightCm:h,weightKg:w,referenceGroup:g,activity,training,activityIncludesTraining:included}=x
   const fail=reason=>({ok:false,version,reason})
   if(!Number.isInteger(a)||a<19||a>95||!Number.isFinite(w)||w<35||w>220||!Number.isFinite(h)||h<130||h>220)return fail('Eingaben außerhalb der Modellgrenzen')
   if(!['male','female'].includes(g)||!activityKeys.includes(activity))return fail('Referenzgruppe oder Alltag fehlt')
   if(included===true?training!=='included':included!==false||!['none','example','unquantified'].includes(training))return fail('Sportzuordnung prüfen')
-  const bmi=w/((h/100)**2),rest=(.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
+  const bmi=bodyMassIndex(w,h),rest=(.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
   const raw=rest*(factors[activityKeys.indexOf(activity)]+(training==='example'?.3:0))
   return {ok:true,version,bmi,rest,raw,kcal:Math.round(raw/10)*10,unit:'kcal/Tag',scope:training==='unquantified'?'Alltag ohne Training':'Tagesmodell'}
  }
  const calc=x=>{const r=calculate(normalized(x));return r.ok?r:null}
  const valid=x=>!!calc(x)
  const protein=(kg,years)=>({dge:kg*(years>=65?1:.8),type:years>=65?'est':'point',efsa:kg*.83})
- const contribution=(g,per100)=>Number.isFinite(g)&&g>=0&&Number.isFinite(per100)?g*per100/100:null
+ // Gemeinsames Rechenbeispiel. Robinson + 40 % des Mehrgewichts, kein Therapieziel.
+ function adjustedProteinWeight(x){
+  if(!valid(x)||restrictedProfile(x)||x.diabetes||x.skipModel||bodyMassIndex(x.kg,x.cm)<30)return null
+  const inches=(x.cm-152.4)/2.54
+  const base=x.sex===1?52+1.9*inches:49+1.7*inches
+  return {base,adjusted:base+.4*(x.kg-base)}
+ }
+ const contribution=(g,per100)=>Number.isFinite(g)&&g>=0&&Number.isFinite(per100)&&per100>=0&&Number.isFinite(g*per100)?g*per100/100:null
  function form(x,prefix=''){
   if(!/^[a-zA-Z0-9_-]*$/.test(prefix))throw Error("Präfix")
   const n=(id,title,min,max)=>`<label>${title}<input autocomplete="off" type="number" id="${prefix}${id}" min="${min}" max="${max}" step="${id==='age'?1:'any'}" inputmode="${id==='age'?'numeric':'decimal'}" value="${Number.isFinite(x[id])?x[id]:''}" required></label>`
@@ -30,7 +53,8 @@ const Materia=(()=>{
  const result=(x,restricted=false)=>{
   const v=calc(x)
   if(!v)return 'Bitte prüfe Alter (19–95 Jahre), Größe (130–220 cm) und Gewicht (35–220 kg).'
-  if(restricted)return 'Für dieses Profil bleibt der Energievergleich offen.'
+  if(weightHold(x))return weightHold(x)
+  if(restricted||restrictedProfile(x))return 'Für dieses Profil bleibt der Energievergleich offen.'
   return `<div class="materia-output"><div>Geschätzter Verbrauch<b>${v.kcal.toLocaleString('de-DE')} kcal/Tag</b></div><div>BMI<b>${v.bmi.toLocaleString('de-DE',{maximumFractionDigits:1})} kg/m²</b></div></div><div class="materia-note">Sport ist bereits berücksichtigt. Der tatsächliche Verbrauch kann abweichen.</div>`
  }
  // Nur für D₂/D₃. Die Einheit µg VDE kann zusätzlich andere Verbindungen umfassen.
@@ -39,6 +63,6 @@ const Materia=(()=>{
   const iu=ug*40
   return Number.isFinite(iu)?iu:null
  }
- return Object.freeze({version,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
+ return Object.freeze({version,bodyMassIndex,weightHold,adjustedProteinWeight,restrictedProfile,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
 })()
 

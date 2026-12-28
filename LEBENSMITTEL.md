@@ -8,7 +8,7 @@
 
 **Preise.** Die [Preisseite](https://foodie.engert.me/alltag-preise.html) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 
-**Korrekturen.** Für sieben Lebensmittel gelten die [BLS-Korrekturen vom August 2026](https://blsdb.de/bls). Fünf Energieangaben sind Näherungen aus gerundeten Werten. Bei Mandeln wurde Calcium berichtigt. Bei Eisbergsalat bleibt Phenylalanin offen. Die [Herleitung und die Abschnitte im Original](src/materia/DATEN.md) erläutern die Änderungen.
+**Korrekturen.** Für sieben Lebensmittel gelten die [BLS-Korrekturen vom August 2026](https://blsdb.de/bls). Fünf Energieangaben sind Näherungen aus gerundeten Werten. Bei Mandeln wurde Calcium berichtigt. Bei Eisbergsalat bleibt Phenylalanin offen. Bei Hummus (Valin) und körnigem Frischkäse (Cystein) bleiben zwei Nullangaben nach eigener Prüfung vorsorglich offen. Die [Herleitung und die Abschnitte im Original](src/materia/DATEN.md) erläutern die Änderungen.
 
 **Neue Messgrößen.** Die zusätzlichen Nährstoffe und Aminosäuren in der CSV stammen je nach Eintrag aus BLS, USDA oder der verlinkten Produktdeklaration. Für Tempeh im USDA-Download „SR Legacy“ nach FDC-ID 174272 suchen. Dort bedeutet ug Mikrogramm. Ein leeres Feld kann auch für Spuren oder einen Wert unterhalb der Nachweis- oder Bestimmungsgrenze stehen. Der Quelllink zeigt die Methode je Messgröße. Die persönliche Portionsauswahl im Browser verändert diese Datei nicht.
 
@@ -111,7 +111,7 @@
 | Erbsen, tiefgekühlt | [G760200](https://blsdb.de/food?foodId=38557) | 4,9 / 77 | [1-25](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,2 | – | Passend |
 | Erbsen, trocken | [G760400](https://blsdb.de/food?foodId=38576) | 23,0 / 311 | [1-24](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 2,3 | – | Passend |
 | Erbsenmehl | [H710400](https://blsdb.de/food?foodId=38960) | 20,9 / 280 | – | – | Offen |
-| Hummus | [H960000](https://blsdb.de/food?foodId=43318) | 5,9 / 324 | – | – | Ohne ifeu-Wert. [Brotbelag · AGRIBALYSE FR](https://agribalyse.ademe.fr/app/aliments/25621) · 1,11 kg CO₂e/kg |
+| Hummus | [H960000](https://blsdb.de/food?foodId=43318) | 5,9 / 324 | – | – | Ohne ifeu-Wert. [Brotbelag · AGRIBALYSE FR](https://agribalyse.ademe.fr/app/aliments/25621) · 1,11 kg CO₂e/kg. Valin im BLS 0 g je 100 g, eigene Plausibilitätsprüfung, Wert offen. |
 | Kichererbsen, Dose | [H720902](https://blsdb.de/food?foodId=45895) | 7,5 / 136 | [1-41](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9) · 1,3 | – | Abtropfgewicht unklar. Nährwerte abgetropft |
 | Kichererbsen, gekocht | [G770432](https://blsdb.de/food?foodId=42409) | 8,4 / 151 | – | – | Offen |
 | Kichererbsen, trocken | [G770400](https://blsdb.de/food?foodId=38579) | 18,6 / 317 | – | – | Offen |
@@ -138,7 +138,7 @@
 | Hühnerei, roh | [E111100](https://blsdb.de/food?foodId=38141) | 13,2 / 135 | [2-3](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 3 | [7-5](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | Ei, Schalenanteil unberücksichtigt |
 | Joghurt mit Magermilchpulver | [M148300](https://blsdb.de/food?foodId=38605) | 4,2 / 74 | [2-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,7 | – | Naturjoghurt im Becher |
 | Joghurt, laktosefrei | [M1E3300](https://blsdb.de/food?foodId=38606) | 4,0 / 68 | [2-4](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,7 | – | Naturjoghurt im Becher |
-| Körniger Frischkäse | [M711100](https://blsdb.de/food?foodId=38681) | 11,8 / 73 | – | – | Offen |
+| Körniger Frischkäse | [M711100](https://blsdb.de/food?foodId=38681) | 11,8 / 73 | – | – | Offen. Cystein im BLS 0 g je 100 g, eigene Plausibilitätsprüfung, Wert offen. |
 | Magerquark | [M713100](https://blsdb.de/food?foodId=38285) | 11,8 / 66 | [2-27](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=12) · 2,4 | – | Magerquark, 10 % laut ifeu |
 | Skyr natur | [M710100](https://blsdb.de/food?foodId=38683) | 10,3 / 64 | – | – | Offen |
 | Vollmilch, 3,5 % | [M111300](https://blsdb.de/food?foodId=38263) | 3,5 / 62 | [2-16](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=11) · 1,4 | [7-15](https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=19) | ESL-Vollmilch im Karton |

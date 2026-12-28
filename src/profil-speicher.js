@@ -46,13 +46,14 @@ function initProfileMemory(recalculate){
   }
   return values;
  }
+ const calculationNotice=()=>window.foodieDay.get().valid?'Dein Tagesbedarf wurde neu berechnet.':'Die Eingaben bleiben erhalten. Die persönlichen Tagesanteile sind nach den aktuellen Regeln offen.';
  function update(){
   const same=saved&&!migrated.has(saved)&&fields.every(f=>valueOf(f)===saved[f.id])&&!protectedProfile();
   const valid=window.foodieDay.get().valid;
   const message=protectedProfile()?'Mit aktivem Sicherheitshinweis sind Speichern und Laden gesperrt.':
    blocked?'Der Browserspeicher ist gesperrt. Dateien kannst du weiterhin lokal speichern und laden.':
    notice||(migrated.has(saved)?'Dein früherer Sportzuschlag entfällt. Prüfe bitte die Aktivität inklusive Sport und speichere bei Bedarf neu.':
-   same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
+   same&&!valid?calculationNotice():same?'Beim nächsten Öffnen lädt Foodie diese Angaben.':
    saved?'Beim nächsten Öffnen gelten wieder die gespeicherten Angaben.':
    valid?'Ohne Speichern gelten deine Angaben bis zum Neuladen.':'Für diese Angaben lässt sich kein Profil speichern.');
   if(status.textContent!==message)status.textContent=message;
@@ -119,7 +120,7 @@ function initProfileMemory(recalculate){
   edited();
   read(false);
   if(saved){
-   if(load(saved))notice=migrated.has(saved)?'':'Gespeicherte Angaben übernommen. Dein Tagesbedarf wurde neu berechnet.';
+   if(load(saved))notice=migrated.has(saved)?'':'Gespeicherte Angaben übernommen. '+calculationNotice();
    else if(!protectedProfile())damaged();
   }else if(!notice)notice='Keine gespeicherten Angaben gefunden.';
   update();
@@ -182,7 +183,7 @@ function initProfileMemory(recalculate){
   }
   notice='';
   update();
-  feedback.textContent='Datei übernommen. '+(migrated.has(values)?'Bitte prüfe die Aktivität einschließlich Sport. Der separate Zuschlag entfällt.':'Dein Tagesbedarf wurde neu berechnet.');
+  feedback.textContent='Datei übernommen. '+(migrated.has(values)?'Bitte prüfe die Aktivität einschließlich Sport. Der separate Zuschlag entfällt.':calculationNotice());
  };
  // Andere Tabs dürfen das laufende Beispiel oder einen Kochvorgang nicht ändern.
  window.addEventListener('storage',e=>{

@@ -177,6 +177,18 @@ async function open(url,stored,check,blocked=false){
   $('daySave').click();
   assert.deepEqual(JSON.parse(store.getItem(key)),training);
  });
+ const oldHigherWeight={...first,fxMass:'90'};
+ await open(paths.bedarf,JSON.stringify(oldHigherWeight),async({w,$,fields,sendFile,store})=>{
+  assert.deepEqual(fields(),oldHigherWeight);
+  assert(!w.foodieDay.get().valid);
+  assert.match($('dayStorageStatus').textContent,/Tagesanteile.*offen/);
+  $('dayReset').click();
+  await sendFile(JSON.stringify(oldHigherWeight));
+  assert.deepEqual(fields(),oldHigherWeight);
+  assert.equal(w.foodieDay.get().lo,null);
+  assert.match($('dayFileStatus').textContent,/Tagesanteile.*offen/);
+  assert.deepEqual(JSON.parse(store.getItem(key)),oldHigherWeight);
+ });
  const removed=await open(paths.bedarf,changed,({w,$,fields,store})=>{
   assert.deepEqual(fields(),training);
   for(const id of ['fxSex','fxActivity','fxGoal']){
