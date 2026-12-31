@@ -1,0 +1,236 @@
+/* Ruhige Berührungsflächen, die Bewegungen reagieren auf eine Aktion. */
+.spiele,.spiel{--purpur:#593e79}
+.spiel{max-width:980px;padding-top:.82rem}
+.spielkarten a{display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);font-weight:500;overflow:hidden;padding:0 1.18rem 1.18rem;position:relative}
+.spielkarten small{font-weight:720;color:var(--tinte);font-size:.92rem;letter-spacing:0}
+.spielkarten h3{display:flex;align-items:center;color:var(--tinte);gap:.4rem;font-size:clamp(1.3rem,2.1vw,1.66rem);margin:.42rem 0 .28rem}
+.spielkarten h3 .icon{margin-left:auto;background:#fff9;padding:.33rem;border-radius:50%}
+.spielkarten p{line-height:1.35;font-size:1.02rem}
+.buehne{display:flex;flex:1;align-items:center;justify-content:center;position:relative;padding:.92rem 0}
+.buehne .art{position:relative;width:clamp(6.7rem,12.8vw,9.3rem)}
+.kleinesBeet .art{width:min(32%,100px)}
+.kleinesBeet .art:nth-child(1){transform:rotate(-25deg)}
+.kleinesBeet .art:nth-child(2){align-self:flex-end;margin-bottom:-.6rem}
+.kleinesBeet .art:nth-child(3){transform:rotate(12deg)}
+.kleinesBeet:after{content:"";position:absolute;bottom:.86rem;left:8%;width:84%;height:13%;background:#c9e8d8;border-radius:60% 48% 44% 34%;z-index:-1}
+.spielKopf{margin:.28rem 0 1rem}
+.spielKopf .leise{font-size:.98rem}
+.spielfrage,.antwort{display:flex;gap:.88rem;align-items:center}
+.spielfrage{background:#ffefd2;border-radius:21px 21px 0 0;padding:.66rem 1.35rem}
+.spielfrage .art{width:clamp(64px,7vw,84px)}
+.spielfrage>div,.antwort p{min-width:0}
+.antwort button{max-width:100%}
+.spielfrage b{font-size:1.45rem;color:#704313;letter-spacing:-.02em}
+.feld{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:clamp(15.6rem,30vw,19.5rem);border-radius:0 0 21px 21px;overflow:hidden}
+.feld:before{content:"";position:absolute;z-index:1;pointer-events:none;top:7%;left:83%;transform:translateX(-50%);width:clamp(1.95rem,7.3vw,4.5rem);aspect-ratio:1;border-radius:50%;background:#ffce55}
+.landschaft{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.feld button{min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:.5rem .3rem .97rem;isolation:isolate;border-radius:18px}
+.feld button+button{border-left:2px dashed #fff8;border-top-left-radius:0;border-bottom-left-radius:0}
+.feld button span:not(.art){background:white;min-height:48px;display:grid;place-items:center;box-shadow:0 3px #55362383;font-size:1.02rem;line-height:1.16;border-radius:14px;padding:.47rem 1rem;text-align:center;text-wrap:balance}
+.feld button:focus-visible{outline-offset:-4px}
+.feld button.gefunden span:not(.art){background:#13614f;color:white;box-shadow:0 3px #0e4536}
+.feld .art{position:absolute;bottom:40%;left:50%;width:clamp(55px,9vw,100px);transform:translateX(-50%) rotate(-7deg);background-color:#fff;mix-blend-mode:normal;border:6px solid white;box-shadow:0 4px 8px #2b3f3840;border-radius:50%}
+.antwort{justify-content:space-between;margin-top:.85rem;padding:.92rem 1.22rem;background:#e8f5ee;border-radius:18px;line-height:1.4;min-height:5rem}
+.antwort b{color:var(--green)}
+.antwort button{flex:none}
+#korb{margin:.44rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.95rem;color:var(--green)}
+#korb .art{width:3.3rem;mix-blend-mode:normal;border-radius:.5rem}
+.konfetti{width:9px;height:7px;position:fixed;z-index:11;border-radius:7px 3px 4px 2px;pointer-events:none}
+#karten{display:grid;grid-template-columns:repeat(var(--breite),minmax(0,1fr));gap:clamp(7px,1.45vw,13px);padding-bottom:5px;align-self:start;justify-self:center;width:min(100%,calc(var(--breite)*8.2rem),max(248px,100svh - 25rem))}
+#karten button{display:grid;aspect-ratio:1;min-width:0;perspective:650px;border-radius:18px;position:relative}
+.kartenInhalt{position:relative;width:100%;height:100%;pointer-events:none}
+.kartenInhalt>span{position:absolute;inset:0;display:grid;place-items:center;border-radius:clamp(11px,1.5vw,19px);border:2px solid #80609c}
+.kartenInhalt .rueckseite{background:radial-gradient(circle,#fff3 1px,transparent 1.8px) 6px 6px / 14px 14px,#7755a6;box-shadow:0 4px #503877,inset 0 0 0 4px #ffffff90;border-color:#7755a6;color:#fff4d8}
+.rueckseite .icon{width:48%;height:48%;stroke-width:1.8;transform:rotate(-10deg)}
+.kartenInhalt .motiv{background:white;box-shadow:0 4px #d4c6df}
+.motiv .art{width:81%}
+#karten .gedreht .rueckseite,#karten button:not(.gedreht) .motiv{display:none}
+@keyframes karteAuf{0%{transform:perspective(420px) rotateY(-82deg)}100%{transform:perspective(420px) rotateY(0)}}
+@media (prefers-reduced-motion:no-preference){#karten .gedreht .motiv,#karten .umgedreht .rueckseite{animation:karteAuf .24s ease-out both}}
+#karten .paar .motiv{background:#ebf9ed;border-color:#4d987a;box-shadow:0 3px #94cab1}
+#karten .paar:after{position:absolute;top:.28rem;right:.28rem;content:"✓";color:white;background:var(--green);border-radius:50%;width:1.42em;line-height:1.42em;font-size:clamp(11px,1.9vw,16px)}
+#karten button[aria-disabled=true]{cursor:default}
+#probe h3{margin:1rem 0 .5rem}
+#probe .aktionen{margin-top:.25rem}
+#probe p:not(:empty){margin:.85rem 0 .35rem}
+@media(min-width:1000px){
+ .spielkarten a{flex-direction:row;align-items:center;gap:1rem;padding:1.22rem}
+ .spielkarten .buehne{flex:0 0 35%}
+ .spielkarten .buehne+.buehne{flex:auto}
+ .spielkarten .buehne+div{flex:1}
+ .buehne .art{max-width:80%}
+}
+@media(hover:hover){
+ .feld button:hover span:not(.art){border-color:var(--green);outline:2px solid var(--green)}
+ #karten button:not(.gedreht):hover .rueckseite{background-color:#674594}
+}
+@media (prefers-reduced-motion:no-preference){
+ .feld .gefunden .art{animation:ernte .56s cubic-bezier(.27,.75,.32,1.2)}
+ #korb .art{animation:huepf .32s}
+ .kleinesBeet .art:nth-child(2){animation:wackeln 1.7s .46s ease-in-out 2}
+}
+@keyframes ernte{from{transform:translate(-50%,36px) scale(.12) rotate(23deg)}to{transform:translateX(-50%) scale(1) rotate(-7deg)}}
+@keyframes wackeln{0%,100%{rotate:0deg}40%{rotate:5deg}70%{rotate:-7deg}}
+@media(max-width:850px){
+ .spielkarten a{padding:0 1rem 1rem}
+ .spielkarten h3{font-size:1.34rem}
+ .spielkarten p{font-size:.96rem}
+}
+@media(max-width:690px){
+ .spiel{padding-top:.18rem}
+ .spielKopf{margin:0 0 .65rem}
+ .spielKopf .leise{font-size:.9rem}
+ .buehne{padding:.8rem 0}
+ .buehne .art{max-width:70%}
+ .spielkarten h3{font-size:1.17rem;margin-top:.3rem;hyphens:auto}
+ .spielkarten h3 .icon{width:1.26rem;height:1.26rem;padding:.18rem}
+ .spielkarten a{padding-inline:.72rem}
+ .spielkarten small{font-size:.82rem}
+ .spielkarten p{font-size:.9rem;line-height:1.3}
+ .feld{height:clamp(12.5rem,50vw,15.6rem)}
+ .feld button{padding:.33rem .24rem .77rem}
+ .feld button span:not(.art){font-size:.9rem;padding:.43rem .25rem;width:99%;min-height:3.47rem}
+ .spielfrage{padding:.66rem .76rem;gap:.65rem}
+ .spielfrage b{font-size:1.23rem}
+ .spielKopf h2{font-size:1.48rem}
+ .antwort{flex-wrap:wrap;padding:.8rem 1rem;gap:.65rem}
+ .antwort button{flex:auto;min-width:0}
+ #korb{gap:.4rem}
+ #korb .art{width:2.66rem}
+}
+@media(max-width:560px){
+ .spielkarten{grid-template-columns:1fr}
+ .spielkarten a{flex-direction:row;padding:.84rem .69rem;align-items:center;gap:.72rem}
+ .spielkarten a>div:not(.buehne){flex:1}
+ .spielkarten h3{margin:0 0 .24rem}
+ .spielkarten .buehne{flex:0 0 29%;min-width:0}
+ .spielkarten a>div:not(.buehne){min-width:0}
+ .spielkarten h3{display:block;overflow-wrap:anywhere}
+ .spielkarten h3 .icon{vertical-align:middle}
+ .spielkarten small{display:none}
+ .buehne .art{max-width:92%}
+ .rueckseite .icon{width:56%}
+}
+
+#duoThemen{margin:.85rem 0 1.04rem}
+.duoFelder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.duoGruppe{isolation:isolate;background:var(--feld);border-radius:20px;padding:1.22rem}
+.duoGruppe h3{margin-bottom:1rem;color:var(--tinte);font-size:clamp(1.21rem,2.1vw,1.56rem)}
+.duoGruppe .kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duoGruppe .art{width:clamp(60px,8.5vw,110px)}
+#duoErgebnis{margin-top:1.25rem}
+#duoErgebnis h3{margin-bottom:.4rem;color:var(--green)}
+#duoErgebnis .spielFrage{margin-top:.55rem;color:var(--green);font-weight:655}
+@media(min-width:751px) and (max-height:850px){
+ .duoGruppe .kacheln button{min-height:84px;gap:.22rem}
+ .duoGruppe .art{width:60px}
+ .duoGruppe{padding:.75rem}
+ .duoGruppe h3{margin-bottom:.58rem}
+}
+@media(max-width:750px){
+ .duoFelder{grid-template-columns:minmax(0,1fr);gap:.72rem}
+ .duoGruppe{padding:.84rem .54rem}
+ .duoGruppe .kacheln{grid-template-columns:repeat(auto-fit,minmax(min(22%,6.4rem),1fr));gap:.3rem}
+ .duoGruppe h3{margin-bottom:.5rem}
+ .duoGruppe .kacheln button{font-size:.83rem;padding:.35rem .1rem;min-height:82px;justify-content:start}
+ .duoGruppe .kacheln .art{width:clamp(43px,13vw,60px)}
+ #duoThemen{gap:.32rem}
+ #duoThemen button{padding:.43rem .62rem;font-size:.9rem}
+ #duoErgebnis{flex-wrap:wrap}
+}
+@media(max-width:390px){.duoGruppe .kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.duoGruppe .kacheln button{flex-direction:row;gap:.27rem;text-align:left;min-height:57px}}
+
+@container(max-width:19rem){
+ .spielkarten .buehne{max-width:60px}
+ .spielkarten a{flex-direction:column;align-items:flex-start;gap:.18rem}
+ .spielkarten .buehne{padding:.1rem;flex-basis:auto}
+ .spielkarten .buehne .art{width:3rem}
+ .spielkarten .kleinesBeet,.spielkarten .kleinesDuo{width:100%;max-width:8rem;padding:.25rem}
+ .spielkarten .kleinesDuo .art{width:35%}
+ .spielkarten .kleinesBeet .art{width:min(30%,2.2rem)}
+}
+
+/* Gemeinsame Spielanzeige. Ein Fund zählt genau einmal. */
+.kleinesDuo .art{width:38%;max-width:5.5rem}
+.kleinesDuo b{padding:0 3%;font-size:clamp(1rem,3vw,2rem);color:#794017}
+.spielstand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1rem;margin:.5rem 0 .7rem;color:var(--purpur);font-size:1.04rem;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}
+.stand{display:inline-flex;align-items:center;gap:.34em;color:#774000;background:#fff2cf;border-radius:16px;padding:.4em .72em}
+.stand .icon,.voll .icon{fill:#ffc84d;stroke:#9b5606;stroke-width:1.5}
+.gartenStand{color:var(--green);gap:.3rem .66rem}
+#ernteLeiste{display:flex;align-items:center;gap:clamp(4px,.9vw,10px);color:#739184}
+#ernteLeiste span{display:grid;place-items:center}
+#ernteLeiste .icon{width:clamp(1.34rem,3.8vw,2rem);height:auto;aspect-ratio:1;stroke-width:1.4}
+#ernteLeiste .dran .icon{stroke:var(--green);fill:#d7efe5;stroke-width:1.9}
+.paarSpiel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;margin-inline:auto;max-width:44rem}
+.paarKopf{display:grid;grid-template-columns:1.42fr 1fr;gap:1rem}
+.paarKopf .tabs{border-color:#d6c7ec;margin:0;height:100%;min-width:0}
+.paarKopf .modus{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paarKopf .tabs button{color:var(--purpur);font-size:1rem;padding:.38rem .2rem;overflow-wrap:anywhere;line-height:1.19}
+.paarKopf .tabs button[aria-pressed=true]{color:white;background:var(--purpur)}
+.paarKopf .tabs button:hover:not([aria-pressed=true]){background:#f2ecff}
+.paarKopf .tabs span{display:block;font-size:.92em;word-spacing:-.03em;font-weight:560}
+.paarOptionen{display:grid;grid-template-areas:'wahl wahl' 'stand zug';grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:1rem;margin-bottom:.75rem}
+.paarKopf{grid-area:wahl}
+.paarOptionen .spielstand{grid-area:stand;margin:.7rem 0 0;justify-content:flex-start;gap:.35rem .7rem}
+#zug{grid-area:zug;color:var(--purpur);font-weight:680;line-height:1.28;text-align:right;font-size:.98rem;margin-top:.7rem;text-wrap:pretty}
+#paarAntwort{font-size:1rem}
+.freiStern{display:grid;place-items:center;align-content:center;aspect-ratio:1;color:#62497e;background:#f6f1ff;border:2px dashed #b49bce;border-radius:18%;position:relative;container-type:inline-size}
+.freiStern .icon{width:46%;height:auto;aspect-ratio:1;stroke-width:1.75}
+.freiStern:after{content:"Frei";font-size:clamp(11px,17cqi,1rem);font-weight:760;line-height:1.05}
+#karten button:focus-visible{outline-offset:1px}
+#karten .paar .motiv .art{width:72%}
+@media(min-width:850px) and (orientation:landscape),(min-width:620px) and (max-height:570px){
+ #paare:not([hidden]){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.7rem 1.6rem;padding-top:.68rem}
+ #paare .spielKopf{margin:0}
+ .paarSpiel{grid-column:1/-1;width:100%;max-width:none;grid-template-areas:'feld wahl' 'feld tip';grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.3rem clamp(1rem,2.2vw,2rem);grid-template-rows:auto 1fr}
+ .paarSpiel .paarOptionen{grid-area:wahl;display:flex;flex-direction:column;align-items:stretch;margin:0}
+ .paarKopf{display:flex;flex-direction:column;gap:.5rem;align-items:stretch}
+ .paarKopf .tabs{height:auto}
+ .paarSpiel .spielstand{justify-content:space-between;margin-top:.84rem}
+ #zug{text-align:left}
+ #karten{grid-area:feld;width:min(100%,calc(var(--breite)*9rem),max(256px,100svh - var(--unten,0px) - 10.1rem))}
+ #paarAntwort{grid-area:tip;align-self:start;flex-wrap:wrap;gap:.65rem}
+}
+@media(max-height:570px) and (min-width:620px){
+ #karten{width:min(100%,max(244px,100svh - var(--unten,0px) - 4.5rem));gap:6px}
+ .paarSpiel{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .paarKopf{gap:.23rem}
+ #paarAntwort{padding:.52rem .65rem;font-size:.94rem;margin-top:.32rem}
+ .paarSpiel .spielstand,#zug{margin-top:.32rem}
+ .paarKopf .tabs button{font-size:.92rem;padding:.25rem .1rem}
+}
+@media(max-width:619px){
+ #paare .spielKopf{margin-bottom:.35rem}
+ .paarKopf{grid-template-columns:1fr;gap:.36rem}
+ .paarOptionen{display:block;margin-bottom:.4rem}
+ .paarOptionen .spielstand{justify-content:space-between;margin-top:.48rem}
+ #zug{text-align:left;font-size:.94rem;margin-top:.32rem}
+ .paarKopf .tabs button{font-size:.94rem;padding:.18rem .12rem}
+ #paarAntwort{font-size:.95rem;margin-top:.55rem;min-height:3.9rem}
+ .spielstand{font-size:.96rem}
+ #karten{gap:9px 7px;width:min(100%,calc(var(--breite)*7.3rem),max(248px,100svh - 24rem))}
+ #karten .paar:after{right:1px;top:1px}
+}
+@container(max-width:26rem){
+ .paarOptionen{display:block}
+ #zug{text-align:left;overflow-wrap:anywhere}
+ .paarSpiel .spielstand{justify-content:space-between}
+ .gartenStand{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #ernteLeiste{grid-row:2;grid-column:1/-1;justify-content:center;gap:4%}
+ #ernteLeiste .icon{width:clamp(18px,6vw,27px)}
+}
+@container(max-width:18rem){
+ .gartenStand{display:flex}
+ #ernteLeiste{display:none}
+ .paarKopf{display:flex;flex-direction:column;align-items:stretch}
+ .paarKopf .tabs button{padding-inline:.08rem}
+ .spielfrage{flex-wrap:wrap}
+ .spielfrage .art{width:52px}
+ .feld button span:not(.art){line-height:1.04;font-size:clamp(14px,5.6vw,1rem)}
+}
+@media(min-width:620px) and (max-height:570px){
+ #paare:not([hidden]){gap:.15rem .8rem}
+ #paare .spielKopf{gap:.25rem}
+ #paare .spielKopf h2{font-size:1.36rem}
+ #paare .leise{font-size:.94rem}
+}

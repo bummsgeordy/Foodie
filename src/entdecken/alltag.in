@@ -1,0 +1,93 @@
+<section class="wrap unterwegs" data-view="hunger" id="hunger" aria-labelledby="hungrig">
+<div class="seitenkopf"><div><h2 id="hungrig">Ich habe Hunger!</h2><p>Wähle, was zu dir passt. Tippe auf ein Bild für die Anleitung.</p></div><button id="ausVorrat" class="leise interaktiv" aria-haspopup="dialog">@@icon(suche) Was hast du da?</button></div>
+<div class="situationen interaktiv" role="group" aria-label="Wann und mit wem?">
+<button data-lust="gleich" aria-pressed="true"><span class="art i57"></span>Jetzt gleich</button>
+<button data-lust="selbst" aria-pressed="false"><span class="art i1"></span>Selber machen</button>
+<button data-lust="kochen" aria-pressed="false"><span class="art i62"></span>Mit Erwachsenen</button>
+<button data-lust="schule" aria-pressed="false"><span class="art i60"></span>Schule</button>
+<button data-lust="sport" aria-pressed="false"><span class="art i61"></span>Nach dem Sport</button>
+<button data-lust="weg" aria-pressed="false"><span class="art i65"></span>Unterwegs</button>
+</div>
+<div id="heute" class="gelb">
+<div class="ideenKopf interaktiv"><h3 id="situation" aria-live="polite"></h3><button id="naechste">@@icon(zufall) Überrasch mich</button></div>
+<p id="kuechenTipp" class="klein"></p>
+<a id="deineWahl" href="#geschmack" class="interaktiv" hidden></a>
+<div class="tafel" id="ideenTafel">
+<article id="mahlzeit" class="vorschlag" aria-live="polite" aria-atomic="true"><h3>Knäcke mit Apfel</h3><p>Wasch einen Apfel. Probier abwechselnd einen Bissen Apfel und einen Bissen Knäckebrot.</p></article>
+</div>
+</div>
+<div class="hungerEnde"><a href="#hunger" class="leise">Zur Auswahl nach oben ↑</a><a href="#geschmack" class="leise interaktiv">@@icon(herz) Lieblingsessen wählen oder etwas weglassen</a></div>
+<p class="hilfe">@@icon(tipp)<span><b>Hör auf deinen Bauch.</b> Noch Hunger? Nimm dir ruhig mehr. Wasch Hände, Obst und Gemüse. Bitte beim Schneiden um Hilfe. Den Herd benutzt ihr zusammen.</span></p>
+<div class="bauch"><h3>Was bekommt dir gut?</h3>
+<p>Wie viel du gut verträgst, kann von Tag zu Tag anders sein. Du kannst im Rezept auf ein Bild tippen und die Zutat weglassen. Oder probiere einen Tausch in deiner Pausenbox.</p>
+<div><span><span class="art i11"></span>Apfel @@icon(pfeil) <span class="art i31"></span>Mandarine</span>
+<span><span class="art i6"></span>Joghurt @@icon(pfeil) <span class="art i78"></span>Joghurt ohne Laktose</span></div>
+<p><strong>Dein Bauch tut öfter weh?</strong> Sag es einem Erwachsenen. Findet mit eurer Kinderärztin oder eurem Kinderarzt heraus, was los ist. Lass keine ganzen Lebensmittelgruppen auf eigene Faust weg. Auch laktosefreier Milchjoghurt enthält Milcheiweiß.</p>
+</div>
+</section>
+<section id="box" class="wrap box" data-view="box" aria-labelledby="boxTitle">
+<div class="seitenkopf"><div><h2 id="boxTitle">Deine Pausenbox</h2><p>Tippe auf ein Fach und wähle, was reinkommt.</p></div>
+<a class="leise interaktiv" href="#geschmack">@@icon(herz) Meine Boxen</a></div>
+<div class="boxBogen">
+<div class="layout">
+<div class="demo">
+<div class="tabs interaktiv" role="group" aria-label="Art der Pausenbox">
+<button data-start="brot" aria-pressed="true">Brot</button>
+<button data-start="wrap" aria-pressed="false">Wrap</button>
+<button data-start="hafer" aria-pressed="false">Müsli</button>
+<button data-start="salat" aria-pressed="false">Salat</button>
+<button data-start="dip" aria-pressed="false">Dip</button>
+<button data-start="frei" aria-pressed="false">Mix</button>
+</div>
+<div class="pause">
+<div class="dose" role="group" aria-label="Inhalt der Pausenbox">
+<button class="slot" data-slot="0"><span class="art i0"></span><span class="caption">Vollkornbrot</span></button>
+<button class="slot" data-slot="1"><span class="art i4"></span><span class="caption">Hummus</span></button>
+<button class="slot" data-slot="2"><span class="art i9"></span><span class="caption">Gurke</span></button>
+<button class="slot" data-slot="3"><span class="art i11"></span><span class="caption">Apfel</span></button>
+</div>
+<button type="button" class="trinken" data-slot="drink"><span class="art i3"></span><span class="caption">Wasser</span></button>
+</div>
+<div class="kleinRow interaktiv">
+<button id="weitereZutat">@@icon(plus) Extra dazu</button>
+<button id="zeigeBoxen" aria-controls="boxIdeen" hidden>Alle Ideen</button>
+<button id="andere">@@icon(zufall) Andere Idee</button>
+<button id="rueck" hidden>@@icon(zurueck) Zurück</button>
+</div>
+</div>
+<div class="boxText">
+<div id="idee" aria-live="polite" aria-atomic="true">
+<h3>Vollkornbrot mit Hummus</h3><p>Bestreiche dein Brot mit Hummus. Leg Gurkenscheiben darauf und pack einen Apfel dazu.</p>
+</div>
+<div class="packLeiste interaktiv">
+<button class="primaer" id="packen" aria-controls="liste" aria-expanded="false">@@icon(stift)<span>Packliste</span></button>
+<button class="sekundaer" id="merken" aria-pressed="false">@@icon(herz)<span>Box merken</span></button>
+</div>
+<p id="merkHinweis" role="status"></p>
+<div id="liste" hidden></div>
+</div>
+</div>
+<noscript><p>Die Bildauswahl braucht JavaScript. Du kannst dein Gurkenbrot auch so ausprobieren.</p></noscript>
+</div>
+<div class="boxFuss"><p class="hilfe">@@icon(kalt)<span><span id="boxKuehlen">Packe leicht verderbliche Zutaten in eine Kühltasche mit Kühlakkus.</span> Nimm nur mit, was du verträgst und was in deiner Schule erlaubt ist.</span></p><button id="leer" class="leise interaktiv">Mit leerer Box starten</button></div>
+<div class="boxSammlung interaktiv">
+<h3 id="boxIdeenTitel" tabindex="-1"></h3><p>Tippe auf eine Idee. Du kannst danach jedes Fach ändern oder mit „Zurück“ deine alte Box holen.</p>
+<div id="boxIdeen" class="tafel" aria-labelledby="boxIdeenTitel"></div></div>
+</section>
+<section id="geschmack" class="wrap interaktiv" data-view="geschmack" aria-labelledby="platzTitel">
+<div class="seitenkopf"><div><h2 id="platzTitel">Mein Platz</h2><p id="woBinIch">Probier es aus. Erst wenn du willst, merkt sich dieses Gerät deine Auswahl.</p></div><button id="wechsel" class="sekundaer" aria-haspopup="dialog">@@icon(person)<span>Platz wählen</span></button></div>
+<div class="geschmackKopf"><h3>Was magst du, was lieber nicht?</h3><a href="#hunger" class="primaer">Ideen für mich @@icon(pfeil)</a></div>
+<div class="erklaer regeln"><p>@@icon(herz)<span><b>Mag ich.</b> Tippe auf das Herz. Ideen mit deinen Lieblingen siehst du zuerst.</span></p><p>@@icon(nein)<span><b>Lieber nicht.</b> Mit dem Minus lässt du die Zutat bei „Hunger“ und in der Pausenbox weg. Noch mal tippen hebt das auf.</span></p></div>
+<p class="hilfe">@@icon(tipp)<span>Das Minus gilt für das einzelne Bild. In Hummus stecken zum Beispiel auch Kichererbsen. Hast du eine Allergie? Prüfe die Zutaten immer mit einem Erwachsenen.</span></p>
+<div id="basisPlatz"></div>
+<div class="schatz" id="schaetze"></div>
+<div class="suchleiste"><div id="vorliebenFilter" class="reiter" role="group" aria-label="Zutaten anzeigen"></div>
+<label class="suche">@@icon(suche)<input id="vorratSuche" type="search" aria-label="Lebensmittel suchen" placeholder="Lebensmittel suchen" autocomplete="off" spellcheck="false"></label></div>
+<div id="sortiment"></div>
+<div id="loeschZeile"></div>
+</section>
+<dialog id="auswahl" aria-labelledby="wahlTitel">
+<div class="wahlKopf"><h3 id="wahlTitel">Was möchtest du?</h3><button type="button" aria-label="Schließen" id="schliessen" autofocus>@@icon(weg)</button></div>
+<div id="wahlInhalt"></div>
+</dialog>
+<div id="meldung" class="kleineInfo" role="status" aria-atomic="true"></div>

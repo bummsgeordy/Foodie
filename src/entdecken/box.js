@@ -1,304 +1,416 @@
-'use strict';
-const $=sel=>document.querySelector(sel);
-const all=sel=>Array.from(document.querySelectorAll(sel));
-const foods={
- brot:[0,'Vollkornbrot'],wrap:[1,'Vollkornwrap'],hafer:[2,'Haferflocken'],
- hummus:[4,'Hummus'],kaese:[7,'Käse'],ei:[5,'Ei, gekocht'],tofu:[15,'Räuchertofu'],
- gurke:[9,'Gurke'],moehre:[8,'Möhre'],apfel:[11,'Apfel'],beeren:[10,'Erdbeeren'],
- joghurt:[6,'Naturjoghurt'],soja:[6,'Sojajoghurt'],nuss:[12,'Walnüsse'],wasser:[3,'Wasserflasche']
+// Brote und Wraps teilen ihre Füllung. Salat, Dip, Müsli und die freie Box
+// behalten jeweils einen eigenen Entwurf. Die Lebensmittel bleiben austauschbar.
+const breads=['brot','rolle','knaecke','toast','brezel','waffel'];
+const toppings=['hummus','kaese','ei','tofu','quark','avocado','falafel','mozzarella','kicher','bohne'];
+const greens=['gurke','moehre','paprika','tomate','salat','radieschen','erbse','mais','bete'];
+const fruits=groupIds('obst'),seeds=['nuss','kerne','sonne'];
+const moreFruits=[...fruits,...seeds];
+const sides=[...moreFruits,...greens,'avocado'];
+const layouts={
+ brot:[breads,toppings,greens,sides],
+ wrap:[['wrap'],toppings,greens,sides],
+ hafer:[['hafer'],['joghurt','soja','lakto'],['beeren',...fruits.filter(f=>f!=='beeren'),'moehre'],moreFruits],
+ salat:[['nudel','reis','couscous','kartoffel'],['mozzarella','kicher','bohne','ei','linse','tofu','kaese','falafel','quark','joghurt'],['tomate',...greens.filter(id=>id!=='tomate'),'brokkoli','lauch'],[...greens,'lauch','sonne','kerne']],
+ dip:[['moehre','paprika','gurke','brezel','knaecke','waffel','brokkoli','kartoffel'],['hummus','quark','avocado','joghurt','kicher','bohne','linse'],[...greens,'lauch','brokkoli'],['knaecke',...greens,'falafel','rolle','waffel','brot','lauch']],
+ frei:[breads,toppings,greens,moreFruits]
 };
-// Für Brot und Wrap bleibt die Füllung gleich. Müsli hat eine eigene Auswahl.
-// Beide Zusammenstellungen leben nur bis zum Neuladen in dieser Seite.
-const herzhaft=['brot','hummus','gurke','apfel'];
-const muesli=['hafer','joghurt','beeren','apfel'];
-const panels=all('button.slot');
-const checked=new Set();
-let box=herzhaft;
-function choices(){
- const sweet=box===muesli;
- return [['brot','wrap','hafer'],sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
+const choicesFor=mode=>layouts[mode];
+let boxes,current='brot',undo=null,highlight=null,notice='';
+const keyFor=mode=>mode==='wrap'?'brot':mode;
+const today=()=>boxes[keyFor(current)];
+const startBox=(box,checked=[])=>({...box,checked:new Set(checked)});
+function available(values){return values.filter(Boolean)}
+function packItems(box){
+ const items=available([...box.items,box.drink]);
+ if(items.some(id=>['hafer','joghurt','soja','lakto','kiwi','linse','bohne','kicher','erbse','mais','couscous','reis'].includes(id)))items.push('loeffel');
+ if(items.includes('nudel')||items.includes('kartoffel')||box.mode==='salat')items.push('gabel');
+ if(items.some(id=>cold.includes(id)))items.push('kuehl');
+ return items;
 }
-const titles=['Brot, Wrap oder Müsli?','Was passt dazu?','Was kommt dazu?','Was magst du noch?'];
-const label=id=>id==='loeffel'?'Löffel':foods[id][1];
-function updateList(){
- const items=[...box,'wasser'];
- if(box===muesli)items.push('loeffel');
- for(const key of checked)if(!items.includes(key))checked.delete(key);
- $('#liste').innerHTML=items.map(id=>`<label><input type="checkbox" value="${id}" ${checked.has(id)?'checked':''}>${label(id)}</label>`).join('')+'<p class="fertig" role="status"></p>';
- done();
-}
-function done(){
- $('.fertig').textContent=checked.size===all('#liste input').length?'Alles dabei. Lass es dir schmecken!':'';
-}
-function render(){
- const [base,spread,veg,extra]=box;
- const sweet=base==='hafer';
- const green=veg==='gurke'?'Gurkenscheiben':'geraspelte Möhre';
- const fruit=extra==='apfel'?'Apfelstücke':'Erdbeeren';
- let name,how,why;
- if(sweet){
-  name=(veg==='beeren'?'Erdbeer':'Möhren')+'müsli mit '+(extra==='apfel'?'Apfel':'Walnüssen');
-  how='Rühre die Flocken in den '+label(spread)+'. Gib '+(veg==='beeren'?'Erdbeerstücke':green)+' und '+(extra==='apfel'?fruit:'gehackte Walnüsse')+' dazu. Denk an den Löffel!';
-  why=spread==='joghurt'?'Joghurt liefert Eiweiß und Calcium. Du magst es knusprig? Gib die Flocken erst in der Pause dazu.':'Manchem Sojajoghurt ist Calcium zugesetzt. Schau mit jemandem zu Hause auf die Packung.';
- }else{
-  const filling={ei:'Eischeiben',tofu:'dünnen Tofuscheiben',hummus:'Hummus',kaese:'Käse'}[spread];
-  const shortName=({ei:'Ei',tofu:'Tofu',kaese:'Käse',hummus:'Hummus'})[spread];
-  name=(veg==='gurke'?'Gurken':'Möhren')+(base==='brot'?'brot':'wrap')+' mit '+shortName;
-  how=(spread==='hummus'?'Bestreiche ':'Belege ')+(base==='brot'?'dein Brot':'deinen Wrap')+' mit '+filling+'. Leg '+green+' darauf'+(base==='wrap'?' und roll ihn fest ein':'')+'. Pack '+fruit+' dazu.';
-  why=({hummus:'Kichererbsen im Hummus liefern Eiweiß und Ballaststoffe. Mit einem Spritzer Zitrone schmeckt er schön frisch.',kaese:'Im Käse stecken Eiweiß und Calcium. Wie schmeckt er in kleinen Würfeln dazu?',ei:'Im Ei steckt Eiweiß. Zerdrück es mit der Gabel, wenn du lieber einen Aufstrich magst.',tofu:'Tofu wird aus Sojabohnen gemacht. Die liefern Eiweiß. Räuchertofu schmeckt besonders würzig.'})[spread];
+function resetBox(){
+ const drink=prefer(drinks)[0]||null;
+ boxes={};
+ current=dislike('brot') && willing(breads).length===0?(dislike('wrap')?(dislike('hafer')?'frei':'hafer'):'wrap'):'brot';
+ for(const mode of ['brot','hafer','salat','dip','frei']){
+  const used=[];
+  const itemMode=mode==='brot'&&current==='wrap'?current:mode;
+  const items=choicesFor(itemMode).map(list=>{
+   const id=mode==='frei'?null:prefer(list).find(f=>!used.includes(f))||null;
+   if(id)used.push(id);return id;
+  });
+  boxes[mode]=startBox(makeBox(items,itemMode,drink));
  }
- $('#idee').innerHTML=`<h3>${name}</h3><p>${how}</p><p class="warum">${why}</p>`;
- panels.forEach((b,i)=>{
-  const id=box[i];
-  b.querySelector('.art').className='art i'+foods[id][0];
-  b.querySelector('.caption').innerHTML=`${label(id)} <svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>`;
-  b.setAttribute('aria-label',label(id)+' tauschen');
-  b.setAttribute('aria-haspopup','dialog');
+ highlight=null;notice='';undo=null;
+ $('#liste').hidden=true;
+ renderBox();
+}
+function reconcileBoxes(){
+ undo=null;notice='';highlight=null;
+ for(const entry of Object.values(boxes)){
+  const opts=choicesFor(entry.mode);
+  entry.items=entry.items.map((id,i)=>{
+   if(!dislike(id))return id;
+   if(i>3||entry.mode==='frei')return null;
+   return prefer(opts[i]).find(f=>!entry.items.includes(f))||null;
+  });
+  if(dislike(entry.drink))entry.drink=prefer(drinks)[0]||null;
+  for(const key of entry.checked)if(!packItems(entry).includes(key))entry.checked.delete(key);
+ }
+ renderBox();
+}
+function rememberChange(){
+ undo={current,boxes:Object.fromEntries(Object.entries(boxes).map(([id,b])=>[id,startBox(makeBox(b.items,b.mode,b.drink),b.checked)]))};
+ notice='';highlight=null;
+}
+function restoreBox(data,from){
+ rememberChange();
+ current=data.mode;
+ const items=data.items.map(id=>dislike(id)?null:id);
+ while(items.length<4)items.push(null);
+ const drink=dislike(data.drink)?prefer(drinks)[0]||null:data.drink;
+ boxes[keyFor(current)]=startBox(makeBox(items,current,drink));
+ $('#liste').hidden=true;
+ notice=from;
+ renderBox();
+}
+function loadFavorite(data){restoreBox(data,'Deine gemerkte Box ist da. Du kannst sie weiter verändern.')}
+function setBase(base){
+ if(base===current)return;
+ rememberChange();
+ current=base;
+ const box=today();
+ if(base==='brot'||base==='wrap'){
+  const baseId=base==='wrap'?'wrap':prefer(breads)[0];
+  const duplicate=box.items.indexOf(baseId);
+  if(duplicate>0)box.items[duplicate]=null;
+  box.items[0]=baseId && !dislike(baseId)?baseId:null;
+  box.mode=base;
+ }
+ highlight=box.items[0];
+ renderBox();
+}
+// Auch in einer gemerkten Box gehört zur unveränderten Idee die passende Anleitung.
+function knownIdea(box){
+ const items=available(box.items);
+ return ideas.find(i=>!i.where.includes('kochen')&&items.length===i.ingredients.length&&items.every((id,n)=>id===i.ingredients[n]))||gameIdea(items);
+}
+function chosenPlan(box){
+ return boxPlans[box.mode]?.find(row=>row[0]===box.items.join(' '));
+}
+function boxTitle(box){
+ const idea=knownIdea(box);
+ if(idea)return idea.title;
+ const preset=chosenPlan(box);
+ if(preset)return preset[1];
+ const [first,second]=box.items;
+ const addition=second?' mit '+({beeren:'Erdbeeren',ei:'Ei',kicher:'Kichererbsen',nuss:'Nüssen',kerne:'Kürbiskernen'}[second]||humanName(second)):'';
+ if(box.mode==='hafer'&&first==='hafer')return 'Müsli'+addition;
+ if(first&&box.mode==='salat')return ({reis:'Reissalat',nudel:'Nudelsalat',couscous:'Couscous-Salat',kartoffel:'Kartoffelsalat'}[first]||'Salat')+addition;
+ if(first&&box.mode==='dip')return humanName(first)+' zum Dippen';
+ if(box.mode!=='frei'&&first)return humanName(first)+addition;
+ const names=available(box.items).map(humanName);
+ if(!names.length)return 'Noch Platz für deine Ideen';
+ return names.length>2?names[0]+', '+names[1]+' & mehr':joinWords(names);
+}
+function howTo(box){
+ const idea=knownIdea(box);
+ if(idea)return idea.steps;
+ const plan=chosenPlan(box);
+ if(plan)return plan[2];
+ const [first,second,third,fourth]=box.items;
+ if(!box.items.some(Boolean))return 'Tippe auf ein Plus. Fang mit etwas an, das du gerne isst.';
+ if(box.mode==='frei'||!first||!second||!third||!fourth){
+  if(available(box.items).length===1)return 'Du kannst ein weiteres Fach füllen oder es bei dieser Zutat belassen.';
+  return 'Pack saftige und knusprige Zutaten getrennt ein. So bleibt alles knackig.';
+ }
+ if(first==='hafer'){
+  return 'Gib die Flocken in eine Schüssel. Rühre '+(second==='lakto'?'laktosefreien Joghurt':keyName(second))+' hinein. '+(third==='moehre'?'Nimm fein geraspelte Möhre. ':'')+'Gib die restlichen Zutaten kurz vor dem Essen dazu.';
+ }
+ if(box.mode==='salat'){
+  return 'Nimm fertig gekochte, gut gekühlte '+({reis:'Reiskörner',nudel:'Nudeln',kartoffel:'Kartoffeln',couscous:'Couscouskörner'}[first]||'Zutaten')+'. Gib alles in kleinen Stücken in eine Dose und mische es erst vor dem Essen. Hülsenfrüchte immer fertig gegart nehmen.';
+ }
+ if(box.mode==='dip'){
+  const prep=['bohne','kicher','linse'].includes(second)?'Spüle fertig gekochte '+keyName(second)+' ab. Zerdrücke sie mit etwas Wasser zu einer Creme.':second==='avocado'?'Löffle eine halbierte Avocado aus und zerdrücke das Fruchtfleisch.':'Fülle '+keyName(second)+' in ein kleines Döschen mit Deckel.';
+  return prep+' Packe die anderen Zutaten in mundgerechten Stücken getrennt ein und probiere, was du gern eintunkst.';
+ }
+ const base=first==='wrap'?'den Wrap':first==='rolle'?'das Brötchen':first==='toast'?'den Toast':'das Brot';
+ const filling={hummus:'Bestreiche '+base+' mit Hummus.',kaese:'Belege '+base+' mit Käse.',ei:'Zerdrücke das hart gekochte Ei.',tofu:'Nimm dünne Scheiben verzehrfertigen Räuchertofu.',quark:'Verstreiche den Kräuterquark.',avocado:'Zerdrücke das Fruchtfleisch mit einer Gabel.',falafel:'Halbiere verzehrfertige Falafel.',mozzarella:'Zupfe Mozzarella in kleine Stücke.',bohne:'Zerdrücke fertig gekochte Bohnen.',kicher:'Zerdrücke fertig gekochte Kichererbsen.'};
+ if(['brezel','knaecke','waffel'].includes(first))return 'Pack '+humanName(first)+' und die anderen Zutaten in getrennte Fächer. So kannst du sie in der Pause frisch kombinieren.';
+ const veg={gurke:'Gurkenscheiben',moehre:'geraspelte Möhre',paprika:'Paprikastreifen',tomate:'Tomatenscheiben',salat:'Salatblätter',radieschen:'Radieschenscheiben',mais:'abgetropften Mais',erbse:'gekochte Erbsen',bete:'gekochte Rote Bete in Scheiben'}[third];
+ const spread=filling[second];
+ if(!veg||!spread)return 'Pack die Zutaten getrennt ein oder lass dir beim Schneiden und Belegen helfen.';
+ return (first==='rolle'?'Lass das Brötchen aufschneiden. ':'')+spread+' Leg '+veg+' dazu.'+(first==='wrap'?' Rolle den Wrap fest ein.':'')+' Packe den Rest ins freie Fach.';
+}
+// Rückmeldung zur letzten Änderung + höchstens ein passender, ausführbarer Tipp.
+function insight(box){
+ const items=available(box.items);
+ const has=id=>items.includes(id);
+ const selected=highlight&&[...items,box.drink].includes(highlight)?highlight:null;
+ const fact=selected||items.find(id=>proteins.includes(id))||items[0]||box.drink;
+ let line=foods[fact]?.info||'Du kannst deine Box jederzeit ändern.';
+ if(!items.length && !selected)line='Du entscheidest, wie viel du einpacken magst. Nicht jedes Fach muss voll sein.';
+ const rich=items.find(id=>['hummus','kicher','linse','bohne','kerne','hafer','tofu'].includes(id));
+ const fresh=items.find(id=>['paprika','kiwi','beeren','mandarine'].includes(id));
+ if(rich&&fresh&&(!selected||[rich,fresh].includes(selected))){
+  const plant={hummus:'im Hummus',kicher:'in Kichererbsen',linse:'in Linsen',bohne:'in Bohnen',kerne:'in Kürbiskernen',hafer:'im Hafer',tofu:'im Tofu'}[rich];
+  line='Ein gutes Team! Das Vitamin C aus '+keyName(fresh)+' hilft deinem Körper, das Eisen '+plant+' aufzunehmen.';
+ }
+ if(!items.length)return {fact,line};
+ const vacancy=box.items.indexOf(null);
+ const free=vacancy<0 && items.length<6?items.length:vacancy;
+ function option(index,list,why){
+  const next=prefer(list).find(id=>!has(id));
+  if(!next||index<0)return null;
+  return {line,fact,why,index,next};
+ }
+ let tip=null;
+ if(has('toast')||has('brezel')){
+  const which=has('toast')?'toast':'brezel';
+  tip=option(box.items.indexOf(which),['brot','rolle','knaecke'],which==='toast'?'Vollkorn hat mehr Ballaststoffe und lässt sich genauso schnell belegen.':'Mal etwas mit mehr Ballaststoffen? Vollkorn passt genauso gut dazu.');
+ }
+ const heart=items.some(id=>proteins.includes(id));
+ if(!tip&&!heart&&free>=0)tip=option(free,box.mode==='hafer'?['joghurt','soja']:['hummus','quark','kaese','ei','tofu'],'Magst du noch etwas mit Eiweiß dazu? Dein Körper braucht es zum Wachsen.');
+ if(!tip&&rich&&!fresh)tip=option(free,box.mode==='hafer'?['beeren','kiwi','mandarine']:['paprika','mandarine','beeren'],'Vitamin C hilft deinem Körper, pflanzliches Eisen aufzunehmen.');
+ if(!tip&&!items.some(id=>['bunt','obst'].includes(foods[id].group)))tip=option(free,box.mode==='hafer'?fruits:['gurke','paprika','apfel','birne'],'Etwas Frisches zum Knabbern passt dazu.');
+ if(!tip&&!items.some(id=>foods[id].group==='basis'||id==='kartoffel'))tip=option(free,['brot','knaecke','rolle'],'Noch Hunger? Vollkorn liefert Ballaststoffe und kann länger satt machen.');
+ if(!tip&&selected==='joghurt')tip=option(box.items.indexOf('joghurt'),['lakto'],'Verträgst du Milchzucker schlecht? Es gibt auch Joghurt ohne Laktose. Bei Milchallergie passt er nicht.');
+ if(!tip&&selected==='apfel')tip=option(box.items.indexOf('apfel'),['mandarine','kiwi'],'Lust auf anderes Obst? Probiere mal, was dir gut schmeckt und bekommt.');
+ if(!tip&&selected==='kaese')tip=option(box.items.indexOf('kaese'),['quark','hummus'],'Du magst es lieber cremig? Probiere einen Aufstrich.');
+ if(!tip && box.mode==='hafer' && !items.some(id=>['nuss','kerne'].includes(id)))tip=option(free,['kerne','nuss'],'Ein bisschen Knuspern passt zum cremigen Müsli.');
+ if(!tip&&selected==='gurke')tip=option(box.items.indexOf('gurke'),['paprika','moehre'],'Du magst es knackig? Versuch eine andere Farbe.');
+ return tip||{line,fact};
+}
+
+function slotLabel(id,index){
+ const label=id?keyName(id):index==='drink'?'Getränk':'Zutat wählen';
+ return `${id?picture(id):icon('plus')}<span class="caption">${label} ${id?icon('tausch'):''}</span>`;
+}
+function renderBox(){
+ const box=today();
+ const entries=available(box.items);
+ const used=box.items.map((f,i)=>f?i+1:0);
+ box.items.length=Math.max(4,...used);
+ const panel=$('.dose');
+ // Der WebKit-Dialog kehrt zum ursprünglichen Knopf zurück, auch wenn
+ // sich seine Zutat oder die Zahl der Fächer geändert hat.
+ while(panel.children.length>box.items.length)panel.lastElementChild.remove();
+ box.items.forEach((id,i)=>{
+  const slot=panel.children[i]||panel.appendChild(document.createElement('button'));
+  slot.className=id?'slot':'slot offen';
+  slot.dataset.slot=i;
+  slot.setAttribute('aria-label',id?keyName(id)+' tauschen':'Fach '+(i+1)+' füllen');
+  slot.setAttribute('aria-haspopup','dialog');
+  slot.innerHTML=slotLabel(id,i);
  });
- all('[data-start]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.start===base)));
- updateList();
-}
-function setBase(id){
- if(box[0]===id)return;
- box=id==='hafer'?muesli:herzhaft;
- box[0]=id;
- render();
-}
-all('[data-start]').forEach(b=>b.onclick=()=>setBase(b.dataset.start));
-
-const picker=$('#auswahl');
-$('#schliessen').onclick=()=>picker.close();
-picker.addEventListener('click',event=>{
- if(event.target!==picker)return;
- const r=picker.getBoundingClientRect();
- if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)picker.close();
-});
-function pick(i){
- $('#wahlTitel').textContent=titles[i];
- $('#wahlTipp').textContent=i===0?'Brot und Wrap teilen sich die Füllung. Dein Müsli stellst du getrennt zusammen.':'';
- $('#alternativen').replaceChildren(...choices()[i].map(id=>{
-  const option=document.createElement('button');
-  option.type='button';
-  option.dataset.wahl=id;
-  option.setAttribute('aria-pressed',String(box[i]===id));
-  option.innerHTML='<span class="art i'+foods[id][0]+'" aria-hidden="true"></span><span>'+(id==='hafer'?'Müsli':label(id))+'</span>';
-  option.onclick=()=>{
-   if(i===0)setBase(id);
-   else{box[i]=id;render()}
-   picker.close();
-  };
-  return option;
- }));
- picker.showModal();
-}
-panels.forEach((b,i)=>b.onclick=()=>pick(i));
-
-// Nur diese Schaltfläche wechselt die ganze Kombination. Die Grundidee bleibt.
-$('#andere').onclick=()=>{
- const lists=choices();
- for(let i=1;i<box.length;i++){
-  const list=lists[i];
-  box[i]=list[(list.indexOf(box[i])+1)%list.length];
+ panel.classList.toggle('mehrFaecher',box.items.length>4);
+ const cup=$('.trinken');
+ cup.innerHTML=slotLabel(box.drink,'drink');
+ cup.setAttribute('aria-label',box.drink?keyName(box.drink)+' tauschen':'Getränk wählen');
+ cup.setAttribute('aria-haspopup','dialog');
+ all('[data-start]').forEach(btn=>{
+  press(btn,btn.dataset.start===current);
+ });
+ $('#weitereZutat').hidden=entries.length>=6;
+ $('#rueck').hidden=!undo;
+ $('#andere').disabled=!willing(ingredients).length;
+ const tip=insight(box);
+ $('#idee').innerHTML=`<h3>${boxTitle(box)}</h3><p class="anleitung">${howTo(box)}</p>
+  <div class="entdeckung">${icon('tipp')}<p>${tip.line}</p></div>
+  ${tip.next ? `<div class="wechselTipp"><p>${tip.why}</p>
+   <button id="anregen" data-dazu="${tip.next}">${picture(tip.next)}<span>${box.items[tip.index]?humanName(box.items[tip.index])+' durch '+keyName(tip.next)+' ersetzen':keyName(tip.next)+' dazu'}</span>${icon(box.items[tip.index]?'tausch':'plus')}</button></div>`:''}`;
+ if(tip.next)$('#anregen').onclick=()=>{
+  applyChoice(tip.index,tip.next);
+  const target=$('[data-slot="'+tip.index+'"]');
+  setback(target);
+  showAnswer(target,$('.entdeckung'));
+ };
+ if(highlight){
+  const pos=box.drink===highlight?'drink':box.items.indexOf(highlight);
+  bounce($('[data-slot="'+pos+'"] .art'));
+  bounce($('.entdeckung'),'auftakt');
  }
- render();
-};
+ syncStar();
+ updateList();
+ showBoxPlans();
+}
+function updateList(){
+ const box=today(),items=packItems(box);
+ const list=$('#liste'),button=$('#packen');
+ button.setAttribute('aria-expanded',String(!list.hidden));
+ $('#packen span').textContent=list.hidden?'Packliste':'Schließen';
+ const names={gabel:'Gabel',loeffel:'Löffel',kuehl:'Kühltasche und Kühlakkus'};
+ for(const id of box.checked)if(!items.includes(id))box.checked.delete(id);
+ list.innerHTML=`<h3>Packliste</h3>${items.map(id=>`<label><input type="checkbox" value="${id}" ${box.checked.has(id)?'checked':''}>${names[id]||foods[id].pack||keyName(id)}</label>`).join('')}<p class="fertig" role="status"></p><button id="druckBox" class="leise">Packliste drucken</button>`;
+ $('#druckBox').onclick=()=>{document.body.classList.add('boxdruck');window.print()};
+ showDone();
+}
+function showDone(){
+ const filled=today().items.some(Boolean);
+ const finished=filled&&today().checked.size===packItems(today()).length;
+ $('.fertig').textContent=finished?'Alles dabei. Lass es dir schmecken!':filled?'':'Wähle zuerst etwas für deine Box.';
+ if(finished)bounce($('.fertig'));
+}
 $('#liste').addEventListener('change',e=>{
- const item=e.target;
+ const item=e.target,checked=today().checked;
  if(item.checked)checked.add(item.value);else checked.delete(item.value);
- done();
+ showDone();effect('fold');
 });
 $('#packen').onclick=()=>{
- const list=$('#liste');
- list.hidden=!list.hidden;
- $('#packen').setAttribute('aria-expanded',String(!list.hidden));
- $('#packen span').textContent=list.hidden?'Packliste anzeigen':'Packliste schließen';
+ const list=$('#liste');list.hidden=!list.hidden;updateList();
  if(!list.hidden)showAnswer($('#packen'),list);
 };
-// Jede Gruppe zeigt drei Beispiele, eine Einordnung und etwas zum Ausprobieren.
-// Gemüse steht mit der ersten Ansicht direkt im HTML und bleibt ohne Skript lesbar.
-const details={
- obst:[
-  'Obst', [[11,'Apfel'],[10,'Erdbeeren'],[31,'Mandarine']],
-  'Äpfel wachsen am Baum, Erdbeeren nah am Boden. Beide liefern Ballaststoffe und Vitamine. Je nach Jahreszeit sind andere Früchte reif.',
-  'Schneide Obst in dein Müsli. Wie schmeckt es mit süßen Beeren, wie mit einem säuerlichen Apfel?'
- ],
- beilage:[
-  'Getreide und Kartoffeln', [[23,'Weizen'],[2,'Hafer'],[20,'Kartoffeln']],
-  'Weizen und Hafer sind Getreide. Kartoffeln wachsen als Knollen in der Erde. Alle drei liefern Stärke. In Vollkornbrot steckt auch die äußere Schicht des Korns mit vielen Ballaststoffen.',
-  'Probiere Kartoffeln mit Kräuterquark und Gurke oder Vollkornbrot mit dem gleichen Dip.'
- ],
- huelsen:[
-  'Hülsenfrüchte', [[21,'Erbsen'],[22,'Linsen'],[27,'Bohnen']],
-  'Diese Samen wachsen in Hüllen, den Hülsen. Sie liefern Eiweiß und Ballaststoffe. Aus Sojabohnen entsteht Tofu, aus Kichererbsen kannst du Hummus machen.',
-  'Zerdrücke gekochte Bohnen mit etwas Öl und Zitronensaft. Wie schmeckt das auf deinem Brot?'
- ],
- fette:[
-  'Nüsse, Kerne und Öle', [[12,'Nüsse'],[13,'Rapsöl'],[19,'Kürbis mit Kernen']],
-  'Im Kürbis stecken Kerne. Sie enthalten wie Nüsse viel Fett. Aus Kernen und Samen kann man Öl pressen. Auch Rapsöl kommt aus winzigen Samen.',
-  'Streue ein paar Kürbiskerne über die Suppe oder gib Rapsöl an deinen Salat.'
- ],
- milch:[
-  'Milch und Milchprodukte', [[24,'Milch'],[6,'Joghurt'],[7,'Käse']],
-  'Aus Milch lassen sich Joghurt und Käse machen. Alle drei liefern Eiweiß und Calcium. Bei pflanzlichen Alternativen ist das unterschiedlich.',
-  'Rühre Obst in Naturjoghurt. Wenn du Sojajoghurt magst, schau mit jemandem zu Hause nach, ob Calcium zugesetzt ist.'
- ],
- tier:[
-  'Fisch, Eier und Fleisch', [[26,'Lachs'],[5,'Ei'],[25,'Hähnchen']],
-  'Alle drei liefern Eiweiß. Lachs enthält außerdem Omega-3-Fettsäuren. In Fleisch steckt unter anderem Eisen. Achte bei Fleisch und Wurst darauf, wie viel und wie oft du davon isst. Auch Tage ohne Fleisch passen gut dazu.',
-  'Belege ein Vollkornbrot mit Ei und Tomate. Oder probiere es mit Bohnenaufstrich und Tomate.'
- ],
- wasser:[
-  'Getränke', [[32,'Wasser'],[34,'Sprudel'],[33,'Tee ohne Zucker']],
-  'Wasser und ungesüßter Früchte- oder Kräutertee löschen deinen Durst. Dein Körper braucht Wasser, um Nährstoffe zu transportieren und sich beim Schwitzen abzukühlen. Denk beim Toben an Trinkpausen.',
-  'Magst du es spritzig? Nimm Sprudel. Für mehr Geschmack gib gewaschene Gurkenscheiben, Beeren oder ein paar Minzblätter ins Wasser.'
- ]
-};
-const steckbrief=$('#steckbrief');
-const gemuese=steckbrief.innerHTML;
-const gruppen=all('[data-gruppe]');
-function showGroup(button){
- const key=button.dataset.gruppe;
- gruppen.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
- if(key==='gemuese'){
-  steckbrief.innerHTML=gemuese;
- }else{
-  const [name,items,info,idee]=details[key];
-  const cards=items.map(([i,title])=>`<li><span class="art i${i}"></span>${title}</li>`);
-  steckbrief.innerHTML=`<h3>${name}</h3><ul class="produkte">${cards.join('')}</ul><p>${info}</p><p class="idee">${key==='wasser'?'<span class="art i39" aria-hidden="true"></span>':''}<strong>Zum Ausprobieren</strong> ${idee}</p>`;
+function starIndex(){
+ return person.stars.findIndex(b=>boxKey(b)===boxKey(today()));
+}
+function syncStar(){
+ const active=starIndex()!==-1;
+ $('#box .seitenkopf a').hidden=!person.stars.length;
+ const button=$('#merken');press(button,active);
+ button.disabled=!today().items.some(Boolean);
+ $('#merken span').textContent=active?'Gemerkt':'Box merken';
+ const message=$('#merkHinweis');
+ message.textContent=notice;
+ if(active){
+  message.textContent=place?'Bei '+animals[place]+' auf diesem Gerät gespeichert. ':'Als Gast bis zum Neuladen gemerkt. ';
+  const link=document.createElement('a');
+  link.href='#geschmack';link.textContent=place?'Meine Boxen':'Auf dem Gerät speichern';
+  if(!place){
+   link.setAttribute('aria-haspopup','dialog');
+   link.onclick=e=>{e.preventDefault();placesDialog('save')};
+  }
+  message.append(link);
  }
 }
-// Navigation am Handy unten, am großen Bildschirm oben. Aussparungen auch
-// bei vergrößerter Schrift und beim Drehen des Geräts freihalten.
-const nav=$('header nav');
-const links=all('header nav a');
-const sections=links.map(a=>$(a.hash));
-const mobile=matchMedia('(max-width:945px)');
-let topSpace=0,bottomSpace=0;
-function activeSection(){
- const line=topSpace+(innerHeight-topSpace-bottomSpace)*.27;
- let index=0;
- sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=line)index=i});
- links.forEach((a,i)=>{
-  if(i===index)a.setAttribute('aria-current','location');
-  else a.removeAttribute('aria-current');
- });
-}
-function measureNav(){
- const font=parseFloat(getComputedStyle(document.documentElement).fontSize);
- nav.classList.toggle('weit',mobile.matches && nav.offsetWidth/font<18.8);
- topSpace=mobile.matches?0:$('header').offsetHeight;
- bottomSpace=mobile.matches?nav.offsetHeight:0;
- document.documentElement.style.setProperty('--oben',topSpace+'px');
- document.documentElement.style.setProperty('--unten',bottomSpace+'px');
- activeSection();
-}
-if('ResizeObserver' in window){
- const resizeNav=new ResizeObserver(measureNav);
- resizeNav.observe(nav);
- resizeNav.observe($('header'));
-}
-window.addEventListener('scroll',activeSection,{passive:true});
-window.addEventListener('resize',measureNav);
-window.addEventListener('pageshow',measureNav);
-measureNav();
-
-function showAnswer(control,output){
- const bottom=innerHeight-bottomSpace-12;
- const top=topSpace+12;
- const source=control.getBoundingClientRect(),target=output.getBoundingClientRect();
- const delta=Math.min(source.top-top,target.bottom-bottom);
- if(delta>0)window.scrollBy(0,delta);
- else if(source.top<top)window.scrollBy(0,source.top-top);
-}
-
-const gallery=$('.familien');
-const groupHost=$('.entdecken');
-let selected=null;
-function placeCard(){
- // Nur nach einer Auswahl die Karte in die Reihe einfügen. Beim Einstieg
- // bleiben alle acht Gruppen zusammen sichtbar. Desktop zeigt sie daneben.
- const narrow=matchMedia('(max-width:850px)').matches;
- const back=$('#alleGruppen');
- if(!selected || !narrow){
-  if(steckbrief.parentNode!==groupHost)groupHost.append(steckbrief);
-  if(back)back.hidden=true;
-  return;
+$('#merken').onclick=()=>{
+ const index=starIndex(),box=today();
+ if(index!==-1){
+  person.stars.splice(index,1);notice='Aus deinen Lieblingsboxen entfernt.';
+ }else if(box.items.some(Boolean)){
+  person.stars.unshift(makeBox(box.items,box.mode,box.drink));
+  bounce($('#merken .icon'));effect('bud');
  }
- const columns=getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
- const end=Math.min(gruppen.length,Math.ceil((gruppen.indexOf(selected)+1)/columns)*columns);
- if(gruppen[end-1].nextElementSibling!==steckbrief)gruppen[end-1].after(steckbrief);
- back.hidden=end===gruppen.length;
-}
-if('ResizeObserver' in window)new ResizeObserver(placeCard).observe(gallery);
-window.addEventListener('resize',placeCard);
-gruppen.forEach(button=>button.addEventListener('click',()=>{
- const y=button.getBoundingClientRect().top;
- selected=button;
- showGroup(button);
- const back=document.createElement('button');
- back.id='alleGruppen';
- back.type='button';
- back.textContent='Alle Gruppen zeigen';
- back.onclick=()=>{
-  selected.focus({preventScroll:true});
-  selected=null;
-  placeCard();
-  gallery.scrollIntoView({block:'start'});
- };
- steckbrief.append(back);
- placeCard();
- // Beim Wechsel in eine tiefere Reihe darf die Auswahl nicht aus dem Bild springen.
- const moved=button.getBoundingClientRect().top-y;
- if(Math.abs(moved)>1)window.scrollBy(0,moved);
- showAnswer(button,steckbrief);
-}));
-
-const travel=$('#reiseIdee');
-const journeys={
- japan:travel.innerHTML,
- mexiko:'<b>Mexiko · Zwei kleine Tacos</b><p>Füllt zwei Maisfladen mit Tomaten und Avocado. Eine Person zerdrückt die gekochten Bohnen, die andere lässt sie ganz. Probiert beide Füllungen. Welche mögt ihr lieber?</p>',
- indien:'<b>Indien · Was duftet da?</b><p>Dal ist hier ein Linseneintopf. Verteilt ihn auf zwei Schälchen. Würzt eines mit etwas Kreuzkümmel, das andere mit mildem Curry. Vergleicht den Duft und tunkt Fladenbrot hinein.</p>',
- italien:'<b>Italien · Cremig oder mit Biss?</b><p>Mischt kleine Nudeln mit Tomatensoße. Zerdrückt für einen Teller die gekochten Kichererbsen, lasst sie für den anderen ganz. Wie fühlt sich der Unterschied im Mund an?</p>'
+ save();refreshAvatar();syncStar();
 };
-const countries=all('[data-land]');
-countries.forEach(btn=>btn.onclick=()=>{
- countries.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- travel.innerHTML=journeys[btn.dataset.land];
- showAnswer(btn,travel);
-});
-const rows=all('[data-sosse]');
-rows.forEach(btn=>btn.onclick=()=>{
- rows.forEach(b=>{
-  b.setAttribute('aria-pressed',String(b===btn));
-  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
- });
- showAnswer(btn,$('#varianten'));
-});
-
-const markierungen=all('.probiert');
-const reset=$('#loeschen');
-function updateReset(){
- reset.disabled=!markierungen.some(el=>el.checked);
+function applyChoice(i,id){
+ const box=today();
+ if(dislike(id)||id&&box.items.includes(id))return;
+ rememberChange();
+ if(i==='drink')box.drink=id;
+ else{
+  // Frei gewählte Zusammensetzungen werden als Mix geführt.
+  const allowed=choicesFor(current)[i];
+  if(id && i<4 && current!=='frei' && !allowed.includes(id)){
+   current='frei';
+   boxes.frei=startBox(makeBox(box.items,'frei',box.drink),box.checked);
+  }
+  today().items[i]=id;
+ }
+ highlight=id;
+ renderBox();
+ effect('pop');
 }
-$('.wochenfeld').addEventListener('change',updateReset);
-reset.addEventListener('click',()=>{
- markierungen.forEach(el=>{el.checked=false});
- updateReset();
- markierungen[0].focus({preventScroll:true});
+function pick(i,allFood=false){
+ const box=today(),isDrink=i==='drink',isExtra=!isDrink&&(i>=4||current==='frei');
+ const value=isDrink?box.drink:box.items[i];
+ const first=i===0&&['brot','wrap','hafer'].includes(current);
+ const list=isDrink?drinks:first?['brot','wrap','hafer',...breads.slice(1)]:choicesFor(current)[i]||[];
+ const wide=!isDrink&&(allFood||isExtra);
+ const titles=['Brot, Wrap oder Müsli?','Was passt dazu?','Was kommt dazu?','Was magst du noch?'];
+ const title=isDrink?'Was möchtest du trinken?':wide?'Wähle eine Zutat':i===0&&!first?'Womit willst du anfangen?':titles[i];
+ const shown=ids=>prefer(ids).filter(id=>id===value||!box.items.includes(id));
+ const tiles=values=>shown(values).map(id=>`<button data-wahl="${id}" aria-pressed="${value===id}" data-sound="pop">${picture(id)}<span>${first&&!wide&&id==='hafer'?'Müsli':keyName(id)}</span>${liked(id)?icon('herz'):''}</button>`).join('');
+ const rows=wide?Object.entries(groups).filter(([id])=>id!=='getraenk').map(([group,text])=>{
+  const buttons=tiles(groupIds(group));
+  return buttons?`<h4>${text}</h4><div class="kacheln">${buttons}</div>`:'';
+ }).join(''):tiles(list);
+ const actions=`<div class="aktionen">${!wide&&!isDrink?'<button class="leise" id="mehrWahl">Alle Zutaten zeigen</button>':''}${value?'<button class="leise" id="entnehmen">'+(isDrink?'Getränk weglassen':'Fach leeren')+'</button>':''}</div>`;
+ modal(title,`${wide?'<p class="klein">Tippe auf ein Bild, um es einzupacken.</p><label class="suche"><span class="nurLesen">Zutat suchen</span><input id="zutatenSuche" type="search" placeholder="Zutat suchen" autocomplete="off" spellcheck="false"></label><p id="keinFund" class="klein" role="status" hidden>Hier passt gerade nichts. Such nach einer anderen Zutat.</p>':''}
+ ${wide&&value?actions:''}
+ <div id="alternativen" class="${wide?'gruppenWahl':'kacheln'}">${rows||'<p class="leerText">Hier ist gerade keine passende Zutat übrig.</p>'}</div>
+ ${wide?'':actions}
+ ${ids.some(dislike)?'<p class="klein">Deine Auswahl gilt. <a href="#geschmack">Vorlieben ändern</a></p>':''}`,
+ wide?'gross':'zutatenDialog',()=>$('#box [data-slot="'+i+'"]')||$('#weitereZutat'));
+ boxSearch();
+ const more=$('#mehrWahl'),remove=$('#entnehmen');
+ if(more)more.onclick=()=>pick(i,true);
+ if(remove)remove.onclick=()=>{applyChoice(i,null);closeModal()};
+ all('[data-wahl]').forEach(btn=>btn.onclick=()=>{
+  const id=btn.dataset.wahl;
+  if(first&&!wide&&id!==value&&['wrap','hafer'].includes(id))setBase(id);
+  else if(first&&!wide&&id!==value&&current!=='brot'){
+   setBase('brot');
+   const old=today().items.indexOf(id);
+   if(old>0)today().items[old]=null;
+   today().items[0]=id;highlight=id;renderBox();
+  }else if(id!==value)applyChoice(i,id);
+  closeModal();
+  if(id!==value && matchMedia('(max-width:750px)').matches)showAnswer($('[data-slot="'+i+'"]'),$('.entdeckung'));
+ });
+}
+$('.pause').addEventListener('click',e=>{
+ const b=e.target.closest('[data-slot]');
+ if(b)pick(b.dataset.slot==='drink'?'drink':Number(b.dataset.slot));
 });
-updateReset();
-// Die Wochenkarte lässt sich mit den gesetzten Häkchen oder leer ausdrucken.
-$('#drucken').addEventListener('click',()=>{
- document.body.classList.add('wochendruck');
- window.print();
-});
-window.addEventListener('afterprint',()=>document.body.classList.remove('wochendruck'));
-render();
+all('[data-start]').forEach(btn=>btn.onclick=()=>setBase(btn.dataset.start));
+$('#weitereZutat').onclick=()=>{
+ const items=today().items;
+ const empty=items.indexOf(null);
+ pick(empty>=0?empty:items.length,true);
+};
+$('#rueck').onclick=()=>{
+ if(!undo)return;
+ current=undo.current;boxes=undo.boxes;undo=null;
+ highlight=null;notice='Letzte Änderung zurückgenommen.';renderBox();
+ setback($('#andere'));
+};
+$('#leer').onclick=()=>restoreBox(makeBox([null,null,null,null],'frei',today().drink),'Fülle die Fächer nach Lust und Laune.');
+$('#andere').onclick=()=>{
+ const old=today();
+ rememberChange();
+ const used=[],m=current;
+ const items=choicesFor(m).map((opts,i)=>{
+  const choices=prefer(mix(opts)).filter(id=>!used.includes(id));
+  const take=i===0&&['brot','wrap','hafer'].includes(m)&&old.items[i]?old.items[i]:choices.find(id=>id!==old.items[i])||choices[0]||null;
+  used.push(take);return take;
+ });
+ if(!items.some(Boolean)){
+  current='frei';
+  items[0]=prefer(mix(ingredients))[0]||null;
+ }
+ if(items.every((id,i)=>id===old.items[i])&&old.items.length===4)notice='Mehr Auswahl findest du mit „Extra dazu“ oder einer anderen Box.';
+ const next=startBox(makeBox(items,current,old.drink),old.checked);
+ boxes[keyFor(current)]=next;
+ renderBox();bounce($('.dose'),'auftakt');
+};
 
-// Derselbe Offline-Speicher wie beim Einstieg über die Startseite.
-// Die Wochenkarte und die Auswahl der Kinder bleiben im geöffneten Dokument.
-if('serviceWorker' in navigator&&location.protocol!=='file:'){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
- },{once:true});
+$('#zeigeBoxen').onclick=()=>{
+ const heading=$('#boxIdeenTitel');
+ setback(heading);
+ window.scrollTo(0,Math.max(0,window.scrollY+heading.getBoundingClientRect().top-topSpace-16));
+};
+function showBoxPlans(){
+ const allPlans=boxPlans[current]||[],grid=$('#boxIdeen');
+ $('.boxSammlung').hidden=!allPlans.length;
+ const ranked=allPlans.map(([keys,title])=>({items:keys.split(' '),title}))
+  .filter(p=>p.items.every(id=>!dislike(id)))
+  .sort((a,b)=>b.items.filter(liked).length-a.items.filter(liked).length);
+ const box=today();
+ const title={brot:'Brote und Brötchen',wrap:'Wraps',hafer:'Müslis',salat:'Salate',dip:'Snacks zum Dippen',frei:'Bunt gemischt'}[current];
+ const count=ranked.length+(ranked.length===1?' Idee':' Ideen');
+ $('#zeigeBoxen').hidden=!ranked.length;
+ $('#zeigeBoxen').textContent=count+' ↓';
+ $('#boxIdeenTitel').textContent=title+' · '+count;
+ $('.boxSammlung>p').hidden=!ranked.length;
+ grid.innerHTML=ranked.map(({items,title},i)=>`<button class="speise" data-plan="${i}" aria-pressed="${items.join()===box.items.join()}">
+  <span class="kleineBox">${items.map(id=>`<span>${picture(id)}</span>`).join('')}</span><b>${title}</b><span class="nurLesen">${items.map(keyName).join(', ')}</span></button>`).join('')
+  ||'<p>Mit deiner Auswahl passt gerade keine fertige Box. Oben kannst du selbst mischen oder <a href="#geschmack">deine Vorlieben ändern</a>.</p>';
+ all('[data-plan]').forEach((btn,i)=>btn.onclick=()=>{
+  if(box.items.join()!==ranked[i].items.join())restoreBox(makeBox(ranked[i].items,current,box.drink),'Du kannst alle Fächer verändern.');
+  setback($('.dose button'));bounce($('.dose'),'auftakt');
+  window.scrollTo(0,Math.max(0,window.scrollY+$('.boxBogen').getBoundingClientRect().top-topSpace-8));
+ });
+ const packInfo=$('#boxKuehlen');
+ packInfo.textContent=box.items.some(id=>['reis','nudel','couscous','kartoffel','brokkoli'].includes(id))?
+  'Nur fertig gegarte Zutaten einpacken. Nach dem Kochen rasch abkühlen, sofort in den Kühlschrank stellen und mit Kühlakkus mitnehmen.':
+  'Packe leicht verderbliche Zutaten und geschnittenes Obst oder Gemüse in eine Kühltasche mit Kühlakkus.';
 }

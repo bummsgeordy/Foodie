@@ -1,0 +1,59 @@
+<symbol id="suche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></symbol>
+<symbol id="haus" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10"/></symbol>
+<symbol id="spieleIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(10 12 12)"/><path stroke-width="3.3" d="M8.5 7h.01M12 12h.01M15.5 17h.01M17 8.5h.01M7 15.5h.01"/></symbol>
+<symbol id="schale" viewBox="0 0 24 24"><path d="M2 11h20c-1 6-5 9-10 9s-9-3-10-9Zm7 10h6M5 11c0-6 7-6 7 0M11 8c2-3 6-3 7 3M16 7l4-5"/></symbol>
+<symbol id="klang" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="stumm" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="herz" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13z"/></symbol>
+<symbol id="nein" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="haken" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="weg" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+<symbol id="zurueck" viewBox="0 0 24 24"><path d="m10 4-7 7 7 6M4 11h9c5 0 7 3 7 8"/></symbol>
+<symbol id="zeit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l3 2"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.3"/><path d="M4 21c0-9 16-9 16 0"/></symbol>
+<symbol id="kalt" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-2-1-4M20 11l-4-2 1-4M4 13l4 2-1 4M20 13l-4 2 1 4"/></symbol>
+<symbol id="tipp" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4m-2-4v-6m-2-1 2 2 2-2"/></symbol>
+<symbol id="zufall" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3 3 3-3-3-3M3 18h2c2 0 3-1 4-3m5-6c2-3 3-3 5-3h2m-3 3 3-3-3-3"/></symbol>
+<symbol id="punkt" viewBox="0 0 24 24"><path d="M12 2l3.2 6.5 7.1 1-5.15 5 .9 7.2L12 18.2 5.85 21.7l.9-7.2-5.15-5 7.1-1z"/></symbol>
+<!-- Tiere -->
+</defs></svg>
+<a class="skip" href="#anfang">Zum Inhalt</a>
+<header><div class="wrap top">
+<div id="marke"><a class="brand" href="#start" aria-label="Foodie entdecken – zur Übersicht">@@BOOK_foodieFoodie <span>entdecken</span></a></div>
+<nav aria-label="Foodie entdecken">
+<a href="#start">@@icon(haus)Start</a>
+<a href="#wissen">@@icon(buch)Wissen</a>
+<a href="#spiele">@@icon(spieleIcon)Spiele</a>
+<a href="#hunger">@@icon(schale)Hunger</a>
+<a href="#box">@@icon(dose)Pausenbox</a>
+</nav>
+<div class="topActions interaktiv">
+<button type="button" id="ton" aria-pressed="false" aria-label="Klänge" title="Klänge einschalten">@@icon(stumm)<span>Ton aus</span></button>
+<a href="#geschmack" class="platzLink">@@icon(herz)<span>Mein Platz</span></a>
+</div>
+</div></header>
+<main id="anfang" tabindex="-1">
+<p id="kleineAuswahl" class="wrap hilfe" hidden>Einige Ideen fehlen gerade. Du kannst alles lesen und mit einer kleineren Auswahl spielen. <button id="nochmal" class="sekundaer">Neu laden</button></p>
+<section id="start" data-view="start" aria-labelledby="frage">
+<div class="hero wrap">
+<div><h1 id="frage">Was ist gesunde <br><span>Ernährung?<svg aria-hidden="true" viewBox="0 0 320 19" preserveAspectRatio="none"><path fill="#ffc346" d="M3 10Q152 -7 314 10L320 15Q165 6 10 18Z"/></svg></span></h1>
+<p>Ernährung ist alles, was du isst und trinkst. So bekommst du Energie zum Lernen und Toben und Baustoffe zum Wachsen.</p>
+<p><strong>Abwechslung tut gut.</strong> Probier zu etwas, das du magst, ab und zu etwas Neues.</p></div>
+<img class="heroArt" alt="Zwei Freunde sitzen auf dem Schulhof zusammen und genießen ihre Pause." src="bilder/entdecken-pause.webp" width="1774" height="887">
+</div>
+<div class="wrap ausflug">
+<h2 class="schritt"><span>1</span> Starte mit Wissen</h2>
+<a class="weg blau einstieg" href="#wissen"><span class="art i64"></span><span class="wegText"><b>Wissen</b>Tippe hier und lies von oben nach unten. Entdecke deinen Körper, Lebensmittel und was dein Essen mit Tieren und Klima zu tun hat.</span>@@icon(pfeil)</a>
+<h2 class="schritt"><span>2</span> Jetzt bist du dran</h2>
+<p class="wahlSatz">Wähle eine Karte und probiere aus, was du gelernt hast.</p>
+<div class="wege">
+<a class="weg lila" href="#spiele"><span class="art i59"></span><span class="wegText"><b>Spiele</b><span>Finde Paare, ernte im Garten und geh auf Geschmacksreise.</span></span>@@icon(pfeil)</a>
+<a class="weg gelb" href="#hunger"><span class="art i57"></span><span class="wegText"><b>Ich habe Hunger</b><span>Finde einen Snack oder etwas zum Kochen.</span></span>@@icon(pfeil)</a>
+<a class="weg gruen" href="#box"><span class="art i58"></span><span class="wegText"><b>Pausenbox</b><span>Pack deine Box. Tausche aus, was du möchtest.</span></span>@@icon(pfeil)</a>
+</div>
+<div class="schnell interaktiv">
+<a href="#geschmack"><span class="art i10"></span><span><b>Mein Platz · Was magst du?</b>Gib deinen Lieblingen ein Herz. Was du mit dem Minus ausschließt, lassen wir bei „Hunger“ und in der Pausenbox weg.</span>@@icon(pfeil)</a>
+</div>
+</div>
+</section>

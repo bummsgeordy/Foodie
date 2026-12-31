@@ -1,0 +1,72 @@
+<section class="wrap tierKlima" id="klima" aria-labelledby="tierTitel">
+<p class="label">3 · Tiere &amp; Klima</p>
+<h2 id="tierTitel">Was hat mein Teller mit dem Klima zu tun?</h2>
+<p class="lead">Unser Essen wächst auf Feldern, wird geerntet und kommt in den Laden. Auf diesem Weg gelangen Gase in die Luft, die du nicht sehen kannst. Zwei davon lernst du hier kennen.</p>
+<div class="gasPaar">
+<article><span class="art i98" role="img" aria-label="Ein Traktor auf einem Getreidefeld"></span><div>
+<h3>CO₂ · Kohlendioxid</h3>
+<p>CO₂ ist ein Gas in der Luft. Du atmest es aus. Pflanzen nehmen es auf und nutzen es zum Wachsen. Wenn ein Traktor Diesel verbrennt, kommt zusätzliches CO₂ in die Luft.</p></div></article>
+<article><span class="art i99" role="img" aria-label="Eine Kuh kaut Gras, daneben steht ein Kalb"></span><div>
+<h3>CH₄ · Methan</h3>
+<p>Im Bauch einer Kuh helfen winzige Lebewesen, Gras zu verdauen. Dabei entsteht Methan. Das meiste davon rülpst sie aus. Wenn wir viele Rinder für Milch und Fleisch halten, kommt so viel Methan zusammen.</p></div></article>
+</div>
+<figure class="luft" id="luft">
+<figcaption>
+<h3>Warum wird es wärmer?</h3>
+<p><b>Sonnenlicht</b> wärmt die Erde. Die Erde gibt Wärme als unsichtbare Strahlung ab. Ein Teil gelangt ins All.</p>
+<p><b>Treibhausgase</b> wie CO₂ und Methan nehmen einen Teil der Wärmestrahlung auf. Sie geben sie in alle Richtungen wieder ab, auch zurück zur Erde.</p>
+<p>Das ist der <b>Treibhauseffekt</b>. Ohne ihn wäre es hier eisig kalt. Durch uns Menschen kommen mehr Gase dazu. So wird es auf der Erde im Durchschnitt wärmer.</p>
+</figcaption>
+<div class="modell">
+<div class="reiter interaktiv" role="group" aria-label="Treibhauseffekt vergleichen">
+<button aria-pressed="true" data-luft="normal">Von Natur aus</button>
+<button aria-pressed="false" data-luft="mehr">Mehr Gase</button>
+</div>
+<svg viewBox="0 0 480 280" class="himmel" role="img" aria-labelledby="bildTitel bildErklaerung">
+<title id="bildTitel">Sonnenlicht und Wärmestrahlung</title>
+<desc id="bildErklaerung">Gelbe Pfeile zeigen das Sonnenlicht. Orange Pfeile zeigen, wie die Erde Wärme abstrahlt und ein Teil davon zur Erde zurückgeht.</desc>
+<defs>
+ <linearGradient id="atmo" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#21486c"/><stop offset=".45" stop-color="#a1d9f4"/><stop offset="1" stop-color="#fff5ce"/></linearGradient>
+ <marker id="lichtSpitze" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path d="M0 0 4 2 0 4z" fill="#ffca3b"/></marker>
+ <marker id="waermeSpitze" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path d="M0 0 4 2 0 4z" fill="#b34726"/></marker>
+ <g id="gasCO"><rect x="-28" y="-15" width="56" height="30" fill="#fff" rx="14"/><text y="7" text-anchor="middle" fill="#184b70">CO₂</text></g>
+ <g id="gasCH"><rect x="-28" y="-15" width="56" height="30" fill="#fff" rx="14"/><text y="7" text-anchor="middle" fill="#184b70">CH₄</text></g>
+</defs>
+<rect width="480" height="280" rx="18" fill="url(#atmo)"/>
+<circle cx="51" cy="48" r="32" fill="#ffd247"/><circle cx="51" cy="48" r="28" fill="#ffe479"/>
+<path d="M0 247 Q240 151 480 247V280H0Z" fill="#5cafcb"/>
+<path d="M0 247Q90 211 183 202L180 219 123 241 100 280H0ZM252 197Q369 200 480 247V280L401 260 316 271 289 239 307 216Z" fill="#81bd70"/>
+<g fill="white"><text font-size="18" x="92" y="46">Sonnenlicht</text><text x="365" y="32">Weltall</text></g>
+<g stroke-width="7" fill="none" stroke-linecap="round">
+ <path class="strahl" d="M67 87 134 194" stroke="#ffca3b" marker-end="url(#lichtSpitze)"/>
+ <g stroke="#b34726" marker-end="url(#waermeSpitze)">
+  <path class="strahl durch" d="M213 187 239 25"/>
+  <path class="strahl extraLuft" d="M213 187 222 135"/>
+  <path class="strahl" d="M293 187 320 125"/>
+  <path class="strahl" d="M353 122 395 198"/>
+  <path class="strahl" d="M340 79 348 32"/>
+  <path class="strahl extraLuft" d="M202 134 166 188"/>
+  <path class="strahl extraLuft" d="M245 100 262 82"/>
+ </g>
+</g>
+<use href="#gasCO" x="331" y="101"/><use href="#gasCH" x="156" y="82"/>
+<g class="extraLuft"><use href="#gasCH" x="226" y="117"/><use href="#gasCO" x="424" y="124"/><use href="#gasCO" x="272" y="60"/></g>
+<text fill="#163942" x="236" y="244" text-anchor="middle">Erde</text>
+</svg>
+<p id="luftText" role="status">Folge den orangefarbenen Pfeilen. Ein Teil der Wärme strahlt zur Erde zurück und hält uns warm.</p>
+<small>Die Pfeile zeigen die Richtung, keine genauen Mengen.</small>
+</div></figure>
+<h3 class="folgenTitel">Was merken wir davon?</h3>
+<p>Ein heißer Tag ist Wetter. Beim Klima schauen wir auf viele Jahre. Wenn die Erde wärmer wird, gibt es bei uns häufiger sehr heiße Tage.</p>
+<div class="folgen">
+<article><span class="art i101" role="img" aria-label="Zwei Kinder mit Ball und Wasser im Schatten"></span><div><h4>Auf dem Spielplatz</h4><p>Mittags kann es zum Toben zu heiß sein. Spielt dann lieber morgens oder abends. Wasser und Pausen im Schatten tun gut.</p></div></article>
+<article><span class="art i102" role="img" aria-label="Ein Frosch am Rand eines kleinen Teiches"></span><div><h4>Am Teich</h4><p>Bei Hitze verdunstet mehr Wasser. Bleibt auch der Regen aus, kann ein Tümpel austrocknen, bevor aus Kaulquappen Frösche werden.</p></div></article>
+<article><span class="art i103" role="img" aria-label="Mais mit welken Blättern auf trockenem Boden"></span><div><h4>Auf dem Feld</h4><p>Fehlt lange Wasser, lassen Pflanzen Blätter hängen und wachsen schlechter. Dann gibt es manchmal weniger zu ernten.</p></div></article>
+</div>
+<div class="umwelt">
+<div><span class="art i100" role="img" aria-label="Henne mit Küken im Auslauf"></span><h3>Und wie geht es den Tieren?</h3>
+<p>Ein Huhn scharrt gern im Boden und nimmt ein Staubbad, um seine Federn zu pflegen. Fragt beim Einkaufen gemeinsam nach, wie die Hühner leben und wie viel Platz sie haben.</p>
+<p><strong>Klima und Tierwohl sind zwei verschiedene Fragen.</strong> Die Balken zeigen nur die Klimawirkung. Wie ein Tier gelebt hat, kannst du daran nicht ablesen.</p>
+<p>Du musst das alles nicht allein lösen. Wenn ihr Lust habt, probiert zusammen eine andere Nudelsoße. Welche schmeckt euch?</p></div>
+<!-- Klima aus Materia -->
+</div></section>

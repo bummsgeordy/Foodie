@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="himmel" x2="0" y2="1"><stop stop-color="#bfe7f7"/><stop stop-color="#fff5c3" offset="1"/></linearGradient>
+ <pattern id="erde" width="57" height="38" patternUnits="userSpaceOnUse"><rect width="57" height="38" fill="#946041"/><path d="M7 10q8-10 12 0 M39 26l6-3" fill="none" stroke="#b98057" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="31" r="2" fill="#784730"/></pattern>
+</defs>
+<path fill="url(#himmel)" d="M0 0h980v310H0z"/>
+<g fill="white" opacity=".8"><path d="M365 58q0-24 29-20a37 35 0 0 1 71 3q26-6 28 17zM46 44q1-19 18-16 20-40 45-2 23 0 28 18zM645 39q6-19 22-13 22-30 47-3 15-1 22 16z"/></g>
+<path d="M0 170Q102 50 354 145Q576 37 748 144Q883 90 980 121V310H0" fill="#a5ce8b"/>
+<path d="M0 181Q195 139 351 183Q660 126 980 170V310H0" fill="#80b853"/>
+<path d="M0 224C192 208 276 230 440 213S796 224 980 215V310H0" fill="url(#erde)"/>
+<path d="M0 212C192 196 276 218 440 201S796 212 980 203" fill="none" stroke="#b5d86a" stroke-width="22"/>
+<g class="baumkrone">
+ <path d="M137 212q19-8 18-72l-49-40 9-12 47 29 6-84h15l-1 97 49-36 6 13-54 50q0 52 21 55" fill="#845134"/>
+ <path d="M146 163C55 181 47 93 98 83c-12-59 48-86 85-62 24-19 68-7 73 35 68 20 57 112-15 105-23 27-85 29-95 2Z" fill="#347e4f"/>
+ <path d="M81 97c-40-26-2-71 35-60 12-55 100-42 102-8 36-21 99 32 49 66-48 12-83 45-110 8q-61 26-76-6Z" fill="#62ad56"/>
+ <path d="M101 61q29-13 43 2m10-30q26-7 37 5m27 28q31-13 38 1" stroke="#96c856" fill="none" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="kraut"><path d="M493 193q-46-129-105-74 11 76 105 74M510 190q25-124 93-112 6 118-93 112" fill="#39844d"/><path d="M500 204q-64-137-4-138 46 28 4 138M501 203q66-99 103-58-4 50-103 58M482 194q-120-86-115-17 42 45 115 17" fill="#6faa38"/><path d="m502 207-4-106m4 106-74-58m76 58 51-83" stroke="#c3d467" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(485 46) scale(.64 .8)"><use href="#kraut"/></g>
+<g fill="none" stroke="#efb884" stroke-linecap="round" stroke-width="4"><path d="M804 209q51 31 16 90m-12-78q-58 24-45 54m71-19 40 21m-43-42 47-12"/></g>
+</svg>

@@ -1,594 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gesunde Ernährung für Kinder und Jugendliche · Foodie</title><meta name="description" content="Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox."><link rel="canonical" href="https://foodie.engert.me/entdecken.html"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Foodie"><meta property="og:url" content="https://foodie.engert.me/entdecken.html"><meta property="og:title" content="Gesunde Ernährung für Kinder und Jugendliche"><meta property="og:description" content="Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox."><meta property="og:image" content="https://foodie.engert.me/bilder/entdecken-pause.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1774"><meta property="og:image:height" content="887"><meta property="og:image:alt" content="Zwei Freunde genießen zusammen ihre Schulpause."><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/foodie-192.png?v=buch"><style>*{box-sizing:border-box}
-:root{--ink:#213b4d;--green:#14624f;--berry:#993c60;--line:#d6e4df;--blue:#245b82;--mint:#e7f6ef;--sun:#ffca50;--paper:#fffefa;--gap:clamp(2rem,4.6vw,3.8rem)}
-body{margin:0;color:var(--ink);background:var(--paper);font:1.07rem/1.49 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
-html{scroll-padding-top:calc(var(--oben,0px) + 10px);scroll-padding-bottom:calc(var(--unten,0px) + 12px)}
-:focus-visible{outline:3px solid #2a639d;outline-offset:3px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,.brand{letter-spacing:-.04em;font-weight:750;line-height:1.13;text-wrap:balance}
-h1{font-size:clamp(2.15rem,4.42vw,3.65rem);letter-spacing:-.037em;line-height:1.08}
-h2{font-size:clamp(1.7rem,3.1vw,2.4rem)}
-h3{font-size:clamp(1.3rem,2.05vw,1.58rem)}
-p{text-wrap:pretty}
-a{color:var(--green);font-weight:700;text-decoration-thickness:1.4px;text-underline-offset:.2em}
-button{color:inherit;background:transparent;border:0;cursor:pointer;padding:0;font:inherit;line-height:1.24;font-weight:750}
-button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:#d6eadd}
-button:active:not(:disabled){transform:translateY(1px)}
-button,.more,.wochenfeld label{transition:background-color .15s,box-shadow .15s}
-.wrap{width:min(90%,1170px);margin-inline:auto}
-.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem;z-index:5}
-.skip:focus{top:1rem}
-.vorlagen{width:0;height:0;position:absolute}
-.icon{width:1.3em;height:1.3em;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
-header{border-bottom:1px solid var(--line);background:white}
-.top,.brand,nav,.more,.liste,.hint,.credit,.blockTitle,.caption,.kopf,.anfangstipp,.startbild,.beispielbilder li,.werkzeug,.wochenfeld label,.fotos{display:flex;align-items:center}
-.top,.blockTitle,.credit,.werkzeug{justify-content:space-between}
-.top{min-height:74px;gap:12px}
-.brand{text-decoration:none;gap:.24em;font-size:1.75rem;color:var(--ink)}
-.brand svg{width:46px;height:46px;flex-shrink:0}
-.brand span{color:var(--green);font-weight:650;font-size:.81em}
-nav{gap:clamp(.24rem,1vw,.94rem)}
-nav a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;font-size:1rem;padding:10px .65rem;color:var(--ink);text-decoration:none;border-radius:12px}
-nav a[aria-current]{background:var(--mint);color:var(--green);box-shadow:inset 0 -3px var(--green)}
-nav .icon{width:1.32rem;height:1.32rem}
-nav a:hover,.more:hover{text-decoration:underline}
-.hero,.layout,.infos,.rhythmus,.familien,.zwei,.lesen,.beispielbilder,.produkte,.wochenfeld,.entdecken,.pause{display:grid}
-.hero{grid-template-columns:44% 56%;align-items:center;background:white;padding:clamp(1.65rem,3vw,2.7rem) 0 clamp(2rem,3.5vw,3rem);box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
-h1 span{white-space:nowrap;position:relative;color:var(--green)}
-h1 svg{position:absolute;width:100%;height:.28em;left:0;bottom:-.105em;z-index:-1}
-.hero p{margin:1.35rem 0 0;max-width:43ch;font-size:clamp(1.06rem,1.5vw,1.18rem);line-height:1.47}
-.hero p+p{margin-top:.7rem}
-.heroArt{width:100%;height:auto;display:block}
-.label{font-size:.87rem;letter-spacing:.065em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:.28rem}
-.art{display:block;width:90px;aspect-ratio:1;flex:none;background-image:var(--sheet,url("bilder/entdecken-sorten.webp"));background-position:var(--x) var(--y);background-size:400% 400%;background-repeat:no-repeat;mix-blend-mode:multiply;pointer-events:none}
-.i0,.i4,.i8,.i12,.i16,.i20,.i24,.i28{--x:0%}
-.i1,.i5,.i9,.i13,.i17,.i21,.i25,.i29{--x:33.333333333333336%}
-.i2,.i6,.i10,.i14,.i18,.i22,.i26,.i30{--x:66.66666666666667%}
-.i3,.i7,.i11,.i15,.i19,.i23,.i27,.i31{--x:100%}
-.i0,.i16,.i1,.i17,.i2,.i18,.i3,.i19{--y:0%}
-.i4,.i20,.i5,.i21,.i6,.i22,.i7,.i23{--y:33.333333333333336%}
-.i8,.i24,.i9,.i25,.i10,.i26,.i11,.i27{--y:66.66666666666667%}
-.i12,.i28,.i13,.i29,.i14,.i30,.i15,.i31{--y:100%}
-.i16,.i17,.i18,.i19,.i20,.i21,.i22,.i23,.i24,.i25,.i26,.i27,.i28,.i29,.i30,.i31{--sheet:url("bilder/entdecken-gruppen.webp")}
-.anfangstipp{background:#fff0c8;padding:1.3rem clamp(1.3rem,4vw,3rem);border-radius:24px;gap:clamp(1rem,3.7vw,3rem)}
-.anfangstipp h2{color:#743e0d;font-size:clamp(1.4rem,2.44vw,1.83rem);margin-bottom:.4rem}
-.anfangstipp p{max-width:75ch}
-.anfangstipp .label{color:#8e4a0b;font-size:.8rem}
-.startbild,.trinken,.fotos{mix-blend-mode:multiply}
-.startbild{flex:none;justify-content:center;isolation:isolate}
-.startbild .art{width:clamp(60px,8.5vw,115px)}
-.startbild .i21{width:clamp(52px,6.6vw,90px);margin:0 -1.6rem -1.6rem;z-index:1;transform:rotate(5deg)}
-.startbild .i31{transform:translateY(-.5rem)}
-.bruecke{margin-top:1.28rem}
-.grund,.pflanzen,.vielfalt,footer{padding-block:var(--gap)}
-.grund .label{color:var(--blue)}
-.lead,footer p{max-width:78ch;margin-top:.7rem}
-.infos,.beispielbilder,.produkte,.wochenfeld{grid-template-columns:repeat(3,minmax(0,1fr))}
-.infos{margin:1.35rem 0 0;border-block:1px solid var(--line);padding-block:1.25rem}
-.infos article{display:flex;flex-direction:column;align-items:flex-start;gap:.68rem;isolation:isolate;font-size:1rem;padding-inline:clamp(1.2rem,2.7vw,2rem)}
-.infos article:first-child{padding-left:0}
-.infos article:last-child{padding-right:0}
-.infos article+article{border-left:1px solid var(--line)}
-.kopf{gap:.9rem;color:var(--blue)}
-.kopf .art{width:clamp(52px,5.5vw,76px)}
-.kern{color:#204e73;font-size:1.07rem;font-weight:720;line-height:1.3}
-.mikro .kern{color:var(--berry);margin-bottom:.55rem}
-.beispiele{color:#374d60}
-.beispiele b{color:#244e6a}
-.beispielbilder b,.idee strong{display:block;color:var(--blue);font-weight:750}
-.mikro{padding:1.5rem 0}
-.mikro .kopf{color:var(--berry);gap:.5rem;margin-bottom:.6rem}
-.mikro .icon,.rhythmus .icon{width:32px;height:32px;stroke-width:1.8}
-.beispielbilder,.produkte{padding:0;list-style:none;margin:1.3rem 0 0;gap:1.5rem}
-.beispielbilder li{font-size:1rem;gap:.85rem;margin:0}
-.beispielbilder .icon,.beispielbilder b{color:var(--berry)}
-details{border-block:1px solid #bdcfda}
-summary{cursor:pointer;padding:1rem 0;font-weight:700}
-.extra{color:#224d68}
-.extra p{margin:0 0 .76rem;max-width:86ch;font-size:1rem}
-.rhythmus,.zwei,.lesen{grid-template-columns:1fr 1fr;gap:0 3rem}
-.rhythmus{margin-top:1.65rem;background:#e8f2fc;padding:1.5rem;border-radius:20px;gap:1rem 2rem}
-.rhythmus article{display:flex;align-items:flex-start;gap:1rem;font-size:1rem}
-.rhythmus .icon,.rhythmus h3{color:#275d88}
-.rhythmus h3{font-size:1.22rem;margin:.13rem 0 .42rem}
-.vielfalt{background:#fff3d8}
-.vielfalt .label{color:#884109}
-.erkunden{font-size:1rem;margin-top:.7rem;color:#704313;font-weight:650}
-.entdecken{margin-top:1.35rem;grid-template-columns:1.1fr 1fr;gap:clamp(1rem,2.4vw,2.15rem);align-items:stretch}
-.familien{grid-template-columns:repeat(4,minmax(0,1fr));gap:.64rem}
-.familien [data-gruppe]{hyphens:manual;display:flex;flex-direction:column;gap:.54rem;align-items:center;justify-content:center;min-height:9.6rem;position:relative;padding:.75rem .4rem;background:#fffefa;border:2px solid #e8d9ba;border-radius:18px;isolation:isolate;font-size:1rem}
-.familien .art{width:clamp(60px,6vw,79px)}
-.familien [data-gruppe]:hover{border-color:var(--green)}
-.familien [data-gruppe][aria-pressed=true]{background:#e8f6ed;border-color:#207961;box-shadow:0 3px #207961;color:#145045}
-.familien [data-gruppe][aria-pressed=true]:after{content:"";width:.43rem;height:.8rem;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(42deg);position:absolute;right:.7rem;top:.52rem}
-#steckbrief{background:white;border-radius:23px;padding:1.35rem clamp(1.3rem,2.2vw,2rem);font-size:1.01rem;isolation:isolate}
-#steckbrief h3{color:var(--green)}
-.produkte{margin:1rem 0;gap:.5rem}
-.produkte li{hyphens:manual;text-wrap:balance;display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.9rem;font-weight:700;text-align:center;line-height:1.2;margin:0}
-.produkte .art{width:min(86%,84px)}
-.idee{border-left:4px solid #379780;padding-left:.8rem;margin-top:.8rem}
-.idee strong{color:var(--green)}
-.werkzeug{font-size:1rem;gap:.48rem;margin:.75rem 0 .35rem;font-weight:650}
-#loeschen{font-size:.94rem;text-decoration:underline;text-underline-offset:.2rem;color:var(--green);min-height:44px}
-#loeschen:disabled{color:#5d6e71;text-decoration:none;cursor:default}
-#wochenhinweis small{display:block;color:#486172;font-size:.88rem;font-weight:500}
-.wochenfeld{gap:.67rem}
-.wochenfeld label{position:relative;cursor:pointer;border:2px solid var(--line);border-radius:16px;padding:.82rem 2.4rem .82rem .8rem;gap:.95rem;background:white;color:#445869;font-size:.95rem;line-height:1.26;isolation:isolate}
-.wochenfeld input{margin:0;position:absolute;top:.78rem;right:.72rem;width:1.24rem;height:1.24rem;accent-color:var(--green);cursor:pointer}
-.wochenfeld b{display:block;font-size:1.1rem;color:var(--ink);margin-bottom:.2em}
-.wochenfeld label:has(input:checked){background:var(--mint);border-color:#35836e}
-.wochenfeld label:hover{border-color:#35836e}
-.wochenfeld .art{width:clamp(50px,5.5vw,75px)}
-.freunde{background:var(--mint);border-radius:16px;padding:1.05rem 1.4rem;gap:1rem;margin-top:1rem;font-size:1rem}
-.freunde h3{hyphens:auto;overflow-wrap:anywhere;display:flex;align-items:center;gap:.45em;color:var(--green);margin-bottom:.55rem}
-.reise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.9rem 0 .65rem}
-.reise button{display:flex;align-items:center;text-align:left;gap:.65rem;font-size:.95rem;font-weight:500;line-height:1.36;min-width:0;hyphens:auto;margin:0;overflow-wrap:anywhere}
-.reise b{display:block;color:var(--green);margin-bottom:.15rem}
-.reise .art{width:clamp(55px,6.6vw,80px)}
-.i32,.i33,.i34,.i35,.i36,.i37,.i38,.i39,.i40{--sheet:url("bilder/entdecken-kuechen.webp");background-size:300% 300%}
-.i32,.i35,.i38{--x:0%}
-.i33,.i36,.i39{--x:50%}
-.i34,.i37,.i40{--x:100%}
-.i32,.i33,.i34{--y:0%}
-.i35,.i36,.i37{--y:50%}
-.i38,.i39,.i40{--y:100%}
-.idee .i39{clip-path:inset(0 5% 0 0);width:4rem;float:right;margin-left:.4rem}
-.idee:has(.i39){display:flow-root}
-#steckbrief:has(.i39) .produkte li{hyphens:auto}
-#steckbrief:has(.i39) .produkte{grid-template-columns:repeat(3,minmax(0,1fr))}
-.freunde .icon{width:30px;height:30px;color:var(--green)}
-.zwei{margin:2.4rem 0 1.5rem}
-.zwei h3,.umwelt h3{color:var(--berry)}
-.zwei .more{margin-top:.6rem}
-.rezept p,.zwei p,.umwelt p{margin-top:.65rem}
-.fotos{gap:.7rem;margin-bottom:.7rem;isolation:isolate}
-.fotos .art{width:clamp(61px,6vw,82px)}
-.more{display:inline-flex;font-size:1rem;gap:.35rem;text-decoration:none;min-height:44px}
-.safety{padding-top:1.2rem;border-top:1px solid var(--line);font-size:.98rem}
-.umwelt{gap:1.65rem;margin-top:1.65rem;background:#e8f6ef;padding:1.5rem 1.8rem;border-radius:20px}
-.umwelt h3,.umwelt .sosse{hyphens:manual}
-.umwelt .sosse small{line-height:1.55}
-.umwelt h3{color:var(--green)}
-.umwelt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.umwelt .i40{float:right;width:clamp(77px,9vw,108px);margin:0 0 .6rem .65rem}
-.sosse{background:#fffefa;border-radius:16px;margin:0;padding:1.15rem 1.25rem;font-size:.98rem}
-.sosse figcaption b{display:block;font-size:1.11rem;color:var(--green)}
-.sosse .balken{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.3rem .6rem;font-variant-numeric:tabular-nums;min-height:48px;margin-top:.32rem;padding:.54rem .63rem;font-weight:560;font-size:.94rem;border-radius:12px;text-align:left;border:2px solid transparent}
-.balken[aria-pressed=true]{background:var(--mint);border-color:#237560}
-.balken[aria-pressed=true] span:before{content:"✓ ";color:var(--green);font-weight:800}
-@media (hover:hover){.balken:hover{border-color:var(--green)}}
-.gericht:not([hidden]){display:grid;grid-template-columns:25% minmax(0,1fr);align-items:start;gap:.78rem;margin-block:1rem .42rem}
-.gericht img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.gericht .more{font-size:.94rem}
-.gericht p{margin-top:.15rem}
-.balken b{white-space:nowrap}
-.balken i{grid-column:1/-1;background:#edf0e9;height:.62rem;border-radius:1rem}
-.balken i:before{content:"";display:block;width:var(--anteil);height:100%;background:#2b7c70;border-radius:inherit}
-.sosse p,.sosse small{font-size:.92rem}
-.sosse small{display:block;margin-top:.4rem;color:#425969}
-@media screen and (max-width:890px){.umwelt{grid-template-columns:1fr}}
-@media screen and (max-width:690px){.reise{gap:.5rem}.reise .art{width:61px}.reise button{flex-direction:column;text-align:center;gap:.3rem;font-size:.9rem}}
-@media screen and (max-width:380px){.reise .art{width:51px}.idee .i39{width:3.3rem}}
-.box{background:#e8f6f1;border-radius:30px;padding:clamp(1.25rem,3.2vw,2.55rem);border:1px solid #cde7da;position:relative;z-index:1}
-.blockTitle{gap:12px;flex-wrap:wrap}
-.tabs{background:white;border:1px solid #bddcd0;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;padding:4px;gap:3px}
-.tabs button{transition:none;padding:10px 19px;border-radius:12px;color:var(--green);min-height:44px}
-.tabs button[aria-pressed=true]{background:var(--green);color:white}
-.tabs button:hover:not([aria-pressed=true]){background:var(--mint)}
-.layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);align-items:start;margin-top:1.05rem}
-.hint{gap:.4em;font-size:.97rem;font-weight:600;color:#285d52;margin:0 0 .76rem}
-.dose{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,.65vw,9px);background:#299688;padding:clamp(8px,1vw,13px);border:3px solid #167267;border-radius:30px;box-shadow:0 6px 0 #156c62,0 11px 0 #d1e8df;margin-bottom:12px}
-.dose:after{content:"";position:absolute;bottom:-11px;width:18%;height:13px;left:41%;background:#ffcb54;border:2px solid #996317;border-radius:4px 4px 8px 8px}
-.slot{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fffcf0;min-width:0;padding:5px 2px 8px;gap:.28rem;border-radius:15px;box-shadow:inset 0 3px 4px #65460a22;border:2px solid #196e67;isolation:isolate}
-button.slot:hover{background:#ffedc4;box-shadow:inset 0 0 0 2px #efa53c}
-.slot:focus-visible{outline:3px solid #13283d;outline-offset:1px}
-.slot .art{width:min(70%,102px)}
-.caption{justify-content:center;flex-wrap:wrap;gap:.26em;font-size:.97rem;text-align:center;line-height:1.21;overflow-wrap:anywhere;font-weight:750}
-.caption .icon{width:1.02em;height:1.02em;color:#126856;stroke-width:2.5}
-.rezept h3{font-size:clamp(1.45rem,2.25vw,1.86rem)}
-.warum{padding-left:14px;border-left:4px solid #379780;font-size:1rem;color:#295448}
-.liste{gap:.4rem;justify-content:center;text-decoration:none;padding:.68rem .8rem;min-height:46px;border-radius:14px;line-height:1.26;background:white;border:1px solid #99bfb2;color:var(--green);font-size:1rem}
-.liste:hover{background:#d6f1e8}
-.profi{margin-top:1.35rem;color:#37594f;font-size:.93rem}
-#liste{margin-top:10px}
-#liste label{cursor:pointer;min-height:44px;padding:.4rem 0;border-bottom:1px solid #c1e0d5;display:flex;gap:.65rem;align-items:center}
-#liste input{width:1.25rem;height:1.25rem;accent-color:var(--green)}
-#liste label:has(input:checked){text-decoration:line-through;color:var(--green)}
-footer{background:#eaf1f5;font-size:1rem;overflow-wrap:anywhere;hyphens:auto}
-footer h2{font-size:1.69rem}
-.lesen{margin:1rem 0;gap:0 1rem}
-.lesen a{padding:.55rem 0}
-li{margin:.5rem 0}
-.credit{margin-top:1.5rem;gap:1rem;font-size:.95rem;flex-wrap:wrap}
-.pause{grid-template-columns:minmax(0,1fr) 22%;gap:.25rem;align-items:center}
-.trinken{display:flex;flex-direction:column;align-items:center;gap:.45rem;isolation:isolate;color:#24547e}
-.trinken .art{width:100%;max-width:145px}
-.box{margin-bottom:var(--gap)}
-.boxText{min-width:0;display:flex;flex-direction:column;align-self:start;overflow-wrap:anywhere;hyphens:auto}
-@media(min-width:801px){
- .boxText{padding-top:2rem}
- .rezept{order:-1}
- .packLeiste{margin-top:1.2rem}
-}
-@media(max-width:800px){
- .layout{gap:.65rem}
- .packLeiste{margin-top:0}
- .rezept{margin-top:1rem}
-}
-@media(min-width:891px){
- .umwelt>div:first-child{align-self:center}
-}
-.gericht{hyphens:auto}
-.gericht:not([hidden])>div{hyphens:auto}
-:is(.infos,.familien,.wochenfeld,.produkte,.zwei,.rhythmus,.umwelt,.top){overflow-wrap:anywhere;hyphens:auto}
-.infos p,.rhythmus p,.zwei p,.umwelt p{hyphens:manual}
-.wochenfeld input{outline-offset:1px}
-.wochenfeld label{isolation:isolate;hyphens:manual}
-.wochenfeld b{letter-spacing:-.02em}
-.papier{display:none}
-.drucken{display:flex;flex-wrap:wrap;justify-content:flex-end;font-size:.92rem;align-items:center;margin-top:.72rem;gap:.22rem 1rem;color:#486172}
-.drucken p{margin-right:auto}
-.drucken a{display:flex;align-items:center;min-height:44px}
-#drucken{display:flex;align-items:center;gap:.4rem;min-height:44px;color:var(--green)}
-#drucken:hover{text-decoration:underline;text-underline-offset:.2em}
-.infos .beispiele{padding-top:.14rem}
-@supports(grid-template-rows:subgrid){@media(min-width:851px){.infos article{display:grid;grid-template-rows:subgrid;grid-row:span 4}.infos{row-gap:.64rem}.infos .beispiele{margin-top:0}}}
-@media(min-width:950px){.hero>div{padding-right:5%}}
-@media(max-width:1100px){
- .entdecken{grid-template-columns:1fr 1.14fr}
- .familien{grid-template-columns:1fr 1fr}
- .familien [data-gruppe]{flex-direction:row;min-height:4.65rem;gap:.55rem;text-align:left;justify-content:flex-start;padding-inline:.65rem}
- .familien [data-gruppe][aria-pressed=true]:after{top:.4rem;right:.43rem;width:.36rem;height:.61rem;border-width:0 2px 2px 0}
- .familien .art{width:clamp(43px,5vw,58px)}
- .wochenfeld b{font-size:1.04rem}
- .wochenfeld label{gap:.65rem;padding-left:.5rem;padding-right:2.05rem}
- .wochenfeld input{right:.45rem}
-}
-@media(max-width:970px){
- .hero{grid-template-columns:46% 54%}
- .layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}
- .caption{font-size:.88rem}
- .zwei{column-gap:1.45rem}
- .brand{font-size:1.5rem}
- .kopf{gap:.45rem}
- .kopf h3{font-size:1.23rem}
- .infos article{padding-inline:1rem}
- .infos .art{width:46px}
- .beispielbilder{gap:.9rem}
- .beispielbilder li{align-items:flex-start;gap:.54rem}
- .startbild .i21{margin-inline:-.8rem}
- .familien [data-gruppe]{padding-inline:.4rem;font-size:.95rem;gap:.34rem}
- .wochenfeld label{flex-direction:column;text-align:center;padding:.88rem .35rem;gap:.35rem}
- .wochenfeld input{right:.68rem}
- .wochenfeld .art{width:60px}
- .umwelt{padding:1.1rem;gap:1rem}
-}
-@media(max-width:850px){
- .infos{padding:0;grid-template-columns:1fr;gap:0}
- .infos article{display:grid;grid-template-columns:78px auto;padding:1rem 0;gap:.5rem 1rem}
- .infos .kopf{display:contents}
- .infos .art{width:100%;grid-row:1/5}
- .infos .kopf h3{font-size:1.32rem}
- .infos article+article{border-left:0;border-top:1px solid var(--line)}
- .infos .beispiele{padding-top:0}
-
- .rhythmus{grid-template-columns:1fr;gap:1.35rem}
- .entdecken{grid-template-columns:1fr}
- .familien{grid-template-columns:repeat(4,minmax(0,1fr))}
- .familien [data-gruppe]{flex-direction:column;text-align:center;justify-content:center;min-height:7.3rem}
- .familien .art{width:55px}
- #steckbrief{display:grid;grid-template-columns:37% auto;gap:.45rem 1.4rem}
- .produkte{grid-column:1;grid-row:2/4;align-self:start;margin:0}
- .produkte li{font-size:.86rem}
- #steckbrief h3{grid-column:1/-1}
- #steckbrief p{grid-column:2}
- .idee{margin:0}
-}
-@media(max-width:800px){
- .layout{grid-template-columns:1fr;gap:1.25rem}
- .tabs button{padding:8px 12px}
- .top{flex-wrap:wrap}
- .dose .art{width:min(75%,112px)}
- .caption{font-size:.98rem}
- .rezept h3{font-size:1.35rem}
- .rezept p{margin-top:.44rem}
- .profi{margin-top:.8rem}
- .trinken .art{max-width:149px}
- .beispielbilder{grid-template-columns:1fr;gap:.73rem;margin-top:1rem}
- .beispielbilder li{align-items:center;gap:.76rem}
-
- .startbild .art{width:60px}
-}
-@media(max-width:690px){
- body{font-size:1rem}
- .wrap{width:91%}
- .hero{display:flex;flex-direction:column;padding:1.3rem 0 1.1rem;gap:.75rem;text-align:center}
- h1{font-size:clamp(2rem,9.3vw,2.7rem)}
- .heroArt{max-width:460px;margin:auto}
- .hero p{font-size:1.025rem;margin:1.1rem auto 0;max-width:42ch}
- .hero p+p{margin-top:.55rem}
- .brand{font-size:1.34rem}
- .brand svg{width:34px;height:34px}
- .top{min-height:56px;gap:0;justify-content:center}
- .anfangstipp{display:block;padding:1.2rem}
- .anfangstipp h2{margin-bottom:.55rem;font-size:clamp(1.14rem,5.4vw,1.42rem);line-height:1.2;text-wrap:pretty}
-
- .startbild{float:right;margin:.15rem 0 .28rem .25rem}
- .startbild .art{width:clamp(42px,11vw,65px)}
- .startbild .i0{display:none}
- .startbild .i21{margin:0 -.74rem 0 0}
- .bruecke{margin-top:1rem}
- .label{font-size:.79rem}
- .infos{margin-top:1.05rem}
- .infos article{display:flex;gap:.43rem;padding:.9rem 0}
- .infos .kopf{display:flex;gap:.66rem}
- .infos .art{width:52px}
- .mikro{padding:1.25rem 0}
- .mikro .icon,.rhythmus .icon{width:26px;height:26px}
- .rhythmus{padding:1.1rem;gap:1.2rem}
- .rhythmus article{gap:.74rem}
- .rhythmus h3{font-size:1.17rem}
- .box{width:95%;border-radius:22px;padding:1rem}
- .tabs{width:100%;max-width:410px;border-radius:14px;padding:3px}
- .blockTitle{gap:.73rem}
- .tabs button{font-size:1rem;padding:8px}
- .layout{margin-top:.8rem;gap:1.2rem}
- .hint{font-size:.875rem;gap:.33rem;margin-bottom:.62rem}
- .dose{border-radius:21px;padding:7px;gap:5px;border-width:2px}
- .dose .art{width:min(75%,86px)}
- .slot{padding:5px 0 7px;border-radius:12px;border-width:1.5px}
- .caption{font-size:clamp(.8rem,3vw,.91rem);gap:3px}
- .caption .icon{width:14px;height:14px}
- .zwei,.lesen{grid-template-columns:1fr}
- .entdecken{gap:.92rem;margin-top:1rem}
- .familien{gap:.54rem}
- .familien [data-gruppe]{border-radius:14px;padding:.44rem;font-size:.92rem}
- #steckbrief{display:block;padding:1.05rem;border-radius:18px;font-size:1rem}
- .produkte{margin:.65rem 0 .9rem}
- .produkte .art{width:min(85%,65px)}
- .idee{margin-top:.75rem}
- .werkzeug{font-size:.93rem;margin-bottom:.48rem}
- #loeschen{font-size:.86rem}
- .wochenfeld{gap:.45rem}
- .wochenfeld label{font-size:.86rem;padding:1.6rem .24rem .77rem}
- .wochenfeld input{right:.42rem;top:.42rem;width:1.09rem;height:1.09rem}
- .wochenfeld b{font-size:.93rem}
- .wochenfeld .art{width:57px}
- .freunde{gap:.55rem;padding:1rem;align-items:flex-start}
- .freunde .icon{width:23px;height:23px}
- .freunde h3{font-size:1.16rem}
- .freunde .icon{flex-shrink:0}
- .zwei{gap:1.46rem;margin-top:1.8rem}
- .fotos{margin-bottom:.48rem}
- .umwelt{display:grid;padding:1rem}
- .umwelt .i40{width:68px}
- .sosse{padding:1rem}
- .umwelt h3{font-size:1.23rem;text-wrap:pretty}
- .packLeiste{font-size:.92rem}
- .profi{font-size:.92rem}
- .lesen a{min-height:44px}
- .zwei .more{margin-top:.16rem}
- .safety{font-size:.95rem}
- .credit{gap:.5rem}
- footer ul{padding-left:1.2rem}
-}
-@media(max-width:560px){
- .familien{grid-template-columns:1fr 1fr}
- .familien [data-gruppe]{flex-direction:row;text-align:left;justify-content:flex-start;min-height:4.2rem;gap:.42rem}
- .familien .art{width:clamp(39px,11vw,56px)}
- .wochenfeld{gap:.4rem}
- .wochenfeld label{font-size:.865rem;padding:1.35rem .17rem .74rem;gap:.32rem;border-radius:14px}
- .wochenfeld .art{width:52px}
- .wochenfeld b{font-size:clamp(.88rem,3.72vw,1rem);margin-bottom:.22rem}
- .wochenfeld input{right:.36rem;top:.36rem}
-}
-@media(max-width:440px){
- .slot{position:relative}
- .caption .icon{position:absolute;top:3px;right:3px;width:17px;height:17px;background:#fffcf0;border-radius:50%;padding:1px}
- .caption{font-size:clamp(.755rem,3.55vw,.945rem)}
- .slot .art{margin-top:5px}
-}
-@media(max-width:365px){
- .wochenfeld{grid-template-columns:1fr}
- .wochenfeld label{flex-direction:row;text-align:left;justify-content:flex-start;padding:.33rem 2.45rem .33rem .67rem;gap:.78rem}
- .wochenfeld .art{width:47px}
- .wochenfeld input{top:50%;right:.8rem;transform:translateY(-50%)}
-}
-@media(max-width:370px){
- .box{padding:.8rem}
- .dose{padding:5px;gap:4px}
- .hint{font-size:.84rem}
- .familien [data-gruppe]{font-size:.86rem;gap:.26rem;padding:.32rem}
- .familien .art{width:36px}
- .wochenfeld label{font-size:.88rem}
- .wochenfeld b{font-size:.94rem}
- .wochenfeld input{width:1.15rem;height:1.15rem}
- .startbild .art{width:38px}
-}
-/* Dieselben Bildkarten für die Wahl des Landes und für einzelne Zutaten. */
-#alternativen button,.reise button{background:var(--paper);border:2px solid #c9ded6;border-radius:15px;position:relative;isolation:isolate;padding:.58rem}
-#alternativen button[aria-pressed=true],.reise button[aria-pressed=true]{border-color:#217460;background:#f3fff9;box-shadow:0 2px #217460}
-:is(#alternativen,.reise) button[aria-pressed=true]:after{content:"✓";position:absolute;right:.24rem;top:.24rem;border-radius:50%;background:#14624f;color:white;font-size:.81rem;font-weight:800;display:grid;place-items:center;width:1.28rem;height:1.28rem}
-:is(#alternativen,.reise) button:hover{border-color:var(--green)}
-.reise b{padding-right:1rem}
-#reiseIdee{padding:.8rem 1rem;background:white;border-radius:12px}
-#reiseIdee b{color:var(--green)}
-#reiseIdee p{margin-top:.25rem}
-#steckbrief{grid-column:1/-1}
-.entdecken>#steckbrief{grid-column:auto}
-#alleGruppen,#andere{font-size:.94rem;color:var(--green);min-height:44px}
-#alleGruppen{margin:.45rem 0 -.5rem;text-decoration:underline;text-underline-offset:.2em}
-.packLeiste{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
-#andere{display:inline-flex;align-items:center;justify-content:center;gap:.32rem}
-#andere:hover{text-decoration:underline}
-#liste .fertig:not(:empty){font-weight:750;color:var(--green);margin-top:.6rem}
-#auswahl{color:var(--ink);border:1px solid var(--line);border-radius:24px;width:min(94%,29rem);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;background:var(--paper);padding:.8rem 1.15rem 1.2rem;box-shadow:0 12px 70px #112c3940}
-#auswahl::backdrop{background:#12283c73}
-.wahlKopf{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.6rem}
-#schliessen{font-size:1.8rem;min-width:44px;height:44px;background:var(--mint);border-radius:50%;color:var(--green)}
-#alternativen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64rem}
-#alternativen button{font-size:1.02rem;display:flex;flex-direction:column;gap:.3rem;align-items:center;justify-content:center;min-height:48px;overflow-wrap:anywhere;hyphens:auto}
-#alternativen .art{width:min(78%,89px)}
-#alternativen button:nth-child(3):last-child{grid-column:1/-1;flex-direction:row}
-#alternativen button:nth-child(3):last-child .art{width:3.4rem}
-#wahlTipp{font-size:.92rem}
-#wahlTipp:empty{display:none}
-html:has(#auswahl[open]){overflow:hidden}
-@media screen and (max-width:1100px){
- .reise{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media screen and (max-width:850px){
- #steckbrief #alleGruppen{grid-column:1/-1;justify-self:start}
-}
-@media screen and (max-width:690px){
- .reise b{padding-right:0}
- .reise button{padding:.52rem .4rem}
- #reiseIdee{padding:.76rem}
- .packLeiste .liste,#andere{font-size:clamp(.84rem,3.8vw,1rem)}
- .packLeiste .liste{padding:.5rem .6rem}
- .packLeiste .icon{width:1.08rem}
- .sosse .balken{padding:.42rem .5rem}
- .sosse,.umwelt{padding:.82rem}
- .familien [data-gruppe]{min-width:0}
- .familien [data-gruppe] span:not(.art){hyphens:auto}
- .familien [data-gruppe][aria-pressed=true]:after{right:.34rem;top:.27rem}
-}
-@media screen and (max-width:370px){
- .packLeiste .liste{padding:.45rem .49rem}
- .packLeiste{gap:.15rem}
- .packLeiste .liste,#andere{font-size:.82rem;gap:.25rem}
- .gericht:not([hidden]){display:block}
- .gericht img{width:4rem;float:right;margin-left:.5rem}
- #auswahl{padding:.65rem .75rem 1rem}
-}
-@media screen and (max-width:400px){
- .familien [data-gruppe]{flex-direction:column;justify-content:center;text-align:center;gap:.2rem;padding:.38rem .25rem;font-size:.94rem}
- .familien .art{width:44px}
-}
-@media screen and (max-height:480px){
- #alternativen .art{width:45px}
- #alternativen button{flex-direction:row;font-size:.96rem;padding:.42rem}
-}
-@media screen{
- .entdecken,.box,.umwelt,.freunde{container-type:inline-size}
- @container (max-width:16.5rem){
-  .pause{grid-template-columns:1fr}
-  .trinken{flex-direction:row;justify-content:center}
-  .trinken .art{width:2.4rem}
-  .reise button>span>span{display:none}
-  .reise button .art{width:47px}
-  .reise button{padding:.32rem .25rem}
-  .reise b{margin:0}
-  .reise{gap:.4rem}
- }
- @container (min-width:23rem) and (max-width:30rem){
-  #steckbrief{display:block}
-  #steckbrief .produkte{margin:.65rem 0}
-  #steckbrief .idee{margin-top:.7rem}
- }
- @container (max-width:23rem){
-  .familien [data-gruppe]{flex-direction:column;text-align:center;justify-content:center;gap:.2rem}
-  .familien [data-gruppe] span{max-width:100%}
-  .familien .art{width:45px}
-  .familien [data-gruppe][aria-pressed=true]:after{width:5px;height:9px}
- }
- @container (max-width:18rem){
-  .familien [data-gruppe]{font-size:.89rem}
-  .produkte{gap:.25rem}
-  .produkte li{font-size:.78rem;hyphens:auto}
-  #steckbrief:has(.i39) .produkte li{overflow-wrap:anywhere}
-  .packLeiste{justify-content:space-around}
-  .caption{hyphens:auto;font-size:.81rem}
-  .gericht:not([hidden]){display:block}
-  .gericht img{width:3.3rem;float:none;margin:0 0 .4rem}
-  .gericht b{display:block}
-  .sosse .balken{padding:.34rem;grid-template-columns:1fr}
-  .sosse{padding:.55rem}
-  .tabs button{padding:7px 3px}
-  .packLeiste .liste,#andere{font-size:.86rem}
-  .sosse .balken{font-size:.85rem;hyphens:auto}
- }
-}
-
-
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media screen{
- .zumStart{display:inline-flex;align-items:center;min-height:44px;gap:.28rem;line-height:1.2;font-size:.96rem;text-decoration:none}
- .zumStart:hover{text-decoration:underline}
-}
-@media screen and (min-width:946px){
- header{position:sticky;top:0;z-index:10}
- .top{flex-wrap:wrap;gap:0 .4rem}
-}
-@media screen and (max-height:430px) and (max-width:945px){
- .top nav .icon{display:none}
-}
-@media screen and (max-width:945px){
- .top{flex-wrap:wrap;gap:0 .45rem;justify-content:space-between}
- .top nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:.82fr 1.18fr 1.08fr 1fr;gap:0;border-top:1px solid #c6dcd5;background:white;padding:2px max(2px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2px,env(safe-area-inset-left));box-shadow:0 -4px 16px #163a3010}
- nav a{min-width:0;flex-direction:column;gap:3px;white-space:nowrap;line-height:1.16;font-size:clamp(.75rem,3.35vw,.96rem);padding:7px 0 8px;border-radius:0 0 9px 9px}
- nav a[aria-current]{box-shadow:inset 0 3px var(--green)}
- nav a:focus-visible{outline-offset:-3px}
- .top nav.weit{grid-template-columns:repeat(2,minmax(0,1fr))}
- nav.weit a{flex-direction:row;white-space:normal}
- body{padding-bottom:var(--unten,4.5rem)}
- .brand{min-height:44px}
- .top .zumStart{font-size:.91rem}
-}
-@media screen and (max-width:600px){
- .drucken{justify-content:space-between;gap:0 .6rem}
- .drucken p{width:100%}
- .drucken a,#drucken{font-size:.87rem}
-}
-@media screen and (max-width:370px){
- .brand{font-size:1.17rem}
- .top .zumStart{font-size:.85rem}
-}
-@media print{
- .zumStart{display:none}
- header nav,.hero,.tabs,.hint,.caption .icon,.packLeiste,dialog,.liste,.grund,.vielfalt,.pflanzen,.anfangstipp,.bruecke,footer{display:none}
- .layout{grid-template-columns:1fr}
- .box{width:100%}
- #liste[hidden]{display:block}
- .boxText{padding:0}
- .pause{print-color-adjust:exact;break-inside:avoid}
- .top{min-height:3rem}
- .blockTitle{margin-bottom:1rem}
-}
-@page{size:A4;margin:13mm}
-@media print{
- .wochendruck{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12pt}
- .wochendruck .wrap{width:100%}
- .wochendruck .pflanzen,.wochendruck .papier{display:block}
- .wochendruck :is(#box,.zwei,.umwelt,.safety,.drucken,#loeschen,#reiseIdee,.wochenLabel,#wochenhinweis small){display:none}
- .wochendruck .top{padding:0 0 3mm;flex-wrap:nowrap;justify-content:space-between}
- .wochendruck .datum{order:2;font-weight:650;font-size:11pt}
- .wochendruck .brand{font-size:18pt}
- .wochendruck .brand svg{width:11mm;height:11mm}
- .wochendruck .pflanzen{padding:4mm 0 0}
- .wochendruck h2{font-size:23pt}
- .wochendruck .lead{max-width:none;margin-top:3mm}
- .wochendruck .werkzeug{margin:4mm 0 2mm}
- .wochendruck .wochenfeld{grid-template-columns:repeat(3,1fr);gap:3mm}
- .wochendruck .wochenfeld label{height:34mm;padding:2mm;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:1.8mm;font-size:10.5pt;border:1pt solid #88a6a2}
- .wochendruck .wochenfeld b{font-size:12pt}
- .wochendruck .wochenfeld input{appearance:none;top:3mm;right:3mm;width:5.5mm;height:5.5mm;border:1.3pt solid #4b776a;border-radius:1mm;background:white}
- .wochendruck .wochenfeld input:checked:after{content:"";position:absolute;left:1.35mm;top:.3mm;transform:rotate(42deg);width:1.7mm;height:3mm;border:solid #17624e;border-width:0 2pt 2pt 0}
- .wochendruck .wochenfeld .art{width:17mm}
- .wochendruck .freunde{margin-top:3mm;padding:3mm 4mm}
- .wochendruck .freunde h3{font-size:12pt;margin-bottom:1mm}
- .wochendruck .freunde .icon{width:5mm;height:5mm}
- .wochendruck .freunde{font-size:10pt;line-height:1.28}
- .wochendruck .reise{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 4mm;margin:2.5mm 0 0}
- .wochendruck .reise button{border:0;box-shadow:none;padding:0;gap:2mm;font-size:9.5pt;line-height:1.2}
- .wochendruck .reise button:after{display:none}
- .wochendruck .reise button[aria-pressed]{background:white;border:0;box-shadow:none}
- .wochendruck .reise .art{width:14mm}
- .wochendruck .reise b{display:inline;margin-right:.35em}
- .wochendruck .papier p{margin-top:3mm;padding-bottom:7mm;border-bottom:1pt solid #94aba8;font-weight:650;font-size:11pt}
- .wochendruck .papier small{display:block;margin-top:3mm;color:#476275;font-size:9.5pt}
-}
-</style></head><body>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gesunde Ernährung für Kinder und Jugendliche · Foodie</title><meta name="description" content="Entdecke, was dein Körper braucht und wie Essen und Klima zusammenhängen. Spiel mit Freunden, finde Ideen bei Hunger und pack deine eigene Pausenbox."><link rel="canonical" href="https://foodie.engert.me/entdecken.html"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Foodie"><meta property="og:url" content="https://foodie.engert.me/entdecken.html"><meta property="og:title" content="Gesunde Ernährung für Kinder und Jugendliche"><meta property="og:description" content="Entdecke, was dein Körper braucht und wie Essen und Klima zusammenhängen. Spiel mit Freunden, finde Ideen bei Hunger und pack deine eigene Pausenbox."><meta property="og:image" content="https://foodie.engert.me/bilder/entdecken-pause.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:width" content="1774"><meta property="og:image:height" content="887"><meta property="og:image:alt" content="Zwei Freunde genießen zusammen ihre Schulpause."><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/foodie-192.png?v=buch"><link rel="stylesheet" href="entdecken.css?v=af60c9f1d1"></head><body>
 <svg class="vorlagen" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="tausch" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 1 15-3l3 3m0-6v6h-6M21 15a9 9 0 0 1-15 3l-3-3m0 6v-6h6"/></symbol>
@@ -602,41 +13,266 @@ html:has(#auswahl[open]){overflow:hidden}
 <symbol id="knochen" viewBox="0 0 24 24"><path d="M3 13q1-1 3-.8l6.2-6.1a3 3 0 1 1 5.9-.3 3 3 0 1 1-.2 6l-6.1 6.1a3 3 0 1 1-5.9.4A3 3 0 0 1 3 13Z"/></symbol>
 <symbol id="buch" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h3m-3 4h3m8-4h3m-3 4h3"/></symbol>
 <symbol id="apfel" viewBox="0 0 24 24"><path d="M12 8C5 4 1 10 4 17c3 7 6 4 8 4s5 3 8-4c3-7-1-13-8-9Zm0 0q0-5-3-6m4 4c1-3 3-4 6-4-1 3-3 4-6 4ZM7 12l.7-1"/></symbol>
-<symbol id="kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></symbol>
 <symbol id="dose" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="M8 6V5q0-2 2-2h4q2 0 2 2v1M2 12h8m4 0h8M10 11h4v4h-4z"/></symbol>
-</defs>
-</svg>
+<symbol id="suche" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></symbol>
+<symbol id="haus" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10"/></symbol>
+<symbol id="spieleIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(10 12 12)"/><path stroke-width="3.3" d="M8.5 7h.01M12 12h.01M15.5 17h.01M17 8.5h.01M7 15.5h.01"/></symbol>
+<symbol id="schale" viewBox="0 0 24 24"><path d="M2 11h20c-1 6-5 9-10 9s-9-3-10-9Zm7 10h6M5 11c0-6 7-6 7 0M11 8c2-3 6-3 7 3M16 7l4-5"/></symbol>
+<symbol id="klang" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="stumm" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="herz" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13z"/></symbol>
+<symbol id="nein" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="haken" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="weg" viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></symbol>
+<symbol id="zurueck" viewBox="0 0 24 24"><path d="m10 4-7 7 7 6M4 11h9c5 0 7 3 7 8"/></symbol>
+<symbol id="zeit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l3 2"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.3"/><path d="M4 21c0-9 16-9 16 0"/></symbol>
+<symbol id="kalt" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-2-1-4M20 11l-4-2 1-4M4 13l4 2-1 4M20 13l-4 2 1 4"/></symbol>
+<symbol id="tipp" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 21h4m-2-4v-6m-2-1 2 2 2-2"/></symbol>
+<symbol id="zufall" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3 3 3-3-3-3M3 18h2c2 0 3-1 4-3m5-6c2-3 3-3 5-3h2m-3 3 3-3-3-3"/></symbol>
+<symbol id="punkt" viewBox="0 0 24 24"><path d="M12 2l3.2 6.5 7.1 1-5.15 5 .9 7.2L12 18.2 5.85 21.7l.9-7.2-5.15-5 7.1-1z"/></symbol>
+<symbol id="fuchs" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#ffedba"/><path d="M8 7 24 17q8-2 16 0L56 7l-4 23 5 10Q50 52 32 56 13 52 7 40l5-10Z" fill="#e97230"/>
+ <path d="M7 39q19-7 25 8 6-15 25-8Q49 54 32 56 16 53 7 39" fill="#fffdf3"/>
+ <path d="m13 14 7 5-6 4m37-9-7 5 6 4" fill="#7b3927"/><g fill="#382537"><circle cx="22" cy="32" r="3"/><circle cx="42" cy="32" r="3"/><ellipse cx="32" cy="45" rx="5" ry="3.5"/></g>
+</symbol>
+<symbol id="wal" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#c6eefc"/><path d="M16 19c-4-5-3-7-10-6 1-7 10-5 10 5 8-11 13-9 12-4-8-1-8 2-12 5" fill="#54b0cb"/>
+ <path d="M6 38Q3 23 18 21q16-2 24 15 11 4 9-9-7 1-8-10 9-1 10 6 1-6 8-6 2 9-6 10 4 24-23 26Q8 54 6 38" fill="#287aac"/><path d="M6 40q16 12 38 10Q16 62 6 40" fill="#fffdf3"/><circle cx="18" cy="32" r="2.8" fill="#1e3347"/><path d="M40 41q-2 10-12 3" fill="#1e5986"/>
+</symbol>
+<symbol id="katze" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#fbe1ed"/><path d="M9 35 10 9l15 10h14L55 9v26c6 25-52 28-46 0" fill="#65568f"/><path d="M15 17l7 5-7 4m35-9-7 5 7 4" fill="#ffb5b3"/>
+ <g fill="#fff8d9"><ellipse cx="21" cy="33" rx="5" ry="6"/><ellipse cx="43" cy="33" rx="5" ry="6"/></g><g fill="#252532"><ellipse cx="21" cy="33" rx="2.6" ry="4"/><ellipse cx="43" cy="33" rx="2.6" ry="4"/></g>
+ <path d="M28 37h8l-4 5" fill="#ffb8bd"/><path d="m17 42-11-3m11 5L7 46m40-4 11-3m-11 5 10 2" stroke="#fff9df" stroke-width="2"/>
+</symbol>
+<symbol id="eule" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#d7f0d7"/><path d="M9 10 22 17h20l13-7-3 17q12 32-20 32T12 27Z" fill="#328379"/>
+ <g fill="#fff7d7"><circle cx="22" cy="32" r="12"/><circle cx="42" cy="32" r="12"/></g><g fill="#20354b"><circle cx="23" cy="32" r="6"/><circle cx="41" cy="32" r="6"/></g><path fill="#ffbd3e" d="M27 39h10l-5 8"/>
+</symbol>
+<symbol id="pinguin" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#e3e4ff"/><path fill="#213a52" d="M7 37Q8 6 32 5q24 1 25 32C59 68 3 68 7 37"/>
+ <path fill="#fffdf7" d="M14 37Q16 10 32 23q16-13 18 14c5 26-41 26-36 0"/>
+ <g fill="#20354b"><circle cx="23" cy="31" r="3"/><circle cx="41" cy="31" r="3"/></g><path fill="#ffa62f" d="m25 39 7-5 7 5-7 6Z"/>
+</symbol>
+<symbol id="baer" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#ffdcc8"/><g fill="#a65c31"><circle cx="15" cy="17" r="10"/><circle cx="49" cy="17" r="10"/><ellipse cx="32" cy="34" rx="24" ry="21"/></g><ellipse cx="32" cy="42" rx="12" ry="10" fill="#ffdfab"/>
+ <g fill="#382637"><circle cx="22" cy="31" r="3"/><circle cx="42" cy="31" r="3"/><ellipse cx="32" cy="39" rx="5" ry="3.5"/></g>
+</symbol>
+
+</defs></svg>
 <a class="skip" href="#anfang">Zum Inhalt</a>
-<header><div class="wrap top"><span class="papier datum">Meine Woche vom ________________</span>
-<a class="brand" href="#anfang"><svg aria-hidden="true" focusable="false" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g><path d="M18 29C9 10 23 7 32 12C41 7 55 10 46 29Q32 37 18 29" fill="#B54E70"/><path d="M30 11Q26 6 17 8L26 13L23 19L32 15L41 19L38 13L47 8Q39 7 34 10L38 3L33 2Z" fill="#2F795F"/></g><path fill="#213F59" d="M2 36Q18 36 32 44Q46 36 62 36V55Q45 54 32 61Q19 54 2 55Z"/><path fill="#58A47F" d="M6 31Q19 31 30.5 39V54Q20 48 6 48Z"/><path fill="#376B95" d="M58 31Q45 31 33.5 39V54Q44 48 58 48Z"/><path d="M6 31Q20 32 30.5 39V54Q19 48 6 48M58 31Q44 32 33.5 39V54Q45 48 58 48" stroke="white" stroke-width="2.2"/></g></svg>Foodie <span>entdecken</span></a>
-<nav aria-label="Auf dieser Seite">
+<header><div class="wrap top">
+<div id="marke"><a class="brand" href="#start" aria-label="Foodie entdecken – zur Übersicht"><svg aria-hidden="true" focusable="false" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g><path d="M18 29C9 10 23 7 32 12C41 7 55 10 46 29Q32 37 18 29" fill="#B54E70"/><path d="M30 11Q26 6 17 8L26 13L23 19L32 15L41 19L38 13L47 8Q39 7 34 10L38 3L33 2Z" fill="#2F795F"/></g><path fill="#213F59" d="M2 36Q18 36 32 44Q46 36 62 36V55Q45 54 32 61Q19 54 2 55Z"/><path fill="#58A47F" d="M6 31Q19 31 30.5 39V54Q20 48 6 48Z"/><path fill="#376B95" d="M58 31Q45 31 33.5 39V54Q44 48 58 48Z"/><path d="M6 31Q20 32 30.5 39V54Q19 48 6 48M58 31Q44 32 33.5 39V54Q45 48 58 48" stroke="white" stroke-width="2.2"/></g></svg>Foodie <span>entdecken</span></a></div>
+<nav aria-label="Foodie entdecken">
+<a href="#start"><svg class="icon" aria-hidden="true"><use href="#haus"/></svg>Start</a>
 <a href="#wissen"><svg class="icon" aria-hidden="true"><use href="#buch"/></svg>Wissen</a>
-<a href="#vielfalt"><svg class="icon" aria-hidden="true"><use href="#apfel"/></svg>Lebensmittel</a>
-<a href="#woche"><svg class="icon" aria-hidden="true"><use href="#kalender"/></svg>Meine Woche</a>
+<a href="#spiele"><svg class="icon" aria-hidden="true"><use href="#spieleIcon"/></svg>Spiele</a>
+<a href="#hunger"><svg class="icon" aria-hidden="true"><use href="#schale"/></svg>Hunger</a>
 <a href="#box"><svg class="icon" aria-hidden="true"><use href="#dose"/></svg>Pausenbox</a>
 </nav>
-<a class="zumStart" href="./" aria-label="Zur Foodie-Startseite"><span aria-hidden="true">←</span> Startseite</a>
-</div></header>
-<main id="anfang">
-<section class="hero wrap" aria-labelledby="frage">
-<div><h1 id="frage">Was ist gesunde<br><span>Ernährung?<svg aria-hidden="true" viewBox="0 0 320 19" preserveAspectRatio="none"><path fill="#ffc346" d="M3 10Q152 -7 314 10L320 15Q165 6 10 18Z"/></svg></span></h1>
-<p><strong>Ernährung ist alles, was du isst und trinkst.</strong> So bekommt dein Körper Energie und Baustoffe zum Wachsen.</p>
-<p>Gesund sein heißt auch, dass du dich wohlfühlst und mit Freude lernen, spielen, Sport machen und herumtoben kannst.</p>
+<div class="topActions interaktiv">
+<button type="button" id="ton" aria-pressed="false" aria-label="Klänge" title="Klänge einschalten"><svg class="icon" aria-hidden="true"><use href="#stumm"/></svg><span>Ton aus</span></button>
+<a href="#geschmack" class="platzLink"><svg class="icon" aria-hidden="true"><use href="#herz"/></svg><span>Mein Platz</span></a>
 </div>
+</div></header>
+<main id="anfang" tabindex="-1">
+<p id="kleineAuswahl" class="wrap hilfe" hidden>Einige Ideen fehlen gerade. Du kannst alles lesen und mit einer kleineren Auswahl spielen. <button id="nochmal" class="sekundaer">Neu laden</button></p>
+<section id="start" data-view="start" aria-labelledby="frage">
+<div class="hero wrap">
+<div><h1 id="frage">Was ist gesunde <br><span>Ernährung?<svg aria-hidden="true" viewBox="0 0 320 19" preserveAspectRatio="none"><path fill="#ffc346" d="M3 10Q152 -7 314 10L320 15Q165 6 10 18Z"/></svg></span></h1>
+<p>Ernährung ist alles, was du isst und trinkst. So bekommst du Energie zum Lernen und Toben und Baustoffe zum Wachsen.</p>
+<p><strong>Abwechslung tut gut.</strong> Probier zu etwas, das du magst, ab und zu etwas Neues.</p></div>
 <img class="heroArt" alt="Zwei Freunde sitzen auf dem Schulhof zusammen und genießen ihre Pause." src="bilder/entdecken-pause.webp" width="1774" height="887">
+</div>
+<div class="wrap ausflug">
+<h2 class="schritt"><span>1</span> Starte mit Wissen</h2>
+<a class="weg blau einstieg" href="#wissen"><span class="art i64"></span><span class="wegText"><b>Wissen</b>Tippe hier und lies von oben nach unten. Entdecke deinen Körper, Lebensmittel und was dein Essen mit Tieren und Klima zu tun hat.</span><svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+<h2 class="schritt"><span>2</span> Jetzt bist du dran</h2>
+<p class="wahlSatz">Wähle eine Karte und probiere aus, was du gelernt hast.</p>
+<div class="wege">
+<a class="weg lila" href="#spiele"><span class="art i59"></span><span class="wegText"><b>Spiele</b><span>Finde Paare, ernte im Garten und geh auf Geschmacksreise.</span></span><svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+<a class="weg gelb" href="#hunger"><span class="art i57"></span><span class="wegText"><b>Ich habe Hunger</b><span>Finde einen Snack oder etwas zum Kochen.</span></span><svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+<a class="weg gruen" href="#box"><span class="art i58"></span><span class="wegText"><b>Pausenbox</b><span>Pack deine Box. Tausche aus, was du möchtest.</span></span><svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+</div>
+<div class="schnell interaktiv">
+<a href="#geschmack"><span class="art i10"></span><span><b>Mein Platz · Was magst du?</b>Gib deinen Lieblingen ein Herz. Was du mit dem Minus ausschließt, lassen wir bei „Hunger“ und in der Pausenbox weg.</span><svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+</div>
+</div>
 </section>
 
-<section class="wrap anfangstipp" aria-labelledby="regel">
-<div class="startbild" aria-hidden="true"><span class="art i0"></span><span class="art i21"></span><span class="art i31"></span></div>
-<div><p class="label">Deine Faustregel</p><h2 id="regel">Abwechslung tut gut</h2>
-<p>Bring über den Tag und von Woche zu Woche Abwechslung auf den Teller. So bekommt dein Körper verschiedene Nährstoffe. Wie schmeckt dein Lieblingsgericht mit einer neuen Zutat?</p></div>
+<section class="wrap unterwegs" data-view="hunger" id="hunger" aria-labelledby="hungrig">
+<div class="seitenkopf"><div><h2 id="hungrig">Ich habe Hunger!</h2><p>Wähle, was zu dir passt. Tippe auf ein Bild für die Anleitung.</p></div><button id="ausVorrat" class="leise interaktiv" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#suche"/></svg> Was hast du da?</button></div>
+<div class="situationen interaktiv" role="group" aria-label="Wann und mit wem?">
+<button data-lust="gleich" aria-pressed="true"><span class="art i57"></span>Jetzt gleich</button>
+<button data-lust="selbst" aria-pressed="false"><span class="art i1"></span>Selber machen</button>
+<button data-lust="kochen" aria-pressed="false"><span class="art i62"></span>Mit Erwachsenen</button>
+<button data-lust="schule" aria-pressed="false"><span class="art i60"></span>Schule</button>
+<button data-lust="sport" aria-pressed="false"><span class="art i61"></span>Nach dem Sport</button>
+<button data-lust="weg" aria-pressed="false"><span class="art i65"></span>Unterwegs</button>
+</div>
+<div id="heute" class="gelb">
+<div class="ideenKopf interaktiv"><h3 id="situation" aria-live="polite"></h3><button id="naechste"><svg class="icon" aria-hidden="true"><use href="#zufall"/></svg> Überrasch mich</button></div>
+<p id="kuechenTipp" class="klein"></p>
+<a id="deineWahl" href="#geschmack" class="interaktiv" hidden></a>
+<div class="tafel" id="ideenTafel">
+<article id="mahlzeit" class="vorschlag" aria-live="polite" aria-atomic="true"><h3>Knäcke mit Apfel</h3><p>Wasch einen Apfel. Probier abwechselnd einen Bissen Apfel und einen Bissen Knäckebrot.</p></article>
+</div>
+</div>
+<div class="hungerEnde"><a href="#hunger" class="leise">Zur Auswahl nach oben ↑</a><a href="#geschmack" class="leise interaktiv"><svg class="icon" aria-hidden="true"><use href="#herz"/></svg> Lieblingsessen wählen oder etwas weglassen</a></div>
+<p class="hilfe"><svg class="icon" aria-hidden="true"><use href="#tipp"/></svg><span><b>Hör auf deinen Bauch.</b> Noch Hunger? Nimm dir ruhig mehr. Wasch Hände, Obst und Gemüse. Bitte beim Schneiden um Hilfe. Den Herd benutzt ihr zusammen.</span></p>
+<div class="bauch"><h3>Was bekommt dir gut?</h3>
+<p>Wie viel du gut verträgst, kann von Tag zu Tag anders sein. Du kannst im Rezept auf ein Bild tippen und die Zutat weglassen. Oder probiere einen Tausch in deiner Pausenbox.</p>
+<div><span><span class="art i11"></span>Apfel <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg> <span class="art i31"></span>Mandarine</span>
+<span><span class="art i6"></span>Joghurt <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg> <span class="art i78"></span>Joghurt ohne Laktose</span></div>
+<p><strong>Dein Bauch tut öfter weh?</strong> Sag es einem Erwachsenen. Findet mit eurer Kinderärztin oder eurem Kinderarzt heraus, was los ist. Lass keine ganzen Lebensmittelgruppen auf eigene Faust weg. Auch laktosefreier Milchjoghurt enthält Milcheiweiß.</p>
+</div>
 </section>
-<p class="wrap bruecke">Welche Lebensmittel passen zusammen? Geh mit Freunden auf <a href="#reise">Geschmacksreise</a> oder entdecke, was dein Teller mit <a href="#klima">Tieren und Klima</a> zu tun hat.</p>
+<section id="box" class="wrap box" data-view="box" aria-labelledby="boxTitle">
+<div class="seitenkopf"><div><h2 id="boxTitle">Deine Pausenbox</h2><p>Tippe auf ein Fach und wähle, was reinkommt.</p></div>
+<a class="leise interaktiv" href="#geschmack"><svg class="icon" aria-hidden="true"><use href="#herz"/></svg> Meine Boxen</a></div>
+<div class="boxBogen">
+<div class="layout">
+<div class="demo">
+<div class="tabs interaktiv" role="group" aria-label="Art der Pausenbox">
+<button data-start="brot" aria-pressed="true">Brot</button>
+<button data-start="wrap" aria-pressed="false">Wrap</button>
+<button data-start="hafer" aria-pressed="false">Müsli</button>
+<button data-start="salat" aria-pressed="false">Salat</button>
+<button data-start="dip" aria-pressed="false">Dip</button>
+<button data-start="frei" aria-pressed="false">Mix</button>
+</div>
+<div class="pause">
+<div class="dose" role="group" aria-label="Inhalt der Pausenbox">
+<button class="slot" data-slot="0"><span class="art i0"></span><span class="caption">Vollkornbrot</span></button>
+<button class="slot" data-slot="1"><span class="art i4"></span><span class="caption">Hummus</span></button>
+<button class="slot" data-slot="2"><span class="art i9"></span><span class="caption">Gurke</span></button>
+<button class="slot" data-slot="3"><span class="art i11"></span><span class="caption">Apfel</span></button>
+</div>
+<button type="button" class="trinken" data-slot="drink"><span class="art i3"></span><span class="caption">Wasser</span></button>
+</div>
+<div class="kleinRow interaktiv">
+<button id="weitereZutat"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Extra dazu</button>
+<button id="zeigeBoxen" aria-controls="boxIdeen" hidden>Alle Ideen</button>
+<button id="andere"><svg class="icon" aria-hidden="true"><use href="#zufall"/></svg> Andere Idee</button>
+<button id="rueck" hidden><svg class="icon" aria-hidden="true"><use href="#zurueck"/></svg> Zurück</button>
+</div>
+</div>
+<div class="boxText">
+<div id="idee" aria-live="polite" aria-atomic="true">
+<h3>Vollkornbrot mit Hummus</h3><p>Bestreiche dein Brot mit Hummus. Leg Gurkenscheiben darauf und pack einen Apfel dazu.</p>
+</div>
+<div class="packLeiste interaktiv">
+<button class="primaer" id="packen" aria-controls="liste" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg><span>Packliste</span></button>
+<button class="sekundaer" id="merken" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#herz"/></svg><span>Box merken</span></button>
+</div>
+<p id="merkHinweis" role="status"></p>
+<div id="liste" hidden></div>
+</div>
+</div>
+<noscript><p>Die Bildauswahl braucht JavaScript. Du kannst dein Gurkenbrot auch so ausprobieren.</p></noscript>
+</div>
+<div class="boxFuss"><p class="hilfe"><svg class="icon" aria-hidden="true"><use href="#kalt"/></svg><span><span id="boxKuehlen">Packe leicht verderbliche Zutaten in eine Kühltasche mit Kühlakkus.</span> Nimm nur mit, was du verträgst und was in deiner Schule erlaubt ist.</span></p><button id="leer" class="leise interaktiv">Mit leerer Box starten</button></div>
+<div class="boxSammlung interaktiv">
+<h3 id="boxIdeenTitel" tabindex="-1"></h3><p>Tippe auf eine Idee. Du kannst danach jedes Fach ändern oder mit „Zurück“ deine alte Box holen.</p>
+<div id="boxIdeen" class="tafel" aria-labelledby="boxIdeenTitel"></div></div>
+</section>
+<section id="geschmack" class="wrap interaktiv" data-view="geschmack" aria-labelledby="platzTitel">
+<div class="seitenkopf"><div><h2 id="platzTitel">Mein Platz</h2><p id="woBinIch">Probier es aus. Erst wenn du willst, merkt sich dieses Gerät deine Auswahl.</p></div><button id="wechsel" class="sekundaer" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#person"/></svg><span>Platz wählen</span></button></div>
+<div class="geschmackKopf"><h3>Was magst du, was lieber nicht?</h3><a href="#hunger" class="primaer">Ideen für mich <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></div>
+<div class="erklaer regeln"><p><svg class="icon" aria-hidden="true"><use href="#herz"/></svg><span><b>Mag ich.</b> Tippe auf das Herz. Ideen mit deinen Lieblingen siehst du zuerst.</span></p><p><svg class="icon" aria-hidden="true"><use href="#nein"/></svg><span><b>Lieber nicht.</b> Mit dem Minus lässt du die Zutat bei „Hunger“ und in der Pausenbox weg. Noch mal tippen hebt das auf.</span></p></div>
+<p class="hilfe"><svg class="icon" aria-hidden="true"><use href="#tipp"/></svg><span>Das Minus gilt für das einzelne Bild. In Hummus stecken zum Beispiel auch Kichererbsen. Hast du eine Allergie? Prüfe die Zutaten immer mit einem Erwachsenen.</span></p>
+<div id="basisPlatz"></div>
+<div class="schatz" id="schaetze"></div>
+<div class="suchleiste"><div id="vorliebenFilter" class="reiter" role="group" aria-label="Zutaten anzeigen"></div>
+<label class="suche"><svg class="icon" aria-hidden="true"><use href="#suche"/></svg><input id="vorratSuche" type="search" aria-label="Lebensmittel suchen" placeholder="Lebensmittel suchen" autocomplete="off" spellcheck="false"></label></div>
+<div id="sortiment"></div>
+<div id="loeschZeile"></div>
+</section>
+<dialog id="auswahl" aria-labelledby="wahlTitel">
+<div class="wahlKopf"><h3 id="wahlTitel">Was möchtest du?</h3><button type="button" aria-label="Schließen" id="schliessen" autofocus><svg class="icon" aria-hidden="true"><use href="#weg"/></svg></button></div>
+<div id="wahlInhalt"></div>
+</dialog>
+<div id="meldung" class="kleineInfo" role="status" aria-atomic="true"></div>
 
-<section class="wrap grund" id="wissen" aria-labelledby="wissenTitle">
-<p class="label">Wissen</p>
+<section class="wrap spiele" data-view="spiele" id="spiele" aria-labelledby="spielfrage">
+<div class="seitenkopf"><div><h2 id="spielfrage">Was spielen wir?</h2><p>Allein oder zusammen. Ihr habt so viel Zeit, wie ihr wollt.</p></div></div>
+<div class="spielkarten">
+<a href="#garten" class="gruen interaktiv">
+<div class="buehne kleinesBeet" aria-hidden="true"><span class="art i8"></span><span class="art i14"></span><span class="art i51"></span></div>
+<div><small>Zum Ernten</small><h3>Wo wächst was? <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></h3><p>Ernte in sechs Runden Obst und Gemüse. Für jeden Fund gibt es einen Stern.</p></div>
+</a>
+<a href="#paare" class="lila interaktiv">
+<div class="buehne" aria-hidden="true"><span class="art i59"></span></div>
+<div><small>Allein oder zu zweit</small><h3>Küchenpaare <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></h3><p>Wähle die Größe und finde die passenden Bilder. Jedes Paar bringt einen Stern.</p></div>
+</a>
+<a href="#reise" class="blau">
+<div class="buehne" aria-hidden="true"><span class="art i86"></span></div>
+<div><small>Zum Probieren</small><h3>Geschmacks&shy;reise <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></h3><p id="reisetext">16 Gerichte aus aller Welt. Welches wollt ihr erkunden?</p></div>
+</a>
+<a href="#zusammen" class="gelb interaktiv">
+<div class="buehne kleinesDuo" aria-hidden="true"><span class="art i8"></span><b>+</b><span class="art i4"></span></div>
+<div><small>Zum Erfinden</small><h3>Was passt zusammen? <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></h3><p>Mach aus zwei Zutaten deine eigene Pausenidee.</p></div>
+</a>
+</div>
+<noscript>Für die Spiele schalte bitte JavaScript ein. Ein Beispiel findest du bei der Geschmacksreise.</noscript>
+</section>
+<section class="wrap spiel interaktiv" data-view="garten" id="garten" aria-labelledby="gartenTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="gartenTitel">Wo wächst was?</h2><button class="leise" data-neu="garten"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Neu starten</button></div>
+<div class="spielstand gartenStand" role="status" aria-atomic="true">
+ <b id="runde"></b><span id="ernteLeiste" aria-hidden="true"></span><b class="stand" id="ernteStand"></b>
+</div>
+<div id="beetFrage" class="spielfrage"></div>
+<div class="feld" role="group" aria-label="Wo findest du den essbaren Teil?">
+<span class="landschaft" aria-hidden="true"></span>
+<button data-ort="baum"><span>Am Baum</span></button>
+<button data-ort="beet"><span>Über der Erde im Beet</span></button>
+<button data-ort="boden"><span>In der Erde</span></button>
+</div>
+<div id="gartenAntwort" class="antwort" role="status"></div>
+<div id="korb" aria-label="Gesammelte Lebensmittel"></div>
+</section>
+<section class="wrap spiel interaktiv" data-view="paare" id="paare" aria-labelledby="paareTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="paareTitel">Küchenpaare</h2><button class="leise" data-neu="paare"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Neu mischen</button></div>
+<div class="paarSpiel">
+<div class="paarOptionen">
+<div class="paarKopf">
+<div class="tabs stufen" role="group" aria-label="Schwierigkeit und Feldgröße">
+<button data-groesse="3" aria-pressed="true">Leicht<span>3 × 3</span></button>
+<button data-groesse="4" aria-pressed="false">Mittel<span>4 × 4</span></button>
+<button data-groesse="5" aria-pressed="false">Knifflig<span>5 × 5</span></button>
+</div>
+<div class="tabs modus" role="group" aria-label="Spielweise"><button data-personen="1" aria-pressed="true">Allein</button><button data-personen="2" aria-pressed="false">Zu zweit</button></div>
+</div>
+<div class="spielstand" role="status" aria-atomic="true"><b id="paarStand" class="stand"></b><span id="zuege"></span></div>
+<p id="zug" aria-live="polite"></p>
+</div>
+<div id="karten" role="group" aria-label="Zwei gleiche Bilder aufdecken"></div>
+<div class="antwort" id="paarAntwort" role="status"></div>
+</div>
+</section>
+<section class="wrap spiel interaktiv" data-view="zusammen" id="zusammen" aria-labelledby="teamTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="teamTitel">Was passt zusammen?</h2><button class="leise" data-neu="zusammen"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Neu starten</button></div>
+<p class="spielRegel">Wähle in jedem Feld eine Zutat. Zu zweit sucht ihr euch je eine aus. Welche Idee kommt dabei heraus?</p>
+<div id="duoThemen" class="reiter" aria-label="Spielideen" role="group"></div>
+<div class="duoFelder" id="duoFelder"></div>
+<div id="duoErgebnis" class="antwort" role="status"></div>
+</section>
+
+<div id="wissen" data-view="wissen">
+<div class="wrap wissenKopf">
+<div><p class="label">Wissen</p><h2>Was steckt in deinem Essen?</h2>
+<p>Lies einfach weiter. Die Bilder laden dich zum Ausprobieren ein.</p></div>
+<nav id="wissenNav" aria-label="Direkt zum Abschnitt">
+<a href="#koerper"><span>1</span> Körper</a><a href="#vielfalt"><span>2</span> Lebensmittel</a><a href="#klima"><span>3</span> Tiere &amp; Klima</a>
+</nav></div>
+<section class="wrap grund" id="koerper" aria-labelledby="wissenTitle">
+<p class="label">1 · Dein Körper</p>
 <h2 id="wissenTitle">Was braucht dein Körper?</h2>
-<p class="lead">Von Kohlenhydraten, Eiweiß und Fett brauchst du größere Mengen. Darum heißen sie <strong>Makronährstoffe</strong>. Oft stecken alle drei in einem Lebensmittel.</p>
+<p class="lead">Stell dir vor, du spielst Fangen. Woher kommt die Energie? Und wie wachsen deine Muskeln? Drei Nährstoffe brauchst du in größeren Mengen. Sie heißen <strong>Makronährstoffe</strong>. Oft stecken alle drei in einem Lebensmittel.</p>
 <div class="infos">
 <article>
 <div class="kopf"><span class="art i2"></span><h3>Kohlenhydrate</h3></div>
@@ -657,6 +293,7 @@ html:has(#auswahl[open]){overflow:hidden}
 <p>Fett hilft dir, die Vitamine A, D, E und K aufzunehmen. Es steckt in den Hüllen deiner Nerven. Dein Körper braucht es auch für manche Botenstoffe. Manche Fettsäuren bekommst du nur über deine Ernährung.</p>
 </article>
 </div>
+<p class="faser"><b>Warum oft Vollkorn?</b> Die äußeren Schichten des Korns stecken voller Ballaststoffe. Die helfen deinem Darm und können dich länger satt machen. Auch Bohnen, Gemüse und Obst bringen Ballaststoffe mit. Trink dazu Wasser.</p>
 <div class="mikro">
 <div class="kopf"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg><h3>Vitamine und Mineralstoffe</h3></div>
 <p class="kern">Kleine Helfer beim Sehen, Heilen und Wachsen</p>
@@ -667,7 +304,12 @@ html:has(#auswahl[open]){overflow:hidden}
 <li><svg class="icon" aria-hidden="true"><use href="#knochen"/></svg><span><b>Wachsen</b> Calcium und Vitamin D helfen, Knochen aufzubauen. Calcium steckt zum Beispiel in Joghurt und Brokkoli.</span></li>
 </ul>
 </div>
-<details class="extra"><summary>Was haben deine Blutgruppe und dein Knie mit Kohlenhydraten zu tun?</summary>
+<div class="tisch">
+<div><h3>Ein Frühstück, viele Helfer</h3>
+<p>Haferflocken bringen Stärke und Ballaststoffe mit. Naturjoghurt liefert Eiweiß und Calcium, Erdbeeren Vitamin C. Sonnenblumenkerne geben Biss und enthalten ungesättigte Fette.</p>
+<p><strong>Auch herzhaft geht’s.</strong> Vollkornbrot, Ei und Paprika passen gut zusammen. Dazu schmeckt Wasser oder ungesüßter Tee.</p></div>
+<div class="fruehstueck" aria-hidden="true"><span class="art i2"></span><span class="art i6"></span><span class="art i10"></span><span class="art i79"></span></div></div>
+<details class="extra"><summary>Für Neugierige · Was haben Blutgruppen und Knie mit Kohlenhydraten zu tun?</summary>
 <p>Traubenzucker kann dein Körper auch selbst herstellen. Dafür nutzt er zum Beispiel bestimmte Bausteine von Eiweiß und Fett.</p>
 <p>Dein Körper baut aus Zuckerbausteinen kleine Ketten. Manche sitzen außen auf Zellen. Sie helfen den Zellen, einander zu erkennen und Signale auszutauschen. Auf roten Blutkörperchen zeigen solche Ketten, ob du die Blutgruppe A, B, AB oder 0 hast.</p>
 <p>Andere Ketten binden Wasser im Knorpel. So kann er Druck abfedern, wenn du nach einem Sprung landest. Dafür brauchst du keinen extra Zucker zu essen.</p>
@@ -679,68 +321,44 @@ html:has(#auswahl[open]){overflow:hidden}
 <p>Im Schlaf verarbeitet dein Gehirn, was du erlebt hast. Gelerntes bleibt besser hängen. Dein Körper erholt sich und repariert zum Beispiel kleine Schäden in den Muskeln. Schlaf hilft dir beim Wachsen und unterstützt deine Abwehrkräfte.</p></div></article>
 </div>
 </section>
-
 <section id="vielfalt" class="vielfalt" aria-labelledby="vielfaltTitle"><div class="wrap">
-<p class="label">Lebensmittel</p><h2 id="vielfaltTitle">Welche Lebensmittel gibt es?</h2>
-<p class="lead">Für eine Mahlzeit kannst du zum Beispiel <strong>Gemüse oder Obst mit Getreide oder Kartoffeln</strong> kombinieren. Dazu passt etwas mit Eiweiß und ein Glas Wasser.</p>
-<p class="erkunden">Tippe eine Gruppe an und entdecke, was drinsteckt und wie es zusammenpasst.</p>
-<div class="entdecken">
-<div class="familien" role="group" aria-label="Lebensmittelgruppen">
-<button type="button" aria-pressed="true" aria-controls="steckbrief" data-gruppe="gemuese"><span class="art i14"></span>Gemüse</button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="obst"><span class="art i11"></span>Obst</button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="beilage"><span class="art i0"></span><span>Getreide &amp; Kar&shy;tof&shy;feln</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="huelsen"><span class="art i21"></span><span>Hülsen&shy;früchte</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="fette"><span class="art i12"></span><span>Nüsse &amp; Öle</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="milch"><span class="art i24"></span><span>Milch&shy;pro&shy;dukte</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="tier"><span class="art i26"></span><span>Fisch, Eier &amp; Fleisch</span></button>
-<button type="button" aria-pressed="false" aria-controls="steckbrief" data-gruppe="wasser"><span class="art i3"></span>Getränke</button>
+<p class="label">2 · Lebensmittel</p><h2 id="vielfaltTitle">Welche Lebensmittel gibt es?</h2>
+<p class="lead">Nimm zum Beispiel <strong>Gemüse oder Obst und dazu Getreide oder Kartoffeln</strong>. Ergänze etwas mit Eiweiß und ein Glas Wasser. Was könnte bei dir auf den Tisch kommen?</p>
+<p class="erkunden interaktiv">Tippe auf ein Bild. Wie schmeckt das Lebensmittel und was steckt drin? Mit „Alle zeigen“ entdeckst du noch mehr.</p>
+<div class="steckkarten"><article class="steckkarte" data-gruppe="gemuese">
+  <h3>Gemüse</h3>
+  <ul class="produkte"><li><i class="art i8"></i>Möhre</li><li><i class="art i14"></i>Brokkoli</li><li><i class="art i17"></i>Tomate</li><li><i class="art i16"></i>Spinat</li><li><i class="art i9"></i>Gurke</li><li><i class="art i49"></i>Paprika</li></ul>
+  <p class="zumProbieren" id="idee-gemuese" role="status"></p><p>Mal essen wir Blätter, mal Wurzeln oder Früchte. In ihnen stecken Vitamine und Ballaststoffe, die dem Darm helfen.</p></article>
+<article class="steckkarte" data-gruppe="obst">
+  <h3>Obst</h3>
+  <ul class="produkte"><li><i class="art i11"></i>Apfel</li><li><i class="art i10"></i>Erdbeeren</li><li><i class="art i31"></i>Mandarine</li><li><i class="art i53"></i>Banane</li><li><i class="art i54"></i>Birne</li><li><i class="art i76"></i>Trauben</li></ul>
+  <p class="zumProbieren" id="idee-obst" role="status"></p><p>Äpfel wachsen am Baum, Erdbeeren nah am Boden. Beide enthalten Vitamine und Ballaststoffe. Je nach Jahreszeit sind andere Früchte reif.</p></article>
+<article class="steckkarte" data-gruppe="beilage">
+  <h3>Getreide und Kartoffeln</h3>
+  <ul class="produkte"><li><i class="art i23"></i>Weizen</li><li><i class="art i2"></i>Hafer</li><li><i class="art i20"></i>Kartoffeln</li><li><i class="art i66"></i>Reis</li><li><i class="art i70"></i>Mais</li><li><i class="art i0"></i>Vollkornbrot</li></ul>
+  <p class="zumProbieren" id="idee-beilage" role="status"></p><p>Sie liefern Stärke für Kopf und Muskeln. In Vollkornbrot steckt auch die äußere Schicht des Korns mit vielen Ballaststoffen.</p></article>
+<article class="steckkarte" data-gruppe="huelsen">
+  <h3>Hülsenfrüchte</h3>
+  <ul class="produkte"><li><i class="art i21"></i>Erbsen</li><li><i class="art i22"></i>Braune Linsen</li><li><i class="art i27"></i>Kidneybohnen</li><li><i class="art i52"></i>Kichererbsen</li><li><i class="art i15"></i>Tofu</li><li><i class="art i243"></i>Edamame</li></ul>
+  <p class="zumProbieren" id="idee-huelsen" role="status"></p><p>In einer Hülse wachsen Samen wie Bohnen oder Erbsen. Sie liefern Eiweiß und Ballaststoffe. Lasst sie von Erwachsenen gut durchkochen oder nehmt fertig gegarte aus der Dose.</p></article>
+<article class="steckkarte" data-gruppe="fette">
+  <h3>Nüsse, Kerne und Öle</h3>
+  <ul class="produkte"><li><i class="art i252"></i>Walnüsse</li><li><i class="art i249"></i>Mandeln</li><li><i class="art i253"></i>Haselnüsse</li><li><i class="art i48"></i>Kürbiskerne</li><li><i class="art i79"></i>Sonnenblumenkerne</li><li><i class="art i13"></i>Rapsöl</li></ul>
+  <p class="zumProbieren" id="idee-fette" role="status"></p><p>Viele Nüsse und Kerne liefern ungesättigte Fette. Aus Samen lässt sich Öl pressen. Probier nur, was du verträgst.</p></article>
+<article class="steckkarte" data-gruppe="milch">
+  <h3>Milch und Milchprodukte</h3>
+  <ul class="produkte"><li><i class="art i24"></i>Milch</li><li><i class="art i6"></i>Naturjoghurt</li><li><i class="art i7"></i>Gouda</li><li><i class="art i264"></i>Quark</li><li><i class="art i80"></i>Mozzarella</li><li><i class="art i268"></i>Buttermilch</li></ul>
+  <p class="zumProbieren" id="idee-milch" role="status"></p><p>Aus Milch kann man Joghurt und Käse machen. Alle drei liefern Eiweiß und Calcium. Bei pflanzlichen Alternativen ist das unterschiedlich.</p></article>
+<article class="steckkarte" data-gruppe="tier">
+  <h3>Fisch, Eier und Fleisch</h3>
+  <ul class="produkte"><li><i class="art i26"></i>Lachs</li><li><i class="art i272"></i>Kabeljau</li><li><i class="art i5"></i>Ei</li><li><i class="art i25"></i>Hähnchen</li><li><i class="art i275"></i>Pute</li><li><i class="art i276"></i>Rind</li></ul>
+  <p class="zumProbieren" id="idee-tier" role="status"></p><p>Sie liefern Eiweiß. Je nach Tier kommen unterschiedliche Fette oder Mineralstoffe dazu. Auch Tage ohne Fleisch passen gut. Lasst euch beim Garen helfen.</p></article>
+<article class="steckkarte" data-gruppe="wasser">
+  <h3>Getränke</h3>
+  <ul class="produkte"><li><i class="art i32"></i>Wasser</li><li><i class="art i34"></i>Sprudel</li><li><i class="art i281"></i>Früchtetee</li><li><i class="art i280"></i>Minztee</li><li><i class="art i282"></i>Rooibos</li><li><i class="art i287"></i>Kamillentee</li></ul>
+  <p class="zumProbieren" id="idee-wasser" role="status"></p><p>Wasser und ungesüßter Tee löschen den Durst. Dein Körper braucht Wasser, um Nährstoffe zu transportieren und sich beim Schwitzen abzukühlen. Denk an Trinkpausen.</p></article></div>
 </div>
-<article id="steckbrief" aria-live="polite" aria-atomic="true">
-<h3>Gemüse</h3>
-<ul class="produkte"><li><span class="art i16"></span>Spinat</li><li><span class="art i8"></span>Möhre</li><li><span class="art i17"></span>Tomate</li></ul>
-<p>Beim Spinat essen wir die Blätter, bei der Möhre die Wurzel und bei der Tomate die Frucht. Gemüse liefert dir Vitamine und Ballaststoffe, die deiner Verdauung helfen.</p>
-<p class="idee"><strong>Zum Ausprobieren</strong> Dippe Möhrenstifte in Hummus. Schmeckt die Möhre geraspelt anders?</p>
-</article>
-</div>
-</div></section>
-
-<section class="wrap pflanzen" id="woche" aria-labelledby="wocheTitel">
-<p class="label wochenLabel">Meine Woche</p>
-<h2 id="wocheTitel">Wie bunt ist deine Woche?</h2>
-<p class="lead">Welche Pflanzen hast du schon probiert? Gemüse und Obst passen jeden Tag. Wenn du magst, probiere diese Woche aus jedem Feld etwas, das du verträgst.</p>
-<div class="werkzeug"><p id="wochenhinweis">Tippe an, was du probiert hast. <small>Deine Häkchen bleiben bis zum Neuladen.</small></p><button id="loeschen" type="button" disabled>Zurücksetzen</button></div>
-<div class="wochenfeld" role="group" aria-label="Pflanzen zum Probieren" aria-describedby="wochenhinweis">
-<label><input type="checkbox" class="probiert"><span class="art i16"></span><span><b>Blatt&shy;gemüse</b>Spinat, Salat</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i14"></span><span><b>Kohl&shy;gemüse</b>Brokkoli, Rotkohl</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i8"></span><span><b>Wurzeln</b>Möhren, Radieschen</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i17"></span><span><b>Frucht&shy;gemüse</b>Tomaten, Kürbis</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i31"></span><span><b>Obst</b>Mandarinen, Äpfel</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i23"></span><span><b>Getreide</b>Hafer, Weizen</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i20"></span><span><b>Kartoffeln</b>Pellkartoffeln, Püree</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i22"></span><span><b>Hülsen&shy;früchte</b>Linsen, Bohnen</span></label>
-<label><input type="checkbox" class="probiert"><span class="art i12"></span><span><b>Nüsse &amp; Kerne</b>Walnüsse, Kürbiskerne</span></label>
-</div>
-<div class="drucken"><a href="wochenkarte.pdf" download="Foodie-Wochenkarte.pdf">Leere Wochenkarte (PDF)</a><button id="drucken" type="button"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg> Meine Woche drucken</button></div>
-<section class="freunde" id="reise" aria-labelledby="weltreise">
-<h3 id="weltreise"><svg class="icon" aria-hidden="true"><use href="#stern"/></svg>Auf Geschmacks&shy;reise mit Freunden</h3>
-<p>Wie unterschiedlich schmecken Hülsenfrüchte? Wählt ein Land und probiert die Idee zu zweit.</p>
-<div class="reise" role="group" aria-label="Land auswählen">
-<button type="button" aria-pressed="true" aria-controls="reiseIdee" data-land="japan"><span class="art i35"></span><span><b>Japan</b><span>Reis mit kleinen Beilagen</span></span></button>
-<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="mexiko"><span class="art i36"></span><span><b>Mexiko</b><span>Maisfladen mit Bohnen</span></span></button>
-<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="indien"><span class="art i37"></span><span><b>Indien</b><span>Dal mit Fladenbrot</span></span></button>
-<button type="button" aria-pressed="false" aria-controls="reiseIdee" data-land="italien"><span class="art i38"></span><span><b>Italien</b><span>Nudeln mit Kichererbsen</span></span></button>
-</div>
-<div id="reiseIdee" aria-live="polite" aria-atomic="true">
-<b>Japan · Was knackt lauter?</b>
-<p>Stellt zu Reis zwei Schälchen auf den Tisch. Füllt eins mit Gurkenscheiben und eins mit gekochten grünen Sojabohnen ohne Schale. Hört beim Kauen genau hin. Seid ihr euch einig?</p>
-</div>
-<noscript>Probiert auch Maisfladen mit gekochten Bohnen und Tomaten, Dal aus Linsen oder Nudeln mit gekochten Kichererbsen.</noscript>
-</section>
-<div class="papier">
-<p>Das hat mir überraschend gut geschmeckt</p>
-<p>Das möchte ich als Nächstes ausprobieren</p>
-<small>Foodie entdecken · Anregung zum Probieren · foodie.engert.me</small>
-</div>
+<div class="wrap anders">
 <div class="zwei">
 <article>
 <div class="fotos" aria-hidden="true"><span class="art i6"></span><span class="art i28"></span><span class="art i30"></span></div>
@@ -760,10 +378,77 @@ html:has(#auswahl[open]){overflow:hidden}
 </div>
 <p class="safety"><b>Du möchtest dich ganz ohne tierische Lebensmittel ernähren?</b> Das nennt man vegan. Überleg dir das mit deiner Familie in Ruhe. Gerade wenn du wächst, kann es schwierig sein, genug von allen Nährstoffen zu bekommen. Wenn du das möchtest, holt euch Hilfe bei einer Ernährungsfachkraft. Deine Kinderärztin oder dein Kinderarzt kann regelmäßig prüfen, ob du gut versorgt bist. <b>Bei veganer Ernährung brauchst du ein Vitamin-B12-Präparat.</b></p>
 
-<div class="umwelt" id="klima">
-<div><span class="art i40" aria-hidden="true"></span><h3>Was hat mein Teller mit Tieren und Klima zu tun?</h3>
-<p>Lebensmittel brauchen Platz, Wasser und Energie. Kühe brauchen auch Futter. Sie geben beim Verdauen ein Gas ab, das die Erde erwärmt. Es heißt Methan.</p>
-<p>Mit Linsen statt Rinderhack in der Nudelsoße entstehen meist weniger Treibhausgase. Bei Eiern, Milch oder Fleisch könnt ihr nachfragen, wie die Tiere gelebt haben.</p></div>
+</div></section>
+<section class="wrap tierKlima" id="klima" aria-labelledby="tierTitel">
+<p class="label">3 · Tiere &amp; Klima</p>
+<h2 id="tierTitel">Was hat mein Teller mit dem Klima zu tun?</h2>
+<p class="lead">Unser Essen wächst auf Feldern, wird geerntet und kommt in den Laden. Auf diesem Weg gelangen Gase in die Luft, die du nicht sehen kannst. Zwei davon lernst du hier kennen.</p>
+<div class="gasPaar">
+<article><span class="art i98" role="img" aria-label="Ein Traktor auf einem Getreidefeld"></span><div>
+<h3>CO₂ · Kohlendioxid</h3>
+<p>CO₂ ist ein Gas in der Luft. Du atmest es aus. Pflanzen nehmen es auf und nutzen es zum Wachsen. Wenn ein Traktor Diesel verbrennt, kommt zusätzliches CO₂ in die Luft.</p></div></article>
+<article><span class="art i99" role="img" aria-label="Eine Kuh kaut Gras, daneben steht ein Kalb"></span><div>
+<h3>CH₄ · Methan</h3>
+<p>Im Bauch einer Kuh helfen winzige Lebewesen, Gras zu verdauen. Dabei entsteht Methan. Das meiste davon rülpst sie aus. Wenn wir viele Rinder für Milch und Fleisch halten, kommt so viel Methan zusammen.</p></div></article>
+</div>
+<figure class="luft" id="luft">
+<figcaption>
+<h3>Warum wird es wärmer?</h3>
+<p><b>Sonnenlicht</b> wärmt die Erde. Die Erde gibt Wärme als unsichtbare Strahlung ab. Ein Teil gelangt ins All.</p>
+<p><b>Treibhausgase</b> wie CO₂ und Methan nehmen einen Teil der Wärmestrahlung auf. Sie geben sie in alle Richtungen wieder ab, auch zurück zur Erde.</p>
+<p>Das ist der <b>Treibhauseffekt</b>. Ohne ihn wäre es hier eisig kalt. Durch uns Menschen kommen mehr Gase dazu. So wird es auf der Erde im Durchschnitt wärmer.</p>
+</figcaption>
+<div class="modell">
+<div class="reiter interaktiv" role="group" aria-label="Treibhauseffekt vergleichen">
+<button aria-pressed="true" data-luft="normal">Von Natur aus</button>
+<button aria-pressed="false" data-luft="mehr">Mehr Gase</button>
+</div>
+<svg viewBox="0 0 480 280" class="himmel" role="img" aria-labelledby="bildTitel bildErklaerung">
+<title id="bildTitel">Sonnenlicht und Wärmestrahlung</title>
+<desc id="bildErklaerung">Gelbe Pfeile zeigen das Sonnenlicht. Orange Pfeile zeigen, wie die Erde Wärme abstrahlt und ein Teil davon zur Erde zurückgeht.</desc>
+<defs>
+ <linearGradient id="atmo" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#21486c"/><stop offset=".45" stop-color="#a1d9f4"/><stop offset="1" stop-color="#fff5ce"/></linearGradient>
+ <marker id="lichtSpitze" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path d="M0 0 4 2 0 4z" fill="#ffca3b"/></marker>
+ <marker id="waermeSpitze" markerWidth="4" markerHeight="4" refX="3.3" refY="2" orient="auto"><path d="M0 0 4 2 0 4z" fill="#b34726"/></marker>
+ <g id="gasCO"><rect x="-28" y="-15" width="56" height="30" fill="#fff" rx="14"/><text y="7" text-anchor="middle" fill="#184b70">CO₂</text></g>
+ <g id="gasCH"><rect x="-28" y="-15" width="56" height="30" fill="#fff" rx="14"/><text y="7" text-anchor="middle" fill="#184b70">CH₄</text></g>
+</defs>
+<rect width="480" height="280" rx="18" fill="url(#atmo)"/>
+<circle cx="51" cy="48" r="32" fill="#ffd247"/><circle cx="51" cy="48" r="28" fill="#ffe479"/>
+<path d="M0 247 Q240 151 480 247V280H0Z" fill="#5cafcb"/>
+<path d="M0 247Q90 211 183 202L180 219 123 241 100 280H0ZM252 197Q369 200 480 247V280L401 260 316 271 289 239 307 216Z" fill="#81bd70"/>
+<g fill="white"><text font-size="18" x="92" y="46">Sonnenlicht</text><text x="365" y="32">Weltall</text></g>
+<g stroke-width="7" fill="none" stroke-linecap="round">
+ <path class="strahl" d="M67 87 134 194" stroke="#ffca3b" marker-end="url(#lichtSpitze)"/>
+ <g stroke="#b34726" marker-end="url(#waermeSpitze)">
+  <path class="strahl durch" d="M213 187 239 25"/>
+  <path class="strahl extraLuft" d="M213 187 222 135"/>
+  <path class="strahl" d="M293 187 320 125"/>
+  <path class="strahl" d="M353 122 395 198"/>
+  <path class="strahl" d="M340 79 348 32"/>
+  <path class="strahl extraLuft" d="M202 134 166 188"/>
+  <path class="strahl extraLuft" d="M245 100 262 82"/>
+ </g>
+</g>
+<use href="#gasCO" x="331" y="101"/><use href="#gasCH" x="156" y="82"/>
+<g class="extraLuft"><use href="#gasCH" x="226" y="117"/><use href="#gasCO" x="424" y="124"/><use href="#gasCO" x="272" y="60"/></g>
+<text fill="#163942" x="236" y="244" text-anchor="middle">Erde</text>
+</svg>
+<p id="luftText" role="status">Folge den orangefarbenen Pfeilen. Ein Teil der Wärme strahlt zur Erde zurück und hält uns warm.</p>
+<small>Die Pfeile zeigen die Richtung, keine genauen Mengen.</small>
+</div></figure>
+<h3 class="folgenTitel">Was merken wir davon?</h3>
+<p>Ein heißer Tag ist Wetter. Beim Klima schauen wir auf viele Jahre. Wenn die Erde wärmer wird, gibt es bei uns häufiger sehr heiße Tage.</p>
+<div class="folgen">
+<article><span class="art i101" role="img" aria-label="Zwei Kinder mit Ball und Wasser im Schatten"></span><div><h4>Auf dem Spielplatz</h4><p>Mittags kann es zum Toben zu heiß sein. Spielt dann lieber morgens oder abends. Wasser und Pausen im Schatten tun gut.</p></div></article>
+<article><span class="art i102" role="img" aria-label="Ein Frosch am Rand eines kleinen Teiches"></span><div><h4>Am Teich</h4><p>Bei Hitze verdunstet mehr Wasser. Bleibt auch der Regen aus, kann ein Tümpel austrocknen, bevor aus Kaulquappen Frösche werden.</p></div></article>
+<article><span class="art i103" role="img" aria-label="Mais mit welken Blättern auf trockenem Boden"></span><div><h4>Auf dem Feld</h4><p>Fehlt lange Wasser, lassen Pflanzen Blätter hängen und wachsen schlechter. Dann gibt es manchmal weniger zu ernten.</p></div></article>
+</div>
+<div class="umwelt">
+<div><span class="art i100" role="img" aria-label="Henne mit Küken im Auslauf"></span><h3>Und wie geht es den Tieren?</h3>
+<p>Ein Huhn scharrt gern im Boden und nimmt ein Staubbad, um seine Federn zu pflegen. Fragt beim Einkaufen gemeinsam nach, wie die Hühner leben und wie viel Platz sie haben.</p>
+<p><strong>Klima und Tierwohl sind zwei verschiedene Fragen.</strong> Die Balken zeigen nur die Klimawirkung. Wie ein Tier gelebt hat, kannst du daran nicht ablesen.</p>
+<p>Du musst das alles nicht allein lösen. Wenn ihr Lust habt, probiert zusammen eine andere Nudelsoße. Welche schmeckt euch?</p></div>
 <figure class="sosse">
  <figcaption><b>Eine Nudelsoße für zwei</b>Wie viele Treibhausgase entstehen allein für die Linsen, das Soja oder das Hackfleisch?</figcaption>
  <p>Je kürzer der Balken, desto weniger Treibhausgase. <strong>Tippe auf eine Zutat und schau dir das Gericht an.</strong></p>
@@ -779,55 +464,35 @@ html:has(#auswahl[open]){overflow:hidden}
  <img src="./rezepte/spaghetti-bolognese-mit-rinderhack/vorschau.webp" alt="Vollkornspaghetti mit Rinderhackbolognese und Basilikum" width="96" height="96" loading="lazy">
  <div><b>Rinderhack</b><p>Bratet das Hackfleisch gemeinsam in einer eigenen Pfanne vollständig durch.</p><a class="more" href="./rezepte/spaghetti-bolognese-mit-rinderhack/" aria-label="Zum ganzen Rezept mit Rinderhack">Zum ganzen Rezept <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></div></div>
  </div>
- <small>CO₂e macht die Klimawirkung verschiedener Gase vergleichbar. Das sind grobe Schätzungen bis zur Ladenkasse, ohne Nudeln, weitere Zutaten und Kochen. <a href="./quellen.html">Foodie mit Materia</a> · ifeu, Deutschland 2019</small></figure>
-</div>
-</section>
+ <small>CO₂e bedeutet „CO₂ oder andere Gase mit derselben Klimawirkung“. So können wir sie vergleichen. Das sind grobe Schätzungen bis zur Ladenkasse, ohne Nudeln, weitere Zutaten und Kochen. <a href="./quellen.html">Foodie mit Materia</a> · ifeu, Deutschland 2019</small></figure>
+</div></section>
 
-<section id="box" class="wrap box" aria-labelledby="boxTitle">
-<div class="blockTitle"><div><p class="label">Pausenbox</p><h2 id="boxTitle">Was packst du ein?</h2></div>
-<div class="tabs" role="group" aria-label="Wähle die Grundidee">
-<button data-start="brot" aria-pressed="true">Brot</button>
-<button data-start="wrap" aria-pressed="false">Wrap</button>
-<button data-start="hafer" aria-pressed="false">Müsli</button>
+<div class="wrap auswahlEnde">
+<h2>Was möchtest du jetzt ausprobieren?</h2>
+<div class="endeWege">
+<a href="#spiele" class="lila"><span class="art i59"></span>Spiele <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+<a href="#hunger" class="gelb"><span class="art i57"></span>Ich habe Hunger <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+<a href="#box" class="gruen"><span class="art i58"></span>Pausenbox <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a>
+</div>
 </div></div>
-<div class="layout">
-<div class="demo">
-<p class="hint"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg> Tippe auf eine Zutat, um sie zu tauschen.</p>
-<div class="pause">
-<div class="dose" role="group" aria-label="Inhalt der Pausenbox">
-<button class="slot basis" data-slot="0"><span class="art i0"></span><span class="caption">Vollkornbrot</span></button>
-<button class="slot eiweiss" data-slot="1"><span class="art i4"></span><span class="caption">Hummus</span></button>
-<button class="slot farbe" data-slot="2"><span class="art i9"></span><span class="caption">Gurke</span></button>
-<button class="slot frucht" data-slot="3"><span class="art i11"></span><span class="caption">Apfel</span></button>
+<section data-view="reise" id="reise" class="wrap spiel blau" aria-labelledby="weltreise">
+<a href="#spiele" class="zurListe">← Alle Spiele</a>
+<h2 id="weltreise">Auf Geschmacks&shy;reise</h2>
+<p class="lead">Welche Küche kennt ihr schon? Tippt auf ein Bild und probiert eine kleine Idee dazu aus. In jeder Familie wird anders gekocht.</p>
+<p class="hilfe"><svg class="icon" aria-hidden="true"><use href="#tipp"/></svg><span>Ihr könnt auch einfach raten. Zum Kochen holt euch einen Erwachsenen dazu und wählt gemeinsam, was ihr vertragt.</span></p>
+<div id="reiseTafel" class="tafel">
+<article id="station" class="vorschlag">
+<div id="reiseIdee" aria-live="polite" aria-atomic="true">
+<h3>Japan · Washoku</h3><p>Zu einer Schale Reis passen mehrere kleine Beilagen. Wechselt zwischen einer knackigen Gurke und einem weichen Stück durchgegartem Omelett.</p>
 </div>
-<div class="trinken"><span class="art i3"></span><span class="caption">Wasser</span></div>
+<div id="probe" class="interaktiv"></div>
+</article>
 </div>
-</div>
-<div class="boxText">
-<div class="packLeiste">
-<button class="liste" id="packen" aria-controls="liste" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#stift"/></svg><span>Packliste anzeigen</span></button>
-<button id="andere" type="button"><svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>Andere Idee</button>
-</div>
-<div id="liste" hidden></div>
-<div class="rezept">
-<div aria-live="polite" aria-atomic="true" id="idee">
-<h3>Gurkenbrot mit Hummus</h3>
-<p>Bestreiche dein Brot mit Hummus. Leg Gurkenscheiben darauf und pack einen Apfel dazu.</p>
-</div>
-<dialog id="auswahl" aria-labelledby="wahlTitel">
-<div class="wahlKopf"><h3 id="wahlTitel">Was möchtest du?</h3><button type="button" aria-label="Auswahl schließen" id="schliessen" autofocus>×</button></div>
-<div id="alternativen"></div>
-<p id="wahlTipp"></p>
-</dialog>
-</div>
-</div>
-</div>
-<p class="profi"><strong>Für die Pause</strong> passen Vollkorn, etwas mit Eiweiß und dazu Obst oder Gemüse gut zusammen. Nimm eine Flasche Wasser mit. Pack nur ein, was du verträgst. Denk bei Joghurt und Co. an Kühlakkus.</p>
-<noscript><p>Die Bildauswahl braucht JavaScript. Du kannst dein Gurkenbrot auch so ausprobieren.</p></noscript>
-</section>
+<noscript>Probiert auch Maisfladen mit gekochten Bohnen und Tomaten, Dal aus Linsen oder Nudeln mit gekochten Kichererbsen.</noscript>
+<a class="weiter" href="#spiele">Alle Spiele <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a></section>
 </main>
-<footer><div class="wrap">
-<h2>Noch neugierig?</h2><p>Bei Foodie könnt ihr gemeinsam nachlesen, woher die Infos kommen. Die Rechner für den Tagesbedarf sind für Erwachsene gedacht.</p>
+<footer><div class="wrap"><div class="forschungen">
+<h2>Noch neugierig?</h2><p>Bei Foodie findet ihr die Quellen. Im Nährstoffatlas könnt ihr gemeinsam entdecken, <a href="https://naehrstoffatlas.engert.me/#faq-darm">was Darmbakterien mit Ballaststoffen machen</a> oder <a href="https://naehrstoffatlas.engert.me/#vitamin-c">wo Vitamin C steckt</a>. Die Rechner für den Tagesbedarf sind für Erwachsene gedacht.</p>
 <div class="lesen">
 <a href="./#kapitel/ernaehrung/makro">Was steckt in Lebensmitteln?</a>
 <a href="./#kapitel/umwelt/klima">Wie hängt Ernährung mit dem Klima zusammen?</a>
@@ -837,6 +502,14 @@ html:has(#auswahl[open]){overflow:hidden}
 <details><summary>Quellen zu dieser Seite für Familien und Schule</summary>
 <ul>
 <li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/Flyer_Zwischenverpflegung_barrierefrei.pdf">Deutsche Gesellschaft für Ernährung · Zwischenverpflegung im Schulalltag</a></li>
+<li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/DGE-QST/DGE_Qualitaetsstandard_Schule.pdf#page=31">DGE · Essen und Trinken in der Schule</a> · <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Sports-Nutrition-for-Busy-Families-and-Busy-Lifestyles.aspx">Kinderärzte der AAP · Essen bei Sport</a> · <a href="https://www.bfr.bund.de/lebensmittel-und-futtermittelsicherheit/bewertung-mikrobieller-risiken-von-lebensmitteln/gesundheitliche-bewertung-von-bakterien/bacillus-cereus/">BfR · Gekochtes abkühlen und kühl halten</a></li>
+<li>Wenn der Bauch empfindlich ist · <a href="https://gesund.bund.de/laktoseintoleranz">Milchzucker</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35706093/">ESPGHAN zu FODMAP bei Kindern</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41929915/">Vergleichsstudie</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42608960/">Forschungsüberblick</a>. Die Ideen richten sich nach dem Geschmack. Sie sind keine geprüfte Diät.</li>
+<li>Im Garten · <a href="https://yardandgarden.extension.iastate.edu/how-to/tomato-fruit-potato-plants">Iowa State University · Welche Teile der Kartoffelpflanze sind essbar?</a></li>
+<li>Ideen für Schule, unterwegs und nach dem Sport · <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Choose-Water-for-Healthy-Hydration.aspx">American Academy of Pediatrics · Trinken und Bewegung</a> · <a href="https://www.allergieinformationsdienst.de/vorbeugung-und-schutz/ernaehrung">Allergieinformationsdienst · Kennzeichnung</a></li>
+<li>Unsere Beispiele helfen beim Ausprobieren. Wie lange du satt bleibst, ist unterschiedlich. In <a href="https://pubmed.ncbi.nlm.nih.gov/28077732/">dieser kleinen Frühstücksstudie mit Vorschulkindern</a> war die Sättigung trotz verschiedener Zusammensetzung ähnlich. Die Ergebnisse lassen sich nur eingeschränkt auf Ältere übertragen.</li>
+<li>Max Rubner-Institut · <a href="https://www.mri.bund.de/de/institute/ernaehrungsverhalten/forschungsbereiche/bundeslebensmittelschluessel-bls/">Bundeslebensmittelschlüssel 4.0</a> (2025). Die Beispiele beziehen sich auf typische Lebensmittel. Sorten und Zubereitung können Geschmack und Nährstoffgehalt verändern.</li>
+<li>Bundeszentrum für Ernährung · <a href="https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/huelsenfruechte/huelsenfruechte-gesundheit-und-umwelt">Hülsenfrüchte</a> und <a href="https://www.bzfe.de/presse/pressemeldungen-archiv-2024-und-frueher/tempeh-in-der-kueche">Tempeh</a>. Hinweise des BfR zu <a href="https://www.bfr.bund.de/presseinformation/krank-durch-lektine-in-pflanzenkost/">rohen Bohnen</a> und <a href="https://www.bfr.bund.de/stellungnahme/alkaloide-und-allergien-aktuelle-datenlage-zu-gesundheitlichen-risiken-durch-lupinensamen-in-lebensmitteln/">Lupinensamen</a>.</li>
+<li>StatPearls · <a href="https://www.ncbi.nlm.nih.gov/books/NBK597352/">Mikronährstoffe</a> (21.09.2023) · <a href="https://www.ncbi.nlm.nih.gov/books/NBK559033/">Ballaststoffe</a> (26.08.2026) · <a href="https://www.ncbi.nlm.nih.gov/books/NBK482187/">Lebensmittelallergien</a> (01.04.2026)</li>
 <li><a href="https://www.bfr.bund.de/fragen-und-antworten/thema/korrektes-kuehlen-von-lebensmitteln-im-privathaushalt/">Bundesinstitut für Risikobewertung · Lebensmittel kühl halten</a></li>
 <li><a href="https://www.schuleplusessen.de/fileadmin/user_upload/medien/DGE-QST/DGE_Qualitaetsstandard_Schule.pdf">DGE · Qualitätsstandard für Schulen</a></li>
 <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">Weltgesundheits&shy;organisation · Lebensmittel und Nährstoffe</a></li>
@@ -852,316 +525,14 @@ html:has(#auswahl[open]){overflow:hidden}
 <li><a href="https://isappscience.org/resource/what-are-fermented-foods/">ISAPP · Wie Fermentation funktioniert</a> · <a href="https://www.bzfe.de/presse/pressemeldungen-archiv-2024-und-frueher/essiggurken-saure-gurken-und-senfgurken">Bundeszentrum für Ernährung · Salz- und Essiggurken</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/7572723/">Joghurt und Milch im Vergleich bei Kindern, die Milchzucker schlecht verdauen</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/40819279/">ESPGHAN · Vegane Ernährung im Wachstum</a></li>
+<li>Umweltbundesamt · <a href="https://www.umweltbundesamt.de/service/uba-fragen/wie-funktioniert-der-treibhauseffekt">Treibhauseffekt</a> · <a href="https://www.umweltbundesamt.de/service/glossar/kohlendioxid-co2">Kohlendioxid</a> · <a href="https://www.umweltbundesamt.de/themen/landwirtschaft/umweltbelastungen-der-landwirtschaft/lachgas-methan">Methan</a> · <a href="https://www.umweltbundesamt.de/themen/wasser/extremereignisseklimawandel/trockenheit-in-deutschland-fragen-antworten">Trockenheit</a> · <a href="https://www.umweltbundesamt.de/indikator-heisse-tage">Heiße Tage</a></li>
+<li><a href="https://www.nabu.de/natur-und-artenwissen/amphibien-und-reptilien/gefahren-fuer-amphibien">NABU · Amphibien und Trockenheit</a> · <a href="https://www.fokus-tierwohl.de/de/rind/fachinformationen-milchkuehe/01-methanemissionen">Fokus Tierwohl · Methan beim Rind</a> · <a href="https://www.klima-mensch-gesundheit.de/hitzeschutz/babys-und-kinder/">BIÖG · Kinder bei Hitze schützen</a> · <a href="https://www.landwirtschaft.de/garten/selbst-anbauen/tiere-halten/huehner-halten-im-eigenen-garten">BZL · Was Hühner brauchen</a></li>
 <li><a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf">Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland. ifeu, Heidelberg.</a> Trockene Linsen, rohes Rinderhack und Sojagranulat stehen in <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=9">Tabelle 1, Nr. 46</a>, <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=13">Tabelle 3, Nr. 16</a> und <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=14">Nr. 23</a>. Die Mengen für die Soße und die Rechnung stammen von Foodie. <a href="./quellen.html">Materia und die Umweltdaten bei Foodie</a></li>
 <li><a href="https://www.umweltbundesamt.de/themen/landwirtschaft/landwirtschaft-umweltfreundlich-gestalten/fragen-antworten-zu-tierhaltung-ernaehrung">Umweltbundesamt · Tierhaltung und Methan</a></li>
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/29853680/">Poore und Nemecek · Umweltwirkung von Lebensmitteln</a> · <a href="https://ourworldindata.org/food-choice-vs-eating-local">Daten als Grafik</a></li>
 <li><a href="https://www.dge.de/presse/meldungen/2024/positionspapier-zu-veganer-ernaehrung/">DGE · Vegane Ernährung bei Kindern und Jugendlichen</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/faqs-vegane-ernaehrung/">Fragen zu Vitamin B12</a></li>
 </ul>
 </details>
-<div class="credit"><a href="./">← Zur Foodie-Startseite</a><span>Ein Projekt von <a href="https://engert.me/">engert.me</a> · Illustrationen mit KI · <a href="./ueber.html">Über Foodie</a></span></div>
+</div><div class="credit"><a class="zumStart" href="./">← Foodie für Große</a><a href="#wissen" class="quellenWeg">Wissen &amp; Quellen <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg></a><span>Ein Projekt von <a href="https://engert.me/">engert.me</a> · Illustrationen mit KI · <a href="./ueber.html">Über Foodie</a></span></div>
 </div></footer>
-<script>'use strict';
-const $=sel=>document.querySelector(sel);
-const all=sel=>Array.from(document.querySelectorAll(sel));
-const foods={
- brot:[0,'Vollkornbrot'],wrap:[1,'Vollkornwrap'],hafer:[2,'Haferflocken'],
- hummus:[4,'Hummus'],kaese:[7,'Käse'],ei:[5,'Ei, gekocht'],tofu:[15,'Räuchertofu'],
- gurke:[9,'Gurke'],moehre:[8,'Möhre'],apfel:[11,'Apfel'],beeren:[10,'Erdbeeren'],
- joghurt:[6,'Naturjoghurt'],soja:[6,'Sojajoghurt'],nuss:[12,'Walnüsse'],wasser:[3,'Wasserflasche']
-};
-// Für Brot und Wrap bleibt die Füllung gleich. Müsli hat eine eigene Auswahl.
-// Beide Zusammenstellungen leben nur bis zum Neuladen in dieser Seite.
-const herzhaft=['brot','hummus','gurke','apfel'];
-const muesli=['hafer','joghurt','beeren','apfel'];
-const panels=all('button.slot');
-const checked=new Set();
-let box=herzhaft;
-function choices(){
- const sweet=box===muesli;
- return [['brot','wrap','hafer'],sweet?['joghurt','soja']:['hummus','kaese','ei','tofu'],sweet?['beeren','moehre']:['gurke','moehre'],sweet?['apfel','nuss']:['apfel','beeren']];
-}
-const titles=['Brot, Wrap oder Müsli?','Was passt dazu?','Was kommt dazu?','Was magst du noch?'];
-const label=id=>id==='loeffel'?'Löffel':foods[id][1];
-function updateList(){
- const items=[...box,'wasser'];
- if(box===muesli)items.push('loeffel');
- for(const key of checked)if(!items.includes(key))checked.delete(key);
- $('#liste').innerHTML=items.map(id=>`<label><input type="checkbox" value="${id}" ${checked.has(id)?'checked':''}>${label(id)}</label>`).join('')+'<p class="fertig" role="status"></p>';
- done();
-}
-function done(){
- $('.fertig').textContent=checked.size===all('#liste input').length?'Alles dabei. Lass es dir schmecken!':'';
-}
-function render(){
- const [base,spread,veg,extra]=box;
- const sweet=base==='hafer';
- const green=veg==='gurke'?'Gurkenscheiben':'geraspelte Möhre';
- const fruit=extra==='apfel'?'Apfelstücke':'Erdbeeren';
- let name,how,why;
- if(sweet){
-  name=(veg==='beeren'?'Erdbeer':'Möhren')+'müsli mit '+(extra==='apfel'?'Apfel':'Walnüssen');
-  how='Rühre die Flocken in den '+label(spread)+'. Gib '+(veg==='beeren'?'Erdbeerstücke':green)+' und '+(extra==='apfel'?fruit:'gehackte Walnüsse')+' dazu. Denk an den Löffel!';
-  why=spread==='joghurt'?'Joghurt liefert Eiweiß und Calcium. Du magst es knusprig? Gib die Flocken erst in der Pause dazu.':'Manchem Sojajoghurt ist Calcium zugesetzt. Schau mit jemandem zu Hause auf die Packung.';
- }else{
-  const filling={ei:'Eischeiben',tofu:'dünnen Tofuscheiben',hummus:'Hummus',kaese:'Käse'}[spread];
-  const shortName=({ei:'Ei',tofu:'Tofu',kaese:'Käse',hummus:'Hummus'})[spread];
-  name=(veg==='gurke'?'Gurken':'Möhren')+(base==='brot'?'brot':'wrap')+' mit '+shortName;
-  how=(spread==='hummus'?'Bestreiche ':'Belege ')+(base==='brot'?'dein Brot':'deinen Wrap')+' mit '+filling+'. Leg '+green+' darauf'+(base==='wrap'?' und roll ihn fest ein':'')+'. Pack '+fruit+' dazu.';
-  why=({hummus:'Kichererbsen im Hummus liefern Eiweiß und Ballaststoffe. Mit einem Spritzer Zitrone schmeckt er schön frisch.',kaese:'Im Käse stecken Eiweiß und Calcium. Wie schmeckt er in kleinen Würfeln dazu?',ei:'Im Ei steckt Eiweiß. Zerdrück es mit der Gabel, wenn du lieber einen Aufstrich magst.',tofu:'Tofu wird aus Sojabohnen gemacht. Die liefern Eiweiß. Räuchertofu schmeckt besonders würzig.'})[spread];
- }
- $('#idee').innerHTML=`<h3>${name}</h3><p>${how}</p><p class="warum">${why}</p>`;
- panels.forEach((b,i)=>{
-  const id=box[i];
-  b.querySelector('.art').className='art i'+foods[id][0];
-  b.querySelector('.caption').innerHTML=`${label(id)} <svg class="icon" aria-hidden="true"><use href="#tausch"/></svg>`;
-  b.setAttribute('aria-label',label(id)+' tauschen');
-  b.setAttribute('aria-haspopup','dialog');
- });
- all('[data-start]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.start===base)));
- updateList();
-}
-function setBase(id){
- if(box[0]===id)return;
- box=id==='hafer'?muesli:herzhaft;
- box[0]=id;
- render();
-}
-all('[data-start]').forEach(b=>b.onclick=()=>setBase(b.dataset.start));
-
-const picker=$('#auswahl');
-$('#schliessen').onclick=()=>picker.close();
-picker.addEventListener('click',event=>{
- if(event.target!==picker)return;
- const r=picker.getBoundingClientRect();
- if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)picker.close();
-});
-function pick(i){
- $('#wahlTitel').textContent=titles[i];
- $('#wahlTipp').textContent=i===0?'Brot und Wrap teilen sich die Füllung. Dein Müsli stellst du getrennt zusammen.':'';
- $('#alternativen').replaceChildren(...choices()[i].map(id=>{
-  const option=document.createElement('button');
-  option.type='button';
-  option.dataset.wahl=id;
-  option.setAttribute('aria-pressed',String(box[i]===id));
-  option.innerHTML='<span class="art i'+foods[id][0]+'" aria-hidden="true"></span><span>'+(id==='hafer'?'Müsli':label(id))+'</span>';
-  option.onclick=()=>{
-   if(i===0)setBase(id);
-   else{box[i]=id;render()}
-   picker.close();
-  };
-  return option;
- }));
- picker.showModal();
-}
-panels.forEach((b,i)=>b.onclick=()=>pick(i));
-
-// Nur diese Schaltfläche wechselt die ganze Kombination. Die Grundidee bleibt.
-$('#andere').onclick=()=>{
- const lists=choices();
- for(let i=1;i<box.length;i++){
-  const list=lists[i];
-  box[i]=list[(list.indexOf(box[i])+1)%list.length];
- }
- render();
-};
-$('#liste').addEventListener('change',e=>{
- const item=e.target;
- if(item.checked)checked.add(item.value);else checked.delete(item.value);
- done();
-});
-$('#packen').onclick=()=>{
- const list=$('#liste');
- list.hidden=!list.hidden;
- $('#packen').setAttribute('aria-expanded',String(!list.hidden));
- $('#packen span').textContent=list.hidden?'Packliste anzeigen':'Packliste schließen';
- if(!list.hidden)showAnswer($('#packen'),list);
-};
-// Jede Gruppe zeigt drei Beispiele, eine Einordnung und etwas zum Ausprobieren.
-// Gemüse steht mit der ersten Ansicht direkt im HTML und bleibt ohne Skript lesbar.
-const details={
- obst:[
-  'Obst', [[11,'Apfel'],[10,'Erdbeeren'],[31,'Mandarine']],
-  'Äpfel wachsen am Baum, Erdbeeren nah am Boden. Beide liefern Ballaststoffe und Vitamine. Je nach Jahreszeit sind andere Früchte reif.',
-  'Schneide Obst in dein Müsli. Wie schmeckt es mit süßen Beeren, wie mit einem säuerlichen Apfel?'
- ],
- beilage:[
-  'Getreide und Kartoffeln', [[23,'Weizen'],[2,'Hafer'],[20,'Kartoffeln']],
-  'Weizen und Hafer sind Getreide. Kartoffeln wachsen als Knollen in der Erde. Alle drei liefern Stärke. In Vollkornbrot steckt auch die äußere Schicht des Korns mit vielen Ballaststoffen.',
-  'Probiere Kartoffeln mit Kräuterquark und Gurke oder Vollkornbrot mit dem gleichen Dip.'
- ],
- huelsen:[
-  'Hülsenfrüchte', [[21,'Erbsen'],[22,'Linsen'],[27,'Bohnen']],
-  'Diese Samen wachsen in Hüllen, den Hülsen. Sie liefern Eiweiß und Ballaststoffe. Aus Sojabohnen entsteht Tofu, aus Kichererbsen kannst du Hummus machen.',
-  'Zerdrücke gekochte Bohnen mit etwas Öl und Zitronensaft. Wie schmeckt das auf deinem Brot?'
- ],
- fette:[
-  'Nüsse, Kerne und Öle', [[12,'Nüsse'],[13,'Rapsöl'],[19,'Kürbis mit Kernen']],
-  'Im Kürbis stecken Kerne. Sie enthalten wie Nüsse viel Fett. Aus Kernen und Samen kann man Öl pressen. Auch Rapsöl kommt aus winzigen Samen.',
-  'Streue ein paar Kürbiskerne über die Suppe oder gib Rapsöl an deinen Salat.'
- ],
- milch:[
-  'Milch und Milchprodukte', [[24,'Milch'],[6,'Joghurt'],[7,'Käse']],
-  'Aus Milch lassen sich Joghurt und Käse machen. Alle drei liefern Eiweiß und Calcium. Bei pflanzlichen Alternativen ist das unterschiedlich.',
-  'Rühre Obst in Naturjoghurt. Wenn du Sojajoghurt magst, schau mit jemandem zu Hause nach, ob Calcium zugesetzt ist.'
- ],
- tier:[
-  'Fisch, Eier und Fleisch', [[26,'Lachs'],[5,'Ei'],[25,'Hähnchen']],
-  'Alle drei liefern Eiweiß. Lachs enthält außerdem Omega-3-Fettsäuren. In Fleisch steckt unter anderem Eisen. Achte bei Fleisch und Wurst darauf, wie viel und wie oft du davon isst. Auch Tage ohne Fleisch passen gut dazu.',
-  'Belege ein Vollkornbrot mit Ei und Tomate. Oder probiere es mit Bohnenaufstrich und Tomate.'
- ],
- wasser:[
-  'Getränke', [[32,'Wasser'],[34,'Sprudel'],[33,'Tee ohne Zucker']],
-  'Wasser und ungesüßter Früchte- oder Kräutertee löschen deinen Durst. Dein Körper braucht Wasser, um Nährstoffe zu transportieren und sich beim Schwitzen abzukühlen. Denk beim Toben an Trinkpausen.',
-  'Magst du es spritzig? Nimm Sprudel. Für mehr Geschmack gib gewaschene Gurkenscheiben, Beeren oder ein paar Minzblätter ins Wasser.'
- ]
-};
-const steckbrief=$('#steckbrief');
-const gemuese=steckbrief.innerHTML;
-const gruppen=all('[data-gruppe]');
-function showGroup(button){
- const key=button.dataset.gruppe;
- gruppen.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
- if(key==='gemuese'){
-  steckbrief.innerHTML=gemuese;
- }else{
-  const [name,items,info,idee]=details[key];
-  const cards=items.map(([i,title])=>`<li><span class="art i${i}"></span>${title}</li>`);
-  steckbrief.innerHTML=`<h3>${name}</h3><ul class="produkte">${cards.join('')}</ul><p>${info}</p><p class="idee">${key==='wasser'?'<span class="art i39" aria-hidden="true"></span>':''}<strong>Zum Ausprobieren</strong> ${idee}</p>`;
- }
-}
-// Navigation am Handy unten, am großen Bildschirm oben. Aussparungen auch
-// bei vergrößerter Schrift und beim Drehen des Geräts freihalten.
-const nav=$('header nav');
-const links=all('header nav a');
-const sections=links.map(a=>$(a.hash));
-const mobile=matchMedia('(max-width:945px)');
-let topSpace=0,bottomSpace=0;
-function activeSection(){
- const line=topSpace+(innerHeight-topSpace-bottomSpace)*.27;
- let index=0;
- sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=line)index=i});
- links.forEach((a,i)=>{
-  if(i===index)a.setAttribute('aria-current','location');
-  else a.removeAttribute('aria-current');
- });
-}
-function measureNav(){
- const font=parseFloat(getComputedStyle(document.documentElement).fontSize);
- nav.classList.toggle('weit',mobile.matches && nav.offsetWidth/font<18.8);
- topSpace=mobile.matches?0:$('header').offsetHeight;
- bottomSpace=mobile.matches?nav.offsetHeight:0;
- document.documentElement.style.setProperty('--oben',topSpace+'px');
- document.documentElement.style.setProperty('--unten',bottomSpace+'px');
- activeSection();
-}
-if('ResizeObserver' in window){
- const resizeNav=new ResizeObserver(measureNav);
- resizeNav.observe(nav);
- resizeNav.observe($('header'));
-}
-window.addEventListener('scroll',activeSection,{passive:true});
-window.addEventListener('resize',measureNav);
-window.addEventListener('pageshow',measureNav);
-measureNav();
-
-function showAnswer(control,output){
- const bottom=innerHeight-bottomSpace-12;
- const top=topSpace+12;
- const source=control.getBoundingClientRect(),target=output.getBoundingClientRect();
- const delta=Math.min(source.top-top,target.bottom-bottom);
- if(delta>0)window.scrollBy(0,delta);
- else if(source.top<top)window.scrollBy(0,source.top-top);
-}
-
-const gallery=$('.familien');
-const groupHost=$('.entdecken');
-let selected=null;
-function placeCard(){
- // Nur nach einer Auswahl die Karte in die Reihe einfügen. Beim Einstieg
- // bleiben alle acht Gruppen zusammen sichtbar. Desktop zeigt sie daneben.
- const narrow=matchMedia('(max-width:850px)').matches;
- const back=$('#alleGruppen');
- if(!selected || !narrow){
-  if(steckbrief.parentNode!==groupHost)groupHost.append(steckbrief);
-  if(back)back.hidden=true;
-  return;
- }
- const columns=getComputedStyle(gallery).gridTemplateColumns.split(' ').length;
- const end=Math.min(gruppen.length,Math.ceil((gruppen.indexOf(selected)+1)/columns)*columns);
- if(gruppen[end-1].nextElementSibling!==steckbrief)gruppen[end-1].after(steckbrief);
- back.hidden=end===gruppen.length;
-}
-if('ResizeObserver' in window)new ResizeObserver(placeCard).observe(gallery);
-window.addEventListener('resize',placeCard);
-gruppen.forEach(button=>button.addEventListener('click',()=>{
- const y=button.getBoundingClientRect().top;
- selected=button;
- showGroup(button);
- const back=document.createElement('button');
- back.id='alleGruppen';
- back.type='button';
- back.textContent='Alle Gruppen zeigen';
- back.onclick=()=>{
-  selected.focus({preventScroll:true});
-  selected=null;
-  placeCard();
-  gallery.scrollIntoView({block:'start'});
- };
- steckbrief.append(back);
- placeCard();
- // Beim Wechsel in eine tiefere Reihe darf die Auswahl nicht aus dem Bild springen.
- const moved=button.getBoundingClientRect().top-y;
- if(Math.abs(moved)>1)window.scrollBy(0,moved);
- showAnswer(button,steckbrief);
-}));
-
-const travel=$('#reiseIdee');
-const journeys={
- japan:travel.innerHTML,
- mexiko:'<b>Mexiko · Zwei kleine Tacos</b><p>Füllt zwei Maisfladen mit Tomaten und Avocado. Eine Person zerdrückt die gekochten Bohnen, die andere lässt sie ganz. Probiert beide Füllungen. Welche mögt ihr lieber?</p>',
- indien:'<b>Indien · Was duftet da?</b><p>Dal ist hier ein Linseneintopf. Verteilt ihn auf zwei Schälchen. Würzt eines mit etwas Kreuzkümmel, das andere mit mildem Curry. Vergleicht den Duft und tunkt Fladenbrot hinein.</p>',
- italien:'<b>Italien · Cremig oder mit Biss?</b><p>Mischt kleine Nudeln mit Tomatensoße. Zerdrückt für einen Teller die gekochten Kichererbsen, lasst sie für den anderen ganz. Wie fühlt sich der Unterschied im Mund an?</p>'
-};
-const countries=all('[data-land]');
-countries.forEach(btn=>btn.onclick=()=>{
- countries.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
- travel.innerHTML=journeys[btn.dataset.land];
- showAnswer(btn,travel);
-});
-const rows=all('[data-sosse]');
-rows.forEach(btn=>btn.onclick=()=>{
- rows.forEach(b=>{
-  b.setAttribute('aria-pressed',String(b===btn));
-  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
- });
- showAnswer(btn,$('#varianten'));
-});
-
-const markierungen=all('.probiert');
-const reset=$('#loeschen');
-function updateReset(){
- reset.disabled=!markierungen.some(el=>el.checked);
-}
-$('.wochenfeld').addEventListener('change',updateReset);
-reset.addEventListener('click',()=>{
- markierungen.forEach(el=>{el.checked=false});
- updateReset();
- markierungen[0].focus({preventScroll:true});
-});
-updateReset();
-// Die Wochenkarte lässt sich mit den gesetzten Häkchen oder leer ausdrucken.
-$('#drucken').addEventListener('click',()=>{
- document.body.classList.add('wochendruck');
- window.print();
-});
-window.addEventListener('afterprint',()=>document.body.classList.remove('wochendruck'));
-render();
-
-// Derselbe Offline-Speicher wie beim Einstieg über die Startseite.
-// Die Wochenkarte und die Auswahl der Kinder bleiben im geöffneten Dokument.
-if('serviceWorker' in navigator&&location.protocol!=='file:'){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
- },{once:true});
-}
-</script></body></html>
+<script src="entdecken-ideen.js?v=a41c3386da"></script><script>(()=>{"use strict";const e=[["brot",0,"Vollkornbrot","basis"],["wrap",1,"Vollkornwrap","basis"],["hafer",2,"Haferflocken","basis"],["rolle",42,"Vollkornbrötchen","basis"],["knaecke",43,"Vollkornknäcke","basis"],["toast",41,"Heller Toast","basis"],["brezel",44,"Brezel","basis"],["hummus",4,"Hummus","dazu"],["kaese",7,"Käse","dazu"],["ei",5,"Gekochtes Ei","dazu","Ei, hart gekocht"],["tofu",15,"Räuchertofu","dazu","Räuchertofu, verzehrfertig"],["quark",45,"Kräuterquark","dazu"],["avocado",46,"Avocado","dazu"],["falafel",47,"Falafel","dazu","Falafel, fertig gegart"],["joghurt",6,"Naturjoghurt","dazu"],["soja",6,"Sojajoghurt","dazu"],["gurke",9,"Gurke","bunt"],["moehre",8,"Möhre","bunt"],["paprika",49,"Paprika","bunt"],["tomate",17,"Tomate","bunt"],["salat",50,"Blattsalat","bunt"],["radieschen",51,"Radieschen","bunt"],["apfel",11,"Apfel","obst"],["beeren",10,"Erdbeeren","obst"],["banane",53,"Banane","obst"],["birne",54,"Birne","obst"],["blau",55,"Heidelbeeren","obst"],["kiwi",56,"Kiwi","obst"],["mandarine",31,"Mandarine","obst"],["nuss",12,"Nüsse","extra"],["kerne",48,"Kürbiskerne","extra"],["kicher",52,"Kichererbsen","extra","Kichererbsen, fertig gekocht"],["kartoffel",20,"Kartoffeln","extra","Kartoffeln, gekocht"],["linse",22,"Linsen","extra","Linsen, fertig gekocht"],["bohne",27,"Bohnen","extra","Bohnen, fertig gekocht"],["wasser",3,"Wasser","getraenk","Wasserflasche"],["sprudel",34,"Sprudel","getraenk","Flasche mit Sprudel"],["tee",33,"Früchtetee","getraenk","Kalter Früchtetee ohne Zucker"],["reis",66,"Reis","basis","Reis, gegart und gekühlt"],["nudel",67,"Nudeln","basis","Nudeln, gegart und gekühlt"],["couscous",68,"Couscous","basis","Couscous, gegart und gekühlt"],["waffel",69,"Maiswaffeln","basis"],["mais",70,"Mais","bunt","Mais, fertig gegart"],["erbse",71,"Erbsen","bunt","Erbsen, fertig gegart"],["brokkoli",72,"Brokkoli","bunt","Brokkoli, gegart und gekühlt"],["bete",73,"Rote Bete","bunt","Rote Bete, gekocht"],["himbeere",74,"Himbeeren","obst"],["orange",75,"Orange","obst"],["traube",76,"Weintrauben","obst","Weintrauben, längs halbiert"],["pfirsich",77,"Pfirsich","obst"],["lakto",78,"Laktosefreier Joghurt","dazu","Naturjoghurt aus laktosefreier Milch"],["sonne",79,"Sonnenblumenkerne","extra","Sonnenblumenkerne, geschält"],["mozzarella",80,"Mozzarella","dazu"],["lauch",81,"Schnittlauch","bunt"]],{ideas:n,journeys:t,boxPlans:i,facts:a,gardenCrops:s,matches:r}=window.FoodieIdeen||{ideas:[{pic:104,where:["gleich","weg"],minutes:1,title:"Apfel mit Knusperbrot",ingredients:["knaecke","apfel"],steps:"Wasch den Apfel und schnapp dir Knäckebrot. Beiß abwechselnd von beidem ab.",tip:"Der Apfel ist saftig, das Knäcke knuspert. Was knackt lauter?",mode:"frei"},{pic:120,where:["selbst","schule"],minutes:5,title:"Bunte Wrap-Rollen",ingredients:["wrap","hummus","paprika","gurke"],steps:"Bestreiche den Wrap mit Hummus. Leg Paprika und Gurke in dünnen Streifen darauf. Roll ihn ein und klapp die Enden um.",tip:"Die Paprika bringt Vitamin C mit. Das hilft dir, Eisen aus den Kichererbsen aufzunehmen.",mode:"wrap"},{pic:136,where:["kochen"],minutes:12,title:"Warmer Bananenhafer",ingredients:["hafer","banane","beeren"],steps:"Gib für eine Schale eine kleine Tasse Haferflocken und zwei Tassen Wasser in einen Topf. Lasst sie unter Rühren aufkochen und bei kleiner Hitze weich werden. Nimm den Topf mit Hilfe vom Herd. Rühre die zerdrückte Banane und die gewaschenen Erdbeeren ein.",tip:"Erst etwas abkühlen lassen. Beim Warten wird der Brei dicker.",mode:"frei"},{pic:152,where:["schule"],minutes:5,title:"Pausenbrot mit Ei",ingredients:["brot","ei","gurke","apfel"],steps:"Leg Scheiben vom hart gekochten Ei und von der Gurke aufs Brot. Pack den gewaschenen Apfel extra ein.",tip:"Wenn du das Ei mit einer Gabel zerdrückst, fällt es weniger leicht vom Brot.",mode:"brot"},{pic:168,where:["sport"],minutes:3,title:"Tomatenbrötchen",ingredients:["rolle","quark","tomate"],steps:"Streich Kräuterquark auf beide Brötchenhälften. Belege sie mit Tomatenscheiben.",tip:"Das Brötchen liefert Energie, der Quark bringt Eiweiß mit.",mode:"frei"},{pic:184,where:["weg"],minutes:2,title:"Knackige Reisebegleiter",ingredients:["rolle","moehre","mandarine"],steps:"Wasch die Möhre. Pack sie mit dem Brötchen und der ungeschälten Mandarine in deine Dose.",tip:"Nimm die Schalen in der leeren Dose wieder mit.",mode:"frei"}],journeys:[{key:"japan",land:"Japan",meal:"Washoku",short:"Reis mit kleinen Beilagen",story:"Washoku ist ein Name für die traditionelle japanische Küche. Zu einer Schale Reis kommen zum Beispiel Suppe und mehrere kleine Beilagen. So wechselt der Geschmack von Bissen zu Bissen.",action:"Stellt Gurkenscheiben und Stücke von einem durchgegarten Omelett in zwei Schälchen zu frisch gekochtem Reis. Wechselt zwischen weich und knackig.",question:"Womit würdet ihr anfangen?",left:"Gurke",right:"Omelett",extra:"Macht eine Runde in umgekehrter Reihenfolge. Ändert sich etwas?",source:"Japanisches Landwirtschaftsministerium · Washoku",url:"https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf#page=5",pic:82}],boxPlans:{},facts:{},matches:[["hafer"],["moehre"],["joghurt"],["kaese"],["gurke"],["kicher"],["kerne"],["brot"],["beeren"],["paprika"],["tofu"],["apfel"]],gardenCrops:{baum:[["apfel","Im Herbst hängen die reifen Äpfel an den Zweigen.","Ein Stamm und viele Äste tragen diese Früchte."],["birne","An den Ästen hängen die Birnen meist mit dem schmalen Ende nach oben.","Such zwischen den Blättern einer großen Baumkrone."]],beet:[["salat","Die grünen Blätter wachsen dicht über der Erde.","Die Blätter brauchen Sonnenlicht."],["beeren","Die Früchte hängen an niedrigen Pflanzen, oft fast am Boden.","Sie wachsen an kleinen Pflanzen im Stroh."]],boden:[["moehre","Die orange Wurzel holst du aus dem Boden. Nur das grüne Kraut ragt oben heraus.","Das orange Stück versteckt sich unter dem grünen Kraut."],["kartoffel","Die Knollen wachsen im Boden. Die grünen Beeren oben an der Pflanze darfst du nicht essen.","Hier brauchst du eine kleine Schaufel."]]}},l=e=>document.querySelector(e),o=e=>Array.from(document.querySelectorAll(e)),c=e=>document.getElementById(e),d=e=>`<svg class="icon" aria-hidden="true"><use href="#${e}"/></svg>`,u=e=>`<span class="art i${e}" aria-hidden="true"></span>`,h=matchMedia("(prefers-reduced-motion: reduce)");let m,f=0,p=0;function b(e){const n=[...e];for(let e=n.length-1;e>0;e--){const t=Math.floor(Math.random()*(e+1));[n[e],n[t]]=[n[t],n[e]]}return n}function k(e){return e.length<2?e.join(""):e.slice(0,-1).join(", ")+" und "+e.at(-1)}function g(e,n){e.setAttribute("aria-pressed",String(n))}function w(e){e&&document.contains(e)&&!e.disabled&&e.focus({preventScroll:!0})}function v(e){clearTimeout(m);const n=l("#meldung");n.textContent=e,m=setTimeout(()=>{n.textContent=""},3700)}function z(e,n="huepf"){e&&!h.matches&&(e.classList.remove(n),e.offsetWidth,e.classList.add(n))}const $=l("#ton");let x=null,B=!1;function S(e="tick"){if(!B||!x)return;const n=x.currentTime,[t,i,a,s]={air:[850,220,.028,.105],tick:[610,380,.035,.057],bud:[380,940,.046,.16],pop:[470,240,.053,.085],fold:[350,480,.039,.09]}[e],r=x.createOscillator(),l=x.createGain();r.frequency.setValueAtTime(t,n),r.frequency.exponentialRampToValueAtTime(i,n+s),l.gain.setValueAtTime(1e-4,n),l.gain.exponentialRampToValueAtTime(a,n+.009),l.gain.exponentialRampToValueAtTime(1e-4,n+s),r.connect(l),l.connect(x.destination),r.start(n),r.stop(n+s+.01),r.onended=()=>{r.disconnect(),l.disconnect()}}function E(){g($,B),$.innerHTML=d(B?"klang":"stumm")+"<span>Ton "+(B?"an":"aus")+"</span>",$.title=B?"Klänge ausschalten":"Klänge einschalten"}function L(){B=!1,E(),v("Die Klänge sind hier nicht verfügbar. Du kannst alles ohne Ton spielen.")}$.onclick=()=>{if(B)return B=!1,void E();try{x||=new(window.AudioContext||window.webkitAudioContext),B=!0,E(),x.resume().then(()=>S("pop")).catch(L)}catch{L()}},document.addEventListener("click",e=>{B&&!e.target.closest("#ton")&&("suspended"===x.state&&x.resume().catch(L),e.target.closest('button:not([data-sound]), a[href^="#"]')&&S("tick"))},!0);const M=l("#auswahl"),T=l("#wahlInhalt");let A=null;function y(e,n,t="",i=null){l("#wahlTitel").textContent=e,M.className=t,T.innerHTML=n,A=i,M.open||M.showModal(),M.scrollTop=0}function j(){M.open&&M.close()}function W(e,n,t,i){y(e,`<p>${n}</p><div class="aktionen"><button id="abbruch" class="sekundaer">Abbrechen</button><button id="los" class="primaer">${t}</button></div>`),l("#abbruch").onclick=j,l("#los").onclick=()=>{j(),i()}}M.addEventListener("close",()=>{if(M.open)return;T.replaceChildren();const e=A?.();A=null,e&&document.contains(e)&&(w(e),requestAnimationFrame(()=>{!M.open&&document.activeElement===document.body&&e.getClientRects().length&&w(e)}))}),l("#schliessen").onclick=j,M.addEventListener("click",e=>{if(e.target!==M)return;const n=M.getBoundingClientRect();(e.clientX<n.left||e.clientX>n.right||e.clientY<n.top||e.clientY>n.bottom)&&j()});const D={basis:"Brot, Getreide & Flocken",dazu:"Belag & Dip",bunt:"Gemüse",obst:"Obst",extra:"Kerne & mehr",getraenk:"Getränke"},P={};for(const[n,t,i,s,r]of e)P[n]={id:n,img:t,name:i,group:s,pack:r,info:a[n]||"Du kannst "+i+" auch gegen etwas tauschen, das dir besser gefällt."};const K=Object.keys(P),H=e=>K.filter(n=>P[n].group===e),C=H("getraenk"),F=K.filter(e=>!C.includes(e)),N=["reis","nudel","couscous","mais","erbse","brokkoli","bete","lakto","mozzarella","traube","hummus","kaese","ei","tofu","quark","joghurt","soja","falafel","kicher","kartoffel","bohne","linse"],O=["lakto","mozzarella","erbse","hummus","kaese","ei","tofu","quark","joghurt","soja","falafel","kicher","bohne","linse"],R=e=>P[e]?.name||"",G=e=>u(P[e].img),Z=e=>({ei:"Ei",kaese:"Käse",tofu:"Tofu",joghurt:"Joghurt",quark:"Kräuterquark",rolle:"Brötchen",brot:"Brot",wrap:"Wrap",knaecke:"Knäcke",toast:"Toast",lakto:"Joghurt ohne Laktose",sonne:"Kerne",moehre:"Möhre",beeren:"Erdbeeren",kicher:"Kichererbsen"}[e]||R(e)),I={brot:"Brot",wrap:"Wrap",hafer:"Müsli",salat:"Salat",dip:"Dip",frei:"Mix"},q=(e,n="frei",t="wasser")=>({items:[...e],mode:n,drink:t}),V=e=>JSON.stringify([e.items,e.drink,e.mode]),J=e=>e.toLocaleLowerCase("de-DE").replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").trim();function Y(e,n){return J(R(e)+" "+({nudel:"Pasta Penne",waffel:"Knusper",lakto:"Milchzuckerfrei Naturjoghurt",bete:"Bete Beete Rübe",mozzarella:"Käse",lauch:"Kräuter",brot:"Stulle",rolle:"Semmel Brötchen Weck",moehre:"Karotte",blau:"Blaubeeren",kaese:"Gouda",hummus:"Aufstrich Kichererbsen",nuss:"Nüsse Walnuss",tee:"Tee",wrap:"Fladen",knaecke:"Knäckebrot",soja:"Soja Joghurt",kicher:"Kichererbsen",beeren:"Erdbeere",paprika:"Paprikaschote",tofu:"Soja",quark:"Kräuterquark Dip"}[e]||"")).includes(J(n))}const U={fuchs:"Fuchs",wal:"Wal",katze:"Katze",eule:"Eule",pinguin:"Pinguin",baer:"Bär"},X=Object.keys(U),Q=e=>`<svg class="tier" aria-hidden="true" viewBox="0 0 64 64"><use href="#${e}"/></svg>`,_=e=>"foodie-entdecken-1-"+e;let ee={tastes:{},stars:[]},ne="",te=null,ie="alle",ae="";const se=e=>-1===ee.tastes[e],re=e=>1===ee.tastes[e],le=e=>e.filter(e=>!se(e)),oe=e=>le(e).sort((e,n)=>Number(re(n))-Number(re(e)));function ce(e){if(!X.includes(e))return null;try{return localStorage.getItem(_(e))}catch{return}}function de(){if(!ne)return;const e=JSON.stringify(ee);try{if(ce(ne)!==te)throw Error("changed");localStorage.setItem(_(ne),e),te=e}catch(e){ae="changed"===e.message?"Der Platz hat sich in einem anderen Fenster geändert. Deine neue Auswahl bleibt bis zum Neuladen hier.":"Speichern klappt gerade nicht. Deine Änderungen bleiben bis zum Neuladen hier.",ne="",te=null,v(ae)}}function ue(){const e=l(".platzLink");e.innerHTML=(ne?Q(ne):d("herz"))+"<span>"+(ne?U[ne]:"Mein Platz")+"</span>",e.setAttribute("aria-label",ne?"Mein Platz · "+U[ne]:"Mein Platz")}function he(e,n,t){ne=e,ee=n,te=t,ie="alle",ae="",l("#vorratSuche").value="",sn="gleich",j(),Ce(),on(),we(),Pn(),window.scrollTo(0,0)}function me(e="open"){const n=X.map(e=>[e,ce(e)]),t=n.some(([,e])=>void 0===e),i=n.every(([,e])=>null!==e),a=n.some(([,e])=>null!==e),s="save"===e||!a,r=s?"Dein Tier auswählen":"Welcher Platz ist deiner?",c=t?"Dieser Browser erlaubt gerade kein Speichern. Als Gast kannst du trotzdem alles ausprobieren.":s&&i?"Alle Plätze sind belegt. Deine aktuelle Auswahl bleibt bis zum Neuladen erhalten.":s?"Wähle ein freies Tier. Deine Vorlieben und Lieblingsboxen bleiben dann in diesem Browser.":"Wähle dein Tier. Wenn du fertig bist, wechsle zurück zum Gast.",d=n.map(([e,n])=>{const t=null!==n,i=e===ne?"Du bist hier":t?"Gespeichert":"Frei";return`<button data-platz="${e}" ${e===ne||s&&t?"disabled":""}>${Q(e)}<b>${U[e]}</b><span>${i}</span></button>`}).join("");y(r,`<p>${c}</p>${t?"":`<div class="plaetze">${d}</div>\n <p class="klein">Alle, die diesen Browser benutzen, können die Plätze sehen und ändern. Du brauchst keinen Namen. Es wird nichts an Foodie geschickt.</p>`}\n <div class="aktionen">${ne?'<button id="gast" class="sekundaer">Als Gast weiter</button>':""}\n ${s&&a&&!t?'<button id="anderesTier" class="leise">Gespeicherten Platz öffnen</button>':'<button id="abbruch" class="leise">Schließen</button>'}</div>`,"platzDialog"),l("#abbruch")&&(l("#abbruch").onclick=j),l("#anderesTier")&&(l("#anderesTier").onclick=()=>me("open")),l("#gast")&&(l("#gast").onclick=()=>he("",{tastes:{},stars:[]},null)),o("[data-platz]").forEach(e=>e.onclick=()=>{const n=e.dataset.platz,t=ce(n);if(void 0===t)return v("Speichern ist nicht verfügbar."),void j();if(null===t){const e=!ne;return void W("Platz "+U[n]+" einrichten?",e?"Deine bisherigen Herzen, Minuszeichen und Lieblingsboxen kommen mit. Änderungen bleiben ab jetzt auf diesem Gerät. Andere am Gerät können sie sehen.":"Dieser Platz startet leer. Dein bisheriger Platz bleibt erhalten. Alle an diesem Gerät können beide Plätze sehen und ändern.","Hier speichern",()=>{if(null!==ce(n))return void v("Der Platz ist jetzt belegt. Wähle bitte einen anderen.");const t=e?ee:{tastes:{},stars:[]};try{const i=JSON.stringify(t);localStorage.setItem(_(n),i),e?(ne=n,te=i,ae="",we(),Ue(),w("box"===document.body.dataset.activ?l("#merken"):l("#wechsel"))):he(n,t,i),v("Auf diesem Gerät gemerkt. Dein Tier ist "+U[n]+".")}catch{v("Deine Auswahl bleibt im Fenster. Speichern klappt hier gerade nicht.")}})}const i=function(e){try{const n=JSON.parse(e);if(!n||!Array.isArray(n.stars)||!n.tastes||"object"!=typeof n.tastes)return null;const t={tastes:{},stars:[]};for(const e of K)[1,-1].includes(n.tastes[e])&&(t.tastes[e]=n.tastes[e]);for(const e of n.stars){if(!e||!Array.isArray(e.items)||!Object.hasOwn(I,e.mode)||"string"!=typeof e.mode||!C.includes(e.drink)&&null!==e.drink)continue;if(e.items.length<1||e.items.length>6||!e.items.some(Boolean)||!e.items.every(e=>null===e||F.includes(e)))continue;const n=q(e.items,e.mode,e.drink);new Set(e.items.filter(Boolean)).size===e.items.filter(Boolean).length&&(t.stars.some(e=>V(e)===V(n))||t.stars.push(n))}return t}catch{return null}}(t);if(!i)return void W("Der Platz lässt sich nicht öffnen","Die gespeicherten Angaben sind nicht lesbar. Nur mit deiner Bestätigung werden sie gelöscht.","Diesen Platz löschen",()=>fe(n,t));const a=()=>he(n,i,t);ne||!ee.stars.length&&!Object.keys(ee.tastes).length?a():W("Platz wechseln?","Deine ungespeicherten Lieblinge als Gast gehen beim Wechsel verloren. Du kannst sie vorher bei einem freien Tier speichern.","Wechseln",a)})}function fe(e,n){try{if(ce(e)!==n)throw Error();localStorage.removeItem(_(e)),e===ne?he("",{tastes:{},stars:[]},null):we(),v("Der Platz ist wieder frei.")}catch{v("Löschen klappt gerade nicht. Öffne den Platz bitte erneut.")}}function pe(e,n){K.includes(e)&&(ee.tastes[e]===n?delete ee.tastes[e]:ee.tastes[e]=n,de(),ue(),function(){Ae=null,je="",ye=null;for(const e of Object.values(Me)){const n=Le(e.mode);e.items=e.items.map((t,i)=>se(t)?i>3||"frei"===e.mode?null:oe(n[i]).find(n=>!e.items.includes(n))||null:t),se(e.drink)&&(e.drink=oe(C)[0]||null);for(const n of e.checked)He(e).includes(n)||e.checked.delete(n)}qe()}(),on(),Pn())}function be(){const e=K.filter(re),n=K.filter(se),t=[["alle","Alle"],["gern","Mag ich ("+e.length+")"],["nein","Lieber nicht ("+n.length+")"]];l("#vorliebenFilter").innerHTML=t.map(([e,n])=>`<button data-filter="${e}" aria-pressed="${ie===e}">${n}</button>`).join("");const i=Object.entries(D).map(([e,n])=>{const t=H(e).filter(e=>Y(e,l("#vorratSuche").value)&&("alle"===ie||("gern"===ie?re(e):se(e))));return t.length?`<section class="geschmacksGruppe"><h4>${n}</h4><div class="produkteWahl">${t.map(e=>`<div class="wahlFeld">${G(e)}<b>${R(e)}</b>${function(e){const n=R(e);return`<span class="noten">\n <button data-stimme="1" data-food="${e}" aria-label="${n} · Mag ich" aria-pressed="${re(e)}" title="Mag ich">${d("herz")}</button>\n <button data-stimme="-1" data-food="${e}" aria-label="${n} · Lieber nicht" aria-pressed="${se(e)}" title="Lieber nicht">${d("nein")}</button></span>`}(e)}</div>`).join("")}</div></section>`:""});l("#sortiment").innerHTML=i.join("")||'<p class="leerText">Hier ist noch nichts. <button class="leise" data-filter="alle">Alle Lebensmittel ansehen</button></p>'}function ke(){l("#woBinIch").textContent=ae||(ne?"Dein Tier ist "+U[ne]+". Änderungen bleiben in diesem Browser.":"Als Gast bleibt deine Auswahl bis zum Neuladen hier."),l("#wechsel span").textContent=ne?"Platz wechseln":"Platz wählen";const e=X.filter(e=>"string"==typeof ce(e));l("#basisPlatz").innerHTML=ne?`<div class="speicherLeiste">${Q(ne)}<span><b>${U[ne]}</b> Diesen Platz sehen alle an diesem Gerät.</span><button class="sekundaer" id="verlassen">Als Gast weiter</button></div>`:`<div class="speicherLeiste">\n <span class="tierTrio">${(e.length?e:X.slice(0,3)).map(Q).join("")}</span>\n <span>${e.length?"Hast du schon ein Tier?":"Willst du beim nächsten Mal weitermachen?"} <b>${e.length?"Öffne deinen Platz.":"Wähle ein Tier für dich."}</b></span>\n <button class="primaer" id="einrichten">${e.length?"Mein Tier wählen":"Auf diesem Gerät merken"}</button></div>`,ne?l("#verlassen").onclick=()=>he("",{tastes:{},stars:[]},null):l("#einrichten").onclick=()=>me(),l("#loeschZeile").innerHTML=ne?'<button class="leise" id="platzLoeschen">Platz '+U[ne]+" auf diesem Gerät löschen</button>":"",ne&&(l("#platzLoeschen").onclick=()=>{const e=ne,n=te;W("Platz "+U[e]+" löschen?","Nur die Vorlieben und Lieblingsboxen von "+U[e]+" auf diesem Gerät gehen verloren. Die anderen Plätze bleiben erhalten.","Platz löschen",()=>fe(e,n))})}function ge(){const e=ee.stars.map((e,n)=>{const t=e.items.filter(Boolean),i=[...t,e.drink].filter(se);return`<article class="liebling">\n   <button data-laden="${n}"><span class="miniFach">${t.slice(0,4).map(G).join("")}</span>\n   <span><b>${Ze(e)}</b><small>${t.map(R).join(" · ")}${e.drink?" · "+R(e.drink):""}</small>\n   ${i.length?"<em>Du hast inzwischen „Lieber nicht“ gewählt. Diese Zutaten lassen wir beim Öffnen weg.</em>":""}\n   <strong>Box öffnen ${d("pfeil")}</strong></span></button>\n   <button data-entfernen="${n}" aria-label="${Ze(e)} aus Lieblingsboxen entfernen">${d("weg")}</button></article>`});l("#schaetze").hidden=!ee.stars.length,l("#schaetze").innerHTML='<h3>Meine Lieblingsboxen</h3><div class="lieblingsListe">'+e.join("")+"</div>"}function we(){ue(),ke(),ge(),be()}l("#wechsel").onclick=()=>me(),l("#vorratSuche").oninput=be,l("#geschmack").addEventListener("click",e=>{const n=e.target.closest("button");if(!n)return;const{stimme:t,food:i,filter:a,laden:s,entfernen:r}=n.dataset;if(a)return ie=a,l("#vorratSuche").value="",be(),void w(l('[data-filter="'+a+'"]'));if(t){const e=n.getBoundingClientRect().top;pe(i,Number(t)),be(),ke(),ge();const a=l('[data-food="'+i+'"][data-stimme="'+t+'"]');return void(a?(window.scrollBy(0,a.getBoundingClientRect().top-e),w(a),z(a.querySelector("svg"))):w(l('[data-filter="'+ie+'"]')))}if(void 0!==s)return Ne(ee.stars[Number(s)],"Deine gemerkte Box ist da. Du kannst sie weiter verändern."),void Jn("box");if(void 0!==r){const e=ee.stars[Number(r)];W("Diese Box entfernen?",Ze(e)+" verschwindet aus deinen Lieblingsboxen.","Entfernen",()=>{ee.stars.splice(ee.stars.indexOf(e),1),de(),we(),Ue()})}});const ve=["brot","rolle","knaecke","toast","brezel","waffel"],ze=["hummus","kaese","ei","tofu","quark","avocado","falafel","mozzarella","kicher","bohne"],$e=["gurke","moehre","paprika","tomate","salat","radieschen","erbse","mais","bete"],xe=H("obst"),Be=[...xe,"nuss","kerne","sonne"],Se=[...Be,...$e,"avocado"],Ee={brot:[ve,ze,$e,Se],wrap:[["wrap"],ze,$e,Se],hafer:[["hafer"],["joghurt","soja","lakto"],["beeren",...xe.filter(e=>"beeren"!==e),"moehre"],Be],salat:[["nudel","reis","couscous","kartoffel"],["mozzarella","kicher","bohne","ei","linse","tofu","kaese","falafel","quark","joghurt"],["tomate",...$e.filter(e=>"tomate"!==e),"brokkoli","lauch"],[...$e,"lauch","sonne","kerne"]],dip:[["moehre","paprika","gurke","brezel","knaecke","waffel","brokkoli","kartoffel"],["hummus","quark","avocado","joghurt","kicher","bohne","linse"],[...$e,"lauch","brokkoli"],["knaecke",...$e,"falafel","rolle","waffel","brot","lauch"]],frei:[ve,ze,$e,Be]},Le=e=>Ee[e];let Me,Te="brot",Ae=null,ye=null,je="";const We=e=>"wrap"===e?"brot":e,De=()=>Me[We(Te)],Pe=(e,n=[])=>({...e,checked:new Set(n)});function Ke(e){return e.filter(Boolean)}function He(e){const n=Ke([...e.items,e.drink]);return n.some(e=>["hafer","joghurt","soja","lakto","kiwi","linse","bohne","kicher","erbse","mais","couscous","reis"].includes(e))&&n.push("loeffel"),(n.includes("nudel")||n.includes("kartoffel")||"salat"===e.mode)&&n.push("gabel"),n.some(e=>N.includes(e))&&n.push("kuehl"),n}function Ce(){const e=oe(C)[0]||null;Me={},Te=se("brot")&&0===le(ve).length?se("wrap")?se("hafer")?"frei":"hafer":"wrap":"brot";for(const n of["brot","hafer","salat","dip","frei"]){const t=[],i="brot"===n&&"wrap"===Te?Te:n,a=Le(i).map(e=>{const i="frei"===n?null:oe(e).find(e=>!t.includes(e))||null;return i&&t.push(i),i});Me[n]=Pe(q(a,i,e))}ye=null,je="",Ae=null,l("#liste").hidden=!0,qe()}function Fe(){Ae={current:Te,boxes:Object.fromEntries(Object.entries(Me).map(([e,n])=>[e,Pe(q(n.items,n.mode,n.drink),n.checked)]))},je="",ye=null}function Ne(e,n){Fe(),Te=e.mode;const t=e.items.map(e=>se(e)?null:e);for(;t.length<4;)t.push(null);const i=se(e.drink)?oe(C)[0]||null:e.drink;Me[We(Te)]=Pe(q(t,Te,i)),l("#liste").hidden=!0,je=n,qe()}function Oe(e){if(e===Te)return;Fe(),Te=e;const n=De();if("brot"===e||"wrap"===e){const t="wrap"===e?"wrap":oe(ve)[0],i=n.items.indexOf(t);i>0&&(n.items[i]=null),n.items[0]=t&&!se(t)?t:null,n.mode=e}ye=n.items[0],qe()}function Re(e){const t=Ke(e.items);return n.find(e=>!e.where.includes("kochen")&&t.length===e.ingredients.length&&t.every((n,t)=>n===e.ingredients[t]))||function(e){if(2!==e.length)return null;const n=An.find(n=>n.sets[0].includes(e[0])&&n.sets[1].includes(e[1]));return n?{title:Z(e[0])+" und "+Z(e[1]),steps:n.action(...e)}:null}(t)}function Ge(e){return i[e.mode]?.find(n=>n[0]===e.items.join(" "))}function Ze(e){const n=Re(e);if(n)return n.title;const t=Ge(e);if(t)return t[1];const[i,a]=e.items,s=a?" mit "+({beeren:"Erdbeeren",ei:"Ei",kicher:"Kichererbsen",nuss:"Nüssen",kerne:"Kürbiskernen"}[a]||Z(a)):"";if("hafer"===e.mode&&"hafer"===i)return"Müsli"+s;if(i&&"salat"===e.mode)return({reis:"Reissalat",nudel:"Nudelsalat",couscous:"Couscous-Salat",kartoffel:"Kartoffelsalat"}[i]||"Salat")+s;if(i&&"dip"===e.mode)return Z(i)+" zum Dippen";if("frei"!==e.mode&&i)return Z(i)+s;const r=Ke(e.items).map(Z);return r.length?r.length>2?r[0]+", "+r[1]+" & mehr":k(r):"Noch Platz für deine Ideen"}function Ie(e,n){const t=e?R(e):"drink"===n?"Getränk":"Zutat wählen";return`${e?G(e):d("plus")}<span class="caption">${t} ${e?d("tausch"):""}</span>`}function qe(){const e=De(),n=Ke(e.items),t=e.items.map((e,n)=>e?n+1:0);e.items.length=Math.max(4,...t);const a=l(".dose");for(;a.children.length>e.items.length;)a.lastElementChild.remove();e.items.forEach((e,n)=>{const t=a.children[n]||a.appendChild(document.createElement("button"));t.className=e?"slot":"slot offen",t.dataset.slot=n,t.setAttribute("aria-label",e?R(e)+" tauschen":"Fach "+(n+1)+" füllen"),t.setAttribute("aria-haspopup","dialog"),t.innerHTML=Ie(e,n)}),a.classList.toggle("mehrFaecher",e.items.length>4);const s=l(".trinken");s.innerHTML=Ie(e.drink,"drink"),s.setAttribute("aria-label",e.drink?R(e.drink)+" tauschen":"Getränk wählen"),s.setAttribute("aria-haspopup","dialog"),o("[data-start]").forEach(e=>{g(e,e.dataset.start===Te)}),l("#weitereZutat").hidden=n.length>=6,l("#rueck").hidden=!Ae,l("#andere").disabled=!le(F).length;const r=function(e){const n=Ke(e.items),t=e=>n.includes(e),i=ye&&[...n,e.drink].includes(ye)?ye:null,a=i||n.find(e=>O.includes(e))||n[0]||e.drink;let s=P[a]?.info||"Du kannst deine Box jederzeit ändern.";n.length||i||(s="Du entscheidest, wie viel du einpacken magst. Nicht jedes Fach muss voll sein.");const r=n.find(e=>["hummus","kicher","linse","bohne","kerne","hafer","tofu"].includes(e)),l=n.find(e=>["paprika","kiwi","beeren","mandarine"].includes(e));if(r&&l&&(!i||[r,l].includes(i))){const e={hummus:"im Hummus",kicher:"in Kichererbsen",linse:"in Linsen",bohne:"in Bohnen",kerne:"in Kürbiskernen",hafer:"im Hafer",tofu:"im Tofu"}[r];s="Ein gutes Team! Das Vitamin C aus "+R(l)+" hilft deinem Körper, das Eisen "+e+" aufzunehmen."}if(!n.length)return{fact:a,line:s};const o=e.items.indexOf(null),c=o<0&&n.length<6?n.length:o;function d(e,n,i){const r=oe(n).find(e=>!t(e));return!r||e<0?null:{line:s,fact:a,why:i,index:e,next:r}}let u=null;if(t("toast")||t("brezel")){const n=t("toast")?"toast":"brezel";u=d(e.items.indexOf(n),["brot","rolle","knaecke"],"toast"===n?"Vollkorn hat mehr Ballaststoffe und lässt sich genauso schnell belegen.":"Mal etwas mit mehr Ballaststoffen? Vollkorn passt genauso gut dazu.")}const h=n.some(e=>O.includes(e));return!u&&!h&&c>=0&&(u=d(c,"hafer"===e.mode?["joghurt","soja"]:["hummus","quark","kaese","ei","tofu"],"Magst du noch etwas mit Eiweiß dazu? Dein Körper braucht es zum Wachsen.")),u||!r||l||(u=d(c,"hafer"===e.mode?["beeren","kiwi","mandarine"]:["paprika","mandarine","beeren"],"Vitamin C hilft deinem Körper, pflanzliches Eisen aufzunehmen.")),u||n.some(e=>["bunt","obst"].includes(P[e].group))||(u=d(c,"hafer"===e.mode?xe:["gurke","paprika","apfel","birne"],"Etwas Frisches zum Knabbern passt dazu.")),u||n.some(e=>"basis"===P[e].group||"kartoffel"===e)||(u=d(c,["brot","knaecke","rolle"],"Noch Hunger? Vollkorn liefert Ballaststoffe und kann länger satt machen.")),u||"joghurt"!==i||(u=d(e.items.indexOf("joghurt"),["lakto"],"Verträgst du Milchzucker schlecht? Es gibt auch Joghurt ohne Laktose. Bei Milchallergie passt er nicht.")),u||"apfel"!==i||(u=d(e.items.indexOf("apfel"),["mandarine","kiwi"],"Lust auf anderes Obst? Probiere mal, was dir gut schmeckt und bekommt.")),u||"kaese"!==i||(u=d(e.items.indexOf("kaese"),["quark","hummus"],"Du magst es lieber cremig? Probiere einen Aufstrich.")),u||"hafer"!==e.mode||n.some(e=>["nuss","kerne"].includes(e))||(u=d(c,["kerne","nuss"],"Ein bisschen Knuspern passt zum cremigen Müsli.")),u||"gurke"!==i||(u=d(e.items.indexOf("gurke"),["paprika","moehre"],"Du magst es knackig? Versuch eine andere Farbe.")),u||{line:s,fact:a}}(e);if(l("#idee").innerHTML=`<h3>${Ze(e)}</h3><p class="anleitung">${function(e){const n=Re(e);if(n)return n.steps;const t=Ge(e);if(t)return t[2];const[i,a,s,r]=e.items;if(!e.items.some(Boolean))return"Tippe auf ein Plus. Fang mit etwas an, das du gerne isst.";if(!("frei"!==e.mode&&i&&a&&s&&r))return 1===Ke(e.items).length?"Du kannst ein weiteres Fach füllen oder es bei dieser Zutat belassen.":"Pack saftige und knusprige Zutaten getrennt ein. So bleibt alles knackig.";if("hafer"===i)return"Gib die Flocken in eine Schüssel. Rühre "+("lakto"===a?"laktosefreien Joghurt":R(a))+" hinein. "+("moehre"===s?"Nimm fein geraspelte Möhre. ":"")+"Gib die restlichen Zutaten kurz vor dem Essen dazu.";if("salat"===e.mode)return"Nimm fertig gekochte, gut gekühlte "+({reis:"Reiskörner",nudel:"Nudeln",kartoffel:"Kartoffeln",couscous:"Couscouskörner"}[i]||"Zutaten")+". Gib alles in kleinen Stücken in eine Dose und mische es erst vor dem Essen. Hülsenfrüchte immer fertig gegart nehmen.";if("dip"===e.mode)return(["bohne","kicher","linse"].includes(a)?"Spüle fertig gekochte "+R(a)+" ab. Zerdrücke sie mit etwas Wasser zu einer Creme.":"avocado"===a?"Löffle eine halbierte Avocado aus und zerdrücke das Fruchtfleisch.":"Fülle "+R(a)+" in ein kleines Döschen mit Deckel.")+" Packe die anderen Zutaten in mundgerechten Stücken getrennt ein und probiere, was du gern eintunkst.";const l="wrap"===i?"den Wrap":"rolle"===i?"das Brötchen":"toast"===i?"den Toast":"das Brot",o={hummus:"Bestreiche "+l+" mit Hummus.",kaese:"Belege "+l+" mit Käse.",ei:"Zerdrücke das hart gekochte Ei.",tofu:"Nimm dünne Scheiben verzehrfertigen Räuchertofu.",quark:"Verstreiche den Kräuterquark.",avocado:"Zerdrücke das Fruchtfleisch mit einer Gabel.",falafel:"Halbiere verzehrfertige Falafel.",mozzarella:"Zupfe Mozzarella in kleine Stücke.",bohne:"Zerdrücke fertig gekochte Bohnen.",kicher:"Zerdrücke fertig gekochte Kichererbsen."};if(["brezel","knaecke","waffel"].includes(i))return"Pack "+Z(i)+" und die anderen Zutaten in getrennte Fächer. So kannst du sie in der Pause frisch kombinieren.";const c={gurke:"Gurkenscheiben",moehre:"geraspelte Möhre",paprika:"Paprikastreifen",tomate:"Tomatenscheiben",salat:"Salatblätter",radieschen:"Radieschenscheiben",mais:"abgetropften Mais",erbse:"gekochte Erbsen",bete:"gekochte Rote Bete in Scheiben"}[s],d=o[a];return c&&d?("rolle"===i?"Lass das Brötchen aufschneiden. ":"")+d+" Leg "+c+" dazu."+("wrap"===i?" Rolle den Wrap fest ein.":"")+" Packe den Rest ins freie Fach.":"Pack die Zutaten getrennt ein oder lass dir beim Schneiden und Belegen helfen."}(e)}</p>\n  <div class="entdeckung">${d("tipp")}<p>${r.line}</p></div>\n  ${r.next?`<div class="wechselTipp"><p>${r.why}</p>\n   <button id="anregen" data-dazu="${r.next}">${G(r.next)}<span>${e.items[r.index]?Z(e.items[r.index])+" durch "+R(r.next)+" ersetzen":R(r.next)+" dazu"}</span>${d(e.items[r.index]?"tausch":"plus")}</button></div>`:""}`,r.next&&(l("#anregen").onclick=()=>{Xe(r.index,r.next);const e=l('[data-slot="'+r.index+'"]');w(e),Cn(e,l(".entdeckung"))}),ye){const n=e.drink===ye?"drink":e.items.indexOf(ye);z(l('[data-slot="'+n+'"] .art')),z(l(".entdeckung"),"auftakt")}Ue(),Ve(),function(){const e=i[Te]||[],n=l("#boxIdeen");l(".boxSammlung").hidden=!e.length;const t=e.map(([e,n])=>({items:e.split(" "),title:n})).filter(e=>e.items.every(e=>!se(e))).sort((e,n)=>n.items.filter(re).length-e.items.filter(re).length),a=De(),s={brot:"Brote und Brötchen",wrap:"Wraps",hafer:"Müslis",salat:"Salate",dip:"Snacks zum Dippen",frei:"Bunt gemischt"}[Te],r=t.length+(1===t.length?" Idee":" Ideen");l("#zeigeBoxen").hidden=!t.length,l("#zeigeBoxen").textContent=r+" ↓",l("#boxIdeenTitel").textContent=s+" · "+r,l(".boxSammlung>p").hidden=!t.length,n.innerHTML=t.map(({items:e,title:n},t)=>`<button class="speise" data-plan="${t}" aria-pressed="${e.join()===a.items.join()}">\n  <span class="kleineBox">${e.map(e=>`<span>${G(e)}</span>`).join("")}</span><b>${n}</b><span class="nurLesen">${e.map(R).join(", ")}</span></button>`).join("")||'<p>Mit deiner Auswahl passt gerade keine fertige Box. Oben kannst du selbst mischen oder <a href="#geschmack">deine Vorlieben ändern</a>.</p>',o("[data-plan]").forEach((e,n)=>e.onclick=()=>{a.items.join()!==t[n].items.join()&&Ne(q(t[n].items,Te,a.drink),"Du kannst alle Fächer verändern."),w(l(".dose button")),z(l(".dose"),"auftakt"),window.scrollTo(0,Math.max(0,window.scrollY+l(".boxBogen").getBoundingClientRect().top-f-8))});l("#boxKuehlen").textContent=a.items.some(e=>["reis","nudel","couscous","kartoffel","brokkoli"].includes(e))?"Nur fertig gegarte Zutaten einpacken. Nach dem Kochen rasch abkühlen, sofort in den Kühlschrank stellen und mit Kühlakkus mitnehmen.":"Packe leicht verderbliche Zutaten und geschnittenes Obst oder Gemüse in eine Kühltasche mit Kühlakkus."}()}function Ve(){const e=De(),n=He(e),t=l("#liste");l("#packen").setAttribute("aria-expanded",String(!t.hidden)),l("#packen span").textContent=t.hidden?"Packliste":"Schließen";const i={gabel:"Gabel",loeffel:"Löffel",kuehl:"Kühltasche und Kühlakkus"};for(const t of e.checked)n.includes(t)||e.checked.delete(t);t.innerHTML=`<h3>Packliste</h3>${n.map(n=>`<label><input type="checkbox" value="${n}" ${e.checked.has(n)?"checked":""}>${i[n]||P[n].pack||R(n)}</label>`).join("")}<p class="fertig" role="status"></p><button id="druckBox" class="leise">Packliste drucken</button>`,l("#druckBox").onclick=()=>{document.body.classList.add("boxdruck"),window.print()},Je()}function Je(){const e=De().items.some(Boolean),n=e&&De().checked.size===He(De()).length;l(".fertig").textContent=n?"Alles dabei. Lass es dir schmecken!":e?"":"Wähle zuerst etwas für deine Box.",n&&z(l(".fertig"))}function Ye(){return ee.stars.findIndex(e=>V(e)===V(De()))}function Ue(){const e=-1!==Ye();l("#box .seitenkopf a").hidden=!ee.stars.length;const n=l("#merken");g(n,e),n.disabled=!De().items.some(Boolean),l("#merken span").textContent=e?"Gemerkt":"Box merken";const t=l("#merkHinweis");if(t.textContent=je,e){t.textContent=ne?"Bei "+U[ne]+" auf diesem Gerät gespeichert. ":"Als Gast bis zum Neuladen gemerkt. ";const e=document.createElement("a");e.href="#geschmack",e.textContent=ne?"Meine Boxen":"Auf dem Gerät speichern",ne||(e.setAttribute("aria-haspopup","dialog"),e.onclick=e=>{e.preventDefault(),me("save")}),t.append(e)}}function Xe(e,n){const t=De();if(!(se(n)||n&&t.items.includes(n))){if(Fe(),"drink"===e)t.drink=n;else{const i=Le(Te)[e];n&&e<4&&"frei"!==Te&&!i.includes(n)&&(Te="frei",Me.frei=Pe(q(t.items,"frei",t.drink),t.checked)),De().items[e]=n}ye=n,qe(),S("pop")}}function Qe(e,n=!1){const t=De(),i="drink"===e,a=!i&&(e>=4||"frei"===Te),s=i?t.drink:t.items[e],r=0===e&&["brot","wrap","hafer"].includes(Te),c=i?C:r?["brot","wrap","hafer",...ve.slice(1)]:Le(Te)[e]||[],u=!i&&(n||a),h=i?"Was möchtest du trinken?":u?"Wähle eine Zutat":0!==e||r?["Brot, Wrap oder Müsli?","Was passt dazu?","Was kommt dazu?","Was magst du noch?"][e]:"Womit willst du anfangen?",m=e=>(e=>oe(e).filter(e=>e===s||!t.items.includes(e)))(e).map(e=>`<button data-wahl="${e}" aria-pressed="${s===e}" data-sound="pop">${G(e)}<span>${r&&!u&&"hafer"===e?"Müsli":R(e)}</span>${re(e)?d("herz"):""}</button>`).join(""),f=u?Object.entries(D).filter(([e])=>"getraenk"!==e).map(([e,n])=>{const t=m(H(e));return t?`<h4>${n}</h4><div class="kacheln">${t}</div>`:""}).join(""):m(c),p=`<div class="aktionen">${u||i?"":'<button class="leise" id="mehrWahl">Alle Zutaten zeigen</button>'}${s?'<button class="leise" id="entnehmen">'+(i?"Getränk weglassen":"Fach leeren")+"</button>":""}</div>`;y(h,`${u?'<p class="klein">Tippe auf ein Bild, um es einzupacken.</p><label class="suche"><span class="nurLesen">Zutat suchen</span><input id="zutatenSuche" type="search" placeholder="Zutat suchen" autocomplete="off" spellcheck="false"></label><p id="keinFund" class="klein" role="status" hidden>Hier passt gerade nichts. Such nach einer anderen Zutat.</p>':""}\n ${u&&s?p:""}\n <div id="alternativen" class="${u?"gruppenWahl":"kacheln"}">${f||'<p class="leerText">Hier ist gerade keine passende Zutat übrig.</p>'}</div>\n ${u?"":p}\n ${K.some(se)?'<p class="klein">Deine Auswahl gilt. <a href="#geschmack">Vorlieben ändern</a></p>':""}`,u?"gross":"zutatenDialog",()=>l('#box [data-slot="'+e+'"]')||l("#weitereZutat")),function(){const e=l("#zutatenSuche");e&&(e.oninput=()=>{let n=0;for(const t of o("#alternativen .kacheln")){let i=0;for(const n of t.querySelectorAll("button"))n.hidden=!Y(n.dataset.wahl,e.value),n.hidden||i++;t.hidden=t.previousElementSibling.hidden=!i,n+=i}l("#keinFund").hidden=n>0})}();const b=l("#mehrWahl"),k=l("#entnehmen");b&&(b.onclick=()=>Qe(e,!0)),k&&(k.onclick=()=>{Xe(e,null),j()}),o("[data-wahl]").forEach(n=>n.onclick=()=>{const t=n.dataset.wahl;if(r&&!u&&t!==s&&["wrap","hafer"].includes(t))Oe(t);else if(r&&!u&&t!==s&&"brot"!==Te){Oe("brot");const e=De().items.indexOf(t);e>0&&(De().items[e]=null),De().items[0]=t,ye=t,qe()}else t!==s&&Xe(e,t);j(),t!==s&&matchMedia("(max-width:750px)").matches&&Cn(l('[data-slot="'+e+'"]'),l(".entdeckung"))})}l("#liste").addEventListener("change",e=>{const n=e.target,t=De().checked;n.checked?t.add(n.value):t.delete(n.value),Je(),S("fold")}),l("#packen").onclick=()=>{const e=l("#liste");e.hidden=!e.hidden,Ve(),e.hidden||Cn(l("#packen"),e)},l("#merken").onclick=()=>{const e=Ye(),n=De();-1!==e?(ee.stars.splice(e,1),je="Aus deinen Lieblingsboxen entfernt."):n.items.some(Boolean)&&(ee.stars.unshift(q(n.items,n.mode,n.drink)),z(l("#merken .icon")),S("bud")),de(),ue(),Ue()},l(".pause").addEventListener("click",e=>{const n=e.target.closest("[data-slot]");n&&Qe("drink"===n.dataset.slot?"drink":Number(n.dataset.slot))}),o("[data-start]").forEach(e=>e.onclick=()=>Oe(e.dataset.start)),l("#weitereZutat").onclick=()=>{const e=De().items,n=e.indexOf(null);Qe(n>=0?n:e.length,!0)},l("#rueck").onclick=()=>{Ae&&(Te=Ae.current,Me=Ae.boxes,Ae=null,ye=null,je="Letzte Änderung zurückgenommen.",qe(),w(l("#andere")))},l("#leer").onclick=()=>Ne(q([null,null,null,null],"frei",De().drink),"Fülle die Fächer nach Lust und Laune."),l("#andere").onclick=()=>{const e=De();Fe();const n=[],t=Te,i=Le(t).map((i,a)=>{const s=oe(b(i)).filter(e=>!n.includes(e)),r=0===a&&["brot","wrap","hafer"].includes(t)&&e.items[a]?e.items[a]:s.find(n=>n!==e.items[a])||s[0]||null;return n.push(r),r});i.some(Boolean)||(Te="frei",i[0]=oe(b(F))[0]||null),i.every((n,t)=>n===e.items[t])&&4===e.items.length&&(je="Mehr Auswahl findest du mit „Extra dazu“ oder einer anderen Box.");const a=Pe(q(i,Te,e.drink),e.checked);Me[We(Te)]=a,qe(),z(l(".dose"),"auftakt")},l("#zeigeBoxen").onclick=()=>{const e=l("#boxIdeenTitel");w(e),window.scrollTo(0,Math.max(0,window.scrollY+e.getBoundingClientRect().top-f-16))};const _e={hunger:["#ideenTafel","[data-karte]","#mahlzeit"],reise:["#reiseTafel","[data-land]","#station"]};function en(e){const[n,t,i]=_e[e],a=l(n),s=l(i);if(!s||s.hidden||!a)return;const r=[...a.querySelectorAll(t)],o=r.findIndex(e=>e.matches('[aria-expanded="true"],[aria-pressed="true"]'));if(-1===o)return;const c=Math.max(1,parseInt(getComputedStyle(a).getPropertyValue("--spalten"),10)||1),d=Math.min(r.length,Math.ceil((o+1)/c)*c)-1;r[d].nextElementSibling!==s&&r[d].after(s)}function nn(e,n,t,i=!1){const a=l(_e[e][2]);if(a.hidden=!1,en(e),!document.documentElement.classList.contains("aktiv")||!n.offsetWidth)return;const s=n.getBoundingClientRect().top-t;Math.abs(s)>1&&window.scrollBy(0,s);const r=n.getBoundingClientRect().top-f-10,o=a.getBoundingClientRect(),c=o.bottom-(innerHeight-p-12);(r<0||c>0)&&window.scrollBy(0,r<0?r:Math.min(c,Math.max(r,o.top-f-12-(innerHeight<600?0:56)))),i&&w(a.querySelector("h3")),z(a,"auftakt")}if("ResizeObserver"in window){const e=new ResizeObserver(()=>{for(const e of Object.keys(_e))en(e)});for(const[n]of Object.values(_e))e.observe(l(n))}else window.addEventListener("resize",()=>{for(const e of Object.keys(_e))en(e)});const tn={gleich:"Jetzt gleich",selbst:"Selber machen",kochen:"Mit Erwachsenen",schule:"Schule",sport:"Nach dem Sport",weg:"Unterwegs"},an={gleich:"Ohne Kochen in ein bis drei Minuten. Was ist bei dir zu Hause da?",selbst:"Ohne Herd. Was gekocht sein muss, nimmst du fertig und gut gekühlt. Frag beim Schneiden um Hilfe.",kochen:"Ihr kocht zusammen. Ein Erwachsener kümmert sich um Ofen, Herd und heißes Wasser.",schule:"Nimm deine Trinkflasche mit. Packe die Box kühl ein und beachte eure Klassenregeln.",sport:"Trink erst einmal Wasser. Hast du Hunger? Brot oder Hafer liefern Energie, Joghurt oder Bohnen Eiweiß.",weg:"Pack Obst am Stück ein. Eine wiederbefüllbare Flasche und eine Dose passen gut in den Rucksack."};let sn="gleich",rn=null;function ln(e){const t=e=>e.ingredients.filter(re).length;return n.filter(n=>(!e||n.where.includes(e))&&n.ingredients.every(e=>!se(e))).sort((e,n)=>t(n)-t(e))}function on(){rn=null,function(){const e=ln(sn),n=l("#mahlzeit"),t=l("#ideenTafel");l("#situation").textContent=tn[sn]+" · "+e.length+(1===e.length?" Idee":" Ideen");const i=F.filter(se),a=F.filter(re),s=l("#deineWahl");if(s.hidden=!i.length&&!a.length,s.textContent=(i.length?i.length<=2?"Ohne "+k(i.map(R)):i.length+" Zutaten weggelassen":"Deine Lieblinge zuerst")+" · Ändern",l("#ausVorrat").hidden=!ln().length,l("#naechste").hidden=e.length<2,l("#kuechenTipp").textContent=an[sn],o("[data-lust]").forEach(e=>g(e,sn===e.dataset.lust)),n.hidden=!0,t.replaceChildren(n),!e.length){n.hidden=!1;const e=Object.keys(tn).find(e=>ln(e).length),t=le(F);return n.innerHTML=`<h3>Was magst du gerade?</h3><p>Für „${tn[sn]}“ ist gerade keine fertige Idee ohne deine abgewählten Zutaten dabei.</p>\n   <div class="aktionen">${e?`<button class="primaer" id="anderswo">${tn[e]} ausprobieren</button>`:t.length?'<button class="primaer" id="bauDir">Selbst zusammenstellen</button>':""}\n   <a class="sekundaer" href="#geschmack">Vorlieben ändern</a></div>`,e&&(l("#anderswo").onclick=()=>un(e)),void(l("#bauDir")&&(l("#bauDir").onclick=()=>{Ne(q([null,null,null,null],"frei",oe(C)[0]||null),""),Jn("box")}))}n.textContent="",t.insertAdjacentHTML("afterbegin",e.map(({pic:e,title:n,ingredients:t,minutes:i},a)=>`<button class="speise" data-karte="${a}" aria-expanded="false" aria-controls="mahlzeit">\n  ${u(e)}<b>${n}</b><small>${d("zeit")} ${i} Min. ${t.some(re)?d("herz")+'<span class="nurLesen">mit Liebling</span>':""}</small>\n </button>`).join("")),o("[data-karte]").forEach((n,t)=>n.onclick=n=>{rn===e[t]?cn():dn(e[t],0===n.detail)})}()}function cn(){const e=l("[data-karte][aria-expanded=true]");rn=null,l("#mahlzeit").hidden=!0,e&&(e.setAttribute("aria-expanded","false"),w(e),Cn(e,e))}function dn(e,n=!1){const t=ln(sn).indexOf(e),i=l('[data-karte="'+t+'"]');if(!i)return;const a=i.getBoundingClientRect().top;rn=e,o("[data-karte]").forEach(e=>e.setAttribute("aria-expanded",String(e===i)));const s=l("#mahlzeit"),{ingredients:r,title:c,steps:u,tip:h,minutes:m,mode:f}=e,p="kochen"===sn;s.innerHTML=`<div class="tellerTitel"><h3 tabindex="-1">${c}</h3><button class="ausblenden" aria-label="Anleitung schließen">${d("weg")}</button></div>\n  <div class="tellerInhalt"><div><p class="lehrsatz">Tippe auf eine Zutat, um sie dir zu merken oder auszuschließen.</p>\n  <div class="zutatenBilder">${r.map(e=>`<button data-kost="${e}" aria-haspopup="dialog" aria-label="${R(e)} · Mag ich oder lieber nicht">${G(e)}<span>${R(e)}${re(e)?d("herz"):""}</span></button>`).join("")}</div>\n  </div><div><p class="schritte">${u}</p><p class="idee">${h}</p></div></div>\n  <div class="weiterKochen">${p?"":`<button class="primaer" id="mitnehmen">${d("dose")} In die Pausenbox</button>`}<p>${d(p?"zeit":"kalt")} Etwa ${m} Min. · ${p?an.kochen:function(e){return e.some(e=>["reis","nudel","couscous","kartoffel","brokkoli"].includes(e))?"Fertig gekocht? Lasst die Zutaten rasch abkühlen, stellt sie gleich in den Kühlschrank und nehmt sie mit Kühlakkus mit. Die Zeit gilt für schon gekühlte Zutaten.":e.some(e=>N.includes(e))?"Zum Mitnehmen kühl halten. Pack eine Kühltasche mit Kühlakkus ein.":"Packe geschnittenes Obst und Gemüse zum Mitnehmen kühl ein."}(r)}</p></div>`,l(".ausblenden").onclick=cn,o("[data-kost]").forEach(n=>n.onclick=()=>{const t=n.dataset.kost;y(R(t),`<div class="einzelBild">${G(t)}<p>${P[t].info}</p></div>\n   <div class="aktionen einstufen"><button data-note="1" class="sekundaer">${d("herz")} ${re(t)?"Herz entfernen":"Mag ich"}</button>\n   <button data-note="-1" class="sekundaer">${d("nein")} Lieber nicht</button></div>\n   <p class="klein">Mit „Lieber nicht“ lassen wir diese Zutat bei neuen Ideen und in deiner offenen Box weg. ${ne?"Das merkt sich Platz "+U[ne]+".":"Das gilt bis zum Neuladen."}</p>`),o("[data-note]").forEach(n=>n.onclick=()=>{const i="-1"===n.dataset.note;if(j(),pe(t,Number(n.dataset.note)),i){const e=l("[data-karte]")||l("#mahlzeit button")||l("#mahlzeit a");w(e),Cn(e,e)}else dn(e),w(l('[data-kost="'+t+'"]'));v(i?"Weitere Ideen ohne "+R(t)+".":re(t)?R(t)+" gehört zu deinen Lieblingen.":"Herz entfernt.")})}),p||(l("#mitnehmen").onclick=()=>{const e=oe(C)[0]||null;Ne(q(r,f,e),"Aus „"+tn[sn]+"“ übernommen."),Jn("box")}),nn("hunger",i,a,n)}function un(e){sn=e,on(),z(l("#ideenTafel"),"auftakt")}o("[data-lust]").forEach(e=>e.onclick=()=>un(e.dataset.lust)),l("#naechste").onclick=()=>{const e=b(ln(sn)).find(e=>e!==rn);e&&dn(e,!0)},l("#ausVorrat").onclick=()=>function(){const e=ln(),n=oe([...new Set(e.flatMap(e=>e.ingredients))]),t="Was kannst du damit machen?",i=e=>e.where.includes(sn)?sn:e.where[0];function a(){y("Was hast du da?",`<div class="aktionen wahlFilter"><span>Tippe auf eine Zutat.</span><button class="leise" id="zurListe">Alle Ideen</button></div>\n   <div class="kacheln material">${n.map(e=>`<button data-vorrat="${e}">${G(e)}<span>${R(e)}</span></button>`).join("")}</div>`,"gross"),l("#zurListe").onclick=()=>s(),o("[data-vorrat]").forEach(e=>e.onclick=()=>s(e.dataset.vorrat)),w(l("#zurListe"))}function s(n=""){const r=n?"Mit "+R(n):"Was hast du da?";y(t,`<div class="aktionen wahlFilter"><button id="suchenMit" class="sekundaer">${n?G(n):d("suche")} ${r}</button>\n   ${n?'<button class="leise" id="alleIdeen">Alle Ideen</button>':""}</div>\n   <div class="alleIdeen">${e.map((e,t)=>n&&!e.ingredients.includes(n)?"":`<button data-idee="${t}" ${e===rn?'aria-current="true"':""}>\n   <span><b>${e.title}</b><small>${tn[i(e)]+" · "}${e.minutes} Min. · ${k(e.ingredients.map(Z))}</small></span><span class="bilderReihe">${e.ingredients.map(G).join("")}</span>${d("pfeil")}</button>`).join("")}</div>`,"gross"),l("#suchenMit").onclick=a,l("#alleIdeen")&&(l("#alleIdeen").onclick=()=>s()),o("[data-idee]").forEach(n=>n.onclick=()=>{const t=e[Number(n.dataset.idee)];sn=i(t),j(),on(),dn(t,!0)}),n&&w(l("#suchenMit"))}a()}();const hn={};function mn(e,n){e.innerHTML=n,z(e,"auftakt")}function fn(e){return`<button class="primaer" data-weiter>${e} ${d("pfeil")}</button>`}function pn(e){if(S("bud"),h.matches||!e.animate)return;const n=e.getBoundingClientRect(),t=["#ffba29","#00a78d","#db6475","#6f77d4"];for(let e=0;e<10;e++){const i=document.createElement("span"),a=2*Math.PI*e/10;i.setAttribute("aria-hidden","true"),i.className="konfetti",i.style.cssText="left:"+(n.left+n.width/2)+"px;top:"+(n.top+n.height/2)+"px;background:"+t[e%4],document.body.append(i);const s=62*Math.cos(a),r=52*Math.sin(a),l=i.animate([{transform:"scale(.1)"},{transform:`translate(${s}px,${r}px) rotate(70deg)`,opacity:1,offset:.55},{transform:`translate(${1.35*s}px,${r+35}px) rotate(170deg)`,opacity:0}],{duration:570+18*e,easing:"ease-out"});l.onfinish=l.oncancel=()=>i.remove()}}function bn(e,n,t){e.innerHTML=d("punkt")+(t?`${n} von ${t} Sternen`:1===n?"1 Stern":n+" Sterne"),n&&z(e.querySelector("svg"))}let kn=[],gn=[];function wn(e,n){l("#runde").textContent=`Runde ${e} von ${n}`,l("#ernteLeiste").innerHTML=Array.from({length:n},(n,t)=>`<span class="${t<gn.length?"voll":t===e-1?"dran":""}">${d("punkt")}</span>`).join(""),bn(l("#ernteStand"),gn.length)}function vn(){gn=[],l("#korb").innerHTML="<b>Dein Erntekorb</b>",kn=b(Object.entries(s).flatMap(([e,n])=>b(n).slice(0,2).map(([n,t,i])=>({id:n,spot:e,fact:t,help:i})))),zn()}function zn(){const e=kn.shift(),{id:n,fact:t,spot:i,help:a}=e,s=gn.length+1,r=s+kn.length;wn(s,r);const c=l("#gartenAntwort");l("#beetFrage").innerHTML=`${G(n)}<div><b>${R(n)}</b><p>Wo erntest du den Teil, den wir essen?</p></div>`,c.textContent=1===s?"Tippe auf den richtigen Ort. Auch mit Tipp gibt’s einen Stern.":"Wo kannst du diesmal ernten?";const d=o("[data-ort]");let u=!1;d.forEach((e,o)=>{e.querySelector(".art")?.remove(),e.removeAttribute("aria-disabled"),e.classList.remove("gefunden"),o||(e.dataset.erste=""),e.dataset.sound="local",e.onclick=()=>{if(u)return;if(e.dataset.ort!==i)return S("fold"),mn(c,`<p><b>Kleiner Tipp</b> · ${a} Versuch es noch einmal.</p>`),void Cn(l(".gartenStand"),c);u=!0,d.forEach(e=>e.setAttribute("aria-disabled","true")),e.classList.add("gefunden"),e.insertAdjacentHTML("beforeend",G(n)),gn.push(n),wn(s,r),l("#korb").insertAdjacentHTML("beforeend",`<span role="img" aria-label="${R(n)}">${G(n)}</span>`);const o=kn.length>0;mn(c,`<p><b>${o?"Ein Stern für dich!":"Alle "+r+" Sterne gesammelt!"}</b> ${t}</p>${fn(o?"Weiter ernten":"Neue Ernte")}`);const h=c.querySelector("button");var m;m=o?zn:vn,h.onclick=()=>{m(),w(l(".spiel:not([hidden]) [data-erste]")),Cn(l(".gartenStand"),l("#gartenAntwort"))},w(h),pn(e),Cn(l(".gartenStand"),c)}})}hn.garten=vn;let $n=1,xn=0,Bn=3;function Sn(){Cn(l(".paarOptionen"),l("#karten"))}function En(e=!1){l("#zug").textContent=e?2===$n?"Zusammen geschafft!":"Alle Paare gefunden!":1===$n?"Jedes Paar bringt einen Stern.":"Ihr sammelt zusammen. Person "+(xn+1)+" ist dran."}function Ln(){const e=b(r).slice(0,Math.floor(Bn*Bn/2)),n=b([...e,...e]),t=Bn%2==1;t&&n.splice(e.length,0,null);const i=l("#karten"),a=l("#paarAntwort");let s=[],o=0,c=0;function u(){bn(l("#paarStand"),o,e.length),l("#zuege").textContent=1===c?"1 Zug":c+" Züge",En(o===e.length)}function h(e,t){const a=i.children[e],s=n[e][0];a.classList.toggle("umgedreht",!t&&a.classList.contains("gedreht")),a.classList.toggle("gedreht",t),a.setAttribute("aria-label","Feld "+(e+1)+" · "+(t?R(s):"verdeckt")),a.setAttribute("aria-pressed",String(t)),a.innerHTML=`<span class="kartenInhalt" aria-hidden="true"><span class="rueckseite">${d("apfel")}</span><span class="motiv">${t?G(s):""}</span></span>`}function m(){s.forEach(e=>h(e,!1)),s=[],xn=1-xn,En(),a.textContent="Weiter geht’s. Finde zwei gleiche Bilder."}xn=0,u(),i.replaceChildren(),i.style.setProperty("--breite",Bn),i.setAttribute("aria-label",`${Bn} mal ${Bn} Felder, ${e.length} Paare`),a.textContent="Tippe auf zwei Karten und finde gleiche Bilder."+(t?" Die Mitte bleibt frei.":""),n.forEach((t,r)=>{if(!t)return void i.insertAdjacentHTML("beforeend",`<span role="img" aria-label="Freies Feld in der Mitte" class="freiStern">${d("punkt")}</span>`);const[l,f]=t,p=document.createElement("button");p.type="button",p.dataset.sound="local",i.append(p),h(r,!1),p.onclick=()=>{if(!p.hasAttribute("aria-disabled")&&(2===s.length&&m(),!s.includes(r))){if(h(r,!0),s.push(r),1===s.length)return S("pop"),void(a.textContent=R(l)+"! Wo ist das zweite Bild?");if(c++,l!==n[s[0]][0])S("fold"),mn(a,`<p>${R(n[s[0]][0])} und ${R(l)}. Merk dir die Plätze!</p><button class="sekundaer">Wieder umdrehen</button>`),a.querySelector("button").onclick=()=>{m(),w(i.children[r]),Cn(i,a)};else{s.forEach(e=>{const n=i.children[e];n.classList.add("paar"),n.setAttribute("aria-disabled","true"),n.tabIndex=-1,n.setAttribute("aria-label",R(l)+" · Paar gefunden")}),s=[],o++,xn=1-xn,pn(p);const n=o===e.length;if(mn(a,`<p><b>${n?"Alle "+o+" Sterne gesammelt!":R(l)+"!"}</b> ${f||""}</p>${n?fn("Noch eine Runde"):""}`),n){const e=a.querySelector("button");e.onclick=()=>{Ln(),w(i.querySelector("button")),Sn()},w(e)}}u(),Cn(i,a)}}})}o("[data-groesse]").forEach(e=>e.onclick=()=>{const n=Number(e.dataset.groesse);n!==Bn&&(Bn=n,o("[data-groesse]").forEach(n=>g(n,n===e)),Ln(),Sn())}),o("[data-personen]").forEach(e=>e.onclick=()=>{$n=Number(e.dataset.personen),o("[data-personen]").forEach(n=>g(n,e===n)),En(!l("#karten button:not([aria-disabled])"))}),hn.paare=Ln;const Mn=new Set;function Tn(e,n=!1){!Object.hasOwn(hn,e)||!n&&Mn.has(e)||("garten"!==e&&"paare"!==e||l("#spielbilder")||document.body.insertAdjacentHTML("beforeend",`<span class="nurLesen" id="spielbilder" aria-hidden="true">${[0,16,41,66].map(u).join("")}</span>`),hn[e](),Mn.add(e))}o("[data-neu]").forEach(e=>e.onclick=()=>{Tn(e.dataset.neu,!0),"paare"===e.dataset.neu&&Sn()});const An=[{name:"Knacken & dippen",labels:["Was knackt?","Welcher Dip?"],sets:[["gurke","moehre","paprika","radieschen","salat"],["hummus","quark","avocado"]],lead:"Gemüse zum Dippen",play:"Wie klingt der erste Biss? Probiert das Gemüse einmal mit und einmal ohne Dip.",action:(e,n)=>"Wasch das Gemüse. Lass dir beim Schneiden helfen. "+("avocado"===n?"Zerdrück das reife Fruchtfleisch mit einer Gabel.":"Fülle den Dip in ein kleines Döschen.")+" Beim Eintunken kannst du die Menge selbst bestimmen."},{name:"Fruchtig & knusprig",labels:["Welche Frucht?","Was knuspert?"],sets:[["apfel","birne","banane","beeren","himbeere"],["kerne","nuss","knaecke"]],lead:"Fruchtiger Knabberspaß",play:"Schmeckt zuerst die Frucht alleine, dann mit etwas Knusprigem. Was hat sich verändert?",action:(e,n)=>("banane"===e?"Schäle die Banane erst in der Pause.":"Wasch das Obst und tupf es trocken.")+" "+("knaecke"===n?"Brich das Knäcke in Stücke.":"Pack "+("kerne"===n?"die Kürbiskerne":"die Nüsse")+" getrennt ein.")+" Probier beides zusammen."},{name:"Eisen & Vitamin C",labels:["Was liefert Eisen?","Wo steckt Vitamin C drin?"],sets:[["hummus","kicher","kerne","linse"],["paprika","mandarine","kiwi","beeren"]],lead:"Zwei, die sich helfen",play:"Vitamin C hilft deinem Körper, Eisen aus Pflanzen aufzunehmen. Die beiden dürfen auch in getrennten Fächern liegen.",action:(e,n)=>("hummus"===e?"Fülle Hummus in eine kleine Dose.":"kerne"===e?"Fülle die Kürbiskerne in ein Fach.":"Nimm nur fertig gekochte "+Z(e)+" und lass sie abtropfen.")+" "+{paprika:"Dazu passen gewaschene Paprikastreifen.",mandarine:"Schäle die Mandarine erst beim Essen.",kiwi:"Lass dir die Kiwi halbieren und löffle sie als Nachtisch aus.",beeren:"Wasch die Erdbeeren und nimm sie als Nachtisch mit."}[n]}];let yn=0,jn=[null,null];const Wn=e=>An[e].sets.map(e=>oe(e)),Dn=e=>Wn(e).every(e=>e.length>0);function Pn(){yn=An.findIndex((e,n)=>Dn(n)),jn=[null,null],Mn.delete("zusammen")}function Kn(){const[e,n]=jn,t=l("#duoErgebnis");if(!e||!n)return void(t.innerHTML=e||n?`<span><b>${Z(e||n)}</b> ist dabei. Wähle noch eine Zutat im anderen Feld.</span>`:"Tippe auf zwei Bilder.");const i=An[yn],a=0===yn&&"hummus"===n&&"paprika"===e?"Die Paprika liefert Vitamin C. Das hilft dem Körper, Eisen aus den Kichererbsen aufzunehmen.":i.play;mn(t,`<div><h3>${Z(e)} und ${Z(n)}</h3><p>${i.action(e,n)}</p><p class="spielFrage">${a}</p></div>\n <button id="duoBox" class="primaer">${d("dose")} In die Pausenbox</button>`),l("#duoBox").onclick=()=>{Ne(q([e,n,null,null],"frei",oe(C)[0]||null),"Deine beiden Zutaten aus dem Spiel sind da."),Jn("box")}}function Hn(){const e=l("#duoThemen"),n=l("#duoFelder"),t=l("#duoErgebnis");if(e.innerHTML=An.map((e,n)=>Dn(n)?`<button data-runde="${n}" aria-pressed="${n===yn}">${e.name}</button>`:"").join(""),e.hidden=e.children.length<2,n.hidden=yn<0,yn<0)return n.replaceChildren(),void(t.innerHTML='<p>Zu deiner Auswahl passt gerade kein Zutatenpaar. Schau bei <a href="#geschmack">Mein Platz</a> nach oder wähle ein <a href="#spiele">anderes Spiel</a>.</p>');o("[data-runde]").forEach(e=>e.onclick=()=>{const n=Number(e.dataset.runde);yn!==n&&(yn=n,jn=[null,null],Hn(),w(l('[data-runde="'+yn+'"]')))}),n.innerHTML=Wn(yn).map((e,n)=>`<div class="duoGruppe ${n?"gelb":"gruen"}">\n <h3 id="satz${n}">${An[yn].labels[n]}</h3>\n <div role="group" aria-labelledby="satz${n}" class="kacheln">${e.map(e=>`<button data-zwei="${n}" data-teil="${e}" aria-pressed="false">${G(e)}<span>${R(e)}</span></button>`).join("")}</div>\n </div>`).join(""),o("[data-zwei]").forEach(e=>e.onclick=()=>{const i=Number(e.dataset.zwei);jn[i]!==e.dataset.teil&&(jn[i]=e.dataset.teil,o('[data-zwei="'+i+'"]').forEach(n=>g(n,e===n)),Kn(),jn.every(Boolean)?(pn(e),Cn(n.lastElementChild,t)):Cn(e,n))}),Kn()}function Cn(e,n){const t=innerHeight-p-12,i=f+12,a=e.getBoundingClientRect(),s=n.getBoundingClientRect(),r=Math.min(a.top-i,s.bottom-t);r>0?window.scrollBy(0,r):a.top<i&&window.scrollBy(0,a.top-i)}hn.zusammen=()=>{yn>=0&&!Dn(yn)&&(yn=-1),yn<0&&(yn=An.findIndex((e,n)=>Dn(n))),jn=[null,null],Hn()};const Fn=o("[data-sosse]");Fn.forEach(e=>e.onclick=()=>{Fn.forEach(n=>{n.setAttribute("aria-pressed",String(n===e)),document.getElementById(n.getAttribute("aria-controls")).hidden=n!==e}),Cn(e,l("#varianten"))}),o("[data-gruppe]").forEach(e=>{const n=e.dataset.gruppe,t=window.FoodieIdeen?.atlas?.[n];if(!t)return void(l(".erkunden").hidden=!0);const{selection:i,sections:a}=t,s=a.flatMap(e=>e.items),r=e.querySelector("h3").textContent,c=e.querySelector(".zumProbieren"),h=[...e.querySelectorAll(".produkte li")].map((e,n)=>{const t=document.createElement("button"),a=s.find(e=>e.pic===i[n]);return t.type="button",t.setAttribute("aria-controls",c.id),t.dataset.wusstest=a.fact,g(t,!1),t.append(...e.childNodes),e.append(t),t.onclick=()=>{const e="true"!==t.getAttribute("aria-pressed");h.forEach(n=>g(n,e&&n===t)),c.innerHTML=e?a.fact+(a.tip?` <span>${a.tip}</span>`:""):"",e&&(z(t.querySelector(".art")),Cn(t,c))},t}),m=document.createElement("button");m.className="alleSorten",m.dataset.katalog=n,m.setAttribute("aria-haspopup","dialog"),m.innerHTML=`<span>Alle zeigen<span class="nurLesen"> · ${r}</span></span><small>${s.length} Beispiele</small>${d("pfeil")}`,e.append(m),m.onclick=()=>function(e,{sections:n,selection:t},i){y(e,`<label class="suche">${d("suche")}<input id="sortenSuche" type="search" aria-label="In dieser Gruppe suchen" placeholder="Suchen, z. B. süß" autocomplete="off" spellcheck="false"></label>\n  <div class="sortenStand"><p id="treffer" role="status"></p><button class="textKnopf" id="alleSorten" hidden>Alle zeigen</button></div>\n  ${n.map(({title:e,notice:n,items:i})=>`<section class="familie"><h3>${e}</h3><p>${n}</p><ul>\n   ${i.map(({name:e,pic:n,fact:i,tip:a})=>`<li>${u(n)}<div><strong>${e}</strong> ${i}${a&&!t.includes(n)?` <em>${a}</em>`:""}</div></li>`).join("")}\n   </ul></section>`).join("")}\n  <button class="sekundaer" id="sortenEnde">Zurück zur Übersicht</button>`,"gross sorten",()=>i);const a=l("#sortenSuche"),s=o("#wahlInhalt .familie"),r=l("#alleSorten"),c=()=>{const e=J(a.value);let t=0;s.forEach((i,a)=>{const{title:s,items:r}=n[a],l=t;i.querySelectorAll("li").forEach((n,i)=>{const{name:a,fact:l,alias:o}=r[i];n.hidden=!J([a,o,s,l].join(" ")).includes(e),n.hidden||t++}),i.hidden=t===l}),r.hidden=!e,l("#treffer").textContent=t?t+(1===t?" Beispiel":" Beispiele")+(e?"":" in "+s.length+" Untergruppen"):"Kein Treffer. Versuch ein anderes Wort."};a.oninput=c,r.onclick=()=>{a.value="",c(),a.focus()},l("#sortenEnde").onclick=j,c()}(r,t,m)});const Nn=o("[data-luft]");Nn.forEach(e=>e.onclick=()=>{const n="mehr"===e.dataset.luft;Nn.forEach(n=>g(n,e===n)),l("#luft").classList.toggle("mehrGas",n),l("#luftText").textContent=n?"Mit mehr Treibhausgasen geht zunächst weniger Wärme ins All. Mehr Wärme kommt zur Erde zurück. Dadurch wird es wärmer.":"Folge den orangefarbenen Pfeilen. Ein Teil der Wärme strahlt zur Erde zurück und hält uns warm.",z(l(".himmel"),"auftakt"),Cn(e,l("#luftText"))}),"serviceWorker"in navigator&&"file:"!==location.protocol&&window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>{})},{once:!0}),"file:"===location.protocol&&(l(".zumStart").href="./index.html");const On=o("[data-view]"),Rn=l("header nav"),Gn=["koerper","vielfalt","klima"],Zn={start:"Foodie entdecken",wissen:"Wissen",reise:"Geschmacksreise",hunger:"Ich habe Hunger",box:"Pausenbox",geschmack:"Mein Platz",spiele:"Spiele",zusammen:"Was passt zusammen?",garten:"Wo wächst was?",paare:"Küchenpaare"},In=document.title;function qn(){const e="fixed"!==getComputedStyle(Rn).position;f=e?l("header").offsetHeight:0,p=e?0:Rn.offsetHeight,document.documentElement.style.setProperty("--oben",f+"px"),document.documentElement.style.setProperty("--unten",p+"px")}function Vn(e=!0){const n="#raetsel"===location.hash?"spiele":location.hash.slice(1);if("anfang"===n&&document.body.dataset.activ)return void w(l("#anfang"));const t=Gn.includes(n)?c(n):null,i=t||"woche"===n?"wissen":Object.hasOwn(Zn,n)?n:"start",a=["garten","paare","reise","zusammen"].includes(i)?"spiele":i;j(),document.body.dataset.activ=i;const s=l("#marke");"start"===i?(s.removeAttribute("role"),s.removeAttribute("aria-level")):(s.setAttribute("role","heading"),s.setAttribute("aria-level","1"));for(const e of On)e.hidden=e.dataset.view!==i;l(".forschungen").hidden="wissen"!==i,l(".quellenWeg").hidden="wissen"===i;for(const e of o("header a:not(.brand)")){const n=a;e.hash==="#"+n?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current")}"geschmack"===i&&we(),"hunger"!==i&&"reise"!==i||en(i),Tn(i),document.title="start"===i?In:Zn[i]+" · Foodie entdecken";const r=t||c(i);if(e){const e=r.querySelector("h2,h1");e.tabIndex=-1,w(e),t||z(r,"seiteDa")}qn(),t?window.scrollTo(0,Math.max(0,window.scrollY+t.getBoundingClientRect().top-f-10)):window.scrollTo(0,0),"paare"===i&&Sn()}function Jn(e){location.hash==="#"+e?Vn():location.hash=e}if(window.addEventListener("hashchange",()=>Vn()),document.addEventListener("click",e=>{const n=e.target.closest('a[href^="#"]');if(!(!n||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey))return n.classList.contains("skip")?(e.preventDefault(),void w(l("#anfang"))):void(n.hash===location.hash&&(e.preventDefault(),Vn()))}),"ResizeObserver"in window){const e=new ResizeObserver(qn);e.observe(Rn),e.observe(l("header"))}let Yn=innerWidth;window.addEventListener("resize",()=>{qn(),Yn===innerWidth||"paare"!==document.body.dataset.activ||M.open||requestAnimationFrame(()=>{l("#paare").hidden||M.open||Sn()}),Yn=innerWidth}),window.addEventListener("pageshow",qn),window.addEventListener("afterprint",()=>document.body.classList.remove("boxdruck")),window.FoodieIdeen||(l("#kleineAuswahl").hidden=!1,l("#nochmal").onclick=()=>location.reload(),l("#reisetext").textContent="Eine Idee zum gemeinsamen Ausprobieren."),Ce(),on(),function(){const e=l("#reiseTafel");if(l("#station"),!t.length)return;e.insertAdjacentHTML("afterbegin",t.map((e,n)=>`<button type="button" class="speise" aria-pressed="${0===n}" aria-controls="station" data-land="${e.key}">\n ${u(e.pic)}<b>${e.land}</b><span>${e.short}</span></button>`).join(""));const n=o("[data-land]");function i(e,a=!1,s=!1){const r=n[e],c=r.getBoundingClientRect().top;n.forEach(e=>g(e,r===e));const{land:h,meal:m,story:f,action:p,question:b,left:k,right:w,extra:v,source:z,url:$,pic:x}=t[e];l("#reiseIdee").innerHTML=`<div>${u(x)}<h3 tabindex="-1">${h} · ${m}</h3>\n   <p>${f}</p></div><div class="experiment"><b>Probiert es aus</b><p>${p}</p></div>`,l("#probe").innerHTML=`<h4>${b}</h4>\n   <div class="aktionen">${[k,w,"Beides","Wir sind uns uneinig"].map(e=>`<button class="sekundaer" aria-pressed="false">${e}</button>`).join("")}</div>\n   <p role="status"></p><div class="reiseFuss"><details><summary>Zur Herkunft</summary><a href="${$}">${z}</a></details>\n   <button id="weiterReisen" class="primaer">${e===t.length-1?"Zur ersten Station":"Weiter nach "+t[e+1].land} ${d("pfeil")}</button></div>`,l("#weiterReisen").hidden=1===t.length;const B=o("#probe .aktionen button");B.forEach((e,n)=>e.onclick=()=>{B.forEach(n=>g(n,n===e)),mn(l("#probe p"),3===n?"Das darf so sein. Erzählt euch gegenseitig, was ihr anders wahrgenommen habt.":v),Cn(e,l("#probe p"))}),l("#weiterReisen").onclick=()=>i((e+1)%t.length,!0,!0),a?nn("reise",r,c,s):en("reise")}n.forEach((e,n)=>e.onclick=e=>i(n,!0,0===e.detail)),i(0)}(),document.documentElement.classList.add("aktiv"),Vn(!1)})();</script></body></html>

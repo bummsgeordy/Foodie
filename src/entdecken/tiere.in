@@ -1,0 +1,27 @@
+<symbol id="fuchs" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#ffedba"/><path d="M8 7 24 17q8-2 16 0L56 7l-4 23 5 10Q50 52 32 56 13 52 7 40l5-10Z" fill="#e97230"/>
+ <path d="M7 39q19-7 25 8 6-15 25-8Q49 54 32 56 16 53 7 39" fill="#fffdf3"/>
+ <path d="m13 14 7 5-6 4m37-9-7 5 6 4" fill="#7b3927"/><g fill="#382537"><circle cx="22" cy="32" r="3"/><circle cx="42" cy="32" r="3"/><ellipse cx="32" cy="45" rx="5" ry="3.5"/></g>
+</symbol>
+<symbol id="wal" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#c6eefc"/><path d="M16 19c-4-5-3-7-10-6 1-7 10-5 10 5 8-11 13-9 12-4-8-1-8 2-12 5" fill="#54b0cb"/>
+ <path d="M6 38Q3 23 18 21q16-2 24 15 11 4 9-9-7 1-8-10 9-1 10 6 1-6 8-6 2 9-6 10 4 24-23 26Q8 54 6 38" fill="#287aac"/><path d="M6 40q16 12 38 10Q16 62 6 40" fill="#fffdf3"/><circle cx="18" cy="32" r="2.8" fill="#1e3347"/><path d="M40 41q-2 10-12 3" fill="#1e5986"/>
+</symbol>
+<symbol id="katze" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#fbe1ed"/><path d="M9 35 10 9l15 10h14L55 9v26c6 25-52 28-46 0" fill="#65568f"/><path d="M15 17l7 5-7 4m35-9-7 5 7 4" fill="#ffb5b3"/>
+ <g fill="#fff8d9"><ellipse cx="21" cy="33" rx="5" ry="6"/><ellipse cx="43" cy="33" rx="5" ry="6"/></g><g fill="#252532"><ellipse cx="21" cy="33" rx="2.6" ry="4"/><ellipse cx="43" cy="33" rx="2.6" ry="4"/></g>
+ <path d="M28 37h8l-4 5" fill="#ffb8bd"/><path d="m17 42-11-3m11 5L7 46m40-4 11-3m-11 5 10 2" stroke="#fff9df" stroke-width="2"/>
+</symbol>
+<symbol id="eule" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#d7f0d7"/><path d="M9 10 22 17h20l13-7-3 17q12 32-20 32T12 27Z" fill="#328379"/>
+ <g fill="#fff7d7"><circle cx="22" cy="32" r="12"/><circle cx="42" cy="32" r="12"/></g><g fill="#20354b"><circle cx="23" cy="32" r="6"/><circle cx="41" cy="32" r="6"/></g><path fill="#ffbd3e" d="M27 39h10l-5 8"/>
+</symbol>
+<symbol id="pinguin" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#e3e4ff"/><path fill="#213a52" d="M7 37Q8 6 32 5q24 1 25 32C59 68 3 68 7 37"/>
+ <path fill="#fffdf7" d="M14 37Q16 10 32 23q16-13 18 14c5 26-41 26-36 0"/>
+ <g fill="#20354b"><circle cx="23" cy="31" r="3"/><circle cx="41" cy="31" r="3"/></g><path fill="#ffa62f" d="m25 39 7-5 7 5-7 6Z"/>
+</symbol>
+<symbol id="baer" viewBox="0 0 64 64">
+ <circle cx="32" cy="32" r="32" fill="#ffdcc8"/><g fill="#a65c31"><circle cx="15" cy="17" r="10"/><circle cx="49" cy="17" r="10"/><ellipse cx="32" cy="34" rx="24" ry="21"/></g><ellipse cx="32" cy="42" rx="12" ry="10" fill="#ffdfab"/>
+ <g fill="#382637"><circle cx="22" cy="31" r="3"/><circle cx="42" cy="31" r="3"/><ellipse cx="32" cy="39" rx="5" ry="3.5"/></g>
+</symbol>

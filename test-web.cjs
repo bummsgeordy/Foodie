@@ -63,10 +63,7 @@ for(const path of pages){
  assert.deepEqual([...d.querySelectorAll('link[rel~=canonical]')].map(a=>a.href),[root+path],file);
  assert(!d.querySelector('meta:is([name=robots],[name=googlebot])[content*="noindex" i]'),file);
  for(const a of d.querySelectorAll('a[href]')){
-  if(a.hasAttribute('download')){
-   assert.equal(a.href,root+'wochenkarte.pdf');
-   assert.equal(fs.readFileSync('wochenkarte.pdf').toString('ascii',0,5),'%PDF-');
-  }else if(a.href.startsWith(root))assert(urls.includes(a.href.split('#')[0]),file+' → '+a.href);
+  if(a.href.startsWith(root))assert(urls.includes(a.href.split('#')[0]),file+' → '+a.href);
  }
  for(const [rel,size] of [['icon',32],['icon',192],['apple-touch-icon',180]]){
   const href=d.querySelector('link[rel="'+rel+'"][sizes="'+size+'x'+size+'"]').href;
@@ -82,14 +79,19 @@ for(const path of pages){
   require('./src/entdecken/test.cjs')(raw,root+family);
   assert.equal(d.querySelectorAll('h1').length,1);
   assert.equal(d.querySelector('.zumStart').href,root);
-  assert.equal(d.querySelector('a[download]').href,root+'wochenkarte.pdf');
+  assert(!d.querySelector('a[download],#woche,[href="#woche"],.probiert'));
   assert.equal(d.querySelector('[property="og:url"]').content,root+family);
   assert.equal(d.querySelector('[property="og:image"]').content,root+'bilder/entdecken-pause.webp');
   assert.equal(d.querySelectorAll('[data-gruppe]').length,8);
-  assert.equal(d.querySelectorAll('.probiert').length,9);
-  assert(!d.querySelector('script[src]'));
-  assert.deepEqual([...d.querySelectorAll('header nav a')].map(a=>a.textContent),['Wissen','Lebensmittel','Meine Woche','Pausenbox']);
-  assert.equal(d.querySelectorAll('[data-land]').length,4);
+  assert.equal(d.querySelectorAll('#wissen .produkte li').length,48);
+  for(const id of ['koerper','vielfalt','klima'])assert(d.querySelector('#wissen #'+id));
+  assert.equal(d.querySelectorAll('[data-luft]').length,2);
+  assert.equal(d.querySelectorAll('[data-lust]').length,6);
+  assert.equal(d.querySelectorAll('[data-start]').length,6);
+  const catalog='entdecken-ideen.js';
+  const rev=require('node:crypto').createHash('sha256').update(read(catalog)).digest('hex').slice(0,10);
+  assert.deepEqual([...d.querySelectorAll('script[src]')].map(s=>s.src),[root+catalog+'?v='+rev]);
+  assert.deepEqual([...d.querySelectorAll('header nav a')].map(a=>a.textContent.trim()),['Start','Wissen','Spiele','Hunger','Pausenbox']);
   assert.match(d.querySelector('.sosse').textContent,/90 g Linsen.*110 g CO₂e.*90 g Sojagranulat.*90 g CO₂e.*220 g Rinderhack.*2.000 g CO₂e/s);
   for(const a of d.querySelectorAll('a[href^="#"]'))assert(d.getElementById(a.hash.slice(1)),a.href);
   assert.equal(footer.querySelector('.credit a').href,root);

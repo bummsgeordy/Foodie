@@ -1,0 +1,287 @@
+/* Vom Einstieg zum Lesen und von dort ins Ausprobieren. */
+.schritt{display:flex;align-items:center;gap:.68rem}
+.schritt>span{display:inline-grid;place-items:center;flex:none;width:1.75em;height:1.75em;border-radius:50%;color:white;font-size:.81em;background:#265a80}
+#start .ausflug .schritt{margin:0 0 .72rem}
+#start .ausflug .einstieg+h2{margin:1.55rem 0 .18rem}
+.einstieg+.schritt>span{background:var(--green)}
+.einstieg .wegText{max-width:70ch}
+.einstieg .icon{margin-left:auto}
+#start .einstieg{align-items:center;flex-direction:row}
+#start .einstieg .art{width:clamp(4.4rem,9vw,6.35rem)}
+.wahlSatz{margin:.35rem 0 .92rem}
+.wege{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wege .weg{position:relative;gap:.74rem;align-items:flex-start}
+.wege .icon{position:absolute;top:.75rem;right:.7rem;width:1.67rem;height:1.67rem;padding:.24rem}
+.wege b{padding-right:1rem;font-size:clamp(1.13rem,1.63vw,1.48rem)}
+.wege .art{width:clamp(64px,6.3vw,82px)}
+.schnell{display:block;background:#fffbf2;border-radius:18px;border:1.5px solid #efdbb8;margin:1.4rem 0 .3rem}
+.schnell a{padding:.91rem 1rem}
+.schnell b{color:#804318}
+.regeln{display:flex;gap:.8rem;margin-block:.6rem}
+.regeln p{flex:1;background:#e8f7ef;border-radius:16px;display:flex;align-items:flex-start;gap:.68rem;padding:.8rem}
+.regeln p+p{background:#edf4fb}
+.regeln .icon{margin-top:.18rem;color:#175746}
+.regeln p+p .icon{color:#2c577a}
+@media(min-width:651px) and (max-width:1080px){
+ .wege .weg{flex-direction:column;padding:1rem}
+ .wege b{padding:0}
+}
+@media(max-width:650px){
+ .wege{grid-template-columns:1fr}
+ .wege .weg,#start .einstieg{flex-direction:row;align-items:center;gap:.74rem;padding:.78rem .75rem}
+ #start .weg .icon{position:static;width:1.45rem;height:1.45rem;padding:.22rem}
+ .wege .art,#start .einstieg .art{width:clamp(45px,13vw,68px)}
+ .wege b{padding:0}
+ .schnell a{padding:.86rem .75rem}
+ .schnell .art{display:none}
+ .regeln{flex-direction:column}
+}
+@media(max-width:355px){#start .weg .icon{display:none}.schnell .icon{display:none}}
+
+/* In einem Zug lesen. Die drei Ziele sind reine Lesezeichen. */
+.wissenKopf{display:flex;justify-content:space-between;align-items:center;gap:1.1rem;flex-wrap:wrap;padding:1.6rem 0 1.15rem}
+.wissenKopf div>p:last-child{margin-top:.34rem}
+#wissenNav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.45rem;margin:0}
+#wissenNav a{min-height:46px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:.36rem;text-decoration:none;padding:.46rem .8rem;background:var(--mint);color:var(--green);font-weight:730;border-radius:22px;font-size:.98rem}
+#wissenNav span{color:white;background:var(--green);border-radius:50%;width:1.5em;height:1.5em;display:inline-grid;place-items:center;flex:none;font-size:.87em}
+#wissenNav a:first-child{color:#215175;background:#e2f2ff}
+#wissenNav a:first-child span{background:#215175}
+#wissenNav a:nth-child(2){color:#724509;background:#fff2cf}
+#wissenNav a:nth-child(2) span{background:#724509}
+#koerper,#vielfalt,#klima{scroll-margin-block-start:calc(var(--oben,5rem) + .6rem)}
+.tisch,.gasPaar article,.folgen article{display:flex;align-items:center;gap:1rem}
+.tisch{justify-content:space-between;border-block:1px solid var(--line);margin-block:1.3rem .6rem;padding:1.25rem 0}
+.tisch p,.gasPaar p,.folgen p,.luft p,.folgenTitel+p{margin-top:.48rem}
+.tisch h3,.luft h3,.auswahlEnde h2{color:var(--green)}
+.fruehstueck{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;flex:none}
+.fruehstueck .art{width:clamp(62px,7vw,85px)}
+.steckkarten,.gasPaar,.luft,.folgen,.endeWege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,1.55vw,1.35rem);margin-block:1rem}
+.steckkarte{background:var(--paper);border:1px solid #efdbb6;padding:clamp(.9rem,1.65vw,1.35rem);border-radius:20px;isolation:isolate}
+.speise>.art{clip-path:inset(1.7%)}
+.wegText,.schnell a,#reiseIdee p{hyphens:manual}
+.steckkarte h3{color:#644019;font-size:1.24rem;line-height:1.2}
+.steckkarte .produkte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:.72rem 0 .65rem}
+.steckkarte .produkte button{border:1.5px solid #e8dfcd;flex:1;background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.38rem .12rem .5rem;line-height:1.18;font-size:.92rem;font-weight:720;height:100%;width:100%;hyphens:auto}
+.steckkarte .produkte .art{width:min(90%,70px)}
+.steckkarte .produkte [aria-pressed=true]{background:var(--mint);border-color:var(--green);color:var(--green)}
+.steckkarte p{font-size:1rem}
+.zumProbieren:not(:empty){border-left:3px solid #319273;padding-left:.73rem;margin-top:.7rem;color:#134e41}
+.aktiv #klima{padding-block:.8rem}
+.gasPaar{margin-block:1.5rem}
+.gasPaar .art{width:clamp(112px,14vw,176px)}
+.gasPaar h3{font-size:1.25rem;color:var(--blue)}
+.luft{margin-inline:0;align-items:center;padding:clamp(1rem,2.4vw,2rem);gap:clamp(1.3rem,3vw,2.4rem);background:#e8f4ff;border-radius:24px}
+.modell .reiter{justify-content:center;margin-bottom:.67rem}
+.modell button{flex:1;font-size:1rem;line-height:1.12;padding:.54rem .35rem}
+.modell small{color:#415f71;font-size:.88rem}
+.himmel{width:100%;height:auto;display:block;font:bold 20px system-ui,sans-serif}
+.himmel .extraLuft{opacity:0}
+.mehrGas .extraLuft{opacity:1}
+#luftText{color:#21486c;font-weight:660;font-size:1rem}
+@media (prefers-reduced-motion:no-preference){
+ .extraLuft{transition:opacity .32s ease-in}
+ .strahl{stroke-dasharray:13 14;animation:waerme 1.4s linear 3}
+ .mehrGas .strahl{animation-name:waermeMehr}
+ @keyframes waerme{to{stroke-dashoffset:-54}}
+ @keyframes waermeMehr{to{stroke-dashoffset:-54}}
+}
+.folgenTitel{margin-top:1.5rem;color:var(--green)}
+.folgen,.endeWege{grid-template-columns:repeat(3,minmax(0,1fr))}
+.folgen article{flex-direction:column;gap:.8rem}
+.folgen .art{width:clamp(130px,17vw,202px)}
+.folgen h4{font-size:1.13rem;color:var(--green);margin:0}
+#klima .umwelt h3{color:var(--green)}
+.umwelt .i100{float:right;width:clamp(110px,13vw,160px);margin:0 0 .6rem .65rem}
+.auswahlEnde{padding-bottom:.8rem}
+.endeWege a{padding:.69rem .76rem;display:flex;align-items:center;gap:.7rem;font-size:1.1rem;text-decoration:none;background:var(--feld);border:1.5px solid var(--rand);border-radius:18px;color:var(--tinte);font-weight:740;line-height:1.15;isolation:isolate}
+.endeWege .art{width:3.26rem}
+.endeWege .icon{margin-left:auto}
+@media(hover:hover){
+ #wissenNav a:hover,.endeWege a:hover{box-shadow:0 0 0 2px var(--tinte,var(--green))}
+ .steckkarte .produkte button:hover{border-color:var(--green)}
+}
+@media (max-width:980px){
+ .gasPaar article{align-items:start;flex-direction:column;gap:.5rem}
+ .gasPaar .art{width:clamp(136px,18vw,170px);align-self:center}
+ .luft{grid-template-columns:1fr}
+ .modell{width:min(100%,520px);justify-self:center}
+ .endeWege a{font-size:1rem;gap:.44rem}
+ .endeWege .art{width:2.84rem}
+}
+@media(max-width:718px){
+ .steckkarten,.folgen,.endeWege{grid-template-columns:1fr}
+ .gasPaar{grid-template-columns:1fr;gap:1.15rem}
+ .gasPaar article,.folgen article{flex-direction:row;align-items:center;gap:.95rem}
+ .gasPaar .art,.folgen .art{width:clamp(96px,25vw,142px)}
+ .tisch{flex-direction:column-reverse}
+ .fruehstueck{grid-template-columns:repeat(4,1fr)}
+ .fruehstueck .art{width:min(17vw,68px)}
+ .wissenKopf{gap:.7rem}
+ #wissenNav a{padding:.42rem .65rem;font-size:.93rem}
+}
+@media(max-width:475px){
+ #wissenNav{display:grid;width:100%;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr) minmax(0,1.18fr);gap:.28rem}
+ #wissenNav a{flex-direction:column;border-radius:14px;font-size:.88rem;padding:.47rem .1rem;text-align:center;hyphens:auto}
+ .gasPaar article,.folgen article{display:block}
+ .gasPaar .art,.folgen .art{width:min(29vw,122px);float:right;margin-left:.68rem}
+ .gasPaar h3{font-size:1.14rem}
+ .gasPaar p,.folgen p,.luft p,.modell small{hyphens:manual}
+ .modell button{padding-inline:.25rem}
+ .steckkarte .produkte button,.modell button{font-size:.87rem}
+ .steckkarte .produkte{gap:.31rem}
+ .umwelt .i100{width:91px}
+}
+
+/* Sichtbare Auswahl statt einer Folge einzelner Vorschläge. */
+.situationen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.46rem,.95vw,.85rem)}
+#hunger .situationen button{flex-direction:column;justify-content:center;text-align:center;padding:.5rem .3rem;min-height:6rem;gap:.22rem;line-height:1.13;font-size:clamp(.89rem,1.55vw,1.03rem)}
+#hunger .situationen .art{width:clamp(47px,6.25vw,72px)}
+.ideenKopf{margin:1rem 0 .45rem}
+#situation{color:#71440d}
+#kuechenTipp{color:#394f5b;font-size:1rem;margin:0 0 .88rem}
+.tafel{--spalten:4;display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));gap:clamp(.66rem,1.27vw,1.04rem);align-items:stretch}
+.tafel>.speise{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:.66rem .75rem .84rem;isolation:isolate;border:1.6px solid #dfded3;border-radius:20px;box-shadow:0 3px #f0eee4;text-align:center;gap:.32rem;background:white;text-wrap:balance;min-width:0;line-height:1.23}
+.speise b{font-size:clamp(1rem,1.61vw,1.17rem);letter-spacing:-.015em}
+.speise>.art{width:min(90%,clamp(110px,13vw,144px))}
+.speise small{margin-top:auto;color:#536671;font-size:.95rem;font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
+.speise small .icon{width:1.1em;height:1.1em}
+.speise small svg:nth-of-type(2){color:var(--berry);fill:var(--berry)}
+.tafel .speise:is([aria-expanded=true],[aria-pressed=true]){background:var(--feld);border-color:var(--tinte);box-shadow:0 2px var(--tinte)}
+.speise:is([aria-expanded=true],[aria-pressed=true])::after{content:"✓";position:absolute;top:.56rem;right:.56rem;width:1.45rem;border-radius:50%;background:var(--tinte);color:white;line-height:1.45rem}
+.tafel>article,.tafel>p{grid-column:1/-1}
+.tafel>article{margin-block:.22rem}
+.tellerTitel{flex-wrap:nowrap}
+.tellerTitel h3{margin:0;color:#764510}
+.vorschlag .tellerInhalt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.25rem}
+.vorschlag .lehrsatz{font-size:.96rem;margin:.5rem 0}
+.vorschlag .zutatenBilder{grid-template-columns:repeat(auto-fit,minmax(min(88px,29%),1fr));margin:.6rem 0;gap:.38rem}
+.vorschlag .zutatenBilder button{overflow-wrap:anywhere;hyphens:auto}
+.vorschlag .zutatenBilder .art{width:min(79%,70px)}
+.ausblenden{flex:none;display:inline-grid;place-items:center;min-height:44px;width:44px;border-radius:50%;background:#fff9;color:var(--tinte)}
+.weiterKochen p .icon{height:1.1rem;vertical-align:-.18em}
+.hungerEnde{display:flex;justify-content:space-between;align-items:center;gap:.25rem .7rem;flex-wrap:wrap;margin-top:1.12rem}
+.bauch{padding:1.2rem;background:#edf6ff;border-radius:20px;margin-top:1rem}
+.bauch p{font-size:1rem;margin-top:.58rem}
+.bauch>div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-block:.6rem}
+.bauch>div>span{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:1rem;line-height:1.17;font-weight:680;hyphens:auto;isolation:isolate;padding:.56rem;background:white;border-radius:16px}
+.bauch .art{width:clamp(48px,5vw,68px)}
+.demo .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.demo .tabs button{min-height:45px}
+.boxSammlung{margin-block:1.45rem;--feld:#ebf9ef;--tinte:#175746}
+.boxSammlung>p{margin:.5rem 0 .92rem}
+.speise .kleineBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:.43rem;border:2px solid #207964;border-radius:21px;background:#d1ede2;width:min(158px,100%);margin-bottom:.32rem}
+.kleineBox>span{border-radius:11px;background:white;min-width:0}
+.kleineBox .art{margin:auto;width:min(97%,74px)}
+@media(hover:hover){
+ .tafel .speise:hover{box-shadow:0 3px var(--rand,#b6d5c7);border-color:var(--tinte)}
+}
+@media(max-width:980px){
+ .tafel{--spalten:3}
+ .bauch>div{grid-template-columns:1fr}
+ .vorschlag .tellerInhalt{grid-template-columns:1fr;gap:.55rem}
+}
+@media(max-width:723px){
+ .situationen{grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem}
+ #hunger .situationen button{gap:.15rem;min-height:5.2rem;padding:.38rem .19rem}
+ .situationen button[aria-pressed=true]::after{width:1.08rem;line-height:1.08rem;font-size:.72rem}
+ .tafel{--spalten:2}
+ .speise>.art{width:min(114px,88%)}
+ .tafel>.speise{padding:.52rem .45rem .7rem;gap:.32rem;border-radius:17px}
+ .speise b{font-size:1rem}
+ .speise small{font-size:.88rem}
+ .bauch{padding:1rem}
+ .vorschlag .weiterKochen{flex-direction:column;align-items:stretch}
+ .vorschlag .weiterKochen>*{flex:auto}
+ #situation{font-size:1.18rem;flex:1 1 9rem}
+ #naechste{font-size:.88rem;padding:.46rem .58rem}
+}
+@media(max-width:440px){
+ .vorschlag .zutatenBilder{grid-template-columns:repeat(auto-fit,minmax(29%,1fr))}
+ .bauch>div>span{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);text-align:center;justify-items:center;gap:.26rem;font-size:.93rem}
+ .bauch>div .art{display:none}
+}
+@media(max-width:355px){
+ #hunger .situationen button{font-size:.82rem}
+ #naechste{font-size:.84rem}
+ .tafel .speise b{font-size:.91rem}
+ .speise>.art{width:min(98px,90%)}
+}
+@media print{.boxdruck .boxSammlung{display:none!important}}
+
+#reiseTafel{margin-top:1.28rem}
+#reiseTafel .speise{font-size:.97rem;font-weight:550;line-height:1.22}
+#reiseTafel .speise>.art{width:min(97%,clamp(128px,16vw,172px))}
+#reiseTafel .speise b,#probe h4,#station h3{color:var(--blue)}
+#reiseTafel .speise>span:last-child{padding-bottom:.18rem}
+#station{background:#e8f4fd;color:var(--ink);border-color:#b9daef}
+#reiseIdee{display:grid;grid-template-columns:1.25fr 1fr;gap:1.12rem;background:transparent;padding:0;margin:0}
+#reiseIdee .art{width:clamp(106px,12vw,150px);float:left;margin:0 1rem .5rem 0}
+#reiseIdee h3{font-size:clamp(1.36rem,2.1vw,1.67rem);margin:.1rem 0 .45rem}
+#reiseIdee p{font-size:1.03rem;line-height:1.45;margin:.22rem 0}
+.experiment{background:#fffafaeb;border-radius:16px;padding:.9rem 1rem}
+#reiseIdee .experiment b{color:#7b4313;font-size:1.09rem}
+#probe h4{margin:.8rem 0 .46rem;font-size:1.17rem}
+.reiseFuss{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;margin-top:.7rem}
+.reiseFuss details{margin:0;padding:0;border:0}
+.reiseFuss summary{font-size:.93rem;color:#315b79;padding-block:.72rem}
+@media(max-width:900px){
+ #reiseIdee{grid-template-columns:1fr;gap:.8rem}
+ #reiseIdee .art{width:clamp(90px,18vw,140px)}
+}
+@media(max-width:540px){
+ #reiseTafel .speise{font-size:.9rem}
+ #reiseTafel .speise>.art{width:min(95%,128px)}
+ #reiseIdee .art{width:80px;margin:0 .55rem .1rem 0}
+ #reiseIdee h3{font-size:1.22rem}
+ #reiseIdee p{font-size:1rem}
+ .reiseFuss{flex-direction:column-reverse;align-items:stretch}
+ #probe .aktionen{gap:.42rem}
+}
+
+/* Kleine Dialoge bei starker Schriftvergrößerung. */
+@container(max-width:11rem){
+ #wahlInhalt :is(.kacheln,.plaetze){grid-template-columns:1fr}
+}
+.himmel .durch{transition:opacity .32s ease-in}
+.mehrGas .durch{opacity:0}
+@media (prefers-reduced-motion:reduce){.himmel .durch{transition:none}}
+
+
+#deineWahl{display:inline-flex;align-items:center;min-height:44px;line-height:1.28;margin:-.35rem 0 .65rem;font-size:.95rem;background:var(--mint);border-radius:1rem;padding:.38rem .74rem;text-decoration:none}
+#deineWahl:hover{text-decoration:underline}
+.regeln+.hilfe{margin-bottom:1rem}
+#schaetze:has(.liebling:nth-child(4)) .lieblingsListe{max-height:23rem;overflow-y:auto;padding:.22rem}
+
+.faser{border-left:4px solid #469380;padding-left:1rem;margin:1.55rem 0 0}.faser b{color:var(--green)}
+
+/* Kleine Auswahl und ausführliche Bildlisten */
+.steckkarte{display:flex;flex-direction:column;min-width:0}
+.steckkarte .produkte li{min-width:0}
+.steckkarte .produkte button{overflow-wrap:anywhere;min-width:0}
+.steckkarte .produkte .art,.familie .art{clip-path:inset(1.7%)}
+.steckkarte .zumProbieren:not(:empty){border:0;background:#e8f6ec;padding:.68rem .82rem;border-radius:12px;margin:0 0 .72rem;line-height:1.42;overflow-wrap:anywhere;hyphens:auto}
+.zumProbieren span{display:block;color:var(--ink);font-size:.95em;margin-top:.25rem}
+.steckkarte p:last-of-type{margin-bottom:1rem}
+.alleSorten{background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.24rem .46rem;min-height:48px;padding:.62rem .56rem;border-radius:14px;margin-top:auto;line-height:1.15;font-size:1rem}
+.alleSorten small{font-weight:620;font-size:.9rem;display:inline-flex;align-items:center;gap:.45rem}
+.alleSorten small:before{content:"";width:.26rem;height:.26rem;border-radius:50%;background:#719b8d}
+.alleSorten .icon{width:1.15em;height:1.15em}
+@media(hover:hover){.alleSorten:hover{background:#d7efe5}}
+.sortenStand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.18rem .62rem;color:var(--green);font-size:.97rem}
+.sortenStand button{min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+#auswahl.sorten .familie{margin:1.22rem 0 0;border-top:1px solid var(--line);padding-top:1rem;overflow-wrap:anywhere;hyphens:auto}
+#auswahl.sorten .familie h3{font-size:1.22rem;color:#754216}
+#auswahl.sorten .familie p{font-size:1rem;line-height:1.4;margin-top:.28rem}
+.familie ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.6rem;margin:.75rem 0 0;padding:0;list-style:none}
+.familie li{display:flex;gap:.6rem;align-items:center;background:#fff7e6;border-radius:15px;margin:0;padding:.6rem .76rem .64rem .4rem;font-size:.98rem;line-height:1.35}
+.familie .art{width:clamp(54px,9vw,76px)}
+.familie li>div{min-width:0}
+.familie em{font-style:normal;color:var(--green);font-weight:680;display:block;margin-top:.32rem}
+@container(max-width:14rem){
+ .familie li{flex-direction:column;align-items:start;padding:.56rem}
+ .familie li>div{width:100%}
+ .familie .art{width:2.6rem;align-self:center}
+}
+.familie strong{display:block;color:#54411d;margin-bottom:.12rem;font-size:1.05rem}
+#sortenEnde{display:flex;margin:1.2rem auto 0}
+@media(max-width:370px){.alleSorten{column-gap:.32rem}.alleSorten small{font-size:.85rem}}

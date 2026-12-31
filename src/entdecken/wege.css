@@ -1,0 +1,217 @@
+/* Zusätzliche Bildbögen in derselben Aufteilung wie bei den Wissenskarten. */
+.i41,.i42,.i43,.i44,.i45,.i46,.i47,.i48,.i49,.i50,.i51,.i52,.i53,.i54,.i55,.i56{--sheet:url("bilder/entdecken-auswahl.webp");background-size:400% 400%}
+.i41,.i45,.i49,.i53{--x:0.0%}
+.i42,.i46,.i50,.i54{--x:33.333333333333336%}
+.i43,.i47,.i51,.i55{--x:66.66666666666667%}
+.i44,.i48,.i52,.i56{--x:100.0%}
+.i41,.i42,.i43,.i44{--y:0.0%}
+.i45,.i46,.i47,.i48{--y:33.333333333333336%}
+.i49,.i50,.i51,.i52{--y:66.66666666666667%}
+.i53,.i54,.i55,.i56{--y:100.0%}
+.i57,.i58,.i59,.i60,.i61,.i62,.i63,.i64,.i65{--sheet:url("bilder/entdecken-wege.webp");background-size:300% 300%}
+.i57,.i60,.i63{--x:0.0%}
+.i58,.i61,.i64{--x:50.0%}
+.i59,.i62,.i65{--x:100.0%}
+.i57,.i58,.i59{--y:0.0%}
+.i60,.i61,.i62{--y:50.0%}
+.i63,.i64,.i65{--y:100.0%}
+
+/* Die direkten Wege bleiben auch im Browser-Zurück-Verlauf erhalten. */
+[hidden],html:not(.aktiv) .interaktiv{display:none!important}
+:root{--abstand:clamp(1rem,2.4vw,1.8rem);--grenze:2px solid #d5e5e0;--rund:22px}
+body{min-width:0;background:#fffefb}
+img{max-width:100%}
+button:disabled{cursor:default}
+button,a{-webkit-touch-callout:default}
+main,dialog,footer{overflow-wrap:anywhere;hyphens:auto}
+main:focus,[data-view] :is(h1,h2)[tabindex]:focus{outline:none}
+main>*:not(#start){margin-bottom:var(--abstand)}
+@media screen{.aktiv body{display:flex;flex-direction:column;min-height:100svh}.aktiv main{flex:auto;min-width:0}}
+body:has(dialog[open]){overflow:hidden}
+body[data-activ=geschmack]{background:#fffcf6}
+header{background:#fff;z-index:10}
+.top{min-height:72px;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.topActions,.topActions>a,.topActions button,.aktionen,.weiter,.kleinRow,.kleinRow button,.leise,.zurListe,.primaer,.sekundaer,.quellenWeg{display:flex;align-items:center;gap:.48rem}
+.topActions button,.topActions>a{min-height:46px;padding:.42rem .78rem;border-radius:22px;font-size:.95rem;line-height:1.16;font-weight:720;text-decoration:none}
+.topActions>a{background:#fff0df;color:#803d1e;border:1px solid #f0cfa8}
+.topActions>a[aria-current]{box-shadow:0 0 0 2px #954c24}
+.topActions button{color:#355368;min-width:46px;justify-content:center}
+.topActions button[aria-pressed=true]{color:var(--green);background:var(--mint)}
+.tier{width:2.1rem;height:2.1rem;flex:none}
+.topActions a:has(.tier){border-radius:26px;padding:.24rem .75rem .24rem .32rem}
+.top nav{gap:clamp(.17rem,.5vw,.54rem)}
+.top nav a{white-space:nowrap;line-height:1.12;padding-inline:clamp(.32rem,.73vw,.7rem)}
+.brand{font-size:clamp(1.42rem,2vw,1.74rem);min-height:44px}
+.brand svg{width:40px;height:40px}
+.brand:hover{color:var(--green)}
+.top,.wrap{width:min(92%,1170px)}
+.top{width:min(94%,1220px)}
+.hero{padding-block:clamp(1rem,2.7vw,2.35rem) clamp(1.1rem,2.25vw,1.92rem)}
+.hero p{margin-top:1rem;max-width:43ch}
+.hero strong{color:var(--green)}
+.hero h1{font-size:clamp(2.1rem,4.1vw,3.54rem);padding-bottom:.18em}
+.ausflug{padding:clamp(1.05rem,2.3vw,2rem) 0}
+.ausflug h2{font-size:clamp(1.45rem,2.3vw,1.95rem);margin-bottom:1.05rem}
+.gelb{--feld:#fff3d4;--rand:#edcf89;--tinte:#7b4313;--akzent:#ffca53}
+.gruen{--feld:#e5f6ef;--rand:#b2dbcb;--tinte:#105d50;--akzent:#74c6a9}
+.lila{--feld:#f3eefc;--rand:#d8c6f0;--tinte:#5b407e;--akzent:#bea5ec}
+.blau{--feld:#e8f4fe;--rand:#b9daef;--tinte:#275d88;--akzent:#8bc9e9}
+.wege,.schnell,.spielkarten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,1.55vw,1.25rem)}
+.weg,.spielkarten a{background:var(--feld);border:1.5px solid var(--rand);box-shadow:0 4px var(--rand);border-radius:var(--rund);isolation:isolate;text-decoration:none;transition:box-shadow .16s,transform .16s}
+.weg,.schnell a{display:flex;align-items:center;gap:clamp(.75rem,1.6vw,1.4rem);padding:clamp(.85rem,1.5vw,1.25rem);color:var(--ink);font-weight:500;line-height:1.32}
+.weg>.art{width:clamp(78px,8.4vw,110px)}
+.wegText{flex:1}
+.weg b,.schnell b,.spielkarten small{display:block;color:var(--tinte);font-size:clamp(1.25rem,2vw,1.62rem);font-weight:790;letter-spacing:-.036em;line-height:1.15;margin-bottom:.3rem}
+.weg .icon{color:var(--tinte);width:2.3rem;height:2.3rem;background:#fff9;padding:.42rem;border-radius:50%;stroke-width:2.4}
+.schnell{margin-top:1.55rem}
+.schnell a{--tinte:var(--green);text-decoration:none;padding-block:.7rem;gap:.9rem;font-size:1rem;min-height:68px}
+.schnell b{font-size:1.19rem;margin-bottom:.13rem}
+.schnell .art{width:3.85rem}
+.schnell .icon{color:var(--green);margin-left:auto}
+.weiter,.leise,.zurListe,.quellenWeg{display:inline-flex;color:var(--green);text-decoration:underline;text-underline-offset:.2em;min-height:44px;font-size:1rem;font-weight:720}
+.weiter{margin-top:1rem;font-size:1.08rem}
+.primaer,.sekundaer{display:inline-flex;justify-content:center;font-size:1rem;text-align:center;line-height:1.2;border-radius:14px;min-height:48px;padding:.7rem .96rem;font-weight:750;text-decoration:none}
+.primaer{background:var(--green);color:white;border:2px solid var(--green)}
+.sekundaer{background:white;color:var(--green);border:1.5px solid #8bb9a9}
+.sekundaer[aria-pressed=true]{color:var(--green);background:#d9f3e7;border-color:#207361;box-shadow:0 2px #207361}
+button:disabled:not(.slot){opacity:.62}
+.aktionen,.kleinRow{flex-wrap:wrap;gap:.65rem}
+.aktionen{margin-top:1rem}
+.seitenkopf,.spielKopf,.geschmackKopf{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.seitenkopf{margin:var(--abstand) 0 1.15rem}
+.seitenkopf p{margin-top:.36rem}
+.seitenkopf h2,.spielKopf h2{font-size:clamp(1.85rem,3.2vw,2.5rem)}
+.seitenkopf>.leise{border:1px solid #cde2d9;background:#fff;border-radius:14px;text-decoration:none;padding:.55rem .84rem}
+.erklaer,.klein,.hilfe{color:#405c6b}
+.klein,.hilfe{font-size:.96rem}
+.hilfe{display:flex;align-items:flex-start;gap:.55rem;margin-top:1rem;max-width:77ch}
+.hilfe .icon{color:var(--green);margin-top:.1em}
+.hilfe b{color:#284651}
+.kleineInfo:not(:empty){position:fixed;pointer-events:none;bottom:calc(var(--unten,0px) + 1.2rem);left:50%;transform:translateX(-50%);background:#173f45;color:#fff;text-align:center;box-shadow:0 3px 20px #0001;border-radius:16px;width:max-content;max-width:92vw;z-index:14;font-weight:650;font-size:1rem;padding:.7rem 1rem}
+.reiter{display:flex;flex-wrap:wrap;gap:.4rem}
+.reiter a,.reiter button{flex:0 1 auto;padding:.58rem 1rem;font-size:1rem;border:1.5px solid #c8ded4;background:white;border-radius:24px;color:var(--green);min-height:46px;text-decoration:none;font-weight:720;box-shadow:none}
+.reiter [aria-current],.reiter button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#wissenNav{margin:1rem auto 1.3rem;justify-content:center}
+.aktiv .grund,.aktiv .vielfalt{padding-block:1.4rem}
+.aktiv .vielfalt{padding-block:var(--abstand);margin:0}
+.aktiv .grund{border-top:1px solid #dde8e3}
+.aktiv #klima{margin-top:1.25rem}
+.umwelt h2{font-size:clamp(1.55rem,2.5vw,2.1rem);color:var(--green)}
+.anders{padding:.02rem 0 .4rem}
+.forschungen{padding-bottom:1.5rem}
+footer{padding-block:1rem}
+.credit{margin:0}
+.credit a{min-height:44px}
+.credit .zumStart{font-size:1rem;text-decoration:underline}
+@media (hover:hover){
+ .weg:hover,.spielkarten a:hover{transform:translateY(-3px);box-shadow:0 7px var(--rand)}
+ .schnell a:hover,.leise:hover,.weiter:hover{text-decoration:underline;text-decoration-thickness:2px}
+ .primaer:hover{background:#104b3e}
+ .sekundaer:hover,.topActions>a:hover,.reiter button:hover{border-color:var(--green)}
+}
+@media screen and (min-width:1121px){
+ header{position:sticky;top:0}
+ .topActions button{padding-inline:.4rem}
+}
+/* Auch beim Drehen des iPads bleibt die Leiste unten. */
+@media screen and (max-width:1120px), screen and (max-width:1440px) and (pointer:coarse) and (hover:none){
+ header{position:relative;top:auto}
+ .top{min-height:64px}
+ .top nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;display:grid;gap:0;grid-template-columns:1fr 1.16fr 1fr 1.1fr 1.48fr;padding:3px max(env(safe-area-inset-right),calc((100vw - 800px)/2),3px) env(safe-area-inset-bottom) max(env(safe-area-inset-left),calc((100vw - 800px)/2),3px);border-top:1px solid #c6dcd5;box-shadow:0 -4px 16px #163a3010}
+ .top nav a{min-width:0;overflow-wrap:anywhere;flex-direction:column;gap:3px;white-space:normal;line-height:1.17;font-size:clamp(.78rem,3.35vw,.975rem);padding:6px 1px 9px;border-radius:0 0 12px 12px;hyphens:auto;text-align:center}
+ .top nav a[aria-current]{box-shadow:inset 0 3px var(--green)}
+ .top nav a:focus-visible{outline-offset:-3px}
+ body{padding-bottom:var(--unten,4.5rem)}
+ .hero{grid-template-columns:48% 52%}
+ .hero p{font-size:1.03rem}
+ .hero h1{font-size:clamp(2.15rem,4.3vw,3rem);padding-bottom:.12em}
+}
+@media screen and (max-width:900px){
+ .weg{gap:.7rem;position:relative;align-items:center;padding:1.05rem}
+ .weg .icon{position:absolute;top:.75rem;right:.7rem;width:1.5rem;height:1.5rem;padding:.22rem}
+ .weg b{padding-right:1rem}
+ .wegText{font-size:.97rem}
+ .schnell a{padding:.6rem;gap:.65rem}
+ .hero p+p{margin-top:.46rem}
+}
+@media screen and (max-width:690px){
+ .hero{padding-block:1.2rem 1rem}
+ .hero h1{font-size:clamp(1.85rem,7.6vw,2.42rem);padding-bottom:.12em}
+ .hero br{display:initial}
+ .hero p{font-size:1rem;margin-top:.85rem}
+ .heroArt{width:min(81%,320px)}
+ .brand{font-size:1.2rem;gap:.18rem}
+ .brand svg{width:33px;height:33px}
+ .top{min-height:56px;gap:.2rem}
+ .topActions{gap:.12rem}
+ .topActions button{padding-inline:.3rem}
+ .topActions>a{font-size:.9rem;padding-inline:.63rem}
+ .topActions button span{display:none}
+ .schnell{grid-template-columns:1fr;gap:0;margin-top:1rem}
+ .schnell .art{width:3.25rem}
+ .wege{gap:.8rem}
+ .weg{padding:.85rem .75rem;flex-direction:column;align-items:flex-start;font-size:.91rem;border-radius:18px}
+ .weg .art{width:clamp(60px,16vw,80px)}
+ .weg .icon{width:1.9rem;height:1.9rem;padding:.3rem}
+ .weg b{padding:0;font-size:1.15rem;hyphens:manual;text-wrap:balance}
+ .wegText{font-size:.93rem}
+ .ausflug h2{margin-bottom:.8rem}
+ #wissenNav,.geschmackKopf+.erklaer{margin-top:.7rem}
+ #wissenNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin-bottom:.8rem}
+ .reiter a,.reiter button{font-size:.92rem;padding:.42rem .7rem;min-height:44px}
+ .seitenkopf{margin-top:.88rem;margin-bottom:.84rem;gap:.2rem}
+ .seitenkopf p{font-size:.97rem}
+ .seitenkopf h2,.spielKopf h2{font-size:1.68rem}
+ .seitenkopf>.leise{background:none;border:0;text-decoration:underline;padding:0}
+ .credit{gap:.28rem .7rem;font-size:.87rem}
+ .aktiv .grund{padding-block:1.08rem}
+ .tierKlima{font-size:1rem}
+}
+@media screen and (max-width:370px){
+ .brand span{display:none}
+ .top nav a{font-size:.74rem}
+ .wege{gap:.77rem .55rem}
+ .weg{padding:.68rem}
+ .weg b{font-size:1.07rem}
+ .wegText{font-size:.87rem}
+ .weg .icon{width:1.53rem;height:1.53rem}
+}
+@media screen and (max-height:460px){
+ .top nav a{flex-direction:row;gap:5px;font-size:.86rem}
+ .top nav .icon{width:1rem}
+}
+@media screen and (max-height:460px) and (max-width:540px){.top nav .icon{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .huepf{animation:huepf .42s cubic-bezier(.25,.78,.28,1)}
+ .auftakt{animation:auftakt .28s ease-out}
+ .seiteDa{animation:auftakt .21s ease-out}
+ dialog[open]{animation:auftakt .18s ease-out}
+}
+@keyframes huepf{0%{transform:scale(.72) rotate(-6deg)}50%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes auftakt{from{transform:translateY(7px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ .top nav,.topActions,.weiter,.leise,.zurListe,.packLeiste,.kleinRow,.hilfe,.meldung,footer,#wissenNav,.spielKopf button{display:none!important}
+ .top{min-height:3rem}
+ body,main{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .aktiv main{min-height:0}
+ .boxdruck #liste[hidden]{display:block!important}
+}
+
+
+/* Auch bei stark vergrößerten Buchstaben bleiben die fünf Wege lesbar. */
+@media screen and (max-width:570px){
+ .top nav{display:flex;flex-wrap:wrap;container-type:inline-size}
+ .top nav a{white-space:nowrap;hyphens:none;flex:1 0 max-content;padding-inline:3px}
+ @container (max-width:17rem){
+  .top nav a{padding:.3rem .12rem}
+  .top nav a .icon{display:none}
+ }
+}
+@media screen{
+ #start{container-type:inline-size}
+ @container (max-width:25rem){
+  .hero{grid-template-columns:1fr;gap:.65rem}
+  .heroArt{width:min(84%,360px);margin-inline:auto}
+ }
+}

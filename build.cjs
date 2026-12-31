@@ -123,8 +123,12 @@ const familyPath='entdecken.html';
 function buildFamily(){
  const family=require('./src/entdecken/build.cjs')({read,env:materia.umwelt(),withBooks,recipes:kitchen.recipes,recipePaths});
  const opening=commonHead('','Gesunde Ernährung für Kinder und Jugendliche · Foodie',
-  'Entdecke, was dein Körper braucht. Lerne acht Lebensmittelgruppen kennen, drucke deine Wochenkarte aus und packe deine eigene Pausenbox.',publicURL+familyPath);
- put(familyPath,opening+'<style>'+family.css+'</style></head><body>\n'+family.body+'<script>'+family.code+'</script></body></html>\n');
+  'Entdecke, was dein Körper braucht und wie Essen und Klima zusammenhängen. Spiel mit Freunden, finde Ideen bei Hunger und pack deine eigene Pausenbox.',publicURL+familyPath);
+ const cssRev=crypto.createHash('sha256').update(family.css).digest('hex').slice(0,10);
+ put('entdecken.css',family.css);
+ const dataRev=crypto.createHash('sha256').update(family.extra).digest('hex').slice(0,10);
+ put('entdecken-ideen.js',family.extra);
+ put(familyPath,opening+'<link rel="stylesheet" href="entdecken.css?v='+cssRev+'"></head><body>\n'+family.body+'<script src="entdecken-ideen.js?v='+dataRev+'"></script><script>'+family.code+'</script></body></html>\n');
 }
 // Die Leseansicht bleibt bei einem blockierten oder fehlgeschlagenen Abruf
 // erreichbar. Erneut laden nur auf Wunsch, an derselben Stelle inkl. Parametern.
@@ -298,7 +302,7 @@ if(oldPath){
 <p>Vielleicht hat sich die Adresse geändert. Über die Sitemap findest du alle Themen, Rechner und Rezepte.</p>
 <nav><a href="${publicURL}#kapitel/sitemap">Sitemap öffnen</a>
 <a href="${publicURL}">Zur Startseite</a></nav></main></body></html>\n`);
- require('./src/app/build.cjs')(paths,rev,recipePaths,[...recipeAssets,familyPath,'wochenkarte.pdf']);
+ require('./src/app/build.cjs')(paths,rev,recipePaths,[...recipeAssets,familyPath,'entdecken.css','entdecken-ideen.js']);
  console.log(indexPaths.length+' Seiten generiert, davon '+kitchen.recipes.length+' Rezepte.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

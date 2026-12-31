@@ -1,0 +1,1501 @@
+*{box-sizing:border-box}
+:root{--ink:#213b4d;--green:#14624f;--berry:#993c60;--line:#d6e4df;--blue:#245b82;--mint:#e7f6ef;--sun:#ffca50;--paper:#fffefa;--gap:clamp(2rem,4.6vw,3.8rem)}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.07rem/1.49 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif}
+html{scroll-padding-top:calc(var(--oben,0px) + 10px);scroll-padding-bottom:calc(var(--unten,0px) + 12px)}
+:focus-visible{outline:3px solid #2a639d;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand{letter-spacing:-.04em;font-weight:750;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.42vw,3.65rem);letter-spacing:-.037em;line-height:1.08}
+h2{font-size:clamp(1.7rem,3.1vw,2.4rem)}
+h3{font-size:clamp(1.3rem,2.05vw,1.58rem)}
+p{text-wrap:pretty}
+a{color:var(--green);font-weight:700;text-decoration-thickness:1.4px;text-underline-offset:.2em}
+button{color:inherit;background:transparent;border:0;cursor:pointer;padding:0;font:inherit;line-height:1.24;font-weight:750}
+button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:#d6eadd}
+button:active:not(:disabled){transform:translateY(1px)}
+button,.more{transition:background-color .15s,box-shadow .15s}
+.wrap{width:min(90%,1170px);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem;z-index:5}
+.skip:focus{top:1rem}
+.vorlagen{width:0;height:0;position:absolute}
+.icon{width:1.3em;height:1.3em;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+header{border-bottom:1px solid var(--line);background:white}
+.top,.brand,nav,.more,.liste,.hint,.credit,.blockTitle,.caption,.kopf,.beispielbilder li,.fotos{display:flex;align-items:center}
+.top,.blockTitle,.credit{justify-content:space-between}
+.top{min-height:74px;gap:12px}
+.brand{text-decoration:none;gap:.24em;font-size:1.75rem;color:var(--ink)}
+.brand svg{width:46px;height:46px;flex-shrink:0}
+.brand span{color:var(--green);font-weight:650;font-size:.81em}
+nav{gap:clamp(.24rem,1vw,.94rem)}
+nav a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;font-size:1rem;padding:10px .65rem;color:var(--ink);text-decoration:none;border-radius:12px}
+nav a[aria-current]{background:var(--mint);color:var(--green);box-shadow:inset 0 -3px var(--green)}
+nav .icon{width:1.32rem;height:1.32rem}
+nav a:hover,.more:hover{text-decoration:underline}
+.hero,.layout,.infos,.rhythmus,.zwei,.lesen,.beispielbilder,.produkte,.pause{display:grid}
+.hero{grid-template-columns:minmax(min-content,44%) minmax(0,1fr);align-items:center;background:white;padding:clamp(1.65rem,3vw,2.7rem) 0 clamp(2rem,3.5vw,3rem);box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+h1 span{white-space:nowrap;position:relative;color:var(--green)}
+h1 svg{position:absolute;width:100%;height:.28em;left:0;bottom:-.105em;z-index:-1}
+.hero p{margin:1.35rem 0 0;max-width:43ch;font-size:clamp(1.06rem,1.5vw,1.18rem);line-height:1.47}
+.hero p+p{margin-top:.7rem}
+.heroArt{width:100%;height:auto;display:block}
+.label{font-size:.87rem;letter-spacing:.065em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:.28rem}
+.art{display:block;width:90px;aspect-ratio:1;flex:none;background-image:var(--sheet,url("bilder/entdecken-sorten.webp"));background-position:var(--x) var(--y);background-size:400% 400%;background-repeat:no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.i0,.i4,.i8,.i12,.i16,.i20,.i24,.i28{--x:0%}
+.i1,.i5,.i9,.i13,.i17,.i21,.i25,.i29{--x:33.333333333333336%}
+.i2,.i6,.i10,.i14,.i18,.i22,.i26,.i30{--x:66.66666666666667%}
+.i3,.i7,.i11,.i15,.i19,.i23,.i27,.i31{--x:100%}
+.i0,.i16,.i1,.i17,.i2,.i18,.i3,.i19{--y:0%}
+.i4,.i20,.i5,.i21,.i6,.i22,.i7,.i23{--y:33.333333333333336%}
+.i8,.i24,.i9,.i25,.i10,.i26,.i11,.i27{--y:66.66666666666667%}
+.i12,.i28,.i13,.i29,.i14,.i30,.i15,.i31{--y:100%}
+.i16,.i17,.i18,.i19,.i20,.i21,.i22,.i23,.i24,.i25,.i26,.i27,.i28,.i29,.i30,.i31{--sheet:url("bilder/entdecken-gruppen.webp")}
+.fotos{mix-blend-mode:multiply}
+.grund,.vielfalt,footer{padding-block:var(--gap)}
+.grund .label{color:var(--blue)}
+.lead,footer p{max-width:78ch;margin-top:.7rem}
+.infos,.beispielbilder,.produkte{grid-template-columns:repeat(3,minmax(0,1fr))}
+.infos{margin:1.35rem 0 0;border-block:1px solid var(--line);padding-block:1.25rem}
+.infos article{display:flex;flex-direction:column;align-items:flex-start;gap:.68rem;isolation:isolate;font-size:1rem;padding-inline:clamp(1.2rem,2.7vw,2rem)}
+.infos article:first-child{padding-left:0}
+.infos article:last-child{padding-right:0}
+.infos article+article{border-left:1px solid var(--line)}
+.kopf{gap:.9rem;color:var(--blue)}
+.kopf .art{width:clamp(52px,5.5vw,76px)}
+.kern{color:#204e73;font-size:1.07rem;font-weight:720;line-height:1.3}
+.mikro .kern{color:var(--berry);margin-bottom:.55rem}
+.beispiele{color:#374d60}
+.beispiele b{color:#244e6a}
+.beispielbilder b,.idee strong{display:block;color:var(--blue);font-weight:750}
+.mikro{padding:1.5rem 0}
+.mikro .kopf{color:var(--berry);gap:.5rem;margin-bottom:.6rem}
+.mikro .icon,.rhythmus .icon{width:32px;height:32px;stroke-width:1.8}
+.beispielbilder,.produkte{padding:0;list-style:none;margin:1.3rem 0 0;gap:1.5rem}
+.beispielbilder li{font-size:1rem;gap:.85rem;margin:0}
+.beispielbilder .icon,.beispielbilder b{color:var(--berry)}
+details{border-block:1px solid #bdcfda}
+summary{cursor:pointer;padding:1rem 0;font-weight:700}
+.extra{color:#224d68}
+.extra p{margin:0 0 .76rem;max-width:86ch;font-size:1rem}
+.rhythmus,.zwei,.lesen{grid-template-columns:1fr 1fr;gap:0 3rem}
+.rhythmus{margin-top:1.65rem;background:#e8f2fc;padding:1.5rem;border-radius:20px;gap:1rem 2rem}
+.rhythmus article{display:flex;align-items:flex-start;gap:1rem;font-size:1rem}
+.rhythmus .icon,.rhythmus h3{color:#275d88}
+.rhythmus h3{font-size:1.22rem;margin:.13rem 0 .42rem}
+.vielfalt{background:#fff3d8}
+.vielfalt .label{color:#884109}
+.erkunden{font-size:1rem;margin-top:.7rem;color:#704313;font-weight:650}
+.produkte{margin:1rem 0;gap:.5rem}
+.produkte li{hyphens:manual;text-wrap:balance;display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.9rem;font-weight:700;text-align:center;line-height:1.2;margin:0}
+.produkte .art{width:min(86%,84px)}
+.idee{border-left:4px solid #379780;padding-left:.8rem;margin-top:.8rem}
+.idee strong{color:var(--green)}
+.i32,.i33,.i34,.i35,.i36,.i37,.i38,.i39,.i40{--sheet:url("bilder/entdecken-kuechen.webp");background-size:300% 300%}
+.i32,.i35,.i38{--x:0%}
+.i33,.i36,.i39{--x:50%}
+.i34,.i37,.i40{--x:100%}
+.i32,.i33,.i34{--y:0%}
+.i35,.i36,.i37{--y:50%}
+.i38,.i39,.i40{--y:100%}
+.idee .i39{clip-path:inset(0 5% 0 0);width:4rem;float:right;margin-left:.4rem}
+.idee:has(.i39){display:flow-root}
+.zwei{margin:2.4rem 0 1.5rem}
+.zwei h3,.umwelt h2{color:var(--berry)}
+.zwei .more{margin-top:.6rem}
+.zwei p,.umwelt p{margin-top:.65rem}
+.fotos{gap:.7rem;margin-bottom:.7rem;isolation:isolate}
+.fotos .art{width:clamp(61px,6vw,82px)}
+.more{display:inline-flex;font-size:1rem;gap:.35rem;text-decoration:none;min-height:44px}
+.safety{padding-top:1.2rem;border-top:1px solid var(--line);font-size:.98rem}
+.umwelt{gap:1.65rem;margin-top:1.65rem;background:#e8f6ef;padding:1.5rem 1.8rem;border-radius:20px}
+.umwelt h2,.umwelt .sosse{hyphens:manual}
+.umwelt .sosse small{line-height:1.55}
+.umwelt h2{color:var(--green)}
+.umwelt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.umwelt .i40{float:right;width:clamp(77px,9vw,108px);margin:0 0 .6rem .65rem}
+.sosse{background:#fffefa;border-radius:16px;margin:0;padding:1.15rem 1.25rem;font-size:.98rem}
+.sosse figcaption b{display:block;font-size:1.11rem;color:var(--green)}
+.sosse .balken{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.3rem .6rem;font-variant-numeric:tabular-nums;min-height:48px;margin-top:.32rem;padding:.54rem .63rem;font-weight:560;font-size:.94rem;border-radius:12px;text-align:left;border:2px solid transparent}
+.balken[aria-pressed=true]{background:var(--mint);border-color:#237560}
+.balken[aria-pressed=true] span:before{content:"✓ ";color:var(--green);font-weight:800}
+@media (hover:hover){.balken:hover{border-color:var(--green)}}
+.gericht:not([hidden]){display:grid;grid-template-columns:25% minmax(0,1fr);align-items:start;gap:.78rem;margin-block:1rem .42rem}
+.gericht img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.gericht .more{font-size:.94rem}
+.gericht p{margin-top:.15rem}
+.balken b{white-space:nowrap}
+.balken i{grid-column:1/-1;background:#edf0e9;height:.62rem;border-radius:1rem}
+.balken i:before{content:"";display:block;width:var(--anteil);height:100%;background:#2b7c70;border-radius:inherit}
+.sosse p,.sosse small{font-size:.92rem}
+.sosse small{display:block;margin-top:.4rem;color:#425969}
+@media screen and (max-width:890px){.umwelt{grid-template-columns:1fr}}
+
+@media screen and (max-width:380px){.idee .i39{width:3.3rem}}
+.blockTitle{gap:12px;flex-wrap:wrap}
+.tabs{background:white;border:1px solid #bddcd0;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;padding:4px;gap:3px}
+.tabs button{transition:none;padding:10px 19px;border-radius:12px;color:var(--green);min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--green);color:white}
+.tabs button:hover:not([aria-pressed=true]){background:var(--mint)}
+.dose{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,.65vw,9px);background:#299688;padding:clamp(8px,1vw,13px);border:3px solid #167267;border-radius:30px;box-shadow:0 6px 0 #156c62,0 11px 0 #d1e8df;margin-bottom:12px}
+.dose:after{content:"";position:absolute;bottom:-11px;width:18%;height:13px;left:41%;background:#ffcb54;border:2px solid #996317;border-radius:4px 4px 8px 8px}
+.slot{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fffcf0;min-width:0;padding:5px 2px 8px;gap:.28rem;border-radius:15px;box-shadow:inset 0 3px 4px #65460a22;border:2px solid #196e67;isolation:isolate}
+button.slot:hover{background:#ffedc4;box-shadow:inset 0 0 0 2px #efa53c}
+.slot:focus-visible{outline:3px solid #13283d;outline-offset:1px}
+.slot .art{width:min(70%,102px)}
+.caption{justify-content:center;flex-wrap:wrap;gap:.26em;font-size:.97rem;text-align:center;line-height:1.21;overflow-wrap:anywhere;font-weight:750}
+.caption .icon{width:1.02em;height:1.02em;color:#126856;stroke-width:2.5}
+#liste{margin-top:10px}
+#liste label{cursor:pointer;min-height:44px;padding:.4rem 0;border-bottom:1px solid #c1e0d5;display:flex;gap:.65rem;align-items:center}
+#liste input{width:1.25rem;height:1.25rem;accent-color:var(--green)}
+#liste label:has(input:checked){text-decoration:line-through;color:var(--green)}
+footer{background:#eaf1f5;font-size:1rem;overflow-wrap:anywhere;hyphens:auto}
+footer h2{font-size:1.69rem}
+.lesen{margin:1rem 0;gap:0 1rem}
+.lesen a{padding:.55rem 0}
+li{margin:.5rem 0}
+.credit{margin-top:1.5rem;gap:1rem;font-size:.95rem;flex-wrap:wrap}
+.pause{grid-template-columns:minmax(0,1fr) 22%;gap:.25rem;align-items:center}
+.trinken{display:flex;flex-direction:column;align-items:center;gap:.45rem;isolation:isolate;color:#24547e}
+.trinken .art{width:100%;max-width:145px}
+@media(min-width:891px){
+ .umwelt>div:first-child{align-self:center}
+}
+.gericht{hyphens:auto}
+.gericht:not([hidden])>div{hyphens:auto}
+:is(.infos,.produkte,.zwei,.rhythmus,.umwelt,.top){overflow-wrap:anywhere;hyphens:auto}
+.infos p,.rhythmus p,.zwei p,.umwelt p{hyphens:manual}
+.infos .beispiele{padding-top:.14rem}
+@supports(grid-template-rows:subgrid){@media(min-width:851px){.infos article{display:grid;grid-template-rows:subgrid;grid-row:span 4}.infos{row-gap:.64rem}.infos .beispiele{margin-top:0}}}
+@media(min-width:950px){.hero>div{padding-right:min(2vw,26px)}}
+@media(max-width:970px){
+ .hero{grid-template-columns:46% 54%}
+ .caption{font-size:.88rem}
+ .zwei{column-gap:1.45rem}
+ .brand{font-size:1.5rem}
+ .kopf{gap:.45rem}
+ .kopf h3{font-size:1.23rem}
+ .infos article{padding-inline:1rem}
+ .infos .art{width:46px}
+ .beispielbilder{gap:.9rem}
+ .beispielbilder li{align-items:flex-start;gap:.54rem}
+ .umwelt{padding:1.1rem;gap:1rem}
+}
+@media(max-width:850px){
+ .infos{padding:0;grid-template-columns:1fr;gap:0}
+ .infos article{display:grid;grid-template-columns:78px auto;padding:1rem 0;gap:.5rem 1rem}
+ .infos .kopf{display:contents}
+ .infos .art{width:100%;grid-row:1/5}
+ .infos .kopf h3{font-size:1.32rem}
+ .infos article+article{border-left:0;border-top:1px solid var(--line)}
+ .infos .beispiele{padding-top:0}
+
+ .rhythmus{grid-template-columns:1fr;gap:1.35rem}
+ .produkte li{font-size:.86rem}
+ .idee{margin:0}
+}
+@media(max-width:800px){
+ .trinken .art{max-width:149px}
+ .beispielbilder{grid-template-columns:1fr;gap:.73rem;margin-top:1rem}
+ .beispielbilder li{align-items:center;gap:.76rem}
+
+}
+@media(max-width:690px){
+ body{font-size:1rem}
+ .wrap{width:91%}
+ .hero{display:flex;flex-direction:column;padding:1.3rem 0 1.1rem;gap:.75rem;text-align:center}
+ h1{font-size:clamp(2rem,9.3vw,2.7rem)}
+ .heroArt{max-width:460px;margin:auto}
+ .hero p{font-size:1.025rem;margin:1.1rem auto 0;max-width:42ch}
+ .hero p+p{margin-top:.55rem}
+ .brand{font-size:1.34rem}
+ .brand svg{width:34px;height:34px}
+ .label{font-size:.79rem}
+ .infos{margin-top:1.05rem}
+ .infos article{display:flex;gap:.43rem;padding:.9rem 0}
+ .infos .kopf{display:flex;gap:.66rem}
+ .infos .art{width:52px}
+ .mikro{padding:1.25rem 0}
+ .mikro .icon,.rhythmus .icon{width:26px;height:26px}
+ .rhythmus{padding:1.1rem;gap:1.2rem}
+ .rhythmus article{gap:.74rem}
+ .rhythmus h3{font-size:1.17rem}
+ .zwei,.lesen{grid-template-columns:1fr}
+ .produkte{margin:.65rem 0 .9rem}
+ .produkte .art{width:min(85%,65px)}
+ .idee{margin-top:.75rem}
+ .zwei{gap:1.46rem;margin-top:1.8rem}
+ .fotos{margin-bottom:.48rem}
+ .umwelt{display:grid;padding:1rem}
+ .umwelt .i40{width:68px}
+ .sosse{padding:1rem}
+ .umwelt h2{font-size:1.23rem;text-wrap:pretty}
+ .packLeiste{font-size:.92rem}
+ .profi{font-size:.92rem}
+ .lesen a{min-height:44px}
+ .zwei .more{margin-top:.16rem}
+ .safety{font-size:.95rem}
+ .credit{gap:.5rem}
+ footer ul{padding-left:1.2rem}
+}
+/* Dieselben Bildkarten für die Wahl des Landes und für einzelne Zutaten. */
+.kacheln button{background:var(--paper);border:2px solid #c9ded6;border-radius:15px;position:relative;isolation:isolate;padding:.58rem}
+.kacheln button[aria-pressed=true]{border-color:#217460;background:#f3fff9;box-shadow:0 2px #217460}
+.kacheln button[aria-pressed=true]:after{content:"✓";position:absolute;right:.24rem;top:.24rem;border-radius:50%;background:#14624f;color:white;font-size:.81rem;font-weight:800;display:grid;place-items:center;width:1.28rem;height:1.28rem}
+.kacheln button:hover{border-color:var(--green)}
+#reiseIdee{padding:.8rem 1rem;background:white;border-radius:12px}
+#reiseIdee b{color:var(--green)}
+#reiseIdee p{margin-top:.25rem}
+#andere{font-size:.94rem;color:var(--green);min-height:44px}
+#liste .fertig:not(:empty){font-weight:750;color:var(--green);margin-top:.6rem}
+#auswahl{color:var(--ink);border:1px solid var(--line);border-radius:24px;width:min(94%,29rem);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;background:var(--paper);padding:.8rem 1.15rem 1.2rem;box-shadow:0 12px 70px #112c3940}
+#auswahl::backdrop{background:#12283c73}
+.wahlKopf{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.6rem}
+#schliessen{font-size:1.8rem;min-width:44px;height:44px;background:var(--mint);border-radius:50%;color:var(--green)}
+html:has(#auswahl[open]){overflow:hidden}
+@media screen and (max-width:690px){
+ #reiseIdee{padding:.76rem}
+ .sosse .balken{padding:.42rem .5rem}
+ .sosse,.umwelt{padding:.82rem}
+}
+@media screen and (max-width:370px){
+ .gericht:not([hidden]){display:block}
+ .gericht img{width:4rem;float:right;margin-left:.5rem}
+ #auswahl{padding:.65rem .75rem 1rem}
+}
+@media screen{
+ .umwelt{container-type:inline-size}
+ @container (max-width:18rem){
+  .produkte{gap:.25rem}
+  .produkte li{font-size:.78rem;hyphens:auto}
+  .gericht:not([hidden]){display:block}
+  .gericht img{width:3.3rem;float:none;margin:0 0 .4rem}
+  .gericht b{display:block}
+  .sosse .balken{padding:.34rem;grid-template-columns:1fr}
+  .sosse{padding:.55rem}
+  .sosse .balken{font-size:.85rem;hyphens:auto}
+ }
+}
+
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media screen{
+ .zumStart{display:inline-flex;align-items:center;min-height:44px;gap:.28rem;line-height:1.2;font-size:.96rem;text-decoration:none}
+ .zumStart:hover{text-decoration:underline}
+}
+@page{size:A4;margin:13mm}
+
+/* Zusätzliche Bildbögen in derselben Aufteilung wie bei den Wissenskarten. */
+.i41,.i42,.i43,.i44,.i45,.i46,.i47,.i48,.i49,.i50,.i51,.i52,.i53,.i54,.i55,.i56{--sheet:url("bilder/entdecken-auswahl.webp");background-size:400% 400%}
+.i41,.i45,.i49,.i53{--x:0.0%}
+.i42,.i46,.i50,.i54{--x:33.333333333333336%}
+.i43,.i47,.i51,.i55{--x:66.66666666666667%}
+.i44,.i48,.i52,.i56{--x:100.0%}
+.i41,.i42,.i43,.i44{--y:0.0%}
+.i45,.i46,.i47,.i48{--y:33.333333333333336%}
+.i49,.i50,.i51,.i52{--y:66.66666666666667%}
+.i53,.i54,.i55,.i56{--y:100.0%}
+.i57,.i58,.i59,.i60,.i61,.i62,.i63,.i64,.i65{--sheet:url("bilder/entdecken-wege.webp");background-size:300% 300%}
+.i57,.i60,.i63{--x:0.0%}
+.i58,.i61,.i64{--x:50.0%}
+.i59,.i62,.i65{--x:100.0%}
+.i57,.i58,.i59{--y:0.0%}
+.i60,.i61,.i62{--y:50.0%}
+.i63,.i64,.i65{--y:100.0%}
+
+/* Die direkten Wege bleiben auch im Browser-Zurück-Verlauf erhalten. */
+[hidden],html:not(.aktiv) .interaktiv{display:none!important}
+:root{--abstand:clamp(1rem,2.4vw,1.8rem);--grenze:2px solid #d5e5e0;--rund:22px}
+body{min-width:0;background:#fffefb}
+img{max-width:100%}
+button:disabled{cursor:default}
+button,a{-webkit-touch-callout:default}
+main,dialog,footer{overflow-wrap:anywhere;hyphens:auto}
+main:focus,[data-view] :is(h1,h2)[tabindex]:focus{outline:none}
+main>*:not(#start){margin-bottom:var(--abstand)}
+@media screen{.aktiv body{display:flex;flex-direction:column;min-height:100svh}.aktiv main{flex:auto;min-width:0}}
+body:has(dialog[open]){overflow:hidden}
+body[data-activ=geschmack]{background:#fffcf6}
+header{background:#fff;z-index:10}
+.top{min-height:72px;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.topActions,.topActions>a,.topActions button,.aktionen,.weiter,.kleinRow,.kleinRow button,.leise,.zurListe,.primaer,.sekundaer,.quellenWeg{display:flex;align-items:center;gap:.48rem}
+.topActions button,.topActions>a{min-height:46px;padding:.42rem .78rem;border-radius:22px;font-size:.95rem;line-height:1.16;font-weight:720;text-decoration:none}
+.topActions>a{background:#fff0df;color:#803d1e;border:1px solid #f0cfa8}
+.topActions>a[aria-current]{box-shadow:0 0 0 2px #954c24}
+.topActions button{color:#355368;min-width:46px;justify-content:center}
+.topActions button[aria-pressed=true]{color:var(--green);background:var(--mint)}
+.tier{width:2.1rem;height:2.1rem;flex:none}
+.topActions a:has(.tier){border-radius:26px;padding:.24rem .75rem .24rem .32rem}
+.top nav{gap:clamp(.17rem,.5vw,.54rem)}
+.top nav a{white-space:nowrap;line-height:1.12;padding-inline:clamp(.32rem,.73vw,.7rem)}
+.brand{font-size:clamp(1.42rem,2vw,1.74rem);min-height:44px}
+.brand svg{width:40px;height:40px}
+.brand:hover{color:var(--green)}
+.top,.wrap{width:min(92%,1170px)}
+.top{width:min(94%,1220px)}
+.hero{padding-block:clamp(1rem,2.7vw,2.35rem) clamp(1.1rem,2.25vw,1.92rem)}
+.hero p{margin-top:1rem;max-width:43ch}
+.hero strong{color:var(--green)}
+.hero h1{font-size:clamp(2.1rem,4.1vw,3.54rem);padding-bottom:.18em}
+.ausflug{padding:clamp(1.05rem,2.3vw,2rem) 0}
+.ausflug h2{font-size:clamp(1.45rem,2.3vw,1.95rem);margin-bottom:1.05rem}
+.gelb{--feld:#fff3d4;--rand:#edcf89;--tinte:#7b4313;--akzent:#ffca53}
+.gruen{--feld:#e5f6ef;--rand:#b2dbcb;--tinte:#105d50;--akzent:#74c6a9}
+.lila{--feld:#f3eefc;--rand:#d8c6f0;--tinte:#5b407e;--akzent:#bea5ec}
+.blau{--feld:#e8f4fe;--rand:#b9daef;--tinte:#275d88;--akzent:#8bc9e9}
+.wege,.schnell,.spielkarten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,1.55vw,1.25rem)}
+.weg,.spielkarten a{background:var(--feld);border:1.5px solid var(--rand);box-shadow:0 4px var(--rand);border-radius:var(--rund);isolation:isolate;text-decoration:none;transition:box-shadow .16s,transform .16s}
+.weg,.schnell a{display:flex;align-items:center;gap:clamp(.75rem,1.6vw,1.4rem);padding:clamp(.85rem,1.5vw,1.25rem);color:var(--ink);font-weight:500;line-height:1.32}
+.weg>.art{width:clamp(78px,8.4vw,110px)}
+.wegText{flex:1}
+.weg b,.schnell b,.spielkarten small{display:block;color:var(--tinte);font-size:clamp(1.25rem,2vw,1.62rem);font-weight:790;letter-spacing:-.036em;line-height:1.15;margin-bottom:.3rem}
+.weg .icon{color:var(--tinte);width:2.3rem;height:2.3rem;background:#fff9;padding:.42rem;border-radius:50%;stroke-width:2.4}
+.schnell{margin-top:1.55rem}
+.schnell a{--tinte:var(--green);text-decoration:none;padding-block:.7rem;gap:.9rem;font-size:1rem;min-height:68px}
+.schnell b{font-size:1.19rem;margin-bottom:.13rem}
+.schnell .art{width:3.85rem}
+.schnell .icon{color:var(--green);margin-left:auto}
+.weiter,.leise,.zurListe,.quellenWeg{display:inline-flex;color:var(--green);text-decoration:underline;text-underline-offset:.2em;min-height:44px;font-size:1rem;font-weight:720}
+.weiter{margin-top:1rem;font-size:1.08rem}
+.primaer,.sekundaer{display:inline-flex;justify-content:center;font-size:1rem;text-align:center;line-height:1.2;border-radius:14px;min-height:48px;padding:.7rem .96rem;font-weight:750;text-decoration:none}
+.primaer{background:var(--green);color:white;border:2px solid var(--green)}
+.sekundaer{background:white;color:var(--green);border:1.5px solid #8bb9a9}
+.sekundaer[aria-pressed=true]{color:var(--green);background:#d9f3e7;border-color:#207361;box-shadow:0 2px #207361}
+button:disabled:not(.slot){opacity:.62}
+.aktionen,.kleinRow{flex-wrap:wrap;gap:.65rem}
+.aktionen{margin-top:1rem}
+.seitenkopf,.spielKopf,.geschmackKopf{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.seitenkopf{margin:var(--abstand) 0 1.15rem}
+.seitenkopf p{margin-top:.36rem}
+.seitenkopf h2,.spielKopf h2{font-size:clamp(1.85rem,3.2vw,2.5rem)}
+.seitenkopf>.leise{border:1px solid #cde2d9;background:#fff;border-radius:14px;text-decoration:none;padding:.55rem .84rem}
+.erklaer,.klein,.hilfe{color:#405c6b}
+.klein,.hilfe{font-size:.96rem}
+.hilfe{display:flex;align-items:flex-start;gap:.55rem;margin-top:1rem;max-width:77ch}
+.hilfe .icon{color:var(--green);margin-top:.1em}
+.hilfe b{color:#284651}
+.kleineInfo:not(:empty){position:fixed;pointer-events:none;bottom:calc(var(--unten,0px) + 1.2rem);left:50%;transform:translateX(-50%);background:#173f45;color:#fff;text-align:center;box-shadow:0 3px 20px #0001;border-radius:16px;width:max-content;max-width:92vw;z-index:14;font-weight:650;font-size:1rem;padding:.7rem 1rem}
+.reiter{display:flex;flex-wrap:wrap;gap:.4rem}
+.reiter a,.reiter button{flex:0 1 auto;padding:.58rem 1rem;font-size:1rem;border:1.5px solid #c8ded4;background:white;border-radius:24px;color:var(--green);min-height:46px;text-decoration:none;font-weight:720;box-shadow:none}
+.reiter [aria-current],.reiter button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#wissenNav{margin:1rem auto 1.3rem;justify-content:center}
+.aktiv .grund,.aktiv .vielfalt{padding-block:1.4rem}
+.aktiv .vielfalt{padding-block:var(--abstand);margin:0}
+.aktiv .grund{border-top:1px solid #dde8e3}
+.aktiv #klima{margin-top:1.25rem}
+.umwelt h2{font-size:clamp(1.55rem,2.5vw,2.1rem);color:var(--green)}
+.anders{padding:.02rem 0 .4rem}
+.forschungen{padding-bottom:1.5rem}
+footer{padding-block:1rem}
+.credit{margin:0}
+.credit a{min-height:44px}
+.credit .zumStart{font-size:1rem;text-decoration:underline}
+@media (hover:hover){
+ .weg:hover,.spielkarten a:hover{transform:translateY(-3px);box-shadow:0 7px var(--rand)}
+ .schnell a:hover,.leise:hover,.weiter:hover{text-decoration:underline;text-decoration-thickness:2px}
+ .primaer:hover{background:#104b3e}
+ .sekundaer:hover,.topActions>a:hover,.reiter button:hover{border-color:var(--green)}
+}
+@media screen and (min-width:1121px){
+ header{position:sticky;top:0}
+ .topActions button{padding-inline:.4rem}
+}
+/* Auch beim Drehen des iPads bleibt die Leiste unten. */
+@media screen and (max-width:1120px), screen and (max-width:1440px) and (pointer:coarse) and (hover:none){
+ header{position:relative;top:auto}
+ .top{min-height:64px}
+ .top nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;display:grid;gap:0;grid-template-columns:1fr 1.16fr 1fr 1.1fr 1.48fr;padding:3px max(env(safe-area-inset-right),calc((100vw - 800px)/2),3px) env(safe-area-inset-bottom) max(env(safe-area-inset-left),calc((100vw - 800px)/2),3px);border-top:1px solid #c6dcd5;box-shadow:0 -4px 16px #163a3010}
+ .top nav a{min-width:0;overflow-wrap:anywhere;flex-direction:column;gap:3px;white-space:normal;line-height:1.17;font-size:clamp(.78rem,3.35vw,.975rem);padding:6px 1px 9px;border-radius:0 0 12px 12px;hyphens:auto;text-align:center}
+ .top nav a[aria-current]{box-shadow:inset 0 3px var(--green)}
+ .top nav a:focus-visible{outline-offset:-3px}
+ body{padding-bottom:var(--unten,4.5rem)}
+ .hero{grid-template-columns:48% 52%}
+ .hero p{font-size:1.03rem}
+ .hero h1{font-size:clamp(2.15rem,4.3vw,3rem);padding-bottom:.12em}
+}
+@media screen and (max-width:900px){
+ .weg{gap:.7rem;position:relative;align-items:center;padding:1.05rem}
+ .weg .icon{position:absolute;top:.75rem;right:.7rem;width:1.5rem;height:1.5rem;padding:.22rem}
+ .weg b{padding-right:1rem}
+ .wegText{font-size:.97rem}
+ .schnell a{padding:.6rem;gap:.65rem}
+ .hero p+p{margin-top:.46rem}
+}
+@media screen and (max-width:690px){
+ .hero{padding-block:1.2rem 1rem}
+ .hero h1{font-size:clamp(1.85rem,7.6vw,2.42rem);padding-bottom:.12em}
+ .hero br{display:initial}
+ .hero p{font-size:1rem;margin-top:.85rem}
+ .heroArt{width:min(81%,320px)}
+ .brand{font-size:1.2rem;gap:.18rem}
+ .brand svg{width:33px;height:33px}
+ .top{min-height:56px;gap:.2rem}
+ .topActions{gap:.12rem}
+ .topActions button{padding-inline:.3rem}
+ .topActions>a{font-size:.9rem;padding-inline:.63rem}
+ .topActions button span{display:none}
+ .schnell{grid-template-columns:1fr;gap:0;margin-top:1rem}
+ .schnell .art{width:3.25rem}
+ .wege{gap:.8rem}
+ .weg{padding:.85rem .75rem;flex-direction:column;align-items:flex-start;font-size:.91rem;border-radius:18px}
+ .weg .art{width:clamp(60px,16vw,80px)}
+ .weg .icon{width:1.9rem;height:1.9rem;padding:.3rem}
+ .weg b{padding:0;font-size:1.15rem;hyphens:manual;text-wrap:balance}
+ .wegText{font-size:.93rem}
+ .ausflug h2{margin-bottom:.8rem}
+ #wissenNav,.geschmackKopf+.erklaer{margin-top:.7rem}
+ #wissenNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin-bottom:.8rem}
+ .reiter a,.reiter button{font-size:.92rem;padding:.42rem .7rem;min-height:44px}
+ .seitenkopf{margin-top:.88rem;margin-bottom:.84rem;gap:.2rem}
+ .seitenkopf p{font-size:.97rem}
+ .seitenkopf h2,.spielKopf h2{font-size:1.68rem}
+ .seitenkopf>.leise{background:none;border:0;text-decoration:underline;padding:0}
+ .credit{gap:.28rem .7rem;font-size:.87rem}
+ .aktiv .grund{padding-block:1.08rem}
+ .tierKlima{font-size:1rem}
+}
+@media screen and (max-width:370px){
+ .brand span{display:none}
+ .top nav a{font-size:.74rem}
+ .wege{gap:.77rem .55rem}
+ .weg{padding:.68rem}
+ .weg b{font-size:1.07rem}
+ .wegText{font-size:.87rem}
+ .weg .icon{width:1.53rem;height:1.53rem}
+}
+@media screen and (max-height:460px){
+ .top nav a{flex-direction:row;gap:5px;font-size:.86rem}
+ .top nav .icon{width:1rem}
+}
+@media screen and (max-height:460px) and (max-width:540px){.top nav .icon{display:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .huepf{animation:huepf .42s cubic-bezier(.25,.78,.28,1)}
+ .auftakt{animation:auftakt .28s ease-out}
+ .seiteDa{animation:auftakt .21s ease-out}
+ dialog[open]{animation:auftakt .18s ease-out}
+}
+@keyframes huepf{0%{transform:scale(.72) rotate(-6deg)}50%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes auftakt{from{transform:translateY(7px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+ .top nav,.topActions,.weiter,.leise,.zurListe,.packLeiste,.kleinRow,.hilfe,.meldung,footer,#wissenNav,.spielKopf button{display:none!important}
+ .top{min-height:3rem}
+ body,main{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .aktiv main{min-height:0}
+ .boxdruck #liste[hidden]{display:block!important}
+}
+
+
+/* Auch bei stark vergrößerten Buchstaben bleiben die fünf Wege lesbar. */
+@media screen and (max-width:570px){
+ .top nav{display:flex;flex-wrap:wrap;container-type:inline-size}
+ .top nav a{white-space:nowrap;hyphens:none;flex:1 0 max-content;padding-inline:3px}
+ @container (max-width:17rem){
+  .top nav a{padding:.3rem .12rem}
+  .top nav a .icon{display:none}
+ }
+}
+@media screen{
+ #start{container-type:inline-size}
+ @container (max-width:25rem){
+  .hero{grid-template-columns:1fr;gap:.65rem}
+  .heroArt{width:min(84%,360px);margin-inline:auto}
+ }
+}
+
+/* Hunger: Situation und fertige Idee nebeneinander, in der schmalen Ansicht direkt darunter. */
+.hungerLayout{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:start;gap:clamp(1rem,3vw,2.4rem)}
+.situationen{padding-top:.2rem}
+.situationen [role=group],.plaetze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66rem}
+.situationen h3{margin:1.55rem 0 .76rem;font-size:1.21rem}
+.situationen button,.plaetze button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.45rem;background:white;border:var(--grenze);border-radius:18px;padding:.9rem .35rem;line-height:1.22;isolation:isolate;text-wrap:balance;min-height:9.6rem}
+.situationen button[aria-pressed=true]{border-color:#20816c;background:#edf9f2;color:#135b48;box-shadow:0 3px #20816c}
+.situationen button[aria-pressed=true]:after{content:"✓";position:absolute;top:.3rem;right:.3rem;background:var(--green);color:white;border-radius:50%;font-weight:750;width:1.28rem;line-height:1.28rem;font-size:.81rem}
+.situationen .art{width:min(77%,90px)}
+.vorschlag{background:var(--feld);padding:clamp(1rem,2.1vw,1.7rem);border:1px solid var(--rand);border-radius:24px;min-width:0}
+.ideenKopf,.tellerTitel,.weiterKochen{display:flex;align-items:center;justify-content:space-between;gap:.5rem .96rem;flex-wrap:wrap}
+.ideenKopf span{font-size:.96rem;font-weight:710;color:var(--tinte)}
+#naechste{display:inline-flex;gap:.4rem;align-items:center;padding:.5rem .8rem;border-radius:14px;background:#fff9;border:1.5px solid var(--rand);color:var(--tinte);font-size:.96rem;min-height:44px}
+.vorschlag h3{margin-top:.7rem;font-size:clamp(1.42rem,2.4vw,1.8rem)}
+.tellerTitel span{display:inline-flex;gap:.36rem;align-items:center;font-size:.93rem;font-weight:650;margin-top:.7rem}
+.zutatenBilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19%,100px),1fr));gap:.54rem;margin-top:1.1rem}
+.zutatenBilder button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:14px;background:#fffdf6;padding:.6rem .18rem;gap:.26rem;border:1px solid #f1dfb5;font-size:clamp(.85rem,1.36vw,.99rem);isolation:isolate}
+.zutatenBilder button .icon,.kacheln .icon{position:absolute;left:.37rem;top:.4rem;fill:var(--berry);color:var(--berry);background:white;padding:.16rem;border-radius:50%;width:1.47rem;height:1.47rem}
+.zutatenBilder .art{width:min(82%,86px)}
+.lehrsatz{font-size:.9rem;margin:.5rem 0 1rem;color:#704d28}
+.weiterKochen{margin-top:1rem}
+.weiterKochen p{flex:1 1 11rem;color:#5a4528;font-size:.94rem}
+.vorschlag .idee{border-color:#e6ac3a;margin-top:.8rem;line-height:1.39;color:#623f17}
+.einzelBild{display:flex;align-items:center;gap:1rem}
+.einzelBild .art{width:24%}
+.einstufen+.klein{margin-top:.8rem}
+@media(min-width:751px) and (max-width:970px){
+ .hungerLayout{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:1.18rem}
+ .situationen [role=group]{grid-template-columns:1fr;gap:.46rem}
+ .situationen button{flex-direction:row;justify-content:flex-start;gap:.65rem;min-height:4.08rem;padding:.4rem .8rem .4rem .44rem;font-size:1rem;text-align:left}
+ .situationen button[aria-pressed=true]:after{top:.19rem;right:.22rem}
+ .situationen h3{margin:1.2rem 0 .65rem;font-size:1.1rem}
+ .situationen .art{width:3.26rem}
+ .zutatenBilder button{font-size:.87rem}
+}
+@media(max-width:750px){
+ .hungerLayout{grid-template-columns:1fr;gap:1rem}
+ .situationen .art{width:min(68%,56px)}
+ .situationen button{min-height:6.14rem;border-radius:15px;gap:.26rem;padding:.45rem .22rem;font-size:.91rem;line-height:1.12}
+ .situationen [role=group]{gap:.42rem}
+ .situationen h3{font-size:1.02rem;margin:.89rem 0 .38rem}
+ .situationen button[aria-pressed=true]:after{top:.15rem;right:.18rem}
+ .vorschlag{padding:.87rem}
+ .vorschlag .idee{padding-left:.6rem}
+ .weiterKochen .primaer{flex:auto}
+ .tellerTitel{gap:.15rem .65rem}
+ .tellerTitel span{margin:.45rem 0 0}
+ .zutatenBilder{gap:.34rem;margin-top:.75rem}
+ .zutatenBilder button{font-size:.8rem;line-height:1.13}
+}
+@media(max-width:450px){
+ .seitenkopf{align-items:flex-start}
+ .unterwegs .seitenkopf>div{display:contents}
+ .unterwegs .seitenkopf>p{order:3;flex-basis:100%;margin-top:0}
+ .unterwegs .seitenkopf{align-items:center;margin-bottom:.5rem}
+ .unterwegs .leise{font-size:.9rem}
+ .unterwegs h2{font-size:1.55rem}
+ .lehrsatz,.tellerTitel span{font-size:.85rem}
+ .vorschlag{border-radius:18px}
+ .ideenKopf span{font-size:.88rem}
+ #naechste{padding:.38rem .55rem;gap:.23rem;font-size:.88rem}
+ .zutatenBilder:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zutatenBilder:has(button:nth-child(4)) button{flex-direction:row;gap:.26rem;text-align:left;padding:.45rem .2rem;justify-content:flex-start}
+ .zutatenBilder:has(button:nth-child(4)) .art{width:32%}
+}
+@media(max-width:360px){.situationen button{font-size:.83rem}.unterwegs h2{font-size:1.34rem}}
+/* Die Pausenbox und eine einzige Rückmeldung zum letzten Schritt. */
+.boxBogen{border-radius:26px;padding:clamp(1.12rem,2.3vw,1.9rem);border:1px solid #badfd1;background:#e6f5ee}
+.layout{grid-template-columns:minmax(0,1.01fr) minmax(0,1fr);align-items:start;gap:clamp(1.1rem,3.8vw,3rem)}
+.demo,.boxText{min-width:0;container-type:inline-size}
+.demo .tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1.1rem}
+.demo .tabs button{padding:.42rem .2rem;min-width:0}
+.pause{gap:.66rem;grid-template-columns:minmax(0,1fr) 21%}
+.trinken{border-radius:17px;border:1.5px dashed #85b7b2;min-height:7rem;align-self:stretch;justify-content:center;padding:.2rem;background:#fff7}
+.trinken .art{width:100%;max-width:95px}
+.trinken .caption{font-size:.91rem;overflow-wrap:anywhere}
+.slot,.trinken{position:relative}
+.slot{min-height:7.7rem}
+.slot .art{width:min(73%,100px)}
+.mehrFaecher .slot .art{width:min(63%,69px)}
+.mehrFaecher .slot{min-height:5.2rem}
+.slot.offen{background:#fffcf0bd;box-shadow:none;border:2px dashed #207669;color:#20564f}
+.slot>.icon,.trinken>.icon{height:2.08rem;width:2.08rem;stroke-width:2}
+.slot.offen .caption{font-size:.88rem}
+.kleinRow{margin-top:.67rem;gap:0 .55rem;justify-content:space-between}
+.kleinRow button{min-height:46px;color:var(--green);font-size:.97rem;gap:.3rem}
+.kleinRow button:first-child{background:white;border:1.5px solid #99c5b4;padding:.6rem .79rem;border-radius:14px}
+#idee h3{font-size:clamp(1.42rem,2.2vw,1.86rem)}
+.anleitung{margin-top:.5rem}
+.entdeckung{display:flex;align-items:flex-start;padding:1rem 1.1rem;gap:.72rem;background:#fff;border-radius:17px;margin-top:1rem;font-size:1.035rem;line-height:1.42;font-weight:540}
+.entdeckung>.icon{width:1.7rem;height:1.7rem;fill:#ffd64d;stroke:#855220;stroke-width:1.75}
+.wechselTipp{display:flex;align-items:center;justify-content:space-between;gap:.45rem .82rem;flex-wrap:wrap;margin-top:.95rem}
+.wechselTipp p{font-size:.97rem;line-height:1.38;color:#285046;flex:1 1 10rem}
+#anregen{display:flex;align-items:center;gap:.47rem;padding:.37rem .65rem .37rem .42rem;min-height:49px;max-width:15.5rem;border-radius:15px;border:1.5px solid #98cbb6;background:#f8fffb;font-size:.94rem;color:var(--green);text-align:left;isolation:isolate}
+#anregen .art{width:2.7rem}
+#anregen span:not(.art){flex:1}
+#anregen .icon{width:1.1rem}
+.packLeiste{margin-top:1.06rem}
+#merken[aria-pressed=true] .icon{fill:#b24963;color:#b24963}
+#merkHinweis:not(:empty){font-size:.92rem;margin-top:.6rem;color:#275345}
+#merkHinweis a{display:inline-flex;align-items:center;min-height:44px}
+#liste{padding:1rem;background:#fff;border-radius:17px}
+#liste h3{font-size:1.24rem}
+#liste button{margin-top:.34rem}
+.boxFuss{display:flex;align-items:center;gap:1rem;margin-top:1.1rem;justify-content:space-between}
+.boxFuss .hilfe{margin:0;max-width:72ch}
+.boxFuss button{flex-shrink:0}
+@container(max-width:27rem){
+ .kleinRow button{font-size:.88rem}
+ .caption{font-size:.87rem}
+ .caption .icon{width:17px;height:17px;position:absolute;top:.18rem;right:.18rem;background:#fffaf0;border-radius:50%;padding:1px}
+ .slot .art{width:min(72%,85px);margin-top:.32rem}
+ .dose{padding:.46rem;gap:.35rem;border-radius:22px;border-width:2px}
+ .pause{gap:.45rem}
+ .trinken .caption{font-size:.84rem}
+ .packLeiste{justify-content:flex-start;gap:.45rem}
+ .packLeiste button{font-size:.94rem;padding:.54rem .63rem}
+}
+@container(max-width:21rem){
+ .demo .tabs button{font-size:.88rem}
+ .demo .tabs{margin-bottom:.75rem}
+ .slot{min-height:6.5rem}
+ .slot .art{width:min(71%,69px)}
+ .trinken{min-height:4.6rem}
+ .caption{font-size:.83rem}
+ .kleinRow button{font-size:.85rem}
+ .kleinRow button:first-child{padding:.36rem .46rem}
+ .entdeckung{padding:.72rem;font-size:.98rem;gap:.47rem}
+ #idee h3{font-size:1.35rem}
+ .packLeiste button{font-size:.87rem;padding:.46rem .54rem}
+}
+@container(max-width:18rem){
+ .pause{grid-template-columns:1fr}
+ .trinken{flex-direction:row;min-height:48px}
+ .trinken .art{width:2.4rem}
+ .trinken .caption .icon{position:static;background:none}
+ .dose{gap:.3rem;padding:.36rem}
+ .slot .art{width:60px}
+ .demo .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .boxBogen{border-radius:19px;padding:.95rem}
+ .boxFuss{flex-direction:column;align-items:start;gap:.5rem}
+ .box .seitenkopf{align-items:center;margin-bottom:.84rem}
+ .box .seitenkopf>div{display:contents}
+ .box .seitenkopf p{order:3;flex-basis:100%;margin-top:0}
+ .box .seitenkopf .leise{font-size:.9rem;gap:.25rem}
+ .box .seitenkopf h2{font-size:1.52rem}
+ .box .packLeiste{gap:.5rem;justify-content:flex-start}
+ .kleinRow{margin-top:.35rem}
+ .entdeckung{margin-top:.62rem}
+ .demo{max-width:500px;margin:auto;width:100%}
+}
+@media(max-width:440px){
+ .box{width:94%}
+ .boxBogen{padding:.7rem}
+ .box .seitenkopf{width:97%;margin-inline:auto}
+ .box .seitenkopf h2{font-size:clamp(1.25rem,5.75vw,1.52rem)}
+ .box .seitenkopf p{font-size:.92rem}
+ .layout{gap:.64rem}
+ .anleitung{font-size:.95rem}
+}
+
+
+/* Bildauswahl und persönliche Plätze. */
+#auswahl{background:var(--paper);width:min(94%,33rem);padding:0 1.15rem 1.22rem}
+#auswahl.gross{width:min(94%,48rem)}
+#auswahl .wahlKopf{position:sticky;top:0;z-index:3;background:var(--paper);padding:.9rem 0 .7rem;margin:0}
+#schliessen{display:grid;place-items:center}
+#schliessen .icon{width:24px;height:24px}
+.gruppenWahl h4,.geschmacksGruppe h4{margin:1rem 0 .62rem;font-size:1.04rem;letter-spacing:-.02em;color:#3e5869}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.46rem,45%),1fr));gap:.66rem}
+.kacheln button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.18;gap:.22rem;font-size:.96rem;min-height:6.4rem}
+.kacheln .art{width:min(82%,80px)}
+.kacheln button .icon{top:.12rem;left:.12rem}
+.gross .kacheln .art{width:min(75%,68px)}
+#alternativen .kacheln:not(:has(button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.zutatenDialog .aktionen{justify-content:space-between;margin-top:.7rem;gap:.28rem .7rem}
+#auswahl p.klein{line-height:1.38}
+.plaetze{margin-block:1rem}
+.plaetze button{min-height:7.4rem;line-height:1.2;font-size:1rem;gap:.18rem}
+.plaetze button span{font-size:.83rem;color:#436058;font-weight:600}
+.plaetze .tier{width:3.34rem;height:3.34rem}
+.plaetze button:disabled{background:var(--mint);opacity:1;border-color:#accbc1}
+#woBinIch{color:#405c6b}
+.speicherLeiste{display:flex;flex-wrap:wrap;gap:.56rem 1rem;align-items:center;background:var(--mint);padding:.88rem 1.12rem;border-radius:20px}
+.speicherLeiste>span:not(.tierTrio){flex:1 1 11rem}
+.speicherLeiste .tier{width:3.4rem;height:3.4rem}
+.tierTrio{display:flex;padding-right:.4rem}
+.tierTrio .tier{border:3px solid #fff;margin-right:-.82rem;border-radius:100%}
+.tierTrio .tier:nth-child(2){transform:translateY(-.33rem)}
+.schatz{margin:1.32rem 0;border-bottom:1px solid #dfe6dc;padding-bottom:1rem}
+.schatz p{margin-block:.4rem}
+.lieblingsListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.72rem;margin-top:.88rem}
+.liebling{position:relative;border:1px solid #c8ded4;background:white;border-radius:16px}
+.liebling [data-laden]{display:flex;align-items:center;gap:.92rem;padding:.7rem 2.73rem .68rem .68rem;min-height:100%;width:100%;text-align:left;border-radius:inherit}
+.liebling [data-entfernen]{position:absolute;top:0;right:0;width:44px;height:44px;color:#405c6b}
+.liebling strong,.liebling small,.liebling em{display:block;font-size:.9rem;font-weight:550;margin-top:.25rem;color:#405c6b}
+.liebling strong{color:var(--green);display:flex;align-items:center;gap:.3rem;font-weight:730}
+.miniFach{display:grid;flex:0 0 5.2rem;grid-template-columns:1fr 1fr;border:4px solid #239381;gap:3px;background:#239381;border-radius:14px}
+.miniFach .art{background-color:white;width:100%;border-radius:8px;mix-blend-mode:normal}
+.geschmackKopf{margin-top:1.2rem}
+.erklaer{margin:.48rem 0 .7rem;max-width:62ch}
+.produkteWahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:.74rem}
+.wahlFeld{display:flex;flex-direction:column;align-items:center;gap:.26rem;justify-content:space-between;text-align:center;padding:.5rem .3rem .44rem;border:var(--grenze);border-radius:18px;background:#fff;isolation:isolate;font-size:1rem;line-height:1.23}
+.wahlFeld .art{width:min(85%,72px)}
+.wahlFeld:has([data-stimme="1"][aria-pressed=true]){background:#fff4ed;border-color:#d39791}
+.wahlFeld:has([data-stimme="-1"][aria-pressed=true]){background:#e8f3fb;border-color:#83a8c0}
+.noten{display:flex;gap:clamp(2px,.45rem,9px);justify-content:center;max-width:100%;flex-wrap:wrap}
+.noten button{border:1.5px solid #d7deda;display:grid;place-items:center;background:#fff;border-radius:25px;color:#2c5361;min-width:clamp(46px,3rem,60px);min-height:clamp(46px,2.86rem,60px)}
+.noten [data-stimme="1"]{color:#9e3a58}
+.noten [data-stimme="1"][aria-pressed=true]{color:white;background:#9e3a58;border-color:#9e3a58}
+.noten [data-stimme="1"][aria-pressed=true] .icon{fill:white}
+.noten [data-stimme="-1"][aria-pressed=true]{background:#295780;color:#fff;border-color:#295780}
+#vorliebenFilter{padding-block:.16rem}
+.leerText{margin:1.4rem 0}
+#loeschZeile{margin-top:1rem}
+@media(min-width:751px) and (max-width:980px){
+ .produkteWahl{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.22rem),1fr));gap:.5rem}
+ .wahlFeld{font-size:.97rem}
+}
+@media (max-width:750px){
+ .geschmackKopf .primaer{min-height:44px;font-size:.93rem;padding:.52rem .68rem}
+ .produkteWahl{grid-template-columns:repeat(4,minmax(0,1fr));gap:.57rem}
+ #geschmack .seitenkopf{gap:.65rem}
+ #geschmack .seitenkopf>div{display:contents}
+ #geschmack .seitenkopf p{order:3;flex-basis:100%}
+ .speicherLeiste{padding:.86rem}
+ .speicherLeiste .tier{width:2.8rem;height:2.8rem}
+ .speicherLeiste .primaer{flex:auto}
+ #vorliebenFilter{gap:.25rem}
+ #vorliebenFilter button{flex:auto;font-size:.88rem;padding:.4rem}
+ .wahlFeld{font-size:.91rem}
+ .noten button{min-width:44px;min-height:44px}
+}
+@media (max-width:535px){
+ .produkteWahl{grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+ .wahlFeld{padding:.46rem .12rem;border-radius:15px;font-size:.88rem}
+ .wahlFeld .art{width:min(80%,60px)}
+ .noten{gap:.1rem}
+ .tierTrio .tier:nth-child(n+4){display:none}
+}
+@media(max-width:440px){
+ #auswahl{padding:0 .8rem 1rem}
+ .kacheln{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}
+ .kacheln button{font-size:.9rem;padding:.54rem .22rem;border-radius:13px;min-height:5.76rem}
+ .kacheln .art{width:min(80%,64px)}
+ .plaetze{gap:.38rem}
+ .plaetze button{font-size:.89rem;padding:.54rem .16rem}
+ .plaetze .tier{width:min(3rem,85%);height:auto;aspect-ratio:1}
+ .einzelBild{align-items:flex-start;gap:.78rem}
+ .einstufen .sekundaer{font-size:.92rem;padding:.52rem}
+ .miniFach{flex-basis:4.15rem}
+}
+@media(max-width:360px){.produkteWahl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:460px){
+ #auswahl{max-height:92dvh}
+ .kacheln button{font-size:.91rem;padding:.34rem;min-height:3.25rem}
+ .kacheln .art,.gross .kacheln .art{width:3rem}
+}
+@media(hover:hover){
+ :is(.noten,.situationen,.plaetze,.zutatenBilder) button:hover,.trinken:hover,#anregen:hover,#naechste:hover{border-color:var(--green)}
+ .liebling [data-laden]:hover{background:var(--mint)}
+}
+@media print{
+ .boxdruck .layout{display:block}
+ .boxdruck .demo{max-width:105mm;margin:auto}
+ .boxdruck #idee{margin:1rem 0}
+ .boxdruck .entdeckung,.boxdruck .wechselTipp,.boxdruck .kleinRow,.boxdruck .tabs,.boxdruck .caption .icon,.boxdruck #merkHinweis,.boxdruck .boxFuss,.boxdruck .seitenkopf p,.boxdruck .slot.offen{display:none!important}
+ .boxdruck .boxBogen{padding:4mm}
+ .boxdruck #liste{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+ .boxdruck #liste label{font-size:11pt}
+ .boxdruck #liste h3,.boxdruck #liste p{grid-column:1/-1}
+}
+
+/* Suchen, ohne eine Liste mit vielen Zutaten durchblättern zu müssen. */
+.nurLesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suchleiste{display:flex;gap:.9rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:1.04rem}
+.suchleiste .reiter{margin:0}
+.suche{display:flex;align-items:center;gap:.55rem;background:white;border:1.5px solid #aac5b9;padding:0 .72rem;min-height:46px;color:var(--green);border-radius:14px;min-width:0;max-width:100%}
+.suche input{min-height:44px;background:white;color:var(--ink);font:inherit;font-size:1rem;border:0;min-width:0;width:100%;margin:0;padding:0}
+.suche:focus-within{outline:3px solid #225f99}
+.suche input:focus{outline:none}
+.suche input::placeholder{color:#526774}
+#wahlInhalt .suche{margin:.6rem 0}
+.alleIdeen{display:grid;gap:.62rem;margin-top:.85rem}
+.alleIdeen button{padding:.69rem .82rem;display:grid;grid-template-columns:1fr auto auto;gap:.65rem;align-items:center;border:1.6px solid var(--line);border-radius:14px;background:white;text-align:left;isolation:isolate}
+.alleIdeen [aria-current],.alleIdeen button:hover{border-color:var(--green);background:var(--mint)}
+.alleIdeen b{font-size:1.08rem;line-height:1.29;color:var(--green)}
+.alleIdeen small{display:block;color:#39556a;font-size:.94rem;line-height:1.33;margin-top:.25rem;font-weight:510}
+.bilderReihe{display:flex;gap:.24rem;flex-wrap:wrap}
+.bilderReihe .art{width:3.38rem}
+.wahlFilter .art{width:2.1rem}
+#suchenMit{padding:.42rem .73rem}
+#wahlInhalt .wahlFilter{margin-top:.08rem}
+.trinken{background:#fff}
+.trinken .art{mix-blend-mode:normal}
+@media(min-width:751px){#auswahl[open]{margin:auto;inset:0}}
+@media(max-width:630px){
+ .alleIdeen button{gap:.5rem;grid-template-columns:1fr auto}
+ .alleIdeen .bilderReihe{grid-row:1;grid-column:1}
+ .alleIdeen .icon{grid-row:1/3;grid-column:2}
+ .bilderReihe .art{width:clamp(2.25rem,12vw,3rem)}
+ .alleIdeen small{font-size:.89rem}
+ .suche{flex-basis:100%}
+ .suchleiste{margin-block:.65rem;gap:.65rem}
+}
+@media(max-width:360px){.ideenKopf{gap:.35rem}}
+
+/* Bei starker Textvergrößerung eine Spalte früher umbrechen. */
+#wahlInhalt,.spiele,.ausflug,.spiel{container-type:inline-size}
+#wahlInhalt :is(.kacheln,.plaetze) button{min-width:0}
+.plaetze button :is(span,b),.kacheln button span:not(.art){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+@container(max-width:17rem){
+ #wahlInhalt :is(.kacheln,.plaetze){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #wahlInhalt .kacheln{gap:.42rem}
+ #wahlInhalt .kacheln .art{max-width:95%}
+ #wahlInhalt .kacheln button{padding-inline:.15rem}
+ .wege{grid-template-columns:1fr}
+ .wege .weg{flex-direction:row;align-items:center}
+ .wege .weg .icon{display:none}
+}
+@container(max-width:14rem){
+ .bilderReihe{display:none}
+ #wahlInhalt .alleIdeen button{grid-template-columns:1fr}
+ #wahlInhalt .kacheln button{font-size:.84rem}
+ #wahlInhalt .alleIdeen .icon{display:none}
+ #wahlInhalt .einzelBild{flex-direction:column}
+ #wahlInhalt .aktionen{flex-direction:column;align-items:stretch}
+}
+
+
+#auswahl.gross #entnehmen{margin-top:.3rem}
+#geschmack .erklaer+.hilfe{margin-block:.56rem}
+#ausVorrat{color:var(--green)}
+@media (max-width:690px){
+ .unterwegs .seitenkopf{gap:.15rem .72rem}
+ #ausVorrat{font-size:.94rem}
+}
+
+/* Ruhige Berührungsflächen, die Bewegungen reagieren auf eine Aktion. */
+.spiele,.spiel{--purpur:#593e79}
+.spiel{max-width:980px;padding-top:.82rem}
+.spielkarten a{display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);font-weight:500;overflow:hidden;padding:0 1.18rem 1.18rem;position:relative}
+.spielkarten small{font-weight:720;color:var(--tinte);font-size:.92rem;letter-spacing:0}
+.spielkarten h3{display:flex;align-items:center;color:var(--tinte);gap:.4rem;font-size:clamp(1.3rem,2.1vw,1.66rem);margin:.42rem 0 .28rem}
+.spielkarten h3 .icon{margin-left:auto;background:#fff9;padding:.33rem;border-radius:50%}
+.spielkarten p{line-height:1.35;font-size:1.02rem}
+.buehne{display:flex;flex:1;align-items:center;justify-content:center;position:relative;padding:.92rem 0}
+.buehne .art{position:relative;width:clamp(6.7rem,12.8vw,9.3rem)}
+.kleinesBeet .art{width:min(32%,100px)}
+.kleinesBeet .art:nth-child(1){transform:rotate(-25deg)}
+.kleinesBeet .art:nth-child(2){align-self:flex-end;margin-bottom:-.6rem}
+.kleinesBeet .art:nth-child(3){transform:rotate(12deg)}
+.kleinesBeet:after{content:"";position:absolute;bottom:.86rem;left:8%;width:84%;height:13%;background:#c9e8d8;border-radius:60% 48% 44% 34%;z-index:-1}
+.spielKopf{margin:.28rem 0 1rem}
+.spielKopf .leise{font-size:.98rem}
+.spielfrage,.antwort{display:flex;gap:.88rem;align-items:center}
+.spielfrage{background:#ffefd2;border-radius:21px 21px 0 0;padding:.66rem 1.35rem}
+.spielfrage .art{width:clamp(64px,7vw,84px)}
+.spielfrage>div,.antwort p{min-width:0}
+.antwort button{max-width:100%}
+.spielfrage b{font-size:1.45rem;color:#704313;letter-spacing:-.02em}
+.feld{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:clamp(15.6rem,30vw,19.5rem);border-radius:0 0 21px 21px;overflow:hidden}
+.feld:before{content:"";position:absolute;z-index:1;pointer-events:none;top:7%;left:83%;transform:translateX(-50%);width:clamp(1.95rem,7.3vw,4.5rem);aspect-ratio:1;border-radius:50%;background:#ffce55}
+.landschaft{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.feld button{min-width:0;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:.5rem .3rem .97rem;isolation:isolate;border-radius:18px}
+.feld button+button{border-left:2px dashed #fff8;border-top-left-radius:0;border-bottom-left-radius:0}
+.feld button span:not(.art){background:white;min-height:48px;display:grid;place-items:center;box-shadow:0 3px #55362383;font-size:1.02rem;line-height:1.16;border-radius:14px;padding:.47rem 1rem;text-align:center;text-wrap:balance}
+.feld button:focus-visible{outline-offset:-4px}
+.feld button.gefunden span:not(.art){background:#13614f;color:white;box-shadow:0 3px #0e4536}
+.feld .art{position:absolute;bottom:40%;left:50%;width:clamp(55px,9vw,100px);transform:translateX(-50%) rotate(-7deg);background-color:#fff;mix-blend-mode:normal;border:6px solid white;box-shadow:0 4px 8px #2b3f3840;border-radius:50%}
+.antwort{justify-content:space-between;margin-top:.85rem;padding:.92rem 1.22rem;background:#e8f5ee;border-radius:18px;line-height:1.4;min-height:5rem}
+.antwort b{color:var(--green)}
+.antwort button{flex:none}
+#korb{margin:.44rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.95rem;color:var(--green)}
+#korb .art{width:3.3rem;mix-blend-mode:normal;border-radius:.5rem}
+.konfetti{width:9px;height:7px;position:fixed;z-index:11;border-radius:7px 3px 4px 2px;pointer-events:none}
+#karten{display:grid;grid-template-columns:repeat(var(--breite),minmax(0,1fr));gap:clamp(7px,1.45vw,13px);padding-bottom:5px;align-self:start;justify-self:center;width:min(100%,calc(var(--breite)*8.2rem),max(248px,100svh - 25rem))}
+#karten button{display:grid;aspect-ratio:1;min-width:0;perspective:650px;border-radius:18px;position:relative}
+.kartenInhalt{position:relative;width:100%;height:100%;pointer-events:none}
+.kartenInhalt>span{position:absolute;inset:0;display:grid;place-items:center;border-radius:clamp(11px,1.5vw,19px);border:2px solid #80609c}
+.kartenInhalt .rueckseite{background:radial-gradient(circle,#fff3 1px,transparent 1.8px) 6px 6px / 14px 14px,#7755a6;box-shadow:0 4px #503877,inset 0 0 0 4px #ffffff90;border-color:#7755a6;color:#fff4d8}
+.rueckseite .icon{width:48%;height:48%;stroke-width:1.8;transform:rotate(-10deg)}
+.kartenInhalt .motiv{background:white;box-shadow:0 4px #d4c6df}
+.motiv .art{width:81%}
+#karten .gedreht .rueckseite,#karten button:not(.gedreht) .motiv{display:none}
+@keyframes karteAuf{0%{transform:perspective(420px) rotateY(-82deg)}100%{transform:perspective(420px) rotateY(0)}}
+@media (prefers-reduced-motion:no-preference){#karten .gedreht .motiv,#karten .umgedreht .rueckseite{animation:karteAuf .24s ease-out both}}
+#karten .paar .motiv{background:#ebf9ed;border-color:#4d987a;box-shadow:0 3px #94cab1}
+#karten .paar:after{position:absolute;top:.28rem;right:.28rem;content:"✓";color:white;background:var(--green);border-radius:50%;width:1.42em;line-height:1.42em;font-size:clamp(11px,1.9vw,16px)}
+#karten button[aria-disabled=true]{cursor:default}
+#probe h3{margin:1rem 0 .5rem}
+#probe .aktionen{margin-top:.25rem}
+#probe p:not(:empty){margin:.85rem 0 .35rem}
+@media(min-width:1000px){
+ .spielkarten a{flex-direction:row;align-items:center;gap:1rem;padding:1.22rem}
+ .spielkarten .buehne{flex:0 0 35%}
+ .spielkarten .buehne+.buehne{flex:auto}
+ .spielkarten .buehne+div{flex:1}
+ .buehne .art{max-width:80%}
+}
+@media(hover:hover){
+ .feld button:hover span:not(.art){border-color:var(--green);outline:2px solid var(--green)}
+ #karten button:not(.gedreht):hover .rueckseite{background-color:#674594}
+}
+@media (prefers-reduced-motion:no-preference){
+ .feld .gefunden .art{animation:ernte .56s cubic-bezier(.27,.75,.32,1.2)}
+ #korb .art{animation:huepf .32s}
+ .kleinesBeet .art:nth-child(2){animation:wackeln 1.7s .46s ease-in-out 2}
+}
+@keyframes ernte{from{transform:translate(-50%,36px) scale(.12) rotate(23deg)}to{transform:translateX(-50%) scale(1) rotate(-7deg)}}
+@keyframes wackeln{0%,100%{rotate:0deg}40%{rotate:5deg}70%{rotate:-7deg}}
+@media(max-width:850px){
+ .spielkarten a{padding:0 1rem 1rem}
+ .spielkarten h3{font-size:1.34rem}
+ .spielkarten p{font-size:.96rem}
+}
+@media(max-width:690px){
+ .spiel{padding-top:.18rem}
+ .spielKopf{margin:0 0 .65rem}
+ .spielKopf .leise{font-size:.9rem}
+ .buehne{padding:.8rem 0}
+ .buehne .art{max-width:70%}
+ .spielkarten h3{font-size:1.17rem;margin-top:.3rem;hyphens:auto}
+ .spielkarten h3 .icon{width:1.26rem;height:1.26rem;padding:.18rem}
+ .spielkarten a{padding-inline:.72rem}
+ .spielkarten small{font-size:.82rem}
+ .spielkarten p{font-size:.9rem;line-height:1.3}
+ .feld{height:clamp(12.5rem,50vw,15.6rem)}
+ .feld button{padding:.33rem .24rem .77rem}
+ .feld button span:not(.art){font-size:.9rem;padding:.43rem .25rem;width:99%;min-height:3.47rem}
+ .spielfrage{padding:.66rem .76rem;gap:.65rem}
+ .spielfrage b{font-size:1.23rem}
+ .spielKopf h2{font-size:1.48rem}
+ .antwort{flex-wrap:wrap;padding:.8rem 1rem;gap:.65rem}
+ .antwort button{flex:auto;min-width:0}
+ #korb{gap:.4rem}
+ #korb .art{width:2.66rem}
+}
+@media(max-width:560px){
+ .spielkarten{grid-template-columns:1fr}
+ .spielkarten a{flex-direction:row;padding:.84rem .69rem;align-items:center;gap:.72rem}
+ .spielkarten a>div:not(.buehne){flex:1}
+ .spielkarten h3{margin:0 0 .24rem}
+ .spielkarten .buehne{flex:0 0 29%;min-width:0}
+ .spielkarten a>div:not(.buehne){min-width:0}
+ .spielkarten h3{display:block;overflow-wrap:anywhere}
+ .spielkarten h3 .icon{vertical-align:middle}
+ .spielkarten small{display:none}
+ .buehne .art{max-width:92%}
+ .rueckseite .icon{width:56%}
+}
+
+#duoThemen{margin:.85rem 0 1.04rem}
+.duoFelder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+.duoGruppe{isolation:isolate;background:var(--feld);border-radius:20px;padding:1.22rem}
+.duoGruppe h3{margin-bottom:1rem;color:var(--tinte);font-size:clamp(1.21rem,2.1vw,1.56rem)}
+.duoGruppe .kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duoGruppe .art{width:clamp(60px,8.5vw,110px)}
+#duoErgebnis{margin-top:1.25rem}
+#duoErgebnis h3{margin-bottom:.4rem;color:var(--green)}
+#duoErgebnis .spielFrage{margin-top:.55rem;color:var(--green);font-weight:655}
+@media(min-width:751px) and (max-height:850px){
+ .duoGruppe .kacheln button{min-height:84px;gap:.22rem}
+ .duoGruppe .art{width:60px}
+ .duoGruppe{padding:.75rem}
+ .duoGruppe h3{margin-bottom:.58rem}
+}
+@media(max-width:750px){
+ .duoFelder{grid-template-columns:minmax(0,1fr);gap:.72rem}
+ .duoGruppe{padding:.84rem .54rem}
+ .duoGruppe .kacheln{grid-template-columns:repeat(auto-fit,minmax(min(22%,6.4rem),1fr));gap:.3rem}
+ .duoGruppe h3{margin-bottom:.5rem}
+ .duoGruppe .kacheln button{font-size:.83rem;padding:.35rem .1rem;min-height:82px;justify-content:start}
+ .duoGruppe .kacheln .art{width:clamp(43px,13vw,60px)}
+ #duoThemen{gap:.32rem}
+ #duoThemen button{padding:.43rem .62rem;font-size:.9rem}
+ #duoErgebnis{flex-wrap:wrap}
+}
+@media(max-width:390px){.duoGruppe .kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}.duoGruppe .kacheln button{flex-direction:row;gap:.27rem;text-align:left;min-height:57px}}
+
+@container(max-width:19rem){
+ .spielkarten .buehne{max-width:60px}
+ .spielkarten a{flex-direction:column;align-items:flex-start;gap:.18rem}
+ .spielkarten .buehne{padding:.1rem;flex-basis:auto}
+ .spielkarten .buehne .art{width:3rem}
+ .spielkarten .kleinesBeet,.spielkarten .kleinesDuo{width:100%;max-width:8rem;padding:.25rem}
+ .spielkarten .kleinesDuo .art{width:35%}
+ .spielkarten .kleinesBeet .art{width:min(30%,2.2rem)}
+}
+
+/* Gemeinsame Spielanzeige. Ein Fund zählt genau einmal. */
+.kleinesDuo .art{width:38%;max-width:5.5rem}
+.kleinesDuo b{padding:0 3%;font-size:clamp(1rem,3vw,2rem);color:#794017}
+.spielstand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1rem;margin:.5rem 0 .7rem;color:var(--purpur);font-size:1.04rem;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}
+.stand{display:inline-flex;align-items:center;gap:.34em;color:#774000;background:#fff2cf;border-radius:16px;padding:.4em .72em}
+.stand .icon,.voll .icon{fill:#ffc84d;stroke:#9b5606;stroke-width:1.5}
+.gartenStand{color:var(--green);gap:.3rem .66rem}
+#ernteLeiste{display:flex;align-items:center;gap:clamp(4px,.9vw,10px);color:#739184}
+#ernteLeiste span{display:grid;place-items:center}
+#ernteLeiste .icon{width:clamp(1.34rem,3.8vw,2rem);height:auto;aspect-ratio:1;stroke-width:1.4}
+#ernteLeiste .dran .icon{stroke:var(--green);fill:#d7efe5;stroke-width:1.9}
+.paarSpiel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;margin-inline:auto;max-width:44rem}
+.paarKopf{display:grid;grid-template-columns:1.42fr 1fr;gap:1rem}
+.paarKopf .tabs{border-color:#d6c7ec;margin:0;height:100%;min-width:0}
+.paarKopf .modus{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paarKopf .tabs button{color:var(--purpur);font-size:1rem;padding:.38rem .2rem;overflow-wrap:anywhere;line-height:1.19}
+.paarKopf .tabs button[aria-pressed=true]{color:white;background:var(--purpur)}
+.paarKopf .tabs button:hover:not([aria-pressed=true]){background:#f2ecff}
+.paarKopf .tabs span{display:block;font-size:.92em;word-spacing:-.03em;font-weight:560}
+.paarOptionen{display:grid;grid-template-areas:'wahl wahl' 'stand zug';grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:1rem;margin-bottom:.75rem}
+.paarKopf{grid-area:wahl}
+.paarOptionen .spielstand{grid-area:stand;margin:.7rem 0 0;justify-content:flex-start;gap:.35rem .7rem}
+#zug{grid-area:zug;color:var(--purpur);font-weight:680;line-height:1.28;text-align:right;font-size:.98rem;margin-top:.7rem;text-wrap:pretty}
+#paarAntwort{font-size:1rem}
+.freiStern{display:grid;place-items:center;align-content:center;aspect-ratio:1;color:#62497e;background:#f6f1ff;border:2px dashed #b49bce;border-radius:18%;position:relative;container-type:inline-size}
+.freiStern .icon{width:46%;height:auto;aspect-ratio:1;stroke-width:1.75}
+.freiStern:after{content:"Frei";font-size:clamp(11px,17cqi,1rem);font-weight:760;line-height:1.05}
+#karten button:focus-visible{outline-offset:1px}
+#karten .paar .motiv .art{width:72%}
+@media(min-width:850px) and (orientation:landscape),(min-width:620px) and (max-height:570px){
+ #paare:not([hidden]){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.7rem 1.6rem;padding-top:.68rem}
+ #paare .spielKopf{margin:0}
+ .paarSpiel{grid-column:1/-1;width:100%;max-width:none;grid-template-areas:'feld wahl' 'feld tip';grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.3rem clamp(1rem,2.2vw,2rem);grid-template-rows:auto 1fr}
+ .paarSpiel .paarOptionen{grid-area:wahl;display:flex;flex-direction:column;align-items:stretch;margin:0}
+ .paarKopf{display:flex;flex-direction:column;gap:.5rem;align-items:stretch}
+ .paarKopf .tabs{height:auto}
+ .paarSpiel .spielstand{justify-content:space-between;margin-top:.84rem}
+ #zug{text-align:left}
+ #karten{grid-area:feld;width:min(100%,calc(var(--breite)*9rem),max(256px,100svh - var(--unten,0px) - 10.1rem))}
+ #paarAntwort{grid-area:tip;align-self:start;flex-wrap:wrap;gap:.65rem}
+}
+@media(max-height:570px) and (min-width:620px){
+ #karten{width:min(100%,max(244px,100svh - var(--unten,0px) - 4.5rem));gap:6px}
+ .paarSpiel{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .paarKopf{gap:.23rem}
+ #paarAntwort{padding:.52rem .65rem;font-size:.94rem;margin-top:.32rem}
+ .paarSpiel .spielstand,#zug{margin-top:.32rem}
+ .paarKopf .tabs button{font-size:.92rem;padding:.25rem .1rem}
+}
+@media(max-width:619px){
+ #paare .spielKopf{margin-bottom:.35rem}
+ .paarKopf{grid-template-columns:1fr;gap:.36rem}
+ .paarOptionen{display:block;margin-bottom:.4rem}
+ .paarOptionen .spielstand{justify-content:space-between;margin-top:.48rem}
+ #zug{text-align:left;font-size:.94rem;margin-top:.32rem}
+ .paarKopf .tabs button{font-size:.94rem;padding:.18rem .12rem}
+ #paarAntwort{font-size:.95rem;margin-top:.55rem;min-height:3.9rem}
+ .spielstand{font-size:.96rem}
+ #karten{gap:9px 7px;width:min(100%,calc(var(--breite)*7.3rem),max(248px,100svh - 24rem))}
+ #karten .paar:after{right:1px;top:1px}
+}
+@container(max-width:26rem){
+ .paarOptionen{display:block}
+ #zug{text-align:left;overflow-wrap:anywhere}
+ .paarSpiel .spielstand{justify-content:space-between}
+ .gartenStand{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #ernteLeiste{grid-row:2;grid-column:1/-1;justify-content:center;gap:4%}
+ #ernteLeiste .icon{width:clamp(18px,6vw,27px)}
+}
+@container(max-width:18rem){
+ .gartenStand{display:flex}
+ #ernteLeiste{display:none}
+ .paarKopf{display:flex;flex-direction:column;align-items:stretch}
+ .paarKopf .tabs button{padding-inline:.08rem}
+ .spielfrage{flex-wrap:wrap}
+ .spielfrage .art{width:52px}
+ .feld button span:not(.art){line-height:1.04;font-size:clamp(14px,5.6vw,1rem)}
+}
+@media(min-width:620px) and (max-height:570px){
+ #paare:not([hidden]){gap:.15rem .8rem}
+ #paare .spielKopf{gap:.25rem}
+ #paare .spielKopf h2{font-size:1.36rem}
+ #paare .leise{font-size:.94rem}
+}
+
+/* Vom Einstieg zum Lesen und von dort ins Ausprobieren. */
+.schritt{display:flex;align-items:center;gap:.68rem}
+.schritt>span{display:inline-grid;place-items:center;flex:none;width:1.75em;height:1.75em;border-radius:50%;color:white;font-size:.81em;background:#265a80}
+#start .ausflug .schritt{margin:0 0 .72rem}
+#start .ausflug .einstieg+h2{margin:1.55rem 0 .18rem}
+.einstieg+.schritt>span{background:var(--green)}
+.einstieg .wegText{max-width:70ch}
+.einstieg .icon{margin-left:auto}
+#start .einstieg{align-items:center;flex-direction:row}
+#start .einstieg .art{width:clamp(4.4rem,9vw,6.35rem)}
+.wahlSatz{margin:.35rem 0 .92rem}
+.wege{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wege .weg{position:relative;gap:.74rem;align-items:flex-start}
+.wege .icon{position:absolute;top:.75rem;right:.7rem;width:1.67rem;height:1.67rem;padding:.24rem}
+.wege b{padding-right:1rem;font-size:clamp(1.13rem,1.63vw,1.48rem)}
+.wege .art{width:clamp(64px,6.3vw,82px)}
+.schnell{display:block;background:#fffbf2;border-radius:18px;border:1.5px solid #efdbb8;margin:1.4rem 0 .3rem}
+.schnell a{padding:.91rem 1rem}
+.schnell b{color:#804318}
+.regeln{display:flex;gap:.8rem;margin-block:.6rem}
+.regeln p{flex:1;background:#e8f7ef;border-radius:16px;display:flex;align-items:flex-start;gap:.68rem;padding:.8rem}
+.regeln p+p{background:#edf4fb}
+.regeln .icon{margin-top:.18rem;color:#175746}
+.regeln p+p .icon{color:#2c577a}
+@media(min-width:651px) and (max-width:1080px){
+ .wege .weg{flex-direction:column;padding:1rem}
+ .wege b{padding:0}
+}
+@media(max-width:650px){
+ .wege{grid-template-columns:1fr}
+ .wege .weg,#start .einstieg{flex-direction:row;align-items:center;gap:.74rem;padding:.78rem .75rem}
+ #start .weg .icon{position:static;width:1.45rem;height:1.45rem;padding:.22rem}
+ .wege .art,#start .einstieg .art{width:clamp(45px,13vw,68px)}
+ .wege b{padding:0}
+ .schnell a{padding:.86rem .75rem}
+ .schnell .art{display:none}
+ .regeln{flex-direction:column}
+}
+@media(max-width:355px){#start .weg .icon{display:none}.schnell .icon{display:none}}
+
+/* In einem Zug lesen. Die drei Ziele sind reine Lesezeichen. */
+.wissenKopf{display:flex;justify-content:space-between;align-items:center;gap:1.1rem;flex-wrap:wrap;padding:1.6rem 0 1.15rem}
+.wissenKopf div>p:last-child{margin-top:.34rem}
+#wissenNav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.45rem;margin:0}
+#wissenNav a{min-height:46px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:.36rem;text-decoration:none;padding:.46rem .8rem;background:var(--mint);color:var(--green);font-weight:730;border-radius:22px;font-size:.98rem}
+#wissenNav span{color:white;background:var(--green);border-radius:50%;width:1.5em;height:1.5em;display:inline-grid;place-items:center;flex:none;font-size:.87em}
+#wissenNav a:first-child{color:#215175;background:#e2f2ff}
+#wissenNav a:first-child span{background:#215175}
+#wissenNav a:nth-child(2){color:#724509;background:#fff2cf}
+#wissenNav a:nth-child(2) span{background:#724509}
+#koerper,#vielfalt,#klima{scroll-margin-block-start:calc(var(--oben,5rem) + .6rem)}
+.tisch,.gasPaar article,.folgen article{display:flex;align-items:center;gap:1rem}
+.tisch{justify-content:space-between;border-block:1px solid var(--line);margin-block:1.3rem .6rem;padding:1.25rem 0}
+.tisch p,.gasPaar p,.folgen p,.luft p,.folgenTitel+p{margin-top:.48rem}
+.tisch h3,.luft h3,.auswahlEnde h2{color:var(--green)}
+.fruehstueck{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;flex:none}
+.fruehstueck .art{width:clamp(62px,7vw,85px)}
+.steckkarten,.gasPaar,.luft,.folgen,.endeWege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,1.55vw,1.35rem);margin-block:1rem}
+.steckkarte{background:var(--paper);border:1px solid #efdbb6;padding:clamp(.9rem,1.65vw,1.35rem);border-radius:20px;isolation:isolate}
+.speise>.art{clip-path:inset(1.7%)}
+.wegText,.schnell a,#reiseIdee p{hyphens:manual}
+.steckkarte h3{color:#644019;font-size:1.24rem;line-height:1.2}
+.steckkarte .produkte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:.72rem 0 .65rem}
+.steckkarte .produkte button{border:1.5px solid #e8dfcd;flex:1;background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.38rem .12rem .5rem;line-height:1.18;font-size:.92rem;font-weight:720;height:100%;width:100%;hyphens:auto}
+.steckkarte .produkte .art{width:min(90%,70px)}
+.steckkarte .produkte [aria-pressed=true]{background:var(--mint);border-color:var(--green);color:var(--green)}
+.steckkarte p{font-size:1rem}
+.zumProbieren:not(:empty){border-left:3px solid #319273;padding-left:.73rem;margin-top:.7rem;color:#134e41}
+.aktiv #klima{padding-block:.8rem}
+.gasPaar{margin-block:1.5rem}
+.gasPaar .art{width:clamp(112px,14vw,176px)}
+.gasPaar h3{font-size:1.25rem;color:var(--blue)}
+.luft{margin-inline:0;align-items:center;padding:clamp(1rem,2.4vw,2rem);gap:clamp(1.3rem,3vw,2.4rem);background:#e8f4ff;border-radius:24px}
+.modell .reiter{justify-content:center;margin-bottom:.67rem}
+.modell button{flex:1;font-size:1rem;line-height:1.12;padding:.54rem .35rem}
+.modell small{color:#415f71;font-size:.88rem}
+.himmel{width:100%;height:auto;display:block;font:bold 20px system-ui,sans-serif}
+.himmel .extraLuft{opacity:0}
+.mehrGas .extraLuft{opacity:1}
+#luftText{color:#21486c;font-weight:660;font-size:1rem}
+@media (prefers-reduced-motion:no-preference){
+ .extraLuft{transition:opacity .32s ease-in}
+ .strahl{stroke-dasharray:13 14;animation:waerme 1.4s linear 3}
+ .mehrGas .strahl{animation-name:waermeMehr}
+ @keyframes waerme{to{stroke-dashoffset:-54}}
+ @keyframes waermeMehr{to{stroke-dashoffset:-54}}
+}
+.folgenTitel{margin-top:1.5rem;color:var(--green)}
+.folgen,.endeWege{grid-template-columns:repeat(3,minmax(0,1fr))}
+.folgen article{flex-direction:column;gap:.8rem}
+.folgen .art{width:clamp(130px,17vw,202px)}
+.folgen h4{font-size:1.13rem;color:var(--green);margin:0}
+#klima .umwelt h3{color:var(--green)}
+.umwelt .i100{float:right;width:clamp(110px,13vw,160px);margin:0 0 .6rem .65rem}
+.auswahlEnde{padding-bottom:.8rem}
+.endeWege a{padding:.69rem .76rem;display:flex;align-items:center;gap:.7rem;font-size:1.1rem;text-decoration:none;background:var(--feld);border:1.5px solid var(--rand);border-radius:18px;color:var(--tinte);font-weight:740;line-height:1.15;isolation:isolate}
+.endeWege .art{width:3.26rem}
+.endeWege .icon{margin-left:auto}
+@media(hover:hover){
+ #wissenNav a:hover,.endeWege a:hover{box-shadow:0 0 0 2px var(--tinte,var(--green))}
+ .steckkarte .produkte button:hover{border-color:var(--green)}
+}
+@media (max-width:980px){
+ .gasPaar article{align-items:start;flex-direction:column;gap:.5rem}
+ .gasPaar .art{width:clamp(136px,18vw,170px);align-self:center}
+ .luft{grid-template-columns:1fr}
+ .modell{width:min(100%,520px);justify-self:center}
+ .endeWege a{font-size:1rem;gap:.44rem}
+ .endeWege .art{width:2.84rem}
+}
+@media(max-width:718px){
+ .steckkarten,.folgen,.endeWege{grid-template-columns:1fr}
+ .gasPaar{grid-template-columns:1fr;gap:1.15rem}
+ .gasPaar article,.folgen article{flex-direction:row;align-items:center;gap:.95rem}
+ .gasPaar .art,.folgen .art{width:clamp(96px,25vw,142px)}
+ .tisch{flex-direction:column-reverse}
+ .fruehstueck{grid-template-columns:repeat(4,1fr)}
+ .fruehstueck .art{width:min(17vw,68px)}
+ .wissenKopf{gap:.7rem}
+ #wissenNav a{padding:.42rem .65rem;font-size:.93rem}
+}
+@media(max-width:475px){
+ #wissenNav{display:grid;width:100%;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr) minmax(0,1.18fr);gap:.28rem}
+ #wissenNav a{flex-direction:column;border-radius:14px;font-size:.88rem;padding:.47rem .1rem;text-align:center;hyphens:auto}
+ .gasPaar article,.folgen article{display:block}
+ .gasPaar .art,.folgen .art{width:min(29vw,122px);float:right;margin-left:.68rem}
+ .gasPaar h3{font-size:1.14rem}
+ .gasPaar p,.folgen p,.luft p,.modell small{hyphens:manual}
+ .modell button{padding-inline:.25rem}
+ .steckkarte .produkte button,.modell button{font-size:.87rem}
+ .steckkarte .produkte{gap:.31rem}
+ .umwelt .i100{width:91px}
+}
+
+/* Sichtbare Auswahl statt einer Folge einzelner Vorschläge. */
+.situationen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.46rem,.95vw,.85rem)}
+#hunger .situationen button{flex-direction:column;justify-content:center;text-align:center;padding:.5rem .3rem;min-height:6rem;gap:.22rem;line-height:1.13;font-size:clamp(.89rem,1.55vw,1.03rem)}
+#hunger .situationen .art{width:clamp(47px,6.25vw,72px)}
+.ideenKopf{margin:1rem 0 .45rem}
+#situation{color:#71440d}
+#kuechenTipp{color:#394f5b;font-size:1rem;margin:0 0 .88rem}
+.tafel{--spalten:4;display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));gap:clamp(.66rem,1.27vw,1.04rem);align-items:stretch}
+.tafel>.speise{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:.66rem .75rem .84rem;isolation:isolate;border:1.6px solid #dfded3;border-radius:20px;box-shadow:0 3px #f0eee4;text-align:center;gap:.32rem;background:white;text-wrap:balance;min-width:0;line-height:1.23}
+.speise b{font-size:clamp(1rem,1.61vw,1.17rem);letter-spacing:-.015em}
+.speise>.art{width:min(90%,clamp(110px,13vw,144px))}
+.speise small{margin-top:auto;color:#536671;font-size:.95rem;font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
+.speise small .icon{width:1.1em;height:1.1em}
+.speise small svg:nth-of-type(2){color:var(--berry);fill:var(--berry)}
+.tafel .speise:is([aria-expanded=true],[aria-pressed=true]){background:var(--feld);border-color:var(--tinte);box-shadow:0 2px var(--tinte)}
+.speise:is([aria-expanded=true],[aria-pressed=true])::after{content:"✓";position:absolute;top:.56rem;right:.56rem;width:1.45rem;border-radius:50%;background:var(--tinte);color:white;line-height:1.45rem}
+.tafel>article,.tafel>p{grid-column:1/-1}
+.tafel>article{margin-block:.22rem}
+.tellerTitel{flex-wrap:nowrap}
+.tellerTitel h3{margin:0;color:#764510}
+.vorschlag .tellerInhalt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.25rem}
+.vorschlag .lehrsatz{font-size:.96rem;margin:.5rem 0}
+.vorschlag .zutatenBilder{grid-template-columns:repeat(auto-fit,minmax(min(88px,29%),1fr));margin:.6rem 0;gap:.38rem}
+.vorschlag .zutatenBilder button{overflow-wrap:anywhere;hyphens:auto}
+.vorschlag .zutatenBilder .art{width:min(79%,70px)}
+.ausblenden{flex:none;display:inline-grid;place-items:center;min-height:44px;width:44px;border-radius:50%;background:#fff9;color:var(--tinte)}
+.weiterKochen p .icon{height:1.1rem;vertical-align:-.18em}
+.hungerEnde{display:flex;justify-content:space-between;align-items:center;gap:.25rem .7rem;flex-wrap:wrap;margin-top:1.12rem}
+.bauch{padding:1.2rem;background:#edf6ff;border-radius:20px;margin-top:1rem}
+.bauch p{font-size:1rem;margin-top:.58rem}
+.bauch>div{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-block:.6rem}
+.bauch>div>span{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:1rem;line-height:1.17;font-weight:680;hyphens:auto;isolation:isolate;padding:.56rem;background:white;border-radius:16px}
+.bauch .art{width:clamp(48px,5vw,68px)}
+.demo .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.demo .tabs button{min-height:45px}
+.boxSammlung{margin-block:1.45rem;--feld:#ebf9ef;--tinte:#175746}
+.boxSammlung>p{margin:.5rem 0 .92rem}
+.speise .kleineBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:.43rem;border:2px solid #207964;border-radius:21px;background:#d1ede2;width:min(158px,100%);margin-bottom:.32rem}
+.kleineBox>span{border-radius:11px;background:white;min-width:0}
+.kleineBox .art{margin:auto;width:min(97%,74px)}
+@media(hover:hover){
+ .tafel .speise:hover{box-shadow:0 3px var(--rand,#b6d5c7);border-color:var(--tinte)}
+}
+@media(max-width:980px){
+ .tafel{--spalten:3}
+ .bauch>div{grid-template-columns:1fr}
+ .vorschlag .tellerInhalt{grid-template-columns:1fr;gap:.55rem}
+}
+@media(max-width:723px){
+ .situationen{grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem}
+ #hunger .situationen button{gap:.15rem;min-height:5.2rem;padding:.38rem .19rem}
+ .situationen button[aria-pressed=true]::after{width:1.08rem;line-height:1.08rem;font-size:.72rem}
+ .tafel{--spalten:2}
+ .speise>.art{width:min(114px,88%)}
+ .tafel>.speise{padding:.52rem .45rem .7rem;gap:.32rem;border-radius:17px}
+ .speise b{font-size:1rem}
+ .speise small{font-size:.88rem}
+ .bauch{padding:1rem}
+ .vorschlag .weiterKochen{flex-direction:column;align-items:stretch}
+ .vorschlag .weiterKochen>*{flex:auto}
+ #situation{font-size:1.18rem;flex:1 1 9rem}
+ #naechste{font-size:.88rem;padding:.46rem .58rem}
+}
+@media(max-width:440px){
+ .vorschlag .zutatenBilder{grid-template-columns:repeat(auto-fit,minmax(29%,1fr))}
+ .bauch>div>span{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);text-align:center;justify-items:center;gap:.26rem;font-size:.93rem}
+ .bauch>div .art{display:none}
+}
+@media(max-width:355px){
+ #hunger .situationen button{font-size:.82rem}
+ #naechste{font-size:.84rem}
+ .tafel .speise b{font-size:.91rem}
+ .speise>.art{width:min(98px,90%)}
+}
+@media print{.boxdruck .boxSammlung{display:none!important}}
+
+#reiseTafel{margin-top:1.28rem}
+#reiseTafel .speise{font-size:.97rem;font-weight:550;line-height:1.22}
+#reiseTafel .speise>.art{width:min(97%,clamp(128px,16vw,172px))}
+#reiseTafel .speise b,#probe h4,#station h3{color:var(--blue)}
+#reiseTafel .speise>span:last-child{padding-bottom:.18rem}
+#station{background:#e8f4fd;color:var(--ink);border-color:#b9daef}
+#reiseIdee{display:grid;grid-template-columns:1.25fr 1fr;gap:1.12rem;background:transparent;padding:0;margin:0}
+#reiseIdee .art{width:clamp(106px,12vw,150px);float:left;margin:0 1rem .5rem 0}
+#reiseIdee h3{font-size:clamp(1.36rem,2.1vw,1.67rem);margin:.1rem 0 .45rem}
+#reiseIdee p{font-size:1.03rem;line-height:1.45;margin:.22rem 0}
+.experiment{background:#fffafaeb;border-radius:16px;padding:.9rem 1rem}
+#reiseIdee .experiment b{color:#7b4313;font-size:1.09rem}
+#probe h4{margin:.8rem 0 .46rem;font-size:1.17rem}
+.reiseFuss{display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;margin-top:.7rem}
+.reiseFuss details{margin:0;padding:0;border:0}
+.reiseFuss summary{font-size:.93rem;color:#315b79;padding-block:.72rem}
+@media(max-width:900px){
+ #reiseIdee{grid-template-columns:1fr;gap:.8rem}
+ #reiseIdee .art{width:clamp(90px,18vw,140px)}
+}
+@media(max-width:540px){
+ #reiseTafel .speise{font-size:.9rem}
+ #reiseTafel .speise>.art{width:min(95%,128px)}
+ #reiseIdee .art{width:80px;margin:0 .55rem .1rem 0}
+ #reiseIdee h3{font-size:1.22rem}
+ #reiseIdee p{font-size:1rem}
+ .reiseFuss{flex-direction:column-reverse;align-items:stretch}
+ #probe .aktionen{gap:.42rem}
+}
+
+/* Kleine Dialoge bei starker Schriftvergrößerung. */
+@container(max-width:11rem){
+ #wahlInhalt :is(.kacheln,.plaetze){grid-template-columns:1fr}
+}
+.himmel .durch{transition:opacity .32s ease-in}
+.mehrGas .durch{opacity:0}
+@media (prefers-reduced-motion:reduce){.himmel .durch{transition:none}}
+
+
+#deineWahl{display:inline-flex;align-items:center;min-height:44px;line-height:1.28;margin:-.35rem 0 .65rem;font-size:.95rem;background:var(--mint);border-radius:1rem;padding:.38rem .74rem;text-decoration:none}
+#deineWahl:hover{text-decoration:underline}
+.regeln+.hilfe{margin-bottom:1rem}
+#schaetze:has(.liebling:nth-child(4)) .lieblingsListe{max-height:23rem;overflow-y:auto;padding:.22rem}
+
+.faser{border-left:4px solid #469380;padding-left:1rem;margin:1.55rem 0 0}.faser b{color:var(--green)}
+
+/* Kleine Auswahl und ausführliche Bildlisten */
+.steckkarte{display:flex;flex-direction:column;min-width:0}
+.steckkarte .produkte li{min-width:0}
+.steckkarte .produkte button{overflow-wrap:anywhere;min-width:0}
+.steckkarte .produkte .art,.familie .art{clip-path:inset(1.7%)}
+.steckkarte .zumProbieren:not(:empty){border:0;background:#e8f6ec;padding:.68rem .82rem;border-radius:12px;margin:0 0 .72rem;line-height:1.42;overflow-wrap:anywhere;hyphens:auto}
+.zumProbieren span{display:block;color:var(--ink);font-size:.95em;margin-top:.25rem}
+.steckkarte p:last-of-type{margin-bottom:1rem}
+.alleSorten{background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.24rem .46rem;min-height:48px;padding:.62rem .56rem;border-radius:14px;margin-top:auto;line-height:1.15;font-size:1rem}
+.alleSorten small{font-weight:620;font-size:.9rem;display:inline-flex;align-items:center;gap:.45rem}
+.alleSorten small:before{content:"";width:.26rem;height:.26rem;border-radius:50%;background:#719b8d}
+.alleSorten .icon{width:1.15em;height:1.15em}
+@media(hover:hover){.alleSorten:hover{background:#d7efe5}}
+.sortenStand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.18rem .62rem;color:var(--green);font-size:.97rem}
+.sortenStand button{min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+#auswahl.sorten .familie{margin:1.22rem 0 0;border-top:1px solid var(--line);padding-top:1rem;overflow-wrap:anywhere;hyphens:auto}
+#auswahl.sorten .familie h3{font-size:1.22rem;color:#754216}
+#auswahl.sorten .familie p{font-size:1rem;line-height:1.4;margin-top:.28rem}
+.familie ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.6rem;margin:.75rem 0 0;padding:0;list-style:none}
+.familie li{display:flex;gap:.6rem;align-items:center;background:#fff7e6;border-radius:15px;margin:0;padding:.6rem .76rem .64rem .4rem;font-size:.98rem;line-height:1.35}
+.familie .art{width:clamp(54px,9vw,76px)}
+.familie li>div{min-width:0}
+.familie em{font-style:normal;color:var(--green);font-weight:680;display:block;margin-top:.32rem}
+@container(max-width:14rem){
+ .familie li{flex-direction:column;align-items:start;padding:.56rem}
+ .familie li>div{width:100%}
+ .familie .art{width:2.6rem;align-self:center}
+}
+.familie strong{display:block;color:#54411d;margin-bottom:.12rem;font-size:1.05rem}
+#sortenEnde{display:flex;margin:1.2rem auto 0}
+@media(max-width:370px){.alleSorten{column-gap:.32rem}.alleSorten small{font-size:.85rem}}
+.i66,.i67,.i68,.i69,.i70,.i71,.i72,.i73,.i74,.i75,.i76,.i77,.i78,.i79,.i80,.i81{--sheet:url("bilder/entdecken-vorrat.webp");background-size:400% 400%}
+.i66,.i70,.i74,.i78{--x:0%}
+.i67,.i71,.i75,.i79{--x:33.333333333333336%}
+.i68,.i72,.i76,.i80{--x:66.66666666666667%}
+.i69,.i73,.i77,.i81{--x:100%}
+.i66,.i67,.i68,.i69{--y:0%}
+.i70,.i71,.i72,.i73{--y:33.333333333333336%}
+.i74,.i75,.i76,.i77{--y:66.66666666666667%}
+.i78,.i79,.i80,.i81{--y:100%}
+.i82,.i83,.i84,.i85,.i86,.i87,.i88,.i89,.i90,.i91,.i92,.i93,.i94,.i95,.i96,.i97{--sheet:url("bilder/entdecken-reise.webp");background-size:400% 400%}
+.i82,.i86,.i90,.i94{--x:0%}
+.i83,.i87,.i91,.i95{--x:33.333333333333336%}
+.i84,.i88,.i92,.i96{--x:66.66666666666667%}
+.i85,.i89,.i93,.i97{--x:100%}
+.i82,.i83,.i84,.i85{--y:0%}
+.i86,.i87,.i88,.i89{--y:33.333333333333336%}
+.i90,.i91,.i92,.i93{--y:66.66666666666667%}
+.i94,.i95,.i96,.i97{--y:100%}
+.i98,.i99,.i100,.i101,.i102,.i103{--sheet:url("bilder/entdecken-klimabilder.webp");background-size:300% 200%}
+.i98,.i101{--x:0%}
+.i99,.i102{--x:50%}
+.i100,.i103{--x:100%}
+.i98,.i99,.i100{--y:0%}
+.i101,.i102,.i103{--y:100%}
+.i104,.i105,.i106,.i107,.i108,.i109,.i110,.i111,.i112,.i113,.i114,.i115,.i116,.i117,.i118,.i119{--sheet:url("bilder/entdecken-ideen-gleich.webp");background-size:400% 400%}
+.i104,.i108,.i112,.i116{--x:0%}
+.i105,.i109,.i113,.i117{--x:33.333333333333336%}
+.i106,.i110,.i114,.i118{--x:66.66666666666667%}
+.i107,.i111,.i115,.i119{--x:100%}
+.i104,.i105,.i106,.i107{--y:0%}
+.i108,.i109,.i110,.i111{--y:33.333333333333336%}
+.i112,.i113,.i114,.i115{--y:66.66666666666667%}
+.i116,.i117,.i118,.i119{--y:100%}
+.i120,.i121,.i122,.i123,.i124,.i125,.i126,.i127,.i128,.i129,.i130,.i131,.i132,.i133,.i134,.i135{--sheet:url("bilder/entdecken-ideen-selbst.webp");background-size:400% 400%}
+.i120,.i124,.i128,.i132{--x:0%}
+.i121,.i125,.i129,.i133{--x:33.333333333333336%}
+.i122,.i126,.i130,.i134{--x:66.66666666666667%}
+.i123,.i127,.i131,.i135{--x:100%}
+.i120,.i121,.i122,.i123{--y:0%}
+.i124,.i125,.i126,.i127{--y:33.333333333333336%}
+.i128,.i129,.i130,.i131{--y:66.66666666666667%}
+.i132,.i133,.i134,.i135{--y:100%}
+.i136,.i137,.i138,.i139,.i140,.i141,.i142,.i143,.i144,.i145,.i146,.i147,.i148,.i149,.i150,.i151{--sheet:url("bilder/entdecken-ideen-kochen.webp");background-size:400% 400%}
+.i136,.i140,.i144,.i148{--x:0%}
+.i137,.i141,.i145,.i149{--x:33.333333333333336%}
+.i138,.i142,.i146,.i150{--x:66.66666666666667%}
+.i139,.i143,.i147,.i151{--x:100%}
+.i136,.i137,.i138,.i139{--y:0%}
+.i140,.i141,.i142,.i143{--y:33.333333333333336%}
+.i144,.i145,.i146,.i147{--y:66.66666666666667%}
+.i148,.i149,.i150,.i151{--y:100%}
+.i152,.i153,.i154,.i155,.i156,.i157,.i158,.i159,.i160,.i161,.i162,.i163,.i164,.i165,.i166,.i167{--sheet:url("bilder/entdecken-ideen-schule.webp");background-size:400% 400%}
+.i152,.i156,.i160,.i164{--x:0%}
+.i153,.i157,.i161,.i165{--x:33.333333333333336%}
+.i154,.i158,.i162,.i166{--x:66.66666666666667%}
+.i155,.i159,.i163,.i167{--x:100%}
+.i152,.i153,.i154,.i155{--y:0%}
+.i156,.i157,.i158,.i159{--y:33.333333333333336%}
+.i160,.i161,.i162,.i163{--y:66.66666666666667%}
+.i164,.i165,.i166,.i167{--y:100%}
+.i168,.i169,.i170,.i171,.i172,.i173,.i174,.i175,.i176,.i177,.i178,.i179,.i180,.i181,.i182,.i183{--sheet:url("bilder/entdecken-ideen-sport.webp");background-size:400% 400%}
+.i168,.i172,.i176,.i180{--x:0%}
+.i169,.i173,.i177,.i181{--x:33.333333333333336%}
+.i170,.i174,.i178,.i182{--x:66.66666666666667%}
+.i171,.i175,.i179,.i183{--x:100%}
+.i168,.i169,.i170,.i171{--y:0%}
+.i172,.i173,.i174,.i175{--y:33.333333333333336%}
+.i176,.i177,.i178,.i179{--y:66.66666666666667%}
+.i180,.i181,.i182,.i183{--y:100%}
+.i184,.i185,.i186,.i187,.i188,.i189,.i190,.i191,.i192,.i193,.i194,.i195,.i196,.i197,.i198,.i199{--sheet:url("bilder/entdecken-ideen-weg.webp");background-size:400% 400%}
+.i184,.i188,.i192,.i196{--x:0%}
+.i185,.i189,.i193,.i197{--x:33.333333333333336%}
+.i186,.i190,.i194,.i198{--x:66.66666666666667%}
+.i187,.i191,.i195,.i199{--x:100%}
+.i184,.i185,.i186,.i187{--y:0%}
+.i188,.i189,.i190,.i191{--y:33.333333333333336%}
+.i192,.i193,.i194,.i195{--y:66.66666666666667%}
+.i196,.i197,.i198,.i199{--y:100%}
+.i200,.i201,.i202,.i203,.i204,.i205,.i206,.i207,.i208,.i209,.i210,.i211,.i212,.i213,.i214,.i215{--sheet:url("bilder/entdecken-atlas-garten.webp");background-size:400% 400%}
+.i200,.i204,.i208,.i212{--x:0%}
+.i201,.i205,.i209,.i213{--x:33.333333333333336%}
+.i202,.i206,.i210,.i214{--x:66.66666666666667%}
+.i203,.i207,.i211,.i215{--x:100%}
+.i200,.i201,.i202,.i203{--y:0%}
+.i204,.i205,.i206,.i207{--y:33.333333333333336%}
+.i208,.i209,.i210,.i211{--y:66.66666666666667%}
+.i212,.i213,.i214,.i215{--y:100%}
+.i216,.i217,.i218,.i219,.i220,.i221,.i222,.i223,.i224,.i225,.i226,.i227,.i228,.i229,.i230,.i231{--sheet:url("bilder/entdecken-atlas-obst.webp");background-size:400% 400%}
+.i216,.i220,.i224,.i228{--x:0%}
+.i217,.i221,.i225,.i229{--x:33.333333333333336%}
+.i218,.i222,.i226,.i230{--x:66.66666666666667%}
+.i219,.i223,.i227,.i231{--x:100%}
+.i216,.i217,.i218,.i219{--y:0%}
+.i220,.i221,.i222,.i223{--y:33.333333333333336%}
+.i224,.i225,.i226,.i227{--y:66.66666666666667%}
+.i228,.i229,.i230,.i231{--y:100%}
+.i232,.i233,.i234,.i235,.i236,.i237,.i238,.i239,.i240,.i241,.i242,.i243,.i244,.i245,.i246,.i247{--sheet:url("bilder/entdecken-atlas-acker.webp");background-size:400% 400%}
+.i232,.i236,.i240,.i244{--x:0%}
+.i233,.i237,.i241,.i245{--x:33.333333333333336%}
+.i234,.i238,.i242,.i246{--x:66.66666666666667%}
+.i235,.i239,.i243,.i247{--x:100%}
+.i232,.i233,.i234,.i235{--y:0%}
+.i236,.i237,.i238,.i239{--y:33.333333333333336%}
+.i240,.i241,.i242,.i243{--y:66.66666666666667%}
+.i244,.i245,.i246,.i247{--y:100%}
+.i248,.i249,.i250,.i251,.i252,.i253,.i254,.i255,.i256,.i257,.i258,.i259,.i260,.i261,.i262,.i263{--sheet:url("bilder/entdecken-atlas-kerne.webp");background-size:400% 400%}
+.i248,.i252,.i256,.i260{--x:0%}
+.i249,.i253,.i257,.i261{--x:33.333333333333336%}
+.i250,.i254,.i258,.i262{--x:66.66666666666667%}
+.i251,.i255,.i259,.i263{--x:100%}
+.i248,.i249,.i250,.i251{--y:0%}
+.i252,.i253,.i254,.i255{--y:33.333333333333336%}
+.i256,.i257,.i258,.i259{--y:66.66666666666667%}
+.i260,.i261,.i262,.i263{--y:100%}
+.i264,.i265,.i266,.i267,.i268,.i269,.i270,.i271,.i272,.i273,.i274,.i275,.i276,.i277,.i278,.i279{--sheet:url("bilder/entdecken-atlas-markt.webp");background-size:400% 400%}
+.i264,.i268,.i272,.i276{--x:0%}
+.i265,.i269,.i273,.i277{--x:33.333333333333336%}
+.i266,.i270,.i274,.i278{--x:66.66666666666667%}
+.i267,.i271,.i275,.i279{--x:100%}
+.i264,.i265,.i266,.i267{--y:0%}
+.i268,.i269,.i270,.i271{--y:33.333333333333336%}
+.i272,.i273,.i274,.i275{--y:66.66666666666667%}
+.i276,.i277,.i278,.i279{--y:100%}
+.i280,.i281,.i282,.i283,.i284,.i285,.i286,.i287,.i288,.i289,.i290,.i291,.i292,.i293,.i294,.i295{--sheet:url("bilder/entdecken-atlas-kueche.webp");background-size:400% 400%}
+.i280,.i284,.i288,.i292{--x:0%}
+.i281,.i285,.i289,.i293{--x:33.333333333333336%}
+.i282,.i286,.i290,.i294{--x:66.66666666666667%}
+.i283,.i287,.i291,.i295{--x:100%}
+.i280,.i281,.i282,.i283{--y:0%}
+.i284,.i285,.i286,.i287{--y:33.333333333333336%}
+.i288,.i289,.i290,.i291{--y:66.66666666666667%}
+.i292,.i293,.i294,.i295{--y:100%}
+.landschaft{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODAgMzEwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImhpbW1lbCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmZlN2Y3Ii8+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjVjMyIgb2Zmc2V0PSIxIi8+PC9saW5lYXJHcmFkaWVudD4KIDxwYXR0ZXJuIGlkPSJlcmRlIiB3aWR0aD0iNTciIGhlaWdodD0iMzgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxyZWN0IHdpZHRoPSI1NyIgaGVpZ2h0PSIzOCIgZmlsbD0iIzk0NjA0MSIvPjxwYXRoIGQ9Ik03IDEwcTgtMTAgMTIgMCBNMzkgMjZsNi0zIiBmaWxsPSJub25lIiBzdHJva2U9IiNiOTgwNTciIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIzMSIgcj0iMiIgZmlsbD0iIzc4NDczMCIvPjwvcGF0dGVybj4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI2hpbW1lbCkiIGQ9Ik0wIDBoOTgwdjMxMEgweiIvPgo8ZyBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjgiPjxwYXRoIGQ9Ik0zNjUgNThxMC0yNCAyOS0yMGEzNyAzNSAwIDAgMSA3MSAzcTI2LTYgMjggMTd6TTQ2IDQ0cTEtMTkgMTgtMTYgMjAtNDAgNDUtMiAyMyAwIDI4IDE4ek02NDUgMzlxNi0xOSAyMi0xMyAyMi0zMCA0Ny0zIDE1LTEgMjIgMTZ6Ii8+PC9nPgo8cGF0aCBkPSJNMCAxNzBRMTAyIDUwIDM1NCAxNDVRNTc2IDM3IDc0OCAxNDRRODgzIDkwIDk4MCAxMjFWMzEwSDAiIGZpbGw9IiNhNWNlOGIiLz4KPHBhdGggZD0iTTAgMTgxUTE5NSAxMzkgMzUxIDE4M1E2NjAgMTI2IDk4MCAxNzBWMzEwSDAiIGZpbGw9IiM4MGI4NTMiLz4KPHBhdGggZD0iTTAgMjI0QzE5MiAyMDggMjc2IDIzMCA0NDAgMjEzUzc5NiAyMjQgOTgwIDIxNVYzMTBIMCIgZmlsbD0idXJsKCNlcmRlKSIvPgo8cGF0aCBkPSJNMCAyMTJDMTkyIDE5NiAyNzYgMjE4IDQ0MCAyMDFTNzk2IDIxMiA5ODAgMjAzIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNWQ4NmEiIHN0cm9rZS13aWR0aD0iMjIiLz4KPGcgY2xhc3M9ImJhdW1rcm9uZSI+CiA8cGF0aCBkPSJNMTM3IDIxMnExOS04IDE4LTcybC00OS00MCA5LTEyIDQ3IDI5IDYtODRoMTVsLTEgOTcgNDktMzYgNiAxMy01NCA1MHEwIDUyIDIxIDU1IiBmaWxsPSIjODQ1MTM0Ii8+CiA8cGF0aCBkPSJNMTQ2IDE2M0M1NSAxODEgNDcgOTMgOTggODNjLTEyLTU5IDQ4LTg2IDg1LTYyIDI0LTE5IDY4LTcgNzMgMzUgNjggMjAgNTcgMTEyLTE1IDEwNS0yMyAyNy04NSAyOS05NSAyWiIgZmlsbD0iIzM0N2U0ZiIvPgogPHBhdGggZD0iTTgxIDk3Yy00MC0yNi0yLTcxIDM1LTYwIDEyLTU1IDEwMC00MiAxMDItOCAzNi0yMSA5OSAzMiA0OSA2Ni00OCAxMi04MyA0NS0xMTAgOHEtNjEgMjYtNzYtNloiIGZpbGw9IiM2MmFkNTYiLz4KIDxwYXRoIGQ9Ik0xMDEgNjFxMjktMTMgNDMgMm0xMC0zMHEyNi03IDM3IDVtMjcgMjhxMzEtMTMgMzggMSIgc3Ryb2tlPSIjOTZjODU2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9nPgo8ZyBpZD0ia3JhdXQiPjxwYXRoIGQ9Ik00OTMgMTkzcS00Ni0xMjktMTA1LTc0IDExIDc2IDEwNSA3NE01MTAgMTkwcTI1LTEyNCA5My0xMTIgNiAxMTgtOTMgMTEyIiBmaWxsPSIjMzk4NDRkIi8+PHBhdGggZD0iTTUwMCAyMDRxLTY0LTEzNy00LTEzOCA0NiAyOCA0IDEzOE01MDEgMjAzcTY2LTk5IDEwMy01OC00IDUwLTEwMyA1OE00ODIgMTk0cS0xMjAtODYtMTE1LTE3IDQyIDQ1IDExNSAxNyIgZmlsbD0iIzZmYWEzOCIvPjxwYXRoIGQ9Im01MDIgMjA3LTQtMTA2bTQgMTA2LTc0LTU4bTc2IDU4IDUxLTgzIiBzdHJva2U9IiNjM2Q0NjciIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODUgNDYpIHNjYWxlKC42NCAuOCkiPjx1c2UgaHJlZj0iI2tyYXV0Ii8+PC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlZmI4ODQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJNODA0IDIwOXE1MSAzMSAxNiA5MG0tMTItNzhxLTU4IDI0LTQ1IDU0bTcxLTE5IDQwIDIxbS00My00MiA0Ny0xMiIvPjwvZz4KPC9zdmc+Cg==") center/100% 100% no-repeat}

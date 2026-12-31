@@ -1,0 +1,340 @@
+/* Hunger: Situation und fertige Idee nebeneinander, in der schmalen Ansicht direkt darunter. */
+.hungerLayout{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:start;gap:clamp(1rem,3vw,2.4rem)}
+.situationen{padding-top:.2rem}
+.situationen [role=group],.plaetze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66rem}
+.situationen h3{margin:1.55rem 0 .76rem;font-size:1.21rem}
+.situationen button,.plaetze button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.45rem;background:white;border:var(--grenze);border-radius:18px;padding:.9rem .35rem;line-height:1.22;isolation:isolate;text-wrap:balance;min-height:9.6rem}
+.situationen button[aria-pressed=true]{border-color:#20816c;background:#edf9f2;color:#135b48;box-shadow:0 3px #20816c}
+.situationen button[aria-pressed=true]:after{content:"✓";position:absolute;top:.3rem;right:.3rem;background:var(--green);color:white;border-radius:50%;font-weight:750;width:1.28rem;line-height:1.28rem;font-size:.81rem}
+.situationen .art{width:min(77%,90px)}
+.vorschlag{background:var(--feld);padding:clamp(1rem,2.1vw,1.7rem);border:1px solid var(--rand);border-radius:24px;min-width:0}
+.ideenKopf,.tellerTitel,.weiterKochen{display:flex;align-items:center;justify-content:space-between;gap:.5rem .96rem;flex-wrap:wrap}
+.ideenKopf span{font-size:.96rem;font-weight:710;color:var(--tinte)}
+#naechste{display:inline-flex;gap:.4rem;align-items:center;padding:.5rem .8rem;border-radius:14px;background:#fff9;border:1.5px solid var(--rand);color:var(--tinte);font-size:.96rem;min-height:44px}
+.vorschlag h3{margin-top:.7rem;font-size:clamp(1.42rem,2.4vw,1.8rem)}
+.tellerTitel span{display:inline-flex;gap:.36rem;align-items:center;font-size:.93rem;font-weight:650;margin-top:.7rem}
+.zutatenBilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19%,100px),1fr));gap:.54rem;margin-top:1.1rem}
+.zutatenBilder button{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:14px;background:#fffdf6;padding:.6rem .18rem;gap:.26rem;border:1px solid #f1dfb5;font-size:clamp(.85rem,1.36vw,.99rem);isolation:isolate}
+.zutatenBilder button .icon,.kacheln .icon{position:absolute;left:.37rem;top:.4rem;fill:var(--berry);color:var(--berry);background:white;padding:.16rem;border-radius:50%;width:1.47rem;height:1.47rem}
+.zutatenBilder .art{width:min(82%,86px)}
+.lehrsatz{font-size:.9rem;margin:.5rem 0 1rem;color:#704d28}
+.weiterKochen{margin-top:1rem}
+.weiterKochen p{flex:1 1 11rem;color:#5a4528;font-size:.94rem}
+.vorschlag .idee{border-color:#e6ac3a;margin-top:.8rem;line-height:1.39;color:#623f17}
+.einzelBild{display:flex;align-items:center;gap:1rem}
+.einzelBild .art{width:24%}
+.einstufen+.klein{margin-top:.8rem}
+@media(min-width:751px) and (max-width:970px){
+ .hungerLayout{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:1.18rem}
+ .situationen [role=group]{grid-template-columns:1fr;gap:.46rem}
+ .situationen button{flex-direction:row;justify-content:flex-start;gap:.65rem;min-height:4.08rem;padding:.4rem .8rem .4rem .44rem;font-size:1rem;text-align:left}
+ .situationen button[aria-pressed=true]:after{top:.19rem;right:.22rem}
+ .situationen h3{margin:1.2rem 0 .65rem;font-size:1.1rem}
+ .situationen .art{width:3.26rem}
+ .zutatenBilder button{font-size:.87rem}
+}
+@media(max-width:750px){
+ .hungerLayout{grid-template-columns:1fr;gap:1rem}
+ .situationen .art{width:min(68%,56px)}
+ .situationen button{min-height:6.14rem;border-radius:15px;gap:.26rem;padding:.45rem .22rem;font-size:.91rem;line-height:1.12}
+ .situationen [role=group]{gap:.42rem}
+ .situationen h3{font-size:1.02rem;margin:.89rem 0 .38rem}
+ .situationen button[aria-pressed=true]:after{top:.15rem;right:.18rem}
+ .vorschlag{padding:.87rem}
+ .vorschlag .idee{padding-left:.6rem}
+ .weiterKochen .primaer{flex:auto}
+ .tellerTitel{gap:.15rem .65rem}
+ .tellerTitel span{margin:.45rem 0 0}
+ .zutatenBilder{gap:.34rem;margin-top:.75rem}
+ .zutatenBilder button{font-size:.8rem;line-height:1.13}
+}
+@media(max-width:450px){
+ .seitenkopf{align-items:flex-start}
+ .unterwegs .seitenkopf>div{display:contents}
+ .unterwegs .seitenkopf>p{order:3;flex-basis:100%;margin-top:0}
+ .unterwegs .seitenkopf{align-items:center;margin-bottom:.5rem}
+ .unterwegs .leise{font-size:.9rem}
+ .unterwegs h2{font-size:1.55rem}
+ .lehrsatz,.tellerTitel span{font-size:.85rem}
+ .vorschlag{border-radius:18px}
+ .ideenKopf span{font-size:.88rem}
+ #naechste{padding:.38rem .55rem;gap:.23rem;font-size:.88rem}
+ .zutatenBilder:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zutatenBilder:has(button:nth-child(4)) button{flex-direction:row;gap:.26rem;text-align:left;padding:.45rem .2rem;justify-content:flex-start}
+ .zutatenBilder:has(button:nth-child(4)) .art{width:32%}
+}
+@media(max-width:360px){.situationen button{font-size:.83rem}.unterwegs h2{font-size:1.34rem}}
+/* Die Pausenbox und eine einzige Rückmeldung zum letzten Schritt. */
+.boxBogen{border-radius:26px;padding:clamp(1.12rem,2.3vw,1.9rem);border:1px solid #badfd1;background:#e6f5ee}
+.layout{grid-template-columns:minmax(0,1.01fr) minmax(0,1fr);align-items:start;gap:clamp(1.1rem,3.8vw,3rem)}
+.demo,.boxText{min-width:0;container-type:inline-size}
+.demo .tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1.1rem}
+.demo .tabs button{padding:.42rem .2rem;min-width:0}
+.pause{gap:.66rem;grid-template-columns:minmax(0,1fr) 21%}
+.trinken{border-radius:17px;border:1.5px dashed #85b7b2;min-height:7rem;align-self:stretch;justify-content:center;padding:.2rem;background:#fff7}
+.trinken .art{width:100%;max-width:95px}
+.trinken .caption{font-size:.91rem;overflow-wrap:anywhere}
+.slot,.trinken{position:relative}
+.slot{min-height:7.7rem}
+.slot .art{width:min(73%,100px)}
+.mehrFaecher .slot .art{width:min(63%,69px)}
+.mehrFaecher .slot{min-height:5.2rem}
+.slot.offen{background:#fffcf0bd;box-shadow:none;border:2px dashed #207669;color:#20564f}
+.slot>.icon,.trinken>.icon{height:2.08rem;width:2.08rem;stroke-width:2}
+.slot.offen .caption{font-size:.88rem}
+.kleinRow{margin-top:.67rem;gap:0 .55rem;justify-content:space-between}
+.kleinRow button{min-height:46px;color:var(--green);font-size:.97rem;gap:.3rem}
+.kleinRow button:first-child{background:white;border:1.5px solid #99c5b4;padding:.6rem .79rem;border-radius:14px}
+#idee h3{font-size:clamp(1.42rem,2.2vw,1.86rem)}
+.anleitung{margin-top:.5rem}
+.entdeckung{display:flex;align-items:flex-start;padding:1rem 1.1rem;gap:.72rem;background:#fff;border-radius:17px;margin-top:1rem;font-size:1.035rem;line-height:1.42;font-weight:540}
+.entdeckung>.icon{width:1.7rem;height:1.7rem;fill:#ffd64d;stroke:#855220;stroke-width:1.75}
+.wechselTipp{display:flex;align-items:center;justify-content:space-between;gap:.45rem .82rem;flex-wrap:wrap;margin-top:.95rem}
+.wechselTipp p{font-size:.97rem;line-height:1.38;color:#285046;flex:1 1 10rem}
+#anregen{display:flex;align-items:center;gap:.47rem;padding:.37rem .65rem .37rem .42rem;min-height:49px;max-width:15.5rem;border-radius:15px;border:1.5px solid #98cbb6;background:#f8fffb;font-size:.94rem;color:var(--green);text-align:left;isolation:isolate}
+#anregen .art{width:2.7rem}
+#anregen span:not(.art){flex:1}
+#anregen .icon{width:1.1rem}
+.packLeiste{margin-top:1.06rem}
+#merken[aria-pressed=true] .icon{fill:#b24963;color:#b24963}
+#merkHinweis:not(:empty){font-size:.92rem;margin-top:.6rem;color:#275345}
+#merkHinweis a{display:inline-flex;align-items:center;min-height:44px}
+#liste{padding:1rem;background:#fff;border-radius:17px}
+#liste h3{font-size:1.24rem}
+#liste button{margin-top:.34rem}
+.boxFuss{display:flex;align-items:center;gap:1rem;margin-top:1.1rem;justify-content:space-between}
+.boxFuss .hilfe{margin:0;max-width:72ch}
+.boxFuss button{flex-shrink:0}
+@container(max-width:27rem){
+ .kleinRow button{font-size:.88rem}
+ .caption{font-size:.87rem}
+ .caption .icon{width:17px;height:17px;position:absolute;top:.18rem;right:.18rem;background:#fffaf0;border-radius:50%;padding:1px}
+ .slot .art{width:min(72%,85px);margin-top:.32rem}
+ .dose{padding:.46rem;gap:.35rem;border-radius:22px;border-width:2px}
+ .pause{gap:.45rem}
+ .trinken .caption{font-size:.84rem}
+ .packLeiste{justify-content:flex-start;gap:.45rem}
+ .packLeiste button{font-size:.94rem;padding:.54rem .63rem}
+}
+@container(max-width:21rem){
+ .demo .tabs button{font-size:.88rem}
+ .demo .tabs{margin-bottom:.75rem}
+ .slot{min-height:6.5rem}
+ .slot .art{width:min(71%,69px)}
+ .trinken{min-height:4.6rem}
+ .caption{font-size:.83rem}
+ .kleinRow button{font-size:.85rem}
+ .kleinRow button:first-child{padding:.36rem .46rem}
+ .entdeckung{padding:.72rem;font-size:.98rem;gap:.47rem}
+ #idee h3{font-size:1.35rem}
+ .packLeiste button{font-size:.87rem;padding:.46rem .54rem}
+}
+@container(max-width:18rem){
+ .pause{grid-template-columns:1fr}
+ .trinken{flex-direction:row;min-height:48px}
+ .trinken .art{width:2.4rem}
+ .trinken .caption .icon{position:static;background:none}
+ .dose{gap:.3rem;padding:.36rem}
+ .slot .art{width:60px}
+ .demo .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+ .boxBogen{border-radius:19px;padding:.95rem}
+ .boxFuss{flex-direction:column;align-items:start;gap:.5rem}
+ .box .seitenkopf{align-items:center;margin-bottom:.84rem}
+ .box .seitenkopf>div{display:contents}
+ .box .seitenkopf p{order:3;flex-basis:100%;margin-top:0}
+ .box .seitenkopf .leise{font-size:.9rem;gap:.25rem}
+ .box .seitenkopf h2{font-size:1.52rem}
+ .box .packLeiste{gap:.5rem;justify-content:flex-start}
+ .kleinRow{margin-top:.35rem}
+ .entdeckung{margin-top:.62rem}
+ .demo{max-width:500px;margin:auto;width:100%}
+}
+@media(max-width:440px){
+ .box{width:94%}
+ .boxBogen{padding:.7rem}
+ .box .seitenkopf{width:97%;margin-inline:auto}
+ .box .seitenkopf h2{font-size:clamp(1.25rem,5.75vw,1.52rem)}
+ .box .seitenkopf p{font-size:.92rem}
+ .layout{gap:.64rem}
+ .anleitung{font-size:.95rem}
+}
+
+
+/* Bildauswahl und persönliche Plätze. */
+#auswahl{background:var(--paper);width:min(94%,33rem);padding:0 1.15rem 1.22rem}
+#auswahl.gross{width:min(94%,48rem)}
+#auswahl .wahlKopf{position:sticky;top:0;z-index:3;background:var(--paper);padding:.9rem 0 .7rem;margin:0}
+#schliessen{display:grid;place-items:center}
+#schliessen .icon{width:24px;height:24px}
+.gruppenWahl h4,.geschmacksGruppe h4{margin:1rem 0 .62rem;font-size:1.04rem;letter-spacing:-.02em;color:#3e5869}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.46rem,45%),1fr));gap:.66rem}
+.kacheln button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.18;gap:.22rem;font-size:.96rem;min-height:6.4rem}
+.kacheln .art{width:min(82%,80px)}
+.kacheln button .icon{top:.12rem;left:.12rem}
+.gross .kacheln .art{width:min(75%,68px)}
+#alternativen .kacheln:not(:has(button:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+.zutatenDialog .aktionen{justify-content:space-between;margin-top:.7rem;gap:.28rem .7rem}
+#auswahl p.klein{line-height:1.38}
+.plaetze{margin-block:1rem}
+.plaetze button{min-height:7.4rem;line-height:1.2;font-size:1rem;gap:.18rem}
+.plaetze button span{font-size:.83rem;color:#436058;font-weight:600}
+.plaetze .tier{width:3.34rem;height:3.34rem}
+.plaetze button:disabled{background:var(--mint);opacity:1;border-color:#accbc1}
+#woBinIch{color:#405c6b}
+.speicherLeiste{display:flex;flex-wrap:wrap;gap:.56rem 1rem;align-items:center;background:var(--mint);padding:.88rem 1.12rem;border-radius:20px}
+.speicherLeiste>span:not(.tierTrio){flex:1 1 11rem}
+.speicherLeiste .tier{width:3.4rem;height:3.4rem}
+.tierTrio{display:flex;padding-right:.4rem}
+.tierTrio .tier{border:3px solid #fff;margin-right:-.82rem;border-radius:100%}
+.tierTrio .tier:nth-child(2){transform:translateY(-.33rem)}
+.schatz{margin:1.32rem 0;border-bottom:1px solid #dfe6dc;padding-bottom:1rem}
+.schatz p{margin-block:.4rem}
+.lieblingsListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.72rem;margin-top:.88rem}
+.liebling{position:relative;border:1px solid #c8ded4;background:white;border-radius:16px}
+.liebling [data-laden]{display:flex;align-items:center;gap:.92rem;padding:.7rem 2.73rem .68rem .68rem;min-height:100%;width:100%;text-align:left;border-radius:inherit}
+.liebling [data-entfernen]{position:absolute;top:0;right:0;width:44px;height:44px;color:#405c6b}
+.liebling strong,.liebling small,.liebling em{display:block;font-size:.9rem;font-weight:550;margin-top:.25rem;color:#405c6b}
+.liebling strong{color:var(--green);display:flex;align-items:center;gap:.3rem;font-weight:730}
+.miniFach{display:grid;flex:0 0 5.2rem;grid-template-columns:1fr 1fr;border:4px solid #239381;gap:3px;background:#239381;border-radius:14px}
+.miniFach .art{background-color:white;width:100%;border-radius:8px;mix-blend-mode:normal}
+.geschmackKopf{margin-top:1.2rem}
+.erklaer{margin:.48rem 0 .7rem;max-width:62ch}
+.produkteWahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:.74rem}
+.wahlFeld{display:flex;flex-direction:column;align-items:center;gap:.26rem;justify-content:space-between;text-align:center;padding:.5rem .3rem .44rem;border:var(--grenze);border-radius:18px;background:#fff;isolation:isolate;font-size:1rem;line-height:1.23}
+.wahlFeld .art{width:min(85%,72px)}
+.wahlFeld:has([data-stimme="1"][aria-pressed=true]){background:#fff4ed;border-color:#d39791}
+.wahlFeld:has([data-stimme="-1"][aria-pressed=true]){background:#e8f3fb;border-color:#83a8c0}
+.noten{display:flex;gap:clamp(2px,.45rem,9px);justify-content:center;max-width:100%;flex-wrap:wrap}
+.noten button{border:1.5px solid #d7deda;display:grid;place-items:center;background:#fff;border-radius:25px;color:#2c5361;min-width:clamp(46px,3rem,60px);min-height:clamp(46px,2.86rem,60px)}
+.noten [data-stimme="1"]{color:#9e3a58}
+.noten [data-stimme="1"][aria-pressed=true]{color:white;background:#9e3a58;border-color:#9e3a58}
+.noten [data-stimme="1"][aria-pressed=true] .icon{fill:white}
+.noten [data-stimme="-1"][aria-pressed=true]{background:#295780;color:#fff;border-color:#295780}
+#vorliebenFilter{padding-block:.16rem}
+.leerText{margin:1.4rem 0}
+#loeschZeile{margin-top:1rem}
+@media(min-width:751px) and (max-width:980px){
+ .produkteWahl{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.22rem),1fr));gap:.5rem}
+ .wahlFeld{font-size:.97rem}
+}
+@media (max-width:750px){
+ .geschmackKopf .primaer{min-height:44px;font-size:.93rem;padding:.52rem .68rem}
+ .produkteWahl{grid-template-columns:repeat(4,minmax(0,1fr));gap:.57rem}
+ #geschmack .seitenkopf{gap:.65rem}
+ #geschmack .seitenkopf>div{display:contents}
+ #geschmack .seitenkopf p{order:3;flex-basis:100%}
+ .speicherLeiste{padding:.86rem}
+ .speicherLeiste .tier{width:2.8rem;height:2.8rem}
+ .speicherLeiste .primaer{flex:auto}
+ #vorliebenFilter{gap:.25rem}
+ #vorliebenFilter button{flex:auto;font-size:.88rem;padding:.4rem}
+ .wahlFeld{font-size:.91rem}
+ .noten button{min-width:44px;min-height:44px}
+}
+@media (max-width:535px){
+ .produkteWahl{grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem}
+ .wahlFeld{padding:.46rem .12rem;border-radius:15px;font-size:.88rem}
+ .wahlFeld .art{width:min(80%,60px)}
+ .noten{gap:.1rem}
+ .tierTrio .tier:nth-child(n+4){display:none}
+}
+@media(max-width:440px){
+ #auswahl{padding:0 .8rem 1rem}
+ .kacheln{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}
+ .kacheln button{font-size:.9rem;padding:.54rem .22rem;border-radius:13px;min-height:5.76rem}
+ .kacheln .art{width:min(80%,64px)}
+ .plaetze{gap:.38rem}
+ .plaetze button{font-size:.89rem;padding:.54rem .16rem}
+ .plaetze .tier{width:min(3rem,85%);height:auto;aspect-ratio:1}
+ .einzelBild{align-items:flex-start;gap:.78rem}
+ .einstufen .sekundaer{font-size:.92rem;padding:.52rem}
+ .miniFach{flex-basis:4.15rem}
+}
+@media(max-width:360px){.produkteWahl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:460px){
+ #auswahl{max-height:92dvh}
+ .kacheln button{font-size:.91rem;padding:.34rem;min-height:3.25rem}
+ .kacheln .art,.gross .kacheln .art{width:3rem}
+}
+@media(hover:hover){
+ :is(.noten,.situationen,.plaetze,.zutatenBilder) button:hover,.trinken:hover,#anregen:hover,#naechste:hover{border-color:var(--green)}
+ .liebling [data-laden]:hover{background:var(--mint)}
+}
+@media print{
+ .boxdruck .layout{display:block}
+ .boxdruck .demo{max-width:105mm;margin:auto}
+ .boxdruck #idee{margin:1rem 0}
+ .boxdruck .entdeckung,.boxdruck .wechselTipp,.boxdruck .kleinRow,.boxdruck .tabs,.boxdruck .caption .icon,.boxdruck #merkHinweis,.boxdruck .boxFuss,.boxdruck .seitenkopf p,.boxdruck .slot.offen{display:none!important}
+ .boxdruck .boxBogen{padding:4mm}
+ .boxdruck #liste{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+ .boxdruck #liste label{font-size:11pt}
+ .boxdruck #liste h3,.boxdruck #liste p{grid-column:1/-1}
+}
+
+/* Suchen, ohne eine Liste mit vielen Zutaten durchblättern zu müssen. */
+.nurLesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suchleiste{display:flex;gap:.9rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:1.04rem}
+.suchleiste .reiter{margin:0}
+.suche{display:flex;align-items:center;gap:.55rem;background:white;border:1.5px solid #aac5b9;padding:0 .72rem;min-height:46px;color:var(--green);border-radius:14px;min-width:0;max-width:100%}
+.suche input{min-height:44px;background:white;color:var(--ink);font:inherit;font-size:1rem;border:0;min-width:0;width:100%;margin:0;padding:0}
+.suche:focus-within{outline:3px solid #225f99}
+.suche input:focus{outline:none}
+.suche input::placeholder{color:#526774}
+#wahlInhalt .suche{margin:.6rem 0}
+.alleIdeen{display:grid;gap:.62rem;margin-top:.85rem}
+.alleIdeen button{padding:.69rem .82rem;display:grid;grid-template-columns:1fr auto auto;gap:.65rem;align-items:center;border:1.6px solid var(--line);border-radius:14px;background:white;text-align:left;isolation:isolate}
+.alleIdeen [aria-current],.alleIdeen button:hover{border-color:var(--green);background:var(--mint)}
+.alleIdeen b{font-size:1.08rem;line-height:1.29;color:var(--green)}
+.alleIdeen small{display:block;color:#39556a;font-size:.94rem;line-height:1.33;margin-top:.25rem;font-weight:510}
+.bilderReihe{display:flex;gap:.24rem;flex-wrap:wrap}
+.bilderReihe .art{width:3.38rem}
+.wahlFilter .art{width:2.1rem}
+#suchenMit{padding:.42rem .73rem}
+#wahlInhalt .wahlFilter{margin-top:.08rem}
+.trinken{background:#fff}
+.trinken .art{mix-blend-mode:normal}
+@media(min-width:751px){#auswahl[open]{margin:auto;inset:0}}
+@media(max-width:630px){
+ .alleIdeen button{gap:.5rem;grid-template-columns:1fr auto}
+ .alleIdeen .bilderReihe{grid-row:1;grid-column:1}
+ .alleIdeen .icon{grid-row:1/3;grid-column:2}
+ .bilderReihe .art{width:clamp(2.25rem,12vw,3rem)}
+ .alleIdeen small{font-size:.89rem}
+ .suche{flex-basis:100%}
+ .suchleiste{margin-block:.65rem;gap:.65rem}
+}
+@media(max-width:360px){.ideenKopf{gap:.35rem}}
+
+/* Bei starker Textvergrößerung eine Spalte früher umbrechen. */
+#wahlInhalt,.spiele,.ausflug,.spiel{container-type:inline-size}
+#wahlInhalt :is(.kacheln,.plaetze) button{min-width:0}
+.plaetze button :is(span,b),.kacheln button span:not(.art){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+@container(max-width:17rem){
+ #wahlInhalt :is(.kacheln,.plaetze){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #wahlInhalt .kacheln{gap:.42rem}
+ #wahlInhalt .kacheln .art{max-width:95%}
+ #wahlInhalt .kacheln button{padding-inline:.15rem}
+ .wege{grid-template-columns:1fr}
+ .wege .weg{flex-direction:row;align-items:center}
+ .wege .weg .icon{display:none}
+}
+@container(max-width:14rem){
+ .bilderReihe{display:none}
+ #wahlInhalt .alleIdeen button{grid-template-columns:1fr}
+ #wahlInhalt .kacheln button{font-size:.84rem}
+ #wahlInhalt .alleIdeen .icon{display:none}
+ #wahlInhalt .einzelBild{flex-direction:column}
+ #wahlInhalt .aktionen{flex-direction:column;align-items:stretch}
+}
+
+
+#auswahl.gross #entnehmen{margin-top:.3rem}
+#geschmack .erklaer+.hilfe{margin-block:.56rem}
+#ausVorrat{color:var(--green)}
+@media (max-width:690px){
+ .unterwegs .seitenkopf{gap:.15rem .72rem}
+ #ausVorrat{font-size:.94rem}
+}

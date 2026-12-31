@@ -3,14 +3,18 @@ const base=self.registration.scope;
 const prefix='foodie-offline-'+new URL(base).pathname+'-';
 const current=prefix+release.version;
 const files=new Map(release.entries.map(([path,hash])=>[new URL(path,base).href,hash]));
+function revision(url){
+ if(/\/foodie\.(css|js)$/.test(url.pathname))return release.rev;
+ if(['entdecken.css','entdecken-ideen.js'].some(asset=>url.href===new URL(asset,base).href))return files.get(url.href)?.slice(0,10);
+}
 async function download(key){
  // Verzeichnisse über dieselbe Adresse wie im Browser abrufen. Im Cache
  // steht die Datei nur einmal, auch wenn ein Link explizit index.html nennt.
  const url=new URL(key.replace(/\/index\.html$/,'/'));
  // Eine bereits geladene, versionierte Datei kann aus dem HTTP-Cache kommen.
  // Auch dann muss ihr Inhalt exakt zu dieser Veröffentlichung passen.
- const versioned=/\/foodie\.(css|js)$/.test(url.pathname);
- if(versioned)url.searchParams.set('v',release.rev);
+ const versioned=revision(url);
+ if(versioned)url.searchParams.set('v',versioned);
  const response=await fetch(url,{cache:versioned?'default':'no-store',credentials:'omit',redirect:'error'});
  if(!response.ok)throw Error('Foodie · '+response.status+' '+url.pathname);
  return verified(key,response);
@@ -65,12 +69,13 @@ self.addEventListener('fetch',event=>{
  // Neue Direkteinstiege aus dem Netz können bereits eine andere Version
  // brauchen. In diesem Fall nie alte Skripte oder Stile unterschieben.
  const rev=url.searchParams.get('v');
- if(rev&&rev!==release.rev&&/\/foodie\.(css|js)$/.test(url.pathname))return;
  // Eingaben, Fragmente und Verweisparameter gehören niemals in den Cache.
  url.search='';url.hash='';
  if(url.pathname.endsWith('/'))url.pathname+='index.html';
  const key=url.href;
  if(!files.has(key))return;
+ const expected=revision(url);
+ if(rev&&expected&&rev!==expected)return;
  event.respondWith((async()=>{
   try{
    const store=await caches.open(current);

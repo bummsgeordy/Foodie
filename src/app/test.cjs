@@ -12,6 +12,7 @@ for(const dir of Object.values(recipes)){
  for(const file of images[dir])assert(files.has(dir+file),dir+file);
 }
 assert(files.has('bilder/kueche.svg'));
+for(const name of ['entdecken.css','bilder/entdecken-auswahl.webp','bilder/entdecken-wege.webp'])assert(files.has(name),name);
 const app=JSON.parse(fs.readFileSync(path.join(__dirname,'../../manifest.webmanifest'),'utf8'));
 for(const icon of app.icons){
  const file=icon.src.split('?')[0];
@@ -80,21 +81,61 @@ const engine=process.argv[2]||'chromium';
   assert(await l('.fieldArt img').first().evaluate(e=>e.naturalWidth>0));
   // Das Familiendokument hat eigene Links und bleibt ohne Server bedienbar.
   await l('.familyDoor').tap();
-  await l('#steckbrief').waitFor();
+  await l('#frage').waitFor();
+  assert.equal(await l('.wege').evaluate(e=>getComputedStyle(e).display),'grid');
   assert.equal(p.url(),new URL('entdecken.html',root).href);
   assert(await l('.heroArt').evaluate(e=>e.naturalWidth>0));
-  await l('[data-gruppe=wasser]').tap();
-  assert.match(await l('#steckbrief').textContent(),/Tee ohne Zucker/);
-  await l('.wochenfeld label').first().tap();
-  assert.equal(await l('.probiert:checked').count(),1);
-  assert.equal(await p.evaluate(async()=> (await (await fetch('wochenkarte.pdf')).text()).slice(0,5)),'%PDF-');
+  await l('header nav [href="#wissen"]').tap();
+  await l('#wissenNav [href="#vielfalt"]').tap();
+  for(const anchor of ['koerper','vielfalt','klima'])assert(await l('#wissen #'+anchor).isVisible());
+  assert.equal(await l('[data-wusstest]').count(),48);
+  await l('[data-gruppe=wasser] button').first().tap();
+  assert.match(await l('[data-gruppe=wasser] .zumProbieren').textContent(),/Minzblätter/);
+  assert.match(await l('[data-gruppe=wasser]').textContent(),/ungesüßter Tee/);
+  await l('[data-katalog=gemuese]').tap();
+  assert(await l('.familie li').count()>=30);
+  await l('#sortenSuche').fill('Mangold');
+  assert.equal(await l('.familie li:visible').count(),1);
+  assert.match(await l('.familie li:visible').textContent(),/Kalium/);
+  await l('#schliessen').tap();
+  await l('header nav [href="#spiele"]').tap();
+  await l('#spiele [href="#reise"]').tap();
+  assert.equal(await l('[data-land]').count(),16);
   await l('[data-land=mexiko]').tap();
   assert.match(await l('#reiseIdee').textContent(),/Mexiko/);
+  await l('header nav [href="#wissen"]').tap();
+  await l('#wissenNav [href="#klima"]').tap();
+  await l('[data-luft=mehr]').tap();
+  assert.match(await l('#luftText').textContent(),/Wärme/);
+  assert.equal(await l('.i98').first().evaluate(e=>getComputedStyle(e).backgroundSize),'300% 200%');
   await l('[data-sosse="1"]').tap();
   await l('#gericht-1').scrollIntoViewIfNeeded();
   await l('#gericht-1 img').evaluate(img=>img.decode());
   assert.equal(await l('#gericht-1 a').evaluate(a=>a.href),root+recipes['spaghetti-soja']);
-  await l('nav [href="#box"]').tap();
+  await l('header nav [href="#spiele"]').tap();
+  await l('#spiele [href="#garten"]').tap();
+  await l('#garten').waitFor({state:'visible'});
+  assert.equal(await l('#runde').textContent(),'Runde 1 von 6');
+  assert.equal(await l('#ernteStand').textContent(),'0 Sterne');
+  await l('header nav [href="#spiele"]').tap();
+  await l('#spiele [href="#paare"]').tap();
+  for(const size of [3,4,5]){
+   await l('[data-groesse="'+size+'"]').tap();
+   assert.equal(await l('#karten > *').count(),size*size);
+   assert.equal(await l('#paarStand').textContent(),'0 von '+Math.floor(size*size/2)+' Sternen');
+  }
+  await l('#karten button').first().tap();
+  assert.equal(await l('#karten .gedreht .motiv .art').count(),1);
+  await l('header nav [href="#hunger"]').tap();
+  assert(!await l('#kleineAuswahl').isVisible());
+  for(const id of ['gleich','selbst','kochen','sport','weg','schule']){
+   await l('[data-lust='+id+']').tap();
+   assert(await l('[data-karte]').count()>=15);
+  }
+  await l('[data-karte]').first().tap();
+  assert(await l('#mitnehmen').isVisible());
+  await l('header nav [href="#box"]').tap();
+  assert.equal(await l('[data-plan]').count(),15);
   await l('[data-slot="1"]').tap();
   await l('[data-wahl=kaese]').tap();
   await l('[data-start=wrap]').tap();
@@ -102,6 +143,26 @@ const engine=process.argv[2]||'chromium';
   assert.match(await l('#liste').textContent(),/Vollkornwrap.*Käse.*Gurke/);
   await l('[data-start=hafer]').tap();
   assert.match(await l('#liste').textContent(),/Hafer.*Löffel/);
+  // Die persönliche Box ist kein Teil des Offline-Pakets. Sie kann nur im
+  // Browser, freiwillig und getrennt vom Gast gespeichert und gelöscht werden.
+  const key='foodie-entdecken-1-eule';
+  const readPlace=()=>p.evaluate(name=>localStorage.getItem(name),key);
+  await l('#merken').tap();assert.equal(await readPlace(),null);
+  await l('#merkHinweis a').tap();
+  await l('[data-platz=eule]').tap();assert.equal(await readPlace(),null);
+  await l('#los').tap();
+  assert.equal(JSON.parse(await readPlace()).stars[0].mode,'hafer');
+  await p.reload({timeout:15000});
+  await l('.platzLink').tap();
+  await l('#wechsel').waitFor();
+  assert.equal(await l('[data-laden]').count(),0);
+  await l('#wechsel').tap();await l('[data-platz=eule]').tap();
+  await l('[data-laden]').first().tap();
+  await l('#boxTitle').waitFor();
+  assert.equal(await l('[data-start=hafer]').getAttribute('aria-pressed'),'true');
+  await l('.platzLink').tap();
+  await l('#platzLoeschen').tap();await l('#los').tap();
+  assert.equal(await readPlace(),null);
   await l('.zumStart').tap();
   await l('#ways').waitFor();
   assert.equal(p.url(),root);

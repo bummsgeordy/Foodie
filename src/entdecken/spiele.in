@@ -1,0 +1,66 @@
+<section class="wrap spiele" data-view="spiele" id="spiele" aria-labelledby="spielfrage">
+<div class="seitenkopf"><div><h2 id="spielfrage">Was spielen wir?</h2><p>Allein oder zusammen. Ihr habt so viel Zeit, wie ihr wollt.</p></div></div>
+<div class="spielkarten">
+<a href="#garten" class="gruen interaktiv">
+<div class="buehne kleinesBeet" aria-hidden="true"><span class="art i8"></span><span class="art i14"></span><span class="art i51"></span></div>
+<div><small>Zum Ernten</small><h3>Wo wächst was? @@icon(pfeil)</h3><p>Ernte in sechs Runden Obst und Gemüse. Für jeden Fund gibt es einen Stern.</p></div>
+</a>
+<a href="#paare" class="lila interaktiv">
+<div class="buehne" aria-hidden="true"><span class="art i59"></span></div>
+<div><small>Allein oder zu zweit</small><h3>Küchenpaare @@icon(pfeil)</h3><p>Wähle die Größe und finde die passenden Bilder. Jedes Paar bringt einen Stern.</p></div>
+</a>
+<a href="#reise" class="blau">
+<div class="buehne" aria-hidden="true"><span class="art i86"></span></div>
+<div><small>Zum Probieren</small><h3>Geschmacks&shy;reise @@icon(pfeil)</h3><p id="reisetext">16 Gerichte aus aller Welt. Welches wollt ihr erkunden?</p></div>
+</a>
+<a href="#zusammen" class="gelb interaktiv">
+<div class="buehne kleinesDuo" aria-hidden="true"><span class="art i8"></span><b>+</b><span class="art i4"></span></div>
+<div><small>Zum Erfinden</small><h3>Was passt zusammen? @@icon(pfeil)</h3><p>Mach aus zwei Zutaten deine eigene Pausenidee.</p></div>
+</a>
+</div>
+<noscript>Für die Spiele schalte bitte JavaScript ein. Ein Beispiel findest du bei der Geschmacksreise.</noscript>
+</section>
+<section class="wrap spiel interaktiv" data-view="garten" id="garten" aria-labelledby="gartenTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="gartenTitel">Wo wächst was?</h2><button class="leise" data-neu="garten">@@icon(tausch) Neu starten</button></div>
+<div class="spielstand gartenStand" role="status" aria-atomic="true">
+ <b id="runde"></b><span id="ernteLeiste" aria-hidden="true"></span><b class="stand" id="ernteStand"></b>
+</div>
+<div id="beetFrage" class="spielfrage"></div>
+<div class="feld" role="group" aria-label="Wo findest du den essbaren Teil?">
+<span class="landschaft" aria-hidden="true"></span>
+<button data-ort="baum"><span>Am Baum</span></button>
+<button data-ort="beet"><span>Über der Erde im Beet</span></button>
+<button data-ort="boden"><span>In der Erde</span></button>
+</div>
+<div id="gartenAntwort" class="antwort" role="status"></div>
+<div id="korb" aria-label="Gesammelte Lebensmittel"></div>
+</section>
+<section class="wrap spiel interaktiv" data-view="paare" id="paare" aria-labelledby="paareTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="paareTitel">Küchenpaare</h2><button class="leise" data-neu="paare">@@icon(tausch) Neu mischen</button></div>
+<div class="paarSpiel">
+<div class="paarOptionen">
+<div class="paarKopf">
+<div class="tabs stufen" role="group" aria-label="Schwierigkeit und Feldgröße">
+<button data-groesse="3" aria-pressed="true">Leicht<span>3 × 3</span></button>
+<button data-groesse="4" aria-pressed="false">Mittel<span>4 × 4</span></button>
+<button data-groesse="5" aria-pressed="false">Knifflig<span>5 × 5</span></button>
+</div>
+<div class="tabs modus" role="group" aria-label="Spielweise"><button data-personen="1" aria-pressed="true">Allein</button><button data-personen="2" aria-pressed="false">Zu zweit</button></div>
+</div>
+<div class="spielstand" role="status" aria-atomic="true"><b id="paarStand" class="stand"></b><span id="zuege"></span></div>
+<p id="zug" aria-live="polite"></p>
+</div>
+<div id="karten" role="group" aria-label="Zwei gleiche Bilder aufdecken"></div>
+<div class="antwort" id="paarAntwort" role="status"></div>
+</div>
+</section>
+<section class="wrap spiel interaktiv" data-view="zusammen" id="zusammen" aria-labelledby="teamTitel">
+<a class="zurListe" href="#spiele">← Alle Spiele</a>
+<div class="spielKopf"><h2 id="teamTitel">Was passt zusammen?</h2><button class="leise" data-neu="zusammen">@@icon(tausch) Neu starten</button></div>
+<p class="spielRegel">Wähle in jedem Feld eine Zutat. Zu zweit sucht ihr euch je eine aus. Welche Idee kommt dabei heraus?</p>
+<div id="duoThemen" class="reiter" aria-label="Spielideen" role="group"></div>
+<div class="duoFelder" id="duoFelder"></div>
+<div id="duoErgebnis" class="antwort" role="status"></div>
+</section>
