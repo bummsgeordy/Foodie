@@ -64,7 +64,7 @@ async function check(browserName,base){
   await p.locator('#frOther').click();
   await p.locator('#frExplorer .frSource summary').click();
   await p.locator('#frAll').click();
-  assert.equal(await p.locator('#frHits button').count(),52);
+  assert.equal(await p.locator('#frHits button').count(),66);
   await audit('Suche und Quellen');
   await p.locator('#frAll').click();
   for(const width of [320,375,390,768,1280]){
@@ -91,6 +91,23 @@ async function check(browserName,base){
   await p.locator('#frChart').evaluate(e=>e.scrollIntoView());
   await shot('Balken');
   await audit('Mobil');
+  await p.locator('#frFind').fill('Pfeffer');
+  await p.keyboard.press('Enter');
+  await p.locator('#frExplorer .frServing').click();
+  assert.match(await chart.innerText(),/Schwarzer Pfeffer.*0,5 g.*3,73 g CO₂e/s);
+  await p.locator('#frGrams').fill('0,5');
+  assert.equal(await p.evaluate(()=>window.frSelection().gramm),'0.5');
+  await measure('Pfeffer');
+  await p.locator('#frFind').fill('Seidentofu');
+  assert.equal(await p.locator('#frHits button').count(),0);
+  assert.match(await p.locator('#frHits').innerText(),/deutschen Klimawert.*Ausgewählt bleibt.*Pfeffer/s);
+  await measure('Modellgrenze');
+  await p.goto(route+';modell=38324&gramm=0.5&wirkung=carbon&vergleich=1');
+  await p.reload();
+  await chart.waitFor({state:'visible'});
+  assert.match(await chart.innerText(),/Schwarzer Pfeffer.*0,5 g.*3,73 g CO₂e/s);
+  await p.locator('#frChart').evaluate(e=>e.scrollIntoView());
+  await shot('Pfeffer');
   await p.goto(base+'vergleichen-portionen.html#haupt');
   await p.locator('#pfMatrix [data-info="40199"]').click();
   await p.locator('#detail [data-fr-jump]').click();
@@ -111,6 +128,10 @@ async function check(browserName,base){
    assert.equal(await chart.locator('.frLine').count(),12);
    await p.locator('#frExplorer [data-fr-food="agb-20587"]').click();
    assert.match(await chart.innerText(),/Grüne Linsen.*91 g CO₂e/s);
+   await p.goto(route+';modell=38324&gramm=0.5&wirkung=carbon&vergleich=1');
+   await p.reload();
+   await chart.waitFor({state:'visible'});
+   assert.match(await chart.innerText(),/Schwarzer Pfeffer.*0,5 g.*3,73 g CO₂e/s);
    console.log('Offline · '+release.entries.length+' Dateien, Vergleich und Wechsel auf Linsen');
   }
   assert.deepEqual(issues,[]);

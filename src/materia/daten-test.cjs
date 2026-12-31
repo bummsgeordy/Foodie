@@ -5,9 +5,15 @@ const {quelle,spalten,auswahl,anwenden,leseManifest,leseAuszug}=require('./daten
 const template=fs.readFileSync(path.join(__dirname,'../../foodie.in'),'utf8');
 const raw=auswahl(template);
 const env=require('./daten.cjs').umwelt(raw);
+const original=require('./ifeu-2020.json'),additional=require('./klima-beispiele.json').foods;
+assert.equal(Object.keys(original.foods).length,62);
+assert.deepEqual(Object.keys(additional),['9','37936','38681']);
+for(const [id,item] of [[9,{proxy:''}],[9,{table7:1}],[37936,{reference:'0-0'}],[Object.keys(original.foods)[0],{}]]){
+ assert.throws(()=>require('./stand/umwelt.cjs').environment(original,raw,{[id]:{...additional[9],...item}}),/Klima-Näherung/);
+}
 assert.equal(raw.filter(f=>env.lookup(f.id)?.status==='matched').length,25);
-assert.equal(raw.filter(f=>env.lookup(f.id)?.status==='proxy').length,37);
-assert.equal(raw.filter(f=>!env.lookup(f.id)).length,57);
+assert.equal(raw.filter(f=>env.lookup(f.id)?.status==='proxy').length,40);
+assert.equal(raw.filter(f=>!env.lookup(f.id)).length,54);
 assert.equal(raw.filter(f=>env.lookup(f.id)?.table7!=null).length,27);
 assert.ok(Math.abs(env.portion(41981,100)-.92)<1e-12);
 assert.equal(env.portion(38575,100),.12);
@@ -24,12 +30,33 @@ const vor=raw.map(f=>{
  return {...f,...metrics};
 });
 const france=require('./daten.cjs').france(raw);
-assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.get(f.id)).length,43);
-assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.model(f.id)).length,43);
+assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.get(f.id)).length,24);
+assert.equal(raw.filter(f=>!env.lookup(f.id)&&!france.model.model(f.id)).length,26);
+assert.equal(Object.keys(france.register).length,97);
+assert.equal(Object.values(france.register).filter(r=>r.code).length,65);
+assert.equal(Object.values(france.register).filter(r=>r.status==='detail').length,5);
+for(const [id,key,value] of [[37936,'3-25',1],[38681,'2-10',5.5],[9,'3-22',2.5]]){
+ const row=env.lookup(id);
+ assert.equal(row.status,'proxy');
+ assert.equal(row.reference,key);
+ assert.equal(row.c,value);
+ assert.ok(row.proxy.length>10);
+ assert.equal(env.portion(id,1000),value);
+ for(const k of ['water','land','prim','rock'])assert.equal(env.portion(id,1000,k),null);
+ assert.equal(france.model.portion(id,150,'carbon'),null);
+}
+for(const id of [14,42704]){
+ assert.equal(env.lookup(id),null);
+ assert.equal(france.register[id].status,'detail');
+}
+for(const id of [38178,38957,41493,45117,38324,38763,21,22]){
+ assert.ok(france.register[id].code);
+ assert.equal(env.lookup(id),null);
+}
 assert.equal(Object.keys(france.overview).length,56);
 assert.equal(Object.values(france.overview).filter(r=>r.code).length,51);
 assert.equal(france.model.current,'4.0');
-for(const [id,a] of Object.entries(france.overview)){
+for(const [id,a] of Object.entries(france.register)){
  const row=france.model.model(+id);
  if(row){
   assert.equal(row.impacts.carbon[0],a.c);
@@ -48,7 +75,7 @@ const nach=auswahl(neu);
 const {manifest,index,rechner}=quelle();
 const M=vm.runInNewContext(rechner+'\n;Materia');
 assert.equal(manifest.version,'0.9.0-local');
-assert.equal(manifest.environment.version,'1.1.0');
+assert.equal(manifest.environment.version,'1.2.0');
 assert.equal(manifest.references,'2026-12-28.1');
 assert.equal(index.revision,'BLS 4.0 · Korrekturen 08/2026');
 assert.equal(manifest.release,false);

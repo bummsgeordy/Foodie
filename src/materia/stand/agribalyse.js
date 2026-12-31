@@ -13,7 +13,7 @@ function materiaAgribalyse(data, mapping, foods) {
     marine:'g N-Äq.',soil:'mmol N-Äq.',mineral:'mg Sb-Äq.',dust:'Falläquivalente',smog:'g NMVOC-Äq.',
     ozone:'µg FCKW-11-Äq.',radiation:'kBq U-235-Äq.',eco:'CTUe',cancer:'CTUh',other:'CTUh'};
   const ensure=(ok,why)=>{if(!ok)throw new Error('AGRIBALYSE · '+why)};
-  const entries=new Map(), codes=new Set(), profiles=new Map(foods.map(f=>[f.id,f]));
+  const entries=new Map(), gaps=new Map(), codes=new Set(), profiles=new Map(foods.map(f=>[f.id,f]));
   ensure(data.basisGrams===1000&&profiles.size===foods.length,'Bezug oder Doppelschlüssel');
   ensure(data.phases.join('|')==='Agriculture|Transformation|Emballage|Transport|Supermarché et distribution|Consommation','Phasenreihenfolge');
   ensure(Object.keys(data.fields).join()===keys.join()&&Object.keys(data.releases).join()===releases.join(),'Ausgaben oder Indikatoren');
@@ -23,6 +23,7 @@ function materiaAgribalyse(data, mapping, foods) {
     for(const edition of releases){
       const row=data.releases[edition].models[item.agb];
       ensure(row&&row.ciqual===item.ciqual&&row.label&&(!label||row.label===label),'Modell oder CIQUAL-Code '+id);
+      if(item.preparation)ensure(item.preparation===row.prep,'Zubereitung '+id+' · '+edition);
       label=row.label;
       ensure(Number.isFinite(row.dqr)&&row.dqr>=1&&row.dqr<=5&&row.prep&&row.delivery,'Metadaten '+id);
       ensure(Object.keys(row.impacts).join()===keys.join(),'Wirkungsarten '+id);
@@ -42,6 +43,15 @@ function materiaAgribalyse(data, mapping, foods) {
       (item.status==='model'||item.note),'Zuordnungsstatus '+item.food);
     add(item,item.food);
   }
+  // Begründete Lücken geben weder einen Modellcode noch einen Portionswert zurück.
+  for(const item of mapping.withoutModel){
+    const food=profiles.get(item.food);
+    ensure(Number.isSafeInteger(item.food)&&food&&!entries.has(item.food)&&!gaps.has(item.food),'Offener Eintrag '+item.food);
+    ensure(food.unit===item.unit&&(food.code??null)===item.bls&&(item.bls||food.n===item.identity),'Identität '+item.food);
+    ensure(item.note?.trim()&&!item.agb,'Begründung '+item.food);
+    gaps.set(item.food,item.note);
+  }
+  const reason=id=>gaps.get(id)??null;
   for(const item of mapping.examples)add({...item,status:'lesson'},'agb-'+item.agb);
   for(const edition of releases)ensure(Object.keys(data.releases[edition].models).length===codes.size,'Modell ohne Zuordnung');
   const get=id=>entries.get(id)??null;
@@ -79,6 +89,6 @@ function materiaAgribalyse(data, mapping, foods) {
     return {...base,label:row.label,prep:row.prep,dqr:row.dqr,c:v.carbon[0],water:v.water[0],mj:v.mj[0],
       eut:v.eut[0],marine:v.marine[0]};
   }
-  return Object.freeze({releases,current,steps,keys,units,get,list,model,detail,portion,compare,overview,source:data.releases});
+  return Object.freeze({releases,current,steps,keys,units,get,list,reason,model,detail,portion,compare,overview,source:data.releases});
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=materiaAgribalyse;

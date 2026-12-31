@@ -1551,6 +1551,8 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 #frExplorer button:hover{border-color:#115844;box-shadow:inset 0 0 0 1px #115844}
 #frExplorer :focus-visible{outline:3px solid #a04318;outline-offset:2px}
 #frFind{width:100%}
+#frExplorer .frServing{margin:.35rem 0 0;font-size:.88rem}
+#frExplorer #frHits p{width:100%;margin:.2rem 0;border-left:3px solid #93bcac;padding:.3rem .6rem;color:#374d45}
 #frFind::placeholder{color:#48635a;opacity:1}
 #frHits:not(:empty){padding:.55rem .35rem;max-height:17.5rem;overflow:auto;scroll-padding:.4rem}
 #frError:not(:empty),.frNotice,.frCaution{padding:.44rem .65rem;background:#fff5e3;border-left:3px solid #9e5323;color:#563519;border-radius:4px;font-size:.925rem}

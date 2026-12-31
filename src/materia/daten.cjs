@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='d2fef408d7d611bc2c257588b0c279bd51f153d112405b8efe2478fe706008fc';
+const manifestHash='0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
 const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
  phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};
@@ -60,7 +60,10 @@ function umwelt(foods=auswahl()){
  assert.equal(data.version,manifest.domains.environment.ifeu.version);
  assert.equal(data.year,manifest.domains.environment.ifeu.year);
  assert.equal(data.permission,'LicenseRef-ifeu-Foodie-2020');
- return reader.environment(data,foods);
+ const {examplesSha256,examplesVersion}=manifest.domains.environment.ifeu;
+ const examples=JSON.parse(pruefe(read('klima-beispiele.json'),examplesSha256,'klima-beispiele.json'));
+ assert.equal(examples.version,examplesVersion);
+ return reader.environment(data,foods,examples.foods);
 }
 function lebensmittel(template=vorlage()){
  const {index,manifest}=quelle();
@@ -121,17 +124,23 @@ function france(foods=auswahl()){
   assert.ok(binding||[38681,38683].includes(id),'Modell oder begründete Lücke für '+id);
   return [id,binding??{code:null,name:id===38681?'Körniger Frischkäse':'Skyr',status:'missing'}];
  }));
- assert.ok(definition.links.every(x=>ids.includes(x.food)));
+ // Die festen Portionsgruppen bleiben unverändert. Die Einzelansicht hat eine größere Auswahl.
+ const register={...overview};
+ for(const entry of definition.links)register[entry.food]=model.overview(entry.food);
+ for(const {food} of definition.withoutModel){
+  register[food]={...overview[food],status:'missing',code:null,note:model.reason(food)};
+ }
+ assert.equal(Object.keys(register).length,definition.links.length+definition.withoutModel.length);
  // Keine Fremdtexte in ungeschützten HTML-Fragmenten der Hauptanwendung.
  const safe=src=>src.replaceAll('<','\\u003c');
  const setup=factory+'\nconst agFR=materiaAgribalyse('+safe(table)+','+safe(assignment)+',foods);\n'+
   'const footprintFR = '+safe(JSON.stringify(overview))+';\n'+
   'const foodDomains='+JSON.stringify(Object.fromEntries(Object.entries(manifest.domains).map(([k,v])=>[k,v.version])))+';';
- return {model,overview,setup};
+ return {model,overview,register,setup};
 }
 function anwenden(template){
  const rows=lebensmittel(template);
  return template.replace('/* Materia FR */',()=>france(rows).setup).replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
 }
 module.exports={france,umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
-if(require.main===module)process.stdout.write(JSON.stringify(process.argv[2]==='--fr'?france().overview:lebensmittel())+'\n');
+if(require.main===module)process.stdout.write(JSON.stringify(process.argv[2]==='--fr'?france().register:lebensmittel())+'\n');

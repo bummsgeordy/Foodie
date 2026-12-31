@@ -14,41 +14,43 @@ ROOT = Path(__file__).resolve().parent
 # Dieselbe projektgebundene Auswahl wie im Materia-Modul. Unabhängige Kontrolle am CSV-Ergebnis.
 IFEU_DATA = json.loads((ROOT / "src/materia/ifeu-2020.json").read_text(encoding="utf-8"))
 IFEU = IFEU_DATA["url"]
-FUNDSTELLEN = {int(i): (r["reference"], r["table7"]) for i, r in IFEU_DATA["foods"].items()}
+EIGENE = json.loads((ROOT / "src/materia/klima-beispiele.json").read_text(encoding="utf-8"))["foods"]
+FUNDSTELLEN = {int(i): (r["reference"], r["table7"]) for i, r in {**IFEU_DATA["foods"], **EIGENE}.items()}
 IFEU_FIELDS = (
     "ID Lebensmittel Beispielportion Einheit Klima_Status CO2e_kg_pro_kg ifeu_Kategorie Ersatzgrund "
     "ifeu_Tabelle_Nr ifeu_CO2_URL Flaeche_m2a_Aeq_pro_kg Wasser_L_Aeq_pro_kg ifeu_Tabelle7_Nr "
     "ifeu_Umwelt_URL Phosphatgestein_g_Aeq_pro_kg Primaerenergie_kWh_Aeq_pro_kg"
 ).split()
-# Prüfsumme über die 16 Spalten der bestätigten Foodie-Zuordnungen vom 28.12.2026.
-IFEU_HASH = "36f93fc258210b1eaefa1e60a95bef969d5e2171e73048145dbc49c89922f2bc"
+IFEU_ORIGINAL = "36f93fc258210b1eaefa1e60a95bef969d5e2171e73048145dbc49c89922f2bc"
+# Prüfsumme über die 16 Spalten der bestätigten Foodie-Zuordnungen vom 31.12.2026.
+IFEU_HASH = "135f49c696c598cd9e23c3e370fcf6b850621549a019d9c8e8379d11dd91007a"
 HINWEISE = {
     41981: '100 g für eine Sauce, 125 g für ein Patty oder 150 g für ein großes Patty.',
-    45117: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    44480: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    45117: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    44480: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     43896: '100 g pro Portion Bolognese oder 125–150 g Hack für Frikadellen.',
-    46093: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    46093: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     39213: '150 g kleines Steak, 200 g als Hauptstück oder 250 g als großes Steak.',
-    41307: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    39798: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    42627: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    41307: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    39798: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    42627: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     38867: '120 g für ein Curry, 150 g für die Pfanne oder 200 g als großes Filet.',
-    42636: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    41675: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    41493: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    41255: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    42636: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    41675: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    41493: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    41255: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     39116: '100–200 g essbarer Anteil mit Haut. Den Knochen vor dem Wiegen abziehen.',
-    42020: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    42020: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     39114: '100 g Streifen im Salat, 150 g als Schnitzel ohne Panade, 200 g als großes Filet.',
-    42372: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    42372: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     38825: 'Ein, zwei oder drei kleine Medaillons zu je 60 g.',
-    39702: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    39343: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    39702: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    39343: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     38440: 'Ballaststoffe unter Nachweisgrenze. 100 g in einer Bowl, 125 g als halbe 250-g-Packung oder 180 g großes Filet.',
-    41398: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
-    42704: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    41398: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
+    42704: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     43119: 'Eine kleine Wurst à 80 g, eine à 100 g oder zwei à 75 g.',
-    46038: 'Gegart gewogen. Für die Klimarechnung das Einkaufsgewicht separat wählen.',
+    46038: 'Gegart gewogen. Das deutsche Klimamodell benötigt das separate Einkaufsgewicht.',
     38903: 'Eine bis drei Scheiben à 20 g.',
     43597: 'Eine, zwei oder vier Scheiben à 10 g.',
     38648: 'Für vegetarische Gerichte auf mikrobielles Lab achten.',
@@ -129,32 +131,37 @@ def pruefe_gruppen(html, foods):
         ["node", "src/materia/daten.cjs", "--fr"], cwd=ROOT)).items()}
     ids = {x["id"]:x for x in foods}
     alle = [i for g in gruppen.values() for i in g["ids"]]
-    pruefe(len(alle)==len(set(alle))==56 and set(alle)==set(modelle), "Portionsgruppen prüfen")
-    pruefe(sum(bool(a["code"]) for a in modelle.values())==51, "Anzahl französischer Modelle")
-    pruefe({i for i,a in modelle.items() if a["status"]=="detail"}=={38240,38285,46106}, "Nur Detail")
+    pruefe(len(alle)==len(set(alle))==56 and set(alle)<=set(modelle)<=set(ids), "Portionsgruppen prüfen")
+    pruefe(len(modelle)==97 and sum(bool(a["code"]) for a in modelle.values())==65, "Französische Zuordnungen")
+    pruefe(sum(bool(modelle[i]["code"]) for i in alle)==51, "Gruppenauswahl prüfen")
+    pruefe({i for i,a in modelle.items() if a["status"]=="detail"}=={38240,38285,46106,14,42704}, "Nur Detail")
     for f in foods:
         f["profil"] = [""]*len(PROFIL_SPALTEN)
     for k,g in gruppen.items():
         pruefe(g["m"] in g["sizes"] and min(g["sizes"])>0, f"{k} Portionsmenge")
         pruefe(len(set(g["pair"]))==2 and set(g["pair"])<=set(g["ids"]), f"{k} Tausch")
         for i in g["ids"]:
-            f,a = ids[i],modelle[i]
+            f = ids[i]
             pruefe(f["unit"]=="g" and f["p"]>0, f"{i} Protein und Einheit")
             # Räuchertofu hat als Hauptzutat eine andere Verwendung als beim Brotbelag.
             pruefe(f["m"]==g["m"] or (i==1 and k=="brot" and g["m"]==30), f"{i} Menge")
-            url = ""
-            if a["code"]:
-                pruefe(all(0<a[j] for j in ("c","water","mj","eut","marine")) and 1<=a["dqr"]<=5,
-                       f"{i} Wirkungen oder Datenqualität")
-                url = "https://agribalyse.ademe.fr/app/aliments/"+a["code"]
-            else:
-                pruefe(i in {38683,38681,38240,38285,46106} and "c" not in a, f"{i} fehlender Umweltwert")
-            f["profil"] = [g["label"],g["m"],a["code"] or "",
-                {"model":"Modell","example":"Näherung","detail":"Nur im Detail","missing":"offen"}[a["status"]],
-                *[zahl(a.get(j)) for j in ("c","water","mj","eut","marine","dqr")],
-                url," · ".join(filter(None,[a.get("example"),a.get("note")]))]
-    print(f"{len(gruppen)} Gruppen mit {len(alle)} Lebensmitteln und 51 Vergleichen sowie drei Detailmodellen geprüft.")
-
+            f["profil"][:2]=[g["label"],g["m"]]
+    # Einzelmodelle dürfen weder eine Portionsgruppe noch eine Vergleichsmenge erfinden.
+    for i,a in modelle.items():
+        f=ids[i]
+        url=""
+        if a["code"]:
+            pruefe(f["unit"]=="g" and a["status"] in ("model","example"), f"{i} Modellbezug")
+            pruefe(all(0<a[j] for j in ("c","water","mj","eut","marine")) and 1<=a["dqr"]<=5,
+                   f"{i} Wirkungen oder Datenqualität")
+            url = "https://agribalyse.ademe.fr/app/aliments/"+a["code"]
+        else:
+            pruefe(a["status"] in ("missing","detail") and a["note"] and "c" not in a, f"{i} fehlender Umweltwert")
+        f["profil"][2:] = [a["code"] or "",
+            {"model":"Modell","example":"Näherung","detail":"Nur im Detail","missing":"offen"}[a["status"]],
+            *[zahl(a.get(j)) for j in ("c","water","mj","eut","marine","dqr")],
+            url," · ".join(filter(None,[a.get("example"),a.get("note")]))]
+    print(f"{len(gruppen)} Gruppen mit {len(alle)} Lebensmitteln, insgesamt 65 französische Vergleiche und fünf Detailmodelle geprüft.")
 
 
 def preisdaten(html, foods):
@@ -264,7 +271,7 @@ def franzoesische_quellen(rows):
     tabelle = ["| Gruppe | Lebensmittel | Gramm | Modell 4.0 | DQR | Einordnung |",
                "|---|---|---:|---|---:|---|"]
     for row in sorted(rows, key=lambda x:(x["Portionsvergleich_Gruppe"], x["Lebensmittel"])):
-        if not row["Portionsvergleich_Gruppe"]:
+        if not row["FR_Status"]:
             continue
         r = row["FR_Status"]
         if row["AGRIBALYSE40_Code"]:
@@ -274,9 +281,9 @@ def franzoesische_quellen(rows):
             pruefe(not any(row[k] for k in PROFIL_SPALTEN[4:11]), "Zahlenwert ohne Umweltmodell")
             quelle, dqr = "–", "–"
         hinweis = " · ".join(filter(None,[r,row["FR_Zuordnung"]]))
-        felder = [row['Portionsvergleich_Gruppe'],row['Lebensmittel'],row['Vergleichsmenge_g'],quelle,dqr,hinweis]
+        felder = [row['Portionsvergleich_Gruppe'] or 'Einzelprüfung',row['Lebensmittel'],row['Vergleichsmenge_g'] or '–',quelle,dqr,hinweis]
         tabelle.append("| " + " | ".join(x.replace("|","&#124;") for x in felder) + " |")
-    pruefe(len(tabelle) == 58, "Quellennachweise für alle 56 Portionsprofile")
+    pruefe(len(tabelle) == 99, "Quellennachweise für alle 97 französischen Prüfungen")
     return text.split(start)[0] + start + "\n" + "\n".join(tabelle) + "\n" + ende + text.split(ende)[1]
 
 
@@ -329,14 +336,24 @@ def erzeugen(foods):
         if i in (38277, 43318):
             profil = dict(zip(PROFIL_SPALTEN, x["profil"]))
             detail = (detail if key else "Ohne ifeu-Wert") + f'. [Brotbelag · AGRIBALYSE FR]({profil["FR_Umweltquelle"]}) · {profil["FR_Klima_kg_CO2e_pro_kg"]} kg CO₂e/kg'
+        elif x['profil'][3]:
+            profil = dict(zip(PROFIL_SPALTEN, x["profil"]))
+            status_fr = profil["FR_Status"]
+            zeile = f'[Frankreich]({profil["FR_Umweltquelle"]})' if profil["FR_Umweltquelle"] else 'Frankreich'
+            detail += f'. {zeile} · {status_fr} · {profil["FR_Zuordnung"]}'
         if notiz:
             detail += ". " + notiz
         gruppen.setdefault(x["g"], []).append(f'| {x["n"]} | {beleg} | {kompakt(x["p"])} / {x["e"]} | {co} | {umwelt} | {detail} |')
     rows = list(csv.DictReader(io.StringIO(out.getvalue()), delimiter=";"))
+    pruefe(sum(bool(r["ifeu_Tabelle_Nr"] or r["AGRIBALYSE40_Code"]) for r in rows)==93, "Abdeckung ohne Doppelzählung")
+    pruefe(sum(bool(r["ifeu_Tabelle_Nr"] and r["AGRIBALYSE40_Code"]) for r in rows)==37, "Überschneidung")
+    basis = sorted([[r[k] for k in IFEU_FIELDS] for r in rows if r["ID"] in IFEU_DATA["foods"]])
+    original = json.dumps(basis, ensure_ascii=False, indent=2) + "\n"
+    pruefe(hashlib.sha256(original.encode()).hexdigest() == IFEU_ORIGINAL, "ifeu · ursprüngliche Auswahl verändert")
     selected = sorted([[r[k] for k in IFEU_FIELDS] for r in rows if r["ifeu_Tabelle_Nr"]])
     canonical = json.dumps(selected, ensure_ascii=False, indent=2) + "\n"
     pruefe(hashlib.sha256(canonical.encode()).hexdigest() == IFEU_HASH,
-           "ifeu · Auswahl und Angaben mit der dokumentierten Freigabe abgleichen")
+           "Foodie · Klima-Näherungen und Ausgangsdaten prüfen")
     for row in rows:
         i = int(row["ID"])
         pruefe(row["ifeu_Tabelle_Nr"] == FUNDSTELLEN.get(i, ("", None))[0], f"{i} ifeu-Quelle in CSV")
@@ -350,7 +367,7 @@ def erzeugen(foods):
 
 **So liest du eine Zeile.** Die erste Verknüpfung führt zum BLS- oder USDA-Datensatz oder zur Produktdeklaration. Die Zahlen daneben zeigen Gramm Protein und kcal je 100 g, bei vly je 100 ml. Die Proteinwerte sind hier auf eine Nachkommastelle gerundet. Die CSV enthält die gespeicherten Werte, den vollständigen BLS-Namen und die Portionsannahmen.
 
-**Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. Für 51 davon stehen französische Umweltwerte aus [ADEME, AGRIBALYSE® 4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) in eigenen Spalten. Drei weitere Modelle erscheinen nur im Detail, zwei Lebensmittel haben keine Zuordnung. Bearbeitung umfasst Auswahl und Zuordnung. [Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). [Vergleich öffnen]({basis}{wege['portionen']}) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
+**Portionsvergleich.** Für 56 Einträge nennt die CSV eine gemeinsame Menge je Gruppe. 51 davon und 14 weitere Lebensmittel in der Einzelansicht haben französische Werte aus [ADEME, AGRIBALYSE® 4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) in eigenen Spalten. Fünf verwandte Beispiele bleiben auf die Details beschränkt. Für 27 weitere Einträge erklärt die CSV, warum die französische Zuordnung offen bleibt. Ein leeres Statusfeld bedeutet, dass dafür kein französischer Eintrag im Register vorliegt. Bearbeitung umfasst Auswahl und Zuordnung. [Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage). [Vergleich öffnen]({basis}{wege['portionen']}) · [Zuordnung und Grenzen](QUELLEN.md#portionsvergleich)
 
 **Preise.** Die [Preisseite]({basis}{wege['preise']}) und die [Belegliste](QUELLEN.md#preisquellen) nennen die Preisbeispiele vom 12. und 13. Dezember 2026. Die CSV enthält Grundpreis, Kosten je Beispielportion und je 10 g Protein. Die Bezugsmenge ist in Gramm angegeben, bei vly in Millilitern. Für gegarte Zutaten steht die Ausgangsware in der Spalte Preis_Basis_ID.
 

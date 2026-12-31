@@ -18,9 +18,10 @@ function mountAgri(root){
   cancer:['Schadstoffe · Krebs','Mögliche Folgen krebserregender Emissionen aus der gesamten Kette, in vergleichenden Toxizitätseinheiten für Menschen (CTUh).'],
   other:['Schadstoffe · weitere Folgen','Andere mögliche Gesundheitsfolgen von Emissionen aus der gesamten Kette, in vergleichenden Toxizitätseinheiten für Menschen (CTUh).']
  };
- const preparation={'Poêle':'in der Pfanne','Micro-onde':'in der Mikrowelle','Pas de préparation':'ohne weitere Zubereitung','Réfrigéré chez le consommateur':'zu Hause gekühlt'};
- const delivery={'Ambiant (long)':'ungekühlt, lange haltbar','Ambiant (moyen)':'ungekühlt, mittlere Haltbarkeit','Glacé':'gekühlt','Congelé':'tiefgekühlt'};
+ const preparation={'Four':'im Ofen','Poêle':'in der Pfanne','Micro-onde':'in der Mikrowelle','Pas de préparation':'ohne weitere Zubereitung','Réfrigéré chez le consommateur':'zu Hause gekühlt'};
+ const delivery={'Ambiant (court)':'ungekühlt, kurz haltbar','Ambiant (long)':'ungekühlt, lange haltbar','Ambiant (moyen)':'ungekühlt, mittlere Haltbarkeit','Glacé':'gekühlt','Congelé':'tiefgekühlt'};
  const items=agFR.list.slice().sort((a,b)=>a.name.localeCompare(b.name,'de'));
+ const unavailable=foods.filter(f=>agFR.reason(f.id)||agFR.get(f.id)?.status==='detail');
  const byId=new Map(items.map(item=>[String(item.id),item]));
  const get=s=>root.querySelector(s);
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -36,9 +37,10 @@ function mountAgri(root){
  <div class="frFind">
  <label><span class="frHidden">Lebensmittel oder Modellcode suchen</span><input id="frFind" type="search" placeholder="Suche …" autocomplete="off" aria-controls="frHits"></label>
  <button type="button" id="frAll" aria-label="Alle Lebensmittel" aria-controls="frHits" aria-expanded="false">Alle (${items.length})</button>
- <label class="frEdit"><span class="frHidden">Menge in Gramm</span><input type="number" value="150" min="1" max="5000" step="1" inputmode="numeric" id="frGrams" aria-describedby="frError"><span aria-hidden="true">g</span></label>
+ <label class="frEdit"><span class="frHidden">Menge in Gramm</span><input type="text" value="150" inputmode="decimal" autocomplete="off" id="frGrams" aria-describedby="frError"><span aria-hidden="true">g</span></label>
  </div>
  <div id="frError" role="alert"></div>
+ <button type="button" class="frServing" hidden></button>
  <div id="frHits" class="frQuick" aria-label="Treffer" role="group" hidden></div>
  <div class="frQuick frEffects" role="group" aria-label="Umweltwirkung">${agFR.keys.slice(0,8).map(impact).join('')}<button type="button" id="frOther" aria-expanded="false" aria-controls="frSpecial">Mehr</button></div>
  <div class="frQuick" id="frSpecial" role="group" aria-label="Weitere Umweltwirkungen" hidden>${agFR.keys.slice(8).map(impact).join('')}</div>
@@ -54,6 +56,8 @@ function mountAgri(root){
  <div class="frQuick" role="group" aria-label="Lebensmittelbeispiele">${quick.map(([id,n])=>foodButton(byId.get(id),n)).join('')}</div>
  <div role="group" class="frQuick" aria-label="Beispielmengen">${[30,100,150,250].map(g=>`<button type="button" data-fr-g="${g}">${g} g</button>`).join('')}</div>
  </div></div>`;
+ const suggested=get('.frServing');
+ const gramLabel=g=>g.toLocaleString('de-DE',{maximumFractionDigits:2})+' g';
  const extra=get('#frOther');
  function expand(open){
   get('.frEffects').classList.toggle('frOpen',open);
@@ -65,9 +69,15 @@ function mountAgri(root){
  expand(false);
  const query=get('#frFind'),hits=get('#frHits'),all=get('#frAll'),grams=get('#frGrams'),chart=get('#frChart');
  function buttons(){
+  const standard=find(food.id)?.m;
+  suggested.hidden=!standard||standard===frMass(grams.value);
+  if(standard){
+   suggested.dataset.frG=String(standard);
+   suggested.textContent='Beispielportion · '+gramLabel(standard);
+  }else delete suggested.dataset.frG;
   root.querySelectorAll('button[data-fr-food]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.frFood===String(food.id))));
   root.querySelectorAll('button[data-fr-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.frKey===key)));
-  root.querySelectorAll('button[data-fr-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.frG===grams.value)));
+  root.querySelectorAll('button[data-fr-g]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.frG===frMass(grams.value))));
   get('#frCompare').textContent=both?'Nur 4.0 anzeigen':'Mit 3.2 vergleichen';
  }
  function results(open){
@@ -76,8 +86,17 @@ function mountAgri(root){
   all.textContent=open?'Schließen':'Alle ('+items.length+')';
   hits.hidden=!open;
   const rows=items.filter(i=>match(i,query.value.trim()));
-  hits.innerHTML=open?(rows.map(item=>foodButton(item)).join('')||'Kein passendes Modell. Versuche ein anderes Lebensmittel.'):'';
-  get('#frUpdate').textContent=open?rows.length+' Treffer':'';
+  const term=fold(query.value.trim());
+  const notes=open&&term?unavailable.filter(f=>fold(f.n).includes(term)).map(f=>{
+   const note=agFR.reason(f.id)||agFR.get(f.id).note;
+   const de=f.c!=null?' Einen deutschen Klimawert findest du beim Lebensmittel.':'';
+   return `<p class="fine"><strong>${esc(f.n)} · kein französischer Vergleich.</strong> ${esc(note+de)}</p>`;
+  }):[];
+  const tip=notes.length?' Das bisherige Ergebnis bleibt stehen.':'';
+  hits.innerHTML=open?(rows.map(item=>foodButton(item)).join('')+notes.join('')||
+   'Kein passendes Modell. Versuche ein anderes Lebensmittel.'):'';
+  if(open&&!rows.length)hits.innerHTML+='<p class="fine">Ausgewählt bleibt <strong>'+esc(food.name)+'</strong>.</p>';
+  get('#frUpdate').textContent=open?rows.length+' Modelle'+(notes.length?' und '+notes.length+' Hinweise.'+tip:''):'';
   buttons();
  }
  // Drei signifikante Stellen. Auch sehr kleine Beiträge bleiben als Zahlen zugänglich.
@@ -96,10 +115,10 @@ function mountAgri(root){
 
  function draw(){
   buttons();
-  const g=Number(grams.value);
-  const ok=Number.isInteger(g)&&g>=1&&g<=5000;
+  const g=frMass(grams.value);
+  const ok=g!==null;
   grams.setAttribute('aria-invalid',String(!ok));
-  get('#frError').textContent=ok?'':'Bitte gib eine ganze Menge von 1 bis 5.000 g ein.';
+  get('#frError').textContent=ok?'':'Gib 0,1 bis 5.000 g mit höchstens zwei Nachkommastellen ein, zum Beispiel 0,5.';
   get('.frSource').hidden=!ok;
   if(!ok){chart.innerHTML='';get('#frUpdate').textContent='';return}
   const {newer:n,older:o,change}=agFR.compare(food.id,g,key);
@@ -114,8 +133,9 @@ function mountAgri(root){
   const warning=years.some(v=>v.dqr>=3)?'Die Datengrundlage ist hier weniger belastbar. Kleine Abstände bitte vorsichtig lesen.':'';
   const peers=items.filter(i=>i.agb===food.agb&&i.id!==food.id);
   const shared=peers.length?'Auch „'+esc(peers[0].short)+'“ nutzt dieses Modell. Unterschiede zwischen den Produkten bleiben offen.':'';
-  const note=[descriptor,shared,temp,warning].filter(Boolean).join(' ');
-  const name=esc(food.name),scope=`${name} · ${F(g,0)} g`;
+  const cooked=food.cooked?'Die Grammangabe gilt für den gegarten, essbaren Anteil.':'';
+  const note=[descriptor,cooked,shared,temp,warning].filter(Boolean).join(' ');
+  const name=esc(food.name),scope=`${name} · ${gramLabel(g)}`;
   const delta=change===0?'Gleicher Modellwert':(change>0?'+':'−')+num(Math.abs(change))+' '+n.unit;
   const lead=years.map(v=>`<div><span>${v.edition} · ${agFR.source[v.edition].date}</span><strong>≈ ${num(v.total)} ${v.unit}</strong></div>`).join('');
   const phaseCell=(v,i)=>{
@@ -131,7 +151,7 @@ function mountAgri(root){
    `Den größten Anteil in 4.0 hat der Schritt <b>${agFR.steps[max]}</b> (${pctText(n.shares[max])}).${max===3?'':' Auf den Transport entfallen '+pctText(n.shares[3])+'.'}`;
   const noteComparison=both?`<p class="frCaution"><b>4.0 abzüglich 3.2 ≈ ${delta}.</b> Daten und Annahmen ändern sich. Das ist keine gemessene Veränderung im Zeitverlauf.</p>`:'';
   const tips=['dust','cancer','other','radiation'].includes(key)?' Es geht um Emissionen entlang der Kette. Daraus lässt sich kein persönliches Risiko beim Verzehr ableiten.':'';
-  get('#frUpdate').textContent=`${food.name}, ${g} Gramm, ${title}, Version 4.0 etwa ${num(n.total)} ${n.unit}${both?', Version 3.2 etwa '+num(o.total)+' '+o.unit:''}.`;
+  get('#frUpdate').textContent=`${food.name}, ${gramLabel(g)}, ${title}, Version 4.0 etwa ${num(n.total)} ${n.unit}${both?', Version 3.2 etwa '+num(o.total)+' '+o.unit:''}.`;
   chart.innerHTML=`<h2>${scope} · ${title}</h2>
    ${note?`<p class="frNotice">${note}</p>`:''}
    <div class="frTotals">${lead}</div>
@@ -143,9 +163,9 @@ function mountAgri(root){
    <p class="fine">Beim Verzehr zählen auch Lagerung und Zubereitung. Die Balken haben dieselbe Skala. ${both?'Die Differenz berechne ich vor dem Runden.':''}${signed?' Bei negativen Beiträgen zeige ich keine Prozentanteile.':' Anteile beziehen sich auf die Summe der sechs Schritte.'} ${gapNote||'Die Summe der Schritte kann von der veröffentlichten Gesamtmenge leicht abweichen.'}</p>`;
   get('#frMethod').innerHTML=`<p>Französische Umweltagentur ADEME · AGRIBALYSE® · ${link(frenchURL(food.agb),'Modell '+food.agb)} · <span lang="fr">${esc(model.label)}</span>. Lebensmittelcode (CIQUAL) ${esc(model.ciqual)}. Modell für den französischen Markt. Herkunft und Herstellung deines Produkts können abweichen.</p>
    <ul>${methodRow(model,n)}${both?methodRow(previous,o):''}</ul>
-   <p>Ich multipliziere den veröffentlichten Wert je Kilogramm mit ${F(g,0)} g und teile durch 1.000 g. Für die sechs Schritte rechne ich genauso und passe die Anzeigeeinheit an. Äq. steht für Äquivalent, also eine gemeinsame Vergleichseinheit. Die einzelnen Wirkungen lassen sich nicht addieren.</p>
+   <p>Ich multipliziere den veröffentlichten Wert je Kilogramm mit ${gramLabel(g)} und teile durch 1.000 g. Für die sechs Schritte rechne ich genauso und passe die Anzeigeeinheit an. Äq. steht für Äquivalent, also eine gemeinsame Vergleichseinheit. Die einzelnen Wirkungen lassen sich nicht addieren.</p>
    <p>Die Datenqualität (DQR, Data Quality Ratio) reicht von 1 (am besten) bis 5 (am schwächsten). Ab 3 weise ich vorsorglich besonders auf die Unsicherheit hin. Die Zahl bewertet weder die Passung zum deutschen Lebensmittel noch die Genauigkeit einzelner Phasen.</p>
-   <p>${link('https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv','Methodik')} · ${link('https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage','Licence Ouverte')} · Auswahl, Übersetzung und Umrechnung in Materia (Umwelt ${foodDomains.environment}). Stand 28.12.2026.</p>`;
+   <p>${link('https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv','Methodik')} · ${link('https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage','Licence Ouverte')} · Auswahl, Übersetzung und Umrechnung in Materia (Umwelt ${foodDomains.environment}). Stand 31.12.2026.</p>`;
  }
  root.addEventListener('click',e=>{
   const b=e.target.closest('button');
@@ -172,12 +192,12 @@ function mountAgri(root){
  query.addEventListener('input',()=>results(!!query.value.trim()));
  query.addEventListener('keydown',e=>{
   if(e.key==='Escape'){query.value='';results(false)}
-  if(e.key==='Enter'&&hits.childElementCount===1){e.preventDefault();hits.firstElementChild.click()}
+  if(e.key==='Enter'&&hits.childElementCount===1&&hits.firstElementChild.matches('button[data-fr-food]')){e.preventDefault();hits.firstElementChild.click()}
  });
  // Beim Teilen werden nur Modell, Wirkung, Menge und Anzeige mitgegeben.
  window.agriSnapshot=()=>({modell:String(food.id),wirkung:key,gramm:grams.value,vergleich:both?'1':'0'});
  window.frSelection=()=>foodLocation.hash==='#umwelt/chain'&&grams.getAttribute('aria-invalid')==='false'?
-  {...window.agriSnapshot(),gramm:String(Number(grams.value))}:null;
+  {...window.agriSnapshot(),gramm:String(frMass(grams.value))}:null;
  function follow(saved){
   if(foodLocation.hash!=='#umwelt/chain')return;
   const p=saved?new URLSearchParams(saved):viewParams(),id=p.get('modell');
@@ -190,10 +210,13 @@ function mountAgri(root){
   }
   food=byId.get(id);
   key=agFR.keys.includes(p.get('wirkung'))?p.get('wirkung'):'carbon';
-  grams.value=saved?p.get('gramm'):(/^[1-9]\d{0,3}$/.test(p.get('gramm'))&&+p.get('gramm')<=5000?p.get('gramm'):'150');
+  const quantity=p.get('gramm');
+  const mass=frMass(quantity);
+  grams.value=saved?quantity:String(mass??150);
   both=p.get('vergleich')==='1';
   expand(agFR.keys.indexOf(key)>=3);
   query.value='';results(false);draw();
+  if(!saved&&quantity!==null&&mass===null)get('#frError').textContent='Die Menge im Link ist ungültig. Ich zeige 150 g als Beispiel.';
  }
  draw();
  return follow;

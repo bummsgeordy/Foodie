@@ -265,13 +265,54 @@ Die Hinweise zu Arbeits- und Haltungsbedingungen sind Prüffragen. Die Gerichte 
 - **Französische Umweltagentur ADEME · AGRIBALYSE®** · [4.0, Dezember 2026](https://www.data.gouv.fr/datasets/agribalyse-4) für die Rechner und [3.2, 2024](https://www.data.gouv.fr/datasets/agribalyse-synthese) für den direkten Rückblick. Die [Nutzungsbedingungen](https://doc.agribalyse.fr/documentation/utiliser-agribalyse/precautions-et-conditions-dusage) gelten für die offenen Ergebnisdaten. Foodie verwendet einen Auszug, übersetzte Erläuterungen und Umrechnungen je Portion. Die [Methodik der Lebenszyklusanalyse](https://doc.agribalyse.fr/documentation/les-donnees/methodologie-acv) erläutert die 16 Einzelwirkungen.
 - **Visualisierung.** Ausgerichtete Balken mit gemeinsamer Basis je Messgröße nach [Cleveland & McGill 1984](https://doi.org/10.1080/01621459.1984.10478080). Die [ONS-Hinweise zu Achsen und Gittern](https://service-manual.ons.gov.uk/data-visualisation/guidance/axes-and-gridlines) und [W3C zur Farbkodierung](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) begründen Nullpunkte, lesbare Teilstriche und zusätzliche Symbole. Zur Bedeutung der Gewichtung siehe [JRC, Composite Indicators Toolkit](https://knowledge-for-policy.ec.europa.eu/composite-indicators/toolkit_en/navigation-page/10-step-guide_en/step-6-weighting_en).
 
-[Zuordnungsschlüssel](src/materia/stand/zuordnung-fr.json) · [Die 16 Entscheidungen mit Belegen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt.md)
+[Zuordnungsschlüssel](src/materia/stand/zuordnung-fr.json) · [Erste Zuordnungen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt.md) · [Prüfung der 43 Lücken](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt-Prioritaet-4.md)
 
 Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Der DQR (Data Quality Ratio) reicht von 1 bis 5. Kleinere Werte stehen für bessere Daten. Ab 3 weist Foodie vorsorglich auf erhöhte Unsicherheit hin. Bei „Nur im Detail“ bleibt das Zahlenfeld leer, weil der französische Eintrag ein anderes Produkt oder eine besondere Zubereitung abbildet. Für Skyr und körnigen Frischkäse bleibt die Zuordnung offen.
 
 <!-- materia-fr:start -->
 | Gruppe | Lebensmittel | Gramm | Modell 4.0 | DQR | Einordnung |
 |---|---|---:|---|---:|---|
+| Einzelprüfung | Alpro Skyr-Alternative ohne Zucker | – | – | – | Nur im Detail · Sojadessert natur, gekühlt · Das Dessert bildet weder die Konzentration von 15,7 % Sojabohnen noch die Herstellung der Skyr-Alternative verlässlich ab. |
+| Einzelprüfung | BIO Curry mild, Gewürzmischung | – | [11005](https://agribalyse.ademe.fr/app/aliments/11005) | 3,13 | Näherung · Currypulver, allgemein · Mischungsverhältnis und Bio-Anbau sind im Modell nicht ausgewiesen. Das Beispiel beschreibt keine bestimmte Marke. |
+| Einzelprüfung | Basilikum, frisch | – | [11033](https://agribalyse.ademe.fr/app/aliments/11033) | 2,32 | Modell · Basilikum, frisch |
+| Einzelprüfung | Billie Green Salami Baguette-Style | – | – | – | offen · Der Aufschnitt aus Weizengluten, Pflanzenprotein und Kokosfett lässt sich weder mit reiner Weizenwurst noch mit Fleischsalami abbilden. |
+| Einzelprüfung | Bohnenaufstrich · Nabio Bayerische Art | – | – | – | offen · Der Aufstrich enthält nur 23 % weiße Bohnen. Öl, Kerne und Verarbeitung fehlen im Bohnenmodell. |
+| Einzelprüfung | Bratwurst, mittelgrob · Grill | – | – | – | offen · Die mittlere Körnung und das Grillen sind nicht gemeinsam erfasst. Eine im Ofen erhitzte französische Wurst ist dafür kein passender Ersatz. |
+| Einzelprüfung | Dinkelvollkornbrötchen | – | – | – | offen · Vollkornbrot aus Weizen bildet weder das Dinkelmehl noch die Brötchenform verlässlich ab. |
+| Einzelprüfung | EDEKA Bio Linsenwaffeln | – | – | – | offen · Für die Verarbeitung der Linsen zu Waffeln fehlt ein Modell. Die Bilanz trockener Linsen reicht dafür nicht aus. |
+| Einzelprüfung | Erbsendrink · vly Ungesüsst | – | – | – | offen · Ein ungesüßter Drink aus Erbsenprotein hat eine andere Rezeptur als Sojadrink. Für die Menge in Millilitern fehlt zudem eine belastbare Umrechnung. |
+| Einzelprüfung | Erbsenmehl | – | – | – | offen · Für das Mahlen der Erbsen und die Ausbeute fehlt ein passendes Modell. Kichererbsenmehl ist ein anderes Produkt. |
+| Einzelprüfung | Erbsenproteinisolat · nu3 | – | – | – | offen · Für die Gewinnung und Trocknung des isolierten Erbsenproteins fehlt ein passendes Modell. |
+| Einzelprüfung | Hackfleisch, Rind & Schwein · Pfanne | – | – | – | offen · Die französischen Hacksteaks bestehen aus Rind. Für gebratenes gemischtes Hack fehlen die passende Mischung und die Garverluste. |
+| Einzelprüfung | Hähnchenbrustfilet · Gekocht | – | – | – | offen · Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Für Kochen in Wasser fehlt ein passender Wert. |
+| Einzelprüfung | Hähnchenbrustfilet · Grill | – | – | – | offen · Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Der Grill ist damit nicht erfasst. |
+| Einzelprüfung | Hähnchenbrustfilet · Ofen | – | [36018](https://agribalyse.ademe.fr/app/aliments/36018) | 1,54 | Modell · Hähnchenbrustfilet ohne Haut, Ofen |
+| Einzelprüfung | Hähnchenbrustfilet · Pfanne | – | – | – | offen · Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Die Zubereitung in der Pfanne ist damit nicht erfasst. |
+| Einzelprüfung | Hähnchenoberkeule mit Haut · Ofen | – | [36004](https://agribalyse.ademe.fr/app/aliments/36004) | 1,65 | Näherung · Hähnchenkeule mit Haut, Ofen · Für den Oberschenkel dient die ganze Keule mit Haut als Beispiel. Wiege den gegarten essbaren Teil ohne Knochen. |
+| Einzelprüfung | Ingwer | – | [11074](https://agribalyse.ademe.fr/app/aliments/11074) | 3,11 | Modell · Ingwerwurzel, roh |
+| Einzelprüfung | Jodsalz | – | [11058](https://agribalyse.ademe.fr/app/aliments/11058) | 2,00 | Näherung · Jodsalz ohne Fluoridzusatz · Das Modell gilt für weißes Speisesalz mit Jod. Weitere Zusätze sind im deutschen Eintrag nicht spezifiziert. |
+| Einzelprüfung | KoRo Favabohnen Jalapeño | – | – | – | offen · Das Modell für getrocknete Ackerbohnen erfasst die Verarbeitung mit Öl und Gewürzen nicht. |
+| Einzelprüfung | KoRo Kichererbsen, geröstet | – | – | – | offen · Rösten und Salzen des Snacks fehlen im Modell für trockene Kichererbsen. |
+| Einzelprüfung | KoRo schwarze Sojabohnen, geröstet | – | – | – | offen · Das Modell für ganze Sojabohnen bildet die schwarze Sorte und das Rösten mit Salz nicht gesondert ab. |
+| Einzelprüfung | Lachs · Gedünstet | – | – | – | Nur im Detail · Lachs, gedämpft laut Produktname · Die Berechnung verwendet einen Ofen. Auch Dünsten und Dämpfen unterscheiden sich. Für gedünsteten Lachs bleibt der Wert offen. |
+| Einzelprüfung | Lachs · Ofen | – | [26230](https://agribalyse.ademe.fr/app/aliments/26230) | 1,20 | Näherung · Zuchtlachs, Ofen · Das Modell gilt für Zuchtlachs. Für Wildlachs ist die Umweltwirkung hier offen. |
+| Einzelprüfung | Linsenpasta · dmBio, trocken | – | – | – | offen · Das Modell für Weizennudeln passt nicht zu Linsenpasta. Trockene Linsen erfassen die Verarbeitung zur Nudel ebenfalls nicht. |
+| Einzelprüfung | Molkenprotein · Naduria, neutral | – | – | – | offen · Für die Gewinnung, Aufkonzentrierung und Trocknung des Molkenproteins fehlt ein passendes Modell. |
+| Einzelprüfung | Pfeffer, schwarz | – | [11015](https://agribalyse.ademe.fr/app/aliments/11015) | 2,37 | Näherung · Schwarzer Pfeffer, gemahlen · Der deutsche Eintrag bezeichnet getrockneten Pfeffer und lässt den Mahlgrad offen. |
+| Einzelprüfung | Putenbrust ohne Haut · Pfanne | – | [36306](https://agribalyse.ademe.fr/app/aliments/36306) | 1,49 | Näherung · Putenschnitzel, Pfanne · Das unpanierte Schnitzel dient als Beispiel für die gegarte Brust. Der genaue Zuschnitt bleibt offen. Der englische Modellname nennt Salz. |
+| Einzelprüfung | Rinderhack · Grill | – | – | – | offen · Alle vier gegarten Hacksteaks im Modell werden in der Pfanne zubereitet. Grillen ist nicht gesondert erfasst. |
+| Einzelprüfung | Rinderhack · Pfanne | – | [6255](https://agribalyse.ademe.fr/app/aliments/6255) | 2,28 | Näherung · Rinderhacksteak, 15 % Fett, Pfanne · Die 15 % bezeichnen die Fettstufe des Modells. Die rund 22 g Fett je 100 g in Foodie beziehen sich auf das gebratene Hack. In 4.0 haben alle vier Fettstufen dieselben Umweltwerte für das fertige Hacksteak. |
+| Einzelprüfung | Rindersteak, Rücken · Grill | – | – | – | offen · Die Modelle nennen Grillen, rechnen beim Faux-filet aber mit der Pfanne und beim Rumpsteak mit dem Ofen. |
+| Einzelprüfung | Rindersteak, Rücken · Ofen | – | [6105](https://agribalyse.ademe.fr/app/aliments/6105) | 2,28 | Näherung · Rückensteak vom Rind, Ofen · Das französische Faux-filet ist ein Beispiel für den Rückenzuschnitt. Die Portion wird nach dem Garen gewogen. |
+| Einzelprüfung | Rindersteak, Rücken · Pfanne | – | [6110](https://agribalyse.ademe.fr/app/aliments/6110) | 2,28 | Näherung · Rückensteak vom Rind, Pfanne · Das französische Faux-filet ist ein Beispiel für den Rückenzuschnitt. Im Namen steht auch Grillen, für die Rechnung gilt die Pfanne. |
+| Einzelprüfung | Schweinefilet, Medaillon · Grill | – | – | – | offen · Das Modell für gegartes Schweinefilet rechnet mit dem Ofen. Für ein gegrilltes Medaillon fehlt der Wert. |
+| Einzelprüfung | Schweinefilet, Medaillon · Pfanne | – | – | – | offen · Das Modell für gegartes Schweinefilet rechnet mit dem Ofen. Für ein Medaillon aus der Pfanne fehlt der Wert. |
+| Einzelprüfung | Seeberger Fava-Mix | – | – | – | offen · Für den gerösteten Mix aus Ackerbohnen, Mandeln und Kichererbsen fehlt eine passende Bilanz der Mischung und Verarbeitung. |
+| Einzelprüfung | Seidentofu | – | – | – | offen · Das französische Modell beschreibt Naturtofu aus der Mikrowelle. Wassergehalt und Ausbeute bei Seidentofu können abweichen. |
+| Einzelprüfung | Seitanaufschnitt · Wheaty Seitami | – | – | – | offen · Das französische Modell beschreibt Seitan aus der Pfanne. Es erfasst die Rezeptur des kalten Aufschnitts mit 79 % Seitan nicht. |
+| Einzelprüfung | Senf, mittelscharf | – | [11013](https://agribalyse.ademe.fr/app/aliments/11013) | 2,80 | Näherung · Senf, allgemein · Die genaue Rezeptur und der Schärfegrad sind im Modell offen. |
+| Einzelprüfung | Sojaproteinisolat · Bulk, aromatisiert | – | – | – | offen · Texturiertes Sojaprotein ist ein anderes Produkt als aromatisiertes Isolat. Für dessen Herstellung fehlt ein Modell. |
+| Einzelprüfung | Weiße Bohnen · d’aucy, Dose | – | [20511](https://agribalyse.ademe.fr/app/aliments/20511) | 2,26 | Näherung · Weiße Bohnen aus der Dose, abgetropft und erwärmt · Das Modell rechnet mit Erwärmen in der Mikrowelle. Es gilt für die abgetropfte Portion und beschreibt keine bestimmte Marke. |
 | Brotbelag | Cheddar, mind. 50 % i. Tr. | 30 | [12726](https://agribalyse.ademe.fr/app/aliments/12726) | 1,76 | Modell · Cheddar, mind. 50 % i. Tr. |
 | Brotbelag | Erdnussmus | 30 | [15202](https://agribalyse.ademe.fr/app/aliments/15202) | 2,01 | Modell · Erdnussmus · Erdnusspaste oder -butter |
 | Brotbelag | Feta | 30 | [12061](https://agribalyse.ademe.fr/app/aliments/12061) | 2,04 | Näherung · Feta aus Schafmilch · Der deutsche Eintrag legt die Milchart nicht fest. |
@@ -310,9 +351,9 @@ Die Modellnummer führt zum jeweiligen ADEME-Eintrag. Der DQR (Data Quality Rati
 | Hülsenfrüchte · trocken | Linsen, trocken | 60 | [20504](https://agribalyse.ademe.fr/app/aliments/20504) | 1,42 | Modell · Linsen, trocken |
 | Joghurt, Quark & Skyr | Joghurt mit Magermilchpulver | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,55 | Näherung · Naturjoghurt · Ein möglicher Mehraufwand für Magermilchpulver ist nicht getrennt erfasst. |
 | Joghurt, Quark & Skyr | Joghurt, laktosefrei | 150 | [19593](https://agribalyse.ademe.fr/app/aliments/19593) | 1,55 | Näherung · Naturjoghurt · Die Laktosespaltung ist nicht getrennt erfasst. Beide Joghurts teilen ein Modell. |
-| Joghurt, Quark & Skyr | Körniger Frischkäse | 150 | – | – | offen |
+| Joghurt, Quark & Skyr | Körniger Frischkäse | 150 | – | – | offen · Für die körnige Variante mit wenig Fett fehlt ein französisches Modell mit vergleichbarer Herstellung. |
 | Joghurt, Quark & Skyr | Magerquark | 150 | – | – | Nur im Detail · Fromage blanc, fettfrei · Herstellung und Eiweißkonzentration können von deutschem Magerquark abweichen. |
-| Joghurt, Quark & Skyr | Skyr natur | 150 | – | – | offen |
+| Joghurt, Quark & Skyr | Skyr natur | 150 | – | – | offen · Wie viel Milch für den konzentrierten Skyr nötig ist, bleibt im Modell für Fromage blanc offen. |
 | Joghurt, Quark & Skyr | Sojajoghurt, ungesüßt | 150 | – | – | Nur im Detail · Sojadessert natur, gekühlt · Fermentation und ungesüßte Rezeptur sind offen. |
 | Milch & Pflanzendrinks | Haferdrink, ungesüßt | 250 | [18905](https://agribalyse.ademe.fr/app/aliments/18905) | 1,48 | Näherung · Haferdrink natur · Das Modell bildet die ungesüßte Rezeptur nicht gesondert ab. |
 | Milch & Pflanzendrinks | Sojadrink, angereichert | 250 | [18901](https://agribalyse.ademe.fr/app/aliments/18901) | 1,83 | Näherung · Sojadrink mit Calcium · Vitaminzusätze und die ungesüßte Rezeptur sind nicht gesondert abgebildet. |

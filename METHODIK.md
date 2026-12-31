@@ -2,7 +2,7 @@
 
 [Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Belegregister](LEBENSMITTEL.md) · [Quellen](QUELLEN.md) · [Datentabelle](daten.csv)
 
-Dokumentationsstand 28. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 4.0
+Dokumentationsstand 31. Dezember 2026 · Deutschland, ifeu 2019 · Portionsvergleich separat mit Frankreich, AGRIBALYSE 4.0
 
 ## Vier verschiedene Fragen
 
@@ -201,6 +201,8 @@ Für einen **DIAAS** bräuchte man je Aminosäure geeignete Daten zur wahren ile
 
 Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen können wegen Rundung vom veröffentlichten Gesamtwert abweichen. Für nicht erfasste Phasen steht ein Strich. **Quellenkonflikt beim Klima** · Die 2.867 kg CO₂e ergeben 32,6 / 29,6 / 5,1 / 4,6 / 28,0 %. Im Begleittext auf S. 114 stehen 31 / 28 / 5 / 5 / 28 %, zusammen 97 %. Die Anwendung rechnet konsequent mit den absoluten Tabellenwerten. Bei der Konsumphase sind die rund 25 % Einkaufsfahrten ein Anteil an den 804 kg CO₂e dieser Phase, nicht am Gesamtwert.
 
+**Neue Zuordnungen vom 31. Dezember.** [Alle 43 Entscheidungen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt-Prioritaet-4.md) betreffen Lebensmitteldetails und Umweltmodelle. Die französische Produktionskette umfasst zusätzlich zu den 51 Vergleichen der neun Gruppen 14 weitere Lebensmittel. Gedünsteter Lachs und das Sojaprodukt nach Skyr-Art zeigen verwandte Beispiele nur im Detail. Verwendbar sind 65 deutsche und 65 französische Zuordnungen. 37 überschneiden sich. Drei [deutsche Klima-Näherungen](src/materia/klima-beispiele.json) verwenden allgemeine Kategorien für die gesamte Einkaufsmenge und erhalten keine zusätzlichen Ressourcenwerte. Der Aufschnitt mit 79 % Seitan wird als Seitan in voller Portionsgröße gerechnet. Das Mischverhältnis der weiteren Zutaten bleibt offen.
+
 **Französische Beispiele.** Der [Versionsvergleich](https://foodie.engert.me/umwelt.html#chain) verwendet denselben Modellcode, dieselbe Menge und denselben Indikator. Für 150 g rohe Tomaten ergibt 4.0 rund 339 g CO₂e mit 44 g für den Transport, 3.2 rund 113 g mit 48 g für den Transport. Die Anteile von rund 13 und 43 % beziehen sich jeweils auf die Summe der sechs Phasen. Der größte Unterschied liegt im Anbau. Die Differenz ist keine zeitliche Entwicklung. Gegenüberstellungen mit negativen Beiträgen zeigen absolute Werte an der Nulllinie ohne Anteile. Die veröffentlichte Gesamtmenge je Indikator bleibt erhalten. Bei mehr als einem Prozent Abweichung zur Phasensumme stehen beide Zahlen im Ergebnis. Die Ursache bleibt offen. [Alle Quellen, Zuordnungen und Grenzen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt.md).
 
 **Saison.** Die Monatsauswahl übernimmt Gruppenintervalle und Monatsausnahmen des NDR für 34 Gemüse und Salate einschließlich Lagerware. Die Grafik des BZfE ergänzt die Angebotsstärken. Die Uhr des Browsers bestimmt die Startauswahl. „Heimisch verfügbar“ kann Lagerung und Gewächshäuser einschließen. Der Kalender verändert die Klimafaktoren nicht automatisch.
@@ -318,7 +320,7 @@ Die neun Verhältnisse entsprechen dem Abschnitt zur Proteinqualität. Die dunke
 
 ### Umwelt
 
-Beim Umweltvergleich pro Portion stammen die 51 verwendbaren Zuordnungen aus [AGRIBALYSE® 4.0](https://www.data.gouv.fr/datasets/agribalyse-4). Die fünf Wirkungen werden getrennt angezeigt. Die übrigen elf findest du unter [Vom Acker bis zur Küche](https://foodie.engert.me/umwelt.html#chain). Ein Klima-Rang ist keine Gesamtnote. Ernährung, Arbeitsbedingungen und Tierwohl bleiben eigene Fragen. Für Skyr und körnigen Frischkäse fehlen Modelle. Bei Dosenlinsen, Magerquark und Sojajoghurt ist nur ein entfernt verwandtes Beispiel im Detail sichtbar. Diese drei Beispiele liefern keine Vergleichsmengen, Rangplätze oder exportierten Umweltzahlen für Frankreich.
+Beim Umweltvergleich pro Portion stammen die 51 verwendbaren Zuordnungen aus [AGRIBALYSE® 4.0](https://www.data.gouv.fr/datasets/agribalyse-4). Die fünf Wirkungen werden getrennt angezeigt. Die übrigen elf findest du unter [Vom Acker bis zur Küche](https://foodie.engert.me/umwelt.html#chain). Ein Klima-Rang ist keine Gesamtnote. Ernährung, Arbeitsbedingungen und Tierwohl bleiben eigene Fragen. Für Skyr und körnigen Frischkäse fehlen französische Modelle. Bei Dosenlinsen, Magerquark und Sojajoghurt ist nur ein entfernt verwandtes Beispiel im Detail sichtbar. Diese drei Beispiele liefern keine Vergleichsmengen, Rangplätze oder exportierten Umweltzahlen für Frankreich.
 
 Mit Masse M in g gelten die folgenden Umrechnungen aus dem jeweiligen Wert je kg. Alle Umrechnungen verwenden die ausgewählten Lebensmittelmodelle einschließlich ihrer Zubereitungsannahmen. Das französische Modell kann vom Rohzustand für die Nährwerte abweichen. Beispielsweise enthält die Modellkette für Tofu bereits Erwärmen in der Mikrowelle und für Seitan eine Pfannenzubereitung. Keine Addition mit ifeu, keine Aussage über eine konkrete Marke oder Küche.
 

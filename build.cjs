@@ -39,7 +39,8 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
 const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css')+read('orientierung/startseite.css');
 // Auch die Quellenbeispiele werden aus dem geprüften Materia-Auszug berechnet.
 const models=materia.france();
-const frenchExamples=text=>text.replace(/@@FR_(38277|43318)_(c|water|portion)/g,(_,id,k)=>{
+const frenchExamples=text=>text.replace(/@@FR_(38277|43318)_(c|water|portion|carbon)/g,(_,id,k)=>{
+ if(k==='carbon')return Math.round(models.model.portion(+id,30,'carbon').total).toLocaleString('de-DE');
  const v=k==='portion'?models.model.portion(+id,30,'water').total:models.overview[id][k];
  return v.toLocaleString('de-DE',{maximumFractionDigits:k==='portion'?1:k==='water'?3:2});
 });

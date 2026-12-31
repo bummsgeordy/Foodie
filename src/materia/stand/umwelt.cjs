@@ -2,15 +2,22 @@
 // Der Schlüssel ist eine konkrete Zuordnung im freigegebenen Projekt, nie ein Namensvergleich.
 'use strict';
 const assert=require('node:assert/strict');
-const version='1.1.0';
+const version='1.2.0';
 const quantities=['land','water','rock','prim'];
 const valid=x=>Number.isFinite(x)&&x>=0;
-function environment(data,foods){
+function environment(data,foods,examples={}){
+ // Eigene Analogien dürfen nur vorhandene Klimakategorien wiederverwenden.
+ const references=new Set(Object.values(data.foods).map(x=>x.reference));
+ for(const [id,item] of Object.entries(examples)){
+  assert.ok(!Object.hasOwn(data.foods,id)&&references.has(item.reference)&&
+   typeof item.proxy==='string'&&item.proxy.trim()&&item.table7===null,'Klima-Näherung prüfen für '+id);
+ }
+ const entries={...data.foods,...examples};
  const rows=new Map(),used=new Set();
  for(const food of foods){
   const {id,n,code,unit}=food;
   assert.ok(Number.isSafeInteger(id)&&!rows.has(id),'Doppelte oder ungültige Lebensmittel-ID '+id);
-  const item=data.foods[id];
+  const item=entries[id];
   if(!item)continue;
   assert.ok(n===item.name&&(code??null)===item.code&&unit==='g','Umweltzuordnung prüfen für '+id);
   const entry=data.climate[item.reference];
@@ -30,7 +37,7 @@ function environment(data,foods){
    page:entry.page,proxy:item.proxy,status:item.proxy?'proxy':'matched',...factors}));
   used.add(String(id));
  }
- assert.equal(used.size,Object.keys(data.foods).length,'Umweltzuordnung ohne Lebensmittel');
+ assert.equal(used.size,Object.keys(entries).length,'Umweltzuordnung ohne Lebensmittel');
  function lookup(id){return rows.get(id)??null}
  // Alle Faktoren gelten je kg Einkaufsgewicht. Gekochte Ware braucht eine eigene Zuordnung.
  function portion(id,grams,key='c'){

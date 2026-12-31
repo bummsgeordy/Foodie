@@ -143,11 +143,13 @@ Bei diesen Portionen liefert das Tofubrot rund 2,6 g mehr Protein und 0,41 g meh
 
 **Nährwertabgleich 19. Dezember 2026.** Die Nährwerte stammen für 97 Einträge aus dem Bundeslebensmittelschlüssel 4.0, für Tempeh aus USDA und Schweizer Nährwertdaten und für 21 aus Produkt- oder Handelsangaben. Die deutschen Klimadaten stammen aus der deutschen ifeu-Studie von 2020 mit Bezugsjahr 2019. Die Daten haben daher unterschiedliche Bezugsjahre.
 
-| Klimadaten | Anzahl | Interpretation |
+| Deutsche Klimadaten | Anzahl | Interpretation |
 |---|---:|---|
 | Passende Kategorie | 25 | Der Studieneintrag entspricht der Lebensmittelart. Standort, Marke und Charge können abweichen. |
-| Ersatzwert, gekennzeichnet mit `*` | 37 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
-| Keine Zuordnung, angezeigt als `–` | 57 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
+| Ersatzwert, gekennzeichnet mit `*` | 40 | Zum Beispiel Hartkäse wie Emmentaler für Cheddar. Der Grund steht in der Detailansicht. |
+| Keine Zuordnung, angezeigt als `–` | 54 | Der Wert ist unbekannt. Die App lässt die betreffende Summe offen. |
+
+Für **93 von 119 Lebensmitteln** gibt es mindestens einen Klimawert. 65 deutsche und 65 französische Zuordnungen betreffen in 37 Fällen dieselben Lebensmittel. Die Rechnungen enden an verschiedenen Stellen der Produktionskette. [Alle 43 nachgeprüften Fälle](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Umwelt-Prioritaet-4.md) · [0,5 g Pfeffer in beiden französischen Ausgaben](https://foodie.engert.me/umwelt.html#chain;modell=38324&gramm=0.5&wirkung=carbon&vergleich=1)
 
 Das [Umweltmodul von Materia](src/materia/DATEN.md) ordnet die für Foodie freigegebenen ifeu-Kategorien zu und rechnet mit dem Einkaufsgewicht. Für 27 Einträge gibt es zusätzlich Werte für Fläche, knappheitsgewichtetes Wasser, Phosphatgestein und Primärenergie. Sie überschneiden sich mit den Klimakategorien. Ein Blick in den Filter **Ohne Ersatzwerte** zeigt, was bei strenger Zuordnung übrig bleibt.
 

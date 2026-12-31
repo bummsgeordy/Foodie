@@ -12,7 +12,7 @@
   "sha256": {
     "referenzen.js": "2c78ff6cff352cb626deaf472da1e08243a5ea269974193152f027df94c04423",
     "vergleich.js": "5e1134c31b16fec9a43ff0a1b69e5edbb7f46162920bd5ff6fd86e1ec106bed0",
-    "README.md": "a9be9a61ffdd1beaf89fc05a60c155805a0d0decac26a65efcf410342d353eaa",
+    "README.md": "cf7e9f3288eddbd79bb7e6a5edfc7faa6e1cf4750c0186fe7768b7979324708e",
     "auswahl.js": "2f33e612979aaa7d9f3c5083aecd4f8d433d7fa58fd7e6d92c03c81ccc33f55b",
     "beispiel.html": "658c0ede41929f7724a56c65e43dcebb89dbf5f5098f7cc5be1aaac135242163",
     "bls.js": "4fb8664e822363d7a3aa7779f043a6e757bcee35c3c9030dca85e9470595d4bb",
@@ -21,13 +21,13 @@
     "rechner.js": "a1ba1a50d5d0f206612ce0bf81d701204c86c21082bdf6c4e910680c70d603f7",
     "regeln.js": "5934c2c43c36fd42a9a6642cd2b198a0502c53493b0b588459d7dbbd5688bdaa",
     "test.cjs": "31810673f7228b4ae9e1c78127760fffa0cc73b9cc0cb66c40946bd6a152dd4d",
-    "umwelt.cjs": "cc0ba32e12f3396d181a9a9d23a7a5c448da7bdab8ecc37d8e60ba3963245fe0",
-    "bereiche.cjs": "d056ee733081eeeacfff3b45724f3cd2ca4aff10adf933c3fa86061544d8e458",
-    "agribalyse.js": "b9e7ee86c5f9f053de7868e6ad00b39300406b7ce6cc44e446f0b9ddcf2636b4",
-    "agribalyse.json": "4789788cfba9cda93e78c2eaf5f7b16375e69ff8f9b47783f319c170a45b1919",
+    "umwelt.cjs": "207ee2a535d627b6ead226b853e8f10e11cb4522e71a763c01ff741c543dda54",
+    "bereiche.cjs": "2585929bb0b199f0c92fd66f60b90c14a1d1080b68c556cbe9030c96a69e02ab",
+    "agribalyse.js": "104f977a67d754eacea4486862d091cc9279f29287df7ac542bd92ce398fa2f6",
+    "agribalyse.json": "a5c1d0da3953f2a74d2d63c1a228ee9ec52e0f7b5faff71b4184950992cec3af",
     "agribalyse.py": "b2abb9fa3834a297b06e9ebe4f5aeda24a1e061dd8e723839aaa41494bcb1716",
-    "zuordnung-fr.json": "6dc63ceec5ada85cc75454eca58c7cad552075ed336ab70f60f551c3b2945d47",
-    "test-umwelt.cjs": "9bfdc6376c7f8aa022d645ef5932a01fe80724d9b8e004c87dbd451668dea6ec"
+    "zuordnung-fr.json": "3f355f5bd2cb782e247684aa1d8863e820234bd3df262c43ce72b78073eae489",
+    "test-umwelt.cjs": "aff6b7c87df669434181c4f360400cdf79b3b7b2c511826b147db9f5849dec0a"
   },
   "corrections": {
     "id": "BLS 4.0 · Korrekturen 08/2026",
@@ -38,20 +38,22 @@
   },
   "references": "2026-12-28.1",
   "environment": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "module": "umwelt.cjs",
     "editions": [
       "3.2",
       "4.0"
     ],
     "active": "4.0",
-    "mapping": "2026-12-28.1",
+    "mapping": "2026-12-31.1",
     "scope": "ADEME · Frankreich, offene Ergebnisse. ifeu · Deutschland, Auszug ausschließlich im Zielprojekt Foodie.",
     "ifeu": {
       "version": "2026-12-28.1",
       "year": 2019,
       "sha256": "3fb239fc20a1341eb6d5548cde35b71595a83bbc26c59a266fdd9740de984d5b",
-      "target": "Foodie"
+      "target": "Foodie",
+      "examplesVersion": "2026-12-31.1",
+      "examplesSha256": "88c0c0ff32815bd2df514091bbab0ffd4024f38da09cd46f6a0b86c2c2127076"
     }
   },
   "nutritionVersion": "2026-12-28.1",
@@ -80,7 +82,7 @@
       "sha256": "c3ce121c97bc5a49e7c94086eaad372233637db1ee73ba2ab81a6b6960a4a93c"
     },
     "environment": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": [
         "umwelt.cjs",
         "agribalyse.js",
@@ -92,14 +94,16 @@
         "4.0"
       ],
       "active": "4.0",
-      "mapping": "2026-12-28.1",
+      "mapping": "2026-12-31.1",
       "ifeu": {
         "version": "2026-12-28.1",
         "year": 2019,
         "sha256": "3fb239fc20a1341eb6d5548cde35b71595a83bbc26c59a266fdd9740de984d5b",
-        "target": "Foodie"
+        "target": "Foodie",
+        "examplesVersion": "2026-12-31.1",
+        "examplesSha256": "88c0c0ff32815bd2df514091bbab0ffd4024f38da09cd46f6a0b86c2c2127076"
       },
-      "sha256": "ccadf384a0f42829191564584731114fd3ec56d97f20d1683db721a65cc5ce1a"
+      "sha256": "81bb1e787f13e10eb784ccd0bca80d049ad8a11fb519726e204359e6c2c417b4"
     }
   }
 }

@@ -2987,11 +2987,22 @@ function frDetailNote(id){
  const data=agFR.detail(item.id);
  return `<small><b>Nur zur Orientierung · ${link(frenchURL(item.agb),item.name)}</b> · AGRIBALYSE 4.0, Modell ${item.agb}, je kg des französischen Beispiels ≈ ${F(data.impacts.carbon[0],2)} kg CO₂e. Datenqualität (DQR) ${F(data.dqr,2)}. ${item.note} Kein Wert für den Vergleich oder deine Portion.</small>`;
 }
+// Freie Mengen und geteilte Links werden gleich behandelt. Keine stillen Rundungen.
+function frMass(raw){
+ const s=String(raw??'').trim().replace(',','.');
+ if(!/^(?:0|[1-9]\d{0,3})(?:\.\d{1,2})?$/.test(s))return null;
+ const n=Number(s);
+ return n>=0.1&&n<=5000?n:null;
+}
 function climateDetail(f,m,origin,example){
  const profile=location.hash.split('/')[0]==='#portionen';
- const fr=footprintFR[f.id];
- const frenchFirst=profile||origin||f.id===43318;
- if(!fr||(!frenchFirst&&!fr.code&&fr.status!=='detail'))return null;
+ const reason=agFR.reason(f.id);
+ const fr=footprintFR[f.id]||agFR.overview(f.id)||(reason&&f.c!=null?{status:'missing'}:null);
+ const frenchFirst=profile||origin||f.id===43318||(f.c==null&&fr?.code);
+ if(!fr||(!frenchFirst&&!fr.code&&fr.status!=='detail'&&!reason)){
+  if(!reason)return null;
+  return {html:`<p class="fine"><strong>Frankreich · Wert offen.</strong> ${reason}</p>`};
+ }
  const frenchName='AGRIBALYSE 4.0 <span>Frankreich</span>',germanName='ifeu <span>Deutschland</span>';
  const grams=F(m,Number.isInteger(m)?0:origin==='grafik'?1:2)+' '+f.unit;
  const carbon=fr.code&&fr.c!=null?fr.c*m:null;
@@ -3005,8 +3016,10 @@ function climateDetail(f,m,origin,example){
   <strong>Klima für ${example?'die Beispielportion · ':''}${grams}</strong>
   ${frenchFirst?french+german:german+french}
   ${frDetailNote(f.id)}
+  ${reason?'<small>Frankreich · '+reason+'</small>':''}
+  ${fr.code&&agFR.get(f.id)?.cooked?'<small>Die französische Portion wird gegart gewogen. Ein deutsches Modell für die rohe Ware bräuchte das Einkaufsgewicht.</small>':''}
   ${frExample(f.id)?'<small>'+frExample(f.id)+'</small>':''}
-  ${fr.code&&Number.isInteger(m)&&m>=1&&m<=5000?'<small><a data-fr-jump href="#umwelt/chain;modell='+f.id+'&amp;gramm='+m+'&amp;wirkung=carbon">Sechs Schritte für '+grams+' ansehen →</a></small>':''}
+  ${fr.code&&frMass(m)!=null?'<small><a data-fr-jump href="#umwelt/chain;modell='+f.id+'&amp;gramm='+m+'&amp;wirkung=carbon">Sechs Schritte für '+grams+' ansehen →</a></small>':''}
   ${explanation?'<small>'+explanation+'</small>':''}
   ${fr.dqr>=3?'<small>AGRIBALYSE · Erhöhte Modellunsicherheit (DQR '+F(fr.dqr,2)+').</small>':''}
   ${f.proxy&&f.c!=null?'<small>* ifeu · Näherung über „'+f.proxy+'“.</small>':''}
@@ -3025,7 +3038,7 @@ function detail(f,portion,origin){
 $('content').innerHTML=`<div class="row"><strong>${f.g}</strong><button class="square" aria-label="Schließen" data-close>${icon('close')}</button></div><h2>${f.n}</h2>${climate?.html||''}<p class="muted">${f.orig||'Produktbeispiel'} · Nährwerte je ${per}${f.n.includes('Dose')?', abgetropft':''}</p>
 ${fishTag(f)}${foodHint(f.id)?'<p class="fine">'+foodHint(f.id)+'</p>':''}${window.pfNote?.(f,selected)||''}${priceDetails(f,selected)}
 ${[...cols.base.slice(1),...cols.nutri.slice(1),'ce','land','water','rock','prim'].map(k=>`<div class="kv"><span>${metrics[k][0]}${isC(k)?' · ifeu':''} <small>${metrics[k][1].replace(/\/ 100 g$/,'/ '+per)}</small></span><b>${mineralNote(f,k)||val(f,k)}${dailyPart(k,f[k])}</b></div>`).join('')}
-${nutrientContext(f.fe==null?['p']:['fe','p'],true)}${dayKey(undefined,true)}${f.cut!=null?`<a href="#fleisch/${f.id}" onclick="$('detail').close()">Portionsgrößen und Zubereitungen ansehen →</a><p class="fine">${cuts[f.cut].sizes} ${cuts[f.cut].ids[0]!==f.id?'Umweltwerte beziehen sich auf das Einkaufsgewicht.':''}</p>`:''}${correctionNote(f)}${extrasDetail(f)}<p class="fine">${note} ${[4,5,38570].includes(f.id)?'<b>Bei G6PD-Mangel Ackerbohnen meiden.</b>':''}</p><p class="fine">${link(src(f),f.id===6?'USDA · SR Legacy, ID 174272':f.code?'BLS 4.0 · '+f.code:'Produktangaben')} · ${cl} ${f.land?link(pdf(f.id===37935||f.id===40199||f.id===38236||f.id===37919||f.id===38232||f.id===38205||[38746,41981,39213,43597].includes(f.id)?20:19),'Weitere Umweltwerte'):''}</p>
+${nutrientContext(f.fe==null?['p']:['fe','p'],true)}${dayKey(undefined,true)}${f.cut!=null?`<a href="#fleisch/${f.id}" onclick="$('detail').close()">Portionsgrößen und Zubereitungen ansehen →</a><p class="fine">${cuts[f.cut].sizes} ${cuts[f.cut].ids[0]!==f.id?'Die deutschen ifeu-Werte beziehen sich auf das Einkaufsgewicht.':''}</p>`:''}${correctionNote(f)}${extrasDetail(f)}<p class="fine">${note} ${[4,5,38570].includes(f.id)?'<b>Bei G6PD-Mangel Ackerbohnen meiden.</b>':''}</p><p class="fine">${link(src(f),f.id===6?'USDA · SR Legacy, ID 174272':f.code?'BLS 4.0 · '+f.code:'Produktangaben')} · ${cl} ${f.land?link(pdf(f.id===37935||f.id===40199||f.id===38236||f.id===37919||f.id===38232||f.id===38205||[38746,41981,39213,43597].includes(f.id)?20:19),'Weitere Umweltwerte'):''}</p>
 <div class="tip">${given?'Gewählte Menge':'Beispielportion'} <b>${F(selected,Number.isInteger(selected)?0:2)} ${f.unit}</b> · ${val(picked,'pm')} g Protein · ${val(picked,'em')} kcal<br>${climateSummary}</div>
 <div class="flex"><button class="primary" data-add="${f.id}" data-portion="${selected}">${location.hash.split('/')[0]==='#teller'&&meal.some(x=>x.id===f.id)?'Menge erneut hinzufügen':'Zur Mahlzeit'}</button>${f.p?'<button data-compare="'+f.id+'">Vergleichen</button>':''}</div>`;$('detail').showModal();$('detail').scrollTop=0}
 document.addEventListener('click',e=>{let b=e.target.closest('button,[data-row]');if(!b)return;let d=b.dataset;
@@ -3079,9 +3092,10 @@ $('quellen').innerHTML=`<h1>Daten und Rechenwege</h1><p class="oneLine"><b>Das W
 <h2 id="materiaTitel">Materia · Woher kommen die Werte?</h2>
 <p><b>Nährwerte.</b> Foodie und der ${link('https://naehrstoffatlas.engert.me/#materia','Nährstoffatlas')} nutzen Materia als gemeinsame Grundlage. Für 97 Lebensmittel stammen die Nährwerte aus dem Bundeslebensmittelschlüssel.</p>
 <p><b>Referenzwerte.</b> Die gemeinsamen Regeln helfen bei der Einordnung deiner Zufuhr. Nährwerte, Referenzwerte und Umweltmodelle lassen sich getrennt aktualisieren.</p>
-<p><b>Umwelt in Frankreich.</b> Im <a href="#portionen">Portionsvergleich</a> nutzen wir AGRIBALYSE 4.0. 51 Lebensmittel sind vergleichbar. Drei verwandte Produkte zeigen wir nur im Detail, zwei Zuordnungen bleiben offen. <a href="#umwelt/chain">Sechs Schritte bis zum Verzehr, 16 Wirkungen und Vergleich mit 3.2 →</a></p>
-<p><b>Umwelt in Deutschland.</b> Für Foodie rechnet Materia außerdem mit der ${link(pdf(5),'ifeu-Studie')} für Deutschland. Bei 62 von 119 Lebensmitteln lässt sich die Klimawirkung bis zur Ladenkasse schätzen. Für 27 davon gibt es auch Angaben zu Fläche, Wasserknappheit, Phosphatgestein und Energieaufwand.</p>
-<div class="klimaStand" role="group" aria-label="Klimawerte für 119 Lebensmittel"><div><b>25</b><small>passend</small></div><div><b>37</b><small>angenähert</small></div><div><b>57</b><small>offen</small></div></div>
+<p><b>Für 93 von 119 Lebensmitteln</b> gibt es mindestens einen Klimawert. 37 kommen in beiden Modellen vor. Die Rechnungen enden an verschiedenen Stellen. Vergleiche deshalb immer innerhalb desselben Modells.</p>
+<p><b>Umwelt in Frankreich.</b> AGRIBALYSE 4.0 liefert Modelle für 65 Lebensmittel. 51 passen in die neun Gruppen im <a href="#portionen">Portionsvergleich</a>. Für 14 weitere findest du die Werte beim einzelnen Lebensmittel und in der Produktionskette. Fünf verwandte Beispiele zeigen wir nur im Detail. <a href="#umwelt/chain">Sechs Schritte bis zum Verzehr, 16 Wirkungen und Vergleich mit 3.2 →</a></p>
+<p><b>Umwelt in Deutschland.</b> Für Foodie rechnet Materia außerdem mit der ${link(pdf(5),'ifeu-Studie')} für Deutschland. Bei 65 von 119 Lebensmitteln lässt sich die Klimawirkung bis zur Ladenkasse schätzen. Für 27 davon gibt es auch Angaben zu Fläche, Wasserknappheit, Phosphatgestein und Energieaufwand.</p>
+<div class="klimaStand" role="group" aria-label="Deutsche ifeu-Klimawerte für 119 Lebensmittel"><div><b>25</b><small>passend</small></div><div><b>40</b><small>angenähert</small></div><div><b>54</b><small>offen</small></div></div>
 <p class="fine">Für Räuchertofu verwenden wir zum Beispiel den Wert für Tofu. Solche Näherungen tragen ein Sternchen. „Offen“ bedeutet, dass ein Wert fehlt. Tippe in den <a href="#atlas">Lebensmitteldaten</a> auf einen Namen, um die Quelle zu sehen.</p>
 <p class="fine">Guido Reinhardt, Sven Gärtner und Tobias Wagner (2020). ${link(pdf(1),'Ökologische Fußabdrücke von Lebensmitteln und Gerichten in Deutschland')}. ifeu, Heidelberg. Bezugsjahr 2019. Auswahl mit Genehmigung für Foodie. Zuordnungen, Näherungen und Portionsrechnungen stammen von Foodie.</p>
 <p class="fine">Materia · Ernährung ${foodDomains.nutrition} · Referenzwerte ${foodDomains.references} · Umwelt ${foodDomains.environment}. Die beiden Länder verwenden unterschiedliche Annahmen und Endpunkte. Vergleiche Werte immer innerhalb eines Modells.</p>
@@ -4280,7 +4294,7 @@ const pfFields={
 const pfOverview=['quality','p','d','cost','carbon'],pfImpacts=['carbon','water','mj','eut','marine'];
 const pfPrep={'Pas de préparation':'ohne weitere Zubereitung','Micro-onde':'Mikrowelle','Poêle':'Pfanne','Réfrigéré chez le consommateur':'zu Hause gekühlt'};
 function pfData(id,m){
- const f=find(id),a=footprintFR[id],aa=amino([{...f,m:100}]);
+ const f=find(id),a=footprintFR[id]||agFR.overview(+id),aa=amino([{...f,m:100}]);
  const values=Object.fromEntries(pfImpacts.map(k=>[k,agFR.portion(+id,m,k)?.total??null]));
  return {id,f,m,a,name:a.name,lim:aa?.lim,quality:aa?.score??null,p:f.p,d:f.d,protein:Materia.contribution(m,f.p),cost:rateOf(id)*m/1000,
   ...values}

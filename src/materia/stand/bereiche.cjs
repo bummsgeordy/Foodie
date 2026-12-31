@@ -20,6 +20,7 @@ function verify(manifest){
  assert.deepEqual(manifest.domains,domains(manifest),'Bereichskennung oder Prüfsumme falsch');
  const {ifeu}=manifest.domains.environment;
  assert.ok(ifeu.target==='Foodie'&&ifeu.version&&Number.isInteger(ifeu.year)&&/^[a-f0-9]{64}$/.test(ifeu.sha256),'Deutscher Auszug ohne Quellenstand');
+ assert.ok(ifeu.examplesVersion&&/^[a-f0-9]{64}$/.test(ifeu.examplesSha256),'Eigene Klima-Näherungen ohne Prüfstand');
  assert.equal(new Set(Object.values(manifest.domains).flatMap(d=>d.files)).size,11);
 }
 module.exports={domains,verify};

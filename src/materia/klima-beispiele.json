@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-31.1",
+  "scope": "Foodie · Drei eigene Klima-Näherungen über bereits enthaltene Kategorien. Keine zusätzlichen Studienwerte.",
+  "foods": {
+    "9": {
+      "name": "Seitanaufschnitt · Wheaty Seitami",
+      "code": null,
+      "reference": "3-22",
+      "table7": null,
+      "proxy": "Seitan allgemein für die gesamte Portion, weitere Zutaten und Verarbeitung des Aufschnitts mit 79 % Seitan sind offen"
+    },
+    "37936": {
+      "name": "Seidentofu",
+      "code": "H861100",
+      "reference": "3-25",
+      "table7": null,
+      "proxy": "Tofu allgemein, Wassergehalt und Ausbeute von Seidentofu können abweichen"
+    },
+    "38681": {
+      "name": "Körniger Frischkäse",
+      "code": "M711100",
+      "reference": "2-10",
+      "table7": null,
+      "proxy": "Frischkäse allgemein, der Milcheinsatz für fettarmen körnigen Frischkäse kann abweichen"
+    }
+  }
+}

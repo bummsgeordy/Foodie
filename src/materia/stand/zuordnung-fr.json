@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28.1",
+  "version": "2026-12-31.1",
   "examples": [
     {
       "agb": "20587",
@@ -30,6 +30,45 @@
       "status": "model",
       "note": "Soja-Tempeh, allgemeines Aminosäuremuster und Umweltmodell",
       "identity": "Tempeh"
+    },
+    {
+      "food": 14,
+      "bls": null,
+      "agb": "19693",
+      "ciqual": "19693",
+      "name": "Sojadessert natur, gekühlt",
+      "short": "Skyr-Alternative auf Sojabasis",
+      "status": "detail",
+      "reviewCase": 17,
+      "note": "Das Dessert bildet weder die Konzentration von 15,7 % Sojabohnen noch die Herstellung der Skyr-Alternative verlässlich ab.",
+      "identity": "Alpro Skyr-Alternative ohne Zucker",
+      "preparation": "Pas de préparation"
+    },
+    {
+      "food": 21,
+      "bls": null,
+      "agb": "20511",
+      "ciqual": "20511",
+      "name": "Weiße Bohnen aus der Dose, abgetropft und erwärmt",
+      "short": "Weiße Bohnen · Dose",
+      "status": "example",
+      "reviewCase": 1,
+      "note": "Das Modell rechnet mit Erwärmen in der Mikrowelle. Es gilt für die abgetropfte Portion und beschreibt keine bestimmte Marke.",
+      "identity": "Weiße Bohnen · d’aucy, Dose",
+      "preparation": "Micro-onde"
+    },
+    {
+      "food": 22,
+      "bls": null,
+      "agb": "11005",
+      "ciqual": "11005",
+      "name": "Currypulver, allgemein",
+      "short": "Mildes Bio-Curry",
+      "status": "example",
+      "reviewCase": 2,
+      "note": "Mischungsverhältnis und Bio-Anbau sind im Modell nicht ausgewiesen. Das Beispiel beschreibt keine bestimmte Marke.",
+      "identity": "BIO Curry mild, Gewürzmischung",
+      "preparation": "Pas de préparation"
     },
     {
       "food": 37919,
@@ -97,6 +136,16 @@
       "name": "Hühnerei, roh",
       "short": "Ei ohne Schale",
       "status": "model"
+    },
+    {
+      "food": 38178,
+      "bls": "G061000",
+      "agb": "11033",
+      "ciqual": "11033",
+      "name": "Basilikum, frisch",
+      "short": "Basilikum",
+      "status": "model",
+      "preparation": "Pas de préparation"
     },
     {
       "food": 38192,
@@ -191,6 +240,30 @@
       "status": "detail",
       "decision": 7,
       "note": "Herstellung und Eiweißkonzentration können von deutschem Magerquark abweichen."
+    },
+    {
+      "food": 38318,
+      "bls": "R132000",
+      "agb": "11013",
+      "ciqual": "11013",
+      "name": "Senf, allgemein",
+      "short": "Mittelscharfer Senf",
+      "status": "example",
+      "reviewCase": 4,
+      "note": "Die genaue Rezeptur und der Schärfegrad sind im Modell offen.",
+      "preparation": "Pas de préparation"
+    },
+    {
+      "food": 38324,
+      "bls": "R258100",
+      "agb": "11015",
+      "ciqual": "11015",
+      "name": "Schwarzer Pfeffer, gemahlen",
+      "short": "Pfeffer, schwarz",
+      "status": "example",
+      "reviewCase": 3,
+      "note": "Der deutsche Eintrag bezeichnet getrockneten Pfeffer und lässt den Mahlgrad offen.",
+      "preparation": "Pas de préparation"
     },
     {
       "food": 38433,
@@ -379,6 +452,18 @@
       "status": "model"
     },
     {
+      "food": 38763,
+      "bls": "R114000",
+      "agb": "11058",
+      "ciqual": "11058",
+      "name": "Jodsalz ohne Fluoridzusatz",
+      "short": "Jodsalz",
+      "status": "example",
+      "reviewCase": 19,
+      "note": "Das Modell gilt für weißes Speisesalz mit Jod. Weitere Zusätze sind im deutschen Eintrag nicht spezifiziert.",
+      "preparation": "Pas de préparation"
+    },
+    {
       "food": 38825,
       "bls": "U511100",
       "agb": "28204",
@@ -413,6 +498,16 @@
       "name": "Bulgur, trocken",
       "short": "Bulgur",
       "status": "model"
+    },
+    {
+      "food": 38957,
+      "bls": "R211200",
+      "agb": "11074",
+      "ciqual": "11074",
+      "name": "Ingwerwurzel, roh",
+      "short": "Ingwer",
+      "status": "model",
+      "preparation": "Pas de préparation"
     },
     {
       "food": 38969,
@@ -474,6 +569,43 @@
       "status": "model"
     },
     {
+      "food": 41307,
+      "bls": "U131182",
+      "agb": "6110",
+      "ciqual": "6110",
+      "name": "Rückensteak vom Rind, Pfanne",
+      "short": "Rindersteak · Pfanne",
+      "status": "example",
+      "reviewCase": 10,
+      "note": "Das französische Faux-filet ist ein Beispiel für den Rückenzuschnitt. Im Namen steht auch Grillen, für die Rechnung gilt die Pfanne.",
+      "cooked": true,
+      "preparation": "Poêle"
+    },
+    {
+      "food": 41398,
+      "bls": "T410062",
+      "agb": "26230",
+      "ciqual": "26230",
+      "name": "Zuchtlachs, Ofen",
+      "short": "Lachs · Ofen",
+      "status": "example",
+      "reviewCase": 7,
+      "note": "Das Modell gilt für Zuchtlachs. Für Wildlachs ist die Umweltwirkung hier offen.",
+      "cooked": true,
+      "preparation": "Four"
+    },
+    {
+      "food": 41493,
+      "bls": "V416162",
+      "agb": "36018",
+      "ciqual": "36018",
+      "name": "Hähnchenbrustfilet ohne Haut, Ofen",
+      "short": "Hähnchenbrust · Ofen",
+      "status": "model",
+      "cooked": true,
+      "preparation": "Four"
+    },
+    {
       "food": 41981,
       "bls": "U010100",
       "agb": "6254",
@@ -485,6 +617,32 @@
       "note": "Das Nährwertprofil enthält rund 16 % Fett. Das Umweltmodell mit 15 % ist eine Näherung."
     },
     {
+      "food": 42020,
+      "bls": "V4A5162",
+      "agb": "36004",
+      "ciqual": "36004",
+      "name": "Hähnchenkeule mit Haut, Ofen",
+      "short": "Hähnchenoberkeule · Ofen",
+      "status": "example",
+      "reviewCase": 5,
+      "note": "Für den Oberschenkel dient die ganze Keule mit Haut als Beispiel. Wiege den gegarten essbaren Teil ohne Knochen.",
+      "cooked": true,
+      "preparation": "Four"
+    },
+    {
+      "food": 42372,
+      "bls": "V486182",
+      "agb": "36306",
+      "ciqual": "36306",
+      "name": "Putenschnitzel, Pfanne",
+      "short": "Putenbrust · Pfanne",
+      "status": "example",
+      "reviewCase": 6,
+      "note": "Das unpanierte Schnitzel dient als Beispiel für die gegarte Brust. Der genaue Zuschnitt bleibt offen. Der englische Modellname nennt Salz.",
+      "cooked": true,
+      "preparation": "Poêle"
+    },
+    {
       "food": 42409,
       "bls": "G770432",
       "agb": "20507",
@@ -494,6 +652,32 @@
       "status": "model"
     },
     {
+      "food": 42627,
+      "bls": "U131162",
+      "agb": "6105",
+      "ciqual": "6105",
+      "name": "Rückensteak vom Rind, Ofen",
+      "short": "Rindersteak · Ofen",
+      "status": "example",
+      "reviewCase": 11,
+      "note": "Das französische Faux-filet ist ein Beispiel für den Rückenzuschnitt. Die Portion wird nach dem Garen gewogen.",
+      "cooked": true,
+      "preparation": "Four"
+    },
+    {
+      "food": 42704,
+      "bls": "T410052",
+      "agb": "26038",
+      "ciqual": "26038",
+      "name": "Lachs, gedämpft laut Produktname",
+      "short": "Lachs · gedünstet",
+      "status": "detail",
+      "reviewCase": 8,
+      "note": "Die Berechnung verwendet einen Ofen. Auch Dünsten und Dämpfen unterscheiden sich. Für gedünsteten Lachs bleibt der Wert offen.",
+      "cooked": true,
+      "preparation": "Four"
+    },
+    {
       "food": 43318,
       "bls": "H960000",
       "agb": "25621",
@@ -501,6 +685,19 @@
       "name": "Hummus",
       "short": "Hummus",
       "status": "model"
+    },
+    {
+      "food": 45117,
+      "bls": "U010182",
+      "agb": "6255",
+      "ciqual": "6255",
+      "name": "Rinderhacksteak, 15 % Fett, Pfanne",
+      "short": "Rinderhack · Pfanne",
+      "status": "example",
+      "reviewCase": 9,
+      "note": "Die 15 % bezeichnen die Fettstufe des Modells. Die rund 22 g Fett je 100 g in Foodie beziehen sich auf das gebratene Hack. In 4.0 haben alle vier Fettstufen dieselben Umweltwerte für das fertige Hacksteak.",
+      "cooked": true,
+      "preparation": "Poêle"
     },
     {
       "food": 45370,
@@ -530,6 +727,189 @@
       "status": "detail",
       "decision": 6,
       "note": "Die Modelllinsen sind gewürzt, abgetropft und in der Mikrowelle erwärmt. Das lässt sich nicht auf jede Dose übertragen."
+    }
+  ],
+  "withoutModel": [
+    {
+      "food": 2,
+      "bls": null,
+      "unit": "g",
+      "note": "Der Aufschnitt aus Weizengluten, Pflanzenprotein und Kokosfett lässt sich weder mit reiner Weizenwurst noch mit Fleischsalami abbilden.",
+      "identity": "Billie Green Salami Baguette-Style"
+    },
+    {
+      "food": 3,
+      "bls": null,
+      "unit": "g",
+      "note": "Für die Verarbeitung der Linsen zu Waffeln fehlt ein Modell. Die Bilanz trockener Linsen reicht dafür nicht aus.",
+      "identity": "EDEKA Bio Linsenwaffeln"
+    },
+    {
+      "food": 4,
+      "bls": null,
+      "unit": "g",
+      "note": "Für den gerösteten Mix aus Ackerbohnen, Mandeln und Kichererbsen fehlt eine passende Bilanz der Mischung und Verarbeitung.",
+      "identity": "Seeberger Fava-Mix"
+    },
+    {
+      "food": 5,
+      "bls": null,
+      "unit": "g",
+      "note": "Das Modell für getrocknete Ackerbohnen erfasst die Verarbeitung mit Öl und Gewürzen nicht.",
+      "identity": "KoRo Favabohnen Jalapeño"
+    },
+    {
+      "food": 8,
+      "bls": null,
+      "unit": "g",
+      "note": "Das Modell für Weizennudeln passt nicht zu Linsenpasta. Trockene Linsen erfassen die Verarbeitung zur Nudel ebenfalls nicht.",
+      "identity": "Linsenpasta · dmBio, trocken"
+    },
+    {
+      "food": 9,
+      "bls": null,
+      "unit": "g",
+      "note": "Das französische Modell beschreibt Seitan aus der Pfanne. Es erfasst die Rezeptur des kalten Aufschnitts mit 79 % Seitan nicht.",
+      "identity": "Seitanaufschnitt · Wheaty Seitami",
+      "reviewCase": 18
+    },
+    {
+      "food": 10,
+      "bls": null,
+      "unit": "g",
+      "note": "Rösten und Salzen des Snacks fehlen im Modell für trockene Kichererbsen.",
+      "identity": "KoRo Kichererbsen, geröstet"
+    },
+    {
+      "food": 11,
+      "bls": null,
+      "unit": "g",
+      "note": "Das Modell für ganze Sojabohnen bildet die schwarze Sorte und das Rösten mit Salz nicht gesondert ab.",
+      "identity": "KoRo schwarze Sojabohnen, geröstet"
+    },
+    {
+      "food": 12,
+      "bls": null,
+      "unit": "g",
+      "note": "Der Aufstrich enthält nur 23 % weiße Bohnen. Öl, Kerne und Verarbeitung fehlen im Bohnenmodell.",
+      "identity": "Bohnenaufstrich · Nabio Bayerische Art"
+    },
+    {
+      "food": 13,
+      "bls": null,
+      "unit": "ml",
+      "note": "Ein ungesüßter Drink aus Erbsenprotein hat eine andere Rezeptur als Sojadrink. Für die Menge in Millilitern fehlt zudem eine belastbare Umrechnung.",
+      "identity": "Erbsendrink · vly Ungesüsst"
+    },
+    {
+      "food": 16,
+      "bls": null,
+      "unit": "g",
+      "note": "Für die Gewinnung und Trocknung des isolierten Erbsenproteins fehlt ein passendes Modell.",
+      "identity": "Erbsenproteinisolat · nu3"
+    },
+    {
+      "food": 17,
+      "bls": null,
+      "unit": "g",
+      "note": "Texturiertes Sojaprotein ist ein anderes Produkt als aromatisiertes Isolat. Für dessen Herstellung fehlt ein Modell.",
+      "identity": "Sojaproteinisolat · Bulk, aromatisiert"
+    },
+    {
+      "food": 18,
+      "bls": null,
+      "unit": "g",
+      "note": "Für die Gewinnung, Aufkonzentrierung und Trocknung des Molkenproteins fehlt ein passendes Modell.",
+      "identity": "Molkenprotein · Naduria, neutral"
+    },
+    {
+      "food": 37936,
+      "bls": "H861100",
+      "unit": "g",
+      "note": "Das französische Modell beschreibt Naturtofu aus der Mikrowelle. Wassergehalt und Ausbeute bei Seidentofu können abweichen.",
+      "reviewCase": 13
+    },
+    {
+      "food": 38681,
+      "bls": "M711100",
+      "unit": "g",
+      "note": "Für die körnige Variante mit wenig Fett fehlt ein französisches Modell mit vergleichbarer Herstellung.",
+      "reviewCase": 14
+    },
+    {
+      "food": 38683,
+      "bls": "M710100",
+      "unit": "g",
+      "note": "Wie viel Milch für den konzentrierten Skyr nötig ist, bleibt im Modell für Fromage blanc offen.",
+      "reviewCase": 15
+    },
+    {
+      "food": 38960,
+      "bls": "H710400",
+      "unit": "g",
+      "note": "Für das Mahlen der Erbsen und die Ausbeute fehlt ein passendes Modell. Kichererbsenmehl ist ein anderes Produkt."
+    },
+    {
+      "food": 39343,
+      "bls": "U511172",
+      "unit": "g",
+      "note": "Das Modell für gegartes Schweinefilet rechnet mit dem Ofen. Für ein gegrilltes Medaillon fehlt der Wert."
+    },
+    {
+      "food": 39608,
+      "bls": "B491000",
+      "unit": "g",
+      "note": "Vollkornbrot aus Weizen bildet weder das Dinkelmehl noch die Brötchenform verlässlich ab.",
+      "reviewCase": 16
+    },
+    {
+      "food": 39702,
+      "bls": "U511182",
+      "unit": "g",
+      "note": "Das Modell für gegartes Schweinefilet rechnet mit dem Ofen. Für ein Medaillon aus der Pfanne fehlt der Wert."
+    },
+    {
+      "food": 39798,
+      "bls": "U131172",
+      "unit": "g",
+      "note": "Die Modelle nennen Grillen, rechnen beim Faux-filet aber mit der Pfanne und beim Rumpsteak mit dem Ofen.",
+      "reviewCase": 12
+    },
+    {
+      "food": 41255,
+      "bls": "V416132",
+      "unit": "g",
+      "note": "Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Für Kochen in Wasser fehlt ein passender Wert."
+    },
+    {
+      "food": 41675,
+      "bls": "V416172",
+      "unit": "g",
+      "note": "Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Der Grill ist damit nicht erfasst."
+    },
+    {
+      "food": 42636,
+      "bls": "V416182",
+      "unit": "g",
+      "note": "Das Modell für gegartes Brustfilet rechnet mit dem Ofen. Die Zubereitung in der Pfanne ist damit nicht erfasst."
+    },
+    {
+      "food": 44480,
+      "bls": "U011172",
+      "unit": "g",
+      "note": "Alle vier gegarten Hacksteaks im Modell werden in der Pfanne zubereitet. Grillen ist nicht gesondert erfasst."
+    },
+    {
+      "food": 46038,
+      "bls": "W222172",
+      "unit": "g",
+      "note": "Die mittlere Körnung und das Grillen sind nicht gemeinsam erfasst. Eine im Ofen erhitzte französische Wurst ist dafür kein passender Ersatz."
+    },
+    {
+      "food": 46093,
+      "bls": "U050182",
+      "unit": "g",
+      "note": "Die französischen Hacksteaks bestehen aus Rind. Für gebratenes gemischtes Hack fehlen die passende Mischung und die Garverluste."
     }
   ]
 }

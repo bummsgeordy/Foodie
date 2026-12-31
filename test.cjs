@@ -671,7 +671,7 @@ assert.equal(Object.keys(footprintFR).length,56);
 assert.equal(Object.values(footprintFR).filter(a=>a.code).length,51);
 assert.equal(Object.values(footprintFR).filter(a=>a.status==='detail').length,3);
 assert.deepEqual(pfImpacts,['carbon','water','mj','eut','marine']);
-for(const id of [38285,46106,38240]){
+for(const id of [38285,46106,38240,14,42704]){
  const r=pfData(id,100);
  for(const k of pfImpacts)assert.equal(r[k],null);
  assert.equal(agFR.compare(id,100,'carbon'),null);
@@ -689,6 +689,23 @@ assert.match(frExample(38596),/Laktosespaltung.*ungekühlt.*gekühlt/);
 assert.match(frExample(38440),/Zuchtlachs/);
 assert.match(frExample(38002),/Feta aus Schafmilch/);
 
+for(const id of [38178,41493,38957,38324,38318,21,22,38763,42020,42372,41398,41307,42627,45117]){
+ const f=find(id),report=climateDetail(f,f.m,'',false);
+ assert.ok(report.html.includes('data-fr-jump'));
+ assert.match(report.summary,/AGRIBALYSE 4.0/);
+ assert.equal(f.c,null);
+ if(f.cut!=null)assert.match(report.html,/gegart gewogen/);
+}
+assert.match(climateDetail(find(38324),.5,'',false).html,/gramm=0.5/);
+assert.match(climateDetail(find(39798),100,'',false).html,/Grillen.*Pfanne.*Ofen/);
+for(const id of [37936,38681,9]){
+ const r=climateDetail(find(id),100,'',false);
+ assert.match(r.html,/ifeu · Näherung/);
+ assert.ok(r.html.includes(find(id).proxy));
+ assert.match(r.summary,/ifeu, Deutschland/);
+ assert.ok(!r.html.includes('data-fr-jump'));
+}
+assert.match(frExample(38763),/ohne Fluoridzusatz/);
 const t120=pfData(37935,120),b120=pfData(41981,120),tmp120=pfData(6,120);
 near(t120.carbon,125.680656);near(t120.mj,3.31019148);near(t120.water,27.2487108);near(t120.eut,23.8759488);near(t120.marine,.383086488);
 near(b120.carbon,4246.61196);near(b120.protein,22.9224);near(b120.cost,1.5096);
@@ -755,7 +772,7 @@ console.log('28 Fleisch- und Fischvarianten und 15 Rezepte in beiden Bezugsgrö�
 // Auch der kleine DOM-Test nutzt die echten Übergaben zwischen den Rechnern.
 const viewHelpers=fs.readFileSync(__dirname+'/router.js','utf8').match(/function viewParts\([\s\S]*?(?=function hashOf\()/)[0];
 vm.runInNewContext(viewHelpers+'\n'+materia.quelle().rechner+';\n'+parts.join('\n')+`
-assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,62);assert.equal(foods.filter(f=>f.proxy).length,37);
+assert.equal(foods.length,119);assert.equal(rows.length,119);assert.equal(foods.filter(f=>f.c!=null).length,65);assert.equal(foods.filter(f=>f.proxy).length,40);
 for(let f of foods){assert.ok((f.e>0||f.id===38763&&f.e===0&&f.p===0)&&f.p>=0&&f.p<=100&&f.p*4<=f.e+1);assert.ok(src(f).startsWith('https://'));assert.ok(!f.c||f.page);detail(f);assert.ok(!/undefined|NaN/.test($('content').innerHTML));if(f.p){preset([f.id,37935,38618]);assert.ok(!$('compareResult').innerHTML.includes('NaN'));assert.ok(!$('carbon').innerHTML.includes('NaN'))}}
 for(let scope of Object.keys(cols)){ $('scope').value=scope;for(let key of cols[scope]){sort=key;refresh();assert.ok(!$('body').innerHTML.includes('undefined'));assert.ok(!/undefined|NaN/.test($('footnote').innerHTML),scope)}}
 for(let filter of ['strict','all','none','']){ $('climate').value=filter;for(let t of ['table','bars','plot']){switchTab(t);assert.ok(!$('scatter').innerHTML.includes('NaN'))}}
