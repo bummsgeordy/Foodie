@@ -1206,7 +1206,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <div class="knowledge" id="learn" hidden>
 
 <p>Eine Mahlzeit lässt sich auf viele Arten zusammenstellen. Was möchtest du genauer wissen?</p>
-<p class="et-daily-tip"><b>Praxistipp</b> <a href="#etikett">Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</a></p>
+<p class="et-daily-tip"><b>Praxistipp</b> <a href="#etikett">Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</a> · <a href="#etikett/praeparate">Präparate</a> · <a href="#etikett/getraenke">Süßstoffe</a> · <a href="#etikett/fleischersatz">Fleischersatz</a></p>
 <details open><summary>Was hält mich beim Frühstück länger satt?</summary>
 <p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
 <p><b>Ein Versuch für morgen</b> · Lass deinen Lieblingsbelag gleich und probier dazu Vollkornbrot. Wann bekommst du wieder Hunger?</p>
@@ -5299,8 +5299,7 @@ const weightPage=(()=>{
  }
  // Mengen und Voreinstellungen sind Beispiele, keine individuellen Ziele.
  const drinks={
-  cola:['Coca-Cola Original Taste',42,330,'Coca-Cola','https://www.coca-cola.com/de/de/brands/brand-coca-cola'],
-  colaZero:['Coca-Cola Zero Sugar',.2,330,'Coca-Cola Zero Sugar','https://www.coca-cola.com/de/de/brands/coca-cola-zero-sugar'],
+  /* Etiketten-Getränke */
   mateZero:['Club-Mate Zero',1,500,'Club-Mate Zero','https://www.club-mate.de/produkte/'],
   milk:['Vollmilch 3,5 %',66,200,'Schwarzwaldmilch','https://www.schwarzwaldmilch.de/produkt/heimat-linie/haltbare-heimat-milch-35-1l-packung/'],
   mate:['Club-Mate Original',20,500,'Club-Mate','https://www.club-mate.de/produkte/'],

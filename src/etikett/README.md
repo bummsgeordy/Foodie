@@ -1,5 +1,15 @@
 # Nährwerte und Zutaten verstehen
 
+## Portionen und Präparate
+
+[alltag.json](alltag.json) enthält die datierten Produktbeispiele mit ihren Originalseiten. Eine geänderte Produktseite belegt keine rückwirkende Rezepturänderung. Bei einem Konflikt beide Fassungen dokumentieren und den Rechenstand im Beispiel klar ausweisen. Unbekannte Mengen bleiben leer. Die Beispiele sind keine vollständigen Nährstoffprofile für den Tagesplan.
+
+[rechnen.cjs](rechnen.cjs) verwendet Materia für Portionsbeiträge und die Umrechnung von Vitamin D. Angaben für 1 und 5 ml bleiben getrennte Etikettwerte. Die Logik in [alltag.js](alltag.js) vergleicht direkt im Gerät. Die drei Ziele `#praeparate`, `#getraenke` und `#fleischersatz` sind auch offline nach dem ersten Laden ohne neue Datenabfrage nutzbar. Quellen und Sprünge zum Nährstoffatlas sind externe Links.
+
+Nach `npm run build` prüft `npm test` auch die Beispiele. Mit Playwright und axe-core zusätzlich `node src/etikett/test.cjs chromium`, `node src/etikett/test.cjs webkit` sowie `node src/etikett/praxis-test.cjs` ausführen. Die fünf technischen Konfigurationen beinhalten zwei Browser und eine Ansicht mit vergrößerter Schrift. Der zweite Weg führt über die Bolognese mit 50 % Tausch zum Rezept und zum Ändern der Tagesportion. Das Ergebnis prüft die Bedienwege, keine Wahrnehmung durch Menschen.
+
+## Lesehilfe und bestehende Vergleiche
+
 Der Seitenbau verwendet `build.cjs`. Leitfaden und Erklärungen stehen in `inhalt.html` und `hintergrund.html`. Styles und Bedienung sind auf `#etikettenTool` beschränkt. Der Einstieg `window.foodieEtikett(part)` öffnet beim direkten Aufruf einer Detailfrage den zugehörigen Text. Die Navigation und die Bildlaufposition verwaltet Foodie.
 
 „Etikett prüfen“ ist ein direktes Alltagsthema und der erste Praxistipp bei den Fragen unter „Wissen“. Das Musteretikett in `muster.html` erhält seine Zahlen bereits beim Seitenbau. Vier nummerierte Links führen zu den sichtbaren Erklärungen. Danach folgen Zutatenreihenfolge, Grenzen der Tabelle, Einkaufsbeispiele, Tageswerte sowie Regeln und Quellen.

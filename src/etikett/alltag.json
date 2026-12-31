@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "checked": "2026-12-31",
+  "meat": [
+    {
+      "group": "Hack",
+      "portion": 100,
+      "products": [
+        {
+          "id": "hack",
+          "name": "Rügenwalder Mühle · Veganes Mühlen Hack, 180 g",
+          "detail": "Soja, Rapsöl, bereits gegart",
+          "plant": true,
+          "per100": {
+            "kcal": 105,
+            "protein": 18,
+            "sat": 0.1,
+            "fiber": 5.7,
+            "salt": 1.8,
+            "carbs": 2
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-180g"
+        },
+        {
+          "id": "hack250",
+          "name": "Rügenwalder Mühle · Veganes Mühlen Hack, 250 g",
+          "detail": "Soja, Kokosfett und Rapsöl, durcherhitzen",
+          "plant": true,
+          "per100": {
+            "kcal": 163,
+            "protein": 14,
+            "sat": 4.9,
+            "fiber": 5,
+            "salt": 1.3,
+            "carbs": 4
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/veganes-hackfleisch/veganes-muehlen-hack-250g"
+        },
+        {
+          "id": "rind",
+          "name": "ja! · Rinderhackfleisch zum Braten",
+          "detail": "Rind, 18 % Fett, roh. Salz als 0 deklariert",
+          "plant": false,
+          "per100": {
+            "kcal": 234,
+            "protein": 18,
+            "sat": 7,
+            "fiber": 0,
+            "salt": 0,
+            "carbs": 0
+          },
+          "url": "https://www.rewe.de/shop/p/ja-rinder-hackfleisch-zum-braten-500g/7978794?source=mc"
+        }
+      ],
+      "tip": "Roh und gegart unterscheiden sich durch Wasserverlust und Bratöl. Der Händler gibt beim Rind 0 g Salz an. Daraus lässt sich keine exakte Salzfreiheit ableiten."
+    },
+    {
+      "group": "Aufschnitt",
+      "portion": 30,
+      "products": [
+        {
+          "id": "spick",
+          "name": "Rügenwalder Mühle · Veganer Schinken Spicker Mortadella",
+          "detail": "Pflanzlicher Aufschnitt, verzehrfertig",
+          "plant": true,
+          "per100": {
+            "kcal": 117,
+            "protein": 2.2,
+            "sat": 0.7,
+            "fiber": 8,
+            "salt": 2.1,
+            "carbs": 2.9
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/mortadella"
+        },
+        {
+          "id": "aufs",
+          "name": "Rügenwalder Mühle · Schinken Spicker Feine Schinkenwurst",
+          "detail": "Wurstaufschnitt, verzehrfertig",
+          "plant": false,
+          "per100": {
+            "kcal": 218,
+            "protein": 13,
+            "sat": 7.1,
+            "fiber": null,
+            "salt": 2.1,
+            "carbs": 1
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/fleischprodukte/wurstaufschnitt/schinken-spicker/feine-schinkenwurst"
+        }
+      ],
+      "tip": "Die gleiche Menge Aufschnitt liefert hier gleich viel Salz. Der Unterschied beim Eiweiß ist groß. Fehlende Angaben zu Ballaststoffen bleiben offen."
+    },
+    {
+      "group": "Burger",
+      "portion": 100,
+      "products": [
+        {
+          "id": "burger",
+          "name": "Garden Gourmet · Sensational Burger",
+          "detail": "Soja, Rapsöl, ohne Brötchen und Belag",
+          "plant": true,
+          "per100": {
+            "kcal": 176,
+            "protein": 12.4,
+            "sat": 0.7,
+            "fiber": 5.9,
+            "salt": 0.94,
+            "carbs": 3.9
+          },
+          "url": "https://www.gardengourmet.de/produkt/sensational-burger"
+        },
+        {
+          "id": "angus",
+          "name": "REWE Beste Wahl · Angus Burger",
+          "detail": "Rind, gewürzt, ohne Brötchen und Belag",
+          "plant": false,
+          "per100": {
+            "kcal": 257,
+            "protein": 18,
+            "sat": 9.3,
+            "fiber": 0.5,
+            "salt": 1,
+            "carbs": 1
+          },
+          "url": "https://www.rewe.de/shop/p/rewe-beste-wahl-angus-burger-300g-2-patties/8340533"
+        }
+      ],
+      "tip": "Die Zahlen gelten für den Bratling. Beim ganzen Burger kommen unter anderem Salz aus Brötchen und Sauce und das Fett des Belags hinzu."
+    },
+    {
+      "group": "Schnitzel",
+      "portion": 125,
+      "products": [
+        {
+          "id": "sch",
+          "name": "Rügenwalder Mühle · Vegane Mühlen Schnitzel",
+          "detail": "Soja und Weizen, paniert und vorfrittiert",
+          "plant": true,
+          "per100": {
+            "kcal": 211,
+            "protein": 14,
+            "sat": 0.9,
+            "fiber": 6.4,
+            "salt": 1.6,
+            "carbs": 13
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/vegane-schnitzel/vegane-muehlen-schnitzel"
+        },
+        {
+          "id": "pSchwein",
+          "name": "REWE Beste Wahl · Schweineschnitzel",
+          "detail": "Schwein, gewürzt, paniert und gebraten",
+          "plant": false,
+          "per100": {
+            "kcal": 205,
+            "protein": 18.1,
+            "sat": 1.1,
+            "fiber": null,
+            "salt": 1.36,
+            "carbs": 14.8
+          },
+          "url": "https://www.rewe.de/shop/p/rewe-beste-wahl-schweineschnitzel-250g/159776"
+        }
+      ],
+      "tip": "Beide sind paniert und vorgegart. Der Energieunterschied ist klein. Wer auf die Kohlenhydrate achtet, berücksichtigt die Panade bei beiden."
+    },
+    {
+      "group": "Bratwurst",
+      "portion": 100,
+      "products": [
+        {
+          "id": "brat",
+          "name": "Rügenwalder Mühle · Vegane Rostbratwurst",
+          "detail": "Weizenprotein und Rapsöl, gegart",
+          "plant": true,
+          "per100": {
+            "kcal": 170,
+            "protein": 7.1,
+            "sat": 1,
+            "fiber": 4,
+            "salt": 1.8,
+            "carbs": 6.4
+          },
+          "url": "https://www.ruegenwalder.de/de/produkte/vegane-produkte/vegane-pfannen-grillprodukte/vegane-wuerste/rostbratwuerstchen"
+        },
+        {
+          "id": "wolf",
+          "name": "Wolf · Original Thüringer Rostbratwurst",
+          "detail": "Schweinefleisch, gewürzt",
+          "plant": false,
+          "per100": {
+            "kcal": 265,
+            "protein": 14,
+            "sat": 10.2,
+            "fiber": 1,
+            "salt": 1.8,
+            "carbs": 1
+          },
+          "url": "https://www.rewe.de/shop/p/wolf-original-thueringer-rostbratwurst-4x100g/4216113"
+        }
+      ],
+      "tip": "Der Salzgehalt ist hier gleich. Die pflanzliche Wurst hat weniger gesättigtes Fett und etwa halb so viel Eiweiß."
+    },
+    {
+      "group": "Geschnetzeltes",
+      "portion": 100,
+      "products": [
+        {
+          "id": "like",
+          "name": "Like Chicken · veganes Geschnetzeltes",
+          "detail": "Soja, gewürzt, durcherhitzen",
+          "plant": true,
+          "per100": {
+            "kcal": 104,
+            "protein": 18,
+            "sat": 0.2,
+            "fiber": 5.9,
+            "salt": 1.8,
+            "carbs": 1.1
+          },
+          "url": "https://www.rewe.de/shop/p/like-chicken-vegan-180g/7704499"
+        },
+        {
+          "id": "pHuhn",
+          "name": "REWE Regional · Hähnchen-Geschnetzeltes",
+          "detail": "Hähnchenbrust, frisch, ungewürzt",
+          "plant": false,
+          "per100": {
+            "kcal": 103,
+            "protein": 22,
+            "sat": 0.6,
+            "fiber": 0,
+            "salt": 0.14,
+            "carbs": 0
+          },
+          "url": "https://www.rewe.de/shop/p/rewe-regional-haehnchen-geschnetzeltes-400g/7808032"
+        }
+      ],
+      "tip": "Ein gewürztes Produkt und ungewürztes Geflügel unterscheiden sich stark im Salzgehalt. Zusätzliches Salz und Marinade beim Kochen verändern den Vergleich."
+    },
+    {
+      "group": "Steak",
+      "portion": 180,
+      "products": [
+        {
+          "id": "steak",
+          "name": "The Green Mountain · Veganes Steak",
+          "detail": "Weizenprotein, ein Stück wiegt 180 g",
+          "plant": true,
+          "per100": {
+            "kcal": 170,
+            "protein": 14,
+            "sat": 0.9,
+            "fiber": 3.1,
+            "salt": 2.4,
+            "carbs": 7.3
+          },
+          "url": "https://thegreenmountain.de/produkte/steak/"
+        },
+        {
+          "id": "mBeefS",
+          "name": "ja! · Rinder-Hüftsteak",
+          "detail": "Rind, roh, ungewürzt",
+          "plant": false,
+          "per100": {
+            "kcal": 104,
+            "protein": 21,
+            "sat": 1.3,
+            "fiber": 0,
+            "salt": 0.13,
+            "carbs": 0
+          },
+          "url": "https://www.rewe.de/shop/p/ja-rinder-hueftsteak-ca-250g/8661897"
+        }
+      ],
+      "tip": "180 g entsprechen hier einem ganzen pflanzlichen Steak und einer gleich schweren Teilportion des Rindfleischs. Bratfett und Würzung zu Hause sind noch offen."
+    }
+  ],
+  "drinks": [
+    {
+      "id": "cola",
+      "name": "Coca-Cola Original Taste",
+      "short": "Coca-Cola",
+      "kcal": 42,
+      "sugar": 10.6,
+      "sweet": "Zucker, keine Süßstoffe",
+      "url": "https://www.coca-cola.com/de/de/brands/brand-coca-cola"
+    },
+    {
+      "id": "colaZero",
+      "name": "Coca-Cola Zero Sugar",
+      "short": "Coca-Cola Zero Sugar",
+      "kcal": 0.2,
+      "sugar": 0,
+      "sweet": "Natriumcyclamat, Acesulfam K, Aspartam und Steviolglycoside",
+      "url": "https://www.coca-cola.com/de/de/brands/coca-cola-zero-sugar"
+    },
+    {
+      "id": "light",
+      "name": "Coca-Cola light taste",
+      "kcal": 0.2,
+      "sugar": 0,
+      "sweet": "Natriumcyclamat, Acesulfam K und Aspartam",
+      "url": "https://www.coca-cola.com/de/de/brands/coca-cola-light"
+    },
+    {
+      "id": "water",
+      "name": "Wasser",
+      "kcal": 0,
+      "sugar": 0,
+      "sweet": "Natur, ungesüßt",
+      "url": "https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/am-besten-wasser-trinken"
+    }
+  ],
+  "sweets": {
+    "name": "Mivolis · Bonbons Sanddorn-Orange",
+    "url": "https://www.dm.de/p/d/3132423/mivolis-bonbon-sanddorn-orange-zuckerfrei",
+    "per100": {
+      "kcal": 234,
+      "polyol": 93
+    }
+  },
+  "supplements": [
+    {
+      "id": "fish",
+      "name": "Doppelherz aktiv · Seefischöl Omega-3 1000 mg mit Folsäure und B-Vitaminen",
+      "short": "Fischöl",
+      "url": "https://www.doppelherz.de/produkte/doppelherz-aktiv-seefischoel-omega-3-1000-mg",
+      "portions": [
+        [
+          "1 Kapsel",
+          {
+            "oil": 1000,
+            "epa": 180,
+            "dha": 120,
+            "b6": 3,
+            "folic": 300
+          }
+        ],
+        [
+          "2 Kapseln",
+          {
+            "oil": 2000,
+            "epa": 360,
+            "dha": 240,
+            "b6": 6,
+            "folic": 600
+          }
+        ]
+      ],
+      "note": "Der Anbieter nennt zwei Kapseln als Tagesportion für Erwachsene. Die enthaltenen B-Vitamine zählen mit."
+    },
+    {
+      "id": "algae",
+      "name": "Mivolis · Omega-3 Algenöl 500 mg",
+      "short": "Algenkapsel",
+      "url": "https://www.dm.de/p/d/3104304/mivolis-omega-3-algenoel-kapseln-30-st",
+      "portions": [
+        [
+          "1 Kapsel",
+          {
+            "oil": 500,
+            "omega": 275,
+            "epa": 15,
+            "dha": 250
+          }
+        ],
+        [
+          "2 Kapseln",
+          {
+            "oil": 1000,
+            "omega": 550,
+            "epa": 30,
+            "dha": 500
+          }
+        ]
+      ],
+      "note": "Auf der Packung stehen pro Kapsel 275 mg Omega-3 insgesamt. Davon sind 265 mg EPA und DHA. Der Anbieter beschränkt die Menge bei Schwangerschaft und Stillzeit auf eine Kapsel."
+    },
+    {
+      "id": "liquid",
+      "name": "NORSAN · Omega-3 Vegan, flüssig",
+      "short": "Algenöl",
+      "url": "https://www.norsan.de/wp-content/uploads/2021/10/LMIV_Produktdatenblaetter_NORSAN_Vegan.pdf#page=1",
+      "current": "https://norsan.de/shop/omega-3-vegan/",
+      "portions": [
+        [
+          "1 ml",
+          {
+            "epa": 122,
+            "dha": 232,
+            "d": 4
+          }
+        ],
+        [
+          "5 ml",
+          {
+            "epa": 609,
+            "dha": 1158,
+            "d": 20
+          }
+        ]
+      ],
+      "note": "Rechenbeispiel nach Datenblatt vom Januar 2024. Die Einzelangaben für 1 und 5 ml sind gerundet. Für Schwangerschaft und Stillzeit nennt die Produktseite zu 1 ml eine abweichende Summe von 450 mg EPA und DHA. Bitte kläre die Menge vor Verwendung anhand deiner Packung. Keine Dosisempfehlung."
+    },
+    {
+      "id": "d",
+      "name": "Mivolis · Vitamin D3 Perlen 1.000 I.E.",
+      "short": "Vitamin D",
+      "url": "https://www.dm.de/p/d/3104259/mivolis-vitamin-d3-perlen-1000-i-e-60-st",
+      "portions": [
+        [
+          "1 Perle",
+          {
+            "d": 25
+          }
+        ]
+      ],
+      "note": "1 µg Vitamin D3 entspricht 40 Internationalen Einheiten (I.E.). Andere Quellen wie Kombipräparate und manche Öle können ebenfalls Vitamin D enthalten."
+    },
+    {
+      "id": "depot",
+      "name": "Doppelherz system · Magnesium 400 Depot",
+      "short": "Magnesium mit B6",
+      "url": "https://www.doppelherz.de/produkte/doppelherz-system-magnesium-400-depot",
+      "portions": [
+        [
+          "½ Tablette",
+          {
+            "mg": 200,
+            "b6": 2.5
+          }
+        ],
+        [
+          "1 Tablette",
+          {
+            "mg": 400,
+            "b6": 5
+          }
+        ]
+      ],
+      "note": "Magnesium aus Oxid und Citrat. Die langsamere Freisetzung ändert die Tagesmenge nicht. Laut Anbieter ungeeignet bei eingeschränkter Nierenfunktion, für Minderjährige, Schwangere und Stillende."
+    },
+    {
+      "id": "oxide",
+      "name": "Mivolis · Magnesium 400",
+      "short": "Magnesiumoxid",
+      "url": "https://www.dm.de/p/d/3104277/mivolis-magnesium-400-tabletten-60-st",
+      "portions": [
+        [
+          "1 Tablette",
+          {
+            "mg": 400
+          }
+        ]
+      ],
+      "note": "Magnesium aus Oxid. Der Anbieter rät von weiteren Zusätzen ab, bei eingeschränkter Nierenfunktion zur Rücksprache und schließt Kinder und Jugendliche aus."
+    },
+    {
+      "id": "creatine",
+      "name": "ESN · Ultrapure Creatine Monohydrate",
+      "short": "Kreatin",
+      "url": "https://www.esn.com/products/esn-ultrapure-creatine-monohydrate?country=DE&variant=47947643355451",
+      "portions": [
+        [
+          "3,5 g Pulver",
+          {
+            "powder": 3.5,
+            "creatine": 3
+          }
+        ]
+      ],
+      "note": "Bei diesem Produkt weist der Hersteller rund 3 g Kreatin pro Portion aus. Die Pulvermenge kann sich bei anderen Produkten unterscheiden."
+    }
+  ]
+}

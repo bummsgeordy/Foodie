@@ -73,7 +73,7 @@
  drink.querySelector('.wdGlassResult').prepend(currentDrink);
  el('wdOutput').addEventListener('foodie:result',updateDrink);
  updateDrink();
- drink.querySelector('.wdGlassResult').append(next('etikett','Etikett prüfen','Werte für deine Portion umrechnen'));
+ drink.querySelector('.wdGlassResult').append(next('etikett/getraenke','Süßstoffe und Getränke','Cola, Zero und Wasser pro Portion'));
  const bread=view('brotzeit');
  bread.prepend(el('wdDiff'));
  toWeek(el('wdDiff'));

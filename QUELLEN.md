@@ -2,7 +2,21 @@
 
 [Zur Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 27. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 31. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+
+## Was steckt in einer Portion? · geprüft am 31. Dezember 2026
+
+Die [neuen Etiketten](https://foodie.engert.me/alltag-etikett.html#praeparate) und ihre [einzelnen Quellen](src/etikett/alltag.json) betreffen den deutschen Handel. Ich verwende die jeweils bezeichnete Packung und die auf der Produkt- oder Händlerseite deklarierten Mengen. Eine heutige Packung kann davon abweichen. Die Auswahl ist weder ein Markttest noch eine Qualitätsrangfolge.
+
+| Frage | Was die Angabe belegt | Was offen bleibt |
+|---|---|---|
+| Was liefern sieben Präparate? | Ausgewählte deklarierte Inhaltsstoffe je angegebener Portion. Für die Beispiele mit zwei Packungen addiere ich die jeweils gezeigten Mengen. | Fehlende Stoffe, tatsächliche Einnahme, Reinheit, medizinischer Nutzen und Wechselwirkungen lassen sich aus einem Etikett allein nicht bestimmen. |
+| Was ändert sich bei einem anderen Getränk? | Vier Varianten bei gleicher Trinkmenge. Getrennt davon ein Beispiel zu Zuckeralkoholen in Bonbons. | Aus der Reihenfolge oder Zahl der Süßstoffe folgt keine Dosis. Kleine deklarierte Mengen und Rundungen können abweichen. |
+| Was verändert sich bei einem Fleischersatz? | Hack, Aufschnitt, Burger, Schnitzel, Bratwurst, Geschnetzeltes und Steak. 15 Beispiele mit gleicher Grammmenge und Hinweis zu roh oder gegart. | Packungsgewicht und Garverlust sind verschieden. Aus der Tabelle folgen weder Proteinqualität noch die Versorgung mit Eisen, Jod oder Vitamin B12. |
+
+**Abweichende Herstellerangaben.** Für das Beispiel mit flüssigem Algenöl liefern die Werte im [Produktdatenblatt vom Januar 2024](https://www.norsan.de/wp-content/uploads/2021/10/LMIV_Produktdatenblaetter_NORSAN_Vegan.pdf#page=1) für 1 ml zusammen 354 mg Eicosapentaensäure und Docosahexaensäure. Die [Produktseite](https://norsan.de/shop/omega-3-vegan/) nennt im Hinweis zu Schwangerschaft und Stillzeit 450 mg für 1 ml. Die Ursache bleibt offen. Ich rechne die Einzelangaben des datierten Blatts vor und zeige die Abweichung direkt am Beispiel. Prüfe vor einer Verwendung die Angaben auf deiner Packung und kläre Widersprüche.
+
+Die gesundheitliche Einordnung mit den Originalquellen findest du im Nährstoffatlas unter [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate), [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin), [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) und [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz). Ich übertrage beim Öffnen keine persönlichen Angaben.
 
 ## Von der Startseite zum Rezept · geprüft am 27. Dezember 2026
 

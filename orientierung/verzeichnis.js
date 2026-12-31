@@ -315,7 +315,7 @@ const terms={
  "einstieg/kapitel/alltag/curry/halb": "Curry halb tauschen die Hälfte Hähnchen mit Tofu ersetzen",
  "einstieg/kapitel/alltag/brot/halb": "Brotzeit Belag Gouda durch Hummus ersetzen",
  "kochbuch":"Kochbuch Rezepte Kochen Kochmodus Zubereitung Tofu Zutaten Preis Kosten Timer Ablaufdiagramm "+window.cookTerms,
- "etikett":"Wie soll ich die Nährwertangaben bei Lebensmitteln lesen? Was steht auf dem Etikett? Zutaten Zutatenliste Nährwerttabelle Nährwertkennzeichnung verstehen Lebensmittel Packung Verpackung Salz Natrium Produktvergleich Praxistipp Zucker davon Allergene",
+ "etikett":"Wie soll ich die Nährwertangaben bei Lebensmitteln lesen? Was steht auf dem Etikett? Zutaten Zutatenliste Nährwerttabelle Nährwertkennzeichnung verstehen Lebensmittel Packung Verpackung Salz Natrium Produktvergleich Praxistipp Zucker davon Allergene Nahrungsergänzung Präparate Kreatin Fischöl Algenöl EPA DHA Omega-3 Magnesium Vitamin B6 Vitamin D Süßstoffe Süßungsmittel Aspartam Getränke Light Cola Zero Zuckeralkohole Fleischersatz pflanzliches Hack Schnitzel Aufschnitt",
  "gerichte": "Ein Gericht in drei Varianten Tofu Curry Bolognese Burger",
  "kochen": "Schnell kochen Zutaten zubereiten Linsen Hülsenfrüchte",
  "einkauf": "Beim Einkauf entscheiden Siegel Packung Etikett",

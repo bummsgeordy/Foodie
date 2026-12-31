@@ -13,7 +13,7 @@ const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
 const recipeAssets=kitchen.recipes.flatMap(r=>[r.photo.file,r.photo.preview,...Object.values(r.photos).map(p=>p.file)].map(file=>recipePaths[r.id]+file));
 const materia=require('./src/materia/daten.cjs');
-const raw=materia.anwenden(read('foodie.in')).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Tagesplanung -->',()=>read('orientierung/planung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
+const raw=labelTool.withDrinks(materia.anwenden(read('foodie.in'))).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Tagesplanung -->',()=>read('orientierung/planung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
 const answers=['einstieg','vergleich','grafiken','gesundheit'];
 const answerFiles=ext=>answers.map(name=>read('src/antwort/'+name+'.'+ext)).join('\n');
 // Die Buchzeichen von engert.me sind Teil der statischen Seite und

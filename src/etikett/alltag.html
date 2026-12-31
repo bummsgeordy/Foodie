@@ -1,0 +1,57 @@
+<section class="et-block et-lab" id="praeparate" aria-labelledby="etSuppTitle">
+ <div id="kreatin"><h2 id="etSuppTitle">Was steckt in meiner Tagesportion?</h2></div>
+ <p>Wähle eine Packung oder vergleiche zwei zusammen. Die Portionen sind Rechenbeispiele, keine Einnahmeempfehlung.</p>
+ <div id="etPackSets" class="et-chips" role="group" aria-label="Einzelnes Präparat"></div>
+ <div id="etDouble" class="et-chips" role="group" aria-label="Zwei Etiketten zusammen">
+  <strong>Zwei Packungen</strong>
+  <button type="button" data-packs="fish+depot">Vitamin B6 doppelt?</button>
+  <button type="button" data-packs="liquid+d">Vitamin D im Öl?</button>
+ </div>
+ <div id="etPackReading" role="status" aria-atomic="true" class="et-answer"></div>
+ <div id="etPackChoice" class="et-labGrid"></div>
+ <p class="et-quiet">EPA steht für Eicosapentaensäure und DHA für Docosahexaensäure. Beide gehören zu den Omega-3-Fettsäuren. mg sind Milligramm, µg sind Mikrogramm.</p>
+ <div class="et-jumps">
+  <a href="https://naehrstoffatlas.engert.me/#erfassen" target="_blank" rel="noopener noreferrer">Nährstoffatlas · Eigene Präparate mit dem Essen erfassen ↗</a>
+  <a href="https://naehrstoffatlas.engert.me/#wissen-praeparate" target="_blank" rel="noopener noreferrer">Wirkung und Wechselwirkungen ↗</a>
+ </div>
+ <p class="et-quiet">Beim Wechsel werden keine persönlichen Angaben übertragen. Prüfe immer die Angaben und Warnhinweise auf deiner Packung. Stand der Etiketten vom {{datum}}.</p>
+</section>
+<section class="et-block et-lab" id="getraenke" aria-labelledby="etDrinkTitle">
+ <h2 id="etDrinkTitle">Was ändert sich, wenn ich die Limo wechsle?</h2>
+ <p>Vergleiche bei gleicher Trinkmenge. Vielleicht ist dein Ausgangspunkt eine gezuckerte Cola, vielleicht auch Wasser.</p>
+ <div class="et-line">
+  <label for="etMl">Menge in ml<input type="text" inputmode="decimal" id="etMl" value="500" maxlength="9" autocomplete="off" aria-describedby="etMlMessage"></label>
+  <div class="et-chips" role="group" aria-label="Trinkmenge">
+   <button type="button" data-ml="200">Glas · 200 ml</button>
+   <button type="button" data-ml="330">Dose · 330 ml</button>
+   <button type="button" data-ml="500">Flasche · 500 ml</button>
+  </div>
+ </div>
+ <p id="etMlMessage" role="status" class="et-quantity"></p>
+ <div id="etDrinkGrid" class="et-labGrid"></div>
+ <p><b>Auf der Packung fehlt die Menge der einzelnen Süßstoffe.</b> Daraus lässt sich keine verlässliche Zahl an Dosen pro Tag berechnen. Achte bei Phenylketonurie auf den Hinweis zu Phenylalanin in den beiden Produkten mit Aspartam.</p>
+ <p class="et-quiet" id="etCandy"></p>
+ <div class="et-jumps"><a href="https://naehrstoffatlas.engert.me/#faq-suessstoffe" target="_blank" rel="noopener noreferrer">Nährstoffatlas · Süßstoffe, Darm und Diabetes ↗</a></div>
+</section>
+<section class="et-block et-lab" id="fleischersatz" aria-labelledby="etMeatTitle">
+ <div id="aufschnitt"><h2 id="etMeatTitle">Was verändert der Fleischersatz auf meinem Teller?</h2></div>
+ <p>Vergleiche gleich schwere Portionen laut Packung.</p>
+ <div id="etMeatKind" class="et-chips" role="group" aria-label="Produktgruppe"></div>
+ <div id="etHackKind" class="et-chips" role="group" aria-label="Rezeptur des pflanzlichen Hacks">
+  <strong>Packung</strong>
+  <button type="button" data-hack="0">180 g · Rapsöl</button>
+  <button type="button" data-hack="1">250 g · mit Kokosfett</button>
+ </div>
+ <div class="et-line">
+  <label for="etGrams">Portion in g<input type="text" inputmode="decimal" id="etGrams" maxlength="9" autocomplete="off" aria-describedby="etMeatMessage"></label>
+  <div class="et-chips" role="group" aria-label="Gewicht pro Portion">
+   <button type="button" id="etUsual">Beispielportion</button>
+   <button type="button" id="etHundred">Je 100 g</button>
+  </div>
+ </div>
+ <p id="etMeatMessage" role="status" aria-atomic="true" class="et-quantity"></p>
+ <div id="etMeatGrid"></div>
+ <p id="etMeatTip"></p>
+ <p class="et-quiet">Die am {{datum}} geprüften Etiketten sind Beispiele für den deutschen Handel. Die Nährwerte gelten für das jeweilige Produkt. Fehlende Angaben bleiben offen. Ohne Angabe zu Eisen, Zink, Jod oder Vitamin B12 bleibt auch der Beitrag zur Versorgung unklar.</p>
+ <div class="et-jumps"><a href="#etikett/eigene">Zwei eigene Packungen vergleichen</a><a href="#kapitel/alltag/bolognese/halb">Halb Hack, halb Sojagranulat in der Bolognese</a><a href="https://naehrstoffatlas.engert.me/#faq-fleischersatz" target="_blank" rel="noopener noreferrer">Nährstoffatlas · Was ist gesundheitlich belegt? ↗</a></div>
+</section>

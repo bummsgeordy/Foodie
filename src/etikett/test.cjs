@@ -2,8 +2,9 @@ const {webkit,chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {html,js,css}=require('./build.cjs');
+const materia=fs.readFileSync(__dirname+'/../materia/stand/rechner.js','utf8');
 const globalCSS=fs.readFileSync(__dirname+'/../../foodie.css','utf8');
-const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+globalCSS+'</style><style>'+css+'</style></head><body class="hasGuide"><div id="orientation"><div id="pageFrame"><main id="contentStart"><section id="etikett"><h1>Nährwerte und Zutaten verstehen</h1>'+html+'</section></main></div></div><script>'+js+'</script></body></html>';
+const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+globalCSS+'</style><style>'+css+'</style></head><body class="hasGuide"><div id="orientation"><div id="pageFrame"><main id="contentStart"><section id="etikett"><h1>Nährwerte und Zutaten verstehen</h1>'+html+'</section></main></div></div><script>;(()=>{'+materia+'\n'+js+'\n})();</script></body></html>';
 (async()=>{
  const engine=process.argv[2]||'webkit';
  const browser=await ({webkit,chromium})[engine].launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});

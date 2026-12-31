@@ -39,6 +39,12 @@ Beim ersten Besuch öffnet „Foodie als App speichern“ die passende Anleitung
 
 ## Vom Etikett zum Rezept
 
+Drei Vergleiche helfen beim Einkauf. Die Packungen sind Beispiele mit [Belegen und Rezepturstand](QUELLEN.md). Eine fehlende Angabe bleibt offen.
+
+- [Präparate](https://foodie.engert.me/alltag-etikett.html#praeparate) zeigen, wie viel der genannten Stoffe in einer Portion steckt und was bei zwei Präparaten zusammenkommt. Eigene Präparate mit dem Essen kannst du im [Nährstoffatlas](https://naehrstoffatlas.engert.me/#erfassen) eintragen. Du entscheidest dort, ob du eine Menge bereits erfasst hast.
+- [Getränke](https://foodie.engert.me/alltag-etikett.html#getraenke) vergleichen Zucker und Energie bei gleicher Trinkmenge. Aus der Zutatenliste allein lässt sich die Menge eines Süßstoffs nicht ablesen.
+- [Fleischalternativen](https://foodie.engert.me/alltag-etikett.html#fleischersatz) zeigen an 15 Packungen, wie sich unter anderem Eiweiß und Salz bei gleicher Portion verändern.
+
 Unter [Etikett prüfen](https://foodie.engert.me/alltag-etikett.html) erklären vier Hinweise an einer Nährwerttabelle, wie du Portionen, „davon Zucker“, Prozentangaben und Zutaten einordnest. Du findest die Lesehilfe direkt unter „Umsetzung im Alltag“ und als Praxistipp unter „Wissen“. Im [Produktvergleich](https://foodie.engert.me/alltag-etikett.html#etikettVergleich) kannst du zwei Packungen auf die gleiche Menge umrechnen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
 
 Über [Rezepte](https://foodie.engert.me/alltag-kochbuch.html) erreichst du 25 Gerichte mit 35 direkt verlinkbaren Grundrezepten. Die Liste ist nach Mahlzeit gruppiert. Du kannst direkt am Gericht die Eiweißquelle, den Dip, Belag oder die Füllung wählen. Das Häkchen ordnet Bild und Werte der gezeigten Variante zu. Im Rezept kannst du die Eiweißquelle direkt über dem Bild wechseln. Bild, Zutaten, Nährwerte, Zeitplan und Kochmodus passen sich an. Gerätesymbole und Filter helfen bei der Auswahl. Drei neue Hauptgerichte brauchen zum Garen nur den Airfryer. Wähle im Rezept einen der acht Nährwerte, Kosten oder Klima und vergleiche die Varianten je Portion. Du kannst einzelne Zutaten bei gleichem Gewicht tauschen oder ein anderes Rezept mit eigener Zusammensetzung öffnen.
