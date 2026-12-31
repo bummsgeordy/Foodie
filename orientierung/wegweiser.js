@@ -769,7 +769,6 @@ window.foodReading=hash=>{
  const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
  if(!root)return state;
  if(id==='kochbuch')state.book=window.cookReading();
- if(id==='beratung')state.questions=kitchenAdvicePage.snapshot();
  state.details=[...root.querySelectorAll('details')].map(e=>e.open);
  state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
  state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);

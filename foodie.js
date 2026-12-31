@@ -7182,55 +7182,53 @@ pageFx('onehealth','Was verbindet unseren Teller mit One Health?','„One Health
  ['Ökosysteme','Futteranbau und Tierhaltung brauchen Fläche, Wasser und Energie. Trockenheit vor Ort beeinflusst, wie schwer der Wasserbedarf wiegt. '+fxLink('umwelt','Umweltwirkungen')],
  ['Gesellschaft','Bezahlbarkeit, verfügbare Zeit und Arbeitsbedingungen in der Lieferkette prägen unsere Wahl. Ein hoher Preis verrät wenig darüber, wie viel bei den Beschäftigten ankommt. '+fxLink('budget','Kassenbon ansehen')]
 ])+`<h2>Ein gemeinsames Risiko</h2><p>Werden Antibiotika zu häufig oder falsch eingesetzt, können sich resistente Bakterien leichter durchsetzen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehören deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health amr cows wbae ifeu mri',['gesellschaft','Eine Lieferkette ansehen']);
-// Die Reihenfolge der Fachgebiete bleibt unabhängig von der Lesereihenfolge.
-// Die optionale Auswahl bleibt im aktuellen Tab.
 // Mengen in den Beispielen stammen aus den jeweiligen Grundrezepten.
 const kitchenQuestions=[
- ['Pneumologie','Wie teile ich einen Teller in zwei kleine Mahlzeiten?',
+ ['Teller aufteilen?','Wie teile ich einen Teller in zwei kleine Mahlzeiten?',
   'Verteile Reis, Brokkoli, Tofu und Sauce jeweils zur Hälfte. So siehst du die Zutaten, Nährwerte und Kosten pro Hälfte und für beide zusammen. Im Tagesplan kannst du zunächst eine Hälfte eintragen.',
   'Durch das Teilen ändert sich dein Tagesbedarf nicht. Wenn du länger kaum essen kannst oder ungewollt abnimmst, lass das ärztlich abklären.',
   ['kochbuch/sesam','Sesam-Ingwer-Tofu aufteilen','split'],['etikett/etikettAllergene','Bei Allergien die Packung prüfen']],
- ['Kardiologie','Wie würze ich mit weniger Salz?',
+ ['Mit weniger Salz würzen?','Wie würze ich mit weniger Salz?',
   'Ersetze beim Sesam-Ingwer-Tofu die Sojasauce durch die gleiche Menge salzreduzierte Sojasauce. Ingwer bringt Schärfe. Vergleiche den Salzgehalt je 100 ml auf der Flasche und je Teller im Rezept.',
   'Salzreduzierte Sojasauce und kaliumhaltiger Salzersatz sind verschiedene Produkte. Bei eingeschränkter Nierenfunktion oder Medikamenten, die den Kaliumwert erhöhen, Kaliumsalz erst ärztlich abklären.',
   ['kochbuch/sesam','Die beiden Sojasaucen vergleichen','sauce'],['visualisierungen/salz','Salz in der Mahlzeit finden']],
- ['Endokrinologie','Woran erkenne ich zugesetztes Jod?',
+ ['Jodsalz erkennen?','Woran erkenne ich zugesetztes Jod?',
   'Schau in der Zutatenliste nach „Jodsalz“ oder „jodiertes Speisesalz“. Vergleiche das mit einer Packung, auf der nur „Salz“ steht. Im Curry steht Jodsalz ausdrücklich im Rezept.',
   'Die Salzzeile der Nährwerttabelle verrät weder die Jodmenge noch deine persönliche Versorgung.',
   ['etikett/etJod','Jod auf dem Etikett einordnen'],['kochbuch/curry-tofu','Zutaten im Spinat-Curry','basket']],
- ['Nephrologie','Kann ich die Beilage mit meiner Vorgabe vergleichen?',
+ ['Beilage anpassen?','Kann ich die Beilage mit meiner Vorgabe vergleichen?',
   'Wähle beim Sesam-Ingwer-Tofu Reis oder Vollkornreis. Beide wiegst du trocken. Die Vorschau zeigt die Zutatenmenge und was sich auf dem ganzen Teller ändert.',
   'Für Kalium und Phosphat fehlt hier ein belastbarer Paarvergleich. Die Eiweißmenge sagt darüber nichts aus. Kläre mit deinem Behandlungsteam, welche Werte und Mengen für dich gelten.',
   ['kochbuch/sesam','Reis und Vollkornreis vergleichen','brownrice']],
- ['Gastroenterologie','Wie fange ich mit weniger Hülsenfrüchten an?',
+ ['Mit wenig Bohnen starten?','Wie fange ich mit weniger Hülsenfrüchten an?',
   'Probiere im Linsenreis zunächst die halbe Linsenmenge. Du kannst im Rezept auch eine eigene Menge eintragen. Spüle die Linsen ab, gare sie separat nach Packungsangabe ganz weich und mische sie erst dann unter den Reis.',
   'Die kleinere Menge ändert auch den Eiweißgehalt der Mahlzeit. Wie gut du sie verträgst, ist individuell.',
   ['kochbuch/linsenreis','Linsenmenge vergleichen','lentils'],['kochbuch/linsenreis','Zutaten selbst anpassen','basket']],
- ['Angiologie','Wie wird meine Brotzeit zum pflanzlichen Snack für unterwegs?',
+ ['Pflanzliche Brotzeit?','Wie wird meine Brotzeit zum pflanzlichen Snack für unterwegs?',
   'Streiche Hummus statt Gouda aufs Vollkornbrot. Nimm die Gurkenscheiben separat mit, damit das Brot knackig bleibt. Halte den Belag unterwegs kühl. Zeit und Zutaten findest du im Rezept, den Anteil am Preis in der Einkaufsliste.',
   'Wenn du wegen deines Blutdrucks auf Salz achtest, rechne Brot und Belag in deiner Portionsgröße zusammen. Hummus kann je nach Produkt mehr Salz als Käse enthalten. Prüfe bei Allergien auch den Hummus auf Sesam.',
   ['kochbuch/gurkenbrot','Gouda durch Hummus ersetzen','bread'],['kochbuch/gurkenbrot','Einkauf und Kosten','shopping']],
- ['Hämatologie','Was passt zu einer pflanzlichen Eisenquelle?',
+ ['Eisen besser aufnehmen?','Was passt zu einer pflanzlichen Eisenquelle?',
   'Linsen liefern Eisen. Dazu passt rote Paprika. Wasche sie gründlich und reiche zum Beispiel ein paar Streifen frisch zum Linsenreis. Wenn du auf Rohkost verzichten sollst, gare sie wie im Rezept. Vitamin C kann die Aufnahme von pflanzlichem Eisen verbessern.',
   'Wie viel Eisen dein Körper aufnimmt, hängt auch von der übrigen Mahlzeit und deinen Eisenspeichern ab. Einen vermuteten Mangel bitte abklären lassen.',
   ['kochbuch/linsenreis','Linsenreis mit Paprika ansehen','basket'],['naehrstoffquellen','Nährstoffquellen einordnen']],
- ['Rheumatologie','Meine Hände tun weh. Wie kann ich mir Schneiden und Öffnen erleichtern?',
+ ['Hände entlasten?','Meine Hände tun weh. Wie kann ich mir Schneiden und Öffnen erleichtern?',
   'Nimm für den Sesam-Ingwer-Tofu schon zerteilte frische Brokkoliröschen. Wiege nur die verwendeten Röschen ab. Wasche und gare sie. Ein Beutel mit Aufreißlasche oder Hilfe beim Öffnen kann Arbeit sparen.',
   'Vorgeputztes Gemüse kann je Kilo mehr kosten. Unter „Preise anpassen“ kannst du den Grundpreis einsetzen. Vom ganzen Kopf bleibt beim Putzen eventuell etwas übrig.',
   ['kochbuch/sesam','Brokkoli im Einkauf nachrechnen','shopping']],
- ['Hausarztmedizin','Was koche ich günstig für heute und morgen?',
+ ['Günstig vorkochen?','Was koche ich günstig für heute und morgen?',
   'Koche den Linsenreis für zwei Portionen. Vergleiche in der Einkaufsliste die verbrauchten Zutaten mit dem Preis je Teller. Für ganze Packungen kann an der Kasse mehr anfallen.',
   'Die zweite Portion gleich flach abfüllen, rasch auf unter 7 °C abkühlen und bis morgen durchgehend kühl halten, auch unterwegs. Beim Aufwärmen überall mindestens 2 Minuten auf 70 °C erhitzen. Zu lange warm stehender Reis kann auch nach erneutem Erhitzen unsicher sein.',
   ['kochbuch/linsenreis','Einkauf für den Linsenreis','shopping'],['budget','Packung und Verbrauch vergleichen']],
- ['Ernährungsmedizin','Gleiche Portion oder gleich viel Eiweiß?',
+ ['Portion oder Eiweiß vergleichen?','Gleiche Portion oder gleich viel Eiweiß?',
   'Vergleiche zuerst gleich viele Gramm Tofu und Rinderhack. Wechsle dann zu „Gleich viel Eiweiß“. Jetzt bleibt die Eiweißmenge fest und die benötigten Gramm ändern sich.',
   'Eine Rechenmenge kann für einen Teller unpraktisch groß sein. Auch bei gleich viel Eiweiß können Energie, Aminosäuren und Verdaulichkeit verschieden sein.',
   ['portionen/haupt','Mit gleicher Portion starten'],['mix','Eiweißqualität verstehen']],
- ['Allgemeine Innere Medizin','Wie passen wenig Appetit, mein Budget und weitere Vorgaben zusammen?',
+ ['Wenig Appetit, kleines Budget?','Wie passen wenig Appetit, mein Budget und weitere Vorgaben zusammen?',
   'Vergleiche beim Linsenreis zwei Möglichkeiten. Mit einer halben Portion isst du zunächst von allem weniger. Mit halb so vielen Linsen bleiben Reis und Gemüse auf dem Teller. Prüfe jeweils Eiweiß, Energie und Kosten.',
   'Wer später die zweite Hälfte isst, verbraucht zusammen dieselbe Menge. Bei mehreren Vorgaben, etwa für Nieren oder Leber, besprich, was für dich Vorrang hat. Bei anhaltend wenig Appetit oder ungewolltem Gewichtsverlust hol dir ärztlichen Rat.',
   ['kochbuch/linsenreis','Ganze Portion aufteilen','split'],['kochbuch/linsenreis','Nur Linsen halbieren','lentils']],
- ['Diabetologie','Wie ändern sich die Kohlenhydrate, wenn ich den Reis halbiere?',
+ ['Reis halbieren?','Wie ändern sich die Kohlenhydrate, wenn ich den Reis halbiere?',
   'Halbiere beim Sesam-Ingwer-Tofu nur die trockene Reisportion. Die Sauce und alle anderen Zutaten zählen weiter mit. Vergleiche deshalb die Kohlenhydrate auf dem ganzen Teller.',
   'Aus der Kohlenhydratmenge allein lässt sich weder der Blutzuckerverlauf noch eine Insulindosis ableiten. Stimme größere Änderungen bei Unterzuckerungsrisiko mit deinem Behandlungsteam ab.',
   ['kochbuch/sesam','Nur die Beilage halbieren','grain']]
@@ -7258,15 +7256,9 @@ const kitchenTips={
   'Wasser statt gezuckerter Limonade spart Zucker. Bei Typ-2-Diabetes zählen die Kohlenhydrate im Getränk zur Mahlzeit dazu. Bei einer metabolischen Fettleber lohnt es sich, Getränke, Essen und Bewegung zusammen zu betrachten. Vielleicht passt nach dem Essen ein Spaziergang in deinen Tag.',
   ['abnehmen/getraenk','Getränke vergleichen'],['halten','Gewohnheiten im Alltag']]
 };
-const kitchenLabels=[
- 'Teller aufteilen?', 'Mit weniger Salz würzen?', 'Jodsalz erkennen?', 'Beilage anpassen?',
- 'Mit wenig Bohnen starten?', 'Pflanzliche Brotzeit?', 'Eisen besser aufnehmen?', 'Hände entlasten?',
- 'Günstig vorkochen?', 'Portion oder Eiweiß vergleichen?', 'Wenig Appetit, kleines Budget?', 'Reis halbieren?'
-];
-
 // Eine Reihenfolge für die Sprungliste und den Lesetext. Die Adressen hängen
 // am Inhalt, damit eine andere Reihenfolge alte Lesezeichen nicht verändert.
-function questionGuide({id,route,index,groups,fields=false}){
+function questionGuide({id,route,index,groups}){
  const all=groups.flatMap(([,items])=>items);
  const number=q=>`<span class="questionNumber" aria-hidden="true">${all.indexOf(q)+1}</span>`;
  const start=q=>`<a href="#${route}/${q.anchor}" data-jump="${q.anchor}">${number(q)}<span>${q.short}</span></a>`;
@@ -7283,7 +7275,7 @@ function questionGuide({id,route,index,groups,fields=false}){
  }
  return `<div id="${id}" class="questionGuide">
  <nav class="questionIndex" aria-label="Direkt zur Antwort">
-  <div class="questionBar"><h2 id="${index}">Alle Fragen</h2>${fields?'<button type="button" id="foodSubject" aria-pressed="false">Nach Fachgebiet</button>':''}</div>
+  <h2 id="${index}">Alle Fragen</h2>
   <div class="questionList">${all.map(start).join('')}</div>
  </nav>
  ${groups.map(([label,items],i)=>`<section class="kitchenPart" aria-labelledby="${index}-teil-${i}">
@@ -7293,29 +7285,17 @@ function questionGuide({id,route,index,groups,fields=false}){
 }
 function kitchenAdvice(){
  const groups=kitchenParts.map(([label,ids])=>[label,ids.map(n=>{
-  const [,title,idea,limit,...links]=kitchenQuestions[n-1];
-  return {n,anchor:'kueche-'+n,short:kitchenLabels[n-1],title,idea,limit,links,tip:kitchenTips[n]};
+  const [short,title,idea,limit,...links]=kitchenQuestions[n-1];
+  return {n,anchor:'kueche-'+n,short,title,idea,limit,links,tip:kitchenTips[n]};
  })]);
- return questionGuide({id:'foodQuestions',route:'beratung',index:'kitchenIndex',groups,fields:true});
+ return questionGuide({id:'foodQuestions',route:'beratung',index:'kitchenIndex',groups});
 }
 function setupKitchenAdvice(){
- const root=$('foodQuestions'),subject=$('foodSubject');
- const links=[...root.querySelectorAll('a[data-jump]')];
- function showFields(on){
-  subject.setAttribute('aria-pressed',String(on));
-  for(const a of links){
-   const n=Number($(a.dataset.jump).closest('article').dataset.question);
-   a.lastElementChild.textContent=on?kitchenQuestions[n-1][0]:kitchenLabels[n-1];
-  }
- }
- const snapshot=()=>({fields:subject.getAttribute('aria-pressed')==='true'});
- subject.onclick=()=>showFields(!snapshot().fields);
- root.addEventListener('click',event=>{
+ $('foodQuestions').addEventListener('click',event=>{
   const link=event.target.closest('a[data-kitchen-step]');
   if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
   window.cookExample?.(event,link);
  });
- return {snapshot,enter(state){if(state)showFields(!!state.fields)}};
 }
 
 const productData={"groups":[["Süßstoffe",[{"anchor":"frage-faq-suessstoffe","short":"Cola oder Zero?","title":"Was spare ich, wenn ich Cola durch Zero ersetze?","idea":"Eine 500-ml-Flasche Coca-Cola Original enthält <b>53 g Zucker</b>, dieselbe Menge Zero Sugar 0 g. Auf deiner Flasche steht der Wert für 100 ml? Für einen halben Liter nimm ihn mal fünf.","limit":"Das sagt wenig darüber aus, wie sich dein Gewicht langfristig entwickelt. Als Durstlöscher passen Wasser und ungesüßter Tee.","atlas":"faq-suessstoffe","detail":"Getränke mit Süßstoff","links":[["etikett/getraenke","Meine Trinkmenge vergleichen"]],"n":1},{"anchor":"frage-suessstoffe-backen","short":"Mit Süßstoff backen?","title":"Kann ich mein gesüßtes Eiweißpulver mitbacken?","idea":"Schau in die Zutatenliste. Steht dort <b>Sucralose oder E 955</b>, nimm zum Backen lieber ein ungesüßtes Pulver. Das gesüßte kannst du nach dem Abkühlen in die Quarkcreme rühren.","limit":"Das Bundesinstitut für Risikobewertung rät vorsorglich davon ab, Lebensmittel mit Sucralose stark zu erhitzen. Der Hinweis gilt speziell für diesen Süßstoff.","atlas":"suessstoffe-backen","detail":"Sucralose beim Erhitzen","links":[],"n":2},{"anchor":"frage-suessstoffe-polyole","short":"Bauchweh von Bonbons?","title":"Warum vertrage ich manche zuckerfreien Bonbons schlecht?","idea":"Schau nach <b>Sorbit oder Xylit</b>. Das sind Zuckeralkohole. Größere Mengen können Blähungen oder Durchfall auslösen. Auch der Kaugummi zwischendurch kann welche enthalten.","limit":"Probier eine kleinere Menge. Wer auf Zuckeralkohole reagiert, muss deshalb nicht automatisch alle Süßstoffe meiden.","atlas":"suessstoffe-polyole","detail":"Zuckeralkohole und Verdauung","links":[],"n":3}]],["Fleischersatz",[{"anchor":"frage-fleischersatz-einkauf","short":"Welches Hack kaufen?","title":"Wie vergleiche ich pflanzliches Hack mit Fleisch?","idea":"Vergleiche bei beiden die Werte <b>pro 100 g im gleichen Zustand</b>. Schau zuerst nach Eiweiß, Salz und gesättigten Fettsäuren. Bei trockenem Sojagranulat zählt für den Teller die zubereitete Menge.","limit":"Überleg, was dir wichtig ist. Ein Produkt kann weniger gesättigte Fettsäuren und zugleich mehr Salz enthalten. Auch die Würze in der Soße zählt mit.","atlas":"fleischersatz-einkauf","detail":"Einkauf und Etikett","links":[["etikett/vergleich-hack","Hack vergleichen"]],"n":4},{"anchor":"frage-fleischersatz-eiweiss","short":"Eiweiß im Aufschnitt?","title":"Bleibt das Eiweiß beim Wechsel zu veganem Aufschnitt gleich?","idea":"Bei <b>30 g Schinken Spicker</b> liefert die vegane Mortadella 0,66 g Eiweiß, die Feine Schinkenwurst 3,9 g. Beim Salz liegen beide mit jeweils 0,63 g gleichauf.","limit":"Isst du den veganen Aufschnitt gern, kannst du zum Beispiel einen Bohnensalat dazu essen. Andere Aufstriche und Aufschnitte haben wieder andere Werte.","atlas":"fleischersatz-eiweiss","detail":"Eiweiß beim Tausch","links":[["etikett/aufschnitt","Eigene Portion vergleichen"]],"n":5},{"anchor":"frage-fleischersatz-allergie","short":"Vegan bei Allergie?","title":"Reicht „vegan“ bei einer Milchallergie?","idea":"Nein. Lies auch bei veganem Fleischersatz die <b>Zutaten und Hinweise zu möglichen Spuren</b>. Bei der Herstellung können unbeabsichtigt kleine Mengen Milch ins Produkt gelangen.","limit":"Ein Spurenhinweis ist freiwillig. Kläre bei Unsicherheit mit dem Hersteller und deinem Allergieteam, ob das Produkt für dich geeignet ist.","atlas":"fleischersatz-allergie","detail":"Allergene im Fleischersatz","links":[["etikett/etikettAllergene","Allergene auf dem Etikett finden"]],"n":6}]],["Nahrungsergänzungsmittel",[{"anchor":"frage-wissen-praeparate","short":"Tagesziel verfehlt?","title":"Mein Tagesplan zeigt weniger als 100 %. Brauche ich Tabletten?","idea":"Ein einzelner Tag zeigt keinen Mangel. Prüfe zuerst, <b>welcher Vergleichswert</b> gemeint ist und ob zu allen Lebensmitteln Angaben vorliegen. Schau dir dann mehrere typische Tage an.","limit":"Ein Präparat braucht einen konkreten Grund. Geht es um eine besondere Lebensphase, eine Ernährungsform oder einen festgestellten Mangel? Dafür gelten unterschiedliche Empfehlungen.","atlas":"wissen-praeparate","detail":"Wann Ergänzungen sinnvoll sind","links":[["tagesplanung","Tagesplan ansehen"]],"n":7},{"anchor":"frage-praeparate-omega-3","short":"Wie viel Omega‑3?","title":"Sind 1.000 mg Fischöl auch 1.000 mg Omega-3?","idea":"Lies die Zeilen <b>EPA und DHA</b>. Eine Kapsel mit 1.000 mg Fischöl enthält im Beispiel 180 mg EPA und 120 mg DHA. Das sind zusammen 300 mg dieser beiden Omega-3-Fettsäuren.","limit":"Vergleiche Fischöl und Algenöl für die gleiche Anzahl an Kapseln oder für die jeweilige Tagesportion. Achte auch auf zugesetzte Vitamine.","atlas":"praeparate-omega-3","detail":"Fischöl und Algenöl","links":[["etikett/fischoel","Fischöl pro Kapsel ansehen"]],"n":8},{"anchor":"frage-praeparate-wechselwirkungen","short":"Mit Arzneimitteln?","title":"Kann ich ein Präparat zusammen mit meinen Medikamenten nehmen?","idea":"Fotografiere die Rückseite der Packung mit <b>Inhaltsstoffen und Tagesmenge</b>. Nimm das Foto und deine Medikamentenliste mit in die Apotheke.","limit":"Zum Beispiel können Calcium und Eisen die Aufnahme bestimmter Arzneimittel verringern. Ob ein Abstand hilft und wie lang er sein sollte, hängt vom jeweiligen Medikament ab.","atlas":"praeparate-wechselwirkungen","detail":"Wechselwirkungen","links":[],"n":9}]],["Mineralstoffe",[{"anchor":"frage-praeparate-magnesium","short":"Magnesium extra?","title":"Was heißt „400 mg“ auf einer Magnesiumtablette?","idea":"Prüfe, wie viel Magnesium du <b>am ganzen Tag zusätzlich</b> einnimmst. Eine ganze Tablette enthält im Beispiel 400 mg. Das BfR schlägt für Erwachsene höchstens 250 mg Magnesium am Tag aus Nahrungsergänzungsmitteln vor.","limit":"Magnesium aus normalen Lebensmitteln zählt dabei nicht mit. Hohe Zusatzmengen können Durchfall auslösen. Bei eingeschränkter Nierenfunktion die Einnahme vorher ärztlich klären.","atlas":"praeparate-magnesium","detail":"Magnesium ergänzen","links":[["etikett/magnesium-depot","Magnesium je Tablette prüfen"]],"n":10},{"anchor":"frage-wissen-iron","short":"Eisen bei Müdigkeit?","title":"Ich bin oft müde. Soll ich Eisen nehmen?","idea":"Müdigkeit hat viele mögliche Ursachen. Lass anhaltende Beschwerden ärztlich abklären, bevor du Eisen einnimmst. Ein niedriger Wert im Essensplan allein belegt keinen Eisenmangel.","limit":"Für den Alltag passt zum Beispiel Paprika zum Linsensalat. Ihr Vitamin C hilft, pflanzliches Eisen aufzunehmen. Einen festgestellten Mangel solltest du gezielt behandeln lassen.","atlas":"wissen-iron","detail":"Eisen und Versorgung","links":[["beratung/kueche-7","Eisen in der Küche kombinieren"]],"n":11},{"anchor":"frage-faq-calcium","short":"Calcium im Drink?","title":"Wie viel Calcium steckt in meinem Pflanzendrink?","idea":"Such in der Tabelle nach <b>Calcium je 100 ml</b>. Bei 120 mg im Beispiel liefert ein Glas mit 250 ml insgesamt 300 mg. Auch angereicherte Lebensmittel zählen zur Versorgung.","limit":"Fehlt die Angabe, bleibt die Menge offen. Prüfe weitere Quellen wie calciumreiches Mineralwasser und kläre bei Bedarf, ob eine Ergänzung sinnvoll ist.","atlas":"faq-calcium","detail":"Calciumquellen","links":[["etikett/etikettLesen","Sojadrink auf dem Etikett ansehen"]],"n":12}]],["Vitamine",[{"anchor":"frage-praeparate-mengen","short":"Vitamin B6 doppelt?","title":"Wie erkenne ich, ob ich Vitamin B6 doppelt nehme?","idea":"Schau auch bei Fischöl und Magnesium ins Kleingedruckte. <b>Zwei Fischölkapseln</b> liefern im Beispiel 6 mg Vitamin B6, eine Magnesiumtablette weitere 5 mg. Das ergibt 11 mg allein aus den Präparaten.","limit":"Die europäische Lebensmittelbehörde EFSA nennt für Erwachsene 12 mg am Tag als langfristige Obergrenze. Hier zählt auch das Vitamin B6 im Essen mit. Du musst diese Menge nicht erreichen.","atlas":"praeparate-mengen","detail":"Mengen und Obergrenzen","links":[["etikett/b6-doppelt","Beide Packungen zusammenrechnen"]],"n":13},{"anchor":"frage-faq-b12","short":"B12 bei veganer Ernährung?","title":"Genügt ein Pflanzendrink mit B12 bei veganer Ernährung?","idea":"Bei veganer Ernährung empfiehlt die DGE ein <b>Vitamin-B12-Präparat</b>. Verlass dich dafür auch bei einem angereicherten Drink nicht allein auf das Glas zum Frühstück.","limit":"Lass deine Versorgung regelmäßig ärztlich prüfen und besprich, welche Menge und Einnahmehäufigkeit zu dir passen.","atlas":"faq-b12","detail":"Vitamin B12 bei veganer Ernährung","links":[],"n":14},{"anchor":"frage-praeparate-vitamin-d","short":"Vitamin D umrechnen?","title":"Wie vergleiche ich Vitamin D in Tropfen und Kapseln?","idea":"Achte darauf, ob der Wert für einen Tropfen oder für mehrere gilt. <b>1.000 I.E. entsprechen 25 µg</b> Vitamin D. Teile die Zahl der Internationalen Einheiten durch 40, um Mikrogramm zu erhalten.","limit":"Das Beispiel zeigt die Umrechnung. Ob du Vitamin D ergänzen solltest, hängt unter anderem davon ab, wie viel deine Haut in der Sonne bilden kann.","atlas":"praeparate-vitamin-d","detail":"Vitamin D ergänzen","links":[["etikett/vitamin-d","Vitamin D in beiden Einheiten ansehen"]],"n":15}]]],"labels":[["Coca-Cola Original Taste","https://www.coca-cola.com/de/de/brands/brand-coca-cola"],["Coca-Cola Zero Sugar","https://www.coca-cola.com/de/de/brands/coca-cola-zero-sugar"],["Rügenwalder Mühle · Veganer Schinken Spicker Mortadella","https://www.ruegenwalder.de/de/produkte/vegane-produkte/veganer-wurstaufschnitt/veganer-schinken-spicker/mortadella"],["Rügenwalder Mühle · Schinken Spicker Feine Schinkenwurst","https://www.ruegenwalder.de/de/produkte/fleischprodukte/wurstaufschnitt/schinken-spicker/feine-schinkenwurst"],["Alpro Sojadrink Original","https://www.alpro.com/de-de/products/drinks/soya-original-1l"],["Doppelherz aktiv · Seefischöl Omega-3 1000 mg mit Folsäure und B-Vitaminen","https://www.doppelherz.de/produkte/doppelherz-aktiv-seefischoel-omega-3-1000-mg"],["Doppelherz system · Magnesium 400 Depot","https://www.doppelherz.de/produkte/doppelherz-system-magnesium-400-depot"]]};
@@ -7324,7 +7304,7 @@ function productAdvice(){
 }
 
 pageFx('beratung','Küchenfragen','Kleinere Portionen, weniger Salz oder günstiger kochen? Probier die Beispiele direkt im Rezept aus.',kitchenAdvice(),'dge fatQuality diabetes hypo obesity exercise liver vegan salt',['kochbuch','Rezepte entdecken']);
-const kitchenAdvicePage=setupKitchenAdvice();
+setupKitchenAdvice();
 pageFx('produktfragen','Produktfragen','Was steckt in Zero-Getränken, Fleischersatz und Nahrungsergänzungsmitteln? Beispiele für Erwachsene zum Vergleichen und Nachrechnen.',productAdvice(),'productSweet productBake productPolyol productMeat productTraces productSupplements productMedication productMg productRenal productIron kitchenIron productB6 vegan productD',['etikett','Etikett prüfen']);
 pageFx('autor',`<svg aria-hidden="true" focusable="false" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g><path d="M18 29C9 10 23 7 32 12C41 7 55 10 46 29Q32 37 18 29" fill="#B54E70"/><path d="M30 11Q26 6 17 8L26 13L23 19L32 15L41 19L38 13L47 8Q39 7 34 10L38 3L33 2Z" fill="#2F795F"/></g><path fill="#213F59" d="M2 36Q18 36 32 44Q46 36 62 36V55Q45 54 32 61Q19 54 2 55Z"/><path fill="#58A47F" d="M6 31Q19 31 30.5 39V54Q20 48 6 48Z"/><path fill="#376B95" d="M58 31Q45 31 33.5 39V54Q44 48 58 48Z"/><path d="M6 31Q20 32 30.5 39V54Q19 48 6 48M58 31Q44 32 33.5 39V54Q45 48 58 48" stroke="white" stroke-width="2.2"/></g></svg>Über Foodie`,'Wie kann ich mich gesund ernähren, die Umwelt schonen und dabei mit Genuss kochen? Aus dieser Frage ist Foodie entstanden.',`
 <div class="aboutStory">
@@ -7448,7 +7428,6 @@ $('fxQuery').oninput=()=>{
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
- if(id==='beratung')kitchenAdvicePage.enter(window.foodReturn?.questions);
  if(id==='einstieg'){
   showPath(part==='wissen');
   if(part==='folgen')$('impactDish').value=homeChoice;
@@ -9601,8 +9580,7 @@ function markSection(){
   }
  }
 }
-// Ein Sprung aus den Küchenfragen bleibt im Tab. Weder die gewählte Frage
-// noch ein Fachgebiet wird Bestandteil der Rezeptadresse.
+// Die gewählte Küchenfrage bleibt im Tab und erscheint nicht in der Rezeptadresse.
 window.cookExample=(event,link)=>{
  const url=new URL(link.href),part=hashOf(url).split('/')[1],r=recipeById(part);
  const key=link.dataset.kitchenStep;
@@ -14568,7 +14546,6 @@ window.foodReading=hash=>{
  const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
  if(!root)return state;
  if(id==='kochbuch')state.book=window.cookReading();
- if(id==='beratung')state.questions=kitchenAdvicePage.snapshot();
  state.details=[...root.querySelectorAll('details')].map(e=>e.open);
  state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
  state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);

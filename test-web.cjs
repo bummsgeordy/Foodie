@@ -314,6 +314,8 @@ function checkGuide(doc,id,indexId,count){
  assert.equal(panel.querySelector('details,summary'),null);
  assert.equal(cards.length,count);
  assert.equal(jumps.length,count);
+ assert.equal(index.querySelector('button,select,[role=button]'),null);
+ for(const jump of jumps)assert.match(jump.textContent.trim(),/\?$/);
  assert.equal(new Set(jumps.map(a=>a.dataset.jump)).size,count);
  for(const card of cards){
   const title=card.querySelector('h3[id]');
@@ -347,14 +349,7 @@ function checkGuide(doc,id,indexId,count){
  assert.equal(by('beratung').querySelector('h1').textContent,'Küchenfragen');
  assert.equal(by('foodQuestions').querySelectorAll('.kitchenTip').length,5);
  assert.equal(one('#fxHandout,#fxTalk,#fxPrint,.adviceTabs'),null);
- assert.equal(one('button#foodSubject').getAttribute('aria-pressed'),'false');
  assert.equal(doc.querySelector('meta[name=referrer]').content,'no-referrer');
- for(const pressed of ['true','false']){
-  click('#foodSubject');
-  assert.equal(by('foodSubject').getAttribute('aria-pressed'),pressed);
-  checkGuide(doc,'beratung','kitchenIndex',12);
-  assert.equal(visit.location.href,root+paths.beratung);
- }
  for(const q of questions)for(const a of q.querySelectorAll('a'))assert(urls.includes(a.href.split('#')[0]),a.href);
  const originals=JSON.stringify(visit.cookPlanGroups(true));
  questions[1].querySelector('a').click();

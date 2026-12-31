@@ -187,7 +187,6 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
-  if(id==='beratung')copy.querySelectorAll('#foodSubject').forEach(n=>n.remove());
   // Der Tausch einzelner Zutaten benötigt die App. Eigene Rezeptseiten bleiben verlinkt.
   copy.querySelectorAll('.kbOther[data-swap]').forEach(n=>n.remove());
   if(id==='tagesplanung'){

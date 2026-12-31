@@ -741,8 +741,7 @@ function markSection(){
   }
  }
 }
-// Ein Sprung aus den Küchenfragen bleibt im Tab. Weder die gewählte Frage
-// noch ein Fachgebiet wird Bestandteil der Rezeptadresse.
+// Die gewählte Küchenfrage bleibt im Tab und erscheint nicht in der Rezeptadresse.
 window.cookExample=(event,link)=>{
  const url=new URL(link.href),part=hashOf(url).split('/')[1],r=recipeById(part);
  const key=link.dataset.kitchenStep;

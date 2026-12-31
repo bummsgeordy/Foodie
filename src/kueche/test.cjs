@@ -465,7 +465,7 @@ await tap('#kb-exit');
  await desktop.keyboard.press('Enter');
  await desktop.locator('#kb-sheet').waitFor();
  assert(!await preview.isVisible());
- // Die Fachgebiete ändern nur die Sprungliste. Jede Antwort bleibt lesbar.
+ // Die Übersicht führt ausschließlich über Kurzfragen zu den Antworten.
  for(const [id,count] of [['beratung',12],['produktfragen',15]]){
   await desktop.goto(new URL(require('../../wege.json')[id],root).href);
   const guide=desktop.locator('#'+id+' .questionGuide');
@@ -476,20 +476,13 @@ await tap('#kb-exit');
   assert.equal(await jumps.count(),count);
   await desktop.addStyleTag({content:'html{font-size:200% !important}'});
   await desktop.evaluate(()=>document.fonts.ready);
-  for(const mode of id==='beratung'?['Fragen','Fachgebiete']:['Fragen']){
-   if(mode==='Fachgebiete'){
-    const labels=await jumps.allInnerTexts();
-    await guide.locator('#foodSubject').click();
-    assert.notDeepEqual(await jumps.allInnerTexts(),labels);
-    assert.equal(await jumps.count(),count);
-    assert.equal(await answers.count(),count);
-   }
-   for(const width of [320,375,390,768,1024]){
-    await desktop.setViewportSize({width,height:840});
-    const clipped=await guide.locator(':is(a,button,h2,h3,h4,p)').evaluateAll(els=>
-     els.filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3).map(el=>el.textContent));
-    assert.deepEqual(clipped,[],id+' · '+mode+' mit doppelter Schrift bei '+width+' px');
-   }
+  assert.equal(await guide.locator('.questionIndex button,.questionIndex select').count(),0);
+  for(const label of await jumps.allInnerTexts())assert.match(label.trim(),/\?$/);
+  for(const width of [320,375,390,768,1024]){
+   await desktop.setViewportSize({width,height:840});
+   const clipped=await guide.locator(':is(a,button,h2,h3,h4,p)').evaluateAll(els=>
+    els.filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3).map(el=>el.textContent));
+   assert.deepEqual(clipped,[],id+' mit doppelter Schrift bei '+width+' px');
   }
  }
  await desktop.close();

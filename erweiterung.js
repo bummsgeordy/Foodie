@@ -991,7 +991,7 @@ pageFx('onehealth','Was verbindet unseren Teller mit One Health?','„One Health
 ])+`<h2>Ein gemeinsames Risiko</h2><p>Werden Antibiotika zu häufig oder falsch eingesetzt, können sich resistente Bakterien leichter durchsetzen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehören deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health amr cows wbae ifeu mri',['gesellschaft','Eine Lieferkette ansehen']);
 /* Küchenfragen */
 pageFx('beratung','Küchenfragen','Kleinere Portionen, weniger Salz oder günstiger kochen? Probier die Beispiele direkt im Rezept aus.',kitchenAdvice(),'dge fatQuality diabetes hypo obesity exercise liver vegan salt',['kochbuch','Rezepte entdecken']);
-const kitchenAdvicePage=setupKitchenAdvice();
+setupKitchenAdvice();
 pageFx('produktfragen','Produktfragen','Was steckt in Zero-Getränken, Fleischersatz und Nahrungsergänzungsmitteln? Beispiele für Erwachsene zum Vergleichen und Nachrechnen.',productAdvice(),'productSweet productBake productPolyol productMeat productTraces productSupplements productMedication productMg productRenal productIron kitchenIron productB6 vegan productD',['etikett','Etikett prüfen']);
 pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, die Umwelt schonen und dabei mit Genuss kochen? Aus dieser Frage ist Foodie entstanden.',`
 <div class="aboutStory">
@@ -1115,7 +1115,6 @@ $('fxQuery').oninput=()=>{
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
- if(id==='beratung')kitchenAdvicePage.enter(window.foodReturn?.questions);
  if(id==='einstieg'){
   showPath(part==='wissen');
   if(part==='folgen')$('impactDish').value=homeChoice;

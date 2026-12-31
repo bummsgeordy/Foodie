@@ -1537,16 +1537,14 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 .questionGuide{container:fragen / inline-size}
 .questionGuide .questionIndex{display:block}
 .questionGuide .questionIndex a{white-space:normal;hyphens:manual;text-wrap:pretty}
-.questionGuide .questionIndex:has([aria-pressed=true]) a{hyphens:auto}
 .questionGuide,.questionGuide *{min-width:0}
 :is(#beratung,#produktfragen) :is(.fxSources,.questionGuide){overflow-wrap:anywhere;hyphens:auto}
 :is(#beratung,#produktfragen) .fxSources a{max-width:100%}
 .questionGuide :is(h2,h3,h4){scroll-margin-top:8rem}
-.questionGuide .questionBar{display:flex;align-items:center;justify-content:space-between;gap:.2rem .8rem;flex-wrap:wrap;margin:.65rem 0 .45rem}
-.questionGuide .questionBar h2{margin:0;font-size:1.13rem}
+.questionGuide .questionIndex h2{margin:.65rem 0 .45rem;font-size:1.13rem}
 .questionGuide .questionList,.questionGuide .kitchenPart>div{display:grid;grid-template-columns:minmax(0,1fr)}
 .questionGuide .questionList{gap:.35rem .5rem}
-.questionGuide .questionList a,#foodSubject,.questionGuide .questionLinks a{
+.questionGuide .questionList a,.questionGuide .questionLinks a{
  display:flex;align-items:center;gap:.45rem;min-height:44px;
  border:1px solid #b1ccc4;border-radius:.55rem;color:#095747;background:white;
  font:inherit;font-weight:650;font-size:.94rem;line-height:1.29;padding:.4rem .65rem;
@@ -1557,10 +1555,8 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 .questionGuide .questionLinks a{justify-content:space-between}
 .questionGuide .questionLinks a.atlasLink{border:0;border-radius:0;color:#265f89;padding-inline:0;text-decoration:underline;text-underline-offset:.2em}
 .questionGuide a span[aria-hidden]{flex-shrink:0}
-.questionGuide a:hover,#foodSubject:hover{text-decoration:underline;text-underline-offset:.2em}
+.questionGuide a:hover{text-decoration:underline;text-underline-offset:.2em}
 .questionGuide .questionList a:hover{background:#def0e7}
-#foodSubject{font-size:.87rem;cursor:pointer}
-#foodSubject[aria-pressed=true]{color:white;background:#0d5d4c;border-color:#0d5d4c}
 .questionGuide .kitchenPart{margin:0;padding:0}
 .questionGuide .kitchenPart>h2{font-size:1.3rem;margin:1.35rem 0 .6rem}
 .questionGuide .kitchenPart>div{gap:.4rem 1.45rem}
