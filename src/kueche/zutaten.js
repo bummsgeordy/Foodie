@@ -34,10 +34,11 @@ const ingredientQty=part=>displayQty([part.id,part.amount]);
 const ingredientChecked=part=>session.checked.get(part.key)===ingredientQty(part);
 function ingredientRow(parts){
  const {id,name}=parts[0];
- const total=displayQty([id,parts.reduce((sum,p)=>sum+p.amount,0)]);
+ const amount=parts.reduce((sum,p)=>sum+p.amount,0),total=displayQty([id,amount]);
+ const cost=session.shopping?`<small class="kbLineCost">${safe(label(contribution([id,amount*serves],'price'),'price'))}${overrides[id]!=null?' · eigener Rezeptpreis':''}</small>`:'';
  const split=parts.length<2?'':`<small><strong data-left hidden></strong>${parts.map(p=>ingredientQty(p)+' · '+safe(p.title)).join('<br>')}</small>`;
  return `<li><label><input type="checkbox" data-food="${id}" value="${total}">
-   <span>${safe(name)}</span> <b>${total}</b>${split}</label></li>`;
+   <span>${safe(name)}</span> <b>${total}</b>${split}${cost}</label></li>`;
 }
 const partLookup=new WeakMap();
 function drawIngredients(){
@@ -50,9 +51,18 @@ function drawIngredients(){
  }
  for(const key of session.checked.keys())if(!valid.has(key))session.checked.delete(key);
  $('ingredientsTitle').textContent='Zutaten für '+portions();
- $('ingredientHint').textContent=shopping?'Jede Zutat steht hier mit ihrer Gesamtmenge. Hake ab, was du schon hast.':
+ $('ingredientHint').textContent=shopping?'Hake ab, was du schon hast. Die Preise beziehen sich auf die verwendete Menge. Ganze Packungen können mehr kosten.':
   'Hake die Mengen für jeden Teil des Rezepts ab. Die Einkaufsliste zählt gleiche Zutaten zusammen.';
  for(const b of $('ingredientMode').children)b.setAttribute('aria-pressed',String(shopping===(b.dataset.ingredients==='shopping')));
+ const bill=$('shoppingBill');
+ bill.hidden=!shopping;
+ if(shopping){
+  const costs=current('price');
+  bill.innerHTML=costs.incomplete?'<strong>Gesamtpreis offen</strong> '+safe(explainGaps(costs)):
+   `<span>Für ${portions()} <b>${safe(label(costs.value*serves,'price'))}</b></span><span>Je Portion <b>${safe(costs.display)}</b></span>`;
+  bill.innerHTML+='<button type="button" class="link" aria-haspopup="dialog">Preise anpassen</button>';
+  bill.querySelector('button').onclick=()=>editAmounts(null,true);
+ }
  const rows=[];
  function render(parts){rows.push(parts);return ingredientRow(parts)}
  root.innerHTML=shopping?`<ul class="kbTotals">${[...byFood.values()].map(render).join('')}</ul>`:

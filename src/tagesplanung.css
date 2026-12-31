@@ -130,14 +130,14 @@
 #planPreviewOwn:not(:empty){font-weight:600;color:var(--ink);margin-top:10px}
 #planSafety{border-left:3px solid var(--food-limit-bar);padding-left:12px}
 #planRows .planComponents{margin-top:3px}
-#planRows .planContribution{margin-top:3px;font-variant-numeric:tabular-nums}
+#planRows .planContribution{margin-top:3px;font-variant-numeric:tabular-nums;text-wrap:pretty}
 #planRows .planControls .planEdit{padding-left:0}
 #planRows li:focus{outline-offset:3px}
 @media(max-width:550px){
- .planLine label{grid-template-columns:6.3rem 1fr;gap:2px 6px}
+ .planLine label{flex:1 0 min(100%,8.3rem);grid-template-columns:minmax(0,6.3rem) auto;gap:2px 6px}
  .planLine label span:first-child{grid-column:1/-1}
- .planLine{align-items:flex-end}
- .planLine button{margin-bottom:4px}
+ .planLine{align-items:flex-end;flex-wrap:wrap}
+ .planLine button{margin:0 0 4px auto}
 }
 
 #tagesplanung .planGrid{--line:#d6e2df;overflow-wrap:anywhere}

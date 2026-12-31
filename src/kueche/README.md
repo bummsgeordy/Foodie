@@ -1,6 +1,6 @@
 # Kochbuch
 
-- Der [Zeitplan mit Zutaten und Pfeilen](zeitfenster.md) zeigt beim Öffnen die Energie je Portion. Beim Zurückblättern im Browser wird die zuvor gewählte Kennzahl wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ umfasst den gesamten Schritt einschließlich Wartezeit. Die Karten zeigen Anweisungen und Zutaten, soweit der Platz reicht. Die vollständige Anleitung ist in der Karte aufrufbar und zusätzlich als „Klassische Rezeptanweisung“ unter der Bilanz sichtbar.
+- Der [Zeitplan mit Zutaten und Pfeilen](zeitfenster.md) zeigt beim Öffnen die Energie je Portion. Die Bilanz startet daneben oder darunter mit allen acht Nährwerten. Ein Tipp auf „Nährwerte“ öffnet den Einzelwert und ein weiterer wieder alle Werte. Beim Zurückblättern im Browser wird die zuvor gewählte Kennzahl wiederhergestellt. „Start nach“ zählt ab Beginn der Zubereitung. „Dauer“ umfasst den gesamten Schritt einschließlich Wartezeit. Die Karten zeigen Anweisungen und Zutaten, soweit der Platz reicht. Die vollständige Anleitung ist in der Karte aufrufbar und zusätzlich als „Klassische Rezeptanweisung“ unter der Bilanz sichtbar.
 - [Klima einordnen](klimavergleich.md) vergleicht ausgewählte Portionen mit einheitlichen Systemgrenzen. Fehlende Beiträge bleiben offen.
 
 Unter „Ausprobieren“ stehen Rezepte und Tagesplan nebeneinander. Das Kochbuch zeigt 25 Gerichte mit 35 direkt verlinkbaren Grundrezepten. Alle Gerichte einschließlich der [Zucchinicremesuppe](zucchini.json) sind auch über „Umsetzung im Alltag“ und die Sitemap erreichbar. Jeder Ablauf bietet eine oder mehrere Varianten.
@@ -13,6 +13,14 @@ Die Alternative aus dem Vergleich erscheint einmal vor den Filtern, sofern sie z
 - Die Standardsortierung gruppiert jedes Gericht einmal nach der ersten Mahlzeit in `type`. Der Filter findet auch weitere passende Mahlzeiten. Bei expliziter Sortierung gilt die Reihenfolge für die ganze Liste.
 - Suche und Filter greifen vor der Gruppierung. Der erste passende Treffer nach Sortierung liefert Bild und Werte der Karte. Die weiteren passenden Varianten bleiben direkte Links. Auch die Leseansicht und die strukturierten Daten enthalten alle 35 Adressen.
 - [Eiweißbilder](eiweissbilder.json) verknüpfen die Zutaten-ID eines Tauschs innerhalb eines Rezepts mit dessen Bildbeschreibung. `variante-ID.webp` (1080 × 810) im jeweiligen Ordner ablegen. Die Schnellauswahl und der Vergleich verwenden dieselbe Logik in [varianten.js](varianten.js). Laufende Timer vor dem Zurücksetzen bestätigen lassen.
+
+## Kochen, ändern und zurückkehren
+
+- [Berechnung](rechnung.cjs) wird über `build.cjs` eingebunden. Mit `node src/kueche/rechnung-test.cjs` lässt sie sich unabhängig von den HTML-Seiten prüfen. Das Kochbuch rechnet mit ungerundeten Zutatenmengen je Portion. Die Zutatenliste und der Einkauf multiplizieren mit der Zahl der gekochten Portionen.
+- [Küchenideen](kuechenwege.js) ergänzen die verfügbaren Varianten dort, wo die Zutaten und ihr Zustand passen. Erst die Bestätigung übernimmt die Änderung. Pro Rezept gibt es im Tab einen Schritt zurück. Eine geänderte Zubereitung darf laufende Timer nur nach Bestätigung zurücksetzen. Das Rückgängigmachen startet keine alten Timer.
+- Der Einkauf listet Preisanteile der zusammengefassten Zutaten. Ein leerer Rezeptpreis verwendet wieder den Grundpreis. Null ist eine gültige Eingabe. Eigene Mengen und Rezeptpreise gehen mit in die Planzeile und bleiben von der gespeicherten Bedarfskopie getrennt.
+- Die [Küchenfragen](fragen.js) stehen unter „Wissen → Fragen aus dem Alltag“. Beim Einstieg sind alle zwölf Antworten und die zugehörigen Anschlussfragen direkt lesbar. Bereits angepasste Rezepte werden für eine Vorführung mit Grundmengen separat geöffnet. Die Auswahl des Fachgebiets bleibt freiwillig. Öffentliche Links dürfen keine persönlichen Angaben oder privaten Schlüssel für Rezeptkopien enthalten.
+- Die [Methodik](../../METHODIK.md) erklärt die Bezugsgrößen und Rechengrenzen. Mengen für die Bedienung und fachliche Hinweise in [Quellen](../../QUELLEN.md) bei Änderungen von Zutaten, Produkten und Zubereitungen erneut prüfen.
 
 ## Tagesbilanz
 

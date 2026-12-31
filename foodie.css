@@ -265,8 +265,20 @@ main{padding-top:22px}
  min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;-webkit-hyphens:auto;hyphens:auto
 }
 .flow th .nameBtn{display:block;width:100%}
-@media(max-width:720px){#atlas .food{width:142px;gap:5px}#atlas .thumb{width:27px;height:27px;padding:2px}}
-@media(max-width:360px){#atlas .food{width:124px}#atlas .thumb{display:none}}
+/* Neben der feststehenden Lebensmittelspalte muss auch auf schmalen
+   Geräten mindestens eine ganze Sortierfläche sichtbar sein. */
+@media(max-width:720px){
+ #atlas{--atlas-name:142px}
+ #atlas .food{width:var(--atlas-name);gap:5px}
+ #atlas .thumb{width:27px;height:27px;padding:2px}
+ #atlasValues{container-type:inline-size}
+ #atlasValues #head button[data-sort]{white-space:normal;width:max-content;max-width:calc(100vw - var(--atlas-name) - 65px);max-width:calc(100cqi - var(--atlas-name) - 29px)}
+ #atlasValues #head th:first-child button[data-sort]{max-width:var(--atlas-name)}
+ #atlasValues #head button[data-sort]>span{min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+ #atlasValues #head button[data-sort] small{white-space:normal}
+ #atlasValues #head button[data-sort] svg{flex-shrink:0}
+}
+@media(max-width:360px){#atlas{--atlas-name:124px}#atlas .thumb{display:none}}
 .priceIntro,.priceFilter,.priceLine{display:grid;align-items:start;gap:14px 28px}
 .priceIntro{grid-template-columns:1.3fr 1fr;margin:18px 0}
 #preise :is(h2,p){margin:0 0 .65em}
@@ -434,9 +446,9 @@ main{padding-top:22px}
  .pfTable thead tr th:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
  .pfTable thead tr th:first-child button{display:flex;align-items:center;justify-content:space-between}
  .pfTable thead tr th:first-child .pfShort::before{content:"Sortieren nach "}
- .pfTable tbody th{grid-column:1/-1;display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:5px}
- .pfTable tbody th small{font-size:.79rem;min-width:max-content;margin:0}
- .pfTable tbody .nameBtn{min-height:28px;display:inline-block}
+ .pfTable tbody th{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;margin-bottom:5px}
+ .pfTable tbody th small{font-size:.79rem;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere}
+ .pfTable tbody .nameBtn{min-height:36px;min-width:0;max-width:100%;display:inline-block;flex:1 1 11rem}
  .pfTable .pfLong{display:none}.pfTable .pfShort{display:inline}
  .pfTable thead button{font-size:clamp(.72rem,2.38vw,.88rem);white-space:normal;line-height:1.23}
  .pfTable thead button b{font-size:.78rem}
@@ -1232,7 +1244,6 @@ body:has(#siteSheet[open]){overflow:hidden}
 .fxTable{width:100%;min-width:610px;line-height:1.3;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .fxTable th,.fxTable td{padding:12px 8px;text-align:right;white-space:normal;position:static}
 .fxTable th:first-child{text-align:left;max-width:240px}
-.fxWrite{height:62px;border-bottom:1px solid #aeb9af;margin-bottom:20px}
 .fxSources{margin:34px 0 10px;padding-block:20px;border-top:1px solid #cbd9cc;color:#526960;font-size:.9rem}
 .fxSources h2{font-size:1.1rem;margin:0}
 .fxSources a{display:inline-block;margin:6px 18px 4px 0;font-weight:510}
@@ -1257,16 +1268,6 @@ body:has(#siteSheet[open]){overflow:hidden}
 #pageLinks{gap:0 12px}
 #pageLinks a{font-size:.81rem;min-height:32px}
 }
-@media print{
-.fxPaper #contentStart>section:not(#beratung),.fxPaper #beratung>:not(#fxHandout),.fxPaper footer,.fxPaper #notice{display:none!important}
-.fxPaper #fxHandout{display:block}
-.fxPaper .fxCard{font-size:13pt;border:none}
-.fxPaper .fxCard h2{font-size:24pt}
-.fxPaper .fxWrite{height:26mm}
-.fxPaper a[href]::after{content:none}
-}
-
-
 .fxPage input[type=checkbox]{display:inline-block;margin:0 6px 0 0;min-height:0}
 .fxCheck label{display:flex;align-items:center}
 #wdChecks label.fxOftenWd{grid-template-columns:1fr 64px;align-items:center}
@@ -1529,6 +1530,63 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 #foodieReading #main h1{font-family:inherit}
 #foodieReading #profiles{display:flex;flex-wrap:wrap;gap:6px}
 #foodieReading #profiles span{background:#f2f6f5;color:#334741;border-radius:4px;padding:4px 8px}
+
+#res-vergleich :is(.qaQuantityNote,#qaInputHelp):not([hidden]){display:block;border-left:3px solid #527d72;padding-inline-start:.6rem;margin-block:.6rem}
+
+/* Küchenfragen. Antworten sind offen, die Fachauswahl ist optional. */
+#foodQuestions{container:fragen / inline-size}
+#foodQuestions,#foodQuestions *{min-width:0}
+#foodQuestions .kitchenQuestion a span[aria-hidden]{flex-shrink:0}
+#foodQuestions [hidden]{display:none!important}
+#kitchenIndex,#foodSubject>div,.kitchenQuestion>div,.kitchenTip>div{display:flex;flex-wrap:wrap;gap:.45rem}
+#kitchenIndex{margin:.65rem 0 .25rem}
+#foodQuestions button,#foodQuestions .kitchenQuestion a{
+ display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;
+ background:#fff;border:1px solid #b1ccc4;border-radius:.6rem;color:#095747;
+ font:inherit;font-weight:650;line-height:1.32;padding:.45rem .7rem;
+ overflow-wrap:anywhere;hyphens:auto;text-align:left;text-decoration:none
+}
+#foodQuestions button:hover,#foodQuestions .kitchenQuestion a:hover{text-decoration:underline}
+#foodQuestions [aria-pressed=true]{color:white;background:#0d5d4c;border-color:#0d5d4c}
+#foodSubject{margin:0 0 .35rem}
+#foodSubject>div{padding:.25rem 0 .8rem}
+#foodSubject button{font-size:.92rem}
+#foodSubject summary,#foodQuestions .kitchenQuestion summary{min-height:48px;line-height:1.36;padding:.75rem 1.65rem .75rem 0;cursor:pointer;color:#143b36;font-weight:680;hyphens:auto}
+#foodSubject summary{font-size:.92rem;color:#0d5d4c}
+#foodQuestions .kitchenPart{margin:0;padding:0}
+#foodQuestions .kitchenPart>h2{font-size:1.25rem;margin:1rem 0 .5rem}
+#foodQuestions .kitchenPart>div{display:grid;align-items:start;gap:.95rem 1.25rem}
+#foodQuestions .kitchenQuestion{border:0;border-top:2px solid #519983;border-radius:0;margin:0;padding:0;background:transparent}
+#foodQuestions .kitchenQuestion summary{font-size:1.08rem;color:#095747}
+#foodQuestions .kitchenQuestion p{margin:0 0 .65rem;line-height:1.48}
+#beratung :is(.fxSources,.kitchenQuestion){overflow-wrap:anywhere;hyphens:auto}
+#beratung .fxSources a{max-width:100%}
+#foodQuestions .kitchenLimit{border-left:3px solid #67978b;padding-left:.72rem;font-size:.94rem}
+#foodQuestions .kitchenQuestion a{font-size:.94rem}
+#foodQuestions .kitchenTip{margin:.65rem 0 0;padding:.72rem .85rem;background:#edf5f1;border-radius:.55rem;font-size:.95rem}
+#foodQuestions .kitchenTip h3{margin:0 0 .4rem;font-size:1rem}
+#foodQuestions .kitchenTip a{background:transparent;padding:.1rem 0;min-height:40px;border:0;text-decoration:underline;text-underline-offset:.2em}
+#foodQuestions :focus-visible{outline:3px solid #99451e;outline-offset:3px}
+@media(min-width:940px){
+ #foodQuestions .kitchenPart>div:has(> :not([hidden]) ~ :not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #foodQuestions:has(#kitchenIndex[hidden]){max-width:48rem}
+}
+@media(max-width:570px){
+ #kitchenIndex{gap:.35rem}
+ #foodQuestions #kitchenIndex button{flex:1;padding:.35rem;font-size:.85rem;gap:.16rem;line-height:1.2}
+ #kitchenIndex .kitchenLong{display:none}
+ #foodQuestions #kitchenIndex button:last-child{flex-grow:1.16}
+ #foodQuestions .kitchenQuestion a{width:100%}
+}
+@media(max-width:365px){
+ #foodQuestions #kitchenIndex button{justify-content:center;text-align:center;padding-inline:.1rem}
+ #kitchenIndex [aria-hidden=true]{display:none}
+}
+/* Mit vergrößerter Schrift bekommen die drei Sprungziele eine eigene Zeile. */
+@container fragen (max-width:17.5rem){
+ #foodQuestions #kitchenIndex button{flex-basis:100%}
+ #foodQuestions .kitchenLong{display:inline}
+}
 /* Vergleich mit einer gemeinsamen Wertachse. Desktop und Mobil ohne Seitwärtsscrollen. */
 #frExplorer{container-type:inline-size;min-width:0;color:#16382e}
 #frExplorer p{margin:.48rem 0;max-width:none;line-height:1.45}
@@ -1773,7 +1831,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #abnehmen .wdSum .eyebrow{color:#24443e;font-size:15px;text-transform:none;letter-spacing:normal}
 .hasGuide #abnehmen .wdInner{max-width:none;margin:0;padding:14px 0}
 .hasGuide #abnehmen .wdMode button{font-size:16px;min-height:44px}
-.hasGuide #abnehmen :is(select,input[type=number]),.hasGuide #beratung select{font-size:16px;border:1px solid #becbd4;background-color:white;color:#243340;min-height:44px;max-width:100%}
+.hasGuide #abnehmen :is(select,input[type=number]){font-size:16px;border:1px solid #becbd4;background-color:white;color:#243340;min-height:44px;max-width:100%}
 #wdChecks label{font-size:16px;min-height:48px}
 .hasGuide #abnehmen #wdChecks small,.hasGuide #abnehmen :is(.wdBudget,.wdCaution,.wdHead) {font-size:14px}
 .weekIntro div,.healthLinks{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:15px 0}
@@ -2134,7 +2192,7 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart #pfDelta>p{margin:9px 0}
 #contentStart #pfDelta .pfChanges>*{min-width:0;flex:1 1 105px;overflow-wrap:anywhere}
 #contentStart #pfDelta .pfChanges b{color:var(--food-ink);font-size:1rem}
-#contentStart .profilePanel .readBar{padding-inline:14px}
+#contentStart .profilePanel .readBar{padding-inline:14px;flex-wrap:wrap;overflow-wrap:anywhere}
 #contentStart .isBrief th:first-child{width:42%}
 #contentStart .isBrief thead th{background:var(--food-pale)}
 #contentStart .isBrief thead th button{color:var(--food-ink)}
@@ -2402,9 +2460,8 @@ body #contentStart #autor .aboutFeedback p{margin-bottom:0}
 #kitchen h3{margin:19px 0 7px;font-size:1.05rem}
 #kitchen small{font-size:.87rem;font-weight:450;color:var(--muted)}
 
-#kitchen .titlebar,#kitchen .counter,#kitchen .graphHead,#kitchen #kb-edit,#kitchen #kb-try,#kitchen #kb-allFacts button,#kitchen .actions,#kitchen .sheetbar,#kitchen .sheetfoot,#kitchen .calculation p,#kitchen .from,#kitchen #kb-breakdown p{display:flex;align-items:center;justify-content:space-between}
+#kitchen .counter,#kitchen .graphHead,#kitchen #kb-edit,#kitchen #kb-try,#kitchen #kb-allFacts button,#kitchen .actions,#kitchen .sheetbar,#kitchen .sheetfoot,#kitchen .calculation p,#kitchen .from,#kitchen #kb-breakdown p{display:flex;align-items:center;justify-content:space-between}
 
-#kitchen .titlebar{padding:24px 0 18px;gap:16px}
 #kitchen .meta{margin-top:5px;color:var(--muted);font-size:1rem}
 #kitchen .counter{border:1px solid #c9d6d6;border-radius:12px;gap:8px;flex-shrink:0}
 #kitchen .counter button{width:44px;font-size:1.4rem}
@@ -2463,8 +2520,9 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .explain{display:flex;align-items:center;gap:14px}
 #kitchen .explain .art{width:80px;flex-shrink:0}
 #kitchen .inputRows{margin-top:10px}
-#kitchen .quantity{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 92px 24px;min-height:53px;gap:7px;border-top:1px solid var(--line)}
+#kitchen .quantity{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 92px max(24px,1.15rem);min-height:53px;gap:7px;border-top:1px solid var(--line)}
 #kitchen .quantity input{text-align:right}
+#kitchen .quantity span:first-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 #kitchen .calculation{padding:13px;background:var(--soft);border-radius:10px;margin:14px 0 8px;overflow-wrap:anywhere}
 #kitchen .calculation p{margin:5px 0;gap:8px;flex-wrap:wrap}
 #kitchen .from{min-height:32px}
@@ -2483,7 +2541,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media(max-width:980px){
 
 #kitchen .workspace{display:flex;flex-direction:column;align-items:stretch}
-#kitchen .titlebar{padding:16px 0}
 #kitchen #kb-goal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;padding:12px 17px}
 #kitchen #kb-edit{font-size:.9rem;align-self:start}
 #kitchen #kb-result:has(+[hidden]){grid-column:1/-1}
@@ -2496,7 +2553,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media(max-width:720px){
 #kitchen{color:var(--copy);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
 
-#kitchen .titlebar{gap:8px;padding:13px 0}
 
 #kitchen .meta{font-size:.84rem;margin-top:3px}
 #kitchen .desktop{display:none}
@@ -2523,14 +2579,12 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-try{font-size:.83rem}
 }
 @media(max-width:359px){
-#kitchen .titlebar{align-items:flex-start}
-#kitchen .titlebar .meta{max-width:195px}
 #kitchen .graphHead strong,#kitchen .graphHead button{font-size:.82rem}
 #kitchen #kb-edit{font-size:.82rem}
 #kitchen #kb-try{font-size:.8rem}
 #kitchen .two{grid-template-columns:1fr;gap:0}
 #kitchen .explain .art{width:53px}
-#kitchen .quantity{grid-template-columns:minmax(0,1fr) 75px 21px}
+#kitchen .quantity{grid-template-columns:minmax(0,1fr) 75px max(21px,1.15rem)}
 #kitchen .sheetbar,#kitchen .sheetfoot,#kitchen #kb-contents{padding-inline:12px}
 #kitchen table{font-size:.84rem}
 }
@@ -2555,7 +2609,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .share{font-size:.79rem}
 #kitchen #kb-serves{text-align:center}
 #kitchen .counter .people{display:block;font-size:.68rem;line-height:1.1;font-weight:530}
-#kitchen .titlebar{padding-block:10px}
 #kitchen .graphHead{margin:0}
 #kitchen #kb-delta{font-size:.82rem}
 }
@@ -2563,7 +2616,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .counter .people{font-size:0}
 #kitchen .counter .people:after{content:"Port.";font-size:.68rem}
 #kitchen .counter button{width:32px}
-#kitchen .titlebar .meta{max-width:none}
 #kitchen .graphHead strong span{margin-inline:0}
 }
 @media(max-height:500px){
@@ -2577,8 +2629,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-origin a{font-weight:600}
 #kitchen .kbShopping .graphHead{margin:18px 0 3px;padding-top:7px;border-top:1px solid var(--line);gap:0 10px;flex-wrap:wrap}
 #kitchen #kb-ingredientsTitle{scroll-margin-top:14px}
-#kitchen #kb-ingredientMode{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:3px 0 9px}
-#kitchen #kb-ingredientMode button{border-radius:0;flex:1;font-size:.95rem;color:var(--copy);border-bottom:3px solid transparent;line-height:1.2}
+#kitchen #kb-ingredientMode{display:flex;flex-wrap:wrap;gap:4px 14px;border-bottom:1px solid var(--line);margin:3px 0 9px}
+#kitchen #kb-ingredientMode button{border-radius:0;flex:1 0 auto;font-size:.95rem;color:var(--copy);border-bottom:3px solid transparent;line-height:1.2}
 #kitchen #kb-ingredientMode [aria-pressed=true]{color:var(--green);border-bottom-color:currentColor}
 #kitchen #kb-ingredients{margin:8px 0 12px;columns:2 17rem;column-gap:28px}
 #kitchen #kb-ingredients ul{list-style:none;margin:0;padding:0}
@@ -2598,7 +2650,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbLinks,#kitchen .kbTools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 25px;margin:9px 0}
 #kitchen .kbLinks a,#kitchen .kbTools a{font-size:.94rem;font-weight:600;display:inline-flex;align-items:center;min-height:40px}
 #kitchen .kbTools{justify-content:space-between;gap:6px}
-#kitchen .titlebar{padding:0 0 14px}
 #kitchen #kb-transfer{background:var(--soft);border-radius:8px;margin:0 0 10px;padding:8px 12px}
 #kitchen .kbFilter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;padding:12px 0}
 #kitchen .kbFilter:not(.expanded){display:none}
@@ -2674,7 +2725,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .kbCard strong{font-size:1.01rem}
  #kitchen .kbLinks{gap:0}
  #kitchen #kb-index .kbLinks a{width:100%;font-size:.9rem}
- #kitchen .kbTools button{font-size:.88rem;padding-inline:11px}
  #kitchen .kbTools a{font-size:.9rem}
  #kitchen .meta{font-size:.86rem}
  #kitchen #kb-step{padding:12px 15px}
@@ -2686,7 +2736,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 @media(max-width:360px){
  #kitchen .kbFilter select{padding-inline:5px 22px;background-position:right 3px center}
  #kitchen .kbCard{grid-template-columns:60px minmax(0,1fr) auto;gap:7px}
- #kitchen .kbTools button{padding-inline:7px}
  #kitchen #kb-step{padding-inline:10px}
 }
 @media(max-height:500px){
@@ -2733,15 +2782,12 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-sources p{overflow-wrap:anywhere}
 @media(min-width:981px){
  #kitchen #kb-query{max-width:38rem}
- #kitchen .kbTools,#kitchen .titlebar{display:inline-flex!important;width:49%;vertical-align:middle;gap:8px;margin:9px 0 15px;padding:0}
  #kitchen .kbTools{justify-content:flex-start;gap:18px}
- #kitchen .titlebar{width:50%}
 }
 @media(max-width:980px){
  #kitchen .kbSearch{margin:10px 0}
  #kitchen #kb-origin{font-size:.89rem}
  #kitchen #kb-modes{gap:10px;margin-bottom:4px}
- #kitchen .titlebar{padding-bottom:9px}
 }
 @media(max-width:390px){
  #kitchen #kb-modes button{font-size:.88rem}
@@ -2800,7 +2846,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-onlyOpen{padding-inline:7px}
 @media(min-width:981px){
  #kitchen .kbSearch{margin-top:14px}
- #kitchen #kb-showVariants{margin-left:auto}
+ #kitchen #kb-valueBar{flex-wrap:wrap}
+ #kitchen #kb-showVariants{flex:none;margin-left:auto}
  #kitchen .workspace{border-top:1px solid var(--line);padding-top:12px}
 }
 @media(max-width:980px){
@@ -2809,10 +2856,10 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-filters:not(.expanded) + #kb-match [data-quick=true]{display:none}
  #kitchen #kb-overview{font-size:.88rem;margin-bottom:4px}
  #kitchen #kb-sort{border-color:transparent;padding-left:0;background-position:right 2px center;min-width:0;padding-right:24px;color:var(--green);font-weight:600;max-width:45vw}
- #kitchen #kb-jump{display:flex;align-items:stretch;justify-content:space-between;
+ #kitchen #kb-jump{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;
   background:white;position:sticky;top:var(--bar,0px);z-index:4;
   border-block:1px solid var(--line);margin:8px 0 3px}
- #kitchen #kb-jump button{min-width:0;line-height:1.2;font-size:.94rem;padding:5px;color:var(--copy);
+ #kitchen #kb-jump button{min-width:0;white-space:normal;line-height:1.2;font-size:.94rem;padding:5px;color:var(--copy);
   font-weight:600;overflow-wrap:anywhere;border-radius:0}
  #kitchen #kb-jump button[aria-current]{color:var(--green);box-shadow:inset 0 -3px currentColor}
  #kitchen #kb-scope{display:none}
@@ -2866,11 +2913,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
   color:var(--copy);background:var(--pale);overflow-wrap:anywhere;scroll-margin-top:calc(var(--bar,0px) + 160px)}
  #kitchen #kb-fastMetrics b{display:block;font-weight:480;margin-top:3px;font-size:.82rem}
  #kitchen #kb-fastMetrics button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 -3px currentColor;background:var(--soft)}
- #kitchen #kb-direct{display:grid;grid-template-columns:minmax(max-content,1.9fr) 1fr 1fr;gap:4px;
+ #kitchen #kb-direct{display:flex;flex-wrap:wrap;gap:4px;
   padding:2px;background:#edf2f2;border-radius:9px}
- #kitchen #kb-direct button{display:block;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
+ #kitchen #kb-direct button{display:block;flex:1 0 min-content;scroll-margin:0;color:#334e56;font-size:.89rem;min-height:40px;
   line-height:1.18;padding:4px 2px;border-radius:7px}
- #kitchen #kb-direct [data-direct=nutrition]{padding-inline:9px}
+ #kitchen #kb-direct [data-direct=nutrition]{padding-inline:9px;max-width:100%;flex-grow:1.9}
  #kitchen #kb-direct [aria-pressed=true]{color:#fff;background:var(--green)}
  #kitchen #kb-steps .kbTask{scroll-margin-top:128px}
 }
@@ -2906,13 +2953,6 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #foodieReading #kitchen #kb-intro{display:flex;align-items:center;gap:12px}
 #foodieReading #kitchen #kb-proof{overflow-wrap:anywhere}
 
-#kitchen #kb-intro.kbPhoto{max-width:62rem;gap:clamp(14px,3vw,30px)}
-#kitchen #kb-intro.kbPhoto img.art{width:clamp(190px,29vw,320px)}
-@media(max-width:600px){
- #kitchen #kb-intro.kbPhoto{flex-direction:column;align-items:stretch}
- #kitchen #kb-intro.kbPhoto img.art{width:100%;height:clamp(155px,48vw,248px);object-fit:cover}
-}
-
 /* Der erste passende Treffer ist Teil derselben Auswahl wie die übrigen Karten. */
 #kitchen #kb-first{background:#f0f7f4;border:1px solid #cfe1d9;padding:0 .9rem .7rem;border-radius:.9rem;margin:.75rem 0}
 #kitchen .kbFirstTitle{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px}
@@ -2922,11 +2962,9 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-first .kbOther{padding:.25rem 0 0}
 #kitchen #kb-first .kbOther a:not(.kbShown){background:white}
 #kitchen #kb-first .kbCard img{display:block}
-#kitchen #kb-clockPortion{font-size:.9rem;color:var(--copy);margin:.3rem 0}
 @media(min-width:850px){
  #kitchen #kb-first .kbSelectable{display:grid;grid-template-columns:1.35fr 1fr;gap:1.3rem;align-items:center}
  #kitchen #kb-first .kbCard{grid-template-columns:8.75rem minmax(0,1fr) auto}
- #kitchen #kb-clockPortion{display:none}
 }
 @media(max-width:480px){
  #kitchen #kb-first{padding:0 .65rem .6rem}
@@ -2935,11 +2973,35 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-first .kbCard img.art{aspect-ratio:1/1;object-fit:cover}
  #kitchen #kb-first .kbCard small{font-size:.83rem}
 }
+
+/* Einkauf und Portion bleiben in derselben Liste. */
+#kitchen #kb-shoppingBill{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:.25rem .8rem;padding:.45rem .7rem;margin:.5rem 0;background:var(--soft);border-radius:.5rem;font-size:.93rem
+}
+#kitchen #kb-shoppingBill b{white-space:nowrap;color:var(--green)}
+#kitchen #kb-shoppingBill button{font-size:.91rem}
+#kitchen #kb-ingredients .kbLineCost{color:var(--muted);font-size:.85rem;margin:.05rem 0 .22rem}
+#kitchen #kb-pricesHost{scroll-margin-top:4.5rem}
+#kitchen .quantity input:invalid{border-color:#a6472c}
+@media print{#kitchen #kb-shoppingBill button{display:none}}
+
+#kitchen #kb-page{container:rezept / inline-size}
+@media screen and (max-width:980px){
+ @container rezept (max-width:17rem){
+  #kitchen #kb-valueBar{position:static}
+  #kitchen #kb-jump button{flex:1 0 auto;padding-inline:.1rem}
+  #kitchen .kbSwap>div{grid-auto-flow:row;grid-template-columns:1fr}
+  #kitchen .kbTrials button{flex-wrap:wrap}
+  #kitchen .kbTrials small{max-width:100%}
+  #kitchen #kb-undoRow{grid-template-columns:minmax(0,1fr)}
+ }
+}
 #kitchen .kbGoalHead,#kitchen .kbListTop,#kitchen .kbDayAmounts,#kitchen .kbListShare{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
 #kitchen .kbGoalHead{grid-column:1/-1;border-bottom:1px solid #cadfd6;padding:6px 0}
 #kitchen .kbListTop{gap:6px 12px}
-#kitchen .kbGoalHead #kb-modes{flex:1;gap:6px;border:none;margin:0}
-#kitchen .kbGoalHead #kb-modes button{display:block;flex:1 0 auto;min-width:max-content;min-height:46px;font-size:.88rem;line-height:1.22}
+#kitchen .kbGoalHead #kb-modes{flex:1;min-width:0;flex-wrap:wrap;gap:6px;border:none;margin:0}
+#kitchen .kbGoalHead #kb-modes button{display:block;flex:1 0 auto;max-width:100%;min-height:46px;font-size:.88rem;line-height:1.22}
 #kitchen button.kbDaySwitch{padding:5px 8px;min-height:42px;border-radius:8px;line-height:1.16;font-size:.85rem;font-weight:650;color:var(--green);background:#fff;border:1px solid #8cab9f;white-space:normal}
 #kitchen #kb-listDay[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
 #kitchen button[data-nutrition-view] small{display:block;font-size:.76rem;line-height:1.5;margin:1px 0 2px;color:inherit;white-space:nowrap;letter-spacing:-.015em}
@@ -2954,6 +3016,11 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbDayAmounts b{margin-left:auto;color:var(--copy)}
 #kitchen .kbDayAmounts:first-child,#kitchen .kbSugarDetails .kbDayAmounts:has(.kbLess){align-items:baseline}
 #kitchen .kbDayAmounts:has(.kbLess,.kbMore){display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:.91rem;color:var(--copy)}
+@container(max-width:15rem){
+ #kitchen .kbDayAmounts:has(.kbLess,.kbMore){display:flex}
+ #kitchen .kbDayAmounts span{hyphens:auto;overflow-wrap:anywhere;white-space:normal}
+ #kitchen :is(#kb-modes,#kb-direct) button[data-nutrition-view] small{white-space:normal}
+}
 #kitchen .kbDayBar{background:#d4e4dd;display:block;position:relative;height:7px;overflow:hidden;border-radius:5px;margin:5px 0}
 #kitchen .kbDayBar>*{display:block;position:absolute;inset:0 auto 0 0;background:#398372}
 #kitchen .kbDayBar i{background:#96b9ac}
@@ -3091,12 +3158,35 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen #kb-proteins :is(a,button){padding:.35rem .25rem;hyphens:auto;overflow-wrap:anywhere;min-width:0}
  #kitchen .kbOther{font-size:.84rem;gap:.35rem}
 }
+
+#kitchen .kbTrials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.6rem,100%),1fr));gap:.5rem;margin-top:.85rem}
+#kitchen .kbTrials button{padding:.5rem;background:var(--pale);color:var(--green);border:1px solid var(--line);border-radius:8px;font-size:.92rem;line-height:1.28;overflow-wrap:anywhere;hyphens:auto}
+#kitchen .kbTrials button:hover{border-color:var(--green)}
+#kitchen .kbTrials small{display:block;color:var(--muted);font-size:.875rem;font-weight:500;margin-top:.18rem}
+#kitchen #kb-undoRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.2rem .75rem;background:var(--soft);border-radius:8px;padding:.2rem .8rem;margin-bottom:.6rem;font-size:.95rem;overflow-wrap:anywhere}
+#kitchen #kb-undoRow[hidden]{display:none}
+#kitchen #kb-undo{min-height:44px}
+#kitchen #kb-sheet th,#kitchen #kb-sheet td{font-variant-numeric:tabular-nums}
+#kitchen #kb-sheet input{scroll-margin-block:1.2rem}
+#kitchen #kb-sheet td small{display:block;font-size:.875rem;overflow-wrap:anywhere;line-height:1.35}
+#kitchen #kb-try+#kb-undoRow{margin-top:.65rem}
+@media(max-width:540px){
+ #kitchen .kbTrials{grid-template-columns:1fr;gap:.35rem}
+ #kitchen .kbTrials button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;text-align:left}
+ #kitchen .kbTrials small{margin:0;text-align:right}
+ #kitchen .kbTrials small span{display:inline-block;max-width:100%}
+ #kitchen .kbTrials button>span{min-width:0}
+ #kitchen .kbTrials small{max-width:50%}
+ #kitchen .kbTrials button[data-trial=sauce]{hyphens:manual}
+ #kitchen #kb-ingredientMode+#kb-undoRow{margin-top:.65rem}
+}
+@media print{#kitchen #kb-undoRow{display:none}}
 #kitchen #kb-whenHint{font-size:.95rem;line-height:1.42;color:#344a55}
 #kitchen #kb-clock{container-type:inline-size}
 #kitchen #kb-work{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));position:relative;
- margin:22px 0 18px 38px;column-gap:20px;isolation:isolate}
+ margin:22px 0 18px max(38px, 1.75rem + 12px);column-gap:20px;isolation:isolate}
 #kitchen .kbTick{position:relative;grid-column:1/-1;border-top:1px dashed #d4dfde;pointer-events:none}
-#kitchen .kbTick b{position:absolute;left:-42px;width:26px;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
+#kitchen .kbTick b{position:absolute;right:calc(100% + 16px);width:max-content;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
 #kitchen .kbTick:before{content:'';position:absolute;left:-9px;top:0;bottom:-1px;width:2px;background:#adc9c0}
 #kitchen .kbTick:after{content:'';width:6px;height:6px;background:#48796d;position:absolute;left:-11px;top:-4px;border-radius:50%}
 #kitchen .kbTick.kbCut:before{background:linear-gradient(#adc9c0 0 calc(50% - 15px),transparent calc(50% - 15px) calc(50% + 15px),#adc9c0 calc(50% + 15px)) center /2px 100% no-repeat,
@@ -3139,6 +3229,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen .kbTaskSum .share{color:var(--muted);font-weight:550}
 #kitchen .kbTaskSum .excess{color:var(--rust)}
 #kitchen .kbWide .kbTaskSum{border:0;padding:0}
+#kitchen #kb-classicTitle{hyphens:auto;overflow-wrap:anywhere}
 #kitchen #kb-classic{border-top:1px solid var(--line);margin:24px 0 0;padding-top:20px}
 #kitchen #kb-textInfo{color:var(--muted);margin:5px 0}
 #kitchen #kb-directions{list-style:none;padding:0;margin:0;counter-reset:step}
@@ -3151,8 +3242,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #kitchen #kb-directions li p{max-width:none;margin:6px 0 0;font-weight:430;line-height:1.5}
 #kitchen #kb-directions li .kbAmounts{font-size:.92rem;font-weight:550;color:var(--muted)}
 @container(max-width:640px){
- #kitchen #kb-work{column-gap:12px;margin-left:28px}
- #kitchen .kbTick b{left:-32px;width:18px;font-size:.77rem}
+ #kitchen #kb-work{column-gap:12px;margin-left:max(28px, 1.5rem + 9px)}
+ #kitchen .kbTick b{right:calc(100% + 14px);font-size:.77rem}
  #kitchen .kbTask{border-radius:8px;border-left-width:3px;padding:6px 6px 7px;font-size:.84rem}
  #kitchen .kbTaskSpace span{font-size:.83rem}
  #kitchen .kbTaskHead small{hyphens:manual;text-wrap:balance;font-size:.79rem}
@@ -3248,6 +3339,134 @@ body:has(#kitchen dialog[open]){overflow:hidden}
  #kitchen .kbCarbonMethod{grid-template-columns:minmax(300px,.8fr) minmax(0,1.3fr)}
 }
 @media print{#kitchen #kb-climate{display:none}}
+/* Einzelrezept. Ein Titel, dazu Dauer, Foto, Auswahl und Kochstart.
+   Die Rezeptliste und die statische Leseansicht behalten ihr eigenes Layout. */
+body.hasGuide #contentStart #kochbuch:has(#kb-page:not([hidden])){padding-top:.7rem}
+#kitchen .kbHead{display:grid;align-items:center;gap:.55rem 1.3rem;grid-template-columns:minmax(0,1fr);margin:0 0 .45rem}
+#kitchen .kbHeading{
+ display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"bild name" "bild meta" "bild text";
+ align-items:center;gap:.2rem 1rem;min-width:0;line-height:1.35
+}
+#contentStart #kitchen .kbHeading h1{
+ grid-area:name;background:none;border:0;border-radius:0;margin:0;padding:0;
+ font-size:clamp(1.38rem,2.4vw,1.9rem)!important;letter-spacing:-.032em;line-height:1.13;
+ text-wrap:balance;overflow-wrap:anywhere;hyphens:auto
+}
+#kitchen .kbHeading #kb-intro{display:contents}
+#kitchen .kbHeading #kb-intro img.art{
+ grid-area:bild;width:7.5rem;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:.72rem
+}
+#kitchen .kbHeading #kb-intro span{
+ grid-area:text;line-height:1.36;overflow-wrap:anywhere;color:var(--copy);font-size:.94rem
+}
+#kitchen .kbHeading #kb-meta{
+ grid-area:meta;display:flex;align-items:center;flex-wrap:wrap;gap:.18rem .75rem;
+ font-size:.91rem;overflow-wrap:anywhere
+}
+#kitchen .kbHeading .kbDevices{margin:0}
+#kitchen .kbHead #kb-proteins{margin:0;min-width:0}
+#kitchen .kbActions{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+#kitchen .kbActions .counter{gap:0;max-width:100%}
+#kitchen .kbActions #kb-cook{min-height:46px;font-size:.95rem;padding:.53rem .85rem;max-width:100%;hyphens:auto;overflow-wrap:anywhere}
+#kitchen .kbActions .counter button{width:44px;min-height:44px}
+#kitchen .kbActions #kb-serves{display:grid;font-size:1rem}
+#kitchen .kbActions .counter .people{display:block;font-size:.75rem;line-height:1.14;font-weight:550}
+#kitchen .kbActions .counter .people:after{content:none}
+#kitchen #kb-clock #kb-fastMetrics{margin-top:.7rem}
+#kitchen .kbHead #kb-proteins>div{min-width:0}
+#kitchen .kbHead #kb-proteins>div>*{max-width:100%;overflow-wrap:anywhere}
+#kitchen #kb-classic #kb-origin{margin-block:0 .4rem;line-height:1.4}
+#kitchen #kb-classic #kb-readProof{margin-left:.5em}
+#foodieReading #kitchen #kb-intro.kbPhoto img.art{width:clamp(4rem,17vw,7.5rem);height:auto}
+@container rezept (min-width:46rem){
+ #kitchen .kbHead{grid-template-columns:minmax(0,1fr) auto}
+ #kitchen .kbHeading{grid-column:1;grid-row:1}
+ #kitchen .kbActions{grid-column:2;grid-row:1;justify-self:end}
+ #kitchen .kbHead #kb-proteins{grid-column:1/-1}
+ #kitchen .kbHead #kb-proteins>div{display:flex;flex-wrap:wrap;width:auto}
+}
+@container rezept (max-width:45.999rem){
+ #kitchen .kbActions #kb-cook{flex:1 1 8rem}
+ #kitchen .kbHeading{gap:.15rem .65rem}
+ #kitchen .kbHeading #kb-intro img.art{width:clamp(4.35rem,20cqi,6.6rem)}
+ #kitchen .kbHead #kb-proteins>div{flex:1 1 13rem;width:auto}
+ #kitchen .kbHead #kb-proteins>div>*{flex:1;text-align:center}
+ #kitchen .kbHead{margin:0 0 .4rem;gap:.42rem}
+}
+@container rezept (max-width:32rem){
+ #kitchen .kbHeading{grid-template-areas:"bild name" "bild meta" "text text";row-gap:.22rem}
+ #kitchen .kbHeading #kb-intro span{font-size:.87rem}
+ #kitchen .kbHeading #kb-intro img.art{aspect-ratio:1}
+ #kitchen .kbHeading #kb-meta{font-size:.84rem}
+ #kitchen .kbHead #kb-proteins{font-size:.88rem}
+ #kitchen .kbHead #kb-proteins>span{font-size:.83rem;margin-right:0}
+ #kitchen .kbHead #kb-proteins>div{flex-basis:11.5rem}
+ #kitchen .kbActions #kb-cook{padding-inline:.4rem;font-size:.9rem}
+ #kitchen #kb-page #kb-overview{line-height:1.4}
+ #kitchen .kbPortionShare{font-size:.86rem}
+ #kitchen .kbActions{gap:.35rem}
+ #kitchen #kb-page #kb-planQuick{font-size:.88rem}
+}
+@container rezept (max-width:20rem){
+ #kitchen .kbActions .counter button{width:39px}
+ #kitchen .kbHead #kb-proteins>div:has(> :nth-child(3)){flex-basis:100%}
+}
+@media print{
+ #kitchen .kbActions #kb-cook,#kitchen #kb-readProof{display:none}
+}
+
+#kitchen #kb-serves{text-align:center}
+#kitchen #kb-goal .kbPlanLine{grid-column:1/-1;min-width:0;margin:6px 0 11px}
+#kitchen #kb-classic #kb-caption{display:block;color:var(--copy);margin-top:.4rem;line-height:1.45}
+@media screen and (max-width:980px){
+ #kitchen .kbHeading{grid-template-areas:"bild name" "bild meta";align-content:center}
+ #kitchen #kb-valueBar{padding:0 0 .25rem}
+ #kitchen #kb-jump{margin:.5rem 0 .28rem}
+ #kitchen #kb-steps .kbPlanTitle{min-height:1.7rem;margin-bottom:.3rem}
+ #kitchen #kb-steps #kb-whenHint{margin-top:0}
+ /* Das Feld sitzt bereits in der festen Leiste. Ein zweiter Scrollabstand
+    würde das angezeigte Rezept beim Öffnen der Auswahl verschieben. */
+ #kitchen #kb-readout{min-height:44px;scroll-margin:0}
+ #kitchen #kb-steps .graphHead #kb-direct button{min-height:44px}
+}
+
+@container rezept (min-width:62rem){
+ #kitchen .kbHead:has(#kb-proteins:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(21rem,32%);row-gap:.35rem}
+ #kitchen .kbHead:has(#kb-proteins:not([hidden])) .kbHeading{grid-row:1/3}
+ #kitchen .kbHead #kb-proteins:not([hidden]){grid-column:2;grid-row:1;justify-content:flex-end}
+ #kitchen .kbHead #kb-proteins:not([hidden])+.kbActions{grid-row:2}
+}
+@media screen and (max-width:980px) and (max-height:740px){
+ /* Auf sehr niedrigen Bildschirmen steht die Lesehilfe unter dem Ablauf. */
+ #kitchen #kb-clock{display:flex;flex-direction:column}
+ #kitchen #kb-clock #kb-whenHint{order:1;margin:.75rem 0 0}
+ #kitchen #kb-clock :is(#kb-scaleNote,#kb-fastMetrics){order:2}
+}
+/* Bei sehr wenig Höhe bleibt die Wertewahl über dem Zeitplan, alle drei
+   Ansichten unter „Bilanz“. Küchengeräte als kompakte Textzeile. */
+@media screen and (max-width:599px) and (max-height:700px){
+ #kitchen #kb-valueBar #kb-direct{display:none}
+ #kitchen #kb-readout{background:#edf5f1;border-radius:8px;padding:.4rem .6rem}
+ #kitchen #kb-page #kb-steps{padding:0;margin:0}
+ #kitchen #kb-jump{margin:.35rem 0}
+ #kitchen #kb-work{margin-top:12px}
+ #kitchen #kb-work .kbTaskHead>span{display:flex;flex-direction:column;gap:3px}
+ #kitchen #kb-work .kbTaskHead strong{order:-1;margin-top:0}
+ #kitchen #kb-work .kbTask:not(.kbWide) .kbTaskHead .art{order:1}
+ #kitchen .kbHead .kbDevices{display:block;color:var(--copy);line-height:1.2}
+ #kitchen .kbHeading .kbDevice{display:inline;padding:0;background:none;color:inherit;font-weight:550}
+ #kitchen .kbHeading .kbDevice svg{display:none}
+ #kitchen .kbHeading .kbDevice+.kbDevice::before{content:" · "}
+ #kitchen .kbHeading #kb-intro img.art{width:3.75rem}
+ #contentStart #kitchen .kbHeading h1{font-size:1.25rem!important}
+}
+@media screen and (max-width:355px) and (max-height:625px){
+ /* Drei direkt beschriftete Eiweißoptionen überspannen dann die ganze Zeile.
+    Die Gruppe trägt weiterhin ihren zugänglichen Namen. */
+ #kitchen .kbHead #kb-proteins:has(>div>:nth-child(3))>span{display:none}
+ #kitchen .kbHeading #kb-intro img.art{width:3.35rem}
+ #kitchen .kbHeading{column-gap:.45rem}
+}
 /* Kochmodus: alle Zweige bleiben anwählbar, auch als Vorschau. */
 #kitchen #kb-stove{max-width:860px;width:min(860px,96vw);overscroll-behavior:contain}
 #kitchen .kbStoveHead{position:sticky;top:0;z-index:6;background:white}
@@ -3386,6 +3605,7 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #etikettenTool .et-chosen{font-weight:650;color:var(--food-link);background:var(--et-highlight)}
 #etikettenTool .et-block{border-top:1px solid var(--et-border);padding-top:22px;margin-top:26px}
 #etikettenTool .et-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:18px 0}
+@media(min-width:861px){#etikettenTool .et-cols.et-gaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #etikettenTool .et-cols>div{font-size:.97rem}
 #etikettenTool .et-cols h3{margin-bottom:5px}
 #etikettenTool .et-cols a{font-size:.92rem}
@@ -4731,14 +4951,14 @@ body #contentStart .foodLookup input[type=search]{
 #planPreviewOwn:not(:empty){font-weight:600;color:var(--ink);margin-top:10px}
 #planSafety{border-left:3px solid var(--food-limit-bar);padding-left:12px}
 #planRows .planComponents{margin-top:3px}
-#planRows .planContribution{margin-top:3px;font-variant-numeric:tabular-nums}
+#planRows .planContribution{margin-top:3px;font-variant-numeric:tabular-nums;text-wrap:pretty}
 #planRows .planControls .planEdit{padding-left:0}
 #planRows li:focus{outline-offset:3px}
 @media(max-width:550px){
- .planLine label{grid-template-columns:6.3rem 1fr;gap:2px 6px}
+ .planLine label{flex:1 0 min(100%,8.3rem);grid-template-columns:minmax(0,6.3rem) auto;gap:2px 6px}
  .planLine label span:first-child{grid-column:1/-1}
- .planLine{align-items:flex-end}
- .planLine button{margin-bottom:4px}
+ .planLine{align-items:flex-end;flex-wrap:wrap}
+ .planLine button{margin:0 0 4px auto}
 }
 
 #tagesplanung .planGrid{--line:#d6e2df;overflow-wrap:anywhere}

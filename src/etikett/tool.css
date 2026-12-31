@@ -59,6 +59,7 @@
 #etikettenTool .et-chosen{font-weight:650;color:var(--food-link);background:var(--et-highlight)}
 #etikettenTool .et-block{border-top:1px solid var(--et-border);padding-top:22px;margin-top:26px}
 #etikettenTool .et-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:18px 0}
+@media(min-width:861px){#etikettenTool .et-cols.et-gaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #etikettenTool .et-cols>div{font-size:.97rem}
 #etikettenTool .et-cols h3{margin-bottom:5px}
 #etikettenTool .et-cols a{font-size:.92rem}

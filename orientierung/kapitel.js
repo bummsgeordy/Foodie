@@ -151,8 +151,8 @@ const gruppen={
     ],
     [
      "beratung",
-     "Für das nächste Gespräch",
-     "Eine Frage auswählen und eine kurze Übersicht ausdrucken."
+     "Küchenfragen",
+     "Wie teile ich eine Portion und was hilft, wenn ich schnell wieder Hunger habe?"
     ]
    ]
   ],
@@ -215,8 +215,8 @@ const gruppen={
     ],
     [
      "beratung",
-     "Für das nächste Gespräch",
-     "Eine Frage zu Typ-2-Diabetes vorbereiten und als Gesprächshilfe ausdrucken."
+     "Küchenfragen",
+     "Reis als Beilage und Getränke zum Essen einordnen."
     ]
    ]
   ],

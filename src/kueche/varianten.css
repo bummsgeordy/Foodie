@@ -66,3 +66,26 @@
  #kitchen #kb-proteins :is(a,button){padding:.35rem .25rem;hyphens:auto;overflow-wrap:anywhere;min-width:0}
  #kitchen .kbOther{font-size:.84rem;gap:.35rem}
 }
+
+#kitchen .kbTrials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.6rem,100%),1fr));gap:.5rem;margin-top:.85rem}
+#kitchen .kbTrials button{padding:.5rem;background:var(--pale);color:var(--green);border:1px solid var(--line);border-radius:8px;font-size:.92rem;line-height:1.28;overflow-wrap:anywhere;hyphens:auto}
+#kitchen .kbTrials button:hover{border-color:var(--green)}
+#kitchen .kbTrials small{display:block;color:var(--muted);font-size:.875rem;font-weight:500;margin-top:.18rem}
+#kitchen #kb-undoRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.2rem .75rem;background:var(--soft);border-radius:8px;padding:.2rem .8rem;margin-bottom:.6rem;font-size:.95rem;overflow-wrap:anywhere}
+#kitchen #kb-undoRow[hidden]{display:none}
+#kitchen #kb-undo{min-height:44px}
+#kitchen #kb-sheet th,#kitchen #kb-sheet td{font-variant-numeric:tabular-nums}
+#kitchen #kb-sheet input{scroll-margin-block:1.2rem}
+#kitchen #kb-sheet td small{display:block;font-size:.875rem;overflow-wrap:anywhere;line-height:1.35}
+#kitchen #kb-try+#kb-undoRow{margin-top:.65rem}
+@media(max-width:540px){
+ #kitchen .kbTrials{grid-template-columns:1fr;gap:.35rem}
+ #kitchen .kbTrials button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;text-align:left}
+ #kitchen .kbTrials small{margin:0;text-align:right}
+ #kitchen .kbTrials small span{display:inline-block;max-width:100%}
+ #kitchen .kbTrials button>span{min-width:0}
+ #kitchen .kbTrials small{max-width:50%}
+ #kitchen .kbTrials button[data-trial=sauce]{hyphens:manual}
+ #kitchen #kb-ingredientMode+#kb-undoRow{margin-top:.65rem}
+}
+@media print{#kitchen #kb-undoRow{display:none}}

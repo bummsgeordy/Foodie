@@ -150,3 +150,31 @@
  #main .home #ways{margin-bottom:.5rem}
  #main .homeIntro .fieldArt{max-height:clamp(36px,7.6vh,46px)}
 }
+
+/* Ein längerer Text oder vergrößerte Schrift braucht auf dem Handy Platz.
+   Die tatsächliche Höhe von Menü und Fußleiste wird bereits gemessen. */
+@media screen and (max-width:980px){
+ #hybridTop,#altDock,#areaBar,#compact{container:leisten / inline-size}
+ @container leisten (max-width:17.5rem){
+  #areaBar nav{grid-template-columns:1fr}
+  #areaBar a{min-width:0;padding-inline:5px;overflow-wrap:anywhere;hyphens:auto}
+  #hybridTop .brand span,#compact .line>a:first-child,#altDock svg{display:none}
+  #hybridTop .previous{white-space:normal;overflow-wrap:anywhere;max-width:30%}
+  #compact .line{height:auto;min-height:44px}
+  #compact .line #bookList{white-space:normal;line-height:1.15;padding-block:4px;flex:1 1 4em;overflow-wrap:anywhere}
+  #compact[data-book] .line button#expand{min-width:44px;font-size:0;gap:0}
+  #compact[data-book] .line button#bookCook{flex-shrink:0;max-width:54%;hyphens:auto;overflow-wrap:anywhere}
+  #altDock a.way{grid-column:span 2;min-height:44px;white-space:normal;overflow-wrap:anywhere;hyphens:auto;text-align:center}
+ }
+}
+
+/* Im Rezept selbst reicht eine Navigationszeile. */
+#back #bookPlan:not([hidden]){display:flex;align-items:center;color:var(--green);font-weight:620;min-height:44px;padding-inline:.5rem}
+#back #bookPlan::after{content:"→";margin-left:.3em}
+@media(max-width:760px){
+ #back:has(#bookPlan:not([hidden])) #trail span,
+ #back:has(#bookPlan:not([hidden])) #trail a::after{display:none}
+ #back:has(#bookPlan:not([hidden])) #trail a{min-height:44px}
+ #back #bookPlan{padding-inline:.25rem}
+ #back:has(#bookPlan:not([hidden])) #trail{flex:1 1 max-content}
+}

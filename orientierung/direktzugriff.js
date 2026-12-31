@@ -62,7 +62,10 @@ function markPrimary(view,id,tool=false,compareTask=false){
  const food=['portionen','vergleich','tausch'].includes(id);
  const practice=['kochbuch','tagesplanung'].includes(id);
  const dishChoice=view==='vergleichen'||id==='gerichte'||id==='klein';
- bar.hidden=!(food||dishChoice||practice);
+ // Im Einzelrezept stehen Rezepte und Tagesplan schon im Seitenpfad.
+ const recipe=id==='kochbuch'&&!!window.cookTitle;
+ $('bookPlan').hidden=!recipe;
+ bar.hidden=recipe||!(food||dishChoice||practice);
  bar.replaceChildren();
  if(bar.hidden)return;
  const title=practice?'Ausprobieren':'Vergleichen';
@@ -99,6 +102,8 @@ panel.addEventListener('click',e=>{
  if(e.target.closest('button,a')||e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close();
 });
 panel.addEventListener('close',()=>openPanel.setAttribute('aria-expanded','false'));
-watchSize(()=>{
+// Eine höhere Leiste kann bei großer Schrift auch den Kopf neu umbrechen.
+// In WebKit die Änderung nicht im laufenden Größenabgleich auslösen.
+watchSize(()=>requestAnimationFrame(()=>{
  document.documentElement.style.setProperty('--food-dock',dock.offsetHeight+'px');
-},dock);
+}),dock);

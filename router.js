@@ -10,12 +10,28 @@ function publicPath(hash){
  return id==='kochbuch'&&recipeRoute(key)?recipePaths[key]:paths[id]||'';
 }
 let navigationReady=false;
+// Nur in diesem Tab. Die History des Browsers kann einen Neustart überdauern.
+const privateReading=new Map();
 function pageState(){
- try{return history.state}catch{return null}
+ try{
+  const state=history.state,local=state&&privateReading.get(state.entry);
+  return local?{...state,...local}:state;
+ }catch{return null}
+}
+function historyEntry(state){
+ if(!state?.entry)return state;
+ const {query,planSession,previous,previousTitle,...publicState}=state;
+ const local={query,planSession,previous,previousTitle};
+ if(publicState.originTopic&&!/^(ernaehrung|umwelt|alltag)\/[a-z]+$/.test(publicState.originTopic)){
+  local.originTopic=publicState.originTopic;
+  delete publicState.originTopic;
+ }
+ privateReading.set(state.entry,local);
+ return publicState;
 }
 function rememberURL(state,url){
  // Manche Browser lassen den Verlauf beim ersten Aufruf nicht überschreiben.
- try{history.replaceState(state,'',url);return true}
+ try{history.replaceState(historyEntry(state),'',url);return true}
  catch{return false}
 }
 function describePage(text){
@@ -53,8 +69,7 @@ function topicOrigin(){
 function presetOrigin(route,from){
  return route==='#visualisierungen/belag'&&['umwelt/wasser','alltag/rezepte'].includes(from)||
   route==='#ernaehrung'&&from==='gesundheit/grundlagen'||
-  route==='#naehrstoffquellen'&&from==='ernaehrung/mikro'||
-  route==='#beratung'&&['gesundheit/khk','gesundheit/diabetes'].includes(from);
+  route==='#naehrstoffquellen'&&from==='ernaehrung/mikro';
 }
 function hashOf(url){
  const [fragment]=viewParts(url);
@@ -80,19 +95,16 @@ const foodLocation={
  get hash(){return hashOf(location)||'#einstieg'},
  set hash(hash){visit(hash)}
 };
-// Geteilte Links führen direkt zur veröffentlichten Seite, auch aus einer Vorschau.
+// Nur echte Themenziele und feste Produktbeispiele teilen. Persönliche
+// Mengen, Vorgaben, Herkunftsthemen und unbekannte Fragmente bleiben außen vor.
 function shareURL(){
- const view=urlOf(foodLocation.hash);
- const transfer=window.foodTransfer?.();
- if(transfer)setViewParam(view,transfer.key,transfer.values.join(','));
- if(foodLocation.hash==='#umwelt/chain')for(const [k,v] of Object.entries(window.frSelection?.()||{}))setViewParam(view,k,v);
- const origin=topicOrigin();
- if(presetOrigin(foodLocation.hash,origin))setViewParam(view,'von',origin);
- const params=viewParams();
- const keys=foodLocation.hash.startsWith('#gerichte/')||foodLocation.hash.startsWith('#klein/')?
-  ['portionen','tausch','variante']:foodLocation.hash==='#abnehmen/portion'?['lebensmittel']:
-  foodLocation.hash==='#mix'&&!transfer?['profil']:[];
- for(const key of keys)if(/^\d{1,5}$/.test(params.get(key)))setViewParam(view,key,params.get(key));
+ const route=foodLocation.hash,[id,part,product,amount,...tail]=route.slice(1).split('/');
+ let target='#'+(Object.hasOwn(paths,id)?id:'einstieg');
+ if(id==='kochbuch'&&recipeRoute(part)){
+  target+='/'+part;
+  if(!tail.length&&window.publicIngredient?.(part,product,amount))target=route;
+ }else if(part&&window.isFoodSection?.(route.slice(1)))target=route;
+ const view=urlOf(target);
  return new URL(view.href.slice(homeURL.href.length),publicURL).href;
 }
 // Im Verlauf selbst steht nur ein Schlüssel. Eingaben bleiben bis zum Neuladen
@@ -132,7 +144,7 @@ function visitURL(url,extra={},replace=false){
     else if(currentRoute.startsWith('#kochbuch/')&&bookEntry)extra.bookEntry=bookEntry;
    }
    currentEntry=nextReading();
-   try{history.pushState({entry:currentEntry,previous,previousTitle:document.title,...extra},'',url)}
+   try{history.pushState(historyEntry({entry:currentEntry,previous,previousTitle:document.title,...extra}),'',url)}
    catch{location.assign(url);return}
   }
   currentRoute=foodLocation.hash;

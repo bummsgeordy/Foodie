@@ -3,11 +3,10 @@
   "private": true,
   "scripts": {
     "build": "node build.cjs && python3 scripts/check_search.py",
-    "test": "node src/materia/daten-test.cjs && node src/materia/profil-test.cjs && node src/etikett/alltag-test.cjs && node src/auswahl-test.cjs && node src/tageswerte-test.cjs && node src/profil-speicher-test.cjs && python3 pruefen.py && node test.cjs && node src/kueche/suche-test.cjs && node test-web.cjs && python3 scripts/check_search.py"
+    "test": "node src/materia/daten-test.cjs && node src/materia/profil-test.cjs && node src/etikett/alltag-test.cjs && node src/auswahl-test.cjs && node src/tageswerte-test.cjs && node src/profil-speicher-test.cjs && python3 pruefen.py && node test.cjs && node src/kueche/rechnung-test.cjs && node src/kueche/suche-test.cjs && node test-web.cjs && python3 scripts/check_search.py"
   },
   "devDependencies": {
     "jsdom": "31.3.0",
-    "qrcode": "1.5.4",
     "terser": "5.47.1"
   }
 }

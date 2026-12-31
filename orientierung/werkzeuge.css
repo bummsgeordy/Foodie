@@ -161,7 +161,7 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 .hasGuide #abnehmen .wdSum .eyebrow{color:#24443e;font-size:15px;text-transform:none;letter-spacing:normal}
 .hasGuide #abnehmen .wdInner{max-width:none;margin:0;padding:14px 0}
 .hasGuide #abnehmen .wdMode button{font-size:16px;min-height:44px}
-.hasGuide #abnehmen :is(select,input[type=number]),.hasGuide #beratung select{font-size:16px;border:1px solid #becbd4;background-color:white;color:#243340;min-height:44px;max-width:100%}
+.hasGuide #abnehmen :is(select,input[type=number]){font-size:16px;border:1px solid #becbd4;background-color:white;color:#243340;min-height:44px;max-width:100%}
 #wdChecks label{font-size:16px;min-height:48px}
 .hasGuide #abnehmen #wdChecks small,.hasGuide #abnehmen :is(.wdBudget,.wdCaution,.wdHead) {font-size:14px}
 .weekIntro div,.healthLinks{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:15px 0}
@@ -522,7 +522,7 @@ body #contentStart #start .hero{display:grid;grid-template-columns:minmax(0,1fr)
 #contentStart #pfDelta>p{margin:9px 0}
 #contentStart #pfDelta .pfChanges>*{min-width:0;flex:1 1 105px;overflow-wrap:anywhere}
 #contentStart #pfDelta .pfChanges b{color:var(--food-ink);font-size:1rem}
-#contentStart .profilePanel .readBar{padding-inline:14px}
+#contentStart .profilePanel .readBar{padding-inline:14px;flex-wrap:wrap;overflow-wrap:anywhere}
 #contentStart .isBrief th:first-child{width:42%}
 #contentStart .isBrief thead th{background:var(--food-pale)}
 #contentStart .isBrief thead th button{color:var(--food-ink)}

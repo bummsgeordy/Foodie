@@ -187,7 +187,7 @@ const rows=[...entries.values()].filter(r=>!r.nested);
 for(const r of rows){
  if(r.dest==='start/plotAxis')r.purpose='Diagramm in „Nahrungsmittel finden“';
  if(r.dest==='atlas/preise')r.purpose='Preistabelle in „Lebensmitteldaten“';
- if(r.dest==='beratung')r.purpose='Gesprächskarte zum Drucken';
+ if(r.dest==='beratung')r.purpose='Küchenfragen mit Beispielen zum Ausprobieren';
  if(r.dest==='gesundheit')r.purpose='Beispiele mit Belegen';
  if(r.dest==='kochbuch')r.purpose='Rezept kochen';
  if(r.dest==='gerichte'||r.dest.startsWith('gerichte/'))r.purpose='Varianten vergleichen';
@@ -302,7 +302,7 @@ const terms={
  "gesundheit":"Ernährung Nieren Knochen Schilddrüse Darm Diabetes Osteoporose Kalzium Jod Herz Kreislauf Vollkorn",
  "muskeln": "Muskeln beim Abnehmen erhalten GLP-1 Medikamente Krafttraining Muskelmasse",
  "halten": "Gewicht halten Hunger Gewohnheiten",
- "beratung": "Kurzinfos zum Ausdrucken Beratung Praxis",
+ "beratung": "Küchenfragen Fragen aus dem Alltag Zutaten tauschen Teller teilen Salz Jod Budget Appetit Linsen Fett LDL Getränke Blutdruck Diabetes Leber Eiweiß Muskelerhalt",
  "umwelt": "Klima, Wasser und Saison Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau",
  "gesellschaft": "Tierwohl und Arbeitsbedingungen Lieferketten Haselnüsse Saisonkräfte Eiercode Herkunft Fairtrade",
  "gesellschaft/budgetInputs":"Grundpreis Preis pro Portion Eiweißpreis Haushaltsbudget",

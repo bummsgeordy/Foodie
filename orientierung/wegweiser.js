@@ -616,16 +616,15 @@ function toolTitle(heading,title,question){
  }
 }
 // Ein Wechsel der Auswahl darf nicht die alte Voreinstellung als Titel stehen lassen.
-for(const [field,id] of [['fxReplace','ersatz'],['fxTalk','beratung']]){
- document.getElementById(field).addEventListener('change',()=>{
+document.getElementById('fxReplace').addEventListener('change',()=>{
+  const id='ersatz';
   if(!foodLocation.hash.startsWith('#'+id+'/'))return;
   const title=katalog.entries.get(id).title;
   toolTitle(document.querySelector('#'+id+' h1'),title);
   const leaf=$('trail').querySelector('span');
   leaf.textContent=title;
   document.title=title+' · Foodie';
- });
-}
+});
 
 // Dieselben Diagramme können aus mehreren Unterthemen geöffnet werden.
 const resultLinks=new Map();
@@ -658,8 +657,8 @@ function detailPage(id,part){
   document.title=title+' · Foodie';
  }
  const g=r?.topics.includes(from)?from:r?.g;
- const chapter=katalog.groups[g]?.k;
- const view=id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
+ const chapter=id==='beratung'?null:katalog.groups[g]?.k;
+ const view=id==='beratung'?'wissen':id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
   chapter==='alltag'?'alltag':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen';
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
@@ -668,6 +667,7 @@ function detailPage(id,part){
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
  if(chapter&&id!=='kochbuch'&&FoodieKapitel.direkt[chapter+'/'+g]!==id)parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
+ if(id==='beratung')parents.push(['wissen/alltagsfragen','Fragen aus dem Alltag']);
  if(id==='tagesplanung')parents.splice(0,parents.length,['kochbuch','Ausprobieren',true]);
  if(id==='abnehmen'&&['brotzeit','getraenk','volumen'].includes(part))parents.push(['abnehmen/bilanz','Wochenbilanz',true]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
@@ -701,6 +701,15 @@ function detailPage(id,part){
  }
  if(label)document.title=label+' · Foodie';
  sizeHeader();
+ if(id==='beratung'&&!window.foodReturn){
+  // Bestehende Verweise öffnen die passende Frage. Alle anderen bleiben lesbar.
+  const nr=part==='kraft'?10:topicOrigin()==='gesundheit/diabetes'?12:topicOrigin()==='gesundheit/khk'?2:null;
+  if(nr){
+   const q=document.querySelector('#foodQuestions [data-question="'+nr+'"]');
+   reveal(part==='kraft'?q.querySelector('h3'):q.querySelector('summary'));
+   return true;
+  }
+ }
  if(id==='etikett'&&part){
   const area=document.getElementById(part==='eigene'?'etikettVergleich':part);
   if(area&&document.getElementById('etikettenTool').contains(area)){
@@ -752,6 +761,7 @@ window.foodReading=hash=>{
  const state={id,part,focus:[...shadow.querySelectorAll('main a')].indexOf(shadow.activeElement)};
  if(!root)return state;
  if(id==='kochbuch')state.book=window.cookReading();
+ if(id==='beratung')state.questions=kitchenAdvicePage.snapshot();
  state.details=[...root.querySelectorAll('details')].map(e=>e.open);
  state.tables=[...root.querySelectorAll('[data-values]')].map(e=>[e.dataset.values,e.getAttribute('aria-expanded')==='true']);
  state.offsets=[...root.querySelectorAll(scrollBoxes)].map(e=>e.scrollLeft);
@@ -773,7 +783,7 @@ window.foodReading=hash=>{
  if(id==='umwelt')state.point=selectedE;
  if(id==='umwelt'&&part==='chain')state.agri=window.agriSnapshot?.();
  if(id==='einstieg'&&part==='ausprobieren')state.quick={quickIndex,quickRatio};
- if(id==='ersatz'||id==='beratung')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
+ if(id==='ersatz')state.genericTitle=root.querySelector('h1').textContent===katalog.entries.get(id).title;
  if(root.id===id&&!['visualisierungen','kochbuch','etikett'].includes(id)){
   state.form=Object.fromEntries([...root.querySelectorAll(controls)].filter(e=>!['eur0','eur1','dailyK','dailyP'].includes(e.id)&&!e.closest('.proteinCalc'))
    .map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
@@ -817,6 +827,12 @@ window.restoreReading=state=>{
  const listY=state.book?.fields?window.cookListOffset(state.book):null;
  window.scrollTo(0,listY??state.readingY);
  menuState();trackSection();
+};
+window.isFoodSection=key=>{
+ if(katalog.entries.has(key))return true;
+ const [id,part,group,section,...extra]=key.split('/');
+ if(id==='einstieg'&&part==='kapitel'&&!extra.length)return Object.hasOwn(gruppen,group)&&(!section||gruppen[group].some(([name])=>name===section));
+ return !group&&/^[a-zA-Z][\w-]*$/.test(part)&&!!document.getElementById(id)?.contains(document.getElementById(part));
 };
 const sharePage=shadow.querySelector('.sharePage');
 if(sharePage){

@@ -68,8 +68,13 @@ module.exports=function testEntdecken(html,url){
   assert.deepEqual(values(),['wrap','kaese','gurke','beeren','wasser','kuehl']);
   click('[data-start=hafer]');
   assert.equal(values()[1],'soja');
+  const beforeShuffle=values();
   click('#andere');
   assert.notEqual(values()[1],'soja');
+  // Die Zufallsbox darf Beeren schon im vierten Fach enthalten.
+  // Vor den festen Kombinationen den bekannten Ausgangszustand wiederherstellen.
+  click('#rueck');
+  assert.deepEqual(values(),beforeShuffle);
 
   let count=0;
   for(const base of ['brot','wrap','hafer']){

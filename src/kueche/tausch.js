@@ -82,9 +82,9 @@ function swapRoute(r,count){
 // Bedarfsdaten und Plan bleiben von der zuletzt besuchten Variante getrennt.
 // Hier werden nur eine flüchtige Vorschau und die letzte Vergleichswahl gehalten.
 let recentRecipe=null,comparisonRecipe=null;
-function selectionOf(r,nodes,count,route){
+function selectionOf(r,nodes,count,route,prices={}){
  const copy=nodes===r.nodes?nodes:clone(nodes);
- const group=planGroup(r,copy,false,count);
+ const group=planGroup(r,copy,false,count,prices);
  const g=proteinGroup(r),choice=g?pick(copy,g):null;
  const option=group.options.find(o=>o.id===r.id&&o.ingredientChoice===choice);
  const standard=!r.blend&&catalogVersions(r).find(v=>v.shown===choice);

@@ -30,12 +30,16 @@
 <div class="kbLinks"><a href="#einstieg/kapitel/alltag/planen">Mahlzeiten planen</a><a href="#etikett">Etiketten verstehen</a><a href="#gerichte">Einkaufslisten</a></div>
 </div>
 <div id="kb-page" hidden>
-<div id="kb-proteins" hidden></div>
-<div id="kb-intro" class="foodIntro" hidden></div>
-<p id="kb-origin"></p>
-<div class="kbTools"><a href="#kochbuch">← Alle Rezepte</a><button id="kb-cook" class="primary">Kochmodus starten</button></div>
-<div class="titlebar"><p id="kb-meta" class="meta"></p>
-<div class="counter" role="group" aria-label="Portionen"><button id="kb-minus" aria-label="Eine Portion weniger">−</button><span id="kb-serves"></span><button id="kb-plus" aria-label="Eine Portion mehr">+</button></div></div>
+<div class="kbHead">
+ <div class="kbHeading" id="kb-heading">
+  <div id="kb-intro" hidden></div>
+  <p id="kb-meta" class="meta"></p>
+ </div>
+ <div id="kb-proteins" hidden></div>
+ <div class="kbActions"><div class="counter" role="group" aria-label="Portionen"><button id="kb-minus" aria-label="Eine Portion weniger">−</button><span id="kb-serves"></span><button id="kb-plus" aria-label="Eine Portion mehr">+</button></div>
+  <button id="kb-cook" class="primary">Kochmodus starten</button>
+ </div>
+</div>
 <p id="kb-transfer" role="status" hidden></p>
 <div class="kbPlanLine"><p id="kb-overview"></p><button id="kb-planQuick" type="button">+ 1 Portion zum Tagesplan</button></div>
 <nav id="kb-jump" aria-label="Im Rezept">
@@ -48,7 +52,7 @@
 <button type="button" class="link" id="kb-retrace" hidden></button>
 <div class="workspace">
 <div class="canvas">
- <section id="kb-steps" aria-label="Ablaufdiagramm">
+ <section id="kb-steps" tabindex="-1" aria-label="Ablaufdiagramm">
  <div class="graphHead" id="kb-valueBar">
   <div id="kb-direct" role="group" aria-label="Wert für den Ablauf wählen">
    <button type="button" data-direct="nutrition" aria-controls="kb-fastMetrics kb-planSingle">Nährwerte</button>
@@ -57,30 +61,31 @@
   </div>
   <button id="kb-readout" type="button" aria-haspopup="dialog" aria-controls="kb-picker"></button>
   <strong id="kb-scope"></strong><button type="button" id="kb-showVariants" aria-controls="kb-choices">Varianten ↓</button><button type="button" id="kb-showIngredients" aria-controls="kb-basket">Zutatenliste ↓</button></div>
- <div id="kb-fastMetrics" role="group" aria-label="Nährwerte je Portion, Einzelwert wählen"></div>
  <button type="button" id="kb-planSingle" aria-controls="kb-goal" hidden><b></b> Zur Bilanz ↓</button>
  <div id="kb-clock">
   <div class="kbPlanTitle"><h2 id="kb-planTitle" tabindex="-1">Zeitplan</h2><span id="kb-planUnit"></span><button id="kb-toText" type="button" aria-controls="kb-classic">Anleitung ↓</button></div>
-  <p id="kb-clockPortion"></p>
   <p id="kb-whenHint"></p>
   <div id="kb-work" aria-label="Zeitplan in Minuten ab Beginn der Zubereitung" role="group"></div>
   <p class="legend" id="kb-scaleNote"></p>
+ <div id="kb-fastMetrics" role="group" aria-label="Nährwerte je Portion, Einzelwert wählen"></div>
  </div>
  </section>
- <section id="kb-choices" aria-label="Varianten vergleichen"></section>
- <section id="kb-basket" class="kbShopping" aria-labelledby="kb-ingredientsTitle">
+ <section id="kb-choices" aria-label="Varianten vergleichen" tabindex="-1"></section>
+ <div id="kb-undoRow" hidden><span id="kb-lastChange" role="status"></span><button type="button" class="link" id="kb-undo">Rückgängig</button></div>
+ <section id="kb-basket" tabindex="-1" class="kbShopping" aria-labelledby="kb-ingredientsTitle">
   <div class="graphHead"><h2 id="kb-ingredientsTitle" tabindex="-1"></h2><button id="kb-all" aria-haspopup="dialog">Zutaten anpassen</button></div>
   <div id="kb-ingredientMode" role="group" aria-label="Zutaten ordnen">
    <button type="button" aria-controls="kb-ingredients" data-ingredients="steps" aria-pressed="true">Nach Zubereitung</button>
    <button type="button" aria-controls="kb-ingredients" data-ingredients="shopping" aria-pressed="false">Einkaufsliste</button>
   </div>
   <p class="hint" id="kb-ingredientHint"></p>
+  <div id="kb-shoppingBill" hidden></div>
   <div class="kbShoppingStatus"><span id="kb-openCount" role="status"></span><button type="button" id="kb-onlyOpen" aria-pressed="false" aria-controls="kb-ingredients">Nur offene</button></div>
   <div id="kb-ingredients"></div>
   <p id="kb-pantry" class="hint" hidden></p>
  </section>
 </div>
-<section id="kb-goal" aria-label="Wert und Ziel">
+<section id="kb-goal" tabindex="-1" aria-label="Wert und Ziel">
  <div class="kbGoalHead"><div id="kb-modes" role="group" aria-label="Bilanz je Portion">
   <button type="button" data-mode="nutrition" aria-controls="kb-dayRows kb-metric kb-result">Nährwerte</button>
   <button type="button" data-mode="price">Kosten</button>
@@ -113,12 +118,14 @@
 <section id="kb-classic" aria-labelledby="kb-classicTitle">
  <h2 id="kb-classicTitle" tabindex="-1">Klassische Rezeptanweisung</h2>
  <p id="kb-textInfo"></p>
+ <p id="kb-origin"></p>
  <ol id="kb-directions"></ol>
  <button type="button" id="kb-toPlan" aria-controls="kb-clock">↑ Zum Zeitplan</button>
 </section>
 <div class="below">
  <h2>Worauf kommt es hier an?</h2><p id="kb-idea"></p><p id="kb-note"></p><p id="kb-allergens" class="footnote"></p>
  <div class="kbLinks" id="kb-links"></div>
+ <div class="kbTools"><a href="#kochbuch">← Alle Rezepte</a></div>
  <details id="kb-proof"><summary>Quellen und Berechnung</summary>
  <div id="kb-template"></div>
  <h3>Mengen und Nährwerte</h3>
@@ -126,12 +133,12 @@
  <p>Wir rechnen je Zutat mit dem Wert für 100 g oder 100 ml, multipliziert mit der verwendeten Menge und geteilt durch 100 und die Portionszahl. Erst die Anzeige wird gerundet. Salz aus Natrium gemäß <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02011R1169-20250401">LMIV, Anhang I</a>. Der Gesamtzucker enthält auch Milchzucker und Zucker aus ganzem Obst.</p>
  <p>Für den Balken zählen nur freie Zucker. Dazu gehören zugesetzter Zucker sowie Zucker aus Honig, Sirup, Saft und Saftkonzentrat. Die <a href="https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/ernaehrungsempfehlung/10-regeln/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf">DGE</a> empfiehlt weniger als 10 % der Tagesenergie. Bei unklarer Zusammensetzung zeigt die Schraffur, wie viel höchstens hinzukommen könnte. Die Zutatenliste deines Produkts kann abweichen.</p>
  <p>Die mit Σ gekennzeichneten Werte enthalten die Zutaten der vorherigen Schritte entlang der durchgezogenen Pfeile. Gestrichelte Verbindungen zeigen nur den Ablauf. Die Rechnung umfasst das gesamte eingesetzte Öl und die Sauce. Garverluste, Nachwürzen, Reste und ungewogene Zutaten bleiben offen. Wasser zählt vereinfacht ohne Nährwerte und Kosten. Alle Zeiten sind Schätzungen. Ein Timer hilft beim Erinnern. Prüfe Garzustand und bei Bedarf die Kerntemperatur. <a href="#einstieg/kapitel/quellen/kueche">Küchenhygiene</a></p>
- <p>Die Kosten betreffen die verbrauchten Mengen. Eigene Grundpreise aus Foodie haben Vorrang. Zusätzlich eingegebene Preise in diesem Rezept gelten nur hier. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
+ <p>Die Kosten beziehen sich auf die verbrauchten Mengen. Wir addieren vor dem Runden. Einzelbeträge können deshalb zusammen um ein paar Cent abweichen. Ein Preis im Rezept ersetzt deinen Grundpreis nur für diese Variante und ihre Kopie im Tagesplan. Ganze Packungen, Energie und Vorräte ändern den Kassenbetrag. <a href="#preise">Grundpreise prüfen</a> · <a href="#budget">Einkauf planen</a></p>
  <p>Klima zeigt die Treibhausgase der Zutaten bis zum Einkauf nach dem <a href="https://www.umweltbundesamt.de/system/files/medien/6232/dokumente/ifeu_2020_oekologische-fussabdruecke-von-lebensmitteln.pdf#page=5">ifeu-Modell für Deutschland</a>. Küchenenergie und Einkaufsfahrt sind ausgenommen. Bei fehlenden Werten steht eine Teilsumme, ohne Hochrechnung. Ein Stern kennzeichnet Näherungen. <a href="#umwelt">Weitere Umweltwirkungen</a></p>
  <div id="kb-climateProof"></div>
  <p>Die Übersicht zeigt, wie viel eine Portion zum Tag beiträgt. Bei einem Einzelwert kannst du ein eigenes Ziel festlegen und weitere Mahlzeiten berücksichtigen. Diese Rezeptziele gelten bis zum Neuladen. Für Energie und Eiweiß übernimmt Foodie die Angaben aus dem Bedarfsrechner.</p>
  <p>Foodie-Rezeptvarianten, noch nicht in der Küche überprüft. Nährwerte aus dem Bundeslebensmittelschlüssel 4.0, Max Rubner-Institut 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ergänzt durch Produktangaben. Namen gekürzt und Portionswerte berechnet. <a href="#atlas">Datenbank und Belege</a></p>
- <p>Stand der Rezept- und Produktdaten vom 19.12.2026. Preise und Rezepturen können sich ändern. Prüfe bei Bedarf das aktuelle Etikett.</p><div id="kb-sources"></div>
+ <p>Stand der Rezept- und Produktdaten vom 19.12.2026. Sojasaucen am 31.12.2026 erneut abgeglichen. Preise und Rezepturen können sich ändern. Prüfe bei Bedarf das aktuelle Etikett.</p><div id="kb-sources"></div>
  </details>
 </div>
 </div>

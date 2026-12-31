@@ -18,14 +18,19 @@ function initPlanung(catalog,templates){
  const amount=(r,key,n)=>Number.isFinite(r[key])?r[key]*n:null;
  const portions=n=>n===.5?'½ Portion':n.toLocaleString('de-DE')+(n===1?' Portion':' Portionen');
  const estimate=(r,n)=>{
-  const price=r.priceItems.reduce((sum,x)=>sum+rateOf(x.id)*x.m/1000,0)*n/r.servings;
+  const amounts=r.priceItems.map(x=>{
+   const rate=rateOf(x.id);
+   return Number.isFinite(rate)?rate*x.m/1000:null;
+  });
+  if(amounts.some(p=>p===null))return 'offen';
+  const price=amounts.reduce((sum,x)=>sum+x,0)*n/r.servings;
   return price.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
  };
  const contribution=(r,n)=>[
   display(amount(r,'protein',n),'protein')+' Eiweiß',
   display(amount(r,'kcal',n),'kcal'),
   r.salt==null?'Salz offen':display(amount(r,'salt',n),'salt')+' Salz'
- ].join(' · ')+(r.priceItems?' · ca. '+estimate(r,n):'');
+ ].join(' · ')+(r.priceItems?' · Kosten '+estimate(r,n):r.recipeCost?' · Zutaten '+r.recipeCost(n).replace(' €','\u00a0€'):'');
  // Die vier Schaltflächen filtern nur die Vorschau. Die Bilanz bleibt dabei erhalten.
  const types={breakfast:['Frühstück'],meal:['Hauptmahlzeit','Abendessen'],snack:['Snack']};
  const matches=(r,key)=>key==='all'||r.type.some(t=>types[key].includes(t));
@@ -34,7 +39,7 @@ function initPlanung(catalog,templates){
   box.replaceChildren();
   if(box.hidden)return;
   const label=document.createElement('span'),buttons=document.createElement('div');
-  label.textContent=group.label;
+  label.textContent=group.label+(group.wholeRecipe?' · wechselt das ganze Rezept':'');
   buttons.setAttribute('role','group');
   buttons.setAttribute('aria-label',group.label+' · '+group.title);
   for(const option of group.options){
@@ -50,6 +55,12 @@ function initPlanung(catalog,templates){
    buttons.append(b);
   }
   box.append(label,buttons);
+  if(group.options.some(o=>o.usesRecipePrice)&&group.options.some(o=>!o.usesRecipePrice)){
+   const hint=document.createElement('small');
+   hint.textContent=group.wholeRecipe?'Eigene Rezeptpreise gelten für die jeweilige Variante. Beim Zurückwechseln sind sie wieder da.':
+    'Dein eigener Preis gilt nur für die gewählte Zutat. Wenn du sie wieder wählst, gilt er erneut.';
+   box.append(hint);
+  }
  }
  function preview(){
   const group=activeGroup(),r=chosenDish(group);
@@ -226,6 +237,9 @@ function initPlanung(catalog,templates){
    title.href=entry.recipe.href;
    title.onclick=entry.recipe.open;
    row.querySelector('img').src=entry.recipe.image;
+   const basis=row.querySelector('.planCookCount'),r=entry.recipe;
+   basis.hidden=!(r.cookCount&&r.cookCount!==2||r.usesRecipePrice);
+   basis.textContent=basis.hidden?'':'Einkauf im Rezept für '+portions(r.cookCount)+(r.usesRecipePrice?' · eigener Rezeptpreis':'');
   }
   if(items){
    row.querySelector('.planComponents').textContent=kind==='food'?'':describe(items,count/entry.recipe.servings);
@@ -260,7 +274,7 @@ function initPlanung(catalog,templates){
    change(plan.get(key),quantity);
   }else{
    const row=document.createElement('li');
-   row.innerHTML=`${items?'<strong class="planRowTitle"></strong><p class="planComponents small"></p>':'<div class="planDish"><img width="56" height="42" alt=""><a class="planRowTitle"></a></div><div class="planOptions" hidden></div>'}
+   row.innerHTML=`${items?'<strong class="planRowTitle"></strong><p class="planComponents small"></p>':'<div class="planDish"><img width="56" height="42" alt=""><a class="planRowTitle"></a></div><div class="planOptions" hidden></div><p class="planCookCount small" hidden></p>'}
     ${kind==='meal'?'<p class="planInstructions small"></p>':''}
     <p class="planContribution small"></p>
     <div class="planControls"><div class="planSteps" ${kind==='food'?'hidden':''}>
@@ -306,8 +320,7 @@ function initPlanung(catalog,templates){
  // Nur erneutes Hinzufügen derselben unveränderten Variante erhöht ihre Menge.
  function sameRecipe(entry,r){
   if(entry.kind!=='recipe'||entry.recipe.key!==r.key)return false;
-  const signature=o=>o.preset?'':o.signature||'';
-  return signature(entry.recipe)===signature(r);
+  return entry.recipe.signature===r.signature&&entry.recipe.recipePrices===r.recipePrices&&entry.recipe.cookCount===r.cookCount;
  }
  function addPortion(group,r,quantity){
   const existing=[...plan].find(([,e])=>sameRecipe(e,r));
@@ -323,7 +336,7 @@ function initPlanung(catalog,templates){
   const custom=adjusted&&!adjusted.preset;
   const chosen=adjusted?{...standard,...adjusted,title:adjusted.title+(custom&&!adjusted.blend?' (angepasst)':'')}:standard;
   // Die Standardliste bleibt unverändert. Persönliche Mengen behalten ihre eigene Kopie.
-  const source=custom&&adjusted.group||base;
+  const source=adjusted?.group||base;
   const options=source.options.map(o=>o.key===chosen.key?chosen:o);
   preferred={...source,options};
   picker.value=base.id;
@@ -616,7 +629,8 @@ function initPlanung(catalog,templates){
  };
  switchMode('food');
  window.refreshDayMeals=()=>{
-  for(const entry of plan.values())if(entry.items)entry.values.textContent=contribution(entry.recipe,entry.count);
+  for(const entry of plan.values())entry.values.textContent=contribution(entry.recipe,entry.count);
+  if(picker.value)preview();
   if(personal())updateDraft();
   if(library.length)renderLibrary();
  };

@@ -90,7 +90,15 @@ Eine Portion mit 571 kcal liefert im Beispiel rund 25 % der Tagesenergie. Kocht 
 
 **Rezept und Tagesplan.** Rezepte, Lebensmittel und eigene Mahlzeiten verwenden dieselben acht Nährwerte. Ein einzelnes Lebensmittel zählt mit der gewählten Menge in g oder ml entsprechend dem Datensatz. Bei eigenen Mahlzeiten beschreiben die Zutaten eine Portion. Die Übernahme aus dem Mahlzeitenrechner kopiert die gesamte Zutatenliste als eine Portion. Preise und lokal geänderte Vergleichsziele dieses Rechners werden nicht übertragen. Der Tagesplan übernimmt die im Bedarfsrechner gewählte Orientierung.
 
+**Was der Tausch verändert.** Im Kochbuch vergleichen wir dieselbe Anzahl Teller vor und nach einer Änderung. Bei einer halben Portion wird jede Zutat geteilt. Wer nur den Reis halbiert, lässt Gemüse, Sauce und Eiweißquelle unverändert. „Trocken“ meint die eingewogene Menge vor dem Garen. Bei abgetropften oder bereits gegarten Zutaten gilt der im Rezept genannte Zustand. Wir rechnen das Wasser beim Kochen und den Putzverlust beim Einkauf nicht pauschal in ein neues Gewicht um. Die angezeigte Zeit ist eine Orientierung. Eine Küchenidee ist kein sensorischer Test und keine Allergenprüfung.
+
+**Kosten im Kochbuch.** Der Betrag im Einkauf ergibt sich aus der verbrauchten Menge mal dem Preis pro Kilogramm oder Liter, geteilt durch 1.000. Gleiche Zutaten werden zusammengezählt. Verpackungsgrößen und Reste können den Kassenbetrag ändern. Häkchen helfen beim Einkauf, der Betrag für das Rezept bleibt derselbe. Ein ausdrücklich gesetzter Rezeptpreis gilt im aktuellen Rezept und in der daraus übernommenen Planzeile. Die allgemeine Preisliste und die gespeicherten Angaben aus dem Bedarfsrechner bleiben getrennt. Im Tagesplan gilt der Preis für die dort eingetragene Portionenzahl. Die Rezeptkopie behält die ursprünglich zum Kochen eingestellte Menge.
+
+**Fehlende Beiträge.** Ein echter Nullwert zählt mit. Fehlt ein Wert, bleibt die vollständige Summe offen. Sind für ein bestimmtes Merkmal auf beiden Tellern genau dieselben Zutaten mit gleichen Mengen unbekannt, fällt ihr Beitrag bei der Differenz weg. Die Zutaten können in mehreren Schritten vorkommen. Ändert sich eine der unbekannten Mengen, bleibt auch die Differenz offen. Eine Klimanäherung bleibt als solche markiert. Jeder Wert, jeder Vergleich und jede Hälfte wird erst für die Anzeige gerundet.
+
 Im Tagesplan kann man Mengen ändern, halbe Mahlzeiten anrechnen und Einträge entfernen. Die Zutaten bleiben bis zum Neuladen im Tab. Spätere Änderungen im Mahlzeitenrechner verändern einen vorhandenen Eintrag nicht. Erst nach der Addition wird gerundet. Spannen für freie Zucker werden nach außen gerundet. Die Balken enden bei 100 %, der Text zeigt auch höhere Anteile. Ein Endstrich kennzeichnet die obere Orientierung bei Salz, gesättigten Fettsäuren und freien Zuckern. Bei Ballaststoffen zeigt der Pfeil nach oben die Mindestmenge. Fehlen einzelne Ballaststoffwerte, bleibt die bekannte Teilsumme mit ihrem ungefähren Beitrag sichtbar. Eiweiß, Kohlenhydrate und Fett dienen dem Vergleich. Der persönliche Eiweißrichtwert des Autors ist blau gekennzeichnet. Die Wahl der Referenz ändert keine Nährstoffmenge.
+
+**Gleiche Eiweißmenge.** Die Tabelle rechnet mit der gewählten Eiweißmenge und den Eiweißangaben je 100 g oder 100 ml. Fehlt die Bezugszahl oder ist sie null, ist dieser Vergleich für das Lebensmittel nicht möglich. Die zusätzliche Lesehilfe erscheint bei mehr als dem Doppelten der in Foodie hinterlegten Beispielportion. Das ist eine redaktionelle Hilfe zum Lesen großer Rechenmengen. Für Verzehr, Versorgung oder Verträglichkeit setzt sie keine Grenze. Einzelheiten und Quellen stehen im [Prüfvermerk zu den Küchenfragen](QUELLEN.md#küchenfragen--geprüft-am-31-dezember-2026).
 
 Eigene Tageswerte können in der jeweiligen Ansicht erprobt werden. Änderungen am Bedarf ersetzen die davon abhängigen Vorgaben. Standardmäßig gelten die Eingaben bis zum Neuladen. Über „Auf diesem Gerät speichern“ lässt sich ein Profil im Browser hinterlegen. Links, Offline-Dateien und strukturierte Rezeptdaten enthalten keine persönlichen Eingaben. Quellen und Rechenbeispiele geprüft am 23.12.2026. Bei Änderungen des Profils, der Energieformel oder der Referenzwerte erneut prüfen.
 
@@ -212,7 +220,7 @@ Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen könn
 
 ## Pflege und Reproduzierbarkeit
 
-Die statischen Seiten, das gemeinsame Skript, CSS, QR-Codes und die Sitemap erstellt [build.cjs](build.cjs) aus der gemeinsamen Vorlage. Die Website benötigt keine Datenbank. Die Quellen der Rechner liegen in [erweiterung.js](erweiterung.js).
+Die statischen Seiten, das gemeinsame Skript, CSS und die Sitemap erstellt [build.cjs](build.cjs) aus der gemeinsamen Vorlage. Die Website benötigt keine Datenbank. Die Quellen der Rechner liegen in [erweiterung.js](erweiterung.js).
 
 ### Gemeinsame Rechenbasis vom 28. Dezember 2026
 

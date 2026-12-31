@@ -177,13 +177,9 @@ function prepareVariant(list,tip,dish){
 // Nur identische Datenlücken dürfen sich bei einer Differenz herauskürzen.
 function compareChoice(option,k){
  const before=current(k);
- const old=overrides;
- let after,comparable;
- try{
-  overrides=option.prices;
-  after=totals(option.nodes,k).bowl;
-  comparable=before.value!=null&&after.value!=null&&sameGaps(recipe,option.nodes,k);
- }finally{overrides=old}
+ const rate=rateFor(option.prices);
+ const after=totals(option.nodes,k,rate).bowl;
+ const comparable=before.value!=null&&after.value!=null&&sameGaps(recipe,option.nodes,k,price,rate);
  const diff=comparable?after.value-before.value:null;
  const amount=comparable?label(Math.abs(diff),k):'';
  const change=!comparable?'Vergleich offen':Math.abs(diff)<1e-8?'gleich':amount.startsWith('<')?'fast gleich':(diff>0?'+ ':'− ')+amount;
@@ -261,6 +257,7 @@ function openFamily(option){
  visit(option.addr);
 }
 function applyChoice(option){
+ keepPrevious(option.text+' gewählt',true);
  recipe=option.nodes;session.transfer='';
  if(session.since!=null)Object.assign(session,{done:[],timers:{},started:{},since:null});
  chosenStep=recipe.findIndex(n=>n.minute===0);
@@ -277,7 +274,9 @@ function drawDishImage(original){
  $('origin').querySelector('strong').textContent=original&&!dish.blend?'Rezeptquelle':'Quelle des Grundrezepts';
  intro.hidden=false;
  intro.classList.add('kbPhoto');
- intro.innerHTML=dishPicture(dish,false,illustration)+'<span>'+safe(caption)+'</span>';
+ $('caption')?.remove();
+ intro.innerHTML=dishPicture(dish,false,illustration)+'<span id="kb-caption">'+safe(caption)+'</span>';
+ placeCaption();
 }
 function drawChoices(){
  const info=instructions(recipe);
@@ -285,20 +284,23 @@ function drawChoices(){
  window.cookTitle=info.name;
  $('meta').innerHTML=info.time+' Min. · '+dish.active+' Min. aktiv'+deviceTags(dish);
  $('note').textContent=[info.note,...info.notes].join(' ');
- $('allergens').textContent='Allergenhinweis · '+info.allergens+'. Bei Änderungen und Allergien bitte alle Packungen prüfen.';
+ $('allergens').textContent= (recipe.some(n=>n.add.some(r=>r[4]))?'Allergenhinweis ohne eigene Zusätze · ':'Allergenhinweis · ')+info.allergens+'. Bei Änderungen und Allergien bitte alle Packungen prüfen.';
  $('variantSources').innerHTML=variantRefs(recipe);
  $('variantSources').hidden=!$('variantSources').textContent;
  const rows=optionsForDish();
  drawProteinChooser(rows);
  const title=rules[metric][0]+' je Portion';
+ const trials=kitchenTrials();
  $('choices').innerHTML=`<h2>Varianten vergleichen <span>· ${title}</span></h2>`+
  rows.map(({title,items},i)=>`<div class="kbSwap" role="group" aria-label="${title}"><strong>${title}</strong><div>${items.map(item=>{
   const summary=item.active?'gewählt':compareChoice(item,metric).change;
   return `<button type="button" data-kbgroup="${i}" data-choice="${item.id}" aria-pressed="${item.active}" ${item.active?'disabled':'aria-haspopup="dialog"'}>${safe(item.text)}<small>${safe(summary)}</small></button>`;
- }).join('')}</div></div>`).join('');
+ }).join('')}</div></div>`).join('')+trialButtons(trials);
  $('choices').onclick=e=>{
   const b=e.target.closest('button');
   if(!b||b.disabled)return;
+  if(b.id==='kb-split'){splitPlate();return}
+  if(b.dataset.trial){previewTrial(trials.find(t=>t.id===b.dataset.trial));return}
   const row=rows[b.dataset.kbgroup];
   previewChoice(row,row.items.find(x=>x.id===b.dataset.choice));
  };
@@ -308,23 +310,22 @@ function previewChoice(row,option){
  const old=row.items.find(x=>x.active);
  const info=r?null:instructions(option.nodes);
  const changedPlan=!r&&session.since!=null;
- const explanation=r?'Du wechselst das ganze Rezept. Beilagen, Mengen und Zubereitung können sich ändern. Dein bisheriger Stand bleibt in diesem Tab erhalten.':
+ const explanation=r?'Du wechselst das ganze Rezept. Beilagen, Mengen und Zubereitung können sich ändern. Dein bisheriger Stand bleibt in diesem Tab erhalten. Eigene Rezeptpreise gelten für die jeweilige Variante.':
   'Gleiche Menge ('+fmt(groupMass(recipe,g),3)+' g'+(g===grain||g===pasta?' trocken':'')+' je Portion). Alle übrigen Zutaten bleiben gleich.';
- const values=Object.keys(rules).map(k=>[k,compareChoice(option,k)]);
- const [,selected]=values.find(([k])=>k===metric);
- const missing=[...new Set([...selected.before.gaps,...selected.after.gaps])];
- const lines=values.map(([k,{before,after,change}])=>`<tr class="${k===metric?'chosen':''}"><th scope="row">${rules[k][0]}</th>${change==='Vergleich offen'?'<td colspan="2">Vergleich offen</td>':`<td>${safe(before.display)}</td><td>${safe(after.display)}</td>`}</tr>`).join('');
+ const values=comparisonValuesFor(option);
+ const selected=values.find(([k])=>k===metric)[1];
  const text=r?(JSON.stringify(r.nodes)!==JSON.stringify(option.nodes)?'Deine bereits angepasste Variante wird geöffnet.':r.name):info.notes.join(' ');
  const duration=info&&info.time!==instructions(recipe).time?'Neue Gesamtzeit ca. '+info.time+' Min. ':'';
  const refs=variantRefs(option.nodes);
+ const practical=g===grain?'Trocken abwiegen und die Wassermenge nach Packung anpassen.':
+  row.title==='Belag'?option.id==='43318'?'Hummus glatt rühren und aufs Brot streichen. Die Gurke bleibt getrennt bis zum Essen knackig.':'Gouda in dünne Scheiben schneiden. Die Gurke erst vor dem Essen auflegen.':'';
  const action=r?'Rezept öffnen':changedPlan?'Wechseln und zurücksetzen':'Variante übernehmen';
  openSheet(safe(old.text)+' → '+safe(option.text),row.title+' · '+portions(),`<p>${explanation}</p>
- <div class="calculation"><p>${rules[metric][0]} je Portion <b>${safe(selected.change)}</b></p>
- ${missing.length?`<small>Angaben fehlen für ${safe(missing.join(', '))}.${selected.change==='Vergleich offen'?'':' Die fehlenden Zutaten bleiben in gleicher Menge enthalten.'}</small>`:''}</div>
- <p>${duration}${safe(text)}</p>${refs?`<small>${refs}</small>`:''}
+ ${changeSummary(option,metric,selected)}
+ <p>${duration}${safe(text)} ${practical}</p>${refs?`<small>${refs}</small>`:''}
+ ${allergyHint()}
  ${changedPlan?'<p><strong>Der neue Ablauf setzt die laufenden Timer und erledigten Schritte zurück.</strong> Mit „Abbrechen“ kochst du unverändert weiter.</p>':''}
- <h3>Je Portion</h3><table><thead><tr><th></th><th>Bisher</th><th>Neu</th></tr></thead><tbody>${lines}</tbody></table>
- <small>„Teil“ steht für eine unvollständige Summe. Bei unterschiedlichen Datenlücken bleibt der Vergleich offen. * Näherung im Klimamodell. Prüfe bei Änderungen Garzeiten und Allergene.</small>`,action,()=>{
+ ${comparisonTable(values,metric)}`,action,()=>{
   if(r){
    sheet.close();
    openFamily(option);

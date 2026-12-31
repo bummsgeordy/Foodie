@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom'),paths=require('./wege.json');
 const root=(process.env.FOODIE_URL||'https://'+fs.readFileSync('CNAME','utf8').trim()).replace(/\/?$/,'/');
-const qr=require('qrcode'),vm=require('node:vm');
+const vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 const errors=[], seen=new Set();
 const recipePaths=require('./src/kueche/adressen.json');
@@ -274,7 +274,9 @@ function openSite(url){
  assert.match(by('kb-directions').textContent,/Sojagranulat.*Rinderhack.*70 °C/s);
  assert.equal(parseInt(by('kb-serves').textContent),2);
  assert.match(by('kb-overview').textContent,/666 kcal/);
- tap('#areaBar a:last-child');
+ assert(nav.getElementById('areaBar').hidden);
+ assert(!nav.getElementById('bookPlan').hidden);
+ tap('#bookPlan');
  assert.match(by('planCount').textContent,/leer/);
  assert.match(by('planRecent').textContent,/Hack und Soja/);
  half();
@@ -298,6 +300,77 @@ function openSite(url){
   assert(!invalid.lastKitchenChoice().blend,fragment);
   invalid.close();
  }
+ visit.close();
+}
+// Die Küchenfragen benutzen dasselbe Rezept wie die öffentliche Suche.
+// Dialogverhalten, Rückweg und Fokus werden zusätzlich im echten Browser geprüft.
+{
+ const visit=openSite(root+paths.beratung),doc=visit.document;
+ const by=id=>doc.getElementById(id),one=s=>doc.querySelector(s),click=s=>one(s).click();
+ const text=id=>by(id).textContent.replace(/\s+/g,' ');
+ const sheet=by('kb-sheet');
+ sheet.showModal??=function(){this.open=true};
+ sheet.close??=function(){this.open=false};
+ visit.scrollBy=()=>{};
+ const edit=(s,v)=>{
+  const field=one(s);
+  field.value=v;
+  field.dispatchEvent(new visit.Event('input',{bubbles:true}));
+ };
+ const questions=[...doc.querySelectorAll('.kitchenQuestion')].sort((a,b)=>a.dataset.question-b.dataset.question);
+ assert(questions.every((q,i)=>q.open&&!q.hidden&&Number(q.dataset.question)===i+1));
+ assert.equal(by('beratung').querySelector('h1').textContent,'Küchenfragen');
+ assert.equal(by('foodQuestions').querySelectorAll('.kitchenTip').length,5);
+ assert.equal(by('kitchenIndex').children.length,3);
+ assert.equal(one('#fxHandout,#fxTalk,#fxPrint,.adviceTabs'),null);
+ assert.equal(questions.length,12);
+ assert(!by('foodQuestions').hidden&&!by('foodSubject').open);
+ assert.equal(one('#foodSubject [aria-pressed=true]').textContent,'Alle');
+ assert.equal(doc.querySelector('meta[name=referrer]').content,'no-referrer');
+ for(let i=1;i<=questions.length;i++){
+  click('[data-subject="'+i+'"]');
+  assert.deepEqual(questions.map(q=>!q.hidden&&q.open),questions.map((_,j)=>j+1===i));
+  assert.equal(visit.location.href,root+paths.beratung);
+  for(const a of questions[i-1].querySelectorAll('a'))assert(urls.includes(a.href.split('#')[0]),a.href);
+ }
+ click('[data-subject="0"]');
+ assert(questions.every(q=>!q.hidden));
+ const originals=JSON.stringify(visit.cookPlanGroups(true));
+ questions[1].querySelector('a').click();
+ assert(sheet.open);
+ assert.equal(visit.location.href,root+recipePaths.sesam);
+ assert.match(text('kb-contents'),/1,86 g → 1,09 g/);
+ assert.match(text('kb-contents'),/Sesam bleibt enthalten/);
+ const initial=text('kb-ingredients');
+ click('#kb-cancel');
+ assert.equal(text('kb-ingredients'),initial);
+ click('#kb-choices [data-trial="grain"]');
+ assert.match(text('kb-contents'),/65 g → 32,5 g/);
+ assert.match(text('kb-contents'),/64,2 g → 39,1 g/);
+ click('#kb-save');assert.notEqual(text('kb-ingredients'),initial);
+ click('#kb-undo');assert.equal(text('kb-ingredients'),initial);
+ click('#kb-choices [data-trial="sauce"]');click('#kb-save');
+ click('[data-ingredients="shopping"]');
+ // 10 g Sesam für zwei zu 4,50 €/kg sind 4,5 Cent Verbrauch.
+ assert.match(text('kb-ingredients'),/Sesam\s*10 g\s*0,05 €/);
+ click('#kb-plus');click('#kb-all');
+ edit('[data-q="rice-0"]','97,5');
+ by('kb-pricesHost').open=true;edit('input[data-kbprice="37935"]','4,0');
+ click('#kb-save');assert(!sheet.open);
+ assert.match(text('kb-shoppingBill'),/5,47 €/);
+ assert.match(text('kb-shoppingBill'),/1,82 €/);
+ assert.match(text('kb-ingredients'),/Salzreduzierte Sojasauce/);
+ assert.equal(JSON.stringify(visit.cookPlanGroups(true)),originals);
+ click('#kb-split');
+ assert.match(text('kb-contents'),/0,91 €/);click('#kb-save');
+ assert.match(text('planRows'),/0,91 €/);
+ click('#planRows .planSteps button:last-child');assert.match(text('planRows'),/1,82 €/);
+ click('#planRows .planRowTitle');click('#kb-plus');click('#kb-addDay');
+ assert.equal(by('planRows').querySelectorAll('.planRowTitle').length,2);
+ click('#planRows .planRowTitle');
+ assert.equal(parseInt(text('kb-serves')),3);
+ assert.match(text('kb-overview'),/1,82 €/);
+ assert.doesNotMatch(visit.location.href+JSON.stringify(visit.history.state),/97[.,]5|planSession|\/plan\/|recipePrices/);
  visit.close();
 }
 // Dieselbe Alltagssituation führt aus der Suche und beim direkten Aufruf zum gleichen Ort.
@@ -988,6 +1061,10 @@ assert.equal(guide.querySelectorAll('#panel .tree a').length,22);
 assert.equal(guide.querySelector('#panel .tree a[href$="alltag-etikett.html"]').textContent,'Etikett prüfen');
 const readingTip=guide.querySelector('.knowList a:first-of-type');
 assert.equal(readingTip.href,root+paths.etikett);
+const dailyQuestions=guide.querySelector('[data-view="wissen"] .knowList [data-live="beratung"]');
+assert.equal(dailyQuestions.href,root+paths.beratung);
+assert.equal(dailyQuestions.closest('.knowList').previousElementSibling.textContent,'Fragen aus dem Alltag');
+assert.match(dailyQuestions.textContent,/Küchenfragen/);
 assert.equal(readingTip.querySelector('.tipBadge').textContent,'Praxistipp');
 assert.equal(readingTip.querySelector('span:last-child').textContent,'Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?');
 for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
@@ -1268,7 +1345,8 @@ assert(!$('wirkung').classList.contains('saltStudy'));
 assert.match($('heartStudy').textContent,/87 von 502 · 17,3 %/);
 assert.match($('heartStudy').textContent,/111 von 500 · 22,2 %/);
 go(paths.beratung+'?von=gesundheit/diabetes','beratung');
-assert.equal($('fxTalk').value,'2');
+assert.equal($('foodQuestions').querySelectorAll('.kitchenQuestion[open]:not([hidden])').length,12);
+assert.equal(guide.querySelector('#trail span').textContent,'Küchenfragen');
 go(paths.abnehmen+'#bilanz','abnehmen');
 $('wdFactor').value='7700';$('wdFactor').onchange();
 go('#kapitel/alltag/bolognese/halb','einstieg');
@@ -1704,15 +1782,19 @@ go(paths.tage,'tage');assert.match($('fxDays').textContent,/Je Tag/);
 go(paths.budget,'budget');input('fxLimit','50.82');input('fxBasket',1);assert.match($('fxCash').textContent,/Genau im Budget/);
 input('fxPersons','0');assert.match($('fxBill').textContent,/prüfen/);input('fxPersons',1);
 go(paths.beratung,'beratung');
-const handouts=['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html'];
-assert.equal($('fxTalk').options.length,handouts.length);
-for(const [i,p] of handouts.entries()){
- input('fxTalk',i);
- await Promise.resolve();
- assert.equal($('fxHandout').querySelector('img').src,root+'qr-'+i+'.svg');
- assert.equal($('fxHandout').querySelector('a').href,root+p);
- assert.equal(read('qr-'+i+'.svg'),await qr.toString(root+p,{type:'svg',margin:4}),'QR-Code '+i);
+// Die sieben Praxishinweise bleiben samt ihren Zielen ohne Umschalten erreichbar.
+const openAnswers=$('foodQuestions');
+const examples=[...openAnswers.querySelectorAll('details.kitchenQuestion[open] a')].map(a=>a.href);
+for(const p of ['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html']){
+ assert.ok(examples.includes(root+p),'Küchenbeispiel fehlt '+p);
 }
+for(const word of ['Blutdruck','LDL-Cholesterin','Typ-2-Diabetes','Fettleber','Sättigung','Krafttraining','Sojagranulat']){
+ assert.ok(openAnswers.textContent.includes(word),word);
+}
+const kitchenReading=new JSDOM(read(paths.beratung)).window.document;
+assert.equal(kitchenReading.querySelectorAll('.kitchenQuestion[open]').length,12);
+assert.equal(kitchenReading.querySelector('#foodSubject,#kitchenIndex'),null);
+assert.doesNotMatch(kitchenReading.body.textContent,/Gesprächskarte|Für das nächste Gespräch/);
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
@@ -2008,6 +2090,10 @@ for(const a of targets){
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
  if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
  else if(a.pathname.endsWith(paths.tagesplanung))assert.equal(nav.querySelector('#trail a:last-of-type').href,root+paths.kochbuch,a.href);
+ else if(a.pathname.endsWith(paths.beratung)){
+  assert.equal(nav.querySelector('#trail a').hash,'#kapitel/wissen');
+  assert.equal(nav.querySelector('#trail a:last-of-type').hash,'#kapitel/wissen/alltagsfragen');
+ }
  else if(a.pathname.endsWith(paths.abnehmen)&&['#volumen','#getraenk','#brotzeit'].includes(a.hash)){
   const trail=[...nav.querySelectorAll('#trail a')];
   assert.equal(trail.at(-2).hash,topic,a.href);
@@ -2174,6 +2260,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · '+Object.keys(paths).length+' Seiten, Foodie für Kinder und Jugendliche, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 7 Druckkarten, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · '+Object.keys(paths).length+' Seiten, Foodie für Kinder und Jugendliche, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 12 offene Küchenfragen mit 7 Praxishinweisen, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

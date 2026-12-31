@@ -1,0 +1,128 @@
+/* Einzelrezept. Ein Titel, dazu Dauer, Foto, Auswahl und Kochstart.
+   Die Rezeptliste und die statische Leseansicht behalten ihr eigenes Layout. */
+body.hasGuide #contentStart #kochbuch:has(#kb-page:not([hidden])){padding-top:.7rem}
+#kitchen .kbHead{display:grid;align-items:center;gap:.55rem 1.3rem;grid-template-columns:minmax(0,1fr);margin:0 0 .45rem}
+#kitchen .kbHeading{
+ display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"bild name" "bild meta" "bild text";
+ align-items:center;gap:.2rem 1rem;min-width:0;line-height:1.35
+}
+#contentStart #kitchen .kbHeading h1{
+ grid-area:name;background:none;border:0;border-radius:0;margin:0;padding:0;
+ font-size:clamp(1.38rem,2.4vw,1.9rem)!important;letter-spacing:-.032em;line-height:1.13;
+ text-wrap:balance;overflow-wrap:anywhere;hyphens:auto
+}
+#kitchen .kbHeading #kb-intro{display:contents}
+#kitchen .kbHeading #kb-intro img.art{
+ grid-area:bild;width:7.5rem;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:.72rem
+}
+#kitchen .kbHeading #kb-intro span{
+ grid-area:text;line-height:1.36;overflow-wrap:anywhere;color:var(--copy);font-size:.94rem
+}
+#kitchen .kbHeading #kb-meta{
+ grid-area:meta;display:flex;align-items:center;flex-wrap:wrap;gap:.18rem .75rem;
+ font-size:.91rem;overflow-wrap:anywhere
+}
+#kitchen .kbHeading .kbDevices{margin:0}
+#kitchen .kbHead #kb-proteins{margin:0;min-width:0}
+#kitchen .kbActions{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+#kitchen .kbActions .counter{gap:0;max-width:100%}
+#kitchen .kbActions #kb-cook{min-height:46px;font-size:.95rem;padding:.53rem .85rem;max-width:100%;hyphens:auto;overflow-wrap:anywhere}
+#kitchen .kbActions .counter button{width:44px;min-height:44px}
+#kitchen .kbActions #kb-serves{display:grid;font-size:1rem}
+#kitchen .kbActions .counter .people{display:block;font-size:.75rem;line-height:1.14;font-weight:550}
+#kitchen .kbActions .counter .people:after{content:none}
+#kitchen #kb-clock #kb-fastMetrics{margin-top:.7rem}
+#kitchen .kbHead #kb-proteins>div{min-width:0}
+#kitchen .kbHead #kb-proteins>div>*{max-width:100%;overflow-wrap:anywhere}
+#kitchen #kb-classic #kb-origin{margin-block:0 .4rem;line-height:1.4}
+#kitchen #kb-classic #kb-readProof{margin-left:.5em}
+#foodieReading #kitchen #kb-intro.kbPhoto img.art{width:clamp(4rem,17vw,7.5rem);height:auto}
+@container rezept (min-width:46rem){
+ #kitchen .kbHead{grid-template-columns:minmax(0,1fr) auto}
+ #kitchen .kbHeading{grid-column:1;grid-row:1}
+ #kitchen .kbActions{grid-column:2;grid-row:1;justify-self:end}
+ #kitchen .kbHead #kb-proteins{grid-column:1/-1}
+ #kitchen .kbHead #kb-proteins>div{display:flex;flex-wrap:wrap;width:auto}
+}
+@container rezept (max-width:45.999rem){
+ #kitchen .kbActions #kb-cook{flex:1 1 8rem}
+ #kitchen .kbHeading{gap:.15rem .65rem}
+ #kitchen .kbHeading #kb-intro img.art{width:clamp(4.35rem,20cqi,6.6rem)}
+ #kitchen .kbHead #kb-proteins>div{flex:1 1 13rem;width:auto}
+ #kitchen .kbHead #kb-proteins>div>*{flex:1;text-align:center}
+ #kitchen .kbHead{margin:0 0 .4rem;gap:.42rem}
+}
+@container rezept (max-width:32rem){
+ #kitchen .kbHeading{grid-template-areas:"bild name" "bild meta" "text text";row-gap:.22rem}
+ #kitchen .kbHeading #kb-intro span{font-size:.87rem}
+ #kitchen .kbHeading #kb-intro img.art{aspect-ratio:1}
+ #kitchen .kbHeading #kb-meta{font-size:.84rem}
+ #kitchen .kbHead #kb-proteins{font-size:.88rem}
+ #kitchen .kbHead #kb-proteins>span{font-size:.83rem;margin-right:0}
+ #kitchen .kbHead #kb-proteins>div{flex-basis:11.5rem}
+ #kitchen .kbActions #kb-cook{padding-inline:.4rem;font-size:.9rem}
+ #kitchen #kb-page #kb-overview{line-height:1.4}
+ #kitchen .kbPortionShare{font-size:.86rem}
+ #kitchen .kbActions{gap:.35rem}
+ #kitchen #kb-page #kb-planQuick{font-size:.88rem}
+}
+@container rezept (max-width:20rem){
+ #kitchen .kbActions .counter button{width:39px}
+ #kitchen .kbHead #kb-proteins>div:has(> :nth-child(3)){flex-basis:100%}
+}
+@media print{
+ #kitchen .kbActions #kb-cook,#kitchen #kb-readProof{display:none}
+}
+
+#kitchen #kb-serves{text-align:center}
+#kitchen #kb-goal .kbPlanLine{grid-column:1/-1;min-width:0;margin:6px 0 11px}
+#kitchen #kb-classic #kb-caption{display:block;color:var(--copy);margin-top:.4rem;line-height:1.45}
+@media screen and (max-width:980px){
+ #kitchen .kbHeading{grid-template-areas:"bild name" "bild meta";align-content:center}
+ #kitchen #kb-valueBar{padding:0 0 .25rem}
+ #kitchen #kb-jump{margin:.5rem 0 .28rem}
+ #kitchen #kb-steps .kbPlanTitle{min-height:1.7rem;margin-bottom:.3rem}
+ #kitchen #kb-steps #kb-whenHint{margin-top:0}
+ /* Das Feld sitzt bereits in der festen Leiste. Ein zweiter Scrollabstand
+    würde das angezeigte Rezept beim Öffnen der Auswahl verschieben. */
+ #kitchen #kb-readout{min-height:44px;scroll-margin:0}
+ #kitchen #kb-steps .graphHead #kb-direct button{min-height:44px}
+}
+
+@container rezept (min-width:62rem){
+ #kitchen .kbHead:has(#kb-proteins:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(21rem,32%);row-gap:.35rem}
+ #kitchen .kbHead:has(#kb-proteins:not([hidden])) .kbHeading{grid-row:1/3}
+ #kitchen .kbHead #kb-proteins:not([hidden]){grid-column:2;grid-row:1;justify-content:flex-end}
+ #kitchen .kbHead #kb-proteins:not([hidden])+.kbActions{grid-row:2}
+}
+@media screen and (max-width:980px) and (max-height:740px){
+ /* Auf sehr niedrigen Bildschirmen steht die Lesehilfe unter dem Ablauf. */
+ #kitchen #kb-clock{display:flex;flex-direction:column}
+ #kitchen #kb-clock #kb-whenHint{order:1;margin:.75rem 0 0}
+ #kitchen #kb-clock :is(#kb-scaleNote,#kb-fastMetrics){order:2}
+}
+/* Bei sehr wenig Höhe bleibt die Wertewahl über dem Zeitplan, alle drei
+   Ansichten unter „Bilanz“. Küchengeräte als kompakte Textzeile. */
+@media screen and (max-width:599px) and (max-height:700px){
+ #kitchen #kb-valueBar #kb-direct{display:none}
+ #kitchen #kb-readout{background:#edf5f1;border-radius:8px;padding:.4rem .6rem}
+ #kitchen #kb-page #kb-steps{padding:0;margin:0}
+ #kitchen #kb-jump{margin:.35rem 0}
+ #kitchen #kb-work{margin-top:12px}
+ #kitchen #kb-work .kbTaskHead>span{display:flex;flex-direction:column;gap:3px}
+ #kitchen #kb-work .kbTaskHead strong{order:-1;margin-top:0}
+ #kitchen #kb-work .kbTask:not(.kbWide) .kbTaskHead .art{order:1}
+ #kitchen .kbHead .kbDevices{display:block;color:var(--copy);line-height:1.2}
+ #kitchen .kbHeading .kbDevice{display:inline;padding:0;background:none;color:inherit;font-weight:550}
+ #kitchen .kbHeading .kbDevice svg{display:none}
+ #kitchen .kbHeading .kbDevice+.kbDevice::before{content:" · "}
+ #kitchen .kbHeading #kb-intro img.art{width:3.75rem}
+ #contentStart #kitchen .kbHeading h1{font-size:1.25rem!important}
+}
+@media screen and (max-width:355px) and (max-height:625px){
+ /* Drei direkt beschriftete Eiweißoptionen überspannen dann die ganze Zeile.
+    Die Gruppe trägt weiterhin ihren zugänglichen Namen. */
+ #kitchen .kbHead #kb-proteins:has(>div>:nth-child(3))>span{display:none}
+ #kitchen .kbHeading #kb-intro img.art{width:3.35rem}
+ #kitchen .kbHeading{column-gap:.45rem}
+}

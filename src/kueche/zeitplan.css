@@ -1,9 +1,9 @@
 #kitchen #kb-whenHint{font-size:.95rem;line-height:1.42;color:#344a55}
 #kitchen #kb-clock{container-type:inline-size}
 #kitchen #kb-work{display:grid;grid-template-columns:repeat(var(--tracks),minmax(0,1fr));position:relative;
- margin:22px 0 18px 38px;column-gap:20px;isolation:isolate}
+ margin:22px 0 18px max(38px, 1.75rem + 12px);column-gap:20px;isolation:isolate}
 #kitchen .kbTick{position:relative;grid-column:1/-1;border-top:1px dashed #d4dfde;pointer-events:none}
-#kitchen .kbTick b{position:absolute;left:-42px;width:26px;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
+#kitchen .kbTick b{position:absolute;right:calc(100% + 16px);width:max-content;top:-.72em;text-align:right;font-size:.84rem;font-weight:570;color:var(--muted)}
 #kitchen .kbTick:before{content:'';position:absolute;left:-9px;top:0;bottom:-1px;width:2px;background:#adc9c0}
 #kitchen .kbTick:after{content:'';width:6px;height:6px;background:#48796d;position:absolute;left:-11px;top:-4px;border-radius:50%}
 #kitchen .kbTick.kbCut:before{background:linear-gradient(#adc9c0 0 calc(50% - 15px),transparent calc(50% - 15px) calc(50% + 15px),#adc9c0 calc(50% + 15px)) center /2px 100% no-repeat,
@@ -46,6 +46,7 @@
 #kitchen .kbTaskSum .share{color:var(--muted);font-weight:550}
 #kitchen .kbTaskSum .excess{color:var(--rust)}
 #kitchen .kbWide .kbTaskSum{border:0;padding:0}
+#kitchen #kb-classicTitle{hyphens:auto;overflow-wrap:anywhere}
 #kitchen #kb-classic{border-top:1px solid var(--line);margin:24px 0 0;padding-top:20px}
 #kitchen #kb-textInfo{color:var(--muted);margin:5px 0}
 #kitchen #kb-directions{list-style:none;padding:0;margin:0;counter-reset:step}
@@ -58,8 +59,8 @@
 #kitchen #kb-directions li p{max-width:none;margin:6px 0 0;font-weight:430;line-height:1.5}
 #kitchen #kb-directions li .kbAmounts{font-size:.92rem;font-weight:550;color:var(--muted)}
 @container(max-width:640px){
- #kitchen #kb-work{column-gap:12px;margin-left:28px}
- #kitchen .kbTick b{left:-32px;width:18px;font-size:.77rem}
+ #kitchen #kb-work{column-gap:12px;margin-left:max(28px, 1.5rem + 9px)}
+ #kitchen .kbTick b{right:calc(100% + 14px);font-size:.77rem}
  #kitchen .kbTask{border-radius:8px;border-left-width:3px;padding:6px 6px 7px;font-size:.84rem}
  #kitchen .kbTaskSpace span{font-size:.83rem}
  #kitchen .kbTaskHead small{hyphens:manual;text-wrap:balance;font-size:.79rem}

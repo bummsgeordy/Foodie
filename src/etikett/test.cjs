@@ -61,10 +61,10 @@ const pageHTML='<!doctype html><html lang="de"><head><meta charset="UTF-8"><meta
    }
    await tap('[data-et="0"]');
    await check('#etResult',/2,54 g/);await check('#etResult',/1,38 g/);await check('#etResult',/1,16 g/);
-   await check('#etFollow',/1\.014 mg/);assert.equal(await link(),'#kochbuch/sesam/light/15');
+   await check('#etFollow',/1\.014 mg/);assert.equal(await link(),'#kochbuch/sesam');await check('#etCook',/15 ml/);
    await tap('#etBasis');await check('#etResult',/16,9 g/);assert(!(await visible('#etTransfer')));
-   await page.fill('#etAmount','10,5');assert.equal(await link(),'#kochbuch/sesam/light/10.5');
-   await page.selectOption('#etVariant','0');assert.equal(await link(),'#kochbuch/sesam/soy/10.5');
+   await page.fill('#etAmount','10,5');assert.equal(await link(),'#kochbuch/sesam');await check('#etCook',/10,5 ml/);
+   await page.selectOption('#etVariant','0');assert.equal(await link(),'#kochbuch/sesam');await check('#etCook',/10,5 ml/);
    await page.fill('#etAmount','-3');assert(!(await visible('#etTransfer')));
    await tap('[data-et="1"]');await check('#etResult',/240 mg/);
    await tap('[data-et-key=sugar]');await check('#etResult',/5 g/);assert.equal(await link(),'#kochbuch/hafer/plain/200');

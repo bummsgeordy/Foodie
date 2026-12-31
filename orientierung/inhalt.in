@@ -10,7 +10,7 @@
 </nav>
 <nav class="subnav" aria-label="Unterthemen" hidden></nav>
 <button id="fold" type="button">Menü schließen ↑</button>
-<nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div><button id="evidenceJump" type="button" hidden>Belege ↓</button></nav></header>
+<nav id="back" aria-label="Seitenpfad" class="guideBack" hidden><a class="previous" hidden></a><div id="trail"></div><a id="bookPlan" data-live="tagesplanung" hidden>Tagesplan</a><button id="evidenceJump" type="button" hidden>Belege ↓</button></nav></header>
 <nav id="altDock" aria-label="Direktzugriff"></nav>
 <dialog id="panel" aria-labelledby="panelLabel">
  <div><h2 id="panelLabel">Übersicht</h2><button type="button" autofocus>Schließen ×</button></div>
@@ -35,9 +35,10 @@
  </div>
  </div>
 
-<h2>Fragen aus dem Alltag</h2>
+<h2 id="alltagsfragen">Fragen aus dem Alltag</h2>
 <div class="knowList">
  <a class="readingTip" data-live="etikett"><span class="tipBadge">Praxistipp</span><span>Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</span></a>
+ <a class="readingTip" data-live="beratung"><span class="tipBadge">Küchenfragen</span><span>Wie passe ich Mengen, Zutaten und Würze an?</span></a>
  <a data-live="bedarf">Wie viel Energie und Eiweiß brauche ich?</a>
  <a data-live="naehrstoffquellen">Woran erkenne ich gute Nährstoffquellen?</a>
  <a data-live="budget">Wie behalte ich die Kosten im Blick?</a>
@@ -232,13 +233,13 @@
 <div class="related"><a href="#ernaehrung/kohlenhydrate">Kohlenhydrate verstehen</a><a href="#alltag/bolognese/halb">Ein Nudelgericht ansehen</a></div>
 <p>Du möchtest dich in Ruhe weiter informieren? <a href="https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html">diabinfo.de</a> erklärt die Ernährung bei Typ-2-Diabetes. Bei <a href="https://www.diabetesde.org/ernaehre-mich-diabetes">diabetesDE – Deutsche Diabetes-Hilfe</a> findest du Anregungen für den Alltag.</p>
 <div data-tools="diabetes"></div>
-<div class="related"><a href="#quellen/diabetesbeleg">Studien und Empfehlungen [7]</a><a data-live="beratung" data-from="gesundheit/diabetes">Gesprächskarte zu Diabetes drucken →</a></div>
+<div class="related"><a href="#quellen/diabetesbeleg">Studien und Empfehlungen [7]</a><a data-live="beratung" data-from="gesundheit/diabetes">Küchenfragen zu Reis und Getränken →</a></div>
 <h2 id="khk">Was hilft bei koronarer Herzkrankheit (KHK)?</h2>
 <p>Bei einer KHK kann der Herzmuskel zu wenig Sauerstoff bekommen. Eine mediterrane Ernährung kann die Behandlung ergänzen. Für den Anfang könntest du Gemüse in Olivenöl statt Butter anbraten und öfter Bohnen oder Linsen mitkochen. <a class="cite" href="#quellen/herzbeleg">[8]</a></p>
 <p>In einer Studie mit Menschen mit KHK hatten über sieben Jahre rund 17 von 100 in der mediterranen Gruppe ein schweres Herz-Kreislauf-Ereignis. In der fettarmen Gruppe waren es 22 von 100. Wie viel eine einzelne Zutat dazu beitrug, bleibt offen. <a class="cite" href="#quellen/herzbeleg">[8]</a></p>
 <div class="related"><a href="#ernaehrung/fette">Fettqualität verstehen</a></div>
 <div data-tools="khk"></div>
-<div class="related"><a data-live="beratung" data-from="gesundheit/khk">Gespräch zu Blutdruck und Salz vorbereiten →</a></div><p class="note">Die Beispiele dienen der Orientierung. Bei einer Erkrankung hat die mit deinem Behandlungsteam vereinbarte Ernährung Vorrang.</p>
+<div class="related"><a data-live="beratung" data-from="gesundheit/khk">Küchenfragen zu Salz und Blutdruck →</a></div><p class="note">Die Beispiele dienen der Orientierung. Bei einer Erkrankung hat die mit deinem Behandlungsteam vereinbarte Ernährung Vorrang.</p>
 <a class="next" href="#alltag/brot/halb"><small>Umsetzung im Alltag</small>Was ändert sich, wenn ich weniger Käse aufs Brot lege? →</a>
 </article>
 <article data-view="umwelt" hidden>

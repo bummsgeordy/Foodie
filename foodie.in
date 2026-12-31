@@ -267,8 +267,20 @@ main{padding-top:22px}
  min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;-webkit-hyphens:auto;hyphens:auto
 }
 .flow th .nameBtn{display:block;width:100%}
-@media(max-width:720px){#atlas .food{width:142px;gap:5px}#atlas .thumb{width:27px;height:27px;padding:2px}}
-@media(max-width:360px){#atlas .food{width:124px}#atlas .thumb{display:none}}
+/* Neben der feststehenden Lebensmittelspalte muss auch auf schmalen
+   Geräten mindestens eine ganze Sortierfläche sichtbar sein. */
+@media(max-width:720px){
+ #atlas{--atlas-name:142px}
+ #atlas .food{width:var(--atlas-name);gap:5px}
+ #atlas .thumb{width:27px;height:27px;padding:2px}
+ #atlasValues{container-type:inline-size}
+ #atlasValues #head button[data-sort]{white-space:normal;width:max-content;max-width:calc(100vw - var(--atlas-name) - 65px);max-width:calc(100cqi - var(--atlas-name) - 29px)}
+ #atlasValues #head th:first-child button[data-sort]{max-width:var(--atlas-name)}
+ #atlasValues #head button[data-sort]>span{min-width:0;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+ #atlasValues #head button[data-sort] small{white-space:normal}
+ #atlasValues #head button[data-sort] svg{flex-shrink:0}
+}
+@media(max-width:360px){#atlas{--atlas-name:124px}#atlas .thumb{display:none}}
 .priceIntro,.priceFilter,.priceLine{display:grid;align-items:start;gap:14px 28px}
 .priceIntro{grid-template-columns:1.3fr 1fr;margin:18px 0}
 #preise :is(h2,p){margin:0 0 .65em}
@@ -436,9 +448,9 @@ main{padding-top:22px}
  .pfTable thead tr th:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
  .pfTable thead tr th:first-child button{display:flex;align-items:center;justify-content:space-between}
  .pfTable thead tr th:first-child .pfShort::before{content:"Sortieren nach "}
- .pfTable tbody th{grid-column:1/-1;display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:5px}
- .pfTable tbody th small{font-size:.79rem;min-width:max-content;margin:0}
- .pfTable tbody .nameBtn{min-height:28px;display:inline-block}
+ .pfTable tbody th{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;margin-bottom:5px}
+ .pfTable tbody th small{font-size:.79rem;min-width:0;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere}
+ .pfTable tbody .nameBtn{min-height:36px;min-width:0;max-width:100%;display:inline-block;flex:1 1 11rem}
  .pfTable .pfLong{display:none}.pfTable .pfShort{display:inline}
  .pfTable thead button{font-size:clamp(.72rem,2.38vw,.88rem);white-space:normal;line-height:1.23}
  .pfTable thead button b{font-size:.78rem}
@@ -1207,6 +1219,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 
 <p>Eine Mahlzeit lässt sich auf viele Arten zusammenstellen. Was möchtest du genauer wissen?</p>
 <p class="et-daily-tip"><b>Praxistipp</b> <a href="#etikett">Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</a> · <a href="#etikett/praeparate">Präparate</a> · <a href="#etikett/getraenke">Süßstoffe</a> · <a href="#etikett/fleischersatz">Fleischersatz</a></p>
+<p class="et-daily-tip"><a href="#beratung"><b>Küchenfragen</b> · Wie passe ich Mengen, Zutaten und Würze an?</a></p>
 <details open><summary>Was hält mich beim Frühstück länger satt?</summary>
 <p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
 <p><b>Ein Versuch für morgen</b> · Lass deinen Lieblingsbelag gleich und probier dazu Vollkornbrot. Wann bekommst du wieder Hunger?</p>
@@ -2500,8 +2513,8 @@ const sitePages=[
    ],
    [
     "beratung",
-    "Beratung",
-    "Druckbare Kurzinfos"
+    "Küchenfragen",
+    "Portionen, Würze und Einkauf"
    ]
   ]
  ],
@@ -2667,6 +2680,23 @@ function table(){
  $('head').innerHTML='<tr>'+keys.map(k=>`<th scope="col" aria-sort="${sort===k?(desc?'descending':'ascending'):'none'}"><button data-sort="${k}"><span>${metrics[k][0]}<small>${metrics[k][1]}</small></span>${icon(sort===k?(desc?'down':'up'):'sort')}</button></th>`).join('')+'<th scope="col">Details</th></tr>';
 $('body').innerHTML=rows.slice((page-1)*12,page*12).map(f=>`<tr data-row="${f.id}">${keys.map(k=>'<td>'+(k==='n'?foodBtn(f):['p','pm','cp','cm'].includes(k)&&f[k]!=null?`<span class="pair ${isC(k)?'co':'pro'}"><span class="val">${val(f,k)}</span>${meter(f[k],maxima[k])}</span>`:val(f,k)+(k==='m'?' '+f.unit:'')+dailyPart(({bm:'b',sm:'s'})[k]||k,f[k]))+'</td>').join('')}<td>${icon('next')}</td></tr>`).join('')||`<tr><td colspan="${keys.length+1}">Keine Treffer. Ändere die Filter.</td></tr>`;
 $('pages').innerHTML=pages>1?`<button aria-label="Vorige Seite" data-step="-1" ${page===1?'disabled':''}>${icon('prev')}</button>Seite ${page} von ${pages}<button aria-label="Nächste Seite" data-step="1" ${page>=pages?'disabled':''}>${icon('next')}</button>`:'Ende der Auswahl'}
+// Beim Durchgehen der Spalten kann der Browser den Fokus hinter die
+// feste erste Spalte legen. Sortieren kann den Kopf unter die Fußleiste
+// schieben. Bereits sichtbare Tasten bleiben an ihrem Platz.
+$('head').addEventListener('focusin',event=>{
+ const button=event.target.closest('button[data-sort]');
+ if(!button||!button.matches(':focus-visible'))return;
+ requestAnimationFrame(()=>{
+  if(document.activeElement!==button)return;
+  button.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});
+  const box=$('atlasValues'),first=$('head').querySelector('th');
+  if(first.contains(button)){box.scrollLeft=0;return}
+  const frame=box.getBoundingClientRect(),r=button.getBoundingClientRect();
+  const left=(getComputedStyle(first).position==='sticky'?first.getBoundingClientRect().right:frame.left)+3;
+  if(r.left<left)box.scrollLeft-=left-r.left;
+  else if(r.right>frame.right-3)box.scrollLeft+=r.right-frame.right+3;
+ });
+});
 $('head').onclick=e=>{let k=e.target.closest('button')?.dataset.sort;if(!k)return;desc=sort===k?!desc:downFirst(k);sort=k;page=1;refresh();$('head').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})};
 $('pages').onclick=e=>{let step=e.target.closest('button')?.dataset.step;if(step){page+=+step;table();document.querySelector('.filters').scrollIntoView()}};
 $('views').onclick=e=>{const t=e.target.closest('button')?.dataset.view;if(t)switchTab(t)};
@@ -3876,7 +3906,7 @@ const topics=[
  ['Darm & Ballaststoffe','Wechsle zwischen Vollkorn, Hülsenfrüchten, Gemüse und Obst. Erhöhe die Menge schrittweise und trinke ausreichend.','base','Ballaststoffe vergleichen','fiber','DGE · Ballaststoffe'],
  ['Verarbeitungsgrad','NOVA beschreibt die Verarbeitung. Prüfe zusätzlich Zutatenliste, Salz, Zucker, gesättigte Fette, Ballaststoffe und die tatsächliche Portion.','cardio','Zusammensetzung prüfen','upf','DGE · Einordnung']
 ];
-markup('healthView',`<div class="taskLinks"><a href="#einstieg/kapitel/gesundheit/grundlagen">Grundlagen der Gesundheit</a><a href="#beratung">Gesprächskarte vorbereiten</a></div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung/'+route:route}">${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
+markup('healthView',`<div class="taskLinks"><a href="#einstieg/kapitel/gesundheit/grundlagen">Grundlagen der Gesundheit</a><a href="#beratung">Küchenfragen</a></div><div class="healthGrid">${topics.map(([title,t,route,name,key,src],i)=>`<article class="panel"><h2>${title}</h2><p>${t}</p><div><a href="#${hSets[route]?'ernaehrung/'+route:route}">${name} →</a> · ${use(key,src)}</div></article>`).join('')}</div><p class="fine">Bei einem bekannten Mangel am Enzym G6PD können Ackerbohnen (Favabohnen) die roten Blutkörperchen schädigen. Meide dann diese Bohnen und daraus hergestellte Snacks. ${use('fav','King’s College Hospital')} · ${use('veganfaq','DGE zu Selen und weiteren Nährstoffen')}</p>`);
 $('quellen').insertAdjacentHTML('beforeend',`<div class="panel padded extraRefs"><h2>Daten für die Vergleiche</h2><p>Das ${use('bpi','BPI-Perspektivpapier von Macdonald (2026)')} verknüpft ökologische, ernährungsbezogene und praktische Kriterien für 20 proteinreiche Produkte. Wir übernehmen die Fragestellung. Die Portionsgrößen, Gewichtungen und Kriterien für gute Kompromisse haben wir für Foodie festgelegt. Die britischen Preise und die Punkte des BPI fließen nicht ein.</p>
 <p><b>Orientierung pro Tag</b> · ${cite('fiberGoal')} · ${cite('saltGoal')} · <a href="https://www.dge.de/wissenschaft/referenzwerte-tool/filter/684/635">DGE · Gesättigte Fettsäuren</a>. 10 % der Tagesenergie geteilt durch 9 kcal je Gramm ergeben bei 2.000 kcal rund 22,2 g. Für die Prozentwerte zählt der ungerundete Wert.</p>
 <p><a href="https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/dge-empfehlungen/fisch/">Fisch und langkettige Omega-3-Fettsäuren</a> · <a href="https://www.dge.de/gesunde-ernaehrung/faq/alkohol/">Alkohol</a></p>

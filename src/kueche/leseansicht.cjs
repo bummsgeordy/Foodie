@@ -25,6 +25,8 @@ module.exports=function recipeReading(copy,paths){
   label.replaceWith(...label.childNodes);
  }
  ingredients.querySelectorAll('input,svg').forEach(n=>n.remove());
+ // Beim Build kann die Einspaltenansicht aktiv sein.
+ take('intro').append(take('caption'));
  const origin=take('origin');
  const details=take('proof');
  const info=take('textInfo');

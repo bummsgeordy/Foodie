@@ -19,7 +19,7 @@ async function fixture(){
  return server;
 }
 async function workflow(engine,kind,root,width,large=false){
- const browser=await ({chromium,webkit})[engine].launch({headless:true});
+ const browser=await ({chromium,webkit})[engine].launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const issues=[];
  try{
  const context=await browser.newContext({serviceWorkers:'block',viewport:{width,height:width<600?844:920},isMobile:width<600,hasTouch:width<600,locale:'de-DE'});
@@ -187,7 +187,7 @@ async function workflow(engine,kind,root,width,large=false){
   assert.match(await text('#kb-directions'),/Sojagranulat.*Rinderhack.*70 °C/);
   assert.match(await text('#kb-overview'),/666 kcal/);
   assert.equal(parseInt(await text('#kb-serves')),2);
-  await enter('#areaBar a:last-child');
+  await enter('#bookPlan');
   assert.match(await text('#planRecent'),/Hack und Soja/);
   await enter('#planRecentActions [value="0.5"]');
   assert.equal(await text('#planKcal'),'333 kcal');

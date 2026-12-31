@@ -37,7 +37,15 @@ const cycle=async w=>await p.evaluate(({views,w,sesam})=>{
  };
  for(const url of views){
   act(url);
-  check('Eiweißauswahl','#kb-proteins,#kb-proteins [data-protein]');
+  check('Rezeptkopf','.kbHead,.kbHeading,.kbHeading h1,#kb-proteins,#kb-proteins [data-protein],.kbActions,#kb-cook,#kb-meta,.kbPlanLine');
+  const cover=el('intro').querySelector('img').getBoundingClientRect();
+  const firstStep=el('work').getBoundingClientRect().top+scrollY;
+  const launch=el('cook').getBoundingClientRect().bottom+scrollY;
+  if(!cover.width||cover.width>(w<480?90:121)||cover.height>121)bad.push([url,'Rezeptfoto',cover.width,cover.height]);
+  if(launch>440||firstStep>735)bad.push([url,'Langer Vorspann',launch,firstStep]);
+  if(!el('heading').contains(sel('#kochbuch h1'))||!el('classic').contains(el('origin'))||
+     !el(w<=980?'classic':'intro').contains(el('caption'))||
+     el('goal').contains(el('overview'))!==(w<=980))bad.push([url,'Anordnung Rezeptkopf, Quelle oder Tagesbilanz']);
   const title=sel('#kochbuch h1').textContent;
   if(el('views')||el('graph')||el('clock').hidden||!title||title==='Rezepte')bad.push([url,'Zeitplan als einzige Ansicht']);
   if(el('metric').querySelector('[aria-pressed=true]').dataset.metric!=='kcal')bad.push([url,'Energie als Vorgabe']);
@@ -194,6 +202,26 @@ for(const w of [320,390,1024]){
  await tap('#kb-clear');await check('#kb-listHeading',/24 weitere Gerichte/);assert.equal(await p.locator('.kbCard').count(),25);
  console.log('Bedienung',w,'OK')
 }
+// Auf kleinen Handys bleiben die Wertewahl und alle Ziele im Rezept erreichbar.
+// Der erste Kochschritt beginnt oberhalb der festen Navigation.
+await size(320,568);
+for(const key of ['sesam','grill-steak','burger-kichererbsen']){
+ await go(recipePaths[key]);
+ const positions=await p.evaluate(()=>{
+  const rect=s=>document.querySelector(s).getBoundingClientRect();
+  const dock=document.getElementById('orientation').shadowRoot.querySelector('#altDock').getBoundingClientRect();
+  return [rect('#kb-cook').bottom,rect('#kb-work button strong').top,dock.y];
+ });
+ assert(positions[0]<positions[1]&&positions[1]<positions[2],key+' Start vor der Fußleiste '+positions);
+ assert.equal(await p.locator('#kb-planQuick').count(),1);
+ await tap('#kb-readout');
+ assert.equal(await p.locator('#kb-pickValues button').count(),10);
+ await tap('#kb-picker [data-pick="co2"]');await check('#kb-readout',/Klima/);
+ await tap('#kb-jump [data-section="goal"]');
+ await tap('#kb-modes [data-mode="price"]');await check('#kb-readout',/Kosten/);
+ await tap('#kb-modes [data-mode="nutrition"]');await check('#kb-readout',/Energie/);
+ await tap('#kb-jump [data-section="classic"]');assert(await p.locator('#kb-origin').isVisible());
+}
 // Schnellauswahl, Sortierung und Sprungzeile bleiben ohne horizontales Wischen erreichbar.
 await size(320,800);await go('alltag-kochbuch.html');
 assert(await p.locator('#kb-filters').isVisible());
@@ -270,9 +298,24 @@ const options=await p.evaluate(views=>{
  const money=()=>el('allFacts').querySelector('[data-k="price"]').textContent;
  for(const url of views){
   history.replaceState(null,'',url);window.dispatchEvent(new PopStateEvent('popstate'));
-  const opts=()=>[...el('choices').querySelectorAll('button:not(:disabled)')];
+  const opts=()=>[...el('choices').querySelectorAll('button[data-choice]:not(:disabled)')];
   bad(opts().length>0,'keine Variante');
   const facts=el('allFacts').textContent,items=el('ingredients').textContent;
+  // Küchenideen sind Aktionen ohne gewählte Gegenseite, darunter auch das Teilen.
+  el('split').click();
+  bad(el('sheet').open&&el('contents').querySelectorAll('table').length===2,'Hälften und Gesamtmenge');
+  bad(el('sheet').scrollWidth<=el('sheet').clientWidth+1,'Hälften bei 320 px');
+  el('cancel').click();
+  for(const id of [...el('choices').querySelectorAll('[data-trial]')].map(b=>b.dataset.trial)){
+   el('choices').querySelector('[data-trial="'+id+'"]').click();
+   bad(el('sheet').open&&el('contents').querySelectorAll('tbody tr').length===10,id+' beide Teller');
+   bad(el('sheet').scrollWidth<=el('sheet').clientWidth+1,id+' Breite');
+   bad(facts===el('allFacts').textContent&&items===el('ingredients').textContent,id+' nur Vorschau');
+   el('save').click();
+   bad(items!==el('ingredients').textContent&&!el('undoRow').hidden,id+' übernehmen');
+   el('undo').click();
+   bad(facts===el('allFacts').textContent&&items===el('ingredients').textContent&&el('undoRow').hidden,id+' rückgängig');
+  }
   const selector=k=>'[data-choice="'+k+'"]';
   for(const id of opts().map(b=>b.dataset.choice)){
    const current=el('choices').querySelector(selector(id));
@@ -422,6 +465,18 @@ await tap('#kb-exit');
  await desktop.keyboard.press('Enter');
  await desktop.locator('#kb-sheet').waitFor();
  assert(!await preview.isVisible());
+ // Alle Fragen bleiben vor der freiwilligen Eingrenzung lesbar, auch mit doppelter Schrift.
+ await desktop.goto(new URL(require('../../wege.json').beratung,root).href);
+ await desktop.locator('#foodQuestions').waitFor();
+ assert.equal(await desktop.locator('.kitchenQuestion[open]:visible').count(),12);
+ await desktop.addStyleTag({content:'html{font-size:200% !important}'});
+ await desktop.locator('#foodSubject summary').click();
+ for(const width of [320,375,390,768,1024]){
+  await desktop.setViewportSize({width,height:840});
+  const clipped=await desktop.locator('#foodQuestions :is(a,button,summary,h2,h3)').evaluateAll(els=>
+   els.filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3).map(el=>el.textContent));
+  assert.deepEqual(clipped,[],'Küchenfragen mit doppelter Schrift bei '+width+' px');
+ }
  await desktop.close();
  assert.deepEqual(errors,[]);
  console.log(engine,'OK');

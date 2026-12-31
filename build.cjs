@@ -1,5 +1,5 @@
 // npm ci && npm run build
-const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),qr=require('qrcode'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom'),crypto=require('node:crypto');
 const paths=require('./wege.json');
 const recipePaths=require('./src/kueche/adressen.json');
 process.chdir(__dirname);
@@ -23,7 +23,7 @@ const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n
 const shell=withBooks(raw.split('<body>')[1].split('<script>')[0]);
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Umweltwege */',()=>read('src/materia/weg.js'))
- .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js')))
+ .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js').replace('/* Küchenfragen */',()=>read('src/kueche/fragen.js'))))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
@@ -33,7 +33,6 @@ let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join(
  .replace("return 'bilder/'","return homeURL.href+'bilder/'")
  .replace("src='portionen-'","src=homeURL.href+'portionen-'")
  .replace('src="brotzeit.webp"', 'src="${homeURL.href}brotzeit.webp"')
- .replace('src="qr-', 'src="${homeURL.href}qr-')
  .replace('if(a.hash===foodLocation.hash)','if(hashOf(a)===foodLocation.hash)');
 // In eigener Oberfläche bleiben alte Rechner, Linkziele und Benutzereingaben verfügbar.
 const guideStyle=read('src/app/app.css')+read('orientierung/ansicht.css')+read('orientierung/verzeichnis.css')+read('orientierung/karte.css')+read('orientierung/planung.css')+read('orientierung/fuss.css')+read('orientierung/navigation.css')+read('orientierung/startseite.css');
@@ -118,7 +117,7 @@ function sharePreview(title,desc,canonical,recipe){
   '<meta name="twitter:card" content="summary_large_image">';
 }
 const commonHead=(lead,title,desc,canonical,recipe=null,schema='')=>'<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+attr(title)+'</title><meta name="description" content="'+attr(desc)+'"><link rel="canonical" href="'+attr(canonical)+'">'+sharePreview(title,desc,canonical,recipe)+schema+'<link rel="manifest" href="'+lead+'manifest.webmanifest"><meta name="theme-color" content="#205d4b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foodie"><link rel="apple-touch-icon" sizes="180x180" href="'+lead+'icons/foodie-apple.png?v=buch"><link rel="icon" type="image/png" sizes="32x32" href="'+lead+'icons/foodie-32.png"><link rel="icon" type="image/png" sizes="192x192" href="'+lead+'icons/foodie-192.png?v=buch">';
-const head=(lead,title,desc,canonical,recipe,schema)=>commonHead(lead,title,desc,canonical,recipe,schema)+'<link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
+const head=(lead,title,desc,canonical,recipe,schema)=>commonHead(lead,title,desc,canonical,recipe,schema)+'<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="'+lead+'foodie.css?v='+rev+'">'+('<script defer '+(recipe?'integrity="'+integrity+'" ':'')+'src="'+lead+'foodie.js?v='+rev+'"></script>')+'</head><body>';
 const familyPath='entdecken.html';
 function buildFamily(){
  const family=require('./src/entdecken/build.cjs')({read,env:materia.umwelt(),withBooks,recipes:kitchen.recipes,recipePaths});
@@ -161,18 +160,6 @@ async function run(){
  window.scrollTo=()=>{};
  window.matchMedia=()=>({matches:true,addEventListener(){}});
  window.eval(bundle);
- // Die gedruckten QR-Codes verwenden dieselben Ziele wie die Links auf den Karten.
- const picker=document.getElementById('fxTalk');
- for(const option of picker.options){
-  picker.value=option.value;
-  picker.dispatchEvent(new window.Event('input',{bubbles:true}));
-  await Promise.resolve(); // Die Linkumstellung im MutationObserver abwarten.
-  const target=new URL(document.querySelector('#fxHandout a').href);
-  if(!target.href.startsWith(site)||target.pathname===base.pathname)throw Error('Ungültiges Druckziel '+target.href);
-  put('qr-'+option.value+'.svg',await qr.toString(publicURL+target.href.slice(site.length),{type:'svg',margin:4}));
- }
- picker.selectedIndex=0;
- picker.dispatchEvent(new window.Event('input',{bubbles:true}));
  const page={evaluate:async(fn,props)=>{await Promise.resolve();return fn(props)}};
  const renderOrder=[...first.map(id=>[id,paths[id]]),...pages.filter(([id,,recipe])=>recipe||!first.includes(id))];
  for(const [id,p,recipe] of renderOrder){
@@ -199,6 +186,7 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
+  if(id==='beratung')copy.querySelectorAll('#kitchenIndex,#foodSubject').forEach(n=>n.remove());
   // Der Tausch einzelner Zutaten benötigt die App. Eigene Rezeptseiten bleiben verlinkt.
   copy.querySelectorAll('.kbOther[data-swap]').forEach(n=>n.remove());
   if(id==='tagesplanung'){

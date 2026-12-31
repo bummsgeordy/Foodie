@@ -38,11 +38,11 @@
     <div class="qaCtrl">
      <label for="${protein?'qaGrams':'pfMass'}">${protein?'Eiweiß pro Mahlzeit':'Je Nahrungsmittel'}</label>
      <div class="qaQty"><button type="button" data-shift="-1" aria-label="${protein?'Ein Gramm weniger Eiweiß':'Kleinere Portion'}">−</button>
-     ${protein?'<input id="qaGrams" type="number" inputmode="numeric" min="1" step="1" aria-label="Eiweißziel pro Mahlzeit in Gramm"><span>g</span>':''}
+     ${protein?'<input id="qaGrams" type="number" inputmode="numeric" min="1" step="1" aria-label="Eiweißziel pro Mahlzeit in Gramm" aria-describedby="qaInputHelp" required><span>g</span>':''}
      <button type="button" data-shift="1" aria-label="${protein?'Ein Gramm mehr Eiweiß':'Größere Portion'}">+</button></div>
     </div>
    </div>
-   ${protein?`<div class="qaPlan">
+   ${protein?`<p id="qaInputHelp" role="status" hidden></p><div class="qaPlan">
      <a href="#bedarf">Eigenen Eiweißbedarf berechnen →</a>
      <details open><summary id="qaDayHeading">Wie hängt die Menge mit dem Tagesbedarf zusammen?</summary>
        <span id="qaDayContext"></span>
@@ -91,12 +91,19 @@
   if(protein){
    // Während der Eingabe darf das Zahlenfeld kurz leer sein. Übertragen werden
    // nur ganze Gramm im Wertebereich des bisherigen Diagramms.
+   const help=$('qaInputHelp');
+   const indicate=invalid=>{
+    help.hidden=!invalid;
+    grams.setAttribute('aria-invalid',String(invalid));
+    help.textContent=invalid?'Gib eine ganze Zahl von '+grams.min+' bis '+grams.max+' g ein. Der Vergleich zeigt noch '+control.value+' g Eiweiß.':'';
+   };
    grams.oninput=()=>{
+    indicate(!grams.validity.valid);
     if(grams.value&&grams.validity.valid){
      control.value=grams.value;compare();
     }
    };
-   grams.onblur=()=>{grams.value=control.value};
+   grams.onblur=()=>{grams.value=control.value;indicate(false)};
    grams.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();grams.blur()}};
    $('targetSummary').hidden=true;
   }
@@ -156,9 +163,12 @@
   protein.update(ids);
   explainDay();
   protein.ask.textContent=`Wie viel brauche ich für ${t} g Eiweiß?`;
+  const larger=shown.filter(f=>f.m>0&&100*t/f.p>2*f.m);
+  const reference=larger.length?'<small class="qaQuantityNote">Größer als zwei Beispielportionen · '+
+   larger.map(f=>f.n+' (eine hier '+amount(f.m,0)+' '+f.unit+')').join(', ')+'. Die Rechenmenge ist keine Verzehrempfehlung.</small>':'';
   protein.answer.innerHTML=table(['Lebensmittel','Menge','Energie'],shown.map(f=>
     row(f,f.n,[`<strong>${amount(100*t/f.p,0)} ${f.unit}</strong>`,amount(t*f.e/f.p,0)+' kcal'])))+
-    '<small>So viel bräuchtest du von einem Nahrungsmittel allein. In der Mahlzeit zählt das Eiweiß aller Zutaten. <a href="#mix">Eiweißqualität verstehen</a></small>';
+    reference+'<small>Fest ist hier die Eiweißmenge. In einer Mahlzeit tragen alle Zutaten dazu bei. Energie und Eiweißqualität können sich unterscheiden. <a href="#mix">Eiweißqualität verstehen</a></small>';
   upgradeLinks(protein.answer);
  };
  window.answerPortion=(a,b,env)=>{
@@ -183,6 +193,6 @@
     (personal(a.id)||personal(b.id)?'Mit eigenen Preisangaben.':'Geschätzte Preise.')+' Differenz vor dem Runden berechnet.';
   portion.answer.innerHTML=`<div class="qaDelta"><b>${b.name}</b> statt ${a.name} · je ${a.m} g<div>${changes.join('')}</div></div>`+
    table(['Nahrungsmittel',...fields.map(f=>f[1])],[a,b].map(r=>row(r.f,r.name,fields.map(([key,,unit,d])=>format(value(r,key),unit,d)))))+
-   '<small>'+result+'</small>';
+   '<small>'+(env?'':'Hier bleibt das Gewicht gleich. Die Eiweißmenge kann sich ändern. ')+result+'</small>';
  };
 })();

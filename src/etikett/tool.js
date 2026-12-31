@@ -180,7 +180,10 @@
   if(!custom()&&!s.per100){
    const spec=specs[active];
    $('etCook').textContent=fmt(q)+' '+s.unit+' je Portion im Rezept verwenden →';
-   $('etCook').setAttribute('href','#kochbuch/'+spec.recipe+'/'+spec.ids[s.variant]+'/'+q);
+   const product=spec.ids[s.variant],basic='#kochbuch/'+spec.recipe;
+   const preset=window.publicIngredient?.(spec.recipe,product,String(q));
+   $('etCook').setAttribute('href',preset?basic+'/'+product+'/'+q:basic);
+   $('etCook').onclick=preset?null:e=>window.cookFromLabel?.(e,spec.recipe,product,q);
   }
  }
  function drawSummary(s,k,q,labels){

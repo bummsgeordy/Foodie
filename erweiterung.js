@@ -1,5 +1,17 @@
 {
 const external={
+ kitchenHygiene:['BfR · Reste abkühlen und erhitzen','https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden'],
+ kitchenRice:['BfR · Reis und Bacillus cereus','https://www.bfr.bund.de/lebensmittel-und-futtermittelsicherheit/bewertung-mikrobieller-risiken-von-lebensmitteln/gesundheitliche-bewertung-von-bakterien/bacillus-cereus/'],
+ kitchenSalts:['WHO · Salzersatz mit Kalium (2025)','https://www.who.int/publications/i/item/9789240105591'],
+ kitchenIron:['DGE · Eisen und Vitamin C','https://www.dge.de/gesunde-ernaehrung/faq/eisen/'],
+ kitchenAllergy:['gesund.bund.de · Nahrungsmittelallergie','https://gesund.bund.de/nahrungsmittelallergie'],
+ kitchenOils:['DGE · Pflanzliche Öle zum Braten','https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele'],
+ kitchenStrength:['gesund.bund.de · Bewegung und Muskelkraft','https://gesund.bund.de/gesund-durch-bewegung'],
+ kitchenFull:['Kohanmoo et al. · Eiweiß und Sättigung (2020)','https://pubmed.ncbi.nlm.nih.gov/32768415/'],
+ kitchenFiber:['DGE · Ballaststoffe, S. 6','https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Ballaststoffe-2021.pdf#page=6'],
+ kitchenAppetite:['DGEM · Ernährung im Alter, S. 20–21','https://register.awmf.org/assets/guidelines/073-019l_S3_Klinische-Ernaehrung-Hydrierung-im-Alter_2025-09.pdf#page=20'],
+ kitchenIodine:['BfR · Jodsalz in der Zutatenliste','https://www.bfr.bund.de/stellungnahme/salz-mit-kalium-oder-natriumjodat-die-vereinfachte-angabe-jodsalz-ist-aus-gesundheitlicher-sicht-ausreichend/'],
+ kitchenCarbs:['DDG · Kohlenhydrate und Typ-2-Diabetes, S. 10–11','https://www.ddg.info/fileadmin/user_upload/05_Behandlung/01_Leitlinien/Patientenleitlinien/260430_Patienten_Empfehlungen_Ernaehrung_Typ_2_Diabetes_final.pdf#page=10'],
  labelEU:['EU · Zutatenliste und Zuckerangabe (Art. 18, 32 und Anhang I)','https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A32011R1169'],
  position:['DGE · Einordnung der US-Empfehlungen (2026)', 'https://www.dge.de/presse/meldungen/2026/neue-ernaehrungsempfehlungen-der-usa-einordnung-der-dge/'],
  usreview:['USA · Bewertung der Studienlage, Kapitel Protein', 'https://www.realfood.gov/documents/Scientific%20Report_508.pdf#page=57'],
@@ -62,7 +74,7 @@ const external={
  pregnancy:['DGE · Schwangerschaft und Stillzeit','https://www.dge.de/gesunde-ernaehrung/gezielte-ernaehrung/ernaehrung-in-schwangerschaft-und-stillzeit/'],
  child:['Gesund ins Leben · Hunger und Sättigung','https://www.gesund-ins-leben.de/fuer-fachkreise/ernaehrung-und-bewegung-fuer-kleinkinder/handlungsempfehlungen/essen-lernen/beachtung-von-hunger-und-saettigung/'],
  diabetes:['diabinfo · Ernährung bei Typ-2-Diabetes','https://www.diabinfo.de/leben/typ-2-diabetes/behandlung/ernaehrung.html'],
- liver:['EASL, EASD und EASO · Leitlinie zur metabolischen Fettleber (2024)','https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=37'],
+ liver:['EASL, EASD und EASO · Leitlinie zur metabolischen Fettleber (2024)','https://easlcampus.eu/sites/default/files/2024-08/EASL_CPGs_management_of_MASLD.pdf#page=21'],
  fatQuality:['IQWiG · Herz, LDL und Fettqualität','https://www.gesundheitsinformation.de/was-kann-ich-selbst-fuer-herz-und-gefaesse-tun.html'],
  wbae:['WBAE · Nachhaltigere Ernährung (2020)','https://www.buel.bmel.de/index.php/buel/article/view/308'],
  cows:['EFSA · Wohlergehen von Milchkühen (2023)','https://www.efsa.europa.eu/de/plain-language-summary/welfare-dairy-cows'],
@@ -819,7 +831,7 @@ pageFx('muskeln','Wie bleibe ich beim Abnehmen kräftig?','Beim Abnehmen kann de
  ['Wie viel brauche ich?','Beispiele für gesunde Erwachsene findest du im <a href="#bedarf">Eiweißrechner</a>. Bei Nierenerkrankungen oder einer medizinischen Ernährungstherapie kläre dein Ziel im Behandlungsteam.'],
  ['Wenig Appetit unter einem GLP-1-Medikament?','Kleinere Mahlzeiten können angenehmer sein. Probiere etwa Joghurt oder eine Sojaalternative mit Haferflocken und Obst. Achte auf Flüssigkeit, Ballaststoffe und die Nährstoffvielfalt. Bei Übelkeit langsam essen und Verträglichkeit beachten.'],
  ['Wann Hilfe holen?','Anhaltendes Erbrechen, unzureichendes Trinken, Schwindel oder zunehmende Schwäche zeitnah ärztlich abklären. Bei schwerer Austrocknung oder starken anhaltenden Bauchschmerzen sofort medizinische Hilfe holen. Medikamente mit dem Behandlungsteam abstimmen.']
-])+`<p class="fxNotice">Für alle Menschen unter GLP-1-Therapie lässt sich kein einheitliches Eiweißziel pro Kilogramm ableiten. Bei Adipositas ist auch wichtig, welches Gewicht für die Rechnung verwendet wird.</p>`,'exercise study glp espen emaGlp kidney',['beratung/kraft','Eine Frage zum Muskelerhalt vorbereiten']);
+])+`<p class="fxNotice">Für alle Menschen unter GLP-1-Therapie lässt sich kein einheitliches Eiweißziel pro Kilogramm ableiten. Bei Adipositas ist auch wichtig, welches Gewicht für die Rechnung verwendet wird.</p>`,'exercise study glp espen emaGlp kidney',['beratung/kraft','Küchenfragen zum Muskelerhalt']);
 pageFx('halten','Wie halte ich mein Gewicht?','Nach einer Gewichtsabnahme braucht der Körper oft weniger Energie. Gleichzeitig kann der Hunger zunehmen. Welche Gewohnheit würde dir auch in einer stressigen Woche helfen?',sectionGrid([
  ['Wenn der Hunger zurückkommt','Dass dir das Halten schwerfällt, sagt wenig über deine Willenskraft aus. Beobachte, nach welchen Mahlzeiten du dich angenehm satt fühlst.'],
  ['Pausen vorbereiten','Lege für zwei Arbeitstage eine sättigende Pausenmahlzeit fest. Plane auch eine Alternative, wenn der Termin länger dauert.'],
@@ -958,29 +970,16 @@ pageFx('leben','Wenn sich der Bedarf verändert','Was dein Körper braucht, kann
  ['Vegan im Kindes- und Jugendalter','Wie sich vegane Ernährung auf das Wachstum auswirkt, ist noch nicht sicher geklärt. Gib täglich ein altersgerechtes B₁₂-Präparat. Lass Wachstum und Nährstoffversorgung regelmäßig in der Kinderarztpraxis prüfen. Besonders bei raschem Wachstum oder möglicher Unterversorgung sind B₁₂-Bluttests sinnvoll.','espghan'],
  ['Diabetes','Die Menge verfügbarer Kohlenhydrate, Ballaststoffe und die ganze Mahlzeit betrachten. Bei Insulin oder Medikamenten mit Unterzuckerungsrisiko größere Ernährungsänderungen mit dem Behandlungsteam planen.','diabetes'],
  ['Chronische Nierenkrankheit','Eiweißziele hängen unter anderem vom Stadium, einer Dialyse und dem Ernährungszustand ab. Kalium und Phosphat nur nach individuellem Befund begrenzen.','kidney']
-]),'protein geriatrics sport folic pregnancy child veganPlan vegan espghan diabetes kidney',['beratung','Ein Thema für das nächste Gespräch wählen']);
+]),'protein geriatrics sport folic pregnancy child veganPlan vegan espghan diabetes kidney',['beratung','Küchenfragen zu Portionen und Zutaten']);
 pageFx('onehealth','Was verbindet unseren Teller mit One Health?','„One Health“ beschreibt, wie eng die Gesundheit von Menschen, Tieren, Pflanzen und ihren Lebensräumen zusammenhängt. Schon bei einer Mahlzeit lohnt deshalb ein Blick auf die Herkunft der Zutaten.',`<div class="fxHighlight"><h2>Was lässt sich an einer Bolognese erkennen?</h2>Wenn du die Hälfte des Rinderhacks durch Sojagranulat ersetzt, kannst du die Nährwerte beider Varianten vergleichen. Wie die Tiere gelebt haben, bleibt offen. ${fxLink('einstieg/kapitel/alltag/bolognese/halb','Beispiel ansehen')}</div>`+grid([
  ['Menschen','Sojagranulat bringt Ballaststoffe ins Gericht. Wie sich ein Tausch langfristig auswirkt, hängt von der übrigen Ernährung ab. '+fxLink('klein','Mengen verändern')],
  ['Tiere','Platz, Beschäftigung, Gesundheit und Transport sind verschiedene Fragen. Ein Label kann Vorgaben zur Haltung belegen. Für Aussagen über Verletzungen oder Erkrankungen braucht es zusätzliche Beobachtungen. '+fxLink('gesellschaft','Tierwohl prüfen')],
  ['Ökosysteme','Futteranbau und Tierhaltung brauchen Fläche, Wasser und Energie. Trockenheit vor Ort beeinflusst, wie schwer der Wasserbedarf wiegt. '+fxLink('umwelt','Umweltwirkungen')],
  ['Gesellschaft','Bezahlbarkeit, verfügbare Zeit und Arbeitsbedingungen in der Lieferkette prägen unsere Wahl. Ein hoher Preis verrät wenig darüber, wie viel bei den Beschäftigten ankommt. '+fxLink('budget','Kassenbon ansehen')]
 ])+`<h2>Ein gemeinsames Risiko</h2><p>Werden Antibiotika zu häufig oder falsch eingesetzt, können sich resistente Bakterien leichter durchsetzen. Sie können sich zwischen Menschen, Tieren und Umwelt verbreiten. Infektionen vorbeugen, Tiere gesund halten und Antibiotika gezielt einsetzen gehören deshalb zusammen. Aus einer einzelnen Portion lässt sich keine persönliche Resistenzgefahr berechnen.</p>`,'health amr cows wbae ifeu mri',['gesellschaft','Eine Lieferkette ansehen']);
-// Das eingegebene Haushaltsbudget bleibt beim Wechsel des Warenkorbs gleich.
-const consult=[
- ['Blutdruck','Wo steckt schon Salz drin?','Vergleiche Brot und Belag bei der tatsächlich gegessenen Menge.','Probiere einmal Hummus statt Käse. Prüfe den Salzgehalt beider Produkte.','visualisierungen/salz','salt'],
- ['LDL-Cholesterin','Welche Fettquelle nutze ich täglich?','Tausche einen Teil gesättigter Fette gegen ungesättigte.','Verwende für die Gemüsepfanne raffiniertes Rapsöl anstelle von Butter.','ernaehrung','fatQuality'],
- ['Typ-2-Diabetes','Was trinke ich zum Essen?','Getränke sind ein guter Ausgangspunkt, um Zucker und Kohlenhydratmenge zu betrachten.','Wähle zu einer Mahlzeit Wasser. Bei Insulin oder Unterzuckerungsrisiko größere Änderungen absprechen.','abnehmen/getraenk','diabetes'],
- ['Metabolische Fettleber','Was kann ich regelmäßig verändern?','Zuckerreiche Getränke, Essgewohnheiten und Bewegung gemeinsam betrachten.','Ersetze eine Limonade durch Wasser und plane nach dem Essen einen Spaziergang, wenn das zu dir passt.','halten','liver'],
- ['Adipositas','Was hält mich satt?','Volumen, Eiweiß und Ballaststoffe können die Sättigung unterstützen.','Probiere mehr Gemüse zu einer Mahlzeit. Achte danach darauf, wie lange du dich angenehm satt fühlst.','abnehmen/volumen','obesity'],
- ['Muskelerhalt','Wie erhalte ich im Alltag meine Kraft?','Eiweiß und regelmäßige Muskelbelastung zusammen denken.','Plane eine eiweißhaltige Mahlzeit und einen zu dir passenden Krafttermin.','muskeln','exercise'],
- ['Pflanzenbetonte Ernährung','Wo fange ich an?','Ein vertrautes Gericht reicht für den ersten Versuch.','Ersetze in der nächsten Bolognese die Hälfte des Hacks durch eingeweichtes Sojagranulat. Bei veganer Ernährung B₁₂ supplementieren.','klein','vegan']
-];
-pageFx('beratung','Was möchte ich beim nächsten Termin fragen?','Eine konkrete Frage aus deinem Alltag kann das Gespräch in der Praxis erleichtern. Wähle ein Thema. Die Karte mit einer Frage, einer Idee und Platz für Notizen kannst du ausdrucken oder als PDF speichern.',`<div class="fxControls">${optsFx('fxTalk','Gesprächsthema',consult.map(x=>x[0]))}<button id="fxPrint">Drucken oder als PDF sichern</button></div>${outFx('fxHandout')}`,'dge fatQuality diabetes hypo obesity exercise liver vegan',['tage','Eine Tagesmahlzeit besprechen'],()=>{
- const [topic,title,reason,doIt,to,src]=consult[ix('fxTalk')];
- $('fxHandout').innerHTML=`<div class="fxCard"><div class="eyebrow">Foodie · ${topic}</div><h2>${title}</h2><p>${reason}</p><p class="fxNotice"><b>Ein Versuch für diese Woche</b><br>${doIt}</p><h3>Wann passt das zu mir?</h3><div class="fxWrite"></div><h3>Was hat gut funktioniert?</h3><div class="fxWrite"></div><div class="fxBetween"><div>${fxLink(to,'Beispiel auf Foodie')}<br><small>${link(external[src][1],external[src][0])} · 19.12.2026<br>Zur Orientierung, keine individuelle Therapie.</small></div><img width="112" height="112" src="qr-${ix('fxTalk')}.svg" alt="QR-Code zum Beispiel"></div></div>`;
-});
-$('fxPrint').onclick=()=>{document.body.classList.add('fxPaper');window.print()};
-window.addEventListener('afterprint',()=>document.body.classList.remove('fxPaper'));
+/* Küchenfragen */
+pageFx('beratung','Küchenfragen','Kleinere Portionen, weniger Salz oder günstiger kochen? Probier die Beispiele direkt im Rezept aus.',kitchenAdvice(),'dge fatQuality diabetes hypo obesity exercise liver vegan salt',['kochbuch','Rezepte entdecken']);
+const kitchenAdvicePage=setupKitchenAdvice();
 pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, die Umwelt schonen und dabei mit Genuss kochen? Aus dieser Frage ist Foodie entstanden.',`
 <div class="aboutStory">
  <h2>Was du hier ausprobieren kannst</h2>
@@ -1035,8 +1034,10 @@ for(const [id] of pageIndex){
  const el=$(id);
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
+ const kitchenEvidence=id==='beratung'?
+  '<p>Küchenfragen · geprüft am 31.12.2026</p>'+listLinks('kitchenHygiene kitchenRice kidney kitchenSalts kitchenAllergy kitchenCarbs kitchenIron kitchenIodine kitchenFiber kitchenAppetite kitchenOils kitchenStrength kitchenFull'.split(' '))+' ':'';
  const sources=['fragen','leben'].includes(id)?'<p>Die Belege stehen direkt bei der jeweiligen Antwort.</p>':id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
- el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]&&!['tagesplanung','etikett'].includes(id)||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','beratung','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]&&!['tagesplanung','etikett'].includes(id)||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${kitchenEvidence}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
 }
 // Fachquellen im eigenen Abschnitt am Seitenende bündeln. Belege in Detailkarten bleiben zugänglich.
 for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
@@ -1053,7 +1054,7 @@ for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
   a.replaceWith(document.createTextNode(a.textContent));
  }
 }
-const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'ldl blutdruck diabetes drucken fettleber',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
+const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'küchenfragen fragen aus dem alltag küche salz sojasauce eiweiß tofu blutdruck ldl diabetes fettleber sättigung muskelerhalt jod einkauf linsen reis beilage eisen kraft portion teilen',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
 // Dieselben Begriffe und Filter für die Suche und die älteren Direkteinstiege.
 const plainFoodSearch=value=>norm(value).replace(/([aou])e/g,'$1');
 function mealSearch(value){
@@ -1100,12 +1101,7 @@ $('fxQuery').oninput=()=>{
  $('fxMatches').innerHTML=!q?'':hits.map(x=>mapLink(x.page)).join('')||'<p>Kein Treffer. Probiere einen kürzeren Begriff.</p>';
 };
 window.foodVisit=(id,part)=>{
- if(id==='beratung'&&!window.foodReturn){
-  const topic=topicOrigin();
-  if(topic==='gesundheit/diabetes')$('fxTalk').value=2;
-  else if(topic==='gesundheit/khk')$('fxTalk').value=0;
-  else if(part==='kraft')$('fxTalk').value=5;
- }
+ if(id==='beratung')kitchenAdvicePage.enter(window.foodReturn?.questions);
  if(id==='einstieg'){
   showPath(part==='wissen');
   if(part==='folgen')$('impactDish').value=homeChoice;
