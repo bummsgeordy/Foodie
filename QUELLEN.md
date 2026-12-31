@@ -18,7 +18,9 @@ Die [neuen Etiketten](https://foodie.engert.me/alltag-etikett.html#praeparate) u
 
 Bei 5 ml ergeben die separat gerundeten Angaben des Datenblatts 609 mg EPA und 1.158 mg DHA. Das liegt über dem [vorsorglichen Richtwert des Bundesinstituts für Risikobewertung, Seite 6](https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/fragen-und-antworten-omega-3-fettsaeuren-wichtig-aber-in-ma%C3%9Fen.pdf#page=6) von 1.500 mg aus allen Quellen pro Tag. Er bezieht sich auf eine andere Frage als die europäische Vorgabe für einzelne Produkte. [Wie ordne ich das Herzrisiko ein?](https://naehrstoffatlas.engert.me/#omega-3)
 
-Die gesundheitliche Einordnung mit den Originalquellen findest du im Nährstoffatlas unter [Präparate und Wechselwirkungen](https://naehrstoffatlas.engert.me/#wissen-praeparate), [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin), [Süßungsmittel](https://naehrstoffatlas.engert.me/#faq-suessstoffe) und [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz). Ich übertrage beim Öffnen keine persönlichen Angaben.
+Die gesundheitliche Einordnung mit den Originalquellen findest du im Nährstoffatlas unter [Nahrungsergänzungsmitteln](https://naehrstoffatlas.engert.me/#wissen-praeparate), [Kreatin](https://naehrstoffatlas.engert.me/#faq-kreatin), [Süßstoffen](https://naehrstoffatlas.engert.me/#faq-suessstoffe) und [Fleischalternativen](https://naehrstoffatlas.engert.me/#faq-fleischersatz). Ich übertrage beim Öffnen keine persönlichen Angaben.
+
+**Fleischersatz · Stand 31.12.2026** · [Aufschnitt](https://foodie.engert.me/alltag-etikett.html#aufschnitt) vergleicht zwei fertige Produkte zu je 30 g. Beim [Steak](https://foodie.engert.me/alltag-etikett.html#vergleich-steak) entsprechen 180 g einem ganzen gewürzten Pflanzensteak und einer gleich schweren rohen, ungewürzten Teilportion Rind. Das sagt wenig über die Salzmenge auf dem fertigen Teller aus. [Alle sieben Verbindungen zu den Antworten](src/etikett/README.md) und die [Originaletiketten](src/etikett/alltag.json) sind hier im Projekt hinterlegt.
 
 ## Von der Startseite zum Rezept · geprüft am 27. Dezember 2026
 

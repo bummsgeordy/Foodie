@@ -1,5 +1,23 @@
 # Nährwerte und Zutaten verstehen
 
+## Direkte Wege zum Fleischersatz · 31.12.2026
+
+Die sieben Gruppen nutzen dieselben 15 Packungen wie bisher. Die Namen, Portionswerte und Originalquellen stehen in [alltag.json](alltag.json). Der Atlas erklärt die fachlichen Fragen mit neutralen Portionsbeispielen. Die Zuordnung gilt für die Produktgruppe. Sie bewertet keine Marke.
+
+| Vergleich in Foodie | Antwort im Nährstoffatlas |
+|---|---|
+| [Hack](https://foodie.engert.me/alltag-etikett.html#vergleich-hack) | [Woran erkenne ich einen guten Ersatz?](https://naehrstoffatlas.engert.me/#fleischersatz-einkauf) |
+| [Aufschnitt](https://foodie.engert.me/alltag-etikett.html#aufschnitt) | [Reicht das Eiweiß für meine Muskeln?](https://naehrstoffatlas.engert.me/#fleischersatz-eiweiss) |
+| [Burger](https://foodie.engert.me/alltag-etikett.html#vergleich-burger) | [Senken pflanzliche Burger das Cholesterin?](https://naehrstoffatlas.engert.me/#fleischersatz-herz) |
+| [Schnitzel](https://foodie.engert.me/alltag-etikett.html#vergleich-schnitzel) | [Was zählt bei Diabetes?](https://naehrstoffatlas.engert.me/#fleischersatz-diabetes) |
+| [Bratwurst](https://foodie.engert.me/alltag-etikett.html#vergleich-bratwurst) | [Ist hochverarbeitet immer ungesund?](https://naehrstoffatlas.engert.me/#fleischersatz-verarbeitung) |
+| [Geschnetzeltes](https://foodie.engert.me/alltag-etikett.html#vergleich-geschnetzeltes) | [Was muss ich bei Allergie oder Zöliakie lesen?](https://naehrstoffatlas.engert.me/#fleischersatz-allergie) |
+| [Steak](https://foodie.engert.me/alltag-etikett.html#vergleich-steak) | [Ist im Ersatz immer mehr Salz?](https://naehrstoffatlas.engert.me/#fleischersatz-salz) |
+
+Beim Wechsel übergibt der Link nur den festen Abschnittsnamen. Die Auswahl der Rezeptur und eigene Mengen bleiben im geöffneten Tab. Der alte Aufschnittlink bleibt gültig. Die Überschrift ist auch am schmalen Bildschirm das Sprungziel. Für den ersten Aufruf des anderen Angebots ist eine Internetverbindung nötig.
+
+Der Test `node src/etikett/praxis-test.cjs labels` prüft jeden Direkteinstieg, Browser-Zurück und -Vorwärts, die sieben fachlichen Rückwege, Mengenwechsel, Leereingaben und die Erreichbarkeit mit Tastatur und Touch. In einem benachbarten Atlas-Projekt prüft `node abgleich-foodie.cjs` die Rückverweise und Portionswerte gegen dieselben Daten. Bei einer geänderten Verpackung bitte Originalquelle, Rezeptur und Portionsbezug erneut prüfen und die neutralen Rechenbeispiele abgleichen.
+
 ## Portionen und Präparate
 
 [alltag.json](alltag.json) enthält die datierten Produktbeispiele mit ihren Originalseiten. Eine geänderte Produktseite belegt keine rückwirkende Rezepturänderung. Bei einem Konflikt beide Fassungen dokumentieren und den Rechenstand im Beispiel klar ausweisen. Unbekannte Mengen bleiben leer. Die Beispiele sind keine vollständigen Nährstoffprofile für den Tagesplan.

@@ -9,6 +9,14 @@ const near=(x,y)=>assert(Math.abs(x-y)<1e-8,x+' ≠ '+y);
 assert.equal(data.version,1);
 assert.match(data.checked,/^\d{4}-\d\d-\d\d$/);
 assert.equal(data.meat.length,7);
+assert.equal(new Set(data.meat.map(x=>x.anchor)).size,7);
+assert.equal(new Set(data.meat.map(x=>x.atlas[0])).size,7);
+for(const {anchor,atlas:[route,question]} of data.meat){
+ assert.match(anchor,/^(aufschnitt|vergleich-[a-z]+)$/);
+ assert.match(route,/^fleischersatz-[a-z]+$/);
+ assert.match(question,/\?$/);
+ assert.ok(build.js.includes(anchor)&&build.js.includes(route));
+}
 assert.equal(data.supplements.length,7);
 assert.equal(data.drinks.length,4);
 const products=data.meat.flatMap(g=>g.products);

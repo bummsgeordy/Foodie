@@ -119,7 +119,8 @@
  }
  function selectGroup(i){
   groupIndex=i;
-  const gram=data.meat[i].portion;
+  const {portion:gram,atlas:[route,question]}=data.meat[i];
+  $('etMeatAtlas').innerHTML=external('https://naehrstoffatlas.engert.me/#'+route,'Nährstoffatlas · '+question);
   $('etGrams').value=portions[i];
   $('etHundred').hidden=gram===100;
   $('etUsual').textContent='Beispiel · '+gram+' g';
@@ -136,13 +137,15 @@
   drawMeat();
  };
  selectGroup(0);
- // Redaktionelle Einstiege enthalten nur das Beispiel.
- function exampleFromAtlas(){
-  const target=location.hash.slice(1).split('/').pop();
+ // Der Router übergibt nur den redaktionellen Anker. Auch bei Zurück und Vorwärts bleiben eigene Portionen im Tab.
+ root.addEventListener('etikettZiel',({detail:target})=>{
   if(target==='algenoel')pick('liquid');
   if(target==='kreatin')pick('creatine');
-  if(target==='aufschnitt')selectGroup(data.meat.findIndex(group=>group.group==='Aufschnitt'));
- }
- exampleFromAtlas();
- window.addEventListener('hashchange',exampleFromAtlas);
+  const i=data.meat.findIndex(group=>group.anchor===target);
+  // Ein Sprung zu einer tief liegenden Taste würde auf kleinen Bildschirmen die Überschrift verdecken.
+  const heading=$('etMeatTitle').parentElement;
+  if(i>=0&&target!=='aufschnitt')heading.id=target;
+  else heading.removeAttribute('id');
+  if(i>=0)selectGroup(i);
+ });
 })();

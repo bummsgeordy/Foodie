@@ -45,7 +45,7 @@ Drei Vergleiche helfen beim Einkauf. Die Packungen sind Beispiele mit [Belegen u
 
 - [Präparate](https://foodie.engert.me/alltag-etikett.html#praeparate) zeigen, wie viel der genannten Stoffe in einer Portion steckt und was bei zwei Präparaten zusammenkommt. Eigene Präparate mit dem Essen kannst du im [Nährstoffatlas](https://naehrstoffatlas.engert.me/#erfassen) eintragen. Du entscheidest dort, ob du eine Menge bereits erfasst hast.
 - [Getränke](https://foodie.engert.me/alltag-etikett.html#getraenke) vergleichen Zucker und Energie bei gleicher Trinkmenge. Aus der Zutatenliste allein lässt sich die Menge eines Süßstoffs nicht ablesen.
-- [Fleischalternativen](https://foodie.engert.me/alltag-etikett.html#fleischersatz) zeigen an 15 Packungen, wie sich unter anderem Eiweiß und Salz bei gleicher Portion verändern.
+- [Fleischalternativen](https://foodie.engert.me/alltag-etikett.html#fleischersatz) zeigen an 15 Packungen, wie sich unter anderem Eiweiß und Salz bei gleicher Portion verändern. Jede der [sieben Produktgruppen](src/etikett/README.md) führt zur passenden Antwort im [Nährstoffatlas](https://naehrstoffatlas.engert.me/#faq-fleischersatz).
 
 Unter [Etikett prüfen](https://foodie.engert.me/alltag-etikett.html) erklären vier Hinweise an einer Nährwerttabelle, wie du Portionen, „davon Zucker“, Prozentangaben und Zutaten einordnest. Du findest die Lesehilfe direkt unter „Umsetzung im Alltag“ und als Praxistipp unter „Wissen“. Im [Produktvergleich](https://foodie.engert.me/alltag-etikett.html#etikettVergleich) kannst du zwei Packungen auf die gleiche Menge umrechnen. Bei den drei Produktpaaren kann die verwendete Menge je Person ins passende Rezept übernommen werden. Eingetragene eigene Produkte verbleiben im Rechner.
 

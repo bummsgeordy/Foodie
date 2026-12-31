@@ -70,9 +70,10 @@ async function workflow(engine,kind,root,width,large=false){
  if(kind==='labels'){
   const direct=async part=>{
    await ready('alltag-etikett.html#'+part);
-   await l('#'+part+' h2').waitFor({state:'visible'});
+   const title=part.startsWith('vergleich-')?'#etMeatTitle':'#'+part+' h2';
+   await l(title).waitFor({state:'visible'});
    await settle();
-   const position=await l('#'+part+' h2').boundingBox();
+   const position=await l(title).boundingBox();
    assert(position.y>=0&&position.y<430,part+' · Zielüberschrift '+position.y);
    if(!await p.evaluate(()=>!!window.axe))await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
    await shot(part);
@@ -114,12 +115,30 @@ async function workflow(engine,kind,root,width,large=false){
   await l('#etMl').fill('12,5');assert.match(await text('#etMlMessage'),/12,5 ml/);
   await l('#etMl').fill('');assert(await l('#etDrinkGrid').isHidden());
   await enter('[data-ml="500"]');await audit('getraenke');
+  // Der Atlas übergibt nur den Anker. Lesetext und Produktgruppe passen auch bei Verlauf und Tastatur zusammen.
+  const checkMeat=async(i,group)=>{
+   assert.equal(await l('[data-meat-label="'+i+'"]').getAttribute('aria-pressed'),'true');
+   assert.equal(await p.locator('[data-meat-label][aria-pressed="true"]').count(),1);
+   const answer=l('#etMeatAtlas a');
+   assert.equal(await answer.getAttribute('href'),'https://naehrstoffatlas.engert.me/#'+group.atlas[0]);
+   assert.equal(await answer.getAttribute('rel'),'noopener noreferrer');
+   assert((await text('#etMeatAtlas')).includes(group.atlas[1]));
+  };
+  for(const [i,group] of data.meat.entries()){
+   await direct(group.anchor);
+   await checkMeat(i,group);
+   assert.equal(await l('#etGrams').inputValue(),String(group.portion));
+   assert.match(await text('#etMeatGrid'),new RegExp(group.group));
+  }
+  await p.goBack();await settle();await checkMeat(5,data.meat[5]);
+  await p.goForward();await settle();await checkMeat(6,data.meat[6]);
   await direct('aufschnitt');
   assert.equal(await l('#etGrams').inputValue(),'30');
   assert.match(await text('#etMeatGrid'),/0,21 g.*2,13 g.*offen/);
   await direct('fleischersatz');
   for(const [i,group] of data.meat.entries()){
    await enter('[data-meat-label="'+i+'"]');
+   await checkMeat(i,group);
    assert.equal(await l('#etGrams').inputValue(),String(group.portion));
    assert.match(await text('#etMeatGrid'),new RegExp(group.group));
    assert.equal(await p.locator('#etMeatGrid tbody tr').count(),6);
@@ -140,7 +159,10 @@ async function workflow(engine,kind,root,width,large=false){
     await enter('#etHundred');
     assert.match(await text('#etMeatGrid'),/2,2 g.*13 g/);
     await l('#etGrams').fill('0');assert(await l('#etMeatGrid').isHidden());
+    await checkMeat(i,group);
     await l('#etGrams').fill('37,5');assert.match(await text('#etMeatGrid'),/37,5 g/);
+    await checkMeat(i,group);
+    assert.equal(new URL(p.url()).hash,'#fleischersatz');
    }
   }
   await enter('[data-meat-label="1"]');assert.equal(await l('#etGrams').inputValue(),'37,5');

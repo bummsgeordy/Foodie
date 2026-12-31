@@ -8,6 +8,7 @@
    active=pairs.length;
    choose();
   }
+  root.dispatchEvent(new CustomEvent('etikettZiel',{detail:part}));
   const detail=document.getElementById(part);
   root.querySelectorAll('.et-pin').forEach(pin=>{
    const selected=pin.hash.slice(1).split('/').pop()===part;

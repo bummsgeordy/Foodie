@@ -4,6 +4,8 @@
   "meat": [
     {
       "group": "Hack",
+      "anchor": "vergleich-hack",
+      "atlas": ["fleischersatz-einkauf", "Woran erkenne ich einen guten Ersatz?"],
       "portion": 100,
       "products": [
         {
@@ -56,6 +58,8 @@
     },
     {
       "group": "Aufschnitt",
+      "anchor": "aufschnitt",
+      "atlas": ["fleischersatz-eiweiss", "Reicht das Eiweiß für meine Muskeln?"],
       "portion": 30,
       "products": [
         {
@@ -89,10 +93,12 @@
           "url": "https://www.ruegenwalder.de/de/produkte/fleischprodukte/wurstaufschnitt/schinken-spicker/feine-schinkenwurst"
         }
       ],
-      "tip": "Die gleiche Menge Aufschnitt liefert hier gleich viel Salz. Der Unterschied beim Eiweiß ist groß. Fehlende Angaben zu Ballaststoffen bleiben offen."
+      "tip": "Beide Aufschnitte sind verzehrfertig. Bei gleichem Gewicht liefern sie hier gleich viel Salz. Die pflanzliche Variante enthält weniger gesättigtes Fett und deutlich weniger Eiweiß. Fehlende Angaben zu Ballaststoffen bleiben offen."
     },
     {
       "group": "Burger",
+      "anchor": "vergleich-burger",
+      "atlas": ["fleischersatz-herz", "Senken pflanzliche Burger das Cholesterin?"],
       "portion": 100,
       "products": [
         {
@@ -130,6 +136,8 @@
     },
     {
       "group": "Schnitzel",
+      "anchor": "vergleich-schnitzel",
+      "atlas": ["fleischersatz-diabetes", "Was zählt bei Diabetes?"],
       "portion": 125,
       "products": [
         {
@@ -167,6 +175,8 @@
     },
     {
       "group": "Bratwurst",
+      "anchor": "vergleich-bratwurst",
+      "atlas": ["fleischersatz-verarbeitung", "Ist hochverarbeitet immer ungesund?"],
       "portion": 100,
       "products": [
         {
@@ -204,6 +214,8 @@
     },
     {
       "group": "Geschnetzeltes",
+      "anchor": "vergleich-geschnetzeltes",
+      "atlas": ["fleischersatz-allergie", "Was muss ich bei Allergie oder Zöliakie lesen?"],
       "portion": 100,
       "products": [
         {
@@ -241,12 +253,14 @@
     },
     {
       "group": "Steak",
+      "anchor": "vergleich-steak",
+      "atlas": ["fleischersatz-salz", "Ist im Ersatz immer mehr Salz?"],
       "portion": 180,
       "products": [
         {
           "id": "steak",
           "name": "The Green Mountain · Veganes Steak",
-          "detail": "Weizenprotein, ein Stück wiegt 180 g",
+          "detail": "Weizenprotein, gewürzt, ein Stück wiegt 180 g",
           "plant": true,
           "per100": {
             "kcal": 170,
@@ -274,7 +288,7 @@
           "url": "https://www.rewe.de/shop/p/ja-rinder-hueftsteak-ca-250g/8661897"
         }
       ],
-      "tip": "180 g entsprechen hier einem ganzen pflanzlichen Steak und einer gleich schweren Teilportion des Rindfleischs. Bratfett und Würzung zu Hause sind noch offen."
+      "tip": "Im Pflanzensteak steckt schon Salz. Ein ganzes Stück wiegt 180 g. Beim Rind vergleichen wir eine gleich schwere, ungewürzte Teilportion. Bratfett, Marinade und Nachsalzen kommen dazu."
     }
   ],
   "drinks": [

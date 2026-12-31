@@ -3518,6 +3518,8 @@ body:has(#kitchen dialog[open]){overflow:hidden}
 #etikettenTool .et-line label{font-size:.92rem;font-weight:600;max-width:10rem}
 #etikettenTool .et-lab button{min-height:44px;font-size:.95rem;line-height:1.2;padding:.4em .8em;white-space:normal}
 #etikettenTool .et-lab :is(button,input,a):focus-visible{outline:3px solid var(--food-ink,#183444);outline-offset:3px}
+#etikettenTool .et-meat-answer{background:#edf6f1;border-inline-start:3px solid #23664f;border-radius:.2rem .65rem .65rem .2rem;padding:.2rem .75rem;margin:.5rem 0}
+#etikettenTool .et-meat-answer a{color:#174f40;line-height:1.35;overflow-wrap:anywhere;min-width:0}
 #etikettenTool .et-labGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;margin:.5rem 0}
 #etikettenTool .et-labGrid.et-single{grid-template-columns:minmax(0,1fr)}
 #etikettenTool .et-label{min-width:0;border-left:3px solid var(--food-link);padding:.25rem .7rem}
