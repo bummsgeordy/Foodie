@@ -382,8 +382,15 @@
       "id": "liquid",
       "name": "NORSAN · Omega-3 Vegan, flüssig",
       "short": "Algenöl",
-      "url": "https://www.norsan.de/wp-content/uploads/2021/10/LMIV_Produktdatenblaetter_NORSAN_Vegan.pdf#page=1",
+      "url": "https://www.norsan.de/wp-content/uploads/2021/10/LMIV_Produktdatenblaetter_NORSAN_Vegan.pdf#page=2",
       "current": "https://norsan.de/shop/omega-3-vegan/",
+      "regulation": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX%3A02022R1365-20250820#page=3",
+      "portionCautions": {
+        "5 ml": {
+          "note": "Schon 5 ml liefern mehr als die vorsorglich genannten 1.500 mg EPA und DHA pro Tag aus allen Quellen. Besprich eine regelmäßig hohe Einnahme ärztlich, besonders bei Herzerkrankungen.",
+          "url": "https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_deutsch/fragen-und-antworten-omega-3-fettsaeuren-wichtig-aber-in-ma%C3%9Fen.pdf#page=6"
+        }
+      },
       "portions": [
         [
           "1 ml",
@@ -402,7 +409,7 @@
           }
         ]
       ],
-      "note": "Rechenbeispiel nach Datenblatt vom Januar 2024. Die Einzelangaben für 1 und 5 ml sind gerundet. Für Schwangerschaft und Stillzeit nennt die Produktseite zu 1 ml eine abweichende Summe von 450 mg EPA und DHA. Bitte kläre die Menge vor Verwendung anhand deiner Packung. Keine Dosisempfehlung."
+      "note": "Ich rechne mit den gerundeten Angaben für 1 und 5 ml aus dem Datenblatt vom Januar 2024. Die 450 mg EPA und DHA pro Tag im Herstellerhinweis sind der EU-Höchstgehalt für solche Präparate in Schwangerschaft und Stillzeit. Wie viel in 1 ml steckt, zeigt die Nährwerttabelle."
     },
     {
       "id": "d",

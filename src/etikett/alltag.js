@@ -28,7 +28,7 @@
    <h3>${source(row)}</h3>
    ${row.portions.length>1?`<div class="et-chips" role="group" aria-label="Menge · ${esc(row.short)}">${row.portions.map(([title],j)=>`<button type="button" data-product="${i}" data-etportion="${j}">${esc(title)}</button>`).join('')}</div>`:`<strong>${esc(row.portions[0][0])}</strong>`}
    <div class="et-components" id="etPackDetails${i}"></div>
-   <p class="et-quiet">${esc(row.note)}${row.current?' '+external(row.current,'Aktueller Produkttext'):''}</p></div>`).join('');
+   <p class="et-quiet">${esc(row.note)}${row.current?' '+external(row.current,'Aktueller Produkttext'):''}${row.regulation?' · '+external(row.regulation,'EU-Tabelle'):''}</p></div>`).join('');
   $('etPackChoice').classList.toggle('et-single',chosen.length===1);
   updatePack();
  }
@@ -45,6 +45,10 @@
   if('long' in s)lines.push(`<b>EPA und DHA · ${s.long==null?'Summe offen':format(s.epa)+' + '+format(s.dha)+' = '+show(s.long,'mg')}</b>${s.oil?' in '+show(s.oil,'mg')+' Öl':''}. ${link('omega-3','Omega-3 und Herzrhythmus')}`);
   if('mg' in s)lines.push(`<b>${show(s.mg,'mg')} Magnesium</b> aus dem Präparat. Hohe Mengen können Durchfall auslösen. ${link('magnesium','Welche Verbindungen zählen?')}`);
   if('creatine' in s)lines.push(`<b>Rund ${show(s.creatine,'g')} Kreatin</b> in ${show(s.powder,'g')} Pulver. ${link('faq-kreatin','Kreatin beim Training')}`);
+  picks.forEach(([portion],i)=>{
+   const caution=chosen[i].portionCautions?.[portion];
+   if(caution)lines.push(`<b>${esc(caution.note)}</b> ${external(caution.url,'Bundesinstitut für Risikobewertung')}`);
+  });
   $('etPackReading').innerHTML=lines.map(t=>'<p>'+t+'</p>').join('')+'<p class="et-quiet">Teilsumme der gezeigten Inhaltsstoffe, ohne Essen und weitere Produkte.</p>';
  }
  for(const button of root.querySelectorAll('[data-packs]'))button.onclick=()=>pick(button.dataset.packs);
@@ -132,9 +136,10 @@
   drawMeat();
  };
  selectGroup(0);
- // Zwei redaktionelle Einstiege vom Nährstoffatlas. Der Link enthält nur das Beispiel.
+ // Redaktionelle Einstiege enthalten nur das Beispiel.
  function exampleFromAtlas(){
   const target=location.hash.slice(1).split('/').pop();
+  if(target==='algenoel')pick('liquid');
   if(target==='kreatin')pick('creatine');
   if(target==='aufschnitt')selectGroup(data.meat.findIndex(group=>group.group==='Aufschnitt'));
  }

@@ -60,6 +60,10 @@ assert.equal(daily([pick('fish',1),pick('depot',1)]).b6,11);
 assert.equal(daily([pick('fish',1),pick('depot')]).b6,8.5);
 const combination=daily([pick('liquid',1),pick('d')]);
 assert.equal(combination.d,45);assert.equal(combination.iu,1800);
+const algaeOil=data.supplements.find(row=>row.id==='liquid');
+assert.equal(new URL(algaeOil.url).hash,'#page=2');
+assert.equal(new URL(algaeOil.regulation).hostname,'eur-lex.europa.eu');
+assert.equal(new URL(algaeOil.portionCautions['5 ml'].url).hostname,'www.bfr.bund.de');
 assert.equal(combination.long,1767);assert.equal(daily([pick('liquid')]).long,354);
 assert.deepEqual(daily([pick('creatine')]),{powder:3.5,creatine:3});
 for(const p of data.supplements)for(const [,row] of p.portions){

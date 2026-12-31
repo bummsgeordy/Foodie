@@ -86,9 +86,18 @@ async function workflow(engine,kind,root,width,large=false){
   assert.match(await text('#etPackReading'),/8,5 mg/);
   await enter('[data-packs="liquid+d"]');
   assert.match(await text('#etPackReading'),/45 µg.*1\.800 I\.E\./);
-  assert.match(await text('#etPackChoice'),/450 mg/);
+  assert.match(await text('#etPackChoice'),/450 mg.*EU-Höchstgehalt/);
+  assert.match(await text('#etPackReading'),/1\.500 mg EPA und DHA/);
+  assert.equal(await l('#etPackChoice a[href*="eur-lex"]').count(),1);
+  assert.equal(await l('#etPackReading a[href*="bfr.bund.de"]').count(),1);
+  await audit('praeparate');
   await enter('[data-product="0"][data-etportion="0"]');
   assert.match(await text('#etPackReading'),/29 µg.*354 mg/);
+  assert.doesNotMatch(await text('#etPackReading'),/1\.500 mg/);
+  await direct('algenoel');
+  assert.match(await text('#etPackReading'),/122 \+ 232 = 354 mg/);
+  assert.match(await l('#etPackChoice h3 a').getAttribute('href'),/#page=2$/);
+  await audit('praeparate');
   for(const item of data.supplements){
    await enter('[data-packs="'+item.id+'"]');
    assert.equal(await l('#etPackChoice h3 a').getAttribute('href'),item.url);
