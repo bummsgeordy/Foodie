@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+require('./bls-test.cjs');
 const {rechner}=require('../materia/daten.cjs').quelle();
 const M=require('node:vm').runInNewContext(rechner+'\n;Materia');
 const mock={x:{protein:8,co2:null,salt:0},y:{protein:0,co2:null},z:{protein:4,sodiumLimit:true,salt:0}};

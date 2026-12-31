@@ -163,7 +163,9 @@ Das [Umweltmodul von Materia](src/materia/DATEN.md) ordnet die für Foodie freig
 
 **Wichtig für die Ernährung** · Der Atlas bewertet einzelne Eigenschaften. Eine hohe Proteindichte allein sagt wenig über eine ausgewogene Lebensmittelauswahl. Auch Allergien, Laborwerte, eine Erkrankung oder der individuelle Bedarf lassen sich daraus nicht beurteilen.
 
-Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.9.0](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 87 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 89 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+Für 97 Lebensmittel aus dem Bundeslebensmittelschlüssel (BLS) übernimmt Foodie beim Bau jeweils 38 Nährwertfelder aus [Materia 0.9.1](src/materia/DATEN.md), darunter elf Aminosäuren. Mit 87 BLS-Profilen, [Tempeh aus USDA SR Legacy, ID 174272](https://fdc.nal.usda.gov/download-datasets/) und [Naduria Molkenpulver](https://naduria.de/products/bio-whey-protein-neutral-300g) stehen 89 Aminosäuremuster für den Vergleich zur Verfügung. Fehlende Angaben werden nicht aus ähnlichen Produkten ergänzt.
+
+Für 18 weitere Zutaten liefert Materia die acht Nährwerte im [Kochbuch](src/kueche/README.md). Auch das feste Tagesbeispiel und der Bedarfsrechner nutzen die gemeinsame Energieformel. Die Eingabegrenzen und die anwendbaren Schutzregeln beschreibt die [Methodik](METHODIK.md).
 
 ## Dokumentation und offene Datenfragen
 

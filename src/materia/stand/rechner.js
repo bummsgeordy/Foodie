@@ -1,7 +1,12 @@
 
 const Materia=(()=>{
- const version='0.9.0-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
+ const version='0.9.1-local', factors=[1.4,1.6,1.8,2.1],activities=['Überwiegend sitzend','Sitzend mit Gehpausen','Überwiegend stehend oder gehend','Körperlich schwere Arbeit']
  const activityKeys=['seated','mixed','standing','heavy']
+ const atlasBounds={age:[19,95],cm:[130,220],kg:[35,220]}
+ const foodieBounds=Object.freeze({age:Object.freeze([19,110]),cm:Object.freeze([120,230]),kg:Object.freeze([30,300])})
+ Object.freeze(factors)
+ const within=(v,[lo,hi])=>Number.isFinite(v)&&v>=lo&&v<=hi
+ const inRange=({ageYears,heightCm,weightKg},limits)=>Number.isInteger(ageYears)&&within(ageYears,limits.age)&&within(heightCm,limits.cm)&&within(weightKg,limits.kg)
  function normalized(x,origin='atlas'){
   const group=origin==='atlas'?['female','male']:['male','female']
   const training=origin==='atlas'?'included':({0:'none',1:'unquantified',2:'example'})[x.training]
@@ -23,15 +28,31 @@ const Materia=(()=>{
   return ''
  }
  const restrictedProfile=p=>!!(p.stage||p.gdm||p.absorb||p.kidney||p.sarc||p.lowIntake||weightHold(p))
- function calculate(x){
-  const {ageYears:a,heightCm:h,weightKg:w,referenceGroup:g,activity,training,activityIncludesTraining:included}=x
+ // Grundformel für die Rechner und feste Lehrbeispiele. Persönliche Ziele brauchen zusätzlich die Profilprüfung.
+ function restingEnergy({ageYears:a,weightKg:w,referenceGroup:g}){
+  if(!Number.isInteger(a)||!within(a,foodieBounds.age)||!within(w,foodieBounds.kg)||!['male','female'].includes(g))return null
+  return (.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
+ }
+ function energyFor(x,limits){
+  const {heightCm:h,weightKg:w,activity,training,activityIncludesTraining:included}=x
   const fail=reason=>({ok:false,version,reason})
-  if(!Number.isInteger(a)||a<19||a>95||!Number.isFinite(w)||w<35||w>220||!Number.isFinite(h)||h<130||h>220)return fail('Eingaben außerhalb der Modellgrenzen')
-  if(!['male','female'].includes(g)||!activityKeys.includes(activity))return fail('Referenzgruppe oder Alltag fehlt')
+  if(!inRange(x,limits))return fail('Eingaben außerhalb der Modellgrenzen')
+  const rest=restingEnergy(x)
+  if(rest===null||!activityKeys.includes(activity))return fail('Referenzgruppe oder Alltag fehlt')
   if(included===true?training!=='included':included!==false||!['none','example','unquantified'].includes(training))return fail('Sportzuordnung prüfen')
-  const bmi=bodyMassIndex(w,h),rest=(.047*w+(g==='male'?1.009:0)-.01452*a+3.21)*239
+  const bmi=bodyMassIndex(w,h)
   const raw=rest*(factors[activityKeys.indexOf(activity)]+(training==='example'?.3:0))
   return {ok:true,version,bmi,rest,raw,kcal:Math.round(raw/10)*10,unit:'kcal/Tag',scope:training==='unquantified'?'Alltag ohne Training':'Tagesmodell'}
+ }
+ // Die Anwendung legt den Eingabebereich fest. Profilfelder dürfen ihn nicht erweitern.
+ const calculate=x=>energyFor(x,atlasBounds)
+ function foodieEnergy(p){
+  if(![0,1].includes(p.sex)||![0,1].includes(p.training)||!Number.isInteger(p.activity))return null
+  // Foodie verwendet 0 für Männer. Beim aktuellen Formular enthält der PAL bereits den gesamten Sport.
+  const x=normalized({...p,sex:1-p.sex})
+  const result=energyFor(x,foodieBounds)
+  if(!result.ok)return null
+  return inRange(x,atlasBounds)?result:{...result,foodie:true}
  }
  const calc=x=>{const r=calculate(normalized(x));return r.ok?r:null}
  const valid=x=>!!calc(x)
@@ -48,7 +69,7 @@ const Materia=(()=>{
   if(!/^[a-zA-Z0-9_-]*$/.test(prefix))throw Error("Präfix")
   const n=(id,title,min,max)=>`<label>${title}<input autocomplete="off" type="number" id="${prefix}${id}" min="${min}" max="${max}" step="${id==='age'?1:'any'}" inputmode="${id==='age'?'numeric':'decimal'}" value="${Number.isFinite(x[id])?x[id]:''}" required></label>`
   const sel=(id,title,list)=>`<label>${title}<select autocomplete="off" id="${prefix}${id}">${list.map((s,i)=>`<option value="${i}" ${x[id]===i?'selected':''}>${s}</option>`).join('')}</select></label>`
-  return `<div class="materia-inputs">${n('age','Alter in Jahren',19,95)}${sel('sex','Referenzgruppe',['Weiblich','Männlich'])}${n('cm','Größe in cm',130,220)}${n('kg','Gewicht in kg',35,220)}${sel('activity','Alltag einschließlich Sport',activities)}</div>`
+  return `<div class="materia-inputs">${n('age','Alter in Jahren',...atlasBounds.age)}${sel('sex','Referenzgruppe',['Weiblich','Männlich'])}${n('cm','Größe in cm',...atlasBounds.cm)}${n('kg','Gewicht in kg',...atlasBounds.kg)}${sel('activity','Alltag einschließlich Sport',activities)}</div>`
  }
  const result=(x,restricted=false)=>{
   const v=calc(x)
@@ -63,6 +84,6 @@ const Materia=(()=>{
   const iu=ug*40
   return Number.isFinite(iu)?iu:null
  }
- return Object.freeze({version,bodyMassIndex,weightHold,adjustedProteinWeight,restrictedProfile,vitaminDIU,normalized,calculate,valid,calc,form,result,protein,contribution})
+ return Object.freeze({version,bodyMassIndex,weightHold,adjustedProteinWeight,restrictedProfile,vitaminDIU,normalized,calculate,foodieEnergy,foodieBounds,activityFactors:factors,restingEnergy,valid,calc,form,result,protein,contribution})
 })()
 

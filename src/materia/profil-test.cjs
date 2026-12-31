@@ -27,6 +27,7 @@ try{
   for(const [key,value] of Object.entries({...defaults,...changes}))set(key,value);
  };
  const output=()=>$('fxProtein').textContent;
+ const extended=()=>output().includes('außerhalb des Eingabebereichs des Nährstoffatlas');
  const energy=()=>Number($('prDaily').textContent.replace(/\D/g,''));
  const exampleOnly=()=>{
   assert.equal(w.foodieDay.get().valid,false);
@@ -73,19 +74,32 @@ try{
   assert.equal($('fxProtein').querySelector('.prAnswer strong').textContent,p.dge+' g');
   assert.equal($('fxProtein').querySelector('.prMeal button').dataset.mealProtein,String(Math.round(p.dge/3)));
   assert.deepEqual([...$('fxProtein').querySelectorAll('.prLine b')].map(e=>e.textContent),[p.dge+' g','58 g','84–112 g']);
-  assert.doesNotMatch(output(),/bisherigen Foodie/);
+  assert.equal(extended(),false);
  }
  // Exakt an den technischen Grenzen sowie im größeren Foodie-Bereich.
- for(const [Age,Height,Mass,Goal,kcal,legacy] of [
+ for(const [Age,Height,Mass,Goal,kcal,wider] of [
   [40,130,35,0,1770,false],[40,220,220,3,4680,false],
   [96,175,70,0,2050,true],[110,120,30,0,1350,true],[40,221,105,0,2870,true],
   [40,129,34,0,1750,true],[40,210,221,3,4690,true],[40,230,300,3,5940,true]
  ]){
   profile({Age,Height,Mass,Goal});
   assert.equal(energy(),kcal);
-  assert.equal(output().includes('bisherigen Foodie'),legacy);
+  assert.equal(extended(),wider);
+  assert.equal(w.foodieDay.get().foodie,wider);
+  assert.doesNotMatch(output(),/bisherigen Foodie-Formel/);
+  set('Training',true);
+  assert.equal(energy(),kcal);
+  assert.equal(extended(),wider);
   set('Risk',true);blocked();
+  assert.equal(w.foodieDay.get().valid,false);
+  assert.equal(extended(),false);
  }
+ // Auch bei rein erläuternden Angaben den weiteren Bereich nennen. Keine Tagesziele weitergeben.
+ profile({Age:96,Mass:85});exampleOnly();assert(extended());
+ profile({Age:96});set('Diabetes',true);
+ assert(extended());assert.equal(w.foodieDay.get().valid,false);
+ set('Risk',true);blocked();set('Diabetes',false);
+ profile({Age:96,Mass:60,Training:1});blocked();assert.equal(extended(),false);
  profile({Age:65,Training:1});
  assert.match(output(),/Schätzwert/);
  assert.match(output(),/ältere Sporttreibende/);

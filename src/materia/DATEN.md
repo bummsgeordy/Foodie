@@ -1,18 +1,24 @@
 # Woher kommen die Werte aus Materia?
 
-Stand der technischen Prüfung vom 31. Dezember 2026. Foodie verwendet [Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/main/materia) `0.9.0-local` mit Regelkennung `2026-12-28-prototyp-r7`. Die [Fachprüfung](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Materia-Fachpruefung.md) erläutert die Entscheidungen und offenen Fragen. Die technische Prüfung gibt keine pauschale fachliche Freigabe. Die persönlichen Empfehlungen im Atlas und die Profilsperren ändern sich durch Umweltdaten nicht.
+Stand der technischen Prüfung vom 31. Dezember 2026. Foodie verwendet [Materia im Nährstoffatlas](https://github.com/bummsgeordy/Naehrstoffatlas/tree/main/materia) `0.9.1-local` mit Regelkennung `2026-12-28-prototyp-r7`. Die [Fachprüfung](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Materia-Fachpruefung.md) erläutert die Entscheidungen und offenen Fragen. Die technische Prüfung gibt keine pauschale fachliche Freigabe. Die persönlichen Empfehlungen im Atlas und die Profilsperren ändern sich durch Umweltdaten nicht.
 
-Das [lokal gebundene Manifest](stand/manifest.json) hat die SHA-256-Prüfsumme `0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231`. Jeder Bereich hat zusätzlich eine eigene Prüfsumme.
+Das [lokal gebundene Manifest](stand/manifest.json) hat die SHA-256-Prüfsumme `7709372e77b35f3d50543ba62a3c1de16b35d85afe063a37e1731bcbe562606f`. Jeder Bereich hat zusätzlich eine eigene Prüfsumme.
 
 | Bereich | Stand | Verwendung in Foodie |
 |---|---|---|
-| Ernährung | 2026-12-28.1 | 97 Lebensmittel aus dem Bundeslebensmittelschlüssel und 38 gemeinsame Felder je Lebensmittel |
-| Referenzwerte | 2026-12-28.1 | Gemeinsame Rechnerregeln. Den vollständigen Katalog prüft der Import, die internationale Tabelle bleibt im Atlas. |
+| Ernährung | 2026-12-28.1 | 97 Lebensmittel aus dem Bundeslebensmittelschlüssel und 38 gemeinsame Felder je Lebensmittel. Separat 18 Kochbuchzutaten mit je acht Nährwerten. |
+| Referenzwerte | 2026-12-31.1 | Gemeinsame Energieformel auch für den erweiterten Eingabebereich von Foodie. Katalog 2026-12-28.1 und Regeln r7 unverändert. Den vollständigen Katalog prüft der Import, die internationale Tabelle bleibt im Atlas. |
 | Umwelt | 1.2.0 | Französische Ergebnisdaten und Zuordnung, getrennte deutsche Schnittstelle. Der deutsche Auszug bleibt hier in Foodie. |
 
 **Datenquelle**
 
 Max Rubner-Institut (2025), [Bundeslebensmittelschlüssel 4.0](https://blsdb.de/download), Karlsruhe. [DOI 10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0). Für die BLS-Daten gilt [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Der Atlas hat die Tabelle in JavaScript umgewandelt und wiederholte Herkunftsangaben zusammengefasst. Foodie wählt 97 Lebensmittel aus 7.140 Einträgen aus und verwendet im Alltag kürzere Bezeichnungen. Für diese Lebensmittel bleiben alle 138 Spalten mit Rohwerten, Einheiten, Quellen und Fundstellen in [bls.json](stand/bls.json) erhalten. Nur die Verweise auf die 487 verwendeten Herkunftsangaben sind neu nummeriert. Die Prüfsumme innerhalb von `bls.json` bezeichnet die Ausgangstabelle. Der Auszug selbst hat SHA-256 `4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77`.
+
+### Zusätzliche Kochbuchzutaten
+
+Der Import erstellt aus derselben Tabelle den [zweiten Auszug](stand/rezepte.json) mit 18 weiteren BLS-Codes, 138 Komponenten und 169 Herkunftsangaben. SHA-256 `ee9358b960a12f5984b9d60487697ac01b2f26b94650ab9badaeb33c1e78c213`. Der [Kochbuch-Build](../kueche/bls.cjs) liest pro Zutat acht Felder samt Status aus Materia. Beim Servieren von Sahne und Zitronensaft gilt näherungsweise ein Gramm je Milliliter. Weißbrot steht als Näherung für Baguette. Die Ballaststoffe bei Ahornsirup fehlen, bei Butter liegen sie unter der Nachweisgrenze. In beiden Fällen bleibt die Summe offen.
+
+Bei sechs Zutaten wurde der bislang aus Natrium berechnete Salzgehalt auf den veröffentlichten BLS-Salzwert umgestellt. Die größte Abweichung gegenüber dem vorherigen Stand beträgt 1,2 mg Salz je Grundportion. [Ergebnisse für 35 Rezepte samt Prüfgrenzen](https://github.com/bummsgeordy/Naehrstoffatlas/blob/main/docs/Materia-Abgleich.md). Die Hauptauswahl bleibt bei 119 Einträgen.
 
 ## Umweltmodul 1.2.0 für Foodie
 
@@ -81,11 +87,12 @@ Der reguläre Build benötigt keinen benachbarten Atlas. Der folgende Aufruf aus
 node -p "require('./src/materia/daten.cjs').quelle().index.component('H742132','NACL')"
 ```
 
-Der explizite Import überprüft das gesamte Materia-Paket und führt dessen Tests in einer temporären Kopie aus. Bei abweichendem oder fehlendem Arbeitsbaum sucht er in der lokalen Atlas-Historie das exakt passende Manifest und validiert jede darin genannte Datei erneut. Bei abweichender Prüfsumme dieser Kopie bricht der Import ab. Auch der erzeugte Rohdatenauszug wird vor dem ersten Schreibzugriff geprüft.
+Der explizite Import überprüft das gesamte Materia-Paket und führt dessen Tests in einer temporären Kopie aus. Bei abweichendem oder fehlendem Arbeitsbaum sucht er in der lokalen Atlas-Historie das exakt passende Manifest und validiert jede darin genannte Datei erneut. Bei abweichender Prüfsumme dieser Kopie bricht der Import ab. Auch die beiden erzeugten Auszüge werden vor dem ersten Schreibzugriff geprüft.
 
 ```sh
 node src/materia/import.cjs ../Naehrstoffatlas/materia
 node src/materia/daten-test.cjs
+node src/kueche/bls-test.cjs
 python3 pruefen.py --schreiben
 npm run build
 npm test

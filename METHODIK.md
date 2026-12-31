@@ -222,9 +222,9 @@ Anteil je Phase = Phasenwert / Summe der erfassten Phasenwerte. Die Summen könn
 
 Die statischen Seiten, das gemeinsame Skript, CSS und die Sitemap erstellt [build.cjs](build.cjs) aus der gemeinsamen Vorlage. Die Website benötigt keine Datenbank. Die Quellen der Rechner liegen in [erweiterung.js](erweiterung.js).
 
-### Gemeinsame Rechenbasis vom 28. Dezember 2026
+### Gemeinsame Rechenbasis vom 31. Dezember 2026
 
-Foodie bindet Materia `0.9.0-local` mit dem Regelstand `2026-12-28-prototyp-r7` lokal ein. Die technische Prüfung umfasst den Abgleich von Formular und Lebensmitteldaten. Die fachliche Freigabe der gemeinsamen Fassung steht aus. Die [Dokumentation zum Import](src/materia/DATEN.md) nennt die Prüfsummen, 97 Lebensmittel aus dem [BLS 4.0 des MRI](https://blsdb.de/download) und alle 38 übernommenen Werte. Alle übrigen Angaben, darunter Preise, Klima und die 22 Lebensmittel aus anderen Quellen, bleiben bei Foodie.
+Foodie bindet Materia `0.9.1-local` mit dem Regelstand `2026-12-28-prototyp-r7` lokal ein. Die technische Prüfung umfasst den Abgleich von Formular und Lebensmitteldaten. Die fachliche Freigabe der gemeinsamen Fassung steht aus. Die [Dokumentation zum Import](src/materia/DATEN.md) nennt die Prüfsummen, 97 Lebensmittel aus dem [BLS 4.0 des MRI](https://blsdb.de/download) mit je 38 übernommenen Feldern und einen zweiten Auszug mit 18 weiteren Kochbuchzutaten zu je acht Nährwerten. Alle übrigen Angaben, darunter Preise, Klima und die 22 Lebensmittel aus anderen Quellen, bleiben bei Foodie.
 
 Bei Haselnüssen, gekochten Kidneybohnen, Sonnenblumenkernen und Walnusskernen liegt Natrium unter der Nachweis- oder Bestimmungsgrenze. Der daraus berechnete Salzgehalt bleibt offen. Bei einer tatsächlich verwendeten Menge wird die Summe der bekannten Beiträge als Teilsumme ausgewiesen. Eine Zutat mit 0 g trägt nichts bei.
 
@@ -415,7 +415,7 @@ Nach der [DGE](https://www.dge.de/gesunde-ernaehrung/faq/energiezufuhr/) berechn
 
 Bei Typ-2-Diabetes allein bleibt der geschätzte Verbrauch als Rechenbeispiel sichtbar. Foodie überträgt in diesem Fall keine persönlichen Ziele. Bei Schwangerschaft, Stillzeit, Nierenkrankheit, Sarkopenie, Magenverkleinerung, Magenbypass, gestörter Nährstoffaufnahme oder sonstigem besonderen Bedarf entfällt auch diese Schätzung. Das sind vorsorgliche Grenzen dieses Rechners. Sie sind keine Diagnose. Zur Einordnung bei chronischer Nierenkrankheit siehe [KDIGO 2024, Abschnitt 3.3.1](https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=93). Gesundheitsangaben werden weder exportiert noch im Browserprofil gespeichert. Geprüft am 23.12.2026. Erneut prüfen bei Änderungen an DGE-Empfehlungen, Atlas oder Materia.
 
-Materia verarbeitet 19 bis 95 Jahre, 130 bis 220 cm und 35 bis 220 kg. Im bisherigen Foodie-Bereich von 19 bis 110 Jahren, 120 bis 230 cm und 30 bis 300 kg bleibt außerhalb dieser technischen Grenzen die bisherige Energieschätzung mit Hinweis am Ergebnis erhalten. Die Eingaben werden dabei unverändert verwendet. Die Schutzregeln von Foodie haben in beiden Fällen Vorrang. Die Grenzen des Formulars beschreiben den technischen Bereich der Eingabe. Über die Genauigkeit einer Schätzung im Einzelfall sagen sie nichts aus.
+Foodie und Nährstoffatlas verwenden dieselbe Energieformel in Materia. Der Atlas nimmt 19 bis 95 Jahre, 130 bis 220 cm und 35 bis 220 kg an. Foodie behält 19 bis 110 Jahre, 120 bis 230 cm und 30 bis 300 kg bei. Liegen die Angaben außerhalb des Atlas-Bereichs, weist Foodie bei der Schätzung darauf hin. Die Eingaben werden dabei unverändert verwendet. Die Schutzregeln von Foodie haben in beiden Fällen Vorrang. Die Grenzen des Formulars beschreiben den technischen Bereich der Eingabe. Über die Genauigkeit einer Schätzung im Einzelfall sagen sie nichts aus.
 
 ## Internationale Eiweißorientierung
 

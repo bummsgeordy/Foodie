@@ -3,8 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
-const manifestHash='0885821c8771f82ea892df6a1be2310f770adfabaa9c4f5051f1d19345e8e231';
+const manifestHash='7709372e77b35f3d50543ba62a3c1de16b35d85afe063a37e1731bcbe562606f';
 const auszugHash='4dfdee009f6f5abc084a6bfa0b02c8f8025cf3e8a5c6e4be4d9ace8acbe05a77';
+const rezeptHash='ee9358b960a12f5984b9d60487697ac01b2f26b94650ab9badaeb33c1e78c213';
 const amino={cys:'CYSTE',his:'HIS',ile:'ILE',leu:'LEU',lys:'LYS',met:'MET',
  phe:'PHE',thr:'THR',trp:'TRP',tyr:'TYR',vln:'VAL'};
 // BLS-Kürzel, Quelleneinheit und optionaler Faktor für die Ausgabe je 100 g.
@@ -29,12 +30,17 @@ function leseManifest(bytes){
 function leseAuszug(bytes){
  return JSON.parse(pruefe(bytes,auszugHash,'bls.json'));
 }
-function quelle(){
+function leseRezeptAuszug(bytes){
+ return JSON.parse(pruefe(bytes,rezeptHash,'rezepte.json'));
+}
+const quelle=()=>datenAuszug('bls.json',leseAuszug);
+const rezeptQuelle=()=>datenAuszug('rezepte.json',leseRezeptAuszug);
+function datenAuszug(datei,lesen){
  const read=name=>fs.readFileSync(path.join(__dirname,'stand',name));
  const manifest=leseManifest(read('manifest.json'));
  const js=name=>pruefe(read(name),manifest.sha256[name],name).toString('utf8');
  const rechner=js('rechner.js');
- const db=leseAuszug(read('bls.json'));
+ const db=lesen(read(datei));
  assert.equal(db.version,manifest.dataVersion);
  const index=vm.runInNewContext(js('lebensmittel.js')+'\n;BLSIndex(db)',{db});
  assert.equal(index.revision,manifest.corrections.id);
@@ -142,5 +148,5 @@ function anwenden(template){
  const rows=lebensmittel(template);
  return template.replace('/* Materia FR */',()=>france(rows).setup).replace(muster,()=>'const foods = [\n'+rows.map(f=>JSON.stringify(f)).join(',\n')+'\n];');
 }
-module.exports={france,umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,pruefe,leseManifest,leseAuszug};
+module.exports={france,umwelt,spalten,auswahl,anwenden,lebensmittel,quelle,rezeptQuelle,pruefe,leseManifest,leseAuszug,leseRezeptAuszug};
 if(require.main===module)process.stdout.write(JSON.stringify(process.argv[2]==='--fr'?france().register:lebensmittel())+'\n');

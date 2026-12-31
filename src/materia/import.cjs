@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const {auswahl,pruefe,leseManifest,leseAuszug}=require('./daten.cjs');
+const kochbuch=require('../kueche/bls.cjs');
 
 function geprueft(read){
  const files={'manifest.json':read('manifest.json')};
@@ -47,14 +48,21 @@ function importieren(dir){
   execFileSync(process.execPath,['test.cjs'],{cwd:tmp,stdio:'inherit'});
  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
  const codes=new Set(auswahl().filter(f=>f.code).map(f=>f.code));
+ const weitere=kochbuch.codes();
+ for(const code of weitere)assert.ok(!codes.has(code),code+' bereits im Hauptkatalog');
  const db=reduzieren(files['bls.js'],codes);
+ const rezepte=reduzieren(files['bls.js'],weitere);
  const bytes=JSON.stringify(db)+'\n';
+ const extras=JSON.stringify(rezepte)+'\n';
  // Vor dem ersten Schreibzugriff auch Auswahl und komprimierte Herkunft prüfen.
  leseAuszug(bytes);
+ kochbuch.leseAuszug(extras);
  const target=path.join(__dirname,'stand');
  fs.mkdirSync(target,{recursive:true});
  for(const name of ['manifest.json','rechner.js','lebensmittel.js','umwelt.cjs','bereiche.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'])fs.writeFileSync(path.join(target,name),files[name]);
  fs.writeFileSync(path.join(target,'bls.json'),bytes);
+ fs.writeFileSync(path.join(target,'rezepte.json'),extras);
+ console.log('Kochbuch ·',rezepte.rows.length,'weitere Zutaten mit',rezepte.provenance.length,'Herkunftsangaben');
  console.log('Materia ·',db.version,'·',db.rows.length,'Lebensmittel mit',db.provenance.length,'Herkunftsangaben');
 }
 if(require.main===module){

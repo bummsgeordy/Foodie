@@ -859,7 +859,7 @@ function sources(){
   const f=foods[id],p=f.base?originOf(f.base):null;
   const ref=f.url?`<a href="${f.url}">${safe(f.name)} ↗</a>`:f.base?`<button type="button" class="link" data-info="${f.base}" data-portion="${recipe.flatMap(n=>n.add).filter(r=>r[0]===id).reduce((sum,r)=>sum+r[1],0)}">${f.name} ↗</button>`:safe(f.name);
   const priceRef=f.priceUrl||p?.url;
-  return `<p>${ref} · ${f.source||'Foodie-Datensatz'}<br>
+  return `<p>${ref} · ${safe(f.source||'Foodie-Datensatz')}<br>
    ${overrides[id]!=null||f.base&&personal(f.base)?'Eigener Preis':priceRef?`<a href="${priceRef}">Preisbeispiel ↗</a>`:'Preis'} · ${label(price(id),'price')} je ${f.unit==='ml'?'l':'kg'} · Klima ${f.co2!=null?fmt(f.co2,3)+' kg CO₂e je '+(f.unit==='ml'?'l':'kg'):'offen'}${f.proxy?' · Näherung '+safe(f.proxy):''}${f.priceNote?'<br>'+safe(f.priceNote):''}</p>`;
  }).join('');
 }

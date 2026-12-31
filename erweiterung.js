@@ -532,24 +532,12 @@ const proteinRefs={
  'Besondere Situationen und Lebensmitteldaten':'glp espen kidney mri'
 };
 // Wie im Nährstoffatlas deckt PAL den ganzen Tag einschließlich Training ab.
-const prActivities=[
- ['Meist im Sitzen',1.4],['Sitzen und Gehen',1.6],
- ['Viel auf den Beinen',1.8],['Schwere Arbeit',2.1]
-];
-const prBounds={age:[19,110],cm:[120,230],kg:[30,300]};
+const prActivities=['Meist im Sitzen','Sitzen und Gehen','Viel auf den Beinen','Schwere Arbeit'];
+const prBounds=Materia.foodieBounds;
 function dailyEnergy(profile){
- const {age,cm,kg,sex,activity,training}=profile;
- if(!Object.entries(prBounds).every(([key,[lo,hi]])=>Number.isFinite(profile[key])&&profile[key]>=lo&&profile[key]<=hi))return null;
- if(!Number.isInteger(age)||![0,1].includes(sex)||!Number.isInteger(activity)||!prActivities[activity]||![0,1].includes(training))return null;
- const result=Materia.calculate(Materia.normalized({...profile,sex:1-sex},'atlas'));
- if(result.ok)return result;
- // Materia unterstützt einen kleineren technischen Eingabebereich.
- // Nur für bisher gültige Randfälle bleibt der alte Foodie-Rechenweg erhalten.
- if(age<=95&&cm>=130&&cm<=220&&kg>=35&&kg<=220)return null;
- const rest=(.047*kg+(sex===0?1.009:0)-.01452*age+3.21)*239;
- const raw=rest*prActivities[activity][1];
- return {rest,raw,kcal:Math.round(raw/10)*10,scope:'Tagesmodell',foodie:true};
+ return Materia.foodieEnergy(profile);
 }
+const energyRangeNote=energy=>energy.foodie?'Deine Angaben liegen außerhalb des Eingabebereichs des Nährstoffatlas. Foodie schätzt den Verbrauch mit derselben Formel in einem größeren Bereich. ':'';
 function energyAnswer({rest,raw,kcal,scope}){
  return `<div class="prAnswer prKcal"><span>${scope==='Tagesmodell'?'Energie pro Tag':scope}</span>
  <strong id="prDaily">ca. ${F(kcal,0)} kcal</strong>
@@ -599,7 +587,7 @@ function proteinBoard({w,age,sport,lo,hi,caption,insight,normal,energy}){
    ${proteinComparison()}
    <p><b>${window.foodieDay.get().example?'Beispielprofil':'Deine Angaben'}</b> · ${choice?'Deine Auswahl und der Energiewert':'Diese Werte'} gelten automatisch für <a href="#kochbuch">Rezepte</a>, die <a href="#tagesplanung">Tagesplanung</a> und <a href="#teller/tagesziel">eigene Mahlzeiten</a>.</p>
    <small>Die Schätzung enthält keinen Abzug zum Abnehmen.</small>
-   ${energy.foodie?'<p class="fine">Die Energie ist hier nach der bisherigen Foodie-Formel geschätzt. Deine Angaben liegen außerhalb des Eingabebereichs von Materia.</p>':''}
+   ${energy.foodie?'<p class="fine">'+energyRangeNote(energy)+'</p>':''}
   </div>
 
   ${lo===hi&&normal&&lo/3<=140?`<div class="prMeal">
@@ -644,7 +632,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
   </div>
   <div class="prSettings">
    ${optsFx('fxSex','Geschlecht (Energie)',['Mann','Frau'])}
-   ${optsFx('fxActivity','Alltag einschließlich Sport (PAL)',prActivities.map(([title,pal])=>title+' · '+F(pal,1)))}
+   ${optsFx('fxActivity','Alltag einschließlich Sport (PAL)',prActivities.map((title,i)=>title+' · '+F(Materia.activityFactors[i],1)))}
   </div>
   <label class="prCheck"><input type="checkbox" id="fxTraining" autocomplete="off"><span>Ich trainiere mehr als 5 Stunden pro Woche.<small>Je nach Alter und Gewicht kann sich der Eiweißbereich ändern. Der Sport ist im Aktivitätsfaktor (PAL) schon enthalten.</small></span></label>
   <div id="prSpecialGoal" hidden>
@@ -734,7 +722,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
   if(validate===true)return false;
   window.foodieDay.set(null);
   profileMemory.update();
-  target.innerHTML=`<div class="fxNotice"><b>Typ-2-Diabetes</b><p>Geschätzter Verbrauch inklusive Sport · ca. ${F(energy.kcal,0)} kcal pro Tag. Das ist kein Ernährungsziel.</p><p>Welche Eiweißmenge passt, hängt unter anderem von deiner Nierenfunktion ab. Besprich das mit deinem Behandlungsteam. Die persönlichen Tagesanteile bleiben offen.</p><a href="#einstieg/kapitel/gesundheit/diabetes">Typ-2-Diabetes und Ernährung →</a></div>`;
+  target.innerHTML=`<div class="fxNotice"><b>Typ-2-Diabetes</b><p>Geschätzter Verbrauch inklusive Sport · ca. ${F(energy.kcal,0)} kcal pro Tag. Das ist kein Ernährungsziel. ${energyRangeNote(energy)}</p><p>Welche Eiweißmenge passt, hängt unter anderem von deiner Nierenfunktion ab. Besprich das mit deinem Behandlungsteam. Die persönlichen Tagesanteile bleiben offen.</p><a href="#einstieg/kapitel/gesundheit/diabetes">Typ-2-Diabetes und Ernährung →</a></div>`;
   return;
  }
  let ref=w,lo,hi,how='',coef;
@@ -750,7 +738,7 @@ pageFx('bedarf','Wie viel Eiweiß/Energie brauche ich?','Passe das Beispiel an. 
   // Frühere gültige BMI-22-Beispiele als Eingaben öffnen, ohne das frühere Tagesziel zu setzen.
   if(validate===true)return bmi<30&&!sport&&preference.value==='dge';
   const model=Materia.adjustedProteinWeight({age:a,kg:w,cm,sex:1-sex,activity,skipModel:$('fxSkipModel').checked});
-  const consumption='Geschätzter Energieverbrauch einschließlich Sport · ca. '+F(energy.kcal,0)+' kcal pro Tag. ';
+  const consumption='Geschätzter Energieverbrauch einschließlich Sport · ca. '+F(energy.kcal,0)+' kcal pro Tag. '+energyRangeNote(energy);
   if(!model)return msg(consumption+(bmi<30?'Bei einem BMI von 25 bis unter 30 lege ich kein pauschales Bezugsgewicht für Eiweiß fest. Die DGE bezieht ihre Empfehlung auf Normalgewicht.':'Bei hohem Muskelanteil, Medikamenten zur Gewichtsabnahme oder außerhalb des Modellbereichs bleibt das Eiweißbeispiel offen.')+' Bitte kläre individuell, welches Gewicht als Grundlage passt.');
   const amounts=Materia.protein(model.adjusted,a);
   return msg(consumption+'<br><b>Atlas-Modell ab BMI 30 · Rechenbeispiel</b><br>Zum Robinson-Gewicht von etwa '+F(model.base,1)+' kg kommen 40 % des Mehrgewichts. Mit rund '+F(model.adjusted,1)+' kg ergeben sich pro Tag etwa '+F(amounts.dge,0)+' g Eiweiß (DGE/ÖGE-Faktor '+F(a>=65?1:.8,1)+' g/kg) und '+F(amounts.efsa,0)+' g (EFSA-Faktor 0,83 g/kg). Die Kombination ist eine Modellannahme. Plane die Menge individuell. '+link('https://naehrstoffatlas.engert.me/#protein-bezugsgewicht','Rechenweg und Quellen im Nährstoffatlas'));

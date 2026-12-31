@@ -11,7 +11,8 @@ function domains(manifest){
  return {
   nutrition:group(manifest.nutritionVersion,['bls.js','lebensmittel.js','auswahl.js'],
    {source:manifest.dataVersion,correction:manifest.corrections.id,erratum:manifest.corrections.sha256}),
-  references:group(manifest.references,['regeln.js','referenzen.js','vergleich.js','rechner.js'],{rules:manifest.rules}),
+  // Der Rechner kann sich unabhängig vom Vergleichskatalog einer Protokolldatei ändern.
+  references:group(manifest.referenceVersion,['regeln.js','referenzen.js','vergleich.js','rechner.js'],{rules:manifest.rules,catalog:manifest.references}),
   environment:group(manifest.environment.version,['umwelt.cjs','agribalyse.js','agribalyse.json','zuordnung-fr.json'],
    {editions:manifest.environment.editions,active:manifest.environment.active,mapping:manifest.environment.mapping,ifeu:manifest.environment.ifeu})
  };

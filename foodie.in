@@ -5728,7 +5728,7 @@ const weightPage=(()=>{
   potato:['Kartoffeln',.59,71],beans:['Kidneybohnen',.79,find(40096).e],pepper:['Paprika',.51,find(37929).e],
   oil:['Rapsöl',.92,find(38746).e],curd:['Magerquark',1,find(38285).e],rye:['Roggenvollkornbrot',1/1.7,find(38110).e],carrot:['Möhren',.54,find(38211).e]
  };
- const dailyNeed=(.047*70-.01452*40+3.21)*239*1.5;
+ const dailyNeed=Materia.restingEnergy({ageYears:40,weightKg:70,referenceGroup:'female'})*1.5;
  const dayNames=['Frühstück','Mittag','Snack','Abend'];
  function portionDay(parts,drink=0,drinkName=''){
   let grams=0,ml=0,food=0;

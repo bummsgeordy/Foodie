@@ -419,6 +419,32 @@ function checkGuide(doc,id,indexId,count){
  assert.equal(by('planKcal').textContent,'545 kcal');
  direct.close();visit.close();
 }
+// Nur die vollständige App kennt die öffentlichen Rezeptvorlagen.
+// Frei eingegebene Mengen kommen im Rezept an und bleiben aus der Adresse heraus.
+// Das Etikett startet in beiden Fällen bei 200. Der Dip nutzt im Rezept nur 70 g Skyr.
+for(const [kind,id,product,preset,unit,name] of [
+ [1,'hafer','plain','200','ml','Sojadrink ohne Zucker'],
+ [2,'snack','cream','70','g','Skyr Extra Cremig']
+]){
+ for(const amount of new Set(['200',preset,'85,5'])){
+  const visit=openSite(root+paths.etikett+'#etikettVergleich'),doc=visit.document;
+  doc.querySelector('[data-et="'+kind+'"]').click();
+  const input=doc.getElementById('etAmount'),link=doc.getElementById('etCook');
+  assert.equal(input.value,'200');
+  if(amount!=='200'){
+   input.value=amount;
+   input.dispatchEvent(new visit.Event('input',{bubbles:true}));
+  }
+  await Promise.resolve();
+  const url=root+recipePaths[id]+(amount===preset?'#'+product+'/'+preset:'');
+  assert.equal(link.href,url);
+  link.click();
+  assert.equal(visit.location.href,url);
+  const transfer=doc.getElementById('kb-transfer').textContent.replace(/\s+/g,' ');
+  assert(transfer.includes(amount+' '+unit+' '+name),transfer);
+  visit.close();
+ }
+}
 const w=openSite(root+'#einstieg/gerichte'),d=w.document,$=id=>d.getElementById(id);
 const current=()=>d.querySelector('main>section:not([hidden])').id;
 const go=(path,id,canonical=paths[id])=>{

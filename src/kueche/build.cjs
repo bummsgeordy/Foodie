@@ -28,12 +28,15 @@ for(const r of recipes){
  assert(photos[r.id]?.trim(),r.id);
  r.photo={file:'gericht.webp',preview:'vorschau.webp',width:1448,height:1086,alt:photos[r.id]};
 }
-const more={...require('./korn.json'),...require('./sesam-zutaten.json'),...require('./zusatz.json'),...require('./suppen-zutaten.json'),
+const more={...require('./bls.cjs').ergaenzen(),
  water:{name:'Wasser',unit:'ml',protein:0,kcal:0,fat:0,carbs:0,sat:0,sugar:0,salt:0,fiber:0,price:0,source:'Rechenannahme für Leitungswasser'},
  blv:{name:'Tempeh natur',unit:'g',kcal:157,fat:4.7,sat:0.6,carbs:7.9,sugar:0.2,protein:17.6,salt:28*2.5/1000,fiber:6.2,url:'https://webapp.prod.blv.foodcase-services.com/de/downloads/',source:'BLV 7.1 · Tempeh, nature (ID 14251) · 28 mg Natrium je 100 g',base:6}};
 for(const [i,pair] of require('../etikett/paare.json').entries())
  pair.products.forEach((p,j)=>more[['soy','light','sweet','plain','skyr','cream'][i*2+j]]={...p,unit:pair.unit,source:'Hersteller'});
-for(const [id,rate] of Object.entries(require('./preise.json')))Object.assign(more[id],rate);
+for(const [id,rate] of Object.entries(require('./preise.json'))){
+ assert(Object.keys(rate).every(k=>['price','priceUrl','priceNote'].includes(k)),id+' · nur Preisangaben erlaubt');
+ Object.assign(more[id],rate);
+}
 more.redcabbage.co2=.2;more.ramen.co2=.7;more.ramen.proxy='Nudeln, trocken';
 for(const id of ['sweet','plain'])Object.assign(more[id],{co2:.4,proxy:'Sojadrink, angenähert mit 1 kg je Liter'});
 const art=read('motive.svg').replace('</svg>',read('mehr.svg')+'</svg>');
