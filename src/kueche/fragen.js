@@ -74,54 +74,67 @@ const kitchenTips={
   'Wasser statt gezuckerter Limonade spart Zucker. Bei Typ-2-Diabetes zählen die Kohlenhydrate im Getränk zur Mahlzeit dazu. Bei einer metabolischen Fettleber lohnt es sich, Getränke, Essen und Bewegung zusammen zu betrachten. Vielleicht passt nach dem Essen ein Spaziergang in deinen Tag.',
   ['abnehmen/getraenk','Getränke vergleichen'],['halten','Gewohnheiten im Alltag']]
 };
-function kitchenAdvice(){
- const fields=['Alle',...kitchenQuestions.map(q=>q[0])];
+const kitchenLabels=[
+ 'Teller aufteilen?', 'Mit weniger Salz würzen?', 'Jodsalz erkennen?', 'Beilage anpassen?',
+ 'Mit wenig Bohnen starten?', 'Pflanzliche Brotzeit?', 'Eisen besser aufnehmen?', 'Hände entlasten?',
+ 'Günstig vorkochen?', 'Portion oder Eiweiß vergleichen?', 'Wenig Appetit, kleines Budget?', 'Reis halbieren?'
+];
+
+// Eine Reihenfolge für die Sprungliste und den Lesetext. Die Adressen hängen
+// am Inhalt, damit eine andere Reihenfolge alte Lesezeichen nicht verändert.
+function questionGuide({id,route,index,groups,fields=false}){
+ const all=groups.flatMap(([,items])=>items);
+ const number=q=>`<span class="questionNumber" aria-hidden="true">${all.indexOf(q)+1}</span>`;
+ const start=q=>`<a href="#${route}/${q.anchor}" data-jump="${q.anchor}">${number(q)}<span>${q.short}</span></a>`;
  const example=([url,label,step])=>`<a href="#${url}"${step?` data-kitchen-step="${step}"`:''}><span>${label}</span> <span aria-hidden="true">→</span></a>`;
- function question(n){
-  const [,title,idea,limit,...links]=kitchenQuestions[n-1];
-  const [why,tip,...more]=kitchenTips[n]||[];
-  return `<details open class="kitchenQuestion" data-question="${n}">
-   <summary>${title}</summary><p>${idea}</p><p class="kitchenLimit">${limit}</p>
-   <div>${links.map(example).join('')}</div>
-   ${tip?`<section class="kitchenTip"><h3>${why}</h3><p>${tip}</p><div>${more.map(example).join('')}</div></section>`:''}
-  </details>`;
+ function article(q){
+  const [why,tip,...more]=q.tip||[];
+  return `<article class="kitchenQuestion" data-question="${q.n}">
+   <h3 id="${q.anchor}">${number(q)}<span>${q.title}</span></h3>
+   <p>${q.idea}</p><p class="kitchenLimit">${q.limit}</p>
+   <div class="questionLinks">${q.links.map(example).join('')}${q.atlas?`<a class="atlasLink" href="https://naehrstoffatlas.engert.me/#${q.atlas}" target="_blank" rel="noopener noreferrer"><span>Nährstoffatlas · ${q.detail}</span> <span aria-hidden="true">↗</span></a>`:''}</div>
+   ${tip?`<section class="kitchenTip"><h4>${why}</h4><p>${tip}</p><div class="questionLinks">${more.map(example).join('')}</div></section>`:''}
+   <a class="questionUp" data-up href="#${route}/${index}"><span aria-hidden="true">↑</span> Alle Fragen</a>
+  </article>`;
  }
- return `<div id="foodQuestions">
- <nav id="kitchenIndex" aria-label="In den Küchenfragen">${kitchenParts.map(([label],i)=>`<button type="button" aria-controls="kitchenPart${i}" aria-label="${label}"><span>${label.split(' ')[0]}<span class="kitchenLong">${label.slice(label.indexOf(' '))}</span></span><span aria-hidden="true">↓</span></button>`).join('')}</nav>
- <details id="foodSubject"><summary>Nach Fachgebiet eingrenzen · <span>Alle</span></summary>
-  <div role="group" aria-label="Fachgebiet">${fields.map((s,i)=>`<button type="button" data-subject="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div>
- </details>
- ${kitchenParts.map(([label,ids],i)=>`<section class="kitchenPart" aria-labelledby="kitchenPart${i}">
-  <h2 id="kitchenPart${i}">${label}</h2><div>${ids.map(question).join('')}</div>
+ return `<div id="${id}" class="questionGuide">
+ <nav class="questionIndex" aria-label="Direkt zur Antwort">
+  <div class="questionBar"><h2 id="${index}">Alle Fragen</h2>${fields?'<button type="button" id="foodSubject" aria-pressed="false">Nach Fachgebiet</button>':''}</div>
+  <div class="questionList">${all.map(start).join('')}</div>
+ </nav>
+ ${groups.map(([label,items],i)=>`<section class="kitchenPart" aria-labelledby="${index}-teil-${i}">
+  <h2 id="${index}-teil-${i}">${label}</h2><div>${items.map(article).join('')}</div>
  </section>`).join('')}
  </div>`;
 }
+function kitchenAdvice(){
+ const groups=kitchenParts.map(([label,ids])=>[label,ids.map(n=>{
+  const [,title,idea,limit,...links]=kitchenQuestions[n-1];
+  return {n,anchor:'kueche-'+n,short:kitchenLabels[n-1],title,idea,limit,links,tip:kitchenTips[n]};
+ })]);
+ return questionGuide({id:'foodQuestions',route:'beratung',index:'kitchenIndex',groups,fields:true});
+}
 function setupKitchenAdvice(){
- const root=$('foodQuestions'),subject=$('foodSubject'),index=$('kitchenIndex');
- const buttons=[...subject.querySelectorAll('[data-subject]')],questions=[...root.querySelectorAll('.kitchenQuestion')];
- function filter(n){
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
-  subject.querySelector('span').textContent=buttons[n].textContent;
-  index.hidden=!!n;
-  for(const q of questions){
-   q.hidden=!!n&&n!==Number(q.dataset.question);
-   if(!q.hidden)q.open=true;
+ const root=$('foodQuestions'),subject=$('foodSubject');
+ const links=[...root.querySelectorAll('a[data-jump]')];
+ function showFields(on){
+  subject.setAttribute('aria-pressed',String(on));
+  for(const a of links){
+   const n=Number($(a.dataset.jump).closest('article').dataset.question);
+   a.lastElementChild.textContent=on?kitchenQuestions[n-1][0]:kitchenLabels[n-1];
   }
-  for(const group of root.querySelectorAll('.kitchenPart'))group.hidden=!group.querySelector('.kitchenQuestion:not([hidden])');
  }
- buttons.forEach((b,i)=>b.onclick=()=>filter(i));
- for(const b of index.children)b.onclick=()=>window.foodReveal($(b.getAttribute('aria-controls')));
+ const snapshot=()=>({fields:subject.getAttribute('aria-pressed')==='true'});
+ subject.onclick=()=>showFields(!snapshot().fields);
  root.addEventListener('click',event=>{
   const link=event.target.closest('a[data-kitchen-step]');
   if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
   window.cookExample?.(event,link);
  });
- return {
-  snapshot:()=>({index:buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true'),expanded:subject.open,folded:questions.filter(q=>!q.open).map(q=>q.dataset.question)}),
-  enter(state){
-   subject.open=!!state?.expanded;
-   filter(state?.index||0);
-   for(const q of questions)if(state?.folded?.includes(q.dataset.question))q.open=false;
-  }
- };
+ return {snapshot,enter(state){if(state)showFields(!!state.fields)}};
+}
+
+const productData=/* Produktdaten */{};
+function productAdvice(){
+ return questionGuide({id:'productQuestions',route:'produktfragen',index:'produktIndex',groups:productData.groups});
 }

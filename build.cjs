@@ -11,6 +11,7 @@ if(!['http:','https:'].includes(base.protocol)||base.username||base.password||ba
 if(!base.pathname.endsWith('/'))base.pathname+='/';
 const publicURL=base.href;
 const kitchen=require('./src/kueche/build.cjs'),labelTool=require('./src/etikett/build.cjs');
+const productGuide=require('./src/kueche/produktfragen.cjs');
 const recipeAssets=kitchen.recipes.flatMap(r=>[r.photo.file,r.photo.preview,...Object.values(r.photos).map(p=>p.file)].map(file=>recipePaths[r.id]+file));
 const materia=require('./src/materia/daten.cjs');
 const raw=labelTool.withDrinks(materia.anwenden(read('foodie.in'))).replace('<!-- Vertiefung -->',()=>read('src/vertiefung.in')).replace('<!-- Tagesplanung -->',()=>read('orientierung/planung.in')).replace('<!-- Kochbuch -->',()=>kitchen.html).replace('<!-- Etikett -->',()=>labelTool.html);
@@ -23,7 +24,7 @@ const css=[...raw.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(x=>x[1]).join('\n
 const shell=withBooks(raw.split('<body>')[1].split('<script>')[0]);
 let script=[...raw.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]).join('\n;\n')
  .replace('/* Umweltwege */',()=>read('src/materia/weg.js'))
- .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js').replace('/* Küchenfragen */',()=>read('src/kueche/fragen.js'))))
+ .replace('/* Erweiterungen */',()=>'startupPhase=4;\n'+read('src/qualitaet.js')+'\n'+read('src/profil-speicher.js')+'\n'+withBooks(read('erweiterung.js').replace('/* Küchenfragen */',()=>read('src/kueche/fragen.js').replace('/* Produktdaten */{}',()=>JSON.stringify(productGuide)))))
  .replace("location.href.split('#')[0]+(location.hash||'#einstieg')","shareURL()")
  .replace("window.addEventListener('hashchange',route);","") // popstate und hashchange würden doppelt zeichnen
  .replaceAll("location.hash","foodLocation.hash")
@@ -186,7 +187,7 @@ async function run(){
   const controls=el.querySelectorAll('select');
   copy.querySelectorAll('select').forEach((e,i)=>e.selectedIndex=controls[i].selectedIndex);
   if(recipe)require('./src/kueche/leseansicht.cjs')(copy,paths);
-  if(id==='beratung')copy.querySelectorAll('#kitchenIndex,#foodSubject').forEach(n=>n.remove());
+  if(id==='beratung')copy.querySelectorAll('#foodSubject').forEach(n=>n.remove());
   // Der Tausch einzelner Zutaten benötigt die App. Eigene Rezeptseiten bleiben verlinkt.
   copy.querySelectorAll('.kbOther[data-swap]').forEach(n=>n.remove());
   if(id==='tagesplanung'){

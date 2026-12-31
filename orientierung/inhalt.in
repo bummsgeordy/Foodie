@@ -39,6 +39,7 @@
 <div class="knowList">
  <a class="readingTip" data-live="etikett"><span class="tipBadge">Praxistipp</span><span>Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</span></a>
  <a class="readingTip" data-live="beratung"><span class="tipBadge">Küchenfragen</span><span>Wie passe ich Mengen, Zutaten und Würze an?</span></a>
+ <a class="readingTip" data-live="produktfragen"><span class="tipBadge">Produktfragen</span><span>Worauf achte ich bei Süßstoffen, Fleischersatz und Nahrungsergänzungsmitteln?</span></a>
  <a data-live="bedarf">Wie viel Energie und Eiweiß brauche ich?</a>
  <a data-live="naehrstoffquellen">Woran erkenne ich gute Nährstoffquellen?</a>
  <a data-live="budget">Wie behalte ich die Kosten im Blick?</a>

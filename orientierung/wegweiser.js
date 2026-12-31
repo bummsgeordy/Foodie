@@ -657,8 +657,9 @@ function detailPage(id,part){
   document.title=title+' · Foodie';
  }
  const g=r?.topics.includes(from)?from:r?.g;
- const chapter=id==='beratung'?null:katalog.groups[g]?.k;
- const view=id==='beratung'?'wissen':id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
+ const everydayQuestions=id==='beratung'||id==='produktfragen';
+ const chapter=everydayQuestions?null:katalog.groups[g]?.k;
+ const view=everydayQuestions?'wissen':id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
   chapter==='alltag'?'alltag':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen';
  header.classList.remove('practical');
  header.classList.add('flat','toolPage');
@@ -667,7 +668,7 @@ function detailPage(id,part){
  const parents=id==='kochbuch'?(window.cookTitle?[]:[['start',titles.start]]):[[view,titles[view]]];
  if(id!=='kochbuch'&&chapter&&chapter!==view)parents.push([chapter,titles[chapter]]);
  if(chapter&&id!=='kochbuch'&&FoodieKapitel.direkt[chapter+'/'+g]!==id)parents.push([adresse(chapter,g).slice(1),katalog.groups[g].label]);
- if(id==='beratung')parents.push(['wissen/alltagsfragen','Fragen aus dem Alltag']);
+ if(everydayQuestions)parents.push(['wissen/alltagsfragen','Fragen aus dem Alltag']);
  if(id==='tagesplanung')parents.splice(0,parents.length,['kochbuch','Ausprobieren',true]);
  if(id==='abnehmen'&&['brotzeit','getraenk','volumen'].includes(part))parents.push(['abnehmen/bilanz','Wochenbilanz',true]);
  const heading=document.getElementById(r?.card?'dIntro':id).querySelector('h1');
@@ -701,12 +702,19 @@ function detailPage(id,part){
  }
  if(label)document.title=label+' · Foodie';
  sizeHeader();
+ if(everydayQuestions&&part&&!window.foodReturn){
+  const target=document.getElementById(part);
+  if(target&&document.getElementById(id).contains(target)&&target.matches('.questionIndex h2,.kitchenQuestion h3')){
+   reveal(target);
+   return true;
+  }
+ }
  if(id==='beratung'&&!window.foodReturn){
   // Bestehende Verweise öffnen die passende Frage. Alle anderen bleiben lesbar.
   const nr=part==='kraft'?10:topicOrigin()==='gesundheit/diabetes'?12:topicOrigin()==='gesundheit/khk'?2:null;
   if(nr){
    const q=document.querySelector('#foodQuestions [data-question="'+nr+'"]');
-   reveal(part==='kraft'?q.querySelector('h3'):q.querySelector('summary'));
+   reveal(q.querySelector(part==='kraft'?'.kitchenTip h4':'h3'));
    return true;
   }
  }

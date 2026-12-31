@@ -139,6 +139,8 @@ for(const [id,p] of Object.entries(paths)){
   const first=d.querySelector('#wissen .knowList a:first-child');
   assert.match(first.textContent,/Praxistipp.*Nährwertangaben/);
   assert.equal(new URL(first.getAttribute('href'),root).href,root+paths.etikett);
+  const links=[...first.closest('.knowList').querySelectorAll('a[href]')].map(a=>new URL(a.getAttribute('href'),root).href);
+  for(const id of ['beratung','produktfragen'])assert(links.includes(root+paths[id]),id);
  }
  const app=d.querySelector('script[src]');
  assert.equal(app.defer,true,id);
@@ -302,6 +304,29 @@ function openSite(url){
  }
  visit.close();
 }
+// Derselbe Rundweg muss in der App und im statischen HTML funktionieren.
+function checkGuide(doc,id,indexId,count){
+ const panel=doc.querySelector('#'+id+' .questionGuide');
+ const index=panel.querySelector('nav.questionIndex');
+ const jumps=[...index.querySelectorAll('a[data-jump]')];
+ const cards=[...panel.querySelectorAll('article.kitchenQuestion')];
+ assert(index.querySelector('h2#'+indexId));
+ assert.equal(panel.querySelector('details,summary'),null);
+ assert.equal(cards.length,count);
+ assert.equal(jumps.length,count);
+ assert.equal(new Set(jumps.map(a=>a.dataset.jump)).size,count);
+ for(const card of cards){
+  const title=card.querySelector('h3[id]');
+  assert(title.textContent.trim()&&!title.closest('[hidden]'));
+  assert([...card.querySelectorAll('p')].some(p=>p.textContent.trim()&&!p.closest('[hidden]')));
+  const jump=jumps.find(a=>a.dataset.jump===title.id);
+  assert(jump&&jump.textContent.trim()&&!jump.closest('[hidden]'),title.id);
+  assert.equal(jump.href,root+paths[id]+'#'+title.id);
+  assert.equal(card.querySelector('a[data-up]').href,root+paths[id]+'#'+indexId);
+  if(id==='produktfragen')assert.match(card.querySelector('a.atlasLink').href,/^https:\/\/naehrstoffatlas\.engert\.me\/#[-a-z0-9]+$/);
+ }
+ return cards;
+}
 // Die Küchenfragen benutzen dasselbe Rezept wie die öffentliche Suche.
 // Dialogverhalten, Rückweg und Fokus werden zusätzlich im echten Browser geprüft.
 {
@@ -317,24 +342,20 @@ function openSite(url){
   field.value=v;
   field.dispatchEvent(new visit.Event('input',{bubbles:true}));
  };
- const questions=[...doc.querySelectorAll('.kitchenQuestion')].sort((a,b)=>a.dataset.question-b.dataset.question);
- assert(questions.every((q,i)=>q.open&&!q.hidden&&Number(q.dataset.question)===i+1));
+ const questions=checkGuide(doc,'beratung','kitchenIndex',12).sort((a,b)=>a.dataset.question-b.dataset.question);
+ assert(questions.every((q,i)=>Number(q.dataset.question)===i+1));
  assert.equal(by('beratung').querySelector('h1').textContent,'Küchenfragen');
  assert.equal(by('foodQuestions').querySelectorAll('.kitchenTip').length,5);
- assert.equal(by('kitchenIndex').children.length,3);
  assert.equal(one('#fxHandout,#fxTalk,#fxPrint,.adviceTabs'),null);
- assert.equal(questions.length,12);
- assert(!by('foodQuestions').hidden&&!by('foodSubject').open);
- assert.equal(one('#foodSubject [aria-pressed=true]').textContent,'Alle');
+ assert.equal(one('button#foodSubject').getAttribute('aria-pressed'),'false');
  assert.equal(doc.querySelector('meta[name=referrer]').content,'no-referrer');
- for(let i=1;i<=questions.length;i++){
-  click('[data-subject="'+i+'"]');
-  assert.deepEqual(questions.map(q=>!q.hidden&&q.open),questions.map((_,j)=>j+1===i));
+ for(const pressed of ['true','false']){
+  click('#foodSubject');
+  assert.equal(by('foodSubject').getAttribute('aria-pressed'),pressed);
+  checkGuide(doc,'beratung','kitchenIndex',12);
   assert.equal(visit.location.href,root+paths.beratung);
-  for(const a of questions[i-1].querySelectorAll('a'))assert(urls.includes(a.href.split('#')[0]),a.href);
  }
- click('[data-subject="0"]');
- assert(questions.every(q=>!q.hidden));
+ for(const q of questions)for(const a of q.querySelectorAll('a'))assert(urls.includes(a.href.split('#')[0]),a.href);
  const originals=JSON.stringify(visit.cookPlanGroups(true));
  questions[1].querySelector('a').click();
  assert(sheet.open);
@@ -1065,6 +1086,9 @@ const dailyQuestions=guide.querySelector('[data-view="wissen"] .knowList [data-l
 assert.equal(dailyQuestions.href,root+paths.beratung);
 assert.equal(dailyQuestions.closest('.knowList').previousElementSibling.textContent,'Fragen aus dem Alltag');
 assert.match(dailyQuestions.textContent,/Küchenfragen/);
+const productQuestions=dailyQuestions.closest('.knowList').querySelector('[data-live="produktfragen"]');
+assert.equal(productQuestions.href,root+paths.produktfragen);
+assert.match(productQuestions.textContent,/Produktfragen/);
 assert.equal(readingTip.querySelector('.tipBadge').textContent,'Praxistipp');
 assert.equal(readingTip.querySelector('span:last-child').textContent,'Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?');
 for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
@@ -1182,7 +1206,8 @@ assert.deepEqual(itemKeys(),calculators);
 guide.querySelector('#mode').click();
 menu().find(a=>a.dataset.route==='themen').click();
 const topics=new Set(itemKeys());
-assert.equal(topics.size,91);
+assert.equal(topics.size,92);
+assert(topics.has(new URL(paths.produktfragen,root).pathname));
 for(const key of [...graphics,...calculators])assert(topics.has(key),key);
 // Ein Detailziel muss ohne Kenntnis eines Footer-Links auffindbar sein.
 const routeKey=a=>a.pathname+routeFragment(a);
@@ -1345,7 +1370,7 @@ assert(!$('wirkung').classList.contains('saltStudy'));
 assert.match($('heartStudy').textContent,/87 von 502 · 17,3 %/);
 assert.match($('heartStudy').textContent,/111 von 500 · 22,2 %/);
 go(paths.beratung+'?von=gesundheit/diabetes','beratung');
-assert.equal($('foodQuestions').querySelectorAll('.kitchenQuestion[open]:not([hidden])').length,12);
+checkGuide(d,'beratung','kitchenIndex',12);
 assert.equal(guide.querySelector('#trail span').textContent,'Küchenfragen');
 go(paths.abnehmen+'#bilanz','abnehmen');
 $('wdFactor').value='7700';$('wdFactor').onchange();
@@ -1784,17 +1809,34 @@ input('fxPersons','0');assert.match($('fxBill').textContent,/prüfen/);input('fx
 go(paths.beratung,'beratung');
 // Die sieben Praxishinweise bleiben samt ihren Zielen ohne Umschalten erreichbar.
 const openAnswers=$('foodQuestions');
-const examples=[...openAnswers.querySelectorAll('details.kitchenQuestion[open] a')].map(a=>a.href);
+const examples=[...openAnswers.querySelectorAll('article.kitchenQuestion a')].map(a=>a.href);
 for(const p of ['vergleichen-grafiken.html#salz','grundlagen.html','abnehmen.html#getraenk','abnehmen-gewicht-halten.html','abnehmen.html#volumen','abnehmen-muskelerhalt.html','alltag-kleine-veraenderungen.html']){
  assert.ok(examples.includes(root+p),'Küchenbeispiel fehlt '+p);
 }
 for(const word of ['Blutdruck','LDL-Cholesterin','Typ-2-Diabetes','Fettleber','Sättigung','Krafttraining','Sojagranulat']){
  assert.ok(openAnswers.textContent.includes(word),word);
 }
-const kitchenReading=new JSDOM(read(paths.beratung)).window.document;
-assert.equal(kitchenReading.querySelectorAll('.kitchenQuestion[open]').length,12);
-assert.equal(kitchenReading.querySelector('#foodSubject,#kitchenIndex'),null);
-assert.doesNotMatch(kitchenReading.body.textContent,/Gesprächskarte|Für das nächste Gespräch/);
+go(paths.produktfragen,'produktfragen');
+const productCards=checkGuide(d,'produktfragen','produktIndex',15);
+assert.equal(new Set(productCards.map(a=>a.querySelector('.atlasLink').hash)).size,15);
+for(const [target,key,result] of [
+ ['fischoel','fish',/180 \+ 120 = 300 mg/],['magnesium-depot','depot',/400 mg/],
+ ['b6-doppelt','fish+depot',/6 \+ 5 = 11 mg/],['vitamin-d','d',/25 µg.*1\.000 I\.E\./]
+]){
+ const link=d.querySelector('#productQuestions a[href$="#'+target+'"]');
+ assert(link,target);
+ link.click();
+ assert.equal(d.querySelector('#etikettenTool [data-packs][aria-pressed=true]').dataset.packs,key);
+ assert.match($('etPackReading').textContent.replaceAll('\u00a0',' '),result);
+ go(paths.produktfragen,'produktfragen');
+}
+for(const [id,index,count] of [['beratung','kitchenIndex',12],['produktfragen','produktIndex',15]]){
+ const reading=new JSDOM(read(paths[id]),{url:root+paths[id]}).window;
+ checkGuide(reading.document,id,index,count);
+ assert.equal(reading.document.querySelector('#foodSubject'),null);
+ assert.doesNotMatch(reading.document.body.textContent,/Gesprächskarte|Für das nächste Gespräch/);
+ reading.close();
+}
 go(paths.bedarf,'bedarf');assert.match($('fxProtein').textContent,/56 g/);
 const proteinValues=()=>Array.from($('fxProtein').querySelectorAll('.prLine b:last-child'),el=>el.textContent);
 assert.deepEqual(proteinValues(),['56 g','58 g','84–112 g']);
@@ -2090,7 +2132,7 @@ for(const a of targets){
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
  if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
  else if(a.pathname.endsWith(paths.tagesplanung))assert.equal(nav.querySelector('#trail a:last-of-type').href,root+paths.kochbuch,a.href);
- else if(a.pathname.endsWith(paths.beratung)){
+ else if(a.pathname.endsWith(paths.beratung)||a.pathname.endsWith(paths.produktfragen)){
   assert.equal(nav.querySelector('#trail a').hash,'#kapitel/wissen');
   assert.equal(nav.querySelector('#trail a:last-of-type').hash,'#kapitel/wissen/alltagsfragen');
  }
@@ -2260,6 +2302,6 @@ firstVisit.close();
 }
 
 if(errors.length)throw errors[0];
-console.log('OK · '+Object.keys(paths).length+' Seiten, Foodie für Kinder und Jugendliche, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 12 offene Küchenfragen mit 7 Praxishinweisen, Rechner, Verlauf, Modellangaben und Übergaben.');
+console.log('OK · '+Object.keys(paths).length+' Seiten, Foodie für Kinder und Jugendliche, '+recipeURLs.length+' eigene Rezeptadressen, 17 Themenzweige und ein direkter Praxistipp, '+targets.length+' Themenlinks mit passender Überschrift, interne Links, alte Adressen, Startseite, Themensuche, Einkaufslisten, 216 Filterkombinationen, 84 Tauschstufen, 64 Tagespaare, 12 Küchenfragen mit 7 Praxishinweisen, 15 Produktfragen mit Atlas-Links, Rechner, Verlauf, Modellangaben und Übergaben.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

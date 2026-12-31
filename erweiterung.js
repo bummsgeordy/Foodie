@@ -1,5 +1,17 @@
 {
 const external={
+ productSweet:['WHO · Süßstoffe und Gewicht','https://www.who.int/news/item/15-05-2023-who-advises-not-to-use-non-sugar-sweeteners-for-weight-control-in-newly-released-guideline'],
+ productBake:['BfR · Sucralose beim Erhitzen','https://www.bfr.bund.de/mitteilung/sucralose-beim-erhitzen-ueber-120-grad-koennen-sich-gesundheitsschaedliche-stoffe-bilden/'],
+ productPolyol:['Verbraucherzentrale · Zuckeralkohole','https://www.lebensmittelklarheit.de/fragen-antworten/wie-gesund-sind-mehrwertige-alkohole'],
+ productMeat:['Fleischersatz im deutschen Handel · Produktvergleich','https://pubmed.ncbi.nlm.nih.gov/37764648/'],
+ productTraces:['Verbraucherzentrale · Allergene in veganen Produkten','https://www.lebensmittelklarheit.de/fragen-antworten/spuren-von-ei-und-milch-veganem-lebkuchen'],
+ productSupplements:['BfR · Nahrungsergänzungsmittel','https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-nahrungsergaenzungsmitteln/'],
+ productMedication:['NHS · Einnahmebeispiel Levothyroxin','https://www.nhs.uk/medicines/levothyroxine/'],
+ productMg:['BfR · Magnesium aus Präparaten','https://www.bfr.bund.de/presseinformation/bfr-bewertet-tageshoechstmenge-fuer-magnesium-in-nahrungsergaenzungsmitteln/'],
+ productRenal:['NIH · Magnesium und Nierenfunktion','https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/'],
+ productIron:['BfR · Eisenpräparate','https://www.bfr.bund.de/veroeffentlichung/fragen-und-antworten-zu-eisen-in-lebensmitteln/'],
+ productB6:['EFSA · Obergrenze für Vitamin B6','https://www.efsa.europa.eu/en/efsajournal/pub/8006'],
+ productD:['DGE · Vitamin D','https://www.dge.de/gesunde-ernaehrung/faq/vitamin-d/'],
  kitchenHygiene:['BfR · Reste abkühlen und erhitzen','https://www.bfr.bund.de/fragen-und-antworten/thema/lebensmittelinfektionen-im-privathaushalt-quellen-erkennen-risiken-vermeiden'],
  kitchenRice:['BfR · Reis und Bacillus cereus','https://www.bfr.bund.de/lebensmittel-und-futtermittelsicherheit/bewertung-mikrobieller-risiken-von-lebensmitteln/gesundheitliche-bewertung-von-bakterien/bacillus-cereus/'],
  kitchenSalts:['WHO · Salzersatz mit Kalium (2025)','https://www.who.int/publications/i/item/9789240105591'],
@@ -980,6 +992,7 @@ pageFx('onehealth','Was verbindet unseren Teller mit One Health?','„One Health
 /* Küchenfragen */
 pageFx('beratung','Küchenfragen','Kleinere Portionen, weniger Salz oder günstiger kochen? Probier die Beispiele direkt im Rezept aus.',kitchenAdvice(),'dge fatQuality diabetes hypo obesity exercise liver vegan salt',['kochbuch','Rezepte entdecken']);
 const kitchenAdvicePage=setupKitchenAdvice();
+pageFx('produktfragen','Produktfragen','Was steckt in Zero-Getränken, Fleischersatz und Nahrungsergänzungsmitteln? Beispiele für Erwachsene zum Vergleichen und Nachrechnen.',productAdvice(),'productSweet productBake productPolyol productMeat productTraces productSupplements productMedication productMg productRenal productIron kitchenIron productB6 vegan productD',['etikett','Etikett prüfen']);
 pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, die Umwelt schonen und dabei mit Genuss kochen? Aus dieser Frage ist Foodie entstanden.',`
 <div class="aboutStory">
  <h2>Was du hier ausprobieren kannst</h2>
@@ -1034,7 +1047,8 @@ for(const [id] of pageIndex){
  const el=$(id);
  if(!intro[id])intro[id]=el.querySelector('.oneLine')?.textContent.replace('Das Wichtigste in einem Satz','')||el.querySelector('p')?.textContent||pageIndex.get(id).page[2];
  const listLinks=list=>list.map(k=>link(external[k][1],external[k][0])).join(' ');
- const kitchenEvidence=id==='beratung'?
+ const kitchenEvidence=id==='produktfragen'?
+  '<p>Beispiele vom 31.12.2026. Rezepturen können sich ändern. Prüfe deshalb deine Packung.</p><h3>Verwendete Etiketten</h3>'+productData.labels.map(([name,url])=>link(url,name)).join(' ')+'<h3>Fachquellen</h3>':id==='beratung'?
   '<p>Küchenfragen · geprüft am 31.12.2026</p>'+listLinks('kitchenHygiene kitchenRice kidney kitchenSalts kitchenAllergy kitchenCarbs kitchenIron kitchenIodine kitchenFiber kitchenAppetite kitchenOils kitchenStrength kitchenFull'.split(' '))+' ':'';
  const sources=['fragen','leben'].includes(id)?'<p>Die Belege stehen direkt bei der jeweiligen Antwort.</p>':id==='bedarf'?Object.entries(proteinRefs).map(([h,v])=>`<h3>${h}</h3>${listLinks(v.split(' '))}`).join(''):listLinks(keys);
  el.insertAdjacentHTML('beforeend',`<div class="fxSources"><h2>Quellen und Datenstand</h2>${dailySources[id]&&!['tagesplanung','etikett'].includes(id)||['atlas','start','quellen','preiswert'].includes(id)?'<p>Preisbeispiele vom 12. und 13. Dezember 2026. Die Angebote können sich ändern.</p>':''}${['bedarf','mix','ernaehrung','vergleich','ersatz','fragen','leben','fleisch'].includes(id)?'<p>Quellenabgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-ernaehrung">Grundlagen der Ernährung und Quellen</a></p>':''}${['gesundheit','abnehmen','wirkung','halten','muskeln'].includes(id)?'<p>Fachlicher Abgleich am 19.12.2026 · <a href="#einstieg/kapitel/quellen/belege-gesundheit">Gesundheit und Quellen</a></p>':''}${id==='onehealth'?'<p>Abgleich am 19.12.2026 · '+fxLink('einstieg/kapitel/quellen/'+('sozialbeleg'),'Belege im Kapitel Umwelt und Gesellschaft')+'</p>':''}${dailyLinks(id)}${kitchenEvidence}${sources}${id!=='quellen'?fxLink('quellen','Daten und Rechenwege'):''}</div>`);
@@ -1054,7 +1068,7 @@ for(const id of ['abnehmen','gesundheit','ernaehrung','fleisch','einkauf']){
   a.replaceWith(document.createTextNode(a.textContent));
  }
 }
-const terms={alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'küchenfragen fragen aus dem alltag küche salz sojasauce eiweiß tofu blutdruck ldl diabetes fettleber sättigung muskelerhalt jod einkauf linsen reis beilage eisen kraft portion teilen',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
+const terms={produktfragen:'süßstoff süßstoffe sucralose sorbit xylit cola zero fleischersatz fleischersatzprodukte nahrungsergänzungsmittel präparate omega-3 vitamine b12 b6 d mineralien mineralstoffe calcium magnesium eisen',alltag:'tankstelle büro arbeit ungekuhlt kuhlung kühlschrank kalt bahnhof kantine bäckerei lieferdienst schnell unterwegs zeit',bedarf:'protein eiweiß eiweiss sport tagesziel rechner dge efsa usa minimum sättigung',ersatz:'epa dha omega jod b12 fisch haferdrink soja tofu',kochen:'tofu tempeh seitan linsen',muskeln:'glp-1 glp1 muskeln diät kraft',klein:'bolognese hack tauschen',fragen:'soja süßstoff gluten zucker hormone',gesellschaft:'tierwohl',beratung:'küchenfragen fragen aus dem alltag küche salz sojasauce eiweiß tofu blutdruck ldl diabetes fettleber sättigung muskelerhalt jod einkauf linsen reis beilage eisen kraft portion teilen',umwelt:'saisonkalender wasser co2',leben:'schwangerschaft kinder alter nieren sport diabetes',budget:'billig kosten sparen geld'};
 // Dieselben Begriffe und Filter für die Suche und die älteren Direkteinstiege.
 const plainFoodSearch=value=>norm(value).replace(/([aou])e/g,'$1');
 function mealSearch(value){

@@ -20,9 +20,9 @@
  const packFields=values=>Object.entries(values).map(([k,v])=>`<span>${fieldInfo[k][0]} <b>${show(v,fieldInfo[k][1])}</b></span>`).join('');
  $('etPackSets').innerHTML=data.supplements.map(row=>`<button type="button" data-packs="${row.id}">${esc(row.short)}</button>`).join('');
  let chosen,positions;
- function pick(keys){
+ function pick(keys,whole=false){
   chosen=packTitle(keys);
-  positions=chosen.map(row=>keys==='fish+depot'||keys==='liquid+d'?row.portions.length-1:0);
+  positions=chosen.map(row=>whole||keys==='fish+depot'||keys==='liquid+d'?row.portions.length-1:0);
   pressed('[data-packs]',button=>button.dataset.packs===keys);
   $('etPackChoice').innerHTML=chosen.map((row,i)=>`<div class="et-label">
    <h3>${source(row)}</h3>
@@ -138,9 +138,12 @@
  };
  selectGroup(0);
  // Der Router übergibt nur den redaktionellen Anker. Auch bei Zurück und Vorwärts bleiben eigene Portionen im Tab.
+ const presetPacks=new Map([['algenoel','liquid'],['kreatin','creatine'],['fischoel','fish'],['magnesium-depot','depot'],['b6-doppelt','fish+depot'],['vitamin-d','d']]);
  root.addEventListener('etikettZiel',({detail:target})=>{
-  if(target==='algenoel')pick('liquid');
-  if(target==='kreatin')pick('creatine');
+  // Nur die redaktionell verlinkten Packungen wählen. Der allgemeine
+  // Einstieg „Präparate“ lässt die eigene Auswahl im Tab unverändert.
+  const preset=presetPacks.get(target);
+  if(preset)pick(preset,target==='magnesium-depot');
   const i=data.meat.findIndex(group=>group.anchor===target);
   // Ein Sprung zu einer tief liegenden Taste würde auf kleinen Bildschirmen die Überschrift verdecken.
   const heading=$('etMeatTitle').parentElement;

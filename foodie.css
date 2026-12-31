@@ -1533,59 +1533,64 @@ html:has(.hasGuide){scroll-padding-bottom:calc(var(--food-dock,59px) + 10px)}
 
 #res-vergleich :is(.qaQuantityNote,#qaInputHelp):not([hidden]){display:block;border-left:3px solid #527d72;padding-inline-start:.6rem;margin-block:.6rem}
 
-/* Küchenfragen. Antworten sind offen, die Fachauswahl ist optional. */
-#foodQuestions{container:fragen / inline-size}
-#foodQuestions,#foodQuestions *{min-width:0}
-#foodQuestions .kitchenQuestion a span[aria-hidden]{flex-shrink:0}
-#foodQuestions [hidden]{display:none!important}
-#kitchenIndex,#foodSubject>div,.kitchenQuestion>div,.kitchenTip>div{display:flex;flex-wrap:wrap;gap:.45rem}
-#kitchenIndex{margin:.65rem 0 .25rem}
-#foodQuestions button,#foodQuestions .kitchenQuestion a{
- display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;
- background:#fff;border:1px solid #b1ccc4;border-radius:.6rem;color:#095747;
- font:inherit;font-weight:650;line-height:1.32;padding:.45rem .7rem;
+/* Direkt zur Antwort. Übereinstimmende Nummern in Übersicht und Lesetext. */
+.questionGuide{container:fragen / inline-size}
+.questionGuide .questionIndex{display:block}
+.questionGuide .questionIndex a{white-space:normal;hyphens:manual;text-wrap:pretty}
+.questionGuide .questionIndex:has([aria-pressed=true]) a{hyphens:auto}
+.questionGuide,.questionGuide *{min-width:0}
+:is(#beratung,#produktfragen) :is(.fxSources,.questionGuide){overflow-wrap:anywhere;hyphens:auto}
+:is(#beratung,#produktfragen) .fxSources a{max-width:100%}
+.questionGuide :is(h2,h3,h4){scroll-margin-top:8rem}
+.questionGuide .questionBar{display:flex;align-items:center;justify-content:space-between;gap:.2rem .8rem;flex-wrap:wrap;margin:.65rem 0 .45rem}
+.questionGuide .questionBar h2{margin:0;font-size:1.13rem}
+.questionGuide .questionList,.questionGuide .kitchenPart>div{display:grid;grid-template-columns:minmax(0,1fr)}
+.questionGuide .questionList{gap:.35rem .5rem}
+.questionGuide .questionList a,#foodSubject,.questionGuide .questionLinks a{
+ display:flex;align-items:center;gap:.45rem;min-height:44px;
+ border:1px solid #b1ccc4;border-radius:.55rem;color:#095747;background:white;
+ font:inherit;font-weight:650;font-size:.94rem;line-height:1.29;padding:.4rem .65rem;
  overflow-wrap:anywhere;hyphens:auto;text-align:left;text-decoration:none
 }
-#foodQuestions button:hover,#foodQuestions .kitchenQuestion a:hover{text-decoration:underline}
-#foodQuestions [aria-pressed=true]{color:white;background:#0d5d4c;border-color:#0d5d4c}
-#foodSubject{margin:0 0 .35rem}
-#foodSubject>div{padding:.25rem 0 .8rem}
-#foodSubject button{font-size:.92rem}
-#foodSubject summary,#foodQuestions .kitchenQuestion summary{min-height:48px;line-height:1.36;padding:.75rem 1.65rem .75rem 0;cursor:pointer;color:#143b36;font-weight:680;hyphens:auto}
-#foodSubject summary{font-size:.92rem;color:#0d5d4c}
-#foodQuestions .kitchenPart{margin:0;padding:0}
-#foodQuestions .kitchenPart>h2{font-size:1.25rem;margin:1rem 0 .5rem}
-#foodQuestions .kitchenPart>div{display:grid;align-items:start;gap:.95rem 1.25rem}
-#foodQuestions .kitchenQuestion{border:0;border-top:2px solid #519983;border-radius:0;margin:0;padding:0;background:transparent}
-#foodQuestions .kitchenQuestion summary{font-size:1.08rem;color:#095747}
-#foodQuestions .kitchenQuestion p{margin:0 0 .65rem;line-height:1.48}
-#beratung :is(.fxSources,.kitchenQuestion){overflow-wrap:anywhere;hyphens:auto}
-#beratung .fxSources a{max-width:100%}
-#foodQuestions .kitchenLimit{border-left:3px solid #67978b;padding-left:.72rem;font-size:.94rem}
-#foodQuestions .kitchenQuestion a{font-size:.94rem}
-#foodQuestions .kitchenTip{margin:.65rem 0 0;padding:.72rem .85rem;background:#edf5f1;border-radius:.55rem;font-size:.95rem}
-#foodQuestions .kitchenTip h3{margin:0 0 .4rem;font-size:1rem}
-#foodQuestions .kitchenTip a{background:transparent;padding:.1rem 0;min-height:40px;border:0;text-decoration:underline;text-underline-offset:.2em}
-#foodQuestions :focus-visible{outline:3px solid #99451e;outline-offset:3px}
-@media(min-width:940px){
- #foodQuestions .kitchenPart>div:has(> :not([hidden]) ~ :not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
- #foodQuestions:has(#kitchenIndex[hidden]){max-width:48rem}
+.questionGuide .questionList a{background:#f1f8f5;border-color:#daebe4;padding:.35rem .5rem}
+.questionGuide .questionNumber{flex:none;display:inline-grid;place-items:center;min-width:1.65rem;min-height:1.65rem;background:#dceee6;border-radius:50%;font-weight:730;font-size:.84rem;line-height:1;color:#165542}
+.questionGuide .questionLinks a{justify-content:space-between}
+.questionGuide .questionLinks a.atlasLink{border:0;border-radius:0;color:#265f89;padding-inline:0;text-decoration:underline;text-underline-offset:.2em}
+.questionGuide a span[aria-hidden]{flex-shrink:0}
+.questionGuide a:hover,#foodSubject:hover{text-decoration:underline;text-underline-offset:.2em}
+.questionGuide .questionList a:hover{background:#def0e7}
+#foodSubject{font-size:.87rem;cursor:pointer}
+#foodSubject[aria-pressed=true]{color:white;background:#0d5d4c;border-color:#0d5d4c}
+.questionGuide .kitchenPart{margin:0;padding:0}
+.questionGuide .kitchenPart>h2{font-size:1.3rem;margin:1.35rem 0 .6rem}
+.questionGuide .kitchenPart>div{gap:.4rem 1.45rem}
+.questionGuide .kitchenQuestion{display:flex;flex-direction:column;align-items:stretch;border-top:2px solid #519983;margin:0;padding:.8rem 0 0}
+.questionGuide .kitchenQuestion h3{display:flex;align-items:baseline;gap:.5rem;font-size:1.1rem;line-height:1.34;color:#095747;margin:0 0 .55rem}
+.questionGuide .kitchenQuestion h3 .questionNumber{background:#17604e;color:#fff;align-self:start}
+.questionGuide .kitchenQuestion p{margin:0 0 .7rem;line-height:1.5}
+.questionGuide .kitchenLimit{border-left:3px solid #84ad9f;padding-left:.72rem;font-size:.95rem}
+.questionGuide .questionLinks{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center}
+.questionGuide .kitchenTip{margin:.65rem 0 .25rem;padding:.7rem .85rem .35rem;background:#edf5f1;border-radius:.55rem;font-size:.95rem}
+.questionGuide .kitchenTip h4{margin:0 0 .4rem;font-size:1rem}
+.questionGuide .kitchenTip a{background:transparent;padding:.1rem 0;border:0;text-decoration:underline;text-underline-offset:.2em}
+.questionGuide a.questionUp{display:inline-flex;align-self:flex-start;align-items:center;gap:.32rem;font-size:.9rem;min-height:44px;margin-top:auto;text-underline-offset:.2em}
+.questionGuide :focus-visible{outline:3px solid #99451e;outline-offset:3px}
+@container fragen (min-width:18rem){
+ .questionGuide .questionList{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:570px){
- #kitchenIndex{gap:.35rem}
- #foodQuestions #kitchenIndex button{flex:1;padding:.35rem;font-size:.85rem;gap:.16rem;line-height:1.2}
- #kitchenIndex .kitchenLong{display:none}
- #foodQuestions #kitchenIndex button:last-child{flex-grow:1.16}
- #foodQuestions .kitchenQuestion a{width:100%}
+@container fragen (min-width:39rem){
+ .questionGuide .questionList{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:365px){
- #foodQuestions #kitchenIndex button{justify-content:center;text-align:center;padding-inline:.1rem}
- #kitchenIndex [aria-hidden=true]{display:none}
+@container fragen (min-width:48rem){
+ #foodQuestions .kitchenPart>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* Mit vergrößerter Schrift bekommen die drei Sprungziele eine eigene Zeile. */
-@container fragen (max-width:17.5rem){
- #foodQuestions #kitchenIndex button{flex-basis:100%}
- #foodQuestions .kitchenLong{display:inline}
+@container fragen (min-width:62rem){
+ #foodQuestions .questionList{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #productQuestions .kitchenPart>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container fragen (max-width:38.99rem){
+ .questionGuide .questionLinks a{width:100%}
+ .questionGuide .questionList a{font-size:.88rem;gap:.35rem;padding-inline:.35rem}
 }
 /* Vergleich mit einer gemeinsamen Wertachse. Desktop und Mobil ohne Seitwärtsscrollen. */
 #frExplorer{container-type:inline-size;min-width:0;color:#16382e}

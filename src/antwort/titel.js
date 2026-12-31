@@ -12,6 +12,8 @@ function describeTool(id,part){
   return;
  }
  const titles={
+  produktfragen:'Süßstoffe, Fleischersatz und Präparate im Alltag',
+  beratung:'Küchenfragen – Portionen, Einkauf und Würzen',
   einstieg:'Gesunde Ernährung und Lebensmittel im Vergleich',
   start:'Nahrungsmittel finden – Nährwerte, Preis und Klima',
   vergleich:'Gleich viel Eiweiß – wie viel Tofu oder Hack?',

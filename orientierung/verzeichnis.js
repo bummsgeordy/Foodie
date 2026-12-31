@@ -143,6 +143,7 @@ for(const [k,list] of Object.entries(FoodieKapitel.gruppen)){
 const extra=[
  ...menus.map(m=>['rezepte','gerichte/'+m.slug,m.title,'Drei Varianten vergleichen · '+m.time+' · '+m.variants.map(v=>v[0]).join(' / '),'']),
  ['planen','einstieg/ideen','Was möchtest du heute verändern?','Häufige Fragen zur Ernährung im Alltag.',''],
+ ['einkaufen','produktfragen','Produktfragen','Süßstoffe, Fleischersatz, Vitamine und Mineralstoffe im Alltag.',''],
  ['einkaufen','atlas/preise','Lebensmitteldaten nach Preis','Produkte nach dem Preis für die gleiche Eiweißmenge ordnen.',''],
  ['formen','einstieg/grundlagen','Was empfiehlt die DGE für den Alltag?','Lebensmittelauswahl bei Mischkost.',''],
  ['formen','einstieg/warum','Was spricht für eine pflanzenbetonte Ernährung?','Gesundheit und Umwelt im Vergleich.',''],
@@ -187,6 +188,7 @@ const rows=[...entries.values()].filter(r=>!r.nested);
 for(const r of rows){
  if(r.dest==='start/plotAxis')r.purpose='Diagramm in „Nahrungsmittel finden“';
  if(r.dest==='atlas/preise')r.purpose='Preistabelle in „Lebensmitteldaten“';
+ if(r.dest==='produktfragen')r.purpose='Fragen aus dem Alltag zu Süßstoffen, Fleischersatz und Nahrungsergänzungsmitteln';
  if(r.dest==='beratung')r.purpose='Küchenfragen mit Beispielen zum Ausprobieren';
  if(r.dest==='gesundheit')r.purpose='Beispiele mit Belegen';
  if(r.dest==='kochbuch')r.purpose='Rezept kochen';
@@ -302,6 +304,7 @@ const terms={
  "gesundheit":"Ernährung Nieren Knochen Schilddrüse Darm Diabetes Osteoporose Kalzium Jod Herz Kreislauf Vollkorn",
  "muskeln": "Muskeln beim Abnehmen erhalten GLP-1 Medikamente Krafttraining Muskelmasse",
  "halten": "Gewicht halten Hunger Gewohnheiten",
+ "produktfragen": "Produktfragen Fragen aus dem Alltag Süßstoffe Süßungsmittel Sucralose Xylit Sorbit Zero Fleischersatzprodukte Aufschnitt Nahrungsergänzungsmittel Präparate Vitamine B6 B12 Vitamin D Mineralien Mineralstoffe Eisen Calcium Magnesium Omega-3 Fischöl Allergie Wechselwirkungen",
  "beratung": "Küchenfragen Fragen aus dem Alltag Zutaten tauschen Teller teilen Salz Jod Budget Appetit Linsen Fett LDL Getränke Blutdruck Diabetes Leber Eiweiß Muskelerhalt",
  "umwelt": "Klima, Wasser und Saison Umweltbilanz Klimabilanz Wasserverbrauch Wasserknappheit CO2 Treibhausgase Anbau",
  "gesellschaft": "Tierwohl und Arbeitsbedingungen Lieferketten Haselnüsse Saisonkräfte Eiercode Herkunft Fairtrade",

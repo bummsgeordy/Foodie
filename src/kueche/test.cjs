@@ -465,17 +465,32 @@ await tap('#kb-exit');
  await desktop.keyboard.press('Enter');
  await desktop.locator('#kb-sheet').waitFor();
  assert(!await preview.isVisible());
- // Alle Fragen bleiben vor der freiwilligen Eingrenzung lesbar, auch mit doppelter Schrift.
- await desktop.goto(new URL(require('../../wege.json').beratung,root).href);
- await desktop.locator('#foodQuestions').waitFor();
- assert.equal(await desktop.locator('.kitchenQuestion[open]:visible').count(),12);
- await desktop.addStyleTag({content:'html{font-size:200% !important}'});
- await desktop.locator('#foodSubject summary').click();
- for(const width of [320,375,390,768,1024]){
-  await desktop.setViewportSize({width,height:840});
-  const clipped=await desktop.locator('#foodQuestions :is(a,button,summary,h2,h3)').evaluateAll(els=>
-   els.filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3).map(el=>el.textContent));
-  assert.deepEqual(clipped,[],'Küchenfragen mit doppelter Schrift bei '+width+' px');
+ // Die Fachgebiete ändern nur die Sprungliste. Jede Antwort bleibt lesbar.
+ for(const [id,count] of [['beratung',12],['produktfragen',15]]){
+  await desktop.goto(new URL(require('../../wege.json')[id],root).href);
+  const guide=desktop.locator('#'+id+' .questionGuide');
+  await guide.waitFor();
+  const answers=guide.locator('article.kitchenQuestion:visible');
+  const jumps=guide.locator('.questionIndex a[data-jump]:visible');
+  assert.equal(await answers.count(),count);
+  assert.equal(await jumps.count(),count);
+  await desktop.addStyleTag({content:'html{font-size:200% !important}'});
+  await desktop.evaluate(()=>document.fonts.ready);
+  for(const mode of id==='beratung'?['Fragen','Fachgebiete']:['Fragen']){
+   if(mode==='Fachgebiete'){
+    const labels=await jumps.allInnerTexts();
+    await guide.locator('#foodSubject').click();
+    assert.notDeepEqual(await jumps.allInnerTexts(),labels);
+    assert.equal(await jumps.count(),count);
+    assert.equal(await answers.count(),count);
+   }
+   for(const width of [320,375,390,768,1024]){
+    await desktop.setViewportSize({width,height:840});
+    const clipped=await guide.locator(':is(a,button,h2,h3,h4,p)').evaluateAll(els=>
+     els.filter(el=>el.clientWidth&&el.scrollWidth>el.clientWidth+3).map(el=>el.textContent));
+    assert.deepEqual(clipped,[],id+' · '+mode+' mit doppelter Schrift bei '+width+' px');
+   }
+  }
  }
  await desktop.close();
  assert.deepEqual(errors,[]);

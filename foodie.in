@@ -1220,6 +1220,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <p>Eine Mahlzeit lässt sich auf viele Arten zusammenstellen. Was möchtest du genauer wissen?</p>
 <p class="et-daily-tip"><b>Praxistipp</b> <a href="#etikett">Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</a> · <a href="#etikett/praeparate">Präparate</a> · <a href="#etikett/getraenke">Süßstoffe</a> · <a href="#etikett/fleischersatz">Fleischersatz</a></p>
 <p class="et-daily-tip"><a href="#beratung"><b>Küchenfragen</b> · Wie passe ich Mengen, Zutaten und Würze an?</a></p>
+<p class="et-daily-tip"><a href="#produktfragen"><b>Produktfragen</b> · Was lohnt sich bei Süßstoffen, Fleischersatz und Nahrungsergänzungsmitteln?</a></p>
 <details open><summary>Was hält mich beim Frühstück länger satt?</summary>
 <p>Vollkornbrot enthält meist mehr Ballaststoffe als ein vergleichbares Weißbrot und kann länger satt halten. Wie lange es für dich reicht, hängt auch von der Portion und dem Belag ab.</p>
 <p><b>Ein Versuch für morgen</b> · Lass deinen Lieblingsbelag gleich und probier dazu Vollkornbrot. Wann bekommst du wieder Hunger?</p>
@@ -2515,6 +2516,11 @@ const sitePages=[
     "beratung",
     "Küchenfragen",
     "Portionen, Würze und Einkauf"
+   ],
+   [
+    "produktfragen",
+    "Produktfragen",
+    "Süßstoffe, Fleischersatz und Nahrungsergänzungsmittel"
    ]
   ]
  ],
