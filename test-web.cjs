@@ -988,6 +988,26 @@ const textOf=key=>guide.querySelector('[data-view="'+key+'"]').textContent;
 assert.match(textOf('ernaehrung'),/Energie.*Makronährstoffe.*Mikronährstoffe.*Reispfanne.*Spaghetti Bolognese.*4 g mehr Ballaststoffe/s);
 assert.match(textOf('gesundheit'),/Energiebilanz.*Kohlenhydrate.*Eiweiß.*Fette.*Vitamine und Mineralstoffe.*länger satt/s);
 assert.match(textOf('umwelt'),/Getreide.*Boden, Wasser und Energie.*Tieren.*Bolognese.*Gouda und Hummus/s);
+// Der Einkauf übernimmt genau den halben Tausch aus der Klimarechnung.
+{
+ const ref=(id,url)=>assert(guide.getElementById(id).querySelector('a[href="'+url+'"]'),url);
+ ref('herzbeleg','https://doi.org/10.1038/s43016-026-01473-3');
+ ref('herzbeleg','https://pubmed.ncbi.nlm.nih.gov/28251937/');
+ ref('sozialbeleg','https://doi.org/10.1038/s43016-026-01463-5');
+ assert.match(textOf('gesundheit'),/LDL-Cholesterin nach vier Wochen.*Herzinfarkte.*nicht untersucht/s);
+ assert.match(textOf('umwelt'),/55 g rohes Hack.*22,5 g trockenes Granulat.*0,48 kg CO₂/s);
+ go('#kapitel/umwelt/klima','einstieg');
+ $('dishPacks').closest('details').open=false;
+ guide.getElementById('climateBasket').click();
+ assert.equal(current(),'gerichte');
+ assert.equal(d.activeElement,$('dishCash'));
+ assert($('dishPacks').closest('details').open);
+ assert.match($('dishCash').textContent,/eine Portion/);
+ assert.equal($('dishPeople').value,'1');
+ assert.equal($('dishPick').value,'3');
+ assert.match($('dishPick').selectedOptions[0].textContent,/55 g Hack.*22,50 g Sojagranulat/);
+ assert.match($('dishPacks').textContent,/Rest /);
+}
 // Derselbe Name in Menü, Leseleiste, Überschrift und Pfad, auch bei alten Lesezeichen.
 for(const [chapter,names] of Object.entries({
  ernaehrung:['Makronährstoffe','Eiweiß','Mikronährstoffe','Ernährungsformen'],

@@ -3958,7 +3958,7 @@ function kitchenBill(){
   total+=cash;
   return `<li><a href="#preise/${f.id}">${short(f)}</a> · ${F(cash,2)} €<br>${packs} × ${size} g · Rest ${F(rest,rest%1?1:0)} g${personal(f.id)?' · eigener Preis':''}</li>`;
  });
- markup('dishCash',`<b>Noch einzukaufen · ca. ${F(total,2)} €</b><br>Ganze Beispielpackungen für die offenen Zutaten.`);
+ markup('dishCash',`<b>Noch einzukaufen · ca. ${F(total,2)} €</b><br>Für ${count===1?'eine Portion':count+' Portionen'} · Ganze Packungen für alles, was dir fehlt. Vorräte kannst du oben abhaken.`);
  markup('dishPacks','<ul>'+lines.join('')+'</ul><p class="fine">Die Packungsgrößen sind Beispiele, auch bei eigenen Grundpreisen. Gewichte beziehen sich auf den essbaren Anteil. Lose Ware kann günstiger sein. <a href="#einstieg/kapitel/quellen/preisbeleg">Preisquellen</a></p>');
 }
 function kitchenView(d,plans){

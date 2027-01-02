@@ -2,7 +2,19 @@
 
 [Zur Website](https://foodie.engert.me/) · [Anleitung](README.md) · [Einzelnachweise aller Lebensmittel](LEBENSMITTEL.md) · [Rechenwege](METHODIK.md)
 
-**Dokumentationsstand 31. Dezember 2026.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+**Dokumentationsstand 2. Januar 2027.** Die Jahreszahlen beziehen sich auf die jeweilige Datenbasis oder Veröffentlichung. Rezepturen und Bezugsregionen können sich seit der Prüfung geändert haben.
+
+## Was lässt sich aus einem Tausch ableiten? · geprüft am 2. Januar 2027
+
+**[Herz und Gefäße](https://foodie.engert.me/#kapitel/gesundheit/khk).** Der [Kommentar von Astrup et al. (2026)](https://doi.org/10.1038/s43016-026-01473-3) erläutert, warum beim Vergleich auch das gesamte Lebensmittel und die gewählte Alternative zählen. Er liefert keine eigenen Versuchsergebnisse. Ein Autor gibt Vortragshonorare an. Für die Küchenpraxis gelten weiterhin die [DGE-Empfehlungen zu pflanzlichen Ölen](https://www.dge.de/gesunde-ernaehrung/gut-essen-und-trinken/pflanzliche-oele) und die [WHO-Leitlinie zum Fettaustausch](https://www.who.int/publications/i/item/9789240073630).
+
+- [Brassard et al. (2017), Abbildung 1 und Ergebnisteil](https://didierbrassard.github.io/files/Brassard_et_al_AJCN2017.pdf#page=4). Von 103 randomisierten Erwachsenen mit erhöhtem Bauchumfang und relativ niedrigem HDL beendeten 92 mindestens eine und 64 alle fünf vierwöchigen Phasen. Gleiche Energie in allen Phasen, vergleichbare Mengen gesättigter Fettsäuren in den Käse- und Butterphasen. HDL war der primäre Endpunkt. Das mittlere LDL lag mit Käse niedriger als mit Butter und höher als in den Phasen mit mehr ungesättigten Fetten. Die Milchwirtschaft war an der Förderung beteiligt.
+- [Pradeilles et al. (2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10721513/) schließen diesen Versuch ein. Sieben randomisierte Vergleiche ergaben für Käse gegenüber Butter eine mittlere LDL-Differenz von −0,19 mmol/l (95-%-Konfidenzintervall −0,27 bis −0,12). Kurze Dauer, hohe Testmengen und methodische Vorbehalte begrenzen die Übertragung auf den Alltag. Der [Atlas](https://naehrstoffatlas.engert.me/#fettsaeuren) erklärt die Mengen und die Lebensmittelstruktur.
+- [Steen et al. (2026)](https://pubmed.ncbi.nlm.nih.gov/41397264/) betrachten in 17 randomisierten Studien auch klinische Ereignisse. Über fünf Jahre ist der mögliche absolute Nutzen bei hohem Ausgangsrisiko größer. Die Schätzungen sind unsicher und die Ersatznährstoffe unterschiedlich. Kein persönliches Risiko aus einem Tagesbalken oder einer Zutat ableiten.
+
+**[Klima und Fläche](https://foodie.engert.me/#kapitel/umwelt/klima).** [Verstraeten et al. (2026)](https://doi.org/10.1038/s43016-026-01463-5) ordnen 125 Arbeiten nach Methoden und Themen. Die Suche fand im Februar 2022 statt. Eine formale Qualitätsbewertung der Einzelarbeiten fehlt. Die Häufigkeiten sind keine Gewichte für eine Rangliste. [Schäfer et al. (2026)](https://doi.org/10.29219/fnr.v70.13758) erproben 42 Modellvarianten mit Gesundheit, Umwelt und Nähe zum üblichen Verzehr. Diese Nähe ist nur eine Annäherung an Akzeptanz. Bezahlbarkeit und konkrete Lieferketten bleiben offen.
+
+Die Klimadifferenz stammt weiterhin aus den unten dokumentierten ifeu-Werten. Der [Einkaufslink](https://foodie.engert.me/alltag-rezepte.html#spaghetti;portionen=1&tausch=50&ziel=einkauf) übernimmt genau eine Portion mit 55 g rohem Hack und 22,5 g trockenem Sojagranulat. Preis der verwendeten Menge, Einkauf ganzer Packungen und Reste sind getrennte Größen. Bei neuen Endpunktstudien, Änderungen der Ernährungsempfehlungen, Rezeptmengen oder Bilanzgrenzen erneut prüfen.
 
 ## Produktfragen · geprüft am 31. Dezember 2026
 

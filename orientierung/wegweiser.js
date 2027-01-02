@@ -362,6 +362,10 @@ window.addEventListener('scroll',trackSection,{passive:true});
 
 const normalize=s=>s.toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('eiweiss','protein').replaceAll('₂','2').replaceAll('₁','1');
 const articles=[...shadow.querySelectorAll('article[data-view]')];
+// Beim Wechsel von der Klimarechnung zum Einkauf die gleiche Portion beibehalten.
+const basketURL=new URL(kitchenURL('gerichte/spaghetti',1,levels.halb));
+setViewParam(basketURL,'ziel','einkauf');
+$('climateBasket').href=basketURL.href;
 for(const a of shadow.querySelectorAll('[data-live]')){
  const key=a.dataset.live;
  const from=a.dataset.from||(a.closest('#wasserbeleg')&&key==='visualisierungen/belag'?'umwelt/wasser':null);
@@ -702,6 +706,17 @@ function detailPage(id,part){
  }
  if(label)document.title=label+' · Foodie';
  sizeHeader();
+ if(id==='gerichte'&&viewParams().get('ziel')==='einkauf'&&!window.foodReturn){
+  const cash=document.getElementById('dishCash');
+  document.getElementById('dishPacks').closest('details').open=true;
+  cash.tabIndex=-1;
+  cash.focus({preventScroll:true});
+  // Erst nach dem Layout der Varianten springen, sonst verdeckt die WebKit-Leiste den Preis.
+  requestAnimationFrame(()=>{
+   if(document.activeElement===cash)reveal(cash,document.getElementById('dishJumps').offsetHeight);
+  });
+  return true;
+ }
  if(everydayQuestions&&part&&!window.foodReturn){
   const target=document.getElementById(part);
   if(target&&document.getElementById(id).contains(target)&&target.matches('.questionIndex h2,.kitchenQuestion h3')){
