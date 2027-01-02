@@ -1518,6 +1518,28 @@ body:has(#siteSheet[open]){overflow:hidden}
 <h2>Was bedeutet Adipositas?</h2>
 <p class="wdWhy"><b>Adipositas</b> bedeutet, dass sich übermäßig viel Körperfett angesammelt hat. Die Weltgesundheitsorganisation stuft sie als chronische Erkrankung ein. Das Fettgewebe kann in seiner Funktion gestört sein und etwa Typ-2-Diabetes begünstigen. Manche Menschen haben dabei noch keine Einschränkungen der Organfunktion oder im Alltag.</p>
 <p class="fine"><b>Was zur Behandlung gehört.</b> Ernährung, Bewegung und die Arbeit an Gewohnheiten greifen ineinander. Die <a href="https://register.awmf.org/assets/guidelines/050-001l_S3_Praevention-Therapie-Adipositas_2024-10.pdf#page=142">S3-Leitlinie</a> nennt im Rahmen der Adipositasbehandlung etwa 500–600 kcal Defizit pro Tag oder ein individuell bestimmtes Ziel. Plane ein persönliches Ziel gemeinsam mit einer Fachkraft.</p>
+<section class="wdAnswer wdBreakfast" aria-labelledby="wdBreakfastTitle">
+ <div class="eyebrow">Denkanstoß</div>
+ <h3 id="wdBreakfastTitle">Beeinflusst dein Frühstück, wie viel du mittags isst?</h3>
+ <div class="wdBreakfastText">
+  <div>
+   <p>Eine Theorie zur Adipositas besagt, dass eine starke Insulinausschüttung nach dem Essen mehr Energie ins Fettgewebe lenkt und dadurch Hunger fördert.</p>
+   <p>Eine Studie mit 120 jungen Erwachsenen ohne Übergewicht verglich drei Frühstücke. Bei niedrigem <b>glykämischem Index (GI)</b> stieg die Kalorienaufnahme mittags gegenüber dem Vortag am wenigsten.</p>
+  </div>
+  <div>
+   <p><b>Der Hunger war in allen Gruppen ähnlich.</b> Ob Insulin den Unterschied beim Essen erklärt und ob ein niedriger GI langfristig beim Abnehmen hilft, blieb offen.</p>
+   <p><b>Probier mal</b> · Halten dich Haferflocken mit Naturjoghurt und Apfel länger satt als dein gewohntes Frühstück?</p>
+   <a class="wdPortionLink" href="#abnehmen/portion">Blutzucker, GI und Portionsgröße →</a>
+  </div>
+ </div>
+ <details class="vxdet">
+  <summary>Was genau hat die Studie gezeigt?</summary>
+  <p>Der GI vergleicht den Blutzuckeranstieg bei gleicher Menge verwertbarer Kohlenhydrate. Die Teilnehmenden bekamen nach dem Zufallsprinzip eines von drei Frühstücken mit ähnlichem Energiegehalt und gleichen Anteilen an Kohlenhydraten, Fett und Eiweiß. Fünf Stunden später konnten sie beim Mittagessen so viel essen, wie sie wollten.</p>
+  <p><b>Wie viel mehr als am Vortag?</b> Im Mittel waren es bei niedrigem GI rund 17 kcal, bei mittlerem GI 160 kcal und bei hohem GI 147 kcal. Die <a href="https://clinicaltrials.gov/study/NCT05804942">vorab festgelegte Auswertung</a> verglich diese Veränderungen. Betrachtete man nur das Mittagessen am Versuchstag, war der Unterschied zwischen den Gruppen statistisch nicht eindeutig.</p>
+  <p>Die Gruppe um <a href="https://doi.org/10.1016/j.cmet.2025.04.010">David Ludwig</a> sieht darin einen Hinweis auf das Kohlenhydrat-Insulin-Modell. In ihrer nachträglichen Analyse ging ein stärkerer Glukoseanstieg nach zwei Stunden mit einem größeren Anstieg der Kalorienaufnahme einher. Das <a href="https://doi.org/10.1016/j.cmet.2025.01.015">Studienteam um Ying Liu</a> fand weder den vorhergesagten stärkeren Hunger noch eine klare Abstufung zwischen mittlerem und hohem GI. Es sieht das <a href="https://doi.org/10.1016/j.cmet.2025.04.011">Modell insgesamt kritisch</a>.</p>
+  <p><b>Und auf Dauer?</b> Eine <a href="https://www.cochrane.org/evidence/CD005105_do-low-glycaemic-index-or-low-glycaemic-load-diets-help-people-overweight-or-obesity-lose-weight">Cochrane-Übersicht</a> fand bei Übergewicht oder Adipositas wahrscheinlich wenig bis keinen zusätzlichen Gewichtsverlust. Eine <a href="https://doi.org/10.3389/fnut.2026.1836139">neuere Übersicht</a> fand einen Vorteil, die Ergebnisse der einzelnen Studien gingen aber weit auseinander.</p>
+ </details>
+</section>
 <div class="wdIdeas">
  <article><h3>Viel auf dem Teller</h3>Wasserreiches Gemüse bringt Volumen und wenig Energie. Vollkorn und Bohnen liefern sättigende Ballaststoffe.</article>
  <article><h3>Genug Protein</h3>Tofu, Quark, Linsen oder Fisch helfen, den Proteinbedarf zu decken. Zusammen mit Krafttraining unterstützt das den Muskelerhalt.</article>

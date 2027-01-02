@@ -1899,6 +1899,16 @@ body.hasGuide #visualisierungen .vxbox .vxcontrols #vxToggle{font-size:14px;back
 #contentStart #abnehmen .healthLinks[hidden],#abnehmen #wdLoad .giPicker{display:none!important}
 .hasGuide #abnehmen .lead{font-size:1rem;color:#40505c;margin-bottom:16px}
 .hasGuide #abnehmen .wdWhy{margin:8px 0 14px}
+#abnehmen .wdBreakfast{margin-top:18px;padding:clamp(14px,2vw,22px)}
+#abnehmen .wdBreakfast .eyebrow{color:#1b6453;margin-bottom:5px}
+#abnehmen #wdBreakfastTitle{font-size:clamp(1.16rem,2vw,1.42rem);text-wrap:balance}
+.wdBreakfastText{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:0 clamp(20px,3vw,42px)}
+#abnehmen .wdBreakfast p{margin:10px 0 0}
+#abnehmen .wdBreakfast .wdPortionLink{display:inline-flex;align-items:center;min-height:44px;font-weight:650;margin-top:3px}
+#foodieReading #abnehmen .wdBreakfast .wdPortionLink:not([href]){display:none}
+#abnehmen .wdBreakfast .vxdet{margin:6px 0 0;border-color:#bdd7d0}
+#abnehmen .wdBreakfast .vxdet summary{min-height:44px}
+#abnehmen .wdBreakfast .vxdet:not([open]) summary{padding-bottom:0}
 @media(min-width:1120px){#weightIndex{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #wdLoad h3{margin-top:5px}
 #wdChecks b{white-space:nowrap}
