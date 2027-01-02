@@ -1,0 +1,97 @@
+/* Die Kapitel sind eigene Seiten. Ihre Abschnitte haben separate, gleich große Tippflächen. */
+#main .learn{--ink:#253536;--green:#205d4b;--line:#d7e1df;max-width:74rem;overflow-wrap:anywhere;color:var(--ink);font:1rem/1.45 var(--food-font)}
+#main .learn h1{font-size:clamp(1.7rem,2.4vw,2.15rem);margin-bottom:.38rem}
+#main .learn h2{color:var(--ink);font-weight:655;font-size:1.32rem;letter-spacing:-.03em;line-height:1.24;margin:0 0 .76rem;padding:0;border:0}
+#main .learn h2:not(:first-child){margin-top:1.6rem}
+.learnIntro{margin-bottom:1.4rem;color:#425853;font-size:1.05rem}
+.learnJumps{display:none}
+.learnGrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.3rem)}
+.learnGrid a{display:flex;align-items:center;text-decoration:none;min-height:44px;line-height:1.33;gap:.82rem}
+.learnGrid a:focus-visible{outline-offset:-3px}
+.learnGrid strong{display:block;color:var(--ink);font-weight:660;letter-spacing:-.015em}
+.learnGrid small{display:flex;align-items:center;color:var(--green);font-size:.86rem;font-weight:625;line-height:1.3;gap:.34rem;margin-bottom:.17rem}
+.learnGrid .symbol{display:grid;flex:none}
+.learnGrid .symbol svg{width:1.22rem;height:1.22rem;stroke-width:1.85}
+.learn .doors{display:grid;gap:.8rem}
+.chapterCard{--tint:#edf6f1;--edge:#cfe3d9;--accent:#22634d;background:var(--tint);border-radius:.85rem;border:1px solid var(--edge)}
+.chapterCard[data-chapter="gesundheit"]{--tint:#fdf2f2;--edge:#f0d7dc;--accent:#90354e}
+.chapterCard[data-chapter="umwelt"]{--tint:#eef5f9;--edge:#d1e2ea;--accent:#285875}
+.chapterCard[data-chapter="umwelt"] img{object-position:88% 50%}
+.chapterCard .door{padding:.55rem .96rem .55rem .6rem;color:var(--accent);border-radius:.8rem .8rem 0 0}
+.chapterCard .door img{display:block;width:5.25rem;height:3.85rem;object-fit:cover;border-radius:.5rem;flex:none}
+.chapterCard .door small{color:inherit}
+.chapterCard .door .symbol{background:none;width:auto;height:auto}
+.chapterCard .door .symbol svg{width:1rem;height:1rem}
+.chapterCard .door strong{font-size:1.19rem;line-height:1.23;letter-spacing:-.025em}
+.learnGrid :is(.door,.graphDoor)>span:last-child{flex:none;font-size:1.36rem;margin-left:auto}
+.chapterLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;background:#ffffffc9;border-top:1px solid var(--edge);border-radius:0 0 .8rem .8rem;padding:0 .7rem}
+.chapterLinks a{border-bottom:1px solid var(--edge);padding:.38rem .2rem;justify-content:space-between;font-size:.965rem;font-weight:560;color:var(--green);gap:.38rem}
+.chapterLinks a:last-child,.chapterLinks a:nth-last-child(2):nth-child(odd){border-bottom:0}
+.chapterLinks a:after,.learnPractice a:after{content:"";flex:none;width:.39rem;height:.39rem;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:.25rem}
+.learnGrid .graphDoor{color:#235479;padding-right:.8rem}
+.graphDoor .papers{background:#e8f2f9;border-radius:.6rem;padding:.28rem;width:6rem;flex:none}
+.learnGrid .graphDoor strong{font-size:1.14rem;color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.learnGrid .graphDoor small{color:#40566a;font-size:.97rem;font-weight:430;margin:.25rem 0 0}
+.learnPractice .knowList{border-top:1px solid var(--line)}
+.learnPractice a{min-height:4.7rem;padding:.76rem .46rem .76rem .14rem;border-bottom:1px solid var(--line)}
+.learnPractice a:after{margin-left:auto}
+.learnPractice .symbol{height:2.4rem;width:2.4rem;background:#eef6f1}
+.learnPractice strong{font-size:1.04rem;text-wrap:pretty}
+.learnPractice .learnTools{display:grid;gap:.62rem}
+.learnTools a{background:#f4faf6;border:1px solid #d3e6dc;border-radius:.66rem;padding-inline:.72rem}
+.learnTools .symbol{background:#deefe6}
+.learnGrid a:hover strong,.chapterLinks a:hover{text-decoration:underline;text-underline-offset:.16em}
+.learnGrid .graphDoor:hover strong{color:#173851}
+.chapterLinks a:hover,.learnPractice a:hover{background:#edf6f1}
+/* Auf der Wissensseite bleiben die weiteren Ziele in der globalen Übersicht. */
+#main:has(> .learn:not([hidden]))~footer .footerNav a:not([data-route="sitemap"],[data-route="quellen"]),
+#main:has(> .learn:not([hidden]))~footer .footerInfo>div:first-child{display:none}
+#main:has(> .learn:not([hidden]))~footer .footerInfo{grid-template-columns:1fr 1.15fr}
+#main:has(> .learn:not([hidden]))~footer .footerNav{display:flex}
+@media(max-width:1020px){
+ .learnGrid{gap:1.3rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chapterCard .door img{width:4.2rem;height:3.45rem}
+ .chapterCard .door strong{font-size:1.1rem}
+ .learnGrid a{gap:.65rem}
+ .learnPractice strong{font-size:1rem}
+ .chapterLinks{column-gap:.7rem;padding-inline:.55rem}
+ .chapterLinks a{gap:.25rem;font-size:.93rem}
+}
+@media(max-width:48rem){
+ .learnGrid{grid-template-columns:minmax(0,1fr);gap:1.45rem}
+ #main .learn h1{margin-bottom:.18rem}
+ #main .learn h2{font-size:1.17rem;margin-bottom:.55rem}
+ #main .learn h2:not(:first-child){margin-top:1.32rem}
+ .learnIntro{margin-bottom:.68rem}
+ .learnIntro>span{display:none}
+ .learnJumps{display:flex;flex-wrap:wrap;column-gap:clamp(.65rem,4vw,1.6rem)}
+ .learnJumps a{display:flex;align-items:center;min-height:44px;gap:.25rem;font-size:.93rem;font-weight:600;text-decoration:none}
+ .learnJumps a:after{content:"↓";font-weight:500}
+ .learn .doors{gap:.65rem}
+ .chapterCard .door{padding:.43rem .62rem}
+ .chapterCard .door img{width:3.8rem;height:3.05rem}
+ .chapterCard .door strong{font-size:1.04rem}
+ .learnGrid small{font-size:.82rem}
+ .chapterLinks a{hyphens:auto;padding-inline:.1rem}
+ .learnPractice a{min-height:4rem;padding-block:.66rem}
+ .learnPractice .symbol{height:2.12rem;width:2.12rem}
+ .learnGrid .graphDoor strong{font-size:1.04rem}
+ .learnGrid .graphDoor small{font-size:.925rem}
+ .graphDoor .papers{width:4.5rem}
+ #main:has(> .learn:not([hidden]))~footer .footerInfo{grid-template-columns:1fr}
+}
+@media(max-width:23rem){
+ .chapterLinks{column-gap:.56rem;padding-inline:.45rem}
+ .chapterLinks a,.learnJumps a{font-size:.87rem}
+ .chapterLinks a:after{width:.32rem;height:.32rem;margin-right:2px}
+ .chapterLinks a{padding-inline:0;gap:.12rem}
+ .chapterCard .door{padding-inline:.4rem;gap:.48rem}
+ .chapterCard .door img{width:3.1rem;height:2.9rem}
+ .chapterCard .door strong{font-size:1rem}
+ .learnJumps{column-gap:.7rem}
+}
+@media(max-width:19rem){
+ .chapterLinks{grid-template-columns:1fr}
+ .chapterLinks a:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--edge)}
+ .chapterCard .door img{display:none}
+}

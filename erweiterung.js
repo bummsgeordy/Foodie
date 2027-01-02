@@ -1004,7 +1004,7 @@ pageFx('autor',`@@BOOK_foodieÜber Foodie`,'Wie kann ich mich gesund ernähren, 
 $('etikettMuesli').insertAdjacentHTML('beforeend',fxLink('ersatz/drinks','Drinks vergleichen'));
 $('tausch').querySelector('.panel').insertAdjacentHTML('afterend',`<div class="fxQuick">${fxLink('ersatz','Nährstoffe bei gleicher Menge vergleichen')}${fxLink('klein','Nur einen Teil ersetzen')}</div>`);
 
-intro.einstieg='Fragen aus dem Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
+intro.einstieg='6 kurze Antworten zum Alltag und ein schneller Vergleich von Zutaten, Nährwerten und Umweltwirkungen.';
 intro.kochbuch='Wähle ein Rezept und folge den Zutaten Schritt für Schritt. Vergleiche Nährwerte, Kosten und Klimawirkung pro Portion.';
 intro.etikett='So liest du Nährwertangaben und Zutatenlisten. Am Ende kannst du zwei Produkte für deine Portion vergleichen.';
 const dailySources={
@@ -1082,7 +1082,7 @@ const shortcuts=[
  ['budget','Wochenbudget','Günstig einkaufen und Reste einplanen','günstiger preiswert günstig essen'],
  ['ersatz/hafer','Milch und Haferdrink','Calcium und Jod vergleichen','Hafermilch'],
  ...scenes.map((scene,i)=>['alltag/'+sceneSlugs[i],scene,'Alltag · passende Mahlzeiten',['Erdnussmus Pausenbrot mitnehmen einpacken ohne Kühlung ungekühlt','','Baeckerei','Kichererbsen ohne Küche','Buero','','','ohne Kochen Gemüsepfanne','5 Minuten schnell'][i]]),
- ['einstieg/wissen','Fragen aus dem Alltag','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
+ ['einstieg/wissen','6 kurze Antworten zum Alltag','Sättigung, Trinken und Fettqualität','Vollkorn Frühstück Öl Ballaststoffe'],
  ['einstieg/ausprobieren','Schneller Vergleich','Bolognese, Curry und Brotzeit']
 ];
 const searchItems=[

@@ -4,7 +4,7 @@ const prefix='foodie-offline-'+new URL(base).pathname+'-';
 const current=prefix+release.version;
 const files=new Map(release.entries.map(([path,hash])=>[new URL(path,base).href,hash]));
 function revision(url){
- if(/\/foodie\.(css|js)$/.test(url.pathname))return release.rev;
+ if(/\/(?:foodie\.(css|js)|lesen\.css)$/.test(url.pathname))return release.rev;
  if(['entdecken.css','entdecken-ideen.js'].some(asset=>url.href===new URL(asset,base).href))return files.get(url.href)?.slice(0,10);
 }
 async function download(key){

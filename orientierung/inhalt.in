@@ -22,33 +22,54 @@
 <div id="areaBar" role="region" aria-label="Bereich wechseln" hidden></div>
 <main id="main" tabindex="-1">
 
-<article data-view="wissen" class="home learn" hidden>
+<article data-view="wissen" class="learn" hidden>
 <h1>Wissen</h1>
-<p>Was braucht dein Körper und welche Folgen hat unsere Ernährung für die Umwelt?</p>
-<div class="homeTop">
- <h2 id="homeTopTitle">Die Grundlagen verstehen</h2>
- <div class="doors" role="group" aria-labelledby="homeTopTitle">
-<a class="door" href="#ernaehrung"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span><strong>Grundlagen der Ernährung</strong><small>Was braucht mein Körper?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#gesundheit"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span><strong>Gesundheit</strong><small>Was hilft mir, länger satt zu bleiben?</small></span><span aria-hidden="true">→</span></a>
-<a class="door" href="#umwelt"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span><strong>Umwelt &amp; Gesellschaft</strong><small>Wie beeinflusst mein Einkauf das Klima?</small></span><span aria-hidden="true">→</span></a>
-<a class="graphDoor" href="#grafiken"><span><strong>Grafiken</strong><small>Wie lassen sich Lebensmittel vergleichen?</small></span><span aria-hidden="true">→</span></a>
- </div>
- </div>
-
-<h2 id="alltagsfragen">Fragen aus dem Alltag</h2>
-<div class="knowList">
- <a class="readingTip" data-live="etikett"><span class="tipBadge">Praxistipp</span><span>Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?</span></a>
- <a class="readingTip" data-live="beratung"><span class="tipBadge">Küchenfragen</span><span>Wie passe ich Mengen, Zutaten und Würze an?</span></a>
- <a class="readingTip" data-live="produktfragen"><span class="tipBadge">Produktfragen</span><span>Worauf achte ich bei Süßstoffen, Fleischersatz und Nahrungsergänzungsmitteln?</span></a>
- <a data-live="bedarf">Wie viel Energie und Eiweiß brauche ich?</a>
- <a data-live="naehrstoffquellen">Woran erkenne ich gute Nährstoffquellen?</a>
- <a data-live="budget">Wie behalte ich die Kosten im Blick?</a>
+<div class="learnIntro"><span>Lies ein Kapitel, <a href="#wissen/alltagsfragen">kläre eine Alltagsfrage</a> oder <a href="#wissen/selbst-rechnen">rechne selbst</a>.</span>
+ <div class="learnJumps"><a href="#wissen/wissensgrafiken">Grafiken</a><a href="#wissen/alltagsfragen">Alltagsfragen</a><a href="#wissen/selbst-rechnen">Rechner</a></div>
 </div>
-<h2>Mehr entdecken</h2>
-<div class="knowList">
- <a href="#themen">Alle Themen und Suche</a><a href="#rechner">Rechner</a>
- <a href="#quellen">Quellen und Daten</a><a href="#vergleichen">Vergleichen</a>
- <a data-live="kochbuch">Ausprobieren</a><a href="#alltag">Umsetzung im Alltag</a>
+<div class="learnGrid">
+ <div class="homeTop">
+  <h2 id="homeTopTitle">Drei Kapitel zum Lesen</h2>
+  <div class="doors" role="group" aria-labelledby="homeTopTitle">
+   <div class="chapterCard" data-chapter="ernaehrung">
+    <a class="door" href="#ernaehrung" aria-labelledby="titel-ernaehrung anzahl-ernaehrung"><img src="bilder/bolognese.webp" alt="Spaghetti Bolognese" loading="lazy" decoding="async">
+     <span><small><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C0 7 11 4 21 3c0 11-2 19-16 16ZM3 22 16 9M9 16v-6m1 5h6"/></svg></span><span class="chapterCount" id="anzahl-ernaehrung"></span></small><strong id="titel-ernaehrung">Grundlagen der Ernährung</strong></span><span aria-hidden="true">→</span></a>
+    <div class="chapterLinks" role="group" aria-labelledby="titel-ernaehrung"></div>
+   </div>
+   <div class="chapterCard" data-chapter="gesundheit">
+    <a class="door" href="#gesundheit" aria-labelledby="titel-gesundheit anzahl-gesundheit"><img src="portionen-fruehstueck.webp" alt="Frühstück mit Käsebrot und Müsli" loading="lazy" decoding="async">
+     <span><small><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.8 12.6C-2 6.4 6.4-.7 12 6c5.6-6.7 14 0.4 8.2 6.6ZM4 12h4l2-4 3 8 2-4h5"/></svg></span><span class="chapterCount" id="anzahl-gesundheit"></span></small><strong id="titel-gesundheit">Gesundheit</strong></span><span aria-hidden="true">→</span></a>
+    <div class="chapterLinks" role="group" aria-labelledby="titel-gesundheit"></div>
+   </div>
+   <div class="chapterCard" data-chapter="umwelt">
+    <a class="door" href="#umwelt" aria-labelledby="titel-umwelt anzahl-umwelt"><img src="bilder/umwelt.webp" alt="Kuh auf einer Weide" loading="lazy" decoding="async">
+     <span><small><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M3 9h18M3 15h18M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z"/></svg></span><span class="chapterCount" id="anzahl-umwelt"></span></small><strong id="titel-umwelt">Umwelt &amp; Gesellschaft</strong></span><span aria-hidden="true">→</span></a>
+    <div class="chapterLinks" role="group" aria-labelledby="titel-umwelt"></div>
+   </div>
+  </div>
+  <h2 id="wissensgrafiken">Wissen in Bildern</h2>
+  <a class="graphDoor" href="#grafiken">
+   <svg class="papers" viewBox="0 0 120 90" aria-hidden="true">
+   <g transform="translate(9 17) rotate(-12 33 32)"><rect x="1" y="2" width="64" height="62" rx="6" fill="#b9d1e4"/><rect width="64" height="62" rx="6" fill="white" stroke="#90b5d2"/><path d="M10 10H42" stroke="#345f7c" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="35" r="13" fill="none" stroke="#66ac8c" stroke-width="9"/><path d="M27 22a13 13 0 0 1 13 13" fill="none" stroke="#d69753" stroke-width="9"/></g>
+   <g transform="translate(51 10) rotate(9 30 30)"><rect x="1" y="3" width="58" height="64" rx="6" fill="#b9d1e4"/><rect width="58" height="64" rx="6" fill="white" stroke="#90b5d2"/><path d="M10 11h30M10 17h17" stroke="#477799" stroke-width="3" stroke-linecap="round"/><rect x="10" y="33" width="9" height="20" rx="1.6" fill="#4a80a8"/><rect x="24" y="25" width="9" height="28" rx="1.6" fill="#489174"/><rect x="38" y="39" width="9" height="14" rx="1.6" fill="#d39a55"/></g></svg>
+   <span><strong>Alle <span id="graphCount"></span> Grafiken ansehen</strong><small>Vergleiche aus allen Kapiteln und dem Alltag.</small></span><span aria-hidden="true">→</span>
+  </a>
+ </div>
+ <div class="learnPractice">
+  <h2 id="alltagsfragen">Fragen aus dem Alltag</h2>
+  <div class="knowList">
+   <a data-live="etikett"><span class="symbol" aria-hidden="true" data-icon="tag"></span><span><small><span class="tipBadge">Praxistipp</span> mit Produktvergleich</small><strong>Wie lese ich die Nährwertangaben auf dem Etikett?</strong></span></a>
+   <a data-live="beratung"><span class="symbol" aria-hidden="true" data-icon="pan"></span><span><small>12 Küchenfragen</small><strong>Wie passe ich Mengen, Zutaten und Würze an?</strong></span></a>
+   <a data-live="produktfragen"><span class="symbol" aria-hidden="true" data-icon="shop"></span><span><small>15 Produktfragen</small><strong>Süßstoffe, Fleischersatz und Nahrungsergänzung – worauf achte ich?</strong></span></a>
+   <a data-live="naehrstoffquellen"><span class="symbol" aria-hidden="true" data-icon="leaf"></span><span><small>Beispiele zum Vergleichen</small><strong>Welche Lebensmittel liefern welche Nährstoffe?</strong></span></a>
+   <a data-live="einstieg/wissen"><span class="symbol" aria-hidden="true" data-icon="chat"></span><span><small>6 kurze Antworten</small><strong>Was zählt beim Frühstück und beim Trinken?</strong></span></a>
+  </div>
+  <h2 id="selbst-rechnen">Selbst berechnen</h2>
+  <div class="learnTools">
+   <a data-live="bedarf"><span class="symbol" aria-hidden="true" data-icon="calc"></span><span><small>Bedarfsrechner</small><strong>Wie viel Energie und Eiweiß brauche ich?</strong></span></a>
+   <a data-live="budget"><span class="symbol" aria-hidden="true" data-icon="wallet"></span><span><small>Budgetrechner</small><strong>Was kostet mein Wocheneinkauf?</strong></span></a>
+  </div>
+ </div>
 </div></article>
 <article data-view="vergleichen" hidden><div id="exampleFull"></div>
 <section class="moreComparisons">
@@ -437,7 +458,7 @@
   <strong>Ausprobieren</strong>
   <a href="#alltag/planen">Mahlzeiten planen</a>
   <a data-live="einstieg/ausprobieren">Schneller Vergleich</a>
-  <a data-live="einstieg/wissen">Fragen aus dem Alltag</a>
+  <a data-live="einstieg/wissen">6 kurze Antworten zum Alltag</a>
  </div>
  <div>
   <strong>Nachschlagen</strong>

@@ -4335,8 +4335,11 @@ body.hasGuide #contentStart #kochbuch:has(#kb-page:not([hidden])){padding-top:.7
  #contentStart #foodFamilies button:last-child{grid-column:span 3}
 }
 /* Direktzugriffe auch dann, wenn nur die statische Seite zur Verfügung steht. */
-#foodieReading .homeTop:not(:target) .readEveryday:not(:target){display:none}
-#foodieReading .readEveryday{scroll-margin-top:6rem;margin-top:1.4rem}
+#foodieReading .learn,#foodieReading .learnPractice{scroll-margin-top:6rem}
+#foodieReading .learn:not(:target) .learnPractice:not(:target){display:none}
+#foodieReading .learn:not(:target):not(:has(.learnPractice:target)) .learnGrid{grid-template-columns:1fr}
+#foodieReading .learnPractice details{margin-top:1rem}
+#foodieReading .learnPractice summary{font-weight:650}
 html:has(#foodieReading){scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
 #foodieReading{--readingBar:calc(59px + env(safe-area-inset-bottom,0px))}
 #foodieReading footer{padding-bottom:calc(var(--readingBar) + 35px)}

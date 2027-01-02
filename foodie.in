@@ -1189,7 +1189,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 <main id="contentStart" tabindex="-1">
 <nav id="pageLinks" aria-label="Unterseiten" hidden></nav>
 <section id="einstieg">
-  <h1 id="everydayTitle">Fragen aus dem Alltag</h1>
+  <h1 id="everydayTitle">6 kurze Antworten zum Alltag</h1>
   <div class="homeGuide">
    <div id="homePaths" tabindex="-1" role="region" aria-label="Einstieg">
 
@@ -1239,7 +1239,7 @@ body:has(#siteSheet[open]){overflow:hidden}
 </div>
  <nav class="ways" aria-label="Passend zum Thema">
   <a href="#einstieg/ausprobieren" aria-controls="practice" hidden>Schneller Vergleich →</a>
-  <a href="#einstieg/wissen" aria-controls="learn">Fragen aus dem Alltag →</a>
+  <a href="#einstieg/wissen" aria-controls="learn">6 kurze Antworten zum Alltag →</a>
  </nav>
 </div>
    <section id="fxEntry" tabindex="-1"></section>
@@ -2545,7 +2545,7 @@ const sitePages=[
 ];
 const referencePages=[["atlas", "Lebensmitteldaten", "119 Lebensmittel", "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"], ["quellen", "Daten und Rechenwege", "Belege und Methoden", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"], ["autor", "Über Foodie", "Autor und Arbeitsweise", "M11 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM1 20v-1a6.5 5 0 0 1 13 0v1M15 5a3.5 3.5 0 0 1 0 7m2 2q6 0 6 6"]];
 const sectionsByPage={
- einstieg:[['ausprobieren','Schneller Vergleich','homePaths'],['wissen','Fragen aus dem Alltag','homePaths'],['warum','Was spricht für eine pflanzenbetonte Ernährung?','homeWhy'],['grundlagen','Gesunde Ernährung','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact'],['ideen','Ideen für den Alltag','fxEntry']],
+ einstieg:[['ausprobieren','Schneller Vergleich','homePaths'],['wissen','6 kurze Antworten zum Alltag','homePaths'],['warum','Was spricht für eine pflanzenbetonte Ernährung?','homeWhy'],['grundlagen','Gesunde Ernährung','homeBasics'],['zutaten','Alternativen zu Fleisch','homeFoods'],['gerichte','Gerichte vergleichen','homeMeals'],['folgen','Auswirkungen','homeImpact'],['ideen','Ideen für den Alltag','fxEntry']],
  teller:[['tagesziel','Tagesziel','dayTarget']],
  umwelt:[['kalender','Saisonkalender','calendar']]
 };

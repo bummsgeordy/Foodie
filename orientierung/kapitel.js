@@ -487,7 +487,7 @@ const gruppen={
  ]
 };
 // Auch die beiden früheren Einstiege sind aus den passenden Kapiteln erreichbar.
-const alltagsfragen=['einstieg/wissen','Fragen aus dem Alltag','Frühstück, Eiweiß, Fett, Trinken und Pflanzendrinks.'];
+const alltagsfragen=['einstieg/wissen','6 kurze Antworten zum Alltag','Frühstück, Eiweiß, Fett, Trinken und Pflanzendrinks.'];
 gruppen.ernaehrung[0][3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='planen')[3].push(alltagsfragen);
 gruppen.alltag.find(([g])=>g==='tauschen')[3].unshift(['einstieg/ausprobieren','Schneller Vergleich','Ein Gericht wählen und die Hälfte oder die ganze Zutat tauschen.']);

@@ -141,6 +141,13 @@ for(const [id,p] of Object.entries(paths)){
   assert.equal(new URL(first.getAttribute('href'),root).href,root+paths.etikett);
   const links=[...first.closest('.knowList').querySelectorAll('a[href]')].map(a=>new URL(a.getAttribute('href'),root).href);
   for(const id of ['beratung','produktfragen'])assert(links.includes(root+paths[id]),id);
+  const sections=[...d.querySelectorAll('.chapterLinks a')];
+  assert.equal(sections.length,13);
+  for(const a of sections){
+   assert.equal(a.hash,'#kapitel/'+a.dataset.route);
+   assert.equal(d.getElementById(a.hash.slice(1)).querySelector('h2').textContent,a.textContent);
+  }
+  assert.equal(d.querySelectorAll('#wissen details').length,6);
  }
  const app=d.querySelector('script[src]');
  assert.equal(app.defer,true,id);
@@ -907,7 +914,7 @@ for(const [id,path] of Object.entries(paths)){
  assert.equal(guide.querySelectorAll('#panel .tiles a[aria-current]').length,1,id);
  if(!d.body.classList.contains('onGuide'))assert(guide.querySelector('#back a[href]'),id);
 }
-for(const [key,tab] of [['wissen','Ausprobieren'],['ausprobieren','Vergleichen']]){
+for(const [key,tab] of [['wissen','Wissen'],['ausprobieren','Vergleichen']]){
  guide.querySelector('footer [data-live="einstieg/'+key+'"]').click();
  assert.equal(current(),'einstieg');
  assert.equal(w.location.hash,'#'+key);
@@ -927,8 +934,13 @@ go('','einstieg');
 assert(d.body.classList.contains('onGuide'));
 assert.match(guide.querySelector('[data-view="start"] h1').textContent,/Wie kann ich mich gesund ernähren und die Umwelt schonen/);
 assert.equal(guide.querySelectorAll('.door').length,4);
-assert.deepEqual([...guide.querySelectorAll('.homeTop a')].map(a=>a.dataset.route),['ernaehrung','gesundheit','umwelt','grafiken']);
-assert.deepEqual([...guide.querySelectorAll('#shortcuts a')].map(a=>a.hash),[...guide.querySelectorAll('.homeTop a')].map(a=>a.hash));
+const portals=[...guide.querySelectorAll('.homeTop .door, .homeTop .graphDoor')];
+assert.deepEqual(portals.map(a=>a.dataset.route),['ernaehrung','gesundheit','umwelt','grafiken']);
+assert.deepEqual([...guide.querySelectorAll('#shortcuts a')].map(a=>a.hash),portals.map(a=>a.hash));
+assert(!guide.querySelector('.doors .graphDoor'));
+assert.equal(guide.querySelectorAll('.chapterLinks a').length,13);
+assert.doesNotMatch(guide.querySelector('.learn').textContent,/Mehr entdecken/);
+assert.deepEqual([...guide.querySelectorAll('.learnTools a')].map(a=>a.dataset.live),['bedarf','budget']);
 assert.equal(guide.querySelector('.homeSteps [data-route=sitemap]').hash,'#kapitel/sitemap');
 const homeLink=selector=>guide.querySelector('.home '+selector).href;
 assert.equal(homeLink('.homeSteps .dayStart'),root+paths.bedarf);
@@ -970,7 +982,16 @@ assert.deepEqual([...guide.querySelectorAll('#ways a')].map(a=>a.href),[...guide
  assert.equal(difference(),'+0,68 kg');
  pair.querySelector('[data-reverse]').click();
 }
-for(const a of guide.querySelectorAll('.door'))assert.match(a.querySelector('small').textContent,/\?$/);
+assert.match(guide.querySelector('.practiceDoors .door small').textContent,/\?$/);
+for(const link of guide.querySelectorAll('.learnJumps a')){
+ go('#kapitel/wissen','einstieg');
+ link.click();
+ assert.equal(w.location.hash,link.hash);
+ assert.equal(guide.activeElement.id,link.dataset.route.split('/')[1]);
+}
+guide.querySelector('.graphDoor').click();
+assert.equal(w.location.hash,'#kapitel/grafiken');
+assert.equal(Number(guide.getElementById('graphCount').textContent),guide.querySelectorAll('#directory [data-entry]').length);
 assert.equal(guide.querySelector('.kitchenStart').hash,'#kapitel/alltag/bolognese/halb');
 assert.match($('autor').textContent,/Böden, Wasser und Klima/);
 assert($('autor').querySelector('.aboutHome[href="https://engert.me/"]'));
@@ -1025,6 +1046,13 @@ for(const [chapter,names] of Object.entries({
  }else assert.deepEqual([...article.querySelectorAll('h2')].map(h=>h.textContent),names);
  const options=[...guide.querySelectorAll('.subnav [data-topic]')];
  assert.deepEqual(options.map(a=>a.querySelector('b').textContent),names);
+ if(chapter!=='alltag'){
+  const card=guide.querySelector('.chapterCard[data-chapter="'+chapter+'"]');
+  assert.equal(card.querySelector('.chapterCount').textContent,names.length+' Unterthemen');
+  const jumps=[...card.querySelectorAll('.chapterLinks a')];
+  assert.deepEqual(jumps.map(a=>a.textContent),names);
+  assert.deepEqual(jumps.map(a=>a.href),options.map(a=>a.href));
+ }
  for(const [i,link] of options.entries()){
   const id=link.dataset.topic;
   const quick=guide.querySelector('#shortcuts [data-topic="'+id+'"]');
@@ -1054,6 +1082,14 @@ for(const [chapter,names] of Object.entries({
   assert.equal(guide.querySelector('#trail span').textContent,names[i]);
   for(const a of [link,quick])assert.equal(a.getAttribute('aria-current'),'location');
  }
+}
+for(const a of guide.querySelectorAll('.chapterLinks a')){
+ go('#kapitel/wissen','einstieg');
+ a.click();
+ assert.equal(w.location.href,a.href);
+ assert.equal(guide.activeElement.id,a.dataset.route.split('/')[1]);
+ assert.equal(guide.querySelector('#trail a').hash,'#kapitel/wissen');
+ assert.equal(guide.querySelector('.subnav [aria-current]').href,a.href);
 }
 go('#kapitel/protein','einstieg');
 assert.equal(guide.querySelector('article:not([hidden])').dataset.view,'ernaehrung');
@@ -1131,7 +1167,7 @@ const productQuestions=dailyQuestions.closest('.knowList').querySelector('[data-
 assert.equal(productQuestions.href,root+paths.produktfragen);
 assert.match(productQuestions.textContent,/Produktfragen/);
 assert.equal(readingTip.querySelector('.tipBadge').textContent,'Praxistipp');
-assert.equal(readingTip.querySelector('span:last-child').textContent,'Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?');
+assert.equal(readingTip.querySelector('strong').textContent,'Wie lese ich die Nährwertangaben auf dem Etikett?');
 for(const a of dock.querySelectorAll('a'))assert(menu().find(m=>m.href===a.href),a.href);
 const entries=()=>[...guide.querySelectorAll('#directory [data-entry]')];
 for(const key of ['themen','rechner','grafiken']){
@@ -1282,7 +1318,7 @@ for(const id of ['autor','quellen','atlas']){
  const link=guide.querySelector('[data-view="quellen"] [data-live="'+id+'"]');
  assert(link&&topics.has(routeKey(link)),id);
 }
-for(const wording of ['Praxistipp','Was steht auf dem Etikett?',readingTip.querySelector('span:last-child').textContent]){
+for(const wording of ['Praxistipp','Was steht auf dem Etikett?','Wie soll ich die Nährwertangaben bei Lebensmitteln lesen?',readingTip.querySelector('strong').textContent]){
  const search=guide.querySelector('#search');
  search.value=wording;
  search.dispatchEvent(new w.Event('input'));
@@ -1309,7 +1345,7 @@ for(const key of ['ausprobieren','wissen','ideen','warum','grundlagen','zutaten'
  target.click();
  assert.equal($('everydayTitle').textContent,label,key);
  assert.equal(d.querySelectorAll('.homeGuide>:not([hidden])').length,1,key);
- assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),target.dataset.from.split('/')[1]);
+ assert.equal(guide.querySelector('#trail a:last-of-type').hash.split('/').at(-1),key==='wissen'?'alltagsfragen':target.dataset.from.split('/')[1]);
  go('#kapitel/themen','einstieg');
 }
 // Die Suche findet Einstiege und behält die Eingabe beim Kapitelwechsel.
@@ -1432,7 +1468,7 @@ go('#kapitel/alltag/bolognese/halb','einstieg');
 assert.match(guide.getElementById('cost').textContent,/2,48/);
 go('#wissen','einstieg');
 assert(!d.body.classList.contains('onGuide'));
-assert.equal($('einstieg').querySelector('h1').textContent,'Fragen aus dem Alltag');
+assert.equal($('einstieg').querySelector('h1').textContent,'6 kurze Antworten zum Alltag');
 assert.equal($('learn').querySelectorAll('details').length,6);
 assert.equal($('quickTitle').textContent,'Spaghetti Bolognese');
 assert.match(d.querySelector('.whyFood p').textContent,/Gesundheit.*Umwelt/);
@@ -2173,7 +2209,7 @@ for(const a of targets){
  assert.equal(nav.querySelector('#trail span').textContent,label,a.href);
  if(a.pathname.endsWith(paths.kochbuch))assert.equal(nav.querySelector('#trail a:last-of-type').href,root,a.href);
  else if(a.pathname.endsWith(paths.tagesplanung))assert.equal(nav.querySelector('#trail a:last-of-type').href,root+paths.kochbuch,a.href);
- else if(a.pathname.endsWith(paths.beratung)||a.pathname.endsWith(paths.produktfragen)){
+ else if(a.pathname.endsWith(paths.beratung)||a.pathname.endsWith(paths.produktfragen)||a.hash==='#wissen'){
   assert.equal(nav.querySelector('#trail a').hash,'#kapitel/wissen');
   assert.equal(nav.querySelector('#trail a:last-of-type').hash,'#kapitel/wissen/alltagsfragen');
  }

@@ -27,18 +27,23 @@ module.exports = function reading({root,view,site,paths,id}){
  };
  if(home){
   const main=root.querySelector('main');
-  const knowledge=view.querySelector('.homeTop').cloneNode(true);
+  const knowledge=element('section');
+  knowledge.className='learn';
+  knowledge.append(view.querySelector('.learnGrid').cloneNode(true));
   knowledge.id='kapitel/wissen';
   knowledge.querySelector('.doors').id='kapitel/themen';
-  // Fragen und Praxistipp bleiben auch bei blockierten Skripten über
-  // „Wissen“ erreichbar. Die Startseite zeigt nur die vier Themen.
-  const questions=view.querySelector('[data-view="wissen"] .knowList');
-  const daily=element('section');
+  // Auch ohne Skript führen „Wissen“ und die Kurzantworten zu lesbaren Inhalten.
+  const daily=knowledge.querySelector('.learnPractice');
   daily.id='wissen';
   daily.tabIndex=-1;
-  daily.className='readEveryday';
-  daily.append(questions.previousElementSibling.cloneNode(true),questions.cloneNode(true));
-  knowledge.append(daily);
+  const short=daily.querySelector('[data-live="einstieg/wissen"]');
+  short.remove();
+  daily.append(element('h2','6 kurze Antworten'));
+  for(const answer of doc.querySelectorAll('#learn > details')){
+   const copy=answer.cloneNode(true);
+   copy.querySelectorAll('button').forEach(button=>button.remove());
+   daily.append(copy);
+  }
   main.querySelector('#exampleStart').append(knowledge);
   const section=(key,title)=>{
    const el=element('section');
@@ -65,6 +70,28 @@ module.exports = function reading({root,view,site,paths,id}){
    const el=section(key,article.querySelector('h1').textContent);
    for(const p of article.querySelectorAll('.lead > div > p, .dailyIntro > p'))el.append(p.cloneNode(true));
    links(el,tools);
+   // Zu jedem Unterthema die Leitfrage, den ersten Erklärungstext und
+   // die passenden Werkzeuge übernehmen. Sprungziele bleiben eindeutig.
+   for(const a of knowledge.querySelectorAll('[data-chapter="'+key+'"] .chapterLinks a')){
+    const topic=a.dataset.route.split('/')[1];
+    const part=section(a.dataset.route,a.textContent);
+    const question=view.getElementById(topic).nextElementSibling;
+    const start=question.nextElementSibling;
+    const intro=(start.matches('.lead')?start.querySelector('p'):start).cloneNode(true);
+    intro.removeAttribute('id');
+    part.append(question.cloneNode(true),intro);
+    const related=article.querySelector('[data-tools="'+topic+'"] .tools');
+    if(related){
+     const ul=element('ul');
+     ul.className='readLinks';
+     for(const tool of related.querySelectorAll('a')){
+      const li=element('li');
+      li.append(link(tool.href,tool.querySelector('b').textContent));
+      ul.append(li);
+     }
+     part.append(ul);
+    }
+   }
   }
   links(section('vergleichen','Vergleichen'),['gerichte','portionen','vergleich','tausch']);
   links(section('rechner','Rechner'),['bedarf','tagesplanung','start','vergleich','tausch','teller','budget']);
@@ -126,10 +153,10 @@ module.exports = function reading({root,view,site,paths,id}){
   const [,chapter,part]=key.split('/');
   if(key==='wissen'){
    a.setAttribute('href',(home?'':'./')+'#wissen');
-  }else if(Object.hasOwn(direct,key)){
+  }else if(!existing.has(key)&&Object.hasOwn(direct,key)){
    a.setAttribute('href',paths[direct[key]]);
   }else if(key.startsWith('kapitel/')){
-   const sub=chapter==='quellen'&&refs.some(ref=>ref.id===part)?'/'+part:'';
+   const sub=part&&(existing.has('kapitel/'+chapter+'/'+part)||chapter==='quellen'&&refs.some(ref=>ref.id===part))?'/'+part:'';
    a.setAttribute('href',(home?'':'./')+'#kapitel/'+chapter+sub);
   }else{
    const path=url.pathname.slice(new URL(site).pathname.length);

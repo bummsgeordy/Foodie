@@ -3,7 +3,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
 const materia=require('./src/materia/daten.cjs');
 const html=require('./src/etikett/build.cjs').withDrinks(materia.anwenden(fs.readFileSync(__dirname+'/foodie.in','utf8')));
-assert.match(html,/<h1 id="everydayTitle">Fragen aus dem Alltag<[/]h1>[^]*?<h2>Was spricht für eine pflanzenbetonte Ernährung[?]<[/]h2>/);
+assert.match(html,/<h1 id="everydayTitle">6 kurze Antworten zum Alltag<[/]h1>[^]*?<h2>Was spricht für eine pflanzenbetonte Ernährung[?]<[/]h2>/);
 for(const id of ['diet','group']){
  const options=html.split('<select id="'+id+'"')[1].split('</select>')[0];
  assert.ok(options.includes('<option value="plant">Vegan</option>'));

@@ -44,7 +44,7 @@ const frenchExamples=text=>text.replace(/@@FR_(38277|43318)_(c|water|portion|car
  const v=k==='portion'?models.model.portion(+id,30,'water').total:models.overview[id][k];
  return v.toLocaleString('de-DE',{maximumFractionDigits:k==='portion'?1:k==='water'?3:2});
 });
-const guideTemplate='<style>'+guideStyle+read('orientierung/kapitel.css')+read('orientierung/wege.css')+'</style>'+withBooks(frenchExamples(read('orientierung/inhalt.in'))).replace('@@APP',()=>read('src/app/app.in'));
+const guideTemplate='<style>'+guideStyle+read('orientierung/kapitel.css')+read('orientierung/wege.css')+read('orientierung/wissen.css')+'</style>'+withBooks(frenchExamples(read('orientierung/inhalt.in'))).replace('@@APP',()=>read('src/app/app.in'));
 const guide=read('orientierung/wegweiser.js')
  .replace('/* Vorlage */',()=>JSON.stringify(guideTemplate))
  .replace('/* Verzeichnis */',()=>read('orientierung/verzeichnis.js'))
@@ -91,7 +91,10 @@ ${read('src/auswahl.js')}
 if(/<\/?script[\s/>]/i.test(bundle))throw Error('Unerwartetes Skript-Tag im Foodie-Programm');
 new Function(bundle);
 put('foodie.js',bundle);put('foodie.css',css);put('.nojekyll','Foodie\n');
-const rev=crypto.createHash('sha256').update(bundle+css).digest('hex').slice(0,10);
+// Nur die Leseansicht der Startseite benötigt den Rahmen außerhalb des Shadow DOM.
+const startCSS=['ansicht','fuss','navigation','startseite','wege','wissen'].map(n=>read('orientierung/'+n+'.css')).join('\n').replaceAll(':host','body')+'\nbody{display:block}\n';
+put('lesen.css',startCSS);
+const rev=crypto.createHash('sha256').update(bundle+css+startCSS).digest('hex').slice(0,10);
 const site='http://localhost:7123'+base.pathname;
 const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const integrity='sha384-'+crypto.createHash('sha384').update(bundle).digest('base64');
@@ -238,9 +241,7 @@ async function run(){
   fs.mkdirSync(p,{recursive:true});
   if(!recipe.photo)put(p+'gericht.svg',require('./src/kueche/rezeptbild.cjs')(recipe));
  }
- // Die Leseansicht braucht keine Stile der interaktiven Verzeichnisse und Planer.
- const startCSS=['ansicht','fuss','navigation','startseite','wege'].map(n=>read('orientierung/'+n+'.css')).join('\n').replaceAll(':host','body');
- const pageHead=p?opening:opening.replace('</head>','<style id="staticStart">'+startCSS+'body{display:block}</style></head>');
+ const pageHead=p?opening:opening.replace('</head>','<link rel="stylesheet" id="staticStart" href="lesen.css?v='+rev+'"></head>');
  put(recipe?p+'index.html':p||'index.html',pageHead+'<div data-foodie-shell><template shadowrootmode="open"></template></div>'+body+readingLinks+'</body></html>\n');
  }
  if(errors.length)throw errors[0];

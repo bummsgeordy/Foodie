@@ -310,8 +310,21 @@ document.getElementById('foodRoutesBtn').onclick=()=>reveal(document.getElementB
 function tools(k,g,items){
  return '<div class="tools">'+items.map(([key,title,desc])=>'<a data-from="'+k+'/'+g+'" href="'+detail(k,g,key)+'">'+katalog.entries.get(ziel(key)).img+'<span><b>'+katalog.entries.get(ziel(key)).title+'</b><small>'+desc+'</small></span><span aria-hidden="true">→</span></a>').join('')+'</div>';
 }
+// Kapitel, Menü und Direktlinks verwenden dieselben Bezeichnungen und Ziele.
+$('graphCount').textContent=katalog.count('grafiken');
 for(const [chapter,groups] of Object.entries(gruppen)){
  const article=shadow.querySelector('[data-view="'+chapter+'"]');
+ const card=shadow.querySelector('.chapterCard[data-chapter="'+chapter+'"]');
+ if(card){
+  card.querySelector('.chapterCount').textContent=groups.length+' Unterthemen';
+  const links=card.querySelector('.chapterLinks');
+  for(const [key,name] of groups){
+   const link=document.createElement('a');
+   link.setAttribute('href',adresse(chapter,key));
+   link.textContent=name;
+   links.append(link);
+  }
+ }
  const overview=document.createElement('nav');
  overview.setAttribute('aria-label','In diesem Kapitel');
  overview.className='guide';
@@ -352,7 +365,7 @@ function trackSection(){
  showTabs(chapter,active);
  // Den markierten Abschnitt und den Pfad beim Weiterlesen gemeinsam aktualisieren.
  if($('trail').dataset.section!==(active||'')){
-  const parents=chapter==='alltag'?[]:[['themen',titles.themen]];
+  const parents=chapter==='alltag'?[]:[['wissen',titles.wissen]];
   if(active)parents.push([chapter,titles[chapter]]);
   const label=gruppen[chapter].find(([key])=>key===active)?.[1];
   paintPath(parents,label||titles[chapter],active);
@@ -433,6 +446,7 @@ window.cookHeading=name=>{
  sizeHeader();
 };
 /* Plattform */
+for(const item of shadow.querySelectorAll('.learn [data-icon]'))item.innerHTML=mealView.icon(item.dataset.icon);
 /* Direktzugriff */
 // Der Seitenpfad bleibt auch bei Direkteinstieg vollständig. Zurück folgt dem Verlauf.
 function paintPath(links,title,section){
@@ -661,7 +675,7 @@ function detailPage(id,part){
   document.title=title+' · Foodie';
  }
  const g=r?.topics.includes(from)?from:r?.g;
- const everydayQuestions=id==='beratung'||id==='produktfragen';
+ const everydayQuestions=key==='einstieg/wissen'||id==='beratung'||id==='produktfragen';
  const chapter=everydayQuestions?null:katalog.groups[g]?.k;
  const view=everydayQuestions?'wissen':id==='kochbuch'?'kochbuch':r?.project?'quellen':id==='visualisierungen'?'grafiken':
   chapter==='alltag'?'alltag':id==='gerichte'||r?.calc?'rechner':r?.graph?'grafiken':'themen';
@@ -853,6 +867,8 @@ window.restoreReading=state=>{
 window.isFoodSection=key=>{
  if(katalog.entries.has(key))return true;
  const [id,part,group,section,...extra]=key.split('/');
+ if(id==='einstieg'&&part==='kapitel'&&group==='wissen'&&!extra.length)
+  return !section||['wissensgrafiken','alltagsfragen','selbst-rechnen'].includes(section);
  if(id==='einstieg'&&part==='kapitel'&&!extra.length)return Object.hasOwn(gruppen,group)&&(!section||gruppen[group].some(([name])=>name===section));
  return !group&&/^[a-zA-Z][\w-]*$/.test(part)&&!!document.getElementById(id)?.contains(document.getElementById(part));
 };

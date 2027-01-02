@@ -13,7 +13,7 @@ Foodie ist ein unabhängiges, persönliches Projekt über gesunde Ernährung, Ge
 
 Drei Bereiche führen von der Information zur eigenen Mahlzeit.
 
-- [Wissen](https://foodie.engert.me/#kapitel/wissen) erklärt, was der Körper braucht und wie sich Ernährung auf Umwelt und Gesellschaft auswirkt.
+- [Wissen](https://foodie.engert.me/#kapitel/wissen) führt zu drei Kapiteln über Ernährung, Gesundheit und Umwelt. Über den Kapiteltitel öffnest du das ganze Kapitel. Die 13 Unterthemen führen direkt zum passenden Abschnitt. [Grafiken](https://foodie.engert.me/#kapitel/grafiken), [Alltagsfragen](https://foodie.engert.me/#kapitel/wissen/alltagsfragen) und [Bedarfs- und Budgetrechner](https://foodie.engert.me/#kapitel/wissen/selbst-rechnen) haben eigene Einstiege.
 - [Vergleichen](https://foodie.engert.me/#kapitel/vergleichen) zeigt, wie sich zwei Gerichte pro Portion unterscheiden. Bei einem einzelnen Tausch öffnet „Lebensmittel“ die beiden Zutaten in ihren Rezeptmengen. „Gleiche Portion“, „Gleich viel Eiweiß“ und „Eigene Mengen“ setzen unterschiedliche Bezugsgrößen.
 - Unter [Ausprobieren](https://foodie.engert.me/alltag-kochbuch.html) stehen Rezepte und [Tagesplan](https://foodie.engert.me/tagesplanung.html) nebeneinander. Ganz oben steht die Alternative aus dem Vergleich oder der erste passende Treffer. Der Plan berücksichtigt auch einzelne Lebensmittel und eigene Mahlzeiten. Er bleibt im geöffneten Tab. Eigene Mahlzeiten und das Bedarfsprofil kann man auf Wunsch lokal speichern.
 
